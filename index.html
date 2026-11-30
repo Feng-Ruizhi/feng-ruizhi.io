@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>冯瑞智｜实操笔记与学习工具</title>
-  <meta name="description" content="冯瑞智的个人网站：归档国际空运航线运力与实操笔记，收录实用学习与分泡测算工具。">
+  <title>冯瑞智｜国际航空货运</title>
+  <meta name="description" content="冯瑞智，专注国际航空货运。">
   <meta name="google-site-verification" content="57x6zQO3ju52dWBPM4M5QUCH7kzMkn6P5f5mj-TvhgM">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261130-2">
+  <link rel="stylesheet" href="style.css?v=20261130-3">
   <link rel="canonical" href="https://feng-ruizhi.github.io/feng-ruizhi.io/">
   <meta name="robots" content="index,follow">
-  <meta property="og:title" content="冯瑞智｜实操笔记与学习工具">
-  <meta property="og:description" content="归档国际空运航线运力与实操笔记，收录实用学习与分泡测算工具。">
+  <meta property="og:title" content="冯瑞智｜国际航空货运">
+  <meta property="og:description" content="冯瑞智，专注国际航空货运。">
   <meta property="og:url" content="https://feng-ruizhi.github.io/feng-ruizhi.io/">
   <meta property="og:type" content="website">
 </head>
@@ -20,7 +20,7 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html">冯瑞智 <span class="brand-sub">笔记与工具</span></a>
+      <a class="brand" href="index.html">冯瑞智</a>
       <nav class="site-nav" aria-label="主导航">
         <a href="index.html" aria-current="page">首页</a>
         <a href="notes.html">笔记</a>
@@ -30,136 +30,24 @@
     </div>
   </header>
 
-  <main id="main" class="page-shell">
-    <section class="masthead">
-      <div class="masthead-grid">
-        <div>
-          <h1>实操笔记与学习工具</h1>
-          <p>我是冯瑞智，专注国际空运十年。这里按主题沉淀航线运力与实操笔记，并收录日常使用的交互学习与业务测算工具。</p>
-        </div>
-        <div class="masthead-mark" aria-hidden="true">
-          <svg viewBox="0 0 200 84" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <line x1="8" y1="68" x2="192" y2="68" stroke="#CFD9E3" stroke-width="1.25"/>
-            <line x1="36" y1="63" x2="36" y2="73" stroke="#9FB0C2" stroke-width="1.25"/>
-            <line x1="100" y1="63" x2="100" y2="73" stroke="#9FB0C2" stroke-width="1.25"/>
-            <line x1="164" y1="63" x2="164" y2="73" stroke="#9FB0C2" stroke-width="1.25"/>
-            <path d="M14 68C52 24 126 14 182 34" stroke="#0052CC" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="14" cy="68" r="3.5" fill="#0F1C2E"/>
-            <path d="M174 25L187 35L171 39L175 33Z" fill="#0052CC"/>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <section class="notes-home-section" aria-labelledby="notes-heading">
-      <div class="notes-intro">
-        <h2 id="notes-heading">笔记</h2>
-        <p>记录国际空运航线运力结构、口岸交仓实务与一线业务复盘，按主题归档查阅。</p>
-        <a class="primary-btn" href="notes.html">进入笔记专栏</a>
-      </div>
-      <div id="home-notes-list"></div>
-    </section>
-
-    <section class="workbench-section" aria-labelledby="workbench-heading">
-      <div class="section-bar">
-        <h2 id="workbench-heading">学习工具</h2>
-        <a class="inline-link" href="calculator.html">进入学习工具页 ↗</a>
+  <main id="main" class="page-shell home-shell">
+    <section class="home-canvas" aria-label="个人简介">
+      <div class="home-identity">
+        <h1>冯瑞智</h1>
+        <p class="home-role">国际航空货运</p>
+        <p class="home-bio">十年一线经验，关注全球航线连接与实务。</p>
       </div>
 
-      <div class="workbench-sheet">
-        <div class="preset-bar">
-          <span class="preset-label">空运分泡计算（体积重按 CBM × 167 折算）</span>
-          <div class="segmented" role="radiogroup" aria-label="货物试算示例">
-            <label>
-              <input type="radio" name="preset" value="custom" checked>
-              <span>手动输入</span>
-            </label>
-            <label>
-              <input type="radio" name="preset" value="ecommerce">
-              <span>轻泡电商货</span>
-            </label>
-            <label>
-              <input type="radio" name="preset" value="general">
-              <span>高泡普货</span>
-            </label>
-            <label>
-              <input type="radio" name="preset" value="heavy">
-              <span>重货对照</span>
-            </label>
-          </div>
-        </div>
-
-        <form id="calculator" class="calc-form" novalidate>
-          <div class="input-grid">
-            <label class="field">
-              <span>实重 (kg)</span>
-              <input id="gross" type="number" min="0" step="any" placeholder="例如 320" required>
-            </label>
-            <label class="field">
-              <span>体积 (CBM)</span>
-              <input id="cbm" type="number" min="0" step="any" placeholder="例如 4.5" required>
-            </label>
-            <label class="field">
-              <span>参与分泡单价 (/kg)</span>
-              <input id="rate" type="number" min="0" step="any" placeholder="例如 28" required>
-            </label>
-            <label class="field">
-              <span>附加单价 (/kg)</span>
-              <input id="addon" type="number" min="0" step="any" value="0" required>
-            </label>
-          </div>
-
-          <div class="form-actions">
-            <label class="confirm-check">
-              <input id="confirm" type="checkbox" required>
-              <span>已确认输入单价可按分泡后的计费重收费</span>
-            </label>
-            <button class="primary-btn" type="submit">计算五种方案</button>
-          </div>
-        </form>
-
-        <div class="meter-zone">
-          <p id="calc-status" class="status-line is-muted" role="status" aria-live="polite">填写货物实重、体积与单价，或点击上方示例直接体验。</p>
-          <div id="weight-meter" class="weight-meter" hidden>
-            <div class="meter-track" aria-hidden="true">
-              <div id="meter-gross" class="meter-gross" style="width: 50%"></div>
-              <div id="meter-bubble" class="meter-bubble" style="width: 50%"></div>
-            </div>
-            <div class="meter-legend">
-              <span><i class="legend-dot gross" aria-hidden="true"></i><span id="legend-gross">实重</span></span>
-              <span><i class="legend-dot bubble" aria-hidden="true"></i><span id="legend-volume">泡重差</span></span>
-            </div>
-          </div>
-        </div>
-
-        <div class="table-zone">
-          <table class="results-table">
-            <thead>
-              <tr>
-                <th scope="col">分泡方案与收泡比例</th>
-                <th scope="col" class="num">分泡计费重</th>
-                <th scope="col" class="num">等效不分泡单价 (/kg)</th>
-                <th scope="col" class="num">含附加单价 (/kg)</th>
-              </tr>
-            </thead>
-            <tbody id="calc-results">
-              <tr class="empty-row">
-                <td colspan="4">填写上方实重、体积与单价后，点击「计算五种方案」生成对比结果。</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="output-zone">
-          <div class="output-head">
-            <label for="calc-output">可复制测算说明</label>
-            <button id="calc-copy" class="text-action" type="button" disabled>复制测算文本</button>
-          </div>
-          <div class="output-box">
-            <textarea id="calc-output" rows="6" readonly placeholder="计算完成后自动生成标准化对客说明文本，可一键复制粘贴至微信或邮件。"></textarea>
-          </div>
-          <p class="formula-note">计算口径：泡货计费重 = 实重 + (体积重 - 实重) × 收泡比例；等效单价 = 参与分泡单价 × 分泡计费重 ÷ 体积重，再叠加附加单价（同一币种）。所有输入仅在当前浏览器内运算。</p>
-        </div>
+      <div class="home-arc" aria-hidden="true">
+        <svg viewBox="0 0 640 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="24" y1="142" x2="616" y2="142" stroke="#CFD9E3" stroke-width="1.5"/>
+          <line x1="148" y1="134" x2="148" y2="150" stroke="#9FB0C2" stroke-width="1.5"/>
+          <line x1="320" y1="134" x2="320" y2="150" stroke="#9FB0C2" stroke-width="1.5"/>
+          <line x1="492" y1="134" x2="492" y2="150" stroke="#9FB0C2" stroke-width="1.5"/>
+          <path d="M56 142C184 36 412 18 576 74" stroke="#0052CC" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="56" cy="142" r="5" fill="#0F1C2E"/>
+          <path d="M563 59L586 76L558 83L566 72Z" fill="#0052CC"/>
+        </svg>
       </div>
     </section>
   </main>
@@ -173,9 +61,5 @@
       </div>
     </div>
   </footer>
-
-  <script src="calculator.js?v=20261130-2" defer></script>
-  <script src="notes-data.js?v=20261130-2" defer></script>
-  <script src="notes.js?v=20261130-2" defer></script>
 </body>
 </html>

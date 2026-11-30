@@ -165,51 +165,74 @@ select:focus-visible {
   padding-bottom: 72px;
 }
 
-/* Masthead & Page Headings */
-.masthead {
-  padding-bottom: 44px;
-  border-bottom: 1px solid var(--line);
+/* Minimalist Breathing Homepage */
+.home-shell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 48px;
+  padding-bottom: 56px;
 }
 
-.masthead-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 220px;
-  align-items: end;
-  gap: 32px;
+.home-canvas {
+  width: 100%;
+  min-height: min(520px, 64dvh);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 56px;
+  padding: 28px 0 12px;
 }
 
-.masthead h1 {
-  margin: 0 0 16px;
-  font-size: clamp(2.35rem, 4.6vw, 3.65rem);
-  line-height: 1.1;
+.home-identity h1 {
+  margin: 0 0 14px;
+  font-size: clamp(2.75rem, 5.2vw, 4.25rem);
+  line-height: 1.08;
   letter-spacing: -0.035em;
   font-weight: 700;
   color: var(--ink);
 }
 
-.masthead p,
+.home-role {
+  margin: 0 0 10px;
+  font-size: var(--text-heading);
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.home-bio {
+  margin: 0;
+  max-width: 46ch;
+  font-size: var(--text-body);
+  color: var(--muted);
+}
+
+.home-arc {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 12px;
+}
+
+.home-arc svg {
+  width: min(560px, 100%);
+  height: auto;
+  display: block;
+}
+
+/* Page Headings */
+
+.page-head {
+  padding-bottom: 32px;
+}
+
 .page-head p {
   margin: 0;
   max-width: 60ch;
   font-size: var(--text-body);
   color: var(--muted);
-}
-
-.masthead-mark {
-  display: flex;
-  justify-content: flex-end;
-  color: var(--accent);
-  opacity: 0.9;
-}
-
-.masthead-mark svg {
-  width: 196px;
-  height: auto;
-  display: block;
-}
-
-.page-head {
-  padding-bottom: 32px;
 }
 
 .page-head h1 {
@@ -858,12 +881,9 @@ select:focus-visible {
 
 /* Responsive */
 @media (max-width: 820px) {
-  .masthead-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .masthead-mark {
-    display: none;
+  .home-canvas {
+    min-height: 380px;
+    gap: 44px;
   }
 
   .input-grid {
