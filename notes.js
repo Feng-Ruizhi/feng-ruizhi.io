@@ -123,6 +123,12 @@
       if (!block || !block.text) return;
       if (block.type === 'h2') {
         body.append(el('h2', block.text));
+      } else if (block.type === 'link' && block.href) {
+        const wrap = el('p', undefined, 'reader-cta-wrap');
+        const cta = el('a', block.text, 'reader-cta');
+        cta.href = block.href;
+        wrap.append(cta);
+        body.append(wrap);
       } else {
         body.append(el('p', block.text));
       }

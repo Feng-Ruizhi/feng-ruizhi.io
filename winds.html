@@ -1,0 +1,2422 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国出港全球航线：四季高空风向与载量影响交互看板｜笔记｜冯瑞智</title>
+<meta name="description" content="中国出港往东顺风、往西顶风、往南影响小：用动态风场航线图、高空与地面风剖面、MTOW 载量模拟器拆解四季西风急流对欧美及东南亚航线航时与 payload 的影响。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://fengruizhi.cc/winds.html">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="中国出港全球航线：四季高空风向与载量影响交互看板｜冯瑞智">
+<meta property="og:description" content="动态风场航线图 + 高空/地面风剖面 + MTOW 载量模拟器，看懂西风急流如何影响欧美航线航时与 payload。">
+<meta property="og:url" content="https://fengruizhi.cc/winds.html">
+<meta property="og:type" content="article">
+<style>
+  :root {
+    --bg: #f2f6fc;
+    --bg-alt: #e7eef9;
+    --card: #ffffff;
+    --card-alt: #f8fafd;
+    --header-bg: #ffffff;
+    --border: #d5e1f0;
+    --border-strong: #b2c5df;
+    --text: #0f172a;
+    --text-sec: #334155;
+    --muted: #64748b;
+    --primary: #0b5cab;
+    --primary-dark: #074380;
+    --primary-soft: #ecf4ff;
+    --primary-border: #b3d4ff;
+    --good: #059669;
+    --good-soft: #ecfdf5;
+    --good-border: #a7f3d0;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --warn-border: #fde68a;
+    --bad: #dc2626;
+    --bad-soft: #fef2f2;
+    --bad-border: #fecaca;
+    --purple: #6d28d9;
+    --purple-soft: #f5f3ff;
+    --purple-border: #ddd6fe;
+    --cyan: #0284c7;
+    --cyan-soft: #f0f9ff;
+    --cyan-border: #bae6fd;
+    --map-ocean: #eaf2fb;
+    --map-ocean-grad: #dfeaf8;
+    --map-land: #fdfefe;
+    --map-land-stroke: #bdcde2;
+    --map-grid: rgba(100, 116, 139, 0.16);
+    --table-head: #f1f5f9;
+    --table-stripe: #fafcff;
+    --shadow: 0 2px 6px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.04);
+  }
+
+  [data-theme="dark"] {
+    --bg: #0a1120;
+    --bg-alt: #111b30;
+    --card: #142038;
+    --card-alt: #192845;
+    --header-bg: #0e1729;
+    --border: #243554;
+    --border-strong: #38507a;
+    --text: #f1f5f9;
+    --text-sec: #cbd5e1;
+    --muted: #94a3b8;
+    --primary: #38bdf8;
+    --primary-dark: #0284c7;
+    --primary-soft: rgba(56, 189, 248, 0.14);
+    --primary-border: rgba(56, 189, 248, 0.36);
+    --good: #34d399;
+    --good-soft: rgba(16, 185, 129, 0.14);
+    --good-border: rgba(52, 211, 153, 0.35);
+    --warn: #fbbf24;
+    --warn-soft: rgba(245, 158, 11, 0.14);
+    --warn-border: rgba(251, 191, 36, 0.35);
+    --bad: #f87171;
+    --bad-soft: rgba(239, 68, 68, 0.15);
+    --bad-border: rgba(248, 113, 113, 0.36);
+    --purple: #a78bfa;
+    --purple-soft: rgba(139, 92, 246, 0.16);
+    --purple-border: rgba(167, 139, 250, 0.35);
+    --cyan: #38bdf8;
+    --cyan-soft: rgba(14, 165, 233, 0.14);
+    --cyan-border: rgba(56, 189, 248, 0.35);
+    --map-ocean: #0c172b;
+    --map-ocean-grad: #091224;
+    --map-land: #182744;
+    --map-land-stroke: #2e446b;
+    --map-grid: rgba(148, 163, 184, 0.14);
+    --table-head: #1b2a47;
+    --table-stripe: #121d33;
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 13.5px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+
+  code, .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.93em;
+  }
+
+  .container { max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+
+  /* Sticky Top Header */
+  .top-header {
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0 12px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 60;
+  }
+
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .brand-wrap { display: flex; flex-direction: column; gap: 4px; }
+  .brand-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .brand-tag {
+    background: var(--primary);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 2px 8px;
+    border-radius: 5px;
+    letter-spacing: 0.03em;
+  }
+  [data-theme="dark"] .brand-tag { color: #081120; }
+
+  .page-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .sub-note {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .controls-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .season-switcher {
+    display: inline-flex;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 3px;
+    gap: 3px;
+  }
+
+  .season-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-sec);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .season-btn:hover { color: var(--text); background: rgba(148, 163, 184, 0.14); }
+  .season-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 1px 4px rgba(11, 92, 171, 0.28);
+  }
+  [data-theme="dark"] .season-btn.active { color: #07111f; }
+
+  .theme-btn {
+    border: 1px solid var(--border);
+    background: var(--card-alt);
+    color: var(--text-sec);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .theme-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* Quick Nav */
+  .nav-pills {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px dashed var(--border);
+    flex-wrap: wrap;
+  }
+  .nav-pill {
+    text-decoration: none;
+    color: var(--text-sec);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    transition: all 0.15s;
+  }
+  .nav-pill:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+
+  /* Main Sections */
+  main { padding: 18px 0 44px; display: flex; flex-direction: column; gap: 20px; }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 1024px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi-card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--primary);
+  }
+  .kpi-card.tone-bad::before { background: var(--bad); }
+  .kpi-card.tone-good::before { background: var(--good); }
+  .kpi-card.tone-warn::before { background: var(--warn); }
+  .kpi-card.tone-purple::before { background: var(--purple); }
+
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+  .kpi-val { font-size: 17px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
+  .kpi-desc { font-size: 12px; color: var(--text-sec); line-height: 1.45; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 99px;
+    border: 1px solid transparent;
+  }
+  .badge-good { background: var(--good-soft); color: var(--good); border-color: var(--good-border); }
+  .badge-bad { background: var(--bad-soft); color: var(--bad); border-color: var(--bad-border); }
+  .badge-warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+  .badge-info { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+  .badge-purple { background: var(--purple-soft); color: var(--purple); border-color: var(--purple-border); }
+
+  /* Card Panel */
+  .section-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .section-title-group { display: flex; flex-direction: column; gap: 3px; }
+  .section-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-sub { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+  /* Module 1: Map + Detail Split */
+  .map-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.68fr) minmax(320px, 1fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+  @media (max-width: 1100px) { .map-layout { grid-template-columns: 1fr; } }
+
+  .map-stage-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .map-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+  }
+
+  .seg-group {
+    display: inline-flex;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-sec);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .seg-btn.active {
+    background: var(--card);
+    color: var(--primary);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  .wind-ctl { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: var(--text-sec); }
+  .wind-ctl input { width: 90px; }
+  .lat-label { paint-order: stroke; stroke: var(--map-ocean); stroke-width: 3px; stroke-linejoin: round; }
+  .legend-inline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 11.5px;
+    color: var(--text-sec);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+  .dot-line { width: 18px; height: 3px; border-radius: 2px; display: inline-block; }
+
+  .map-viewport {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1000 / 510;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    background: linear-gradient(180deg, var(--map-ocean) 0%, var(--map-ocean-grad) 100%);
+  }
+
+  .map-viewport svg,
+  .map-viewport canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  #windCanvas { pointer-events: none; z-index: 2; }
+  #routeSvg { z-index: 3; }
+  #baseMapSvg { z-index: 1; }
+
+  .corridor-pills {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .corridor-pill {
+    border: 1px solid var(--border);
+    background: var(--card-alt);
+    color: var(--text-sec);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .corridor-pill:hover { border-color: var(--primary); color: var(--primary); }
+  .corridor-pill.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  /* Route SVG Interactive Styles */
+  .route-hit {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 16;
+    cursor: pointer;
+  }
+  .route-path {
+    fill: none;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    transition: stroke-width 0.2s, opacity 0.2s;
+    pointer-events: none;
+  }
+  .route-group.dimmed .route-path { opacity: 0.28; }
+  .route-group.selected .route-path { stroke-width: 4.4; filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.45)); }
+
+  .airport-node { cursor: pointer; }
+  .airport-label {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    fill: var(--text);
+    paint-order: stroke;
+    stroke: var(--card);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+
+  /* Right Detail Card */
+  .corridor-detail {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .detail-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .detail-title {
+    margin: 4px 0 4px;
+    font-size: 15.5px;
+    font-weight: 800;
+  }
+  .detail-airports {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .detail-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .mini-stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .mini-stat-label { font-size: 11px; color: var(--muted); }
+  .mini-stat-val { font-size: 14px; font-weight: 800; margin-top: 2px; }
+
+  .detail-list {
+    margin: 0;
+    padding-left: 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--text-sec);
+  }
+  .detail-list li strong { color: var(--text); }
+
+  .return-trap-box {
+    background: var(--warn-soft);
+    border: 1px solid var(--warn-border);
+    border-radius: 9px;
+    padding: 9px 11px;
+    font-size: 12px;
+    color: var(--text-sec);
+  }
+  .return-trap-box strong { color: var(--warn); }
+
+  /* Module 2: Vertical Cross-Section */
+  .profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+  @media (max-width: 1024px) { .profile-grid { grid-template-columns: 1fr; } }
+
+  .profile-svg-box {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .qa-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .qa-card {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .qa-q {
+    font-weight: 800;
+    font-size: 13.5px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .qa-a {
+    font-size: 12.5px;
+    color: var(--text-sec);
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  /* Module 3: MTOW & Payload Simulator */
+  .sim-layout {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.95fr) minmax(0, 1.55fr);
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 1024px) { .sim-layout { grid-template-columns: 1fr; } }
+
+  .sim-controls {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .control-group { display: flex; flex-direction: column; gap: 6px; }
+  .control-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-sec);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sim-select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .slider-wrap { display: flex; flex-direction: column; gap: 6px; }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+  .slider-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .preset-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .preset-chip {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text-sec);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .preset-chip:hover { border-color: var(--primary); color: var(--primary); }
+
+  .sim-visual {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sim-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 680px) { .sim-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .sim-stat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 11px;
+  }
+  .sim-stat-title { font-size: 11px; color: var(--muted); }
+  .sim-stat-num { font-size: 16px; font-weight: 800; margin-top: 2px; }
+
+  /* Stacked MTOW Bar */
+  .bar-block { display: flex; flex-direction: column; gap: 6px; }
+  .bar-header { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; }
+  .mtow-track {
+    width: 100%;
+    height: 36px;
+    background: var(--bg-alt);
+    border-radius: 9px;
+    overflow: hidden;
+    display: flex;
+    border: 1px solid var(--border-strong);
+  }
+  .seg-oew {
+    background: #64748b;
+    color: #ffffff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11.5px; font-weight: 700;
+    transition: width 0.25s ease;
+    white-space: nowrap; overflow: hidden;
+  }
+  .seg-pax {
+    background: #7c3aed;
+    color: #ffffff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11.5px; font-weight: 700;
+    transition: width 0.25s ease;
+    white-space: nowrap; overflow: hidden;
+  }
+  .seg-fuel {
+    background: #f59e0b;
+    color: #1e293b;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11.5px; font-weight: 800;
+    transition: width 0.25s ease;
+    white-space: nowrap; overflow: hidden;
+  }
+  .seg-payload {
+    background: #059669;
+    color: #ffffff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800;
+    transition: width 0.25s ease, background 0.25s ease;
+    white-space: nowrap; overflow: hidden;
+  }
+  .seg-payload.warn { background: #d97706; }
+  .seg-payload.danger { background: #dc2626; }
+
+  .compare-bars {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .cmp-row { display: grid; grid-template-columns: 185px 1fr 90px; align-items: center; gap: 10px; font-size: 12px; }
+  @media (max-width: 640px) { .cmp-row { grid-template-columns: 1fr; gap: 4px; } }
+  .cmp-track { height: 14px; background: var(--bg-alt); border-radius: 99px; overflow: hidden; }
+  .cmp-fill { height: 100%; border-radius: 99px; transition: width 0.25s ease; }
+
+  .sim-alert {
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    border: 1px solid var(--border);
+    line-height: 1.5;
+  }
+  .sim-alert.good { background: var(--good-soft); border-color: var(--good-border); color: var(--text); }
+  .sim-alert.warn { background: var(--warn-soft); border-color: var(--warn-border); color: var(--text); }
+  .sim-alert.bad { background: var(--bad-soft); border-color: var(--bad-border); color: var(--text); }
+
+  .sim-footnote { font-size: 11.5px; color: var(--muted); margin: 0; }
+
+  /* Module 4: Matrix Table & Action Cards */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    min-width: 820px;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--table-head);
+    font-weight: 800;
+    color: var(--text);
+    font-size: 12px;
+  }
+  tbody tr:nth-child(even) { background: var(--table-stripe); }
+  tbody tr.highlight-season {
+    background: var(--primary-soft);
+  }
+
+  .action-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  @media (max-width: 1024px) { .action-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .action-grid { grid-template-columns: 1fr; } }
+
+  .action-card {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 14px;
+  }
+  .action-num {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .action-card h4 { margin: 0 0 5px; font-size: 13.5px; font-weight: 800; }
+  .action-card p { margin: 0; font-size: 12px; color: var(--text-sec); line-height: 1.5; }
+
+  footer {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    padding: 18px 0 32px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ===== 站点外壳（与 uld.html 一致） ===== */
+  .site-skip { position: absolute; left: 12px; top: -48px; z-index: 100; padding: 8px 14px; border-radius: 8px; background: var(--primary); color: #fff; text-decoration: none; }
+  .site-skip:focus { top: 12px; }
+  .site-top-header { background-color: var(--bg); border-bottom: 1px solid var(--border); }
+  .site-top-inner, .site-bottom-inner { width: 100%; max-width: 1040px; margin: 0 auto; padding-left: 36px; padding-right: 36px; }
+  .site-top-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .site-brand { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.03em; color: var(--text); text-decoration: none; white-space: nowrap; }
+  .site-nav-links { display: flex; align-items: center; gap: 28px; font-size: 0.875rem; font-weight: 500; color: var(--muted); }
+  .site-nav-links a { position: relative; padding: 8px 0; color: inherit; text-decoration: none; white-space: nowrap; transition: color 0.16s ease; }
+  .site-nav-links a:hover, .site-nav-links a[aria-current="page"] { color: var(--text); }
+  .site-nav-links a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background-color: var(--primary); }
+  .tool-breadcrumb-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; padding: 14px 20px 0; max-width: 1440px; margin: 0 auto; font-size: 13px; color: var(--muted); }
+  .tool-breadcrumb-trail { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tool-breadcrumb-trail a { color: var(--primary); text-decoration: none; font-weight: 600; }
+  .tool-breadcrumb-trail a:hover { text-decoration: underline; }
+  .tool-switch-link { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); color: var(--text); font-size: 12.5px; font-weight: 600; text-decoration: none; box-shadow: var(--shadow); }
+  .tool-switch-link:hover { border-color: var(--primary); color: var(--primary); }
+  .site-bottom-footer { border-top: 1px solid var(--border); background-color: var(--bg); }
+  .site-bottom-inner { min-height: 76px; padding-top: 20px; padding-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; font-size: 0.875rem; color: var(--muted); }
+  .site-bottom-links { display: flex; align-items: center; gap: 22px; }
+  .site-bottom-links a { color: inherit; text-decoration: none; }
+  .site-bottom-links a:hover { color: var(--primary); }
+  .site-disclaimer { max-width: 1440px; margin: 0 auto; padding: 0 20px 18px; font-size: 12px; color: var(--muted); }
+  @media (max-width: 600px) {
+    .site-top-inner, .site-bottom-inner { padding-left: 20px; padding-right: 20px; }
+    .site-top-inner { min-height: 64px; gap: 12px; }
+    .site-nav-links { gap: 18px; }
+  }
+</style>
+</head>
+<body>
+<a class="site-skip" href="#main">跳至正文</a>
+<div class="site-top-header">
+  <div class="site-top-inner">
+    <a class="site-brand" href="index.html">冯瑞智</a>
+    <nav class="site-nav-links" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="notes.html" aria-current="page">笔记</a>
+      <a href="calculator.html">学习工具</a>
+      <a href="wechat.html">联系</a>
+    </nav>
+  </div>
+</div>
+<div class="tool-breadcrumb-bar">
+  <div class="tool-breadcrumb-trail">
+    <a href="notes.html">笔记</a>
+    <span aria-hidden="true">/</span>
+    <a href="notes.html#note=2026-11-china-outbound-seasonal-winds">航线与运力</a>
+    <span aria-hidden="true">/</span>
+    <span>四季高空风向与载量影响交互看板</span>
+  </div>
+  <a class="tool-switch-link" href="notes.html#note=2026-11-china-outbound-seasonal-winds">← 返回文字版笔记</a>
+</div>
+
+<header class="top-header">
+  <div class="container">
+    <div class="header-row">
+      <div class="brand-wrap">
+        <div class="brand-line">
+          <span class="brand-tag">AIR CARGO METEOROLOGY &amp; PAYLOAD</span>
+          <h1 class="page-title">中国出港全球航线 · 四季风向与运力（Payload）交互图解看板</h1>
+        </div>
+        <div class="sub-note">核心铁律：9,000–12,000 m 巡航高空中纬度全年盛行<strong>西风急流（自西向东）</strong>——往东顺风、往西顶风；春夏季地面季风反转，但中纬度高空西风<strong>只变强弱与纬度，不会反向</strong>（仅盛夏低纬热带高空出现偏东风）。</div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="season-switcher" role="tablist" aria-label="季节切换">
+          <button class="season-btn active" data-season="winter" onclick="setSeason('winter')">❄️ 冬季 (12–2月)</button>
+          <button class="season-btn" data-season="spring" onclick="setSeason('spring')">🌱 春季 (3–5月)</button>
+          <button class="season-btn" data-season="summer" onclick="setSeason('summer')">☀️ 夏季 (6–8月)</button>
+          <button class="season-btn" data-season="autumn" onclick="setSeason('autumn')">🍂 秋季 (9–11月)</button>
+        </div>
+        <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 深色模式</button>
+      </div>
+    </div>
+
+    <nav class="nav-pills">
+      <a class="nav-pill" href="#sec-map">① 全球急流风场与五大走廊动态图</a>
+      <a class="nav-pill" href="#sec-profile">② 破除误区：地面季风 vs 万米高空急流剖面</a>
+      <a class="nav-pill" href="#sec-sim">③ MTOW 天平：顶风挤压 Payload 算账模拟器</a>
+      <a class="nav-pill" href="#sec-matrix">④ 四季航线影响矩阵与订舱实操盯防</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" id="main">
+
+  <!-- Top Dynamic KPI Cards -->
+  <section class="kpi-grid" id="kpiGrid">
+    <div class="kpi-card tone-purple">
+      <div class="kpi-label"><span>高空西风急流 (FL300–FL400)</span><span class="badge badge-purple" id="kpiJetBadge">W航季峰值</span></div>
+      <div class="kpi-val" id="kpiJetVal">核心 120–200 kt · 南压 30–35°N</div>
+      <div class="kpi-desc" id="kpiJetDesc">南北温差最大，强劲西风急流压至华东/华南至北太平洋上空，自西向东猛吹。</div>
+    </div>
+    <div class="kpi-card tone-bad">
+      <div class="kpi-label"><span>向西飞：欧洲 / 中东走廊</span><span class="badge badge-bad" id="kpiWestBadge">强顶风高危</span></div>
+      <div class="kpi-val" id="kpiWestVal">航时 +1~2 h（相对静风）· 减载敏感</div>
+      <div class="kpi-desc" id="kpiWestDesc">顶风耗油剧增硬挤 payload，widebody belly 易拉货，直飞 Freighter 常需中亚/中东经停补油。</div>
+    </div>
+    <div class="kpi-card tone-good">
+      <div class="kpi-label"><span>向东飞：北美 / 日韩走廊</span><span class="badge badge-good" id="kpiEastBadge">去程强顺风</span></div>
+      <div class="kpi-val" id="kpiEastVal">去程快约 1–1.5 h · 返程慢约 1–2 h</div>
+      <div class="kpi-desc" id="kpiEastDesc">中国出港借急流节油提速；但北美返程顶风严重，前序飞机晚点易连锁推迟国内 ETD。</div>
+    </div>
+    <div class="kpi-card tone-warn">
+      <div class="kpi-label"><span>起降端地面与低空主干扰</span><span class="badge badge-warn" id="kpiGroundBadge">季风与除冰</span></div>
+      <div class="kpi-val" id="kpiGroundVal">偏北寒潮风 + 北方除冰</div>
+      <div class="kpi-desc" id="kpiGroundDesc">PEK / CGO / PVG / TAO 遇冰雪需排队除冰；地面耗油叠加空中顶风，放大欧线控载压力。</div>
+    </div>
+  </section>
+
+  <!-- Module 1: Global Wind & Route Interactive Map -->
+  <section class="section-card" id="sec-map">
+    <div class="section-head">
+      <div class="section-title-group">
+        <h2 class="section-title">① 中国出港全景动态风场与五大货运走廊（点击航线或切换去/返程对比）</h2>
+        <p class="section-sub">以中国枢纽群为中心展开：左侧向西赴中东/欧洲，右侧向东跨太平洋赴北美，下方往南赴东南亚/澳新。发光流线即高空急流实时模拟。</p>
+      </div>
+      <div class="corridor-pills" id="corridorPills">
+        <button class="corridor-pill active" data-corridor="eu_south" onclick="selectCorridor('eu_south')">欧线南走廊（绕飞/经停敏感）</button>
+        <button class="corridor-pill" data-corridor="eu_north" onclick="selectCorridor('eu_north')">欧线北走廊（高纬直飞）</button>
+        <button class="corridor-pill" data-corridor="us_west" onclick="selectCorridor('us_west')">美西跨太直飞（借急流）</button>
+        <button class="corridor-pill" data-corridor="us_east" onclick="selectCorridor('us_east')">美中/美东（经 ANC 走廊）</button>
+        <button class="corridor-pill" data-corridor="sea_anz" onclick="selectCorridor('sea_anz')">东南亚 &amp; 澳新南北线</button>
+      </div>
+    </div>
+
+    <div class="map-layout">
+      <div class="map-stage-wrap">
+        <div class="map-toolbar">
+          <div class="seg-group">
+            <button class="seg-btn active" id="dirOutboundBtn" onclick="setDirection('outbound')">✈️ 去程视角：中国出港 → 全球</button>
+            <button class="seg-btn" id="dirInboundBtn" onclick="setDirection('inbound')">🔄 返程视角：全球回程 → 中国（看前序周转）</button>
+          </div>
+          <label class="wind-ctl">🌬️ 风流动画速度
+            <input type="range" id="windSpeedCtl" min="0" max="2" step="0.1" value="1" oninput="setWindSpeed(this.value)">
+            <span id="windSpeedTxt" class="mono">1.0×</span>
+          </label>
+          <div class="legend-inline">
+            <span class="legend-item"><span class="dot-line" style="background:#10b981;"></span>顺风借力走廊</span>
+            <span class="legend-item"><span class="dot-line" style="background:#ef4444;"></span>强顶风受阻走廊</span>
+            <span class="legend-item"><span class="dot-line" style="background:#f59e0b;"></span>弱顶风 / 侧风走廊</span>
+            <span class="legend-item"><span class="dot-line" style="background:#6366f1;"></span>高空西风急流轴 (自西→东)</span>
+          </div>
+        </div>
+
+        <div class="map-viewport" id="mapViewport">
+          <!-- Layer 1: Simplified Continents & Lat/Lon Grid -->
+          <svg id="baseMapSvg" viewBox="0 0 1000 510" preserveAspectRatio="none">
+            <defs>
+              <radialGradient id="cnHubGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Latitude Grid Lines -->
+            <g stroke="var(--map-grid)" stroke-width="1" stroke-dasharray="4 4">
+              <line x1="0" y1="95" x2="1000" y2="95"/>
+              <line x1="0" y1="158" x2="1000" y2="158"/>
+              <line x1="0" y1="215" x2="1000" y2="215"/>
+              <line x1="0" y1="322" x2="1000" y2="322" stroke-dasharray="none" stroke-width="1.2"/>
+              <line x1="0" y1="425" x2="1000" y2="425"/>
+            </g>
+
+            <!-- Simplified Stylized Continents (East-Asia Centered: Europe Left -> China Center -> Americas Right) -->
+            <g fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width="1.2" stroke-linejoin="round">
+              <!-- Europe + Russia + Asia Main Mass -->
+              <path d="M 48,138 L 65,118 L 95,105 L 135,88 L 195,72 L 290,66 L 415,68 L 535,76 L 635,92 L 658,108 L 615,125 L 555,136 L 505,155 L 472,188 L 452,216 L 435,246 L 408,256 L 396,288 L 382,316 L 368,292 L 355,264 L 325,256 L 304,288 L 286,252 L 258,236 L 238,258 L 206,246 L 196,214 L 165,196 L 135,182 L 96,178 L 62,168 Z"/>
+              <!-- UK & Ireland -->
+              <path d="M 56,120 L 73,118 L 76,136 L 60,137 Z"/>
+              <!-- Africa Horn / NE Africa -->
+              <path d="M 55,192 L 138,195 L 192,226 L 214,278 L 185,355 L 118,385 L 68,330 Z" opacity="0.72"/>
+              <!-- Japan Archipelago -->
+              <path d="M 484,172 L 502,178 L 506,198 L 486,208 L 478,194 Z"/>
+              <!-- Maritime SE Asia (Indonesia / Philippines / Borneo) -->
+              <path d="M 442,272 L 456,276 L 454,298 L 439,294 Z"/>
+              <path d="M 380,328 L 422,334 L 458,342 L 486,352 L 452,360 L 395,352 L 368,338 Z"/>
+              <path d="M 418,314 L 440,314 L 442,332 L 418,330 Z"/>
+              <!-- Australia & New Zealand -->
+              <path d="M 438,382 L 502,374 L 542,396 L 546,438 L 506,456 L 444,442 L 430,412 Z"/>
+              <path d="M 588,434 L 606,428 L 610,452 L 590,458 Z"/>
+              <!-- Alaska + North America -->
+              <path d="M 678,86 L 735,78 L 818,86 L 912,102 L 968,128 L 955,168 L 928,196 L 896,228 L 864,242 L 842,265 L 812,248 L 792,212 L 776,176 L 752,135 L 712,118 L 682,112 Z"/>
+            </g>
+
+            <!-- China Core Hub Halo -->
+            <circle cx="422" cy="216" r="56" fill="url(#cnHubGlow)"/>
+          </svg>
+
+          <!-- Layer 2: Animated Jet Stream Particles Canvas -->
+          <canvas id="windCanvas" width="1000" height="510"></canvas>
+
+          <!-- Layer 3: Interactive Corridors & IATA Airport Nodes -->
+          <svg id="routeSvg" viewBox="0 0 1000 510" preserveAspectRatio="none">
+            <g fill="var(--muted)" font-size="10" font-family="ui-monospace, monospace" pointer-events="none">
+              <text class="lat-label" x="990" y="91" text-anchor="end">60°N 高纬</text>
+              <text class="lat-label" x="990" y="154" text-anchor="end">45°N 中纬西风带</text>
+              <text class="lat-label" x="990" y="230" text-anchor="end">30°N 冬季急流核心带</text>
+              <text class="lat-label" x="10" y="317">0° 赤道 (ITCZ 热带辐合带)</text>
+              <text class="lat-label" x="10" y="421">30°S 南半球副热带</text>
+            </g>
+            <!-- Jet Stream Banner Tag inside Map -->
+            <g id="jetMapBanner" transform="translate(620, 292)">
+              <rect x="0" y="0" width="272" height="24" rx="12" fill="var(--card)" stroke="var(--primary-border)" stroke-width="1.2" opacity="0.92"/>
+              <text id="jetBannerText" x="136" y="15.5" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">西风急流 自西→东 · 核心 120–200 kt</text>
+            </g>
+
+            <!-- Summer Tropical Easterly Hint (Hidden unless summer) -->
+            <g id="tropicalEastBanner" transform="translate(225, 290)" opacity="0" style="transition: opacity 0.3s;">
+              <rect x="0" y="0" width="228" height="21" rx="10" fill="var(--card)" stroke="var(--cyan-border)" stroke-width="1" opacity="0.9"/>
+              <text x="114" y="14" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--cyan)">夏季低纬热带高空偏东风（不覆盖欧美干线）</text>
+            </g>
+
+            <!-- Route Groups -->
+            <!-- 1. EU North -->
+            <g class="route-group" id="rg-eu_north" onclick="selectCorridor('eu_north')">
+              <path class="route-hit" d="M 420,196 Q 268,95 98,138"/>
+              <path class="route-path" id="rp-eu_north" d="M 420,196 Q 268,95 98,138" stroke="#ef4444"/>
+            </g>
+
+            <!-- 2. EU South + Mid-East / Central Asia -->
+            <g class="route-group selected" id="rg-eu_south" onclick="selectCorridor('eu_south')">
+              <path class="route-hit" d="M 414,236 Q 302,192 224,186 Q 158,176 98,144"/>
+              <path class="route-path" id="rp-eu_south" d="M 414,236 Q 302,192 224,186 Q 158,176 98,144" stroke="#ef4444"/>
+              <!-- Sub-branch via DXB/DOH -->
+              <path class="route-path" id="rp-eu_south_me" d="M 414,242 Q 318,256 238,242 Q 168,205 98,144" stroke="#ef4444" stroke-dasharray="5 4" opacity="0.75"/>
+            </g>
+
+            <!-- 3. US West Direct -->
+            <g class="route-group" id="rg-us_west" onclick="selectCorridor('us_west')">
+              <path class="route-hit" d="M 438,208 Q 618,166 800,198"/>
+              <path class="route-path" id="rp-us_west" d="M 438,208 Q 618,166 800,198" stroke="#10b981"/>
+            </g>
+
+            <!-- 4. US Mid/East via ANC -->
+            <g class="route-group" id="rg-us_east" onclick="selectCorridor('us_east')">
+              <path class="route-hit" d="M 438,208 Q 565,112 705,98 Q 815,126 926,174"/>
+              <path class="route-path" id="rp-us_east" d="M 438,208 Q 565,112 705,98 Q 815,126 926,174" stroke="#10b981"/>
+            </g>
+
+            <!-- 5. SEA & ANZ Southbound -->
+            <g class="route-group" id="rg-sea_anz" onclick="selectCorridor('sea_anz')">
+              <path class="route-hit" d="M 410,238 Q 388,285 382,322 Q 452,385 528,432"/>
+              <path class="route-path" id="rp-sea_anz" d="M 410,238 Q 388,285 382,322 Q 452,385 528,432" stroke="#f59e0b"/>
+            </g>
+
+            <!-- Animated Aircraft Layer -->
+            <g id="planesLayer"></g>
+
+            <!-- Airport Nodes (STRICTLY 3-LETTER IATA CODES ONLY, NO CHINESE BRACKETS) -->
+            <g id="airportNodes">
+              <!-- Europe -->
+              <g class="airport-node" onclick="selectCorridor('eu_south')">
+                <circle cx="70" cy="130" r="4" fill="#ef4444" stroke="#fff" stroke-width="1.3"/>
+                <text class="airport-label" x="64" y="122" text-anchor="end">LHR</text>
+              </g>
+              <g class="airport-node" onclick="selectCorridor('eu_north')">
+                <circle cx="86" cy="128" r="4" fill="#ef4444" stroke="#fff" stroke-width="1.3"/>
+                <text class="airport-label" x="88" y="119">AMS</text>
+              </g>
+              <g class="airport-node" onclick="selectCorridor('eu_north')">
+                <circle cx="89" cy="138" r="3.6" fill="#ef4444" stroke="#fff" stroke-width="1.2"/>
+                <text class="airport-label" x="62" y="147">LGG</text>
+              </g>
+              <g class="airport-node" onclick="selectCorridor('eu_south')">
+                <circle cx="98" cy="144" r="4.8" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>
+                <text class="airport-label" x="104" y="143">FRA</text>
+              </g>
+              <g class="airport-node" onclick="selectCorridor('eu_south')">
+                <circle cx="130" cy="154" r="3.8" fill="#ef4444" stroke="#fff" stroke-width="1.2"/>
+                <text class="airport-label" x="135" y="165">BUD</text>
+              </g>
+
+              <!-- Tech Stop / Mid-East / Central Asia -->
+              <g class="airport-node" onclick="selectCorridor('eu_south')">
+                <circle cx="302" cy="172" r="4" fill="#f59e0b" stroke="#fff" stroke-width="1.3"/>
+                <text class="airport-label" x="302" y="163" text-anchor="middle">ALA</text>
+              </g>
+              <g class="airport-node" onclick="selectCorridor('eu_south')">
+                <circle cx="276" cy="180" r="3.5" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>
+                <text class="airport-label" x="272" y="194" text-anchor="middle">TAS</text>
+              </g>
+              <g class="airport-node" onclick="selectCorridor('eu_south')">
+                <circle cx="222" cy="186" r="3.8" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>
+                <text class="airport-label" x="218" y="177" text-anchor="middle">GYD</text>
+              </g>
+              <g class="airport-node" onclick="selectCorridor('eu_south')">
+                <circle cx="238" cy="242" r="4.4" fill="#f59e0b" stroke="#fff" stroke-width="1.4"/>
+                <text class="airport-label" x="245" y="254">DXB / DWC</text>
+              </g>
+              <g class="airport-node" onclick="selectCorridor('eu_south')">
+                <circle cx="224" cy="240" r="3.6" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>
+                <text class="airport-label" x="217" y="253" text-anchor="end">DOH</text>
+              </g>
+
+              <!-- China Core Origin Hubs -->
+              <g class="airport-node">
+                <circle cx="420" cy="176" r="4.5" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>
+                <text class="airport-label" x="414" y="168" text-anchor="end">PEK</text>
+              </g>
+              <g class="airport-node">
+                <circle cx="412" cy="196" r="4.5" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>
+                <text class="airport-label" x="404" y="199" text-anchor="end">CGO</text>
+              </g>
+              <g class="airport-node">
+                <circle cx="438" cy="208" r="5.5" fill="#0284c7" stroke="#fff" stroke-width="1.8"/>
+                <text class="airport-label" x="446" y="212">PVG</text>
+              </g>
+              <g class="airport-node">
+                <circle cx="410" cy="236" r="5" fill="#0284c7" stroke="#fff" stroke-width="1.6"/>
+                <text class="airport-label" x="402" y="238" text-anchor="end">CAN</text>
+              </g>
+              <g class="airport-node">
+                <circle cx="416" cy="246" r="5" fill="#0284c7" stroke="#fff" stroke-width="1.6"/>
+                <text class="airport-label" x="424" y="254">SZX / HKG</text>
+              </g>
+
+              <!-- Japan -->
+              <g class="airport-node" onclick="selectCorridor('us_west')">
+                <circle cx="495" cy="192" r="3.8" fill="#10b981" stroke="#fff" stroke-width="1.2"/>
+                <text class="airport-label" x="503" y="196">NRT</text>
+              </g>
+
+              <!-- North America -->
+              <g class="airport-node" onclick="selectCorridor('us_east')">
+                <circle cx="705" cy="98" r="4.8" fill="#0ea5e9" stroke="#fff" stroke-width="1.5"/>
+                <text class="airport-label" x="705" y="88" text-anchor="middle">ANC</text>
+              </g>
+              <g class="airport-node" onclick="selectCorridor('us_west')">
+                <circle cx="788" cy="184" r="4.2" fill="#10b981" stroke="#fff" stroke-width="1.3"/>
+                <text class="airport-label" x="780" y="179" text-anchor="end">SFO</text>
+              </g>
+              <g class="airport-node" onclick="selectCorridor('us_west')">
+                <circle cx="800" cy="198" r="5" fill="#10b981" stroke="#fff" stroke-width="1.5"/>
+                <text class="airport-label" x="808" y="203">LAX</text>
+              </g>
+              <g class="airport-node" onclick="selectCorridor('us_east')">
+                <circle cx="890" cy="166" r="4.6" fill="#10b981" stroke="#fff" stroke-width="1.4"/>
+                <text class="airport-label" x="886" y="156" text-anchor="middle">ORD</text>
+              </g>
+              <g class="airport-node" onclick="selectCorridor('us_east')">
+                <circle cx="928" cy="174" r="4.8" fill="#10b981" stroke="#fff" stroke-width="1.5"/>
+                <text class="airport-label" x="935" y="178">JFK</text>
+              </g>
+
+              <!-- SEA & ANZ -->
+              <g class="airport-node" onclick="selectCorridor('sea_anz')">
+                <circle cx="372" cy="276" r="3.6" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>
+                <text class="airport-label" x="364" y="279" text-anchor="end">BKK</text>
+              </g>
+              <g class="airport-node" onclick="selectCorridor('sea_anz')">
+                <circle cx="390" cy="288" r="3.6" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>
+                <text class="airport-label" x="398" y="291">SGN</text>
+              </g>
+              <g class="airport-node" onclick="selectCorridor('sea_anz')">
+                <circle cx="382" cy="322" r="4.3" fill="#f59e0b" stroke="#fff" stroke-width="1.3"/>
+                <text class="airport-label" x="374" y="326" text-anchor="end">SIN</text>
+              </g>
+              <g class="airport-node" onclick="selectCorridor('sea_anz')">
+                <circle cx="528" cy="432" r="4.5" fill="#f59e0b" stroke="#fff" stroke-width="1.4"/>
+                <text class="airport-label" x="536" y="435">SYD</text>
+              </g>
+              <g class="airport-node" onclick="selectCorridor('sea_anz')">
+                <circle cx="506" cy="445" r="3.8" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>
+                <text class="airport-label" x="498" y="451" text-anchor="end">MEL</text>
+              </g>
+              <g class="airport-node" onclick="selectCorridor('sea_anz')">
+                <circle cx="598" cy="442" r="3.8" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>
+                <text class="airport-label" x="606" y="446">AKL</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Corridor Detail Panel -->
+      <aside class="corridor-detail" id="corridorDetail">
+        <div>
+          <div class="detail-header">
+            <span class="badge badge-bad" id="cdBadge">冬季强顶风重灾区</span>
+            <h3 class="detail-title" id="cdTitle">欧线南走廊（绕飞中亚 / 高加索 / 中东）</h3>
+            <div class="detail-airports mono" id="cdNodes">PVG / CAN / SZX / HKG → (ALA / GYD / DXB) → FRA / LHR / BUD</div>
+          </div>
+
+          <div class="detail-metrics" style="margin-top:12px;">
+            <div class="mini-stat">
+              <div class="mini-stat-label">当季去程风向效应</div>
+              <div class="mini-stat-val" id="cdOutEffect">强逆风 (+1.2~2 h)</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">可用 Payload 冲击</div>
+              <div class="mini-stat-val" id="cdPayloadEffect">重度挤压（B777F 示意 -8~15 t）</div>
+            </div>
+          </div>
+
+          <ul class="detail-list" id="cdBullets" style="margin-top:12px;">
+            <li><strong>绕飞 + 顶风叠加：</strong>避开俄领空走中亚/里海/中东本就拉长航程，冬季遇强西风急流南压，耗油大增直接挤占商业 payload。</li>
+            <li><strong>widebody belly 最受伤：</strong>客机优先保障旅客行李与备份油，冬季腹舱剩余载重骤减，高密重货与卡 CCO 进仓货极易 offload。</li>
+            <li><strong>Freighter 经停补油：</strong>满载 B777F / B747-400F 常在 ALA / TAS / GYD / DXB / DWC 安排技术经停，用地面补油换取 main-deck 满载。</li>
+          </ul>
+        </div>
+
+        <div class="return-trap-box" id="cdTrapBox">
+          <strong>💡 签派与运控细节：</strong>冬季欧线签派常“宁绕远不硬顶”——主动往急流核心轴南北两侧偏航，哪怕地面距离多飞几百公里，只要顶风弱，总空中时间与耗油反而更省。
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Module 2: Why Spring Wind Doesn't Reverse Aloft -->
+  <section class="section-card" id="sec-profile">
+    <div class="section-head">
+      <div class="section-title-group">
+        <h2 class="section-title">② 一图解惑：为什么“春夏地面改刮东南风，万米高空却不会反过来吹东风”？</h2>
+        <p class="section-sub">把大气切成上下两层看：驱动力完全不同！左侧剖面随顶部【季节按钮】同步变形。</p>
+      </div>
+      <span class="badge badge-info" id="profileSeasonTag">当前展示：❄️ 冬季大气垂直剖面</span>
+    </div>
+
+    <div class="profile-grid">
+      <div class="profile-svg-box">
+        <svg id="profileSvg" viewBox="0 0 680 330" width="100%" height="auto">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1e3a8a" stop-opacity="0.16"/>
+              <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.10"/>
+              <stop offset="100%" stop-color="#fef3c7" stop-opacity="0.18"/>
+            </linearGradient>
+          </defs>
+
+          <rect x="52" y="16" width="612" height="274" rx="10" fill="url(#skyGrad)" stroke="var(--border)"/>
+
+          <!-- Altitude Y-axis -->
+          <g fill="var(--muted)" font-size="11" font-family="ui-monospace, monospace" text-anchor="end">
+            <text x="46" y="55">12 km</text>
+            <text x="46" y="95">9 km</text>
+            <text x="46" y="168">5 km</text>
+            <text x="46" y="232">1.5 km</text>
+            <text x="46" y="285">0 km</text>
+          </g>
+
+          <!-- Layer Dividers -->
+          <line x1="52" y1="115" x2="664" y2="115" stroke="var(--primary)" stroke-dasharray="5 4" stroke-width="1.2"/>
+          <line x1="52" y1="222" x2="664" y2="222" stroke="var(--warn)" stroke-dasharray="4 4" stroke-width="1.2"/>
+
+          <!-- Layer 1: Upper Troposphere Jet Stream (9-12 km) -->
+          <text x="64" y="36" font-size="12" font-weight="800" fill="var(--primary)">【上层 9–12 km 巡航层】赤道热 vs 极地冷 + 地球自转 → 中纬度全年自西向东（西风带）</text>
+
+          <!-- Dynamic Jet Stream Tube -->
+          <g id="profJetGroup">
+            <rect id="profJetTube" x="75" y="54" width="560" height="44" rx="22" fill="#4f46e5" opacity="0.22"/>
+            <path id="profJetArrow1" d="M 95,76 L 595,76" stroke="#4f46e5" stroke-width="6" stroke-linecap="round"/>
+            <polygon id="profJetHead" points="612,76 590,65 590,87" fill="#4f46e5"/>
+            <text id="profJetLabel" x="350" y="71" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text)">冬季急流满档：120–200 kt 强西风（往北美顺风 / 往欧洲强顶风）</text>
+          </g>
+
+          <!-- Middle Layer: Weather Disturbance (2-8 km) -->
+          <text x="64" y="140" font-size="11.5" font-weight="700" fill="var(--text-sec)">【中层 2–8 km 爬升/下降层】季节性颠簸与对流天气</text>
+          <rect x="75" y="152" width="560" height="52" rx="8" fill="var(--card)" stroke="var(--border)" opacity="0.86"/>
+          <text id="profMidText" x="355" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-sec)">冬季：锋面云系偏弱，但高空急流下沿存在晴空颠簸（CAT）与机体结冰层</text>
+
+          <!-- Bottom Layer: Surface Monsoon (0-1.5 km) -->
+          <text x="64" y="238" font-size="12" font-weight="800" fill="var(--warn)">【底层 0–1.5 km 起降层】海陆冷热差驱动 → 近地面季风随冬夏反转！</text>
+
+          <!-- Land vs Ocean Blocks -->
+          <path d="M 53,290 L 53,268 L 365,268 L 395,290 Z" fill="#94a3b8" opacity="0.45"/>
+          <path d="M 395,290 L 365,274 L 663,274 L 663,290 Z" fill="#0ea5e9" opacity="0.32"/>
+          <text x="195" y="284" font-size="11" font-weight="700" fill="var(--text)">中国大陆机场跑道 (PEK / PVG / CAN / HKG)</text>
+          <text x="530" y="286" font-size="11" font-weight="700" fill="var(--primary)" text-anchor="middle">西太平洋 / 南海</text>
+
+          <!-- Dynamic Surface Monsoon Arrow -->
+          <g id="profSurfGroup">
+            <line id="profSurfLine" x1="210" y1="263" x2="470" y2="263" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+            <polygon id="profSurfHead" points="484,263 466,256 466,270" fill="#dc2626"/>
+            <text id="profSurfText" x="345" y="257" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">冬季大陆冷高压 → 吹偏北/西北季风（陆→海）</text>
+          </g>
+
+          <!-- Bottom Legend -->
+          <text x="358" y="314" text-anchor="middle" font-size="11.5" fill="var(--muted)">▲ 结论：地面风反转主要影响起降阶段（跑道方向、侧风、放行率），绝大部分巡航航段仍由上层西风带主导</text>
+        </svg>
+      </div>
+
+      <div class="qa-stack">
+        <div class="qa-card">
+          <div class="qa-q">❓ 1. 为什么高空风全年都自西向东吹，春天不倒过来？</div>
+          <p class="qa-a">万米高空的风主要由<strong>“赤道热、极地冷”</strong>的南北温差决定，这个温差全年都在（冬季最大、夏季最小），再加上地球自转的偏向作用，中纬度高空就<strong>常年吹西风</strong>。海陆冷热和青藏高原只会改变急流的<strong>位置和强弱</strong>（夏季还会在低纬热带造出一条偏东风），改不了中纬度的大方向。春天温差变小，西风只是<strong>“松了油门”</strong>，不会挂倒挡变东风。</p>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q">❓ 2. 那春天切换夏秋航季（3月底）后，货代最直观的体感是什么？</div>
+          <p class="qa-a"><strong>欧线松绑，但流控接棒：</strong>① 往欧洲顶风减轻，航司夏秋航季排班时间缩短，<code>widebody belly</code> 和直飞 <code>Freighter</code> 的冬季控载逐步解除；② 往北美顺风红利变小，但<strong>北美返程不再严重顶风晚点</strong>，航班准点周转恢复；③ 真正的麻烦转到了地面——<code>CAN</code> / <code>SZX</code> / <code>HKG</code> 春季大雾与前汛期雷雨流控开始频发。</p>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q">❓ 3. 有没有哪个季节真的会出现高空东风？</div>
+          <p class="qa-a">只有在<strong>盛夏（6–8月）的低纬度热带高空</strong>（如南海南部、印度洋至阿拉伯海南部）会出现一条“热带东风急流”。但中国飞欧洲、飞北美的主干大圆航线都在中高纬度（30°N–65°N），依然处于弱西风控制区。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Module 3: MTOW & Payload Simulator -->
+  <section class="section-card" id="sec-sim">
+    <div class="section-head">
+      <div class="section-title-group">
+        <h2 class="section-title">③ MTOW 天平算账模拟器：高空顶风是怎么把商业 Payload “吃掉”的？</h2>
+        <p class="section-sub">飞机最大起飞全重（MTOW）是硬天花板：<strong>空机重量 + 刚性客行李 + 航油 + 货物 Payload ≤ MTOW</strong>。拖动风速滑块观察油与货的零和博弈。</p>
+      </div>
+      <span class="badge badge-warn">物理机制示意模拟</span>
+    </div>
+
+    <div class="sim-layout">
+      <div class="sim-controls">
+        <div class="control-group">
+          <label class="control-label" for="simAircraft"><span>1. 选择执飞机型 / 舱位形态</span></label>
+          <select id="simAircraft" class="sim-select" onchange="updateSimulator()">
+            <option value="b777f">B777F（双发远程主力 Freighter · 示意 MTOW 347 t）</option>
+            <option value="b744f">B747-400F（四发大载量 Freighter · 示意 MTOW 396 t）</option>
+            <option value="belly">客机 widebody belly（示意 MTOW 298 t · 旅客行李优先）</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="simRoute"><span>2. 选择中国出港走廊方案</span></label>
+          <select id="simRoute" class="sim-select" onchange="onSimRouteChange()">
+            <option value="eu_south">欧线南走廊直飞：PVG / CAN → FRA / LHR（航程长 · 极敏感）</option>
+            <option value="eu_stop">欧线中亚/中东经停：CAN / HKG → ALA / DXB → FRA（补油保载）</option>
+            <option value="eu_north">欧线北走廊直飞：PVG / CGO → FRA / AMS（距离较短）</option>
+            <option value="us_west">美西跨太平洋直飞：PVG / HKG → LAX / SFO（冬季顺风）</option>
+          </select>
+        </div>
+
+        <div class="control-group slider-wrap">
+          <div class="control-label">
+            <span>3. 整段航路平均风分量（≠急流核心风速）</span>
+            <span class="mono" id="simWindReadout" style="font-weight:800;color:var(--bad);">-65 kt (顶风阻力)</span>
+          </div>
+          <input type="range" id="simWindSlider" min="-150" max="130" step="5" value="-65" oninput="updateSimulator()">
+          <div class="slider-ticks">
+            <span>-150 kt 极端顶风</span>
+            <span>0 kt 静风</span>
+            <span>+130 kt 强劲顺风</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">一键套用当前航线季节典型风况：</span>
+          <div class="preset-row">
+            <button class="preset-chip" onclick="applySimPreset('winter')">❄️ 冬季典型风</button>
+            <button class="preset-chip" onclick="applySimPreset('spring')">🌱 春季典型风</button>
+            <button class="preset-chip" onclick="applySimPreset('autumn')">🍂 秋季典型风</button>
+            <button class="preset-chip" onclick="applySimPreset('summer')">☀️ 夏季典型风</button>
+            <button class="preset-chip" onclick="applySimPreset('zero')">⚖️ 0 kt 静风基准</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-visual">
+        <div class="sim-kpi-row">
+          <div class="sim-stat-box">
+            <div class="sim-stat-title">预计空中航时</div>
+            <div class="sim-stat-num" id="simTimeVal">13.6 h (+1.7 h)</div>
+          </div>
+          <div class="sim-stat-box">
+            <div class="sim-stat-title">必需航油 (含备份油)</div>
+            <div class="sim-stat-num" id="simFuelVal" style="color:var(--warn);">114.2 t</div>
+          </div>
+          <div class="sim-stat-box">
+            <div class="sim-stat-title">预估可用货运 Payload</div>
+            <div class="sim-stat-num" id="simPayloadVal" style="color:var(--bad);">87.8 t</div>
+          </div>
+          <div class="sim-stat-box">
+            <div class="sim-stat-title">对比静风基准增减</div>
+            <div class="sim-stat-num" id="simDeltaVal" style="color:var(--bad);">-13.2 t</div>
+          </div>
+        </div>
+
+        <!-- Stacked Weight Bar -->
+        <div class="bar-block">
+          <div class="bar-header">
+            <span id="simBarTitle">B777F 起飞总重构成（硬上限 MTOW = 347 t）</span>
+            <span id="simCapNote" class="mono" style="color:var(--muted);">结构满载上限 102.0 t</span>
+          </div>
+          <div class="mtow-track">
+            <div class="seg-oew" id="segOew" style="width:41.8%;">空机 145t</div>
+            <div class="seg-pax" id="segPax" style="width:0%; display:none;">客+行李</div>
+            <div class="seg-fuel" id="segFuel" style="width:32.9%;">航油 114.2t</div>
+            <div class="seg-payload danger" id="segPayload" style="width:25.3%;">货 87.8t</div>
+          </div>
+        </div>
+
+        <!-- Direct vs Tech Stop Comparison -->
+        <div class="compare-bars">
+          <div style="font-size:12px; font-weight:800; color:var(--text);">📊 运控决策对比：直飞硬扛 vs 中途技术经停（Tech Stop）补油</div>
+          <div class="cmp-row">
+            <span id="cmpCurrentLbl">直飞硬扛可用货量</span>
+            <div class="cmp-track"><div class="cmp-fill" id="cmpCurrentBar" style="width:86%; background:#dc2626;"></div></div>
+            <strong class="mono" id="cmpCurrentTxt" style="text-align:right;">87.8 t</strong>
+          </div>
+          <div class="cmp-row">
+            <span id="cmpStopLbl">经 ALA / GYD / DXB 技术经停</span>
+            <div class="cmp-track"><div class="cmp-fill" id="cmpStopBar" style="width:99%; background:#059669;"></div></div>
+            <strong class="mono" id="cmpStopTxt" style="text-align:right; color:var(--good);">101.5 t</strong>
+          </div>
+        </div>
+
+        <div class="sim-alert bad" id="simAdviceBox">
+          <strong>⚠️ 重度顶风减载区：</strong>航油暴涨直接吃掉逾 12 t 商业载量！若执飞客机 <code>widebody belly</code>，腹舱舱位将大幅缩水，重板与临近 <code>cargo cut-off (CCO)</code> 散货极易拉货；若为包机或定班 <code>Freighter</code>，航司往往倾向增加 <code>ALA</code> / <code>DXB</code> 技术经停，牺牲约 1.5–2 h 过站时间以保住 <code>main-deck</code> 满载。
+        </div>
+
+        <p class="sim-footnote">注：以上重量与燃油增减为基于典型机型性能包线的原理示意模拟（非特定航司签派放行表），实际单班 payload 还受航司选型 MTOW、MZFW / 最大落地重量、备降场距离、跑道温度气压及当日高空风图约束。滑块是整段航路平均风分量，明显小于地图上标注的急流核心风速；经停方案只按最长单段计算，未计过站时间与起降费用。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Module 4: Seasonal Matrix & Freight Forwarder Checklist -->
+  <section class="section-card" id="sec-matrix">
+    <div class="section-head">
+      <div class="section-title-group">
+        <h2 class="section-title">④ 四季 × 全球走廊实战速查表 &amp; 出口订舱盯防清单</h2>
+        <p class="section-sub">当前选中季节所在行已自动高亮；切换顶部季节按钮可快速对照全年节奏。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:125px;">季节 / 航季</th>
+            <th style="width:175px;">高空西风急流特征</th>
+            <th>欧洲 / 中东走廊 (FRA / AMS / LHR / LGG / DXB)</th>
+            <th>北美走廊 (LAX / SFO / ORD / JFK / ANC)</th>
+            <th>东南亚 / 澳新走廊 &amp; 国内地面干扰</th>
+          </tr>
+        </thead>
+        <tbody id="seasonTableBody">
+          <tr data-row-season="winter" class="highlight-season">
+            <td><strong>❄️ 冬季 (12–2月)</strong><br><span class="badge badge-purple">W冬春航季</span></td>
+            <td><strong>全年最猛（核心 120–200 kt）</strong><br>急流轴南压至 30°N–35°N</td>
+            <td><strong style="color:var(--bad);">全年顶风最痛：</strong>航时拉长约 1–2 h，<code>widebody belly</code> 减载拉货高发；南线绕飞 <code>Freighter</code> 频繁经停 <code>ALA</code> / <code>TAS</code> / <code>GYD</code> / <code>DXB</code>；落地 <code>ETA</code> 推迟影响夜班拆板与 RFS 衔接。</td>
+            <td><strong style="color:var(--good);">去程顺风最快</strong>（省约 1–1.5 h、直飞 payload 余量宽裕）；<strong style="color:var(--bad);">但返程强顶风</strong>（慢约 1–2 h，来回差 2–3 h）叠加北美暴风雪，前序晚点常拖累国内出港 <code>ETD</code>。</td>
+            <td>南北向航线受高空西风冲击小；澳新端正值夏季高温；国内 <code>PEK</code> / <code>CGO</code> / <code>PVG</code> / <code>TAO</code> 寒潮侧风与除冰排队耗油突出。</td>
+          </tr>
+          <tr data-row-season="spring">
+            <td><strong>🌱 春季 (3–5月)</strong><br><span class="badge badge-info">3月底换 S航季</span></td>
+            <td><strong>逐步减弱 + 北移</strong><br>冷暖交替，风速阵性摆动大</td>
+            <td><strong style="color:var(--good);">控载压力明显缓解：</strong>换季后排班航时缩短，腹舱与直飞 <code>Freighter</code> 可用 payload 回升；但单日急流摆动仍会造成偶发轻度控载。</td>
+            <td>去程顺风红利缩水（比冬季慢 0.5–1 h）；<strong>好消息是返程逆风减轻</strong>，机队周转准点率明显修复。</td>
+            <td><strong>地面天气接棒成头号干扰：</strong><code>CAN</code> / <code>SZX</code> / <code>HKG</code> 回南天低云大雾与华南前汛期强雷雨流控；北方机场春季大风沙尘与强侧风。</td>
+          </tr>
+          <tr data-row-season="summer">
+            <td><strong>☀️ 夏季 (6–8月)</strong><br><span class="badge badge-warn">S夏秋航季</span></td>
+            <td><strong>全年最弱 (40–80 kt)</strong><br>北退至 42°N–50°N；低纬现热带偏东风</td>
+            <td><strong style="color:var(--good);">高空顶风全年最轻：</strong>空中油耗省；但需防中东（<code>DXB</code> / <code>DWC</code> / <code>DOH</code>）及内陆白天<strong>极端高温空气稀薄导致起飞性能减载</strong>。</td>
+            <td>去返程航时差缩至全年最小，东西双向运行平稳；太平洋台风外围环流偶发航路绕飞。</td>
+            <td>华东/华南/日韩进入<strong>台风与午后强对流雷暴高发季</strong>，航班备降、取消与绕飞备份油增加；澳新进入南半球冬季。</td>
+          </tr>
+          <tr data-row-season="autumn">
+            <td><strong>🍂 秋季 (9–11月)</strong><br><span class="badge badge-purple">10月底换 W航季</span></td>
+            <td><strong>重新加速 + 南压</strong><br>10月下旬起快速切入冬季模式</td>
+            <td><strong style="color:var(--bad);">旺季爆仓撞上顶风抬头：</strong>Q4 欧美电商与传统普货大旺季满舱，恰逢 10 月底切入 W 航季顶风减载，<strong>舱位供给收紧 + 需求井喷形成双重挤压</strong>。</td>
+            <td>去程顺风逐步增强，返程顶风再度拉长；感恩节/黑五补货高峰期需紧盯美线运力周转率。</td>
+            <td>国内秋高气爽、雷雨流控全年最少，地面放行效率高；11 月起北方机场开始进入初雪除冰准备期。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="action-grid">
+      <div class="action-card">
+        <span class="action-num">实操盯防 01</span>
+        <h4>欧线冬季别按夏季经验估舱位</h4>
+        <p>10 月底切入 W 航季后，重货与高密板订 <code>widebody belly</code> 前先向航司/GSA 确认冬季扣减后的实际可用 <code>payload</code>，避免卡点进仓遭遇拉货。</p>
+      </div>
+      <div class="action-card">
+        <span class="action-num">实操盯防 02</span>
+        <h4>核查欧线冬春 ETA 与二程 RFS 窗口</h4>
+        <p>冬季欧线排班 block time 普遍拉长 1–2 h，需核对目的站（如 <code>FRA</code> / <code>AMS</code> / <code>LGG</code>）落地 <code>ETA</code> 是否错过当地货站夜班拆板及次日欧洲 RFS 卡班截单。</p>
+      </div>
+      <div class="action-card">
+        <span class="action-num">实操盯防 03</span>
+        <h4>美线急货盯“前序返程机”动态</h4>
+        <p>中国飞北美虽顺风，但前序从 <code>ORD</code> / <code>JFK</code> / <code>LAX</code> 飞回中国的航班正顶强风且易遇美东暴风雪；发时效敏感货务必先查前序来机是否已准点起飞。</p>
+      </div>
+      <div class="action-card">
+        <span class="action-num">实操盯防 04</span>
+        <h4>中欧 BSA / 包机合同区分航路能力</h4>
+        <p>冬季同等 <code>B777F</code> / <code>B747-400F</code> 机型下，可直飞北线、绕飞南线与必须中亚/中东经停的航司，在稳态 <code>payload</code> 与准点率上差距显著，签 BSA 需计入冬季减载条款。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<p class="site-disclaimer">注：本看板中的航时、风速与载量数字为基于典型机型性能的原理示意，用于理解规律；实际单班航路、payload 与经停安排以航司当日签派及书面确认为准。</p>
+<footer class="site-bottom-footer">
+  <div class="site-bottom-inner">
+    <span>© 2026 冯瑞智</span>
+    <div class="site-bottom-links">
+      <a href="notes.html">全部笔记</a>
+      <a href="wechat.html">微信与公众号</a>
+      <a href="https://www.linkedin.com/in/%E7%91%9E%E6%99%BA-%E5%86%AF-088648386/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ==================== STATE & DATA ====================
+  let currentSeason = 'winter';
+  let currentDirection = 'outbound'; // 'outbound' | 'inbound'
+  let currentCorridor = 'eu_south';
+
+  const SEASON_DATA = {
+    winter: {
+      name: '❄️ 冬季 (12–2月)',
+      jetBadge: 'W航季峰值',
+      jetVal: '核心 120–200 kt · 南压 30–35°N',
+      jetDesc: '南北温差最大，急流核心南压至 30–35°N（日本至北太平洋上空最强）。注意：核心风速≠航路平均风分量，整段航路平均通常约 40–100 kt。',
+      westBadge: '强顶风高危',
+      westVal: '航时 +1~2 h（相对静风）· 减载敏感',
+      westDesc: '顶风耗油剧增硬挤 payload，widebody belly 易拉货，直飞 Freighter 常需中亚/中东经停补油。',
+      eastBadge: '去程强顺风',
+      eastVal: '去程快约 1–1.5 h · 返程慢约 1–2 h',
+      eastDesc: '中国出港借急流节油提速，来回航时差可达 2–3 h；北美返程顶风严重，前序飞机晚点易连锁推迟国内 ETD。',
+      groundBadge: '寒潮与除冰',
+      groundVal: '偏北季风 + 北方除冰耗油',
+      groundDesc: 'PEK / CGO / TAO 等北方枢纽遇冰雪排队除冰（PVG 偶发）；地面耗油叠加空中顶风，放大欧线控载压力。',
+      jetBanner: '西风急流 自西→东 · 核心 120–200 kt (南压强劲)',
+      jetBaseY: 200,
+      jetAmp: 14,
+      jetSpread: 34,
+      jetSpeed: 1.2,
+      jetParticleCount: 165,
+      jetColorLight: 'rgba(79, 70, 229, 0.55)',
+      jetColorDark: 'rgba(129, 140, 248, 0.68)',
+      showTropicalEast: false,
+      profTag: '当前展示：❄️ 冬季大气垂直剖面',
+      profTubeY: 52,
+      profTubeH: 46,
+      profStrokeW: 7,
+      profJetLabel: '冬季急流满档：120–200 kt 强西风（往北美大顺风 / 往欧洲强顶风）',
+      profMidText: '冬季：高空急流轴心强风切变，易伴随晴空颠簸（CAT）；北方机场地面结冰需除冰',
+      profSurfDir: 'land2sea',
+      profSurfColor: '#dc2626',
+      profSurfText: '冬季大陆冷高压 → 近地面吹偏北/西北季风（陆→海）'
+    },
+    spring: {
+      name: '🌱 春季 (3–5月)',
+      jetBadge: '换季过渡期',
+      jetVal: '70–130 kt · 北移摆动',
+      jetDesc: '北半球升温使温差缩小，高空依然吹西风（绝不反向），但风力减弱且南北波浪摆动大。',
+      westBadge: '顶风缓解',
+      westVal: '航时 +0.5~1.3 h · 载量回升',
+      westDesc: '3月底切入夏秋航季后排班缩短，widebody belly 与直飞 Freighter 控载压力显著缓解。',
+      eastBadge: '顺风温和',
+      eastVal: '去程快 0.5~1 h · 返程修复',
+      eastDesc: '去程比冬天略慢半小时至一小时；但北美返程顶风减轻，来机晚点拖累大幅减少。',
+      groundBadge: '雷雨与大雾',
+      groundVal: '华南大雾前汛期 + 北方阵风',
+      groundDesc: 'CAN / SZX / HKG 低云回南天与雷雨流控频发；北方春季大风与强侧风干扰起降。',
+      jetBanner: '西风急流 自西→东 · 核心 70–130 kt (减弱摆动)',
+      jetBaseY: 180,
+      jetAmp: 26,
+      jetSpread: 28,
+      jetSpeed: 0.8,
+      jetParticleCount: 115,
+      jetColorLight: 'rgba(14, 116, 144, 0.48)',
+      jetColorDark: 'rgba(56, 189, 248, 0.58)',
+      showTropicalEast: false,
+      profTag: '当前展示：🌱 春季大气垂直剖面（地面风转南，高空仍是西风！）',
+      profTubeY: 46,
+      profTubeH: 32,
+      profStrokeW: 4.5,
+      profJetLabel: '春季急流降档：70–130 kt 西风（方向不变！仅风力减弱、南北摆动）',
+      profMidText: '春季：冷暖气团剧烈交汇，航路颠簸与华南强对流雷暴云团明显增多',
+      profSurfDir: 'sea2land',
+      profSurfColor: '#059669',
+      profSurfText: '春季海洋暖湿气流抬头 → 近地面转吹偏南/东南风（海→陆，但改不了高空西风！）'
+    },
+    summer: {
+      name: '☀️ 夏季 (6–8月)',
+      jetBadge: 'S航季最弱',
+      jetVal: '40–80 kt · 北退 45°N+',
+      jetDesc: '中纬度西风退至高纬且风力最温和；仅南海至印度洋低纬高空出现热带偏东风。',
+      westBadge: '顶风最轻',
+      westVal: '高空阻力最小 · 防地面高温',
+      westDesc: '欧线高空顶风耗油全年最低；但中东 DXB / DOH 等站白天酷热空气稀薄，易触发高温限重。',
+      eastBadge: '双向均衡',
+      eastVal: '去返程航时差缩至最小',
+      eastDesc: '跨太平洋顺逆风差距温和，东西双向时刻稳定；主要留意西太平洋台风外围绕飞。',
+      groundBadge: '台风与高温',
+      groundVal: '台风强雷暴 + 高温性能限载',
+      groundDesc: '华南/华东台风与午后雷雨导致流控和额外绕飞备份油；地面高温考验满载货机起飞推力。',
+      jetBanner: '弱西风带 自西→东 · 核心 40–80 kt (北退至高纬)',
+      jetBaseY: 145,
+      jetAmp: 10,
+      jetSpread: 20,
+      jetSpeed: 0.45,
+      jetParticleCount: 75,
+      jetColorLight: 'rgba(59, 130, 246, 0.36)',
+      jetColorDark: 'rgba(96, 165, 250, 0.44)',
+      showTropicalEast: true,
+      profTag: '当前展示：☀️ 夏季大气垂直剖面',
+      profTubeY: 40,
+      profTubeH: 22,
+      profStrokeW: 3,
+      profJetLabel: '夏季西风最温和：40–80 kt 偏北弱西风（欧美主干线顺逆风差最小）',
+      profMidText: '夏季：强盛积雨云（CB）与台风环流直冲万米高空，航班需带足绕飞备份油',
+      profSurfDir: 'sea2land',
+      profSurfColor: '#0284c7',
+      profSurfText: '夏季盛行东南/西南季风（海→陆，高温高湿，内陆/中东高温影响起飞性能）'
+    },
+    autumn: {
+      name: '🍂 秋季 (9–11月)',
+      jetBadge: '旺季叠加换季',
+      jetVal: '80–150 kt · 重新南压加速',
+      jetDesc: '10月下旬起西风急流迅速增强南压，恰逢欧美 Q4 空运旺季满舱，运力收紧效应放大。',
+      westBadge: '旺季+控载双挤',
+      westVal: '10月底换 W航季 · 减载抬头',
+      westDesc: '传统爆仓季撞上欧线顶风增强，可用 payload 下滑与黑五/圣诞出货洪峰正面碰撞。',
+      eastBadge: '顺风回升',
+      eastVal: '去程提速 · 盯返程准点率',
+      eastDesc: '跨太平洋顺风逐月走强，但返程逆风同步加大，旺季包机与加频班次需盯紧过站周转。',
+      groundBadge: '全年最顺畅',
+      groundVal: '雷雨消退 · 11月北方备除冰',
+      groundDesc: '9–10月国内主要口岸天气晴好、流控少；11月起北方枢纽进入初雪寒潮模式。',
+      jetBanner: '西风急流 自西→东 · 核心 80–150 kt (重新增强南压)',
+      jetBaseY: 188,
+      jetAmp: 16,
+      jetSpread: 30,
+      jetSpeed: 0.95,
+      jetParticleCount: 135,
+      jetColorLight: 'rgba(99, 102, 241, 0.5)',
+      jetColorDark: 'rgba(129, 140, 248, 0.6)',
+      showTropicalEast: false,
+      profTag: '当前展示：🍂 秋季大气垂直剖面',
+      profTubeY: 48,
+      profTubeH: 36,
+      profStrokeW: 5.5,
+      profJetLabel: '秋季急流重踩油门：80–150 kt 西风加速南压（Q4 旺季需防欧线换季减载）',
+      profMidText: '秋季：对流雷雨大幅减少，中空运行平稳，高空风速自 10 月下旬起陡增',
+      profSurfDir: 'land2sea',
+      profSurfColor: '#d97706',
+      profSurfText: '秋季夏季风撤退、冷空气南下 → 逐步转回偏北季风（陆→海）'
+    }
+  };
+
+  const CORRIDOR_DATA = {
+    eu_south: {
+      title: '欧线南走廊（绕飞中亚 / 高加索 / 中东）',
+      nodes: 'PVG / CAN / SZX / HKG → (ALA / TAS / GYD / DXB) → FRA / LHR / BUD',
+      type: 'westbound',
+      seasonal: {
+        winter: {
+          badge: ['冬季强顶风重灾区', 'badge-bad'],
+          out: '强逆风 (+1.2~2 h)',
+          inb: '强顺风 (-0.8~1.5 h)',
+          payload: '重度挤压（B777F 示意 -8~15 t）',
+          bullets: [
+            '<strong>绕飞 + 顶风双重夹击：</strong>南走廊（中亚—里海/高加索—土耳其，或经中东）比大圆航线更长；华南始发天然偏南，欧美日等不能飞越俄领空的航司也只能走这里。冬季副热带急流南压到这一纬度带，耗油激增硬挤商业 payload。',
+            '<strong>widebody belly 最易拉货：</strong>客机优先保旅客行李与长航时备份油，冬季腹舱剩余吨位大幅缩水，重板与晚交货 offload 风险最高。',
+            '<strong>Freighter 技术经停增多：</strong>满载 B777F / B747-400F 可能经 ALA / TAS / GYD 或 DXB / DWC 补油（具体经停点因航司、航权与机型而异），牺牲过站时间保 main-deck 满载。'
+          ],
+          trap: '💡 签派策略：冬季欧线常“宁绕远不硬顶”——主动避开急流最强风轴南北偏航，地面里程虽远，但空中总耗时与耗油更低。'
+        },
+        spring: {
+          badge: ['春季控载逐步缓解', 'badge-warn'],
+          out: '中等逆风 (+0.6~1.3 h)',
+          inb: '温和顺风 (-0.6~1.2 h)',
+          payload: '中轻度影响 (-3~7 t)',
+          bullets: [
+            '<strong>换季松绑窗口：</strong>3月底切换夏秋航季后西风减弱，航司排班 block time 回调，widebody belly 可售吨位明显恢复。',
+            '<strong>阵性急流波动：</strong>春季冷暖交替快，高空风带南北摆动，偶遇强风日仍会出现单班临时控载。',
+            '<strong>关注出港流控：</strong>CAN / SZX / HKG 春季大雾与雷雨易引发起飞等待额外耗油。'
+          ],
+          trap: '💡 订舱提示：春季欧线整体舱位比冬季宽松，但大促补货周仍需留意单日签派高空风图带来的临时限重。'
+        },
+        summer: {
+          badge: ['高空顶风全年最轻', 'badge-good'],
+          out: '弱逆风 (+0.2~0.7 h)',
+          inb: '弱顺风 (-0.3~0.7 h)',
+          payload: '高空风影响极小 (防地面高温)',
+          bullets: [
+            '<strong>空中阻力最小：</strong>西风急流北退且风速降至全年低点，南走廊直飞油耗显著低于冬季。',
+            '<strong>转换盯防重点——地面高温：</strong>若经停 DXB / DWC / DOH 或中亚内陆，盛夏白天气温超 42°C 空气稀薄，可能触发跑道起飞性能限重。',
+            '<strong>雷暴绕飞油：</strong>华南与南亚季风对流旺盛，需预留航路绕飞油量。'
+          ],
+          trap: '💡 运控细节：夏季中东经停货机常倾向排在夜间或清晨起降，以避开正午极端高温对起飞 payload 的限制。'
+        },
+        autumn: {
+          badge: ['Q4旺季撞上换季减载', 'badge-bad'],
+          out: '逆风走强 (+1.0~2.0 h)',
+          inb: '顺风增强 (-0.8~1.6 h)',
+          payload: '旺季满舱 + 减载双挤压',
+          bullets: [
+            '<strong>全年最紧平衡点：</strong>10月底切入 W 冬春航季，高空西风陡增导致单班可用 payload 下调，恰逢黑五/圣诞出货高峰。',
+            '<strong>运价弹性放大：</strong>供给端因顶风隐性缩舱（幅度因航司、机型、航路而异），需求端集中出货，最易推高欧线即期运价与超重板溢价。',
+            '<strong>时刻切换核查：</strong>留意 W 航季时刻表更新后欧洲目的站 ETA 推后对清关提货的影响。'
+          ],
+          trap: '💡 实操预警：每年 10 月下旬至 11 月是欧线从“夏秋满载”切入“冬季控载”的断层期，包板与固定舱位需提前锁仓。'
+        }
+      }
+    },
+    eu_north: {
+      title: '欧线北走廊（飞越俄领空的高纬直飞）',
+      nodes: 'PVG / PEK / CGO / CAN → FRA / AMS / LGG / BUD',
+      type: 'westbound',
+      seasonal: {
+        winter: {
+          badge: ['冬季航权优势放大', 'badge-warn'],
+          out: '中高纬逆风 (+0.8~1.6 h)',
+          inb: '顺风提速 (-0.8~1.5 h)',
+          payload: '轻中度挤压 (-3~7 t)',
+          bullets: [
+            '<strong>大圆捷径红利（仅限可飞越俄领空的航司，如中国航司）：</strong>通常比南走廊短数百至约 1,500 km（视始发地与绕飞方式而定），且高纬度可部分避开 30°N–35°N 最猛的副热带急流轴。',
+            '<strong>航司竞争力分化：</strong>冬季顶风越强，可飞北走廊航司对绕飞航司的航时优势、油耗优势与直飞 payload 优势就拉得越大。',
+            '<strong>北方口岸除冰：</strong>PEK / CGO / PVG 出港若遇降雪除冰等待，仍需留意地面耗油及极寒备降场气象标准。'
+          ],
+          trap: '💡 商业对比：冬季评估中欧直飞 Freighter 或 widebody belly 时，飞北线航司的稳态载量与 ETA 准点率通常明显优于绕飞航司。'
+        },
+        spring: {
+          badge: ['运行高效稳定', 'badge-good'],
+          out: '温和逆风 (+0.4~1.0 h)',
+          inb: '温和顺风 (-0.5~1.0 h)',
+          payload: '接近结构满载',
+          bullets: [
+            '<strong>高纬西风缓和：</strong>北线直飞 B777F / B747-400F 基本可吃满结构 payload，无需中途技术经停。',
+            '<strong>时刻表切换：</strong>3月底夏秋换季后空中排班缩短，欧洲早间落地衔接全欧 RFS 分拨顺畅。',
+            '<strong>留意出港阵风：</strong>春季华北与中原口岸地面大风侧风偶发短暂流控。'
+          ],
+          trap: '💡 订舱提示：春季北线直飞运力释放充分，适合重货、精密设备与整板拼装稳定出运。'
+        },
+        summer: {
+          badge: ['全年最佳载量期', 'badge-good'],
+          out: '微弱逆风 (+0.2~0.5 h)',
+          inb: '微弱顺风 (-0.2~0.5 h)',
+          payload: '满载宽裕',
+          bullets: [
+            '<strong>西风最弱：</strong>45°N–60°N 夏季风速温和，直飞燃油消耗处于全年最低位。',
+            '<strong>主要干扰在华东/华南雷雨：</strong>空中航路极其顺畅，延误主要来自国内始发站午后强雷雨或台风流控。',
+            '<strong>高昼长运行：</strong>欧洲目的站夏季白昼长、地面操作窗口宽裕。'
+          ],
+          trap: '💡 运控细节：夏季北线几乎无高空风减载困扰，只需关注国内超过 35°C 高温时段重型货机的跑道起飞限重。'
+        },
+        autumn: {
+          badge: ['旺季黄金直飞通道', 'badge-info'],
+          out: '逆风渐强 (+0.6~1.3 h)',
+          inb: '顺风渐强 (-0.6~1.2 h)',
+          payload: '小幅收紧 (-2~5 t)',
+          bullets: [
+            '<strong>Q4 抗风韧性强：</strong>10月底入冬后虽然西风增强，但凭借更短航程，北线直飞货机比南线更能守住有效 payload。',
+            '<strong>电商与普货争抢：</strong>旺季重泡搭配需求旺盛，北线直飞舱位溢价与锁舱率高。',
+            '<strong>西伯利亚备降场入冬：</strong>11月起沿途高纬备降场转入极寒冰雪运行标准。'
+          ],
+          trap: '💡 实操建议：Q4 旺季急货与整板优选北线直飞运力，受冬季顶风导致的临时拉货概率更低。'
+        }
+      }
+    },
+    us_west: {
+      title: '美西跨太平洋直飞走廊（PACOTS 借风带）',
+      nodes: 'PVG / CAN / SZX / HKG / NRT → LAX / SFO',
+      type: 'eastbound',
+      seasonal: {
+        winter: {
+          badge: ['去程强顺风 · 盯返程晚点', 'badge-good'],
+          out: '强顺风提速 (-1.0~1.5 h)',
+          inb: '返程强顶风 (+1.0~2.0 h)',
+          payload: '去程余量宽裕（多可跑满结构载量）',
+          bullets: [
+            '<strong>中国出港顺风推着飞：</strong>签派利用北太平洋每日动态航迹（PACOTS）主动贴近西风急流核心，中国直飞 LAX / SFO 又快又省油。',
+            '<strong>去程 payload 红利：</strong>顺风缩短空中时间、减少必需航油，直飞 B777F 与 widebody belly 更容易吃满出港载量。',
+            '<strong>⚠️ 最大隐形坑在返程：</strong>LAX / SFO 飞回中国要硬顶强急流（或向北绕白令海躲风），返程常晚点甚至减载，直接拖累国内次班出港 ETD！'
+          ],
+          trap: '⚠️ 货代必看：冬季美线出港别只看顺风高兴——前序从北美飞回来的飞机常因强逆风晚点，定急货务必盯前序来机 ETA！'
+        },
+        spring: {
+          badge: ['去返程趋于平衡', 'badge-info'],
+          out: '中等顺风 (-0.5~1.2 h)',
+          inb: '返程逆风减轻 (+0.8~1.6 h)',
+          payload: '去程稳定满载',
+          bullets: [
+            '<strong>去程略慢半步：</strong>随着太平洋急流减弱，中国直飞美西比冬天慢约 30–60 分钟，属正常季节回归。',
+            '<strong>回程周转修复：</strong>美西返程顶风减轻，前序飞机准点率明显好转，国内口岸排班稳定性提升。',
+            '<strong>留意太平洋晴空颠簸：</strong>春季北太平洋锋面气旋活跃，航路颠簸偏多。'
+          ],
+          trap: '💡 实操提示：春季美西直飞运力周转比冬季更稳，主要留意华南口岸春季雷雨对出港准点率的影响。'
+        },
+        summer: {
+          badge: ['双向航时最接近', 'badge-info'],
+          out: '温和顺风 (-0.3~0.7 h)',
+          inb: '温和逆风 (+0.4~0.9 h)',
+          payload: '高空风影响小 · 防台风',
+          bullets: [
+            '<strong>急流北退变弱：</strong>跨太平洋顺风助推力降至全年最小，去程直飞耗油比冬季略增，但整体仍在舒适区间。',
+            '<strong>西太平洋台风季：</strong>PVG / CAN / HKG / NRT 离场及西太洋面易受台风路径切割，偶发大范围改航与时刻顺延。',
+            '<strong>返程最轻松：</strong>夏季北美飞回中国几乎无强急流阻拦。'
+          ],
+          trap: '💡 运控细节：7–9 月美线最大变量从高空风切换为西太平洋台风，台风登陆前后 48 小时需严防积压。'
+        },
+        autumn: {
+          badge: ['顺风走强 · 旺季抢运', 'badge-good'],
+          out: '顺风增强 (-0.8~1.6 h)',
+          inb: '返程逆风加大 (+1.2~2.2 h)',
+          payload: '去程载量友好',
+          bullets: [
+            '<strong>顺风助攻电商旺季：</strong>10–11 月跨太平洋急流重新增强，正好帮中国出港满载货机节油增载。',
+            '<strong>返程延误苗头重现：</strong>11 月起返程顶风拉长，叠加感恩节前加密包机，LAX 货站拥堵与前序晚点开始抬头。',
+            '<strong>换季时刻核对：</strong>10月底 W 航季切换会同步微调美西起降时刻。'
+          ],
+          trap: '💡 实操建议：Q4 美西线出港飞行性能极佳，瓶颈主要在 LAX / SFO 地面货站拆板效率与回程飞机周转。'
+        }
+      }
+    },
+    us_east: {
+      title: '美中 / 美东经停走廊（经 ANC 技术/拆板枢纽）',
+      nodes: 'PVG / CGO / CAN / SZX / HKG → ANC → ORD / JFK',
+      type: 'eastbound',
+      seasonal: {
+        winter: {
+          badge: ['去程借急流 · 防北美风雪', 'badge-good'],
+          out: '太平洋段强顺风 (-0.8~1.5 h)',
+          inb: '返程偏北绕急流 (+1.0~2.0 h)',
+          payload: '经 ANC 补油实现满载出港',
+          bullets: [
+            '<strong>为什么冬季顺风还要经停 ANC？</strong>中国至 ORD / JFK 航程超 11,000–13,000 km，Freighter 经 ANC 补油把长航段切成两截，才能把燃油重量转化为最大化商业 payload。',
+            '<strong>去程跨太段顺风省油：</strong>中国飞 ANC 及 ANC 飞 ORD / JFK 总体顺西风分量，飞行效率高。',
+            '<strong>⚠️ 冬季两大干扰：</strong>① ANC / ORD / JFK 冬季暴风雪、冻雨与除冰导致地面延误；② 返程顶风严重，常需走更高纬度躲避太平洋强急流核。'
+          ],
+          trap: '⚠️ 重点盯防：冬季发 ORD / JFK 货机，除了看返程顶风晚点，更要紧盯北美寒潮暴风雪（Blizzard）引发的机场关停与货站积压。'
+        },
+        spring: {
+          badge: ['冰雪消退 · 周转回稳', 'badge-info'],
+          out: '顺风温和 (-0.5~1.1 h)',
+          inb: '返程逆风缓和 (+0.9~1.6 h)',
+          payload: 'ANC 经停段稳定满载',
+          bullets: [
+            '<strong>北美除冰季收尾：</strong>4月起 ANC / ORD / JFK 暴风雪干扰大幅减少，过站加油与机组交接准点率提升。',
+            '<strong>北美春季强对流：</strong>美中西（ORD 等）春季龙卷风与飑线雷暴开始活跃，偶发终端区流控。',
+            '<strong>主舱载量稳定：</strong>两段式飞行对单日风速波动容忍度高，main-deck 吨位稳健。'
+          ],
+          trap: '💡 实操提示：经 ANC 运作的 B777F / B747-400F 全年 payload 稳定性远高于极限超远程直飞客机腹舱。'
+        },
+        summer: {
+          badge: ['高纬顺畅 · 防雷暴台风', 'badge-info'],
+          out: '弱顺风 (-0.3~0.7 h)',
+          inb: '弱逆风 (+0.4~0.9 h)',
+          payload: '全年稳健',
+          bullets: [
+            '<strong>北太平洋风平浪缓：</strong>高纬航路夏季天气温和，去返程时间高度可预期。',
+            '<strong>两端夏季雷暴：</strong>中国出港端防台风，ORD / JFK 端防北美夏季午后强雷雨导致的地面停止放行（Ground Stop）。',
+            '<strong>极昼高纬运行：</strong>ANC 夏季白昼极长，能见度与过站保障条件全年最优。'
+          ],
+          trap: '💡 运控细节：夏季 JFK / ORD 下午雷暴多，清晨或夜间抵达的货机航班准点拆板更有保障。'
+        },
+        autumn: {
+          badge: ['旺季主力重装走廊', 'badge-good'],
+          out: '顺风走强 (-0.7~1.4 h)',
+          inb: '返程逆风转强 (+1.1~2.0 h)',
+          payload: '满负荷高周转',
+          bullets: [
+            '<strong>Q4 电商包机生命线：</strong>freighter charter 与定班货机密集经 ANC 直扑 ORD / JFK，去程顺风助力单班吃满吨位。',
+            '<strong>11月起北美入冬：</strong>ANC 与 ORD 开始出现初雪除冰，需在黑五峰值前留出地面转运缓冲。',
+            '<strong>返程空箱/回程货配载：</strong>返程逆风增强后，西行回程段油耗上升。'
+          ],
+          trap: '💡 实操建议：11 月下旬感恩节前后 ORD / JFK 卡车提货与货站拥堵叠加冬季天气，建议提前规划二程卡派。'
+        }
+      }
+    },
+    sea_anz: {
+      title: '东南亚 & 澳新南北走廊（跨赤道航线）',
+      nodes: 'PVG / CAN / SZX / HKG → SIN / BKK / SGN → SYD / MEL / AKL',
+      type: 'southbound',
+      seasonal: {
+        winter: {
+          badge: ['侧风为主 · 南半球正值盛夏', 'badge-info'],
+          out: '高空侧风为主 (航时波动 ±0.3 h)',
+          inb: '波动极小 (±0.3 h)',
+          payload: '载量稳健 (无西风急流硬顶)',
+          bullets: [
+            '<strong>南北走向避开正顶风：</strong>航线近乎垂直穿过纬线，不与自西向东的急流正面硬刚，因此冬季几乎无高空风减载困扰。',
+            '<strong>南北半球季节相反：</strong>中国是寒冬，SYD / MEL / AKL 正值南半球盛夏！澳新返程白天若遇酷暑高温，反而需留意当地起飞限重。',
+            '<strong>赤道热带辐合带（ITCZ）：</strong>飞越赤道附近常有热带雷暴云团，需微幅绕飞。'
+          ],
+          trap: '💡 反直觉知识点：12–2 月飞澳新，去程不怕高空风，反而是南半球盛夏生鲜返程（车厘子/海鲜季）遇当地高温更考验起飞性能！'
+        },
+        spring: {
+          badge: ['平稳过渡 · 盯华南雷雨', 'badge-info'],
+          out: '航时极稳 (±0.2 h)',
+          inb: '航时极稳 (±0.2 h)',
+          payload: '满载稳定',
+          bullets: [
+            '<strong>高空风干扰极微：</strong>南北向走廊全年空中时间都很规律。',
+            '<strong>出港端前汛期干扰：</strong>CAN / SZX / HKG 作为东南亚与澳新核心门户，春季大雾与雷雨流控是主要晚点源。',
+            '<strong>澳新转入秋季：</strong>南半球气温回落，当地起降性能恢复理想状态。'
+          ],
+          trap: '💡 订舱提示：东南亚短途（SGN / BKK / SIN）航程仅 2–4 小时，延误几乎 90% 取决于两端机场天气流控而非高空风。'
+        },
+        summer: {
+          badge: ['防台风与南海强对流', 'badge-warn'],
+          out: '低纬偏东侧风 / 绕飞 (+0.2~0.5 h)',
+          inb: '波动较小 (±0.3 h)',
+          payload: '需预留台风雷雨备份油',
+          bullets: [
+            '<strong>南海与西太台风通道：</strong>6–9月台风进入南海或华南沿海时，飞往 SGN / BKK / SIN / SYD 航线需大幅绕行或短期停航。',
+            '<strong>夏季热带偏东风：</strong>南海至东南亚上空出现热带东风带，对南北向航线主要表现为侧风分量。',
+            '<strong>澳新进入冬季：</strong>南半球中纬度西风带在 6–8 月增强（影响 SYD — AKL 跨塔斯曼海横向段）。'
+          ],
+          trap: '💡 运控细节：北半球盛夏正是南半球冬季——如果货从 SYD 横向转飞 AKL，6–8 月反而是顺着南半球冬季强西风飞！'
+        },
+        autumn: {
+          badge: ['南北双向舒适期', 'badge-good'],
+          out: '航时稳定 (±0.2 h)',
+          inb: '航时稳定 (±0.2 h)',
+          payload: '全年最优之一',
+          bullets: [
+            '<strong>9–10月秋台风尾声：</strong>留意偶发南海秋台风，其余时段华南出港能见度与放行率俱佳。',
+            '<strong>东南亚制造业与澳新备货季：</strong>SGN / BKK 电子服装原材料及澳新圣诞备货旺季，舱位利用率走高。',
+            '<strong>无换季顶风断层：</strong>不像欧线在 10 月底面临减载冲击，南北线运力供给平稳。'
+          ],
+          trap: '💡 实操建议：Q4 东南亚及澳新线舱位紧张主要源于电商与节日货量增长，而非气象减载。'
+        }
+      }
+    }
+  };
+
+  // ==================== SIMULATOR MODELS ====================
+  const AIRCRAFT_MODELS = {
+    b777f: {
+      name: 'B777F',
+      mtow: 347.0,
+      oew: 145.0,
+      paxWeight: 0,
+      maxStructPayload: 102.0,
+      burnPerHour: 7.45,
+      reserveFuel: 12.5
+    },
+    b744f: {
+      name: 'B747-400F',
+      mtow: 396.0,
+      oew: 165.0,
+      paxWeight: 0,
+      maxStructPayload: 112.0,
+      burnPerHour: 10.4,
+      reserveFuel: 16.5
+    },
+    belly: {
+      name: '客机 widebody belly',
+      mtow: 298.0,
+      oew: 138.0,
+      paxWeight: 31.0, // 约300名旅客+行李刚性优先
+      maxStructPayload: 28.0, // 扣除旅客行李后腹舱理论可售上限
+      burnPerHour: 6.8,
+      reserveFuel: 11.5
+    }
+  };
+
+  // 示意距离（nm）：直飞全程 vs 经停后最长单段；预设风为整段航路平均风分量（非急流核心风速）
+  const SIM_ROUTES = {
+    eu_south: { directNm: 5550, stopNm: 3350, isStop: false, tasKt: 485, stopLabel: '经 ALA / GYD / DXB 技术经停', presets: { winter: -65, spring: -35, summer: -15, autumn: -50 } },
+    eu_stop:  { directNm: 5550, stopNm: 3350, isStop: true,  tasKt: 485, stopLabel: '经 ALA / GYD / DXB 技术经停', presets: { winter: -65, spring: -35, summer: -15, autumn: -50 } },
+    eu_north: { directNm: 4750, stopNm: 2900, isStop: false, tasKt: 485, stopLabel: '经中亚技术经停', presets: { winter: -50, spring: -25, summer: -10, autumn: -40 } },
+    us_west:  { directNm: 5600, stopNm: 3650, isStop: false, tasKt: 490, stopLabel: '经 ANC 技术经停', presets: { winter: 90, spring: 50, summer: 20, autumn: 70 } }
+  };
+
+  // ==================== SEASON & UI UPDATES ====================
+  function setSeason(season) {
+    currentSeason = season;
+    document.querySelectorAll('.season-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.season === season);
+    });
+
+    const s = SEASON_DATA[season];
+    document.getElementById('kpiJetBadge').textContent = s.jetBadge;
+    document.getElementById('kpiJetVal').textContent = s.jetVal;
+    document.getElementById('kpiJetDesc').textContent = s.jetDesc;
+
+    document.getElementById('kpiWestBadge').textContent = s.westBadge;
+    document.getElementById('kpiWestVal').textContent = s.westVal;
+    document.getElementById('kpiWestDesc').textContent = s.westDesc;
+
+    document.getElementById('kpiEastBadge').textContent = s.eastBadge;
+    document.getElementById('kpiEastVal').textContent = s.eastVal;
+    document.getElementById('kpiEastDesc').textContent = s.eastDesc;
+
+    document.getElementById('kpiGroundBadge').textContent = s.groundBadge;
+    document.getElementById('kpiGroundVal').textContent = s.groundVal;
+    document.getElementById('kpiGroundDesc').textContent = s.groundDesc;
+
+    // Update Map Jet Banner
+    document.getElementById('jetBannerText').textContent = s.jetBanner;
+    document.getElementById('tropicalEastBanner').style.opacity = s.showTropicalEast ? '1' : '0';
+
+    // Update Vertical Profile SVG
+    document.getElementById('profileSeasonTag').textContent = s.profTag;
+    const tube = document.getElementById('profJetTube');
+    tube.setAttribute('y', s.profTubeY);
+    tube.setAttribute('height', s.profTubeH);
+    const centerY = s.profTubeY + s.profTubeH / 2;
+    document.getElementById('profJetArrow1').setAttribute('d', `M 95,${centerY} L 595,${centerY}`);
+    document.getElementById('profJetArrow1').setAttribute('stroke-width', s.profStrokeW);
+    document.getElementById('profJetHead').setAttribute('points', `612,${centerY} 590,${centerY - 10} 590,${centerY + 10}`);
+    document.getElementById('profJetLabel').setAttribute('y', centerY - 9);
+    document.getElementById('profJetLabel').textContent = s.profJetLabel;
+    document.getElementById('profMidText').textContent = s.profMidText;
+
+    const surfLine = document.getElementById('profSurfLine');
+    const surfHead = document.getElementById('profSurfHead');
+    const surfText = document.getElementById('profSurfText');
+    surfLine.setAttribute('stroke', s.profSurfColor);
+    surfHead.setAttribute('fill', s.profSurfColor);
+    surfText.setAttribute('fill', s.profSurfColor);
+    surfText.textContent = s.profSurfText;
+
+    if (s.profSurfDir === 'land2sea') {
+      surfLine.setAttribute('x1', '210');
+      surfLine.setAttribute('x2', '470');
+      surfHead.setAttribute('points', '484,263 466,256 466,270');
+    } else {
+      surfLine.setAttribute('x1', '484');
+      surfLine.setAttribute('x2', '224');
+      surfHead.setAttribute('points', '210,263 228,256 228,270');
+    }
+
+    // Highlight Matrix Row
+    document.querySelectorAll('#seasonTableBody tr').forEach(tr => {
+      tr.classList.toggle('highlight-season', tr.dataset.rowSeason === season);
+    });
+
+    updateRouteColors();
+    renderCorridorDetail();
+    syncParticlesToSeason();
+
+    // Sync simulator preset gently so user sees seasonal effect right away
+    applySimPreset(season);
+  }
+
+  function setDirection(dir) {
+    currentDirection = dir;
+    document.getElementById('dirOutboundBtn').classList.toggle('active', dir === 'outbound');
+    document.getElementById('dirInboundBtn').classList.toggle('active', dir === 'inbound');
+    updateRouteColors();
+    renderCorridorDetail();
+  }
+
+  function updateRouteColors() {
+    // Outbound: West (EU) = headwind (red/amber), East (US) = tailwind (green)
+    // Inbound: West (EU->CN) = tailwind (green), East (US->CN) = headwind (red/amber)
+    const isStrongSeason = (currentSeason === 'winter' || currentSeason === 'autumn');
+    const headColor = isStrongSeason ? '#ef4444' : '#f59e0b';
+    const tailColor = '#10b981';
+
+    const euColor = (currentDirection === 'outbound') ? headColor : tailColor;
+    const usColor = (currentDirection === 'outbound') ? tailColor : headColor;
+
+    document.getElementById('rp-eu_north').setAttribute('stroke', euColor);
+    document.getElementById('rp-eu_south').setAttribute('stroke', euColor);
+    document.getElementById('rp-eu_south_me').setAttribute('stroke', euColor);
+    document.getElementById('rp-us_west').setAttribute('stroke', usColor);
+    document.getElementById('rp-us_east').setAttribute('stroke', usColor);
+    document.getElementById('rp-sea_anz').setAttribute('stroke', '#f59e0b');
+  }
+
+  function selectCorridor(cid) {
+    currentCorridor = cid;
+    document.querySelectorAll('.corridor-pill').forEach(b => {
+      b.classList.toggle('active', b.dataset.corridor === cid);
+    });
+    document.querySelectorAll('.route-group').forEach(g => {
+      const isMatch = (g.id === 'rg-' + cid);
+      g.classList.toggle('selected', isMatch);
+      g.classList.toggle('dimmed', !isMatch);
+    });
+    renderCorridorDetail();
+  }
+
+  function renderCorridorDetail() {
+    const c = CORRIDOR_DATA[currentCorridor];
+    const sd = c.seasonal[currentSeason];
+
+    const badgeEl = document.getElementById('cdBadge');
+    badgeEl.textContent = sd.badge[0];
+    badgeEl.className = 'badge ' + sd.badge[1];
+
+    document.getElementById('cdTitle').textContent = c.title;
+    document.getElementById('cdNodes').textContent = c.nodes;
+
+    const effectLabel = document.querySelector('#corridorDetail .mini-stat:first-child .mini-stat-label');
+    if (currentDirection === 'outbound') {
+      effectLabel.textContent = '当季去程（中国出港）风效';
+      document.getElementById('cdOutEffect').textContent = sd.out;
+    } else {
+      effectLabel.textContent = '当季返程（飞回中国）风效';
+      document.getElementById('cdOutEffect').textContent = sd.inb;
+    }
+
+    document.getElementById('cdPayloadEffect').textContent = sd.payload;
+    document.getElementById('cdBullets').innerHTML = sd.bullets.map(b => `<li>${b}</li>`).join('');
+    document.getElementById('cdTrapBox').innerHTML = sd.trap;
+  }
+
+  // ==================== SIMULATOR LOGIC ====================
+  function onSimRouteChange() {
+    applySimPreset(currentSeason);
+  }
+
+  function applySimPreset(preset) {
+    const rKey = document.getElementById('simRoute').value;
+    const slider = document.getElementById('simWindSlider');
+    if (preset === 'zero') {
+      slider.value = 0;
+    } else {
+      slider.value = SIM_ROUTES[rKey].presets[preset] || 0;
+    }
+    updateSimulator();
+  }
+
+  function calcPayloadForRoute(ac, distNm, tasKt, windKt) {
+    const groundSpeed = Math.max(290, tasKt + windKt);
+    const flightHours = distNm / groundSpeed;
+    const totalFuel = flightHours * ac.burnPerHour + ac.reserveFuel;
+    const maxWeightLeftForCargo = ac.mtow - ac.oew - ac.paxWeight - totalFuel;
+    const usableCargo = Math.max(0, Math.min(ac.maxStructPayload, maxWeightLeftForCargo));
+    return { flightHours, totalFuel, usableCargo };
+  }
+
+  function updateSimulator() {
+    const acKey = document.getElementById('simAircraft').value;
+    const rKey = document.getElementById('simRoute').value;
+    const windKt = parseInt(document.getElementById('simWindSlider').value, 10);
+
+    const ac = AIRCRAFT_MODELS[acKey];
+    const rObj = SIM_ROUTES[rKey];
+
+    // Readout label
+    const windReadout = document.getElementById('simWindReadout');
+    if (windKt < 0) {
+      windReadout.textContent = `${windKt} kt (顶风阻力)`;
+      windReadout.style.color = 'var(--bad)';
+    } else if (windKt > 0) {
+      windReadout.textContent = `+${windKt} kt (顺风助推)`;
+      windReadout.style.color = 'var(--good)';
+    } else {
+      windReadout.textContent = `0 kt (静风基准)`;
+      windReadout.style.color = 'var(--text)';
+    }
+
+    const curDist = rObj.isStop ? rObj.stopNm : rObj.directNm;
+    const cur = calcPayloadForRoute(ac, curDist, rObj.tasKt, windKt);
+    const zero = calcPayloadForRoute(ac, curDist, rObj.tasKt, 0);
+    const directRef = calcPayloadForRoute(ac, rObj.directNm, rObj.tasKt, windKt);
+    const stopRef = calcPayloadForRoute(ac, rObj.stopNm, rObj.tasKt, windKt);
+
+    const timeDiff = cur.flightHours - zero.flightHours;
+    const timeSign = timeDiff >= 0 ? '+' : '';
+    document.getElementById('simTimeVal').textContent = `${cur.flightHours.toFixed(1)} h (${timeSign}${timeDiff.toFixed(1)} h)` + (rObj.isStop ? ' · 单段' : '');
+    document.getElementById('simFuelVal').textContent = `${cur.totalFuel.toFixed(1)} t`;
+    document.getElementById('simPayloadVal').textContent = `${cur.usableCargo.toFixed(1)} t`;
+
+    const cargoDelta = cur.usableCargo - zero.usableCargo;
+    const deltaEl = document.getElementById('simDeltaVal');
+    const dSign = cargoDelta >= 0 ? '+' : '';
+    deltaEl.textContent = `${dSign}${cargoDelta.toFixed(1)} t`;
+    deltaEl.style.color = cargoDelta < -1 ? 'var(--bad)' : (cargoDelta > 1 ? 'var(--good)' : 'var(--text)');
+
+    // Update Stacked Bar
+    document.getElementById('simBarTitle').textContent = `${ac.name} 起飞总重分配（硬上限 MTOW = ${ac.mtow} t）`;
+    document.getElementById('simCapNote').textContent = `货运物理上限 ${ac.maxStructPayload.toFixed(1)} t`;
+
+    const totalUsedWeight = ac.oew + ac.paxWeight + cur.totalFuel + cur.usableCargo;
+    const denom = Math.max(ac.mtow, totalUsedWeight);
+
+    const wOew = (ac.oew / denom) * 100;
+    const wPax = (ac.paxWeight / denom) * 100;
+    const wFuel = (cur.totalFuel / denom) * 100;
+    const wCargo = (cur.usableCargo / denom) * 100;
+
+    const segOew = document.getElementById('segOew');
+    const segPax = document.getElementById('segPax');
+    const segFuel = document.getElementById('segFuel');
+    const segPayload = document.getElementById('segPayload');
+
+    segOew.style.width = `${wOew.toFixed(1)}%`;
+    segOew.textContent = `空机 ${ac.oew.toFixed(0)}t`;
+
+    if (ac.paxWeight > 0) {
+      segPax.style.display = 'flex';
+      segPax.style.width = `${wPax.toFixed(1)}%`;
+      segPax.textContent = `客行 ${ac.paxWeight.toFixed(0)}t`;
+    } else {
+      segPax.style.display = 'none';
+      segPax.style.width = '0%';
+    }
+
+    segFuel.style.width = `${wFuel.toFixed(1)}%`;
+    segFuel.textContent = `航油 ${cur.totalFuel.toFixed(1)}t`;
+
+    segPayload.style.width = `${Math.max(4, wCargo).toFixed(1)}%`;
+    segPayload.textContent = `货 ${cur.usableCargo.toFixed(1)}t`;
+
+    const ratio = cur.usableCargo / ac.maxStructPayload;
+    segPayload.classList.remove('warn', 'danger');
+    const payloadValEl = document.getElementById('simPayloadVal');
+    const adviceEl = document.getElementById('simAdviceBox');
+
+    if (ratio < 0.78) {
+      segPayload.classList.add('danger');
+      payloadValEl.style.color = 'var(--bad)';
+      adviceEl.className = 'sim-alert bad';
+      if (acKey === 'belly') {
+        adviceEl.innerHTML = `<strong>🚨 腹舱重度减载预警：</strong>旅客与行李（${ac.paxWeight} t）刚性优先，强顶风多烧的航油几乎全从 <code>widebody belly</code> 份额里扣！当前可用腹舱仅剩 <strong>${cur.usableCargo.toFixed(1)} t</strong>（缩水 ${((1 - ratio)*100).toFixed(0)}%），重货与晚交散货极易被拉货（offload）。`;
+      } else {
+        adviceEl.innerHTML = `<strong>🚨 主舱重度扣载区：</strong>直飞顶风迫使多带航油，<code>${ac.name}</code> 可用 payload 被削减至 <strong>${cur.usableCargo.toFixed(1)} t</strong>。此时航司可能改排${rObj.stopLabel}补油，可将可用货量拉回 <strong>${stopRef.usableCargo.toFixed(1)} t</strong> 左右。`;
+      }
+    } else if (ratio < 0.94) {
+      segPayload.classList.add('warn');
+      payloadValEl.style.color = 'var(--warn)';
+      adviceEl.className = 'sim-alert warn';
+      adviceEl.innerHTML = `<strong>⚠️ 轻中度控载区：</strong>顶风航油开始触碰 MTOW 天花板，可用 payload 约 <strong>${cur.usableCargo.toFixed(1)} t</strong>（距结构上限少 ${(ac.maxStructPayload - cur.usableCargo).toFixed(1)} t）。建议订舱时留意高密重板配比及 <code>cargo cut-off (CCO)</code> 进仓顺序。`;
+    } else {
+      payloadValEl.style.color = 'var(--good)';
+      adviceEl.className = 'sim-alert good';
+      adviceEl.innerHTML = `<strong>✅ 结构满载宽裕区：</strong>得益于顺风省油或航段距离适中，起飞总重未卡死 MTOW 上限，<code>${ac.name}</code> 可跑满物理可用载量上限 <strong>${cur.usableCargo.toFixed(1)} t</strong>，无需因高空风被动拉货。`;
+    }
+
+    // Comparison Bars
+    const directRatio = directRef.usableCargo / ac.maxStructPayload;
+    const curPct = Math.max(6, directRatio * 100);
+    const stopPct = Math.max(6, (stopRef.usableCargo / ac.maxStructPayload) * 100);
+    const cmpBar = document.getElementById('cmpCurrentBar');
+    cmpBar.style.width = `${curPct.toFixed(1)}%`;
+    cmpBar.style.background = directRatio < 0.78 ? '#dc2626' : (directRatio < 0.94 ? '#d97706' : '#059669');
+    document.getElementById('cmpCurrentTxt').textContent = `${directRef.usableCargo.toFixed(1)} t`;
+    document.getElementById('cmpCurrentLbl').textContent = '直飞硬扛可用货量';
+    document.getElementById('cmpStopLbl').textContent = rObj.stopLabel + '（按最长单段）';
+
+    document.getElementById('cmpStopBar').style.width = `${stopPct.toFixed(1)}%`;
+    document.getElementById('cmpStopTxt').textContent = `${stopRef.usableCargo.toFixed(1)} t`;
+  }
+
+  // ==================== CANVAS WIND & SVG PLANE ANIMATION ====================
+  const windCanvas = document.getElementById('windCanvas');
+  const ctx = windCanvas.getContext('2d');
+  let particles = [];
+  let tropicalParticles = [];
+  let animTick = 0;
+  let windSpeedMul = 1;
+  function setWindSpeed(v) {
+    windSpeedMul = parseFloat(v);
+    document.getElementById('windSpeedTxt').textContent = windSpeedMul.toFixed(1) + '×';
+  }
+
+  function makeParticle(randomX = true) {
+    const s = SEASON_DATA[currentSeason];
+    return {
+      x: randomX ? Math.random() * 1000 : -20,
+      offsetY: (Math.random() - 0.5) * 2 * s.jetSpread,
+      speedMul: 0.7 + Math.random() * 0.65,
+      len: 16 + Math.random() * 24,
+      alpha: 0.25 + Math.random() * 0.55
+    };
+  }
+
+  function makeTropicalParticle() {
+    return {
+      x: 190 + Math.random() * 270,
+      y: 272 + Math.random() * 44,
+      speed: 0.25 + Math.random() * 0.25,
+      len: 12 + Math.random() * 14
+    };
+  }
+
+  function syncParticlesToSeason() {
+    const targetCount = SEASON_DATA[currentSeason].jetParticleCount;
+    while (particles.length < targetCount) particles.push(makeParticle(true));
+    if (particles.length > targetCount) particles.length = targetCount;
+
+    if (tropicalParticles.length === 0) {
+      for (let i = 0; i < 36; i++) tropicalParticles.push(makeTropicalParticle());
+    }
+  }
+
+  function jetCenterY(x, s, tick) {
+    return s.jetBaseY + Math.sin((x * 0.011) - tick * 0.005) * s.jetAmp;
+  }
+
+  // Animated Planes along SVG paths
+  const ROUTE_PLANE_IDS = ['rp-eu_south', 'rp-eu_north', 'rp-us_west', 'rp-us_east', 'rp-sea_anz'];
+  const planeStates = ROUTE_PLANE_IDS.map((id, idx) => ({
+    pathId: id,
+    corridor: id.replace('rp-', ''),
+    progress: (idx * 0.23) % 1,
+    el: null
+  }));
+
+  function initPlanes() {
+    const layer = document.getElementById('planesLayer');
+    layer.innerHTML = '';
+    planeStates.forEach(ps => {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('pointer-events', 'none');
+      // Sleek top-down aircraft silhouette pointing +X (0 deg)
+      g.innerHTML = `<path d="M 8,0 L 2,-1.6 L -2,-7.5 L -4.2,-7.5 L -2.2,-1.5 L -6.5,-1.2 L -8.2,-4 L -9.5,-4 L -8.4,0 L -9.5,4 L -8.2,4 L -6.5,1.2 L -2.2,1.5 L -4.2,7.5 L -2,7.5 L 2,1.6 Z" fill="var(--text)" stroke="var(--card)" stroke-width="0.9"/>`;
+      layer.appendChild(g);
+      ps.el = g;
+    });
+  }
+
+  function getPlaneSpeed(corridorKey) {
+    const s = currentSeason;
+    const strength = (s === 'winter') ? 1.0 : (s === 'autumn' ? 0.72 : (s === 'spring' ? 0.55 : 0.25));
+    const isOut = (currentDirection === 'outbound');
+    if (corridorKey === 'sea_anz') return 0.0019;
+
+    const isEastboundCorridor = (corridorKey === 'us_west' || corridorKey === 'us_east');
+    const flyingWithWind = (isOut && isEastboundCorridor) || (!isOut && !isEastboundCorridor);
+
+    if (flyingWithWind) {
+      return 0.0021 + 0.0011 * strength; // Fast tailwind
+    } else {
+      return Math.max(0.0009, 0.0019 - 0.00085 * strength); // Slow headwind
+    }
+  }
+
+  function animateLoop() {
+    animTick += windSpeedMul;
+    const s = SEASON_DATA[currentSeason];
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+    ctx.clearRect(0, 0, 1000, 510);
+
+    // Subtle Jet Stream Band Ribbon
+    const grad = ctx.createLinearGradient(0, s.jetBaseY - s.jetSpread * 1.4, 0, s.jetBaseY + s.jetSpread * 1.4);
+    grad.addColorStop(0, 'rgba(99, 102, 241, 0)');
+    grad.addColorStop(0.5, isDark ? 'rgba(99, 102, 241, 0.14)' : 'rgba(79, 70, 229, 0.09)');
+    grad.addColorStop(1, 'rgba(99, 102, 241, 0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    for (let x = 0; x <= 1000; x += 25) {
+      const y = jetCenterY(x, s, animTick) - s.jetSpread * 1.2;
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    for (let x = 1000; x >= 0; x -= 25) {
+      const y = jetCenterY(x, s, animTick) + s.jetSpread * 1.2;
+      ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fill();
+
+    // Draw Westerly Jet Stream Particles (West -> East: left to right)
+    ctx.lineCap = 'round';
+    const baseStroke = isDark ? s.jetColorDark : s.jetColorLight;
+    ctx.strokeStyle = baseStroke;
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += s.jetSpeed * p.speedMul * windSpeedMul;
+      if (p.x > 1015) {
+        p.x = -25;
+        p.offsetY = (Math.random() - 0.5) * 2 * s.jetSpread;
+      }
+      const y1 = jetCenterY(p.x - p.len, s, animTick) + p.offsetY;
+      const y2 = jetCenterY(p.x, s, animTick) + p.offsetY;
+      ctx.lineWidth = (currentSeason === 'winter') ? 2.2 : 1.7;
+      ctx.beginPath();
+      ctx.moveTo(p.x - p.len, y1);
+      ctx.lineTo(p.x, y2);
+      ctx.stroke();
+
+      // Tiny arrowhead on fast particles
+      if (i % 9 === 0) {
+        ctx.beginPath();
+        ctx.moveTo(p.x, y2);
+        ctx.lineTo(p.x - 4.5, y2 - 2.6);
+        ctx.moveTo(p.x, y2);
+        ctx.lineTo(p.x - 4.5, y2 + 2.6);
+        ctx.stroke();
+      }
+    }
+
+    // Summer low-latitude Tropical Easterly Jet (East -> West: right to left)
+    if (s.showTropicalEast) {
+      ctx.strokeStyle = isDark ? 'rgba(56, 189, 248, 0.45)' : 'rgba(2, 132, 199, 0.38)';
+      ctx.lineWidth = 1.5;
+      for (let i = 0; i < tropicalParticles.length; i++) {
+        const tp = tropicalParticles[i];
+        tp.x -= tp.speed * windSpeedMul;
+        if (tp.x < 185) tp.x = 460;
+        ctx.beginPath();
+        ctx.moveTo(tp.x + tp.len, tp.y);
+        ctx.lineTo(tp.x, tp.y);
+        ctx.stroke();
+      }
+    }
+
+    // Move SVG Aircraft Icons along paths
+    planeStates.forEach(ps => {
+      const pathEl = document.getElementById(ps.pathId);
+      if (!pathEl || !ps.el) return;
+      const totalLen = pathEl.getTotalLength();
+      ps.progress = (ps.progress + getPlaneSpeed(ps.corridor)) % 1;
+
+      const t = (currentDirection === 'outbound') ? ps.progress : (1 - ps.progress);
+      const pt = pathEl.getPointAtLength(t * totalLen);
+      const delta = (currentDirection === 'outbound') ? 2 : -2;
+      const tNext = Math.max(0, Math.min(totalLen, t * totalLen + delta));
+      const pt2 = pathEl.getPointAtLength(tNext);
+      const angle = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * (180 / Math.PI);
+
+      const scale = (ps.corridor === currentCorridor) ? 1.22 : 0.92;
+      const opacity = (ps.corridor === currentCorridor) ? '1' : '0.45';
+      ps.el.setAttribute('opacity', opacity);
+      ps.el.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${angle.toFixed(1)}) scale(${scale})`);
+    });
+
+    requestAnimationFrame(animateLoop);
+  }
+
+  // ==================== THEME TOGGLE ====================
+  function toggleTheme() {
+    const html = document.documentElement;
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    document.getElementById('themeBtn').textContent = next === 'dark' ? '☀️ 浅色模式' : '🌙 深色模式';
+  }
+
+  // ==================== INIT ====================
+  initPlanes();
+  syncParticlesToSeason();
+  setSeason('winter');
+  selectCorridor('eu_south');
+  requestAnimationFrame(animateLoop);
+</script>
+</body>
+</html>
