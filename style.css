@@ -271,6 +271,108 @@ select:focus-visible {
   border-top: none;
 }
 
+/* Learning Tools Directory Switcher Cards */
+.tools-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 22px 24px;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out), transform 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+a.tool-card:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+  box-shadow: 0 8px 24px rgba(15, 28, 46, 0.06);
+  transform: translateY(-1px);
+}
+
+.tool-card.is-current {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, var(--surface-tint) 0%, var(--surface) 62%);
+}
+
+.tool-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.tool-kicker {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.tool-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.tool-badge.is-accent {
+  background-color: var(--accent);
+  color: var(--surface);
+}
+
+.tool-card h2 {
+  margin: 0 0 6px;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.tool-card p {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.tool-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.tool-card.is-current .tool-card-foot {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+@media (max-width: 820px) {
+  .tools-switcher {
+    grid-template-columns: 1fr;
+  }
+}
+
 .section-bar {
   display: flex;
   align-items: baseline;

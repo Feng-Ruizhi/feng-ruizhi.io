@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>学习工具｜冯瑞智</title>
-  <meta name="description" content="冯瑞智的学习与业务测算工具箱：包含国际空运五档分泡计费重与等效单价计算器。">
+  <meta name="description" content="冯瑞智的国际空运学习与业务工具箱：包含五档分泡计费重与等效单价计算器、空运常规 ULD 板型 3D 与客/货机舱门限重看板。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261130-3">
+  <link rel="stylesheet" href="style.css?v=20261130-4">
   <link rel="canonical" href="https://fengruizhi.cc/calculator.html">
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="学习工具｜冯瑞智">
-  <meta property="og:description" content="收录实用交互学习与空运分泡计费测算工具，本地浏览器即时运算。">
+  <meta property="og:description" content="收录空运五档分泡计费测算工具与 ULD 板型 3D / 客货机舱门限重全能看板，本地浏览器即时交互。">
   <meta property="og:url" content="https://fengruizhi.cc/calculator.html">
   <meta property="og:type" content="website">
 </head>
@@ -32,8 +32,40 @@
   <main id="main" class="page-shell">
     <div class="page-head">
       <h1>学习工具</h1>
-      <p>把日常学习与业务计费规则做成即开即用的交互工具。当前收录：空运五档分泡与等效单价测算。</p>
+      <p>把日常学习与空运实务规则做成即开即用的交互工具。当前收录：五档分泡计费测算、ULD 板型 3D 与客/货机舱门限重全能看板。</p>
     </div>
+
+    <nav class="tools-switcher" aria-label="学习工具列表">
+      <div class="tool-card is-current" aria-current="true">
+        <div>
+          <div class="tool-card-top">
+            <span class="tool-kicker">工具 01 · 计费测算</span>
+            <span class="tool-badge">当前页展开</span>
+          </div>
+          <h2>空运五档分泡与等效单价计算器</h2>
+          <p>按 CBM × 167 折算体积重，一键测算不吃泡至分 2/3 泡五档计费重与等效单价，自动生成报价说明。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>正在下方工作台使用 ↓</span>
+          <span>CBM × 167</span>
+        </div>
+      </div>
+
+      <a class="tool-card" href="uld.html">
+        <div>
+          <div class="tool-card-top">
+            <span class="tool-kicker">工具 02 · 3D 配载与机型速查</span>
+            <span class="tool-badge is-accent">新增 · 宽屏看板</span>
+          </div>
+          <h2>空运 ULD 板型 3D 与客/货机舱门限重看板</h2>
+          <p>8 种常规板型 360° 模型与 12 张物理棚拍图、15 款主流客/货机 1:1 舱门模拟、审单算垫木工作台及 20 题速测。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入宽屏交互看板 →</span>
+          <span>8 板型 × 15 机型</span>
+        </div>
+      </a>
+    </nav>
 
     <section class="workbench-section is-standalone" aria-label="分泡计算工作台">
       <div class="workbench-sheet">
