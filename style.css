@@ -220,13 +220,32 @@ select:focus-visible {
   font-weight: 700;
 }
 
+/* Homepage Notes Editorial Section (Top Priority Block) */
+.notes-home-section {
+  padding-top: 40px;
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(0, 1.85fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.notes-intro p {
+  margin: 12px 0 24px;
+  color: var(--muted);
+  max-width: 36ch;
+}
+
 /* Workbench Section */
 .workbench-section {
+  margin-top: 56px;
   padding-top: 44px;
+  border-top: 1px solid var(--line);
 }
 
 .workbench-section.is-standalone {
+  margin-top: 0;
   padding-top: 8px;
+  border-top: none;
 }
 
 .section-bar {
@@ -611,23 +630,6 @@ select:focus-visible {
   max-width: 72ch;
 }
 
-/* Homepage Notes Editorial Section */
-.notes-home-section {
-  margin-top: 64px;
-  padding-top: 48px;
-  border-top: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: minmax(240px, 1fr) minmax(0, 1.85fr);
-  gap: 48px;
-  align-items: start;
-}
-
-.notes-intro p {
-  margin: 12px 0 24px;
-  color: var(--muted);
-  max-width: 36ch;
-}
-
 /* Notes Archive Page Controls & Entries */
 .notes-toolbar {
   display: flex;
@@ -871,7 +873,11 @@ select:focus-visible {
   .notes-home-section {
     grid-template-columns: 1fr;
     gap: 28px;
-    margin-top: 48px;
+    padding-top: 32px;
+  }
+
+  .workbench-section {
+    margin-top: 44px;
     padding-top: 36px;
   }
 
