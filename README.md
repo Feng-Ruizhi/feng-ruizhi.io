@@ -1,5 +1,5 @@
-# 冯瑞智 · 空运手记
+# 冯瑞智｜学习工具与实操笔记
 
-公开阅读版：航线与运力、每日通告与日常业务笔记。
+个人公开站点：收录实用交互学习与业务测算工具（空运五档分泡计算器），归档航线运力与实操笔记。
 
-https://feng-ruizhi.github.io/
+https://feng-ruizhi.github.io/feng-ruizhi.io/
