@@ -391,6 +391,38 @@
     margin-bottom: 20px;
   }
 
+  .wb-controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+    border: 1px dashed var(--border-color);
+  }
+  .pivot-alert {
+    margin-top: 9px;
+    padding: 8px 11px;
+    border-radius: var(--radius-sm);
+    background: var(--purple-bg);
+    border: 1px solid var(--purple-border);
+    color: var(--purple-text);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .master-subbar {
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 800;
+    background: var(--accent-soft);
+    color: var(--accent-primary);
+    border-bottom: 1px solid var(--border-color);
+    border-top: 1px solid var(--border-color);
+  }
+
   .cargo-rows-wrap { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
   .cargo-row {
     display: grid;
@@ -681,7 +713,7 @@
     <button type="button" class="mode-tab-big" id="modeBtnAircraft" data-topmode="aircraft">
       <div>
         <div class="m-title">✈️ 模式 B：按客/货机查限重与舱门尺寸（15 款主力机型）</div>
-        <div class="m-desc">1:1 实比例全舱门货箱比对画布 · 三级尺寸与转弯折减 · 四道限重与散舱 80kg 红线</div>
+        <div class="m-desc">1:1 实比例全舱门货箱比对画布 · 三级尺寸与转弯折减 · 四道限重与散舱免批参考线</div>
       </div>
       <span class="badge badge-green">机型视角</span>
     </button>
@@ -738,14 +770,28 @@
       </div>
     </div>
 
-    <div class="calc-presets" style="margin-top:8px;">
+    <div class="calc-presets" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">
       <span style="font-size:12px;font-weight:700;color:var(--text-muted);align-self:center;">一键载入典型询价场景：</span>
       <button class="pill" type="button" data-wbpreset="std">常规美标托盘 (120×100×145cm/650kg)</button>
       <button class="pill" type="button" data-wbpreset="nb_trap">联运杀手·卡窄体客机 (115×95×95cm/130kg)</button>
       <button class="pill" type="button" data-wbpreset="belly_edge">156cm 宽体腹舱临界高 (140×120×156cm/900kg)</button>
-      <button class="pill" type="button" data-wbpreset="heavy_shoring">3.2t 重型模具·自动算垫木 (110×100×130cm/3200kg)</button>
-      <button class="pill" type="button" data-wbpreset="nose_only">5.6m 超长设备·认准B747F鼻门 (560×185×215cm/6800kg)</button>
-      <button class="pill" type="button" data-wbpreset="multi_lot">多行整票混合机械询价 (2行共5件)</button>
+      <button class="pill" type="button" data-wbpreset="heavy_shoring">3.2t 重型模具·算垫木 (110×100×130cm/3200kg)</button>
+      <button class="pill" type="button" data-wbpreset="nose_only">5.6m 超长设备·B747F鼻门 (560×185×215cm/6800kg)</button>
+      <button class="pill" type="button" data-wbpreset="multi_lot">多行混合机械询价 (2行共5件)</button>
+      <button class="pill" type="button" data-wbpreset="lot_100t">整票100t爆舱核验 (100³cm/100kg×1000件)</button>
+      <button class="pill" type="button" data-wbpreset="b777f_spec">777F特种长重件送审 (680×105×140cm/14.5t)</button>
+    </div>
+
+    <div class="wb-controls-bar" id="baseContactBar">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span style="font-size:12px;font-weight:800;color:var(--text-primary);">底部触地形态（FAA 支脚载荷防坑）：</span>
+        <div class="seg-group" id="baseContactGroup" role="group" aria-label="底部触地形态切换">
+          <button type="button" class="seg-btn active" data-basetype="flat">满铺平底箱 (100%底面)</button>
+          <button type="button" class="seg-btn" data-basetype="skid">滑木底座托盘 (~35%实触)</button>
+          <button type="button" class="seg-btn" data-basetype="feet">四脚/局部支脚设备 (~15%实触)</button>
+        </div>
+      </div>
+      <span style="font-size:11.5px;color:var(--text-muted);">注：4.5mm 铝板属柔性蒙皮不计入扩压面积，滑木/四脚设备须按实际触地面积核算局部压强！</span>
     </div>
 
     <div class="cargo-rows-wrap" id="cargoRowsWrap"></div>
@@ -804,12 +850,12 @@
 
   <section class="card section-block">
     <div class="section-title">易混区分：空运“板 (Pallet)” vs 常见“集装箱 (Container)”</div>
-    <p style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">铝板芯厚仅约 4.5 mm + 网罩，灵活适配大件/重件；集装箱为封闭硬壳，注意主动温控箱皮重极大</p>
+    <p style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">常规 10 尺板芯厚约 4–4.5 mm，16/20 尺重板为 55–70 mm 中空箱式铝结构（均无裸铲叉车孔）；集装箱为封闭硬壳，注意温控箱型号皮重与腹舱锁位限重</p>
     <div class="container-grid" id="containerGrid"></div>
   </section>
 
   <div class="disclaimer">
-    注：本看板所列机型舱门净尺寸、侧门转弯折减档位、地板载荷（kg/㎡）、空板皮重及参考业载均为波音/空客标准构型与行业通用 SOP 参考值；实际航班收货标准受子机型构型、航线油量及各航司商业手册约束，临界或超限货物请务必以承运航司书面确认为准。
+    注：本看板所列舱门净尺寸、侧门转弯折减、地板载荷（kg/㎡ 参考值，因航司而异，以执飞航司 W&amp;B 手册为准）、散舱单件免批参考线（常见 ≤80 kg，部分航司限 32–50 kg 或 100–150 kg）及 ULD 皮重/MGW 均为 OEM 与主流航司公开参考值；临界大件、特种超长超重件及整票大货请务必以执飞航司书面配载确认为准。
   </div>
 </div>
 
@@ -12320,123 +12366,168 @@ const PALLETS = [
     id: 'PMC', code: 'PMC', keyLetter: 'M', alias: '96板 / P6P', category: 'main', categoryLabel: '主力通用',
     lengthCm: 318, widthCm: 244, lengthIn: 125, widthIn: 96, lengthMm: 3175, widthMm: 2438, areaSqm: 7.74, tareKg: '115–130 kg', popularity: 1,
     contours: [
-      { id: 'ld', name: 'LD 腹舱低板', heightCm: 160, heightIn: 64, cbm: '10.5–11.5', mgw: '4,626 kg', shape: 'belly-chamfer', desc: '适配宽体客机/货机 belly 下舱平顶方整低板（下舱顶即主舱平直地板梁，平板无法像集装箱做底部外探，故四壁垂直平顶）；打板总高限 160 cm（约 63"，AKE 箱高 64"/163 cm；扣板厚与木托后，单件净高建议 ≤150–152 cm）。' },
-      { id: 'q6', name: 'Q6 主舱标准高板', heightCm: 244, heightIn: 96, cbm: '16.0–17.0', mgw: '6,804 kg', shape: 'main-asym', desc: 'B777F / B747F / A330F main-deck 双排纵列主力轮廓：靠机身中线侧垂直平齐达 244 cm，靠外壁侧顺机身圆弧单边收口！' },
-      { id: 'q7', name: 'Q7 主舱超高板', heightCm: 300, heightIn: 118, cbm: '19.0–21.0', mgw: '6,804 kg', shape: 'q7-asym', desc: '仅限 B747F / B777F main-deck 高板位（A330F 无 Q7 位！），靠中线侧高达 295–300 cm，外壁侧大幅弧形收口。' }
+      {
+        id: 'ld', name: 'LD 腹舱低板', heightCm: 160, heightIn: 63, cbm: '10.5–11.5', mgw: '4,626–5,035 kg', shape: 'belly-chamfer',
+        desc: '宽体下舱主力低板：IATA 下舱标准轮廓高为 64" (162.6 cm)，160 cm (63") 是多数航司/货站预留防撞余量的常见实操收货线（非 IATA 硬性统一红线；单件净高建议 ≤150–152 cm）。中前等直段近乎平顶，A330 及后下舱收窄位在 125" 两端需随下腹圆弧(Bilge)削角；多数锁位 MGW 4,626 kg，国泰等部分航司列 PMC 腹舱 5,035 kg。'
+      },
+      {
+        id: 'q6', name: 'Q6 主舱标准高板', heightCm: 244, heightIn: 96, cbm: '16.0–17.0', mgw: '6,804 kg', shape: 'main-asym',
+        desc: 'B777F / B747F / A330F main-deck 双排纵列主力轮廓（欧系计费代号 Q6 ≈ IATA Contour A/U/J）：靠机身中线侧垂直平齐达 244 cm (96")，靠外壁侧顺机身圆弧单边收口！'
+      },
+      {
+        id: 'q7', name: 'Q7 主舱超高板', heightCm: 300, heightIn: 118, cbm: '19.0–21.0', mgw: '6,804 kg', shape: 'q7-asym',
+        desc: '仅限 B747F / B777F main-deck 高板位（Q7 ≈ IATA Contour D/X/P；A330F/B767F 绝无 Q7 位！），靠中线侧高达 295–300 cm（部分航司对 B777F 严控 295–299 cm），外壁侧大幅弧形收口。'
+      }
     ],
-    aircraft: ['B747F', 'B747BCF', 'B777F', 'A330F', 'B777_PAX', 'A350_PAX', 'B787_PAX', 'A330_PAX'],
+    aircraft: ['B747F', 'B747BCF', 'B777F', 'A330F', 'B777_PAX', 'A350_PAX', 'B787_PAX', 'A330_PAX', 'B767F', 'B767_PAX'],
     fuselageMode: 'wide-dual',
-    mnemonic: 'M = Mega 主力之王！记住“96 × 125 英寸（244 × 318 cm）”，皮重约 120 kg，双排上大货机主舱时“内侧垂直、外侧弧切”。',
+    mnemonic: 'M = Mega 主力之王！96 × 125 英寸（244 × 318 cm），10尺锻铝薄板含网皮重约 120 kg，双排上大货机主舱时“内侧垂直、外侧弧切”。',
     tips: [
-      '主舱 Q6/Q7 双排纵放是“单边不对称收口”：高大方箱必须排在靠机身中线垂直侧，矮货填外侧弧切位。',
-      '腹舱 160 cm 是含铝板+垫木的总高，单件木箱净高超 150–152 cm 务必要求航司/货站提前复核能否免垫直装。',
-      'B767 客机下舱横放不进 PMC；B767F 主舱若装 PMC 只能单排横放，常规航班优先收 88 板 PAG。'
+      '主舱 Q6/Q7 双排纵放是“单边不对称收口”：高大方箱必须排在靠机身中线垂直侧，矮货填外侧弧切位；欧标 120×80cm 严守净轨排 5 托，货不超托紧贴内轨实操常可拼 6 托（高托外侧需阶梯降高）。',
+      '腹舱高度口径：IATA 标准下舱高 64" (162.6 cm)，160 cm (63") 为常见防撞实操线（含铝板+垫木总高）；下舱 MGW 常按 4,626 kg 控制，国泰等部分航司 B777/A350 锁位可达 5,035 kg。',
+      'B767 构型辨析：配 340×175 cm 前大货门的 B767-300ER 与全系 B767-300F 前下舱可纵向装 4 块 PMC 低板（后舱 178cm 门禁进）；B767F 主舱装 PMC 仅能单排横放 19 块（737-800BCF 亦有备选 10 块 PMC 构型）。'
     ]
   },
   {
     id: 'PAG', code: 'PAG / PAJ', keyLetter: 'A', alias: '88板 / P1P', category: 'main', categoryLabel: '主力通用',
     lengthCm: 318, widthCm: 224, lengthIn: 125, widthIn: 88, lengthMm: 3175, widthMm: 2235, areaSqm: 7.10, tareKg: '105–120 kg', popularity: 2,
     contours: [
-      { id: 'ld', name: 'LD 腹舱低板', heightCm: 160, heightIn: 64, cbm: '9.5–10.5', mgw: '4,626 kg', shape: 'belly-chamfer', desc: '可进宽体 belly，宽度比 PMC 窄 20 cm（224 cm），打板总高限 160 cm（约 63"，AKE 箱高 64"/163 cm），适合特定航司调拨或窄位配载。' },
-      { id: 'med', name: 'B767F 主舱双排', heightCm: 208, heightIn: 82, cbm: '12.5–13.8', mgw: '6,033 kg', shape: 'b767-asym', desc: 'B767F 较窄宽体主舱黄金构型（双排纵放 24 块 88" 板），中线侧平齐约 208 cm，靠舱壁侧大角度斜切收口。' },
-      { id: 'narrow800', name: 'B737-800F/B757F/A321F 单排', heightCm: 205, heightIn: 81, cbm: '11.2–12.5', mgw: '4,536–6,033 kg', shape: 'narrow-arch', desc: '亚洲支线主力 B737-800BCF（11位）、A321P2F（14位）及 B757F（15位）单排横放标准轮廓，长边两端对称大圆拱收口！' },
-      { id: 'q6', name: '大货机主舱 (Q6)', heightCm: 244, heightIn: 96, cbm: '14.5–15.5', mgw: '6,033–6,804 kg', shape: 'main-asym', desc: '放在 B747F / B777F / A330F main-deck 时可按单边收口 Q6 打到 244 cm；PAJ 通常兼容更多锁具导轨。' }
+      {
+        id: 'ld', name: 'LD 腹舱低板', heightCm: 160, heightIn: 63, cbm: '9.5–10.5', mgw: '4,626 kg', shape: 'belly-chamfer',
+        desc: '宽体 belly 通用低板（宽 224 cm 比 PMC 窄 20 cm）：IATA 下舱标准轮廓高 64" (162.6 cm)，常见实操收货线 160 cm (63")，下舱锁位 MGW 标准为 4,626 kg（配 340cm 前大门之 B767 前下舱亦可纵放 4 块）。'
+      },
+      {
+        id: 'med', name: 'B767F 主舱双排', heightCm: 244, heightIn: 96, cbm: '13.8–15.2', mgw: '6,804 kg (老款4,626–6,033)', shape: 'b767-asym',
+        desc: 'B767-300F/BCF 主舱双排纵放 24 块 88" 板黄金构型（侧门高 259–262 cm）：等直段敞口板或 AAX 箱靠中线侧最高可达 244 cm (96")，外侧大斜切收口（注：208 cm / 82" 仅为快递联运 AAY 箱或外侧/首尾台阶限高！）。'
+      },
+      {
+        id: 'narrow800', name: '737-800BCF/A321F/757F 单排', heightCm: 208, heightIn: 82, cbm: '11.5–13.0', mgw: '3,629–6,033 kg', shape: 'narrow-arch',
+        desc: '支线窄体货机单排横放主力：B737-800BCF（11位）、AEI 737-300SF/400SF（8–10位）、A321P2F（14位）标准限高 208 cm (82"，MGW 多为 3,629–4,626 kg)，B757-200PCF（15位）拱顶可达 208–213 cm（重位达 5.4–6.0t）。'
+      },
+      {
+        id: 'q6', name: '大货机主舱 (Q6)', heightCm: 244, heightIn: 96, cbm: '14.5–15.5', mgw: '6,804 kg (老款4,626–6,033)', shape: 'main-asym',
+        desc: '放在 B747F / B777F / A330F main-deck 可按单边收口 Q6 打到 244 cm；主舱 MGW 新款板多为 6,804 kg，老款板证或特定锁位为 4,626 / 5,715 / 6,033 kg。'
+      }
     ],
-    aircraft: ['B767F', 'B757F', 'B737F', 'A321P2F', 'B747F', 'B747BCF', 'B777F', 'A330F'],
+    aircraft: ['B767F', 'B757F', 'B737F', 'A321P2F', 'B747F', 'B747BCF', 'B777F', 'A330F', 'B767_PAX'],
     fuselageMode: 'b767-main',
-    mnemonic: 'A = 88板（224 × 318 cm，比 96 板窄 20 cm）。飞 B767F、B757F、A321P2F 和新款 B737-800BCF 全靠它当家！',
+    mnemonic: 'A = 88板（224 × 318 cm，比 96 板窄 20 cm）。B767F 双排、B757F、A321P2F 及主流 737-800BCF/-300SF 全靠它当家！',
     tips: [
-      '新款改货机 B737-800BCF 与 A321P2F 主舱标准均采用 88×125（PAG/AAY 圆拱轮廓），而非老款 88×108 短板！',
-      '飞 B767F 双排装板时宽度严控在 224 cm 以内（扣边轨锁扣净宽约 212 cm），切忌按 96 板宽度排货。',
-      '装在窄体货机单排横放时，左右两侧上部随圆筒大幅内收，高货只能摆正中间。'
+      '窄体构型事实：不仅 B737-800BCF 与 A321P2F，主流 AEI 改装的 B737-300SF（8–9位）与 -400SF（10位）主舱本身也是 88×125 板位！',
+      'B767F 限高纠偏：B767F 主舱门高 259–262 cm，双排装敞口 PAG 靠中线最高可达 244 cm（208 cm 仅为快递 AAY 箱高或外侧收口高）；宽度严控 ≤212 cm 净宽。',
+      'MGW 版本核查：新款 PAG/PAJ 主舱认证多为 6,804 kg，但老款铝板或窄体/特定舱位锁扣限重常为 4,626 / 5,715 / 6,033 kg，重货装板前须看清板铭牌与航司舱位表。'
     ]
   },
   {
     id: 'PLA', code: 'PLA', keyLetter: 'L', alias: '腹舱半板', category: 'belly', categoryLabel: '腹舱中小板',
     lengthCm: 318, widthCm: 153, lengthIn: 125, widthIn: 60.4, lengthMm: 3175, widthMm: 1534, areaSqm: 4.87, tareKg: '80–95 kg', popularity: 3,
     contours: [
-      { id: 'ld', name: 'LD 腹舱轮廓', heightCm: 160, heightIn: 64, cbm: '6.5–7.1', mgw: '3,175 kg', shape: 'belly-chamfer', desc: '长度与 PMC 相同（318 cm），宽度 153 cm，打板总高限 160 cm（约 63"，AKE 箱高 64"/163 cm），专用于 widebody belly 半宽通道位或与 AKE 混排。' }
+      {
+        id: 'ld', name: 'LD 腹舱轮廓', heightCm: 160, heightIn: 63, cbm: '6.5–7.1', mgw: '3,175 kg', shape: 'belly-chamfer',
+        desc: '长度与 PMC 相同（318 cm）、宽 153 cm：IATA 下舱标准轮廓高 64" (162.6 cm)，多数航司/货站防撞实操线 160 cm (63")，专用于 widebody belly 半宽通道位或与 AKE 混排。'
+      }
     ],
     aircraft: ['B777_PAX', 'A350_PAX', 'B787_PAX', 'A330_PAX', 'B777F', 'B747F', 'B747BCF', 'A330F'],
     fuselageMode: 'wide-belly',
     mnemonic: 'L = Long-half（长条半板）。长 318 cm 不变，宽砍成 153 cm，装 2–3 米长条少货的省钱神器！',
     tips: [
-      '货量只有 6–7 CBM，但单件长度在 1.6–3.0 m 之间塞不进 AKE 集装箱时，申请 PLA 半板比包整块 PMC 划算得多。',
-      'MGW 约 3,175 kg（扣皮重约 85 kg 后净载重约 3 吨），限高严守腹舱 ~160 cm 红线。'
+      '货量只有 6–7 CBM，但单件长度在 1.6–3.0 m 之间塞不进 AKE 集装箱时，申请 PLA 半板比包整块 PMC 省下近半基重成本。',
+      'MGW 为 3,175 kg（扣皮重约 85 kg 后净载重约 3.08 吨），实操收货高度常按 160 cm (63") 控制（IATA 标准 64"/162.6 cm）。'
     ]
   },
   {
     id: 'PKC', code: 'PKC', keyLetter: 'K', alias: '腹舱小板 (同LD3底)', category: 'belly', categoryLabel: '腹舱中小板',
-    lengthCm: 156, widthCm: 153, lengthIn: 61.5, widthIn: 60.4, lengthMm: 1562, widthMm: 1534, areaSqm: 2.40, tareKg: '50–60 kg', popularity: 4,
+    lengthCm: 156, widthCm: 153, lengthIn: 61.5, widthIn: 60.4, lengthMm: 1562, widthMm: 1534, areaSqm: 2.40, tareKg: '45–80 kg', popularity: 4,
     contours: [
-      { id: 'ld', name: 'LD 腹舱小板轮廓', heightCm: 160, heightIn: 64, cbm: '3.4–3.8', mgw: '1,588 kg', shape: 'belly-chamfer', desc: '底面积与 AKE（LD3）一致（153 × 156 cm），打板总高限 160 cm（约 63"，AKE 箱高 64"/163 cm），相当于“去掉硬壳的敞口 LD3 平板”。' }
+      {
+        id: 'ld', name: 'LD 宽体/集装窄体轮廓', heightCm: 160, heightIn: 63, cbm: '3.4–3.8', mgw: '1,588 kg (A320系1,134)', shape: 'belly-chamfer',
+        desc: '底面积同 AKE/AKH（153×156 cm）：在宽体下舱实操限高 160 cm (63"，IATA 标准 64"/162.6 cm，MGW 1,588 kg)；在越航/汉莎等集装化 A320/A321 及 A321P2F 下舱亦可装载（限高 ~110 cm，MGW 1,134 kg）。'
+      }
     ],
-    aircraft: ['B777_PAX', 'A350_PAX', 'B787_PAX', 'A330_PAX', 'B777F', 'A330F', 'B747F', 'B747BCF'],
+    aircraft: ['B777_PAX', 'A350_PAX', 'B787_PAX', 'A330_PAX', 'B777F', 'A330F', 'B747F', 'B747BCF', 'A321P2F', 'A320_PAX'],
     fuselageMode: 'wide-belly',
-    mnemonic: 'K = 联想 AKE（第 2 位都是 K！），底盘一模一样（60.4" × 61.5"），专治卡 AKE 箱门的小方件。',
+    mnemonic: 'K = 联想 AKE/AKH（第 2 位都是 K！），底盘完全一致（60.4" × 61.5"），专治卡箱门方件及集装化空客窄体！',
     tips: [
-      'AKE 集装箱开口净宽常受门框限制（约 140 cm），单件 145×145 cm 进不去 AKE 时，改打 PKC 小板完美解决。',
-      'MGW 仅 1,588 kg（扣皮重约 55 kg 后净重上限约 1.53 吨），切勿超重。'
+      'AKE 集装箱受门框限制（净宽约 140 cm），单件 142×140 cm 进不去 AKE 时，改打敞口 PKC 小板完美解决。',
+      '构型亮点：除宽体腹舱（MGW 1,588 kg）外，汉莎/越航等集装化 A320/A321 客机及 EFW A321P2F 下舱亦支持 PKC 小板（限高 ~110 cm，MGW 1,134 kg，皮重依轻/重型板为 45–80 kg）。'
     ]
   },
   {
-    id: 'PQP', code: 'PQP', keyLetter: 'Q', alias: 'B767 腹舱专用板', category: 'belly', categoryLabel: '腹舱中小板',
+    id: 'PQP', code: 'PQP', keyLetter: 'Q', alias: 'B767 腹舱板 / FQA', category: 'belly', categoryLabel: '腹舱中小板',
     lengthCm: 244, widthCm: 153, lengthIn: 96, widthIn: 60.4, lengthMm: 2438, widthMm: 1534, areaSqm: 3.74, tareKg: '70–85 kg', popularity: 5,
     contours: [
-      { id: 'ld', name: 'B767 窄腹舱轮廓', heightCm: 160, heightIn: 64, cbm: '5.0–5.5', mgw: '2,449 kg', shape: 'belly-chamfer', desc: '专为 B767 较窄 belly 机身设计（96" × 60.4"，限高 160 cm ≈ 63"，LD2/LD8 箱高 64"/163 cm），需该 B767 配前下舱大货门（244×170cm）方可装入。' }
+      {
+        id: 'ld', name: 'B767 窄腹舱轮廓', heightCm: 160, heightIn: 63, cbm: '5.0–5.5', mgw: '2,449 kg', shape: 'belly-chamfer',
+        desc: '专为 B767 窄腹舱设计（96" × 60.4" = 244 × 153 cm，实操限高 160 cm / 63"，IATA 标准 64"/162.6 cm）：153 cm 窄边可直进 178×175 cm 后舱门/标准窄门并在球垫旋转横锁（部分航司记作 FQA / PNA）！'
+      }
     ],
     aircraft: ['B767F', 'B767_PAX'],
     fuselageMode: 'b767-belly',
-    mnemonic: 'Q = B767 瘦腹舱专属！96 × 60.4 英寸（244 × 153 cm），比 PLA 短 74 cm，正好横进 B767 大门下舱。',
+    mnemonic: 'Q = B767 后舱与窄门通吃板！244 × 153 cm，153 cm 窄边直进 178 cm 门旋转横锁（前大门舱则可纵放 4 块 PMC）。',
     tips: [
-      'B767 下舱窄，常规 125"（318 cm）长的 PMC/PAG 无法横放进 B767 腹舱，必须换 PQP 板或 DPE/DQF 箱。',
-      '注意核实该架 B767 是否选装了前下舱大货门（部分纯客机标配窄门仅 178×122 cm，连 PQP 高货也受限）。'
+      'B767 后下舱门及少数窄门客机前门净框为 178×175 cm（受 178 cm 门宽所限进不了 PMC），PQP 板凭 153 cm 窄边可全系无障碍进出横锁。',
+      '若货长 >232 cm 需用 96×125 PMC 飞 B767-300ER，须核实该机配 340×175 cm 前大货门（前舱可纵放 4 块 PMC）；部分航司手册将 PQP 登记为 FQA 或 PNA。'
     ]
   },
   {
     id: 'PBA', code: 'PBA / PBP', keyLetter: 'B', alias: '传统窄体短板', category: 'narrow', categoryLabel: '窄体短板',
     lengthCm: 274, widthCm: 224, lengthIn: 108, widthIn: 88, lengthMm: 2743, widthMm: 2235, areaSqm: 6.13, tareKg: '90–105 kg', popularity: 6,
     contours: [
-      { id: 'narrow', name: '窄体主舱圆拱轮廓', heightCm: 205, heightIn: 81, cbm: '9.8–11.0', mgw: '4,536 kg', shape: 'narrow-arch', desc: '88" × 108"（224 × 274 cm），长边两端呈明显圆拱收口，常见于老款 B737-300F / -400F 等支线货机。' }
+      {
+        id: 'narrow', name: '窄体短板圆拱轮廓', heightCm: 203, heightIn: 80, cbm: '9.8–10.8', mgw: '3,629–4,536 kg', shape: 'narrow-arch',
+        desc: '传统窄体短板（88" × 108" = 224 × 274 cm，两端圆拱收口限高约 198–205 cm），现主要用于少数早期特定改装老机型及特定航司支线构型。'
+      }
     ],
     aircraft: ['B737F', 'B757F', 'B767F', 'A321P2F'],
     fuselageMode: 'narrow-main',
-    mnemonic: 'B = 108 短板（88 × 108 英寸 = 224 × 274 cm）。老款 B737-300F/400F 标配，注意与新款 B737-800BCF 区分！',
+    mnemonic: 'B = 108 传统窄体短板（88 × 108 英寸 = 224 × 274 cm），现仅用于少数早期特定改装老构型，切勿误当所有 737-300F 标配！',
     tips: [
-      '老一代 B737-300F/-400F 主力用 88×108（PBA），而新一代 B737-800BCF 主舱已普遍采用 88×125（PAG/AAY）！',
-      '顶部双侧圆拱收口很大，上部空间窄，不能按长方体满算装货方数。'
+      '重要纠偏：AEI 等主流改装的 B737-300SF（8–9个88×125位+半板位）与 -400SF（10个88×125位）主舱本身即用 PAG(88×125)，PBA(88×108) 并非 737-300F/400F 统一标配，仅见于少数早期特定改装构型！',
+      '顶部双侧圆拱收口明显（常规限高 198–205 cm，尾位更低），上部空间窄，不能按长方体满算装货方数。'
     ]
   },
   {
     id: 'PRA', code: 'PRA', keyLetter: 'R', alias: '16尺超长板', category: 'special', categoryLabel: '特种超长',
-    lengthCm: 498, widthCm: 244, lengthIn: 196, widthIn: 96, lengthMm: 4978, widthMm: 2438, areaSqm: 12.14, tareKg: '290–340 kg',
+    lengthCm: 498, widthCm: 244, lengthIn: 196, widthIn: 96, lengthMm: 4978, widthMm: 2438, areaSqm: 12.14, tareKg: '400–470 kg',
     overhangSpec: '适用 3.2–4.8 m 超长单件 · 缺板时常用「双 PMC 连板」替代', popularity: 7, isMachinery: true,
     contours: [
-      { id: 'q6', name: 'Q6 主舱单边收口', heightCm: 244, heightIn: 96, cbm: '26.0–28.0', mgw: '11,340 kg', shape: 'main-asym', desc: '16 英尺（498 cm）重型长板，沿大型 Freighter 主舱纵向顺机身锁固（占约 1.5 个纵向板位），装超长机械或整车。' },
-      { id: 'q7', name: 'Q7 主舱超高轮廓', heightCm: 300, heightIn: 118, cbm: '30.5–33.0', mgw: '11,340 kg', shape: 'q7-asym', desc: '仅限 B747F / B777F 主舱高板位（若走 B747F 鼻门直进，注意鼻门净高约 249 cm 限 Q6 级高度）。' }
+      {
+        id: 'q6', name: 'Q6 主舱单边收口', heightCm: 244, heightIn: 96, cbm: '26.0–28.0', mgw: '11,340 kg', shape: 'main-asym',
+        desc: '16 英尺（498 cm）中空箱式厚芯重型长板（结构厚 55–70 mm，含网皮重 400–470 kg！），沿大型货机主舱纵向顺机身锁固，装超长机械或整车。'
+      },
+      {
+        id: 'q7', name: 'Q7 主舱超高轮廓', heightCm: 300, heightIn: 118, cbm: '30.5–33.0', mgw: '11,340 kg', shape: 'q7-asym',
+        desc: '仅限 B747F / B777F 主舱高板位（若走 B747F 鼻门直进，注意鼻门净高约 249 cm 限 Q6 级高度，且须扣 6–7 cm 重板自身厚度）。'
+      }
     ],
-    aircraft: ['B747F', 'B747BCF', 'B777F'],
+    aircraft: ['B747F', 'B747BCF', 'B777F', 'A330F'],
     fuselageMode: 'wide-dual',
-    mnemonic: 'R = 16尺超长板（196 × 96 英寸 ≈ 4.98 m），自重约 310 kg，专门伺候 3.2–4.8 米不可拆大件！',
+    mnemonic: 'R = 16尺重型箱式长板（196 × 96 英寸 ≈ 4.98 m），厚芯 55–70 mm、自重约 430–450 kg，伺候 3.2–4.8 米大件！',
     tips: [
-      '许多二线机场无现成 PRA 库存，实操中 3.2–4.8 m 长货极常向航司申请用「两块标准 PMC 连板（Married / Overhang Pallet）」装载。',
-      '超长板一律纵向顺机身锁在主舱（宽 244 cm 占半幅机舱），绝不会拿来拼普通小托盘普货。'
+      '皮重与板厚防坑：16 尺 PRA 采用双层铝蒙皮夹纵梁/中空挤压箱式结构（厚 55–70 mm，非 4.5mm 薄板），Satco/PalNet/LH 含网实重 400–470 kg，算 MGW 与净高时必扣！',
+      '二线机场常缺现成 PRA 库存，实操中 3.2–4.8 m 长货极常向航司申请「双 PMC 连板（Married Pallet）」替代；A330-200F / EFW P2F 选装锁轨构型亦可报航司核查承运。'
     ]
   },
   {
     id: 'PGA', code: 'PGA / PGE', keyLetter: 'G', alias: '20尺超长板', category: 'special', categoryLabel: '特种超长',
     lengthCm: 606, widthCm: 244, lengthIn: 238.5, widthIn: 96, lengthMm: 6058, widthMm: 2438, areaSqm: 14.77, tareKg: '480–550 kg',
-    overhangSpec: '适用 4.9–5.9 m 重型超长件 · 强烈优先原厂 B747F 鼻门', popularity: 8, isMachinery: true,
+    overhangSpec: '适用 4.9–5.9 m 重型超长件 · 宽大件认准原厂 B747F 鼻门', popularity: 8, isMachinery: true,
     contours: [
-      { id: 'q6', name: 'Q6 鼻门/主舱轮廓', heightCm: 244, heightIn: 96, cbm: '32.0–34.5', mgw: '13,608 kg', shape: 'main-asym', desc: '20 英尺（606 cm）重型超长板（自重约半吨！），原厂 B747-400F / -8F 机头鼻门（净高 ~249 cm）直进最顺畅！' },
-      { id: 'q7', name: 'Q7 侧门超高轮廓', heightCm: 300, heightIn: 118, cbm: '37.5–40.5', mgw: '13,608 kg', shape: 'q7-asym', desc: '注意：B747F 鼻门限高约 249 cm 进不了 300 cm 高货；6m 长且超 2.5m 高的货物从侧门无法转弯，实操极易拒载！' }
+      {
+        id: 'q6', name: 'Q6 鼻门/主舱轮廓', heightCm: 244, heightIn: 96, cbm: '32.0–34.5', mgw: '11,340–13,608 kg', shape: 'main-asym',
+        desc: '20 英尺（606 cm）重型箱式结构长板（厚 55–70 mm，皮重 ~500 kg；LH/CV 标准 MGW 11,340 kg，中翼重锁位特批可达 13,608 kg），原厂 B747F 鼻门直进最顺畅！'
+      },
+      {
+        id: 'q7', name: 'Q7 侧门超高轮廓', heightCm: 300, heightIn: 118, cbm: '37.5–40.5', mgw: '11,340–13,608 kg', shape: 'q7-asym',
+        desc: '注意：B747F 鼻门限高约 249 cm 进不了 300 cm 高货；6m 长且宽高的货物从侧门无法转弯，实操极易拒载！'
+      }
     ],
-    aircraft: ['B747F', 'B777F'],
+    aircraft: ['B747F', 'B777F', 'A330F'],
     fuselageMode: 'wide-dual',
-    mnemonic: 'G = Giant 20尺巨板（6.06 m 长，皮重 ~500 kg），认准原厂 B747F 掀机头（Nose Door），客改货 BCF 没鼻门！',
+    mnemonic: 'G = Giant 20尺巨板（6.06 m 长，厚芯 55–70mm，皮重 ~500 kg），宽重件认准原厂 B747F 掀机头，客改货 BCF 没鼻门！',
     tips: [
-      '只有波音原厂 B747-400F / -400ERF / -8F 才有机头鼻门！客改货 B747-400BCF / BDSF 没有鼻门！',
-      'B777F 只有侧货门（净宽约 372 cm），6 米整板仅在货物较窄较矮允许斜插旋转时才能进舱，必须走航司 Loadability Check。'
+      '只有波音原厂 B747-400F / -400ERF / -8F 才有机头鼻门！客改货 B747-400BCF / BDSF 没有鼻门；MGW 常规按 11,340 kg 控制（13,608 kg 限加强板与中翼重位特批）。',
+      'B777F（372cm 侧门）及选装 20 尺锁轨的 A330-200F/P2F 仅在货物较窄矮允许斜插旋转时可专项送审装入，必须附三视图走航司 Loadability Check。'
     ]
   }
 ];
@@ -12450,11 +12541,12 @@ const AIRCRAFT_DB = [
     shortTag: '鼻门+侧门全能王 · 110–134t',
     hasNoseDoor: true,
     payloadRange: 'B747-400F: ~110–112 t | B747-8F: ~130–134 t',
-    positionsSummary: '主舱 30 块 (-400F) / 34 块 (-8F) PMC + 下舱 9–12 块 PMC 低板',
-    posMgw: '主舱标准 6,804 kg（中翼重位兼容 11.3t PRA / 13.6t PGA）· 下舱 4,626 kg',
-    bulkPieceLimit: '尾部散舱人工单件 ≤80 kg（特批极限 150 kg）',
-    floorLoadMain: 1953, floorLoadLower: 732, runningLoadNote: '中翼重板位上限 ~1,953 kg/㎡ (400 lb/ft²)，常规主舱位多按 1,465 kg/㎡ (300 lb/ft²) 核计垫木；下舱 ~732 kg/㎡ (150 lb/ft²)',
-    safeBoxCm: { L: 300, W: 232, H: 234, note: '主舱 Q6 闭眼接净尺（申 Q7 中线侧净高可达 ~288 cm；走原厂鼻门直进长达 6–12m+ 免拐弯！）' },
+    positionsSummary: '主舱 30 块 (-400F) / 34 块 (-8F) PMC + 下舱 9 块 (-400F) / 12 块 (-8F) PMC 低板',
+    posMgw: '主舱标准 6,804 kg（中翼重位兼容 11.3t PRA / 13.6t PGA，跨板工程特批更高）· 下舱 4,626–5,035 kg',
+    bulkPieceLimit: '常见免批参考线 ≤80 kg（部分航司限 32–50 或 100–150 kg，以手册为准）',
+    floorLoadMain: 1465, floorLoadHeavyZone: 1953, floorLoadMainLabel: '常规1,465(中翼1,953)', floorLoadLower: 732,
+    runningLoadNote: '参考值：常规主舱位 1,465 kg/㎡ (中翼重位 1,953)，下舱 732 kg/㎡（以执飞航司 W&B 手册为准）',
+    safeBoxCm: { L: 300, W: 232, H: 234, note: '主舱 Q6 免审净尺（申 Q7 中线净高 ~288 cm；走原厂鼻门直进长达 6–12m+ 免拐弯！）' },
     doors: [
       { id: 'nose', name: '机头鼻门 (Nose Door)', w: 264, h: 249, sopH: 244, primary: true, tag: '直捅免拐弯' },
       { id: 'side', name: '主舱大侧门 (Main Side)', w: 340, h: 305, sopH: 300, primary: true, tag: '可进Q7超高' },
@@ -12464,16 +12556,19 @@ const AIRCRAFT_DB = [
     turnTable: [
       '长 ≤318 cm：侧门可打满 Q7 总高 300 cm（宽 ≤234 cm）',
       '长 320–606 cm（16/20尺板）：走【机头鼻门】宽 ≤235 × 高 ≤240 cm 笔直推进零折减！',
-      '长 >610 cm（超长油气管/航发/特种件）：仅原厂 B747F 鼻门可接（按航司配载表核准可达 12–15m+）；若高 >249 cm 只能走侧门，长度严限 ≤460 cm。'
+      '长 >610 cm（超长油气管/航发）：原厂鼻门配载表核准可达 12–16m+；若高 >244 cm 只能走侧门，限长 ≤460 cm。'
     ],
     rules: {
       maxH_std: 234, maxH_special: 290, maxW_std: 234, maxW_abs: 242,
-      maxL_std: 306, maxL_nose: 1200, maxL_sideTurn: 460, maxPieceKg: 13000, isBulkOnly: false
+      maxL_std: 306, maxL_nose: 1200, specialMaxL_nose: 1650, maxL_sideTurn: 460,
+      turnCurve: [[360, 232, 290], [420, 195, 265], [460, 160, 250]],
+      maxPieceKg: 13000, specialMaxPieceKg: 28000,
+      maxLotKg: 112000, maxLotCbm: 620, structMaxKg: 134000, structMaxCbm: 690, isBulkOnly: false
     },
     pitfalls: [
-      '订超长货头号铁律：必须核对航班具体飞机注册号或子机型！只有原厂 B747-400F / -400ERF / -8F 才有鼻门，客改货 BCF/BDSF 机头打不开！',
-      '鼻门净高约 249 cm（打板封顶 244 cm）：如果一件货既长 5.8 米、又高 2.8 米，鼻门太矮进不去、侧门太长转不过弯，照样拒载！',
-      'Q7（300 cm）高板位通常位于主舱中后段，机头收窄区仅能打低轮廓板。'
+      '订超长货头号铁律：必须核对注册号或子机型！只有原厂 B747-400F / -400ERF / -8F 才有鼻门，客改货 BCF/BDSF 机头打不开！',
+      '鼻门净高约 249 cm（打板封顶 244 cm）：若货物既长 5.8 米又高 2.8 米，鼻门太矮进不去、侧门太长转不过弯，照样拒载！',
+      'Q7（300 cm）高板位位于主舱中后段，机头收窄区仅能打低轮廓板；单件超常规重限可附三视图/支脚图送航司专项工程配载。'
     ],
     compat: {
       PMC: { st: 'ok', label: '绝对主力', cidx: 1, note: 'Q6/Q7/LD 全通吃' },
@@ -12482,48 +12577,53 @@ const AIRCRAFT_DB = [
       PKC: { st: 'ok', label: '下舱兼容', cidx: 0, note: '与 AKE 同位互换' },
       PQP: { st: 'warn', label: '较少使用', cidx: 0, note: '大宽体常规直接用 PMC/PLA' },
       PBA: { st: 'warn', label: '非标少用', cidx: 0, note: '仅特殊中转兼容' },
-      PRA: { st: 'ok', label: '完美适配', cidx: 0, note: '16 尺重板主力' },
+      PRA: { st: 'ok', label: '完美适配', cidx: 0, note: '16 尺重板主力(皮重400–470kg)' },
       PGA: { st: 'ok', label: '鼻门首选', cidx: 0, note: '20 尺巨板直进标杆' }
     }
   },
   {
     id: 'B747BCF', group: 'freighter', groupLabel: '全货机 Freighter',
     name: 'B747-400BCF / BDSF (客改无鼻门)',
-    shortTag: '仅侧货门 · 超长件严审转弯',
+    shortTag: '仅侧货门 · 大鹅头前舱限Q6',
     hasNoseDoor: false,
     payloadRange: '~102–108 t（客改货结构业载略低于原厂 -400F）',
-    positionsSummary: '主舱典型 30 块 PMC + 下舱 9–10 块 PMC 低板（机头焊死无鼻门！）',
-    posMgw: '主舱标准 6,804 kg · 下舱 4,626 kg',
-    bulkPieceLimit: '尾部散舱人工单件 ≤80 kg（极限 150 kg）',
-    floorLoadMain: 1953, floorLoadLower: 732, runningLoadNote: '中翼重板位上限 ~1,953 kg/㎡ (400 lb/ft²)，常规主舱位多按 1,465 kg/㎡ (300 lb/ft²) 核计垫木；下舱 ~732 kg/㎡',
-    safeBoxCm: { L: 300, W: 232, H: 234, note: '常规 PMC Q6/Q7 高货与原厂机基本一致，但超 3.2m 长货必须严审侧门 90° 转弯！' },
+    positionsSummary: '主舱典型 30 块 PMC + 下舱 9 块 PMC 低板（机头焊死无鼻门，加长上层甲板下前舱限 Q6！）',
+    posMgw: '主舱标准 6,804 kg（特定重位支持 11.3t）· 下舱 4,626 kg',
+    bulkPieceLimit: '常见免批参考线 ≤80 kg（部分航司限 32–50 或 100–150 kg，以手册为准）',
+    floorLoadMain: 1465, floorLoadHeavyZone: 1953, floorLoadMainLabel: '常规1,465(中翼1,953)', floorLoadLower: 732,
+    runningLoadNote: '参考值：常规主舱位 1,465 kg/㎡ (中翼重位 1,953)，下舱 732 kg/㎡（以执飞航司 W&B 手册为准）',
+    safeBoxCm: { L: 300, W: 232, H: 234, note: '常规 PMC Q6 及后段 Q7 可装，但无鼻门且前段大鹅头下限 Q6，超 3.2m 长货必审侧门 90° 转弯！' },
     doors: [
       { id: 'side', name: '主舱侧货门 (Main Side)', w: 340, h: 305, sopH: 298, primary: true, tag: '唯一主舱入口' },
       { id: 'lower', name: '下舱大货门 (Lower)', w: 264, h: 168, sopH: 160, tag: '腹舱低板' },
       { id: 'bulk', name: '散货门 (Bulk)', w: 112, h: 119, sopH: 110, tag: '散装小件' }
     ],
     turnTable: [
-      '长 ≤318 cm：可打 Q6 (244 cm) 及中后段 Q7 (~295–300 cm)',
-      '长 330–450 cm：侧门斜插拐弯，建议宽 ≤185 cm × 高 ≤225 cm',
-      '长 460–540 cm：仅限窄矮细长件（宽 ≤115 cm × 高 ≤175 cm）查表特批；宽体 20 尺重货无法转弯！'
+      '长 ≤318 cm：可打 Q6 (244 cm) 及中后段 Q7 (~295–298 cm)',
+      '长 330–450 cm：340 cm 侧门斜插拐弯，建议宽 ≤185 cm × 高 ≤225 cm',
+      '长 460–540 cm：仅限窄矮细长件（宽 ≤115 × 高 ≤175 cm；细管特批至 ~6.8m），宽体 20 尺重货无法转弯！'
     ],
     rules: {
       maxH_std: 234, maxH_special: 288, maxW_std: 232, maxW_abs: 240,
-      maxL_std: 306, maxL_nose: 0, maxL_sideTurn: 540, maxPieceKg: 9500, isBulkOnly: false
+      maxL_std: 306, maxL_nose: 0, maxL_sideTurn: 540,
+      turnCurve: [[360, 228, 265], [450, 185, 225], [540, 115, 175]],
+      specialMaxL_slender: 680, specialSlenderMaxW: 100, specialSlenderMaxH: 145,
+      maxPieceKg: 9500, specialMaxPieceKg: 15000,
+      maxLotKg: 102000, maxLotCbm: 560, structMaxKg: 108000, structMaxCbm: 600, isBulkOnly: false
     },
     pitfalls: [
-      '血泪教训：运力表上简写“744 / 74Y”时，务必确认是不是 BCF/BDSF 客改货——没有鼻门，5.5m 宽大设备拉到机场绝对装不进！',
-      '部分早期 BDSF 改装机型侧货门净高略紧，超 290 cm 极限高板务必提前报航司确认。'
+      '血泪教训：运力表简写“744 / 74Y”时务必核实是否 BCF/BDSF 客改货——无鼻门，5.5m 宽大设备在侧门绝对拐不进去！',
+      '“大鹅头”限高差异：客改货保留原客机加长上层甲板，导致主舱前段约 8–9 个板位锁死 244 cm (Q6)，Q7 高板位显著少于原厂 -400F！'
     ],
     compat: {
-      PMC: { st: 'ok', label: '绝对主力', cidx: 1, note: '主/下舱标准主力' },
+      PMC: { st: 'ok', label: '绝对主力', cidx: 1, note: '主30+下9块标准主力' },
       PAG: { st: 'ok', label: '完全兼容', cidx: 3, note: '兼容 88 英寸锁位' },
       PLA: { st: 'ok', label: '下舱常用', cidx: 0, note: '下舱补位' },
       PKC: { st: 'ok', label: '下舱兼容', cidx: 0, note: 'LD3 位互换' },
       PQP: { st: 'warn', label: '极少使用', cidx: 0, note: '非主力规格' },
       PBA: { st: 'warn', label: '极少使用', cidx: 0, note: '非主力规格' },
       PRA: { st: 'warn', label: '需审侧门拐弯', cidx: 0, note: '16 尺件受 340cm 侧门旋转限制' },
-      PGA: { st: 'no', label: '无鼻门常规禁收', cidx: 0, note: '20 尺宽大件无法从侧门拐进主舱' }
+      PGA: { st: 'warn', label: '仅极窄件特批', cidx: 0, note: '无鼻门，宽大20尺件禁收(仅细长件送审)' }
     }
   },
   {
@@ -12532,28 +12632,33 @@ const AIRCRAFT_DB = [
     shortTag: '372cm超宽侧门 · ~102t',
     hasNoseDoor: false,
     payloadRange: '~100–103 t（欧美干线班次最密的双发重型货机）',
-    positionsSummary: '主舱 27 块 PMC（双排纵列，含 Q6/Q7）+ 下舱 10 块 PMC 低板',
-    posMgw: '主舱标准 6,804 kg（特定重位支持 11.3t）· 下舱 4,626 kg',
-    bulkPieceLimit: '尾部散舱人工单件 ≤80 kg（门宽仅 91 cm！）',
-    floorLoadMain: 1953, floorLoadLower: 732, runningLoadNote: '中翼重板位上限 ~1,953 kg/㎡ (400 lb/ft²)，常规主舱位多按 1,465 kg/㎡ (300 lb/ft²) 核计垫木；下舱 ~732 kg/㎡ (150 lb/ft²)',
-    safeBoxCm: { L: 300, W: 232, H: 234, note: '主舱 Q6 闭眼接；申 Q7 中线侧净高 ≤288 cm；侧门宽达 372 cm，对 4m 级长件比 B747 侧门更友好。' },
+    positionsSummary: '主舱 27 块 PMC（双排纵列，含 Q6/Q7）+ 下舱 10 块 PMC 低板（前6+后4）',
+    posMgw: '主舱常规 6,804 kg（重板位 11.3t，ANA 等特种跨板位工程送审最高 ~21.6 t）· 下舱 4,626–5,035 kg',
+    bulkPieceLimit: '常见免批参考线 ≤80 kg（门宽仅 91 cm，以航司手册为准）',
+    floorLoadMain: 1465, floorLoadLower: 976, floorLoadMainLabel: '1,465', floorLoadLowerLabel: '集装976/散732',
+    runningLoadNote: '参考值：主舱标准 1,465 kg/㎡ (300 lb/ft²)，下舱集装位 976 / 散舱 732 kg/㎡（以执飞航司 W&B 手册为准）',
+    safeBoxCm: { L: 300, W: 232, H: 234, note: '主舱 Q6 闭眼接；申 Q7 中线净高 ≤288 cm；372cm 超宽侧门细长件专项送审可达 ~8.5 m！' },
     doors: [
       { id: 'side', name: '主舱超宽侧门 (Main Side)', w: 372, h: 305, sopH: 300, primary: true, tag: '宽达372cm' },
       { id: 'lower', name: '前/后下舱门 (Lower)', w: 269, h: 170, sopH: 160, tag: '腹舱低板' },
       { id: 'bulk', name: '散货门 (Bulk)', w: 91, h: 114, sopH: 105, tag: '窄散舱门' }
     ],
     turnTable: [
-      '长 ≤318 cm：主舱双排单边收口可打 Q6 (244 cm) / Q7 (300 cm)',
-      '长 320–480 cm（16尺板区间）：372 cm 大门斜插余量好，宽 ≤195 × 高 ≤235 cm 常可通行',
-      '长 490–585 cm：无鼻门限制显现，宽须压至 ≤125–145 cm 且高 ≤190 cm 走航司 Loadability Check。'
+      '长 ≤318 cm：主舱双排单边收口可打 Q6 (244 cm) / Q7 (295–300 cm)',
+      '长 320–480 cm（16尺板区间）：372 cm 宽门斜插余量充裕，宽 ≤195 × 高 ≤235 cm 常可通行',
+      '长 490–585 cm 宽 ≤145×高 ≤190 cm 查表可过；长 586–850 cm 细长件（宽≤115×高≤155）或 10.5–21.6t 重件须附三视图送航司配载专项审核！'
     ],
     rules: {
       maxH_std: 234, maxH_special: 290, maxW_std: 234, maxW_abs: 242,
-      maxL_std: 306, maxL_nose: 0, maxL_sideTurn: 585, maxPieceKg: 10500, isBulkOnly: false
+      maxL_std: 306, maxL_nose: 0, maxL_sideTurn: 585,
+      turnCurve: [[372, 232, 275], [480, 195, 235], [585, 145, 190]],
+      specialMaxL_slender: 850, specialSlenderMaxW: 115, specialSlenderMaxH: 155,
+      maxPieceKg: 10500, specialMaxPieceKg: 21600,
+      maxLotKg: 102000, maxLotCbm: 520, structMaxKg: 103000, structMaxCbm: 540, isBulkOnly: false
     },
     pitfalls: [
-      '虽然侧门宽达 372 cm，但依然没有鼻门！超过 5 米且宽 >1.6 米的重型整机通常转不进舱，需改配原厂 B747F。',
-      'B777F 的 Bulk 散货门净宽只有 91 cm，大纸箱/卡板货绝对进不了散货舱，只能打板进下舱或主舱。'
+      '主舱地板载荷纠偏：B777F 主舱标准面载荷为 1,465 kg/㎡ (300 lb/ft²，并非 B747 中翼的 1,953)，超压模具/设备必铺长枕木跨梁分摊！',
+      '特种货别盲目拒单也别盲目秒接：虽无鼻门进不了宽体 6m 大箱，但据 ANA 777F 等航司规范，细长件侧门斜进可达 ~8.5 m、跨板特种重件可达 ~21.6 t（须附三视图/支脚图专项送审）！'
     ],
     compat: {
       PMC: { st: 'ok', label: '绝对主力', cidx: 1, note: '主27+下10标准板位' },
@@ -12563,7 +12668,7 @@ const AIRCRAFT_DB = [
       PQP: { st: 'warn', label: '极少使用', cidx: 0, note: '非 B777 常用板' },
       PBA: { st: 'warn', label: '极少使用', cidx: 0, note: '非主力板型' },
       PRA: { st: 'ok', label: '主舱常用', cidx: 0, note: '372cm 侧门适配 16 尺件' },
-      PGA: { st: 'warn', label: '严审侧门转弯', cidx: 0, note: '仅窄矮 20 尺件可斜插进舱' }
+      PGA: { st: 'warn', label: '严审侧门转弯', cidx: 0, note: '窄矮件斜插专项送审可装' }
     }
   },
   {
@@ -12572,28 +12677,33 @@ const AIRCRAFT_DB = [
     shortTag: '限Q6(244cm) · 禁收Q7超高!',
     hasNoseDoor: false,
     payloadRange: 'A330-200F: ~65–70 t | A330-300P2F: ~60–63 t（泡货性价比高）',
-    positionsSummary: '主舱 22–26 块 PMC（双排纵列）+ 下舱 8–10 块 PMC 低板',
-    posMgw: '主舱 6,804 kg（-300P2F 部分位限 4,626–6,033 kg）· 下舱 4,626 kg',
-    bulkPieceLimit: '尾部散舱人工单件 ≤80 kg（极限 150 kg）',
-    floorLoadMain: 1465, floorLoadLower: 732, runningLoadNote: '注意：-300P2F 客改货主舱地板载荷常按 ~1,465 kg/㎡ 控制（低于 B777F）',
-    safeBoxCm: { L: 300, W: 230, H: 230, note: '主舱最高仅支持 Q6 (~240–244 cm)！任何净高超 235 cm 的货物严禁排 A330F！' },
+    positionsSummary: '-200F 主舱 22–23 块 + 下舱 8 块 PMC；-300P2F 主舱 26 块 + 下舱 10 块 PMC（可选装16/20尺锁轨）',
+    posMgw: '主舱 6,804 kg（-300P2F 部分位限 4,626–6,033 kg，选装重轨可更高）· 下舱 4,626 kg',
+    bulkPieceLimit: '常见免批参考线 ≤80 kg（部分航司限 32–50 或 100–150 kg，以手册为准）',
+    floorLoadMain: 1465, floorLoadLower: 732,
+    runningLoadNote: '参考值：主舱约 1,465 kg/㎡ (-300P2F 前后段有分区限制)，下舱 732 kg/㎡（以航司 W&B 手册为准）',
+    safeBoxCm: { L: 300, W: 230, H: 230, note: '主舱最高仅支持 Q6 (~240–244 cm)！任何净高超 238 cm 的货物严禁排 A330F！' },
     doors: [
       { id: 'side', name: '主舱侧货门 (Main Side)', w: 358, h: 256, sopH: 244, primary: true, tag: '门高仅256cm!' },
       { id: 'lower', name: '前/后下舱门 (Lower)', w: 270, h: 168, sopH: 160, tag: '腹舱低板' },
-      { id: 'bulk', name: '散货门 (Bulk)', w: 95, h: 112, sopH: 104, tag: '散装小件' }
+      { id: 'bulk', name: '散货门 (Bulk)', w: 95, h: 107, sopH: 85, tag: '斜置散舱门' }
     ],
     turnTable: [
-      '长 ≤318 cm：主舱最高打 Q6 (240–244 cm)，无 300 cm 超高板位！',
-      '长 320–440 cm：宽 ≤175 cm × 高 ≤215 cm 需报航司核查侧门旋转',
-      '长 >460 cm：受机舱直径与地板载荷限制，仅细长轻件可特批。'
+      '长 ≤318 cm：主舱最高打 Q6 (240–244 cm)，绝无 300 cm 超高板位！',
+      '长 320–460 cm：358 cm 侧门斜插，宽 ≤175 cm × 高 ≤215 cm 报航司核查旋转',
+      '长 461–605 cm：A330-200F / EFW P2F 可选装 16/20 尺锁轨，窄矮长件（宽≤125×高≤175）须报航司核查构型与转弯。'
     ],
     rules: {
       maxH_std: 230, maxH_special: 242, maxW_std: 230, maxW_abs: 238,
-      maxL_std: 306, maxL_nose: 0, maxL_sideTurn: 460, maxPieceKg: 6500, isBulkOnly: false
+      maxL_std: 306, maxL_nose: 0, maxL_sideTurn: 460,
+      turnCurve: [[360, 226, 235], [440, 175, 215], [460, 145, 195]],
+      specialMaxL_slender: 605, specialSlenderMaxW: 125, specialSlenderMaxH: 175,
+      maxPieceKg: 6500, specialMaxPieceKg: 11000,
+      maxLotKg: 62000, maxLotCbm: 380, structMaxKg: 70000, structMaxCbm: 430, isBulkOnly: false
     },
     pitfalls: [
-      '高频翻车点：业务员按“宽体全货机都能打 3 米 Q7”接了 2.75 米高机柜，结果订到川航/顺丰/外航 A330F——主舱门只有 256 cm 高，根本进不去！',
-      'A330-300P2F 舱位多但总业载约 61t，最喜欢轻泡电商货，接单件 5t+ 重铁块要格外小心单板位限重。'
+      '高频翻车点：业务员按“宽体货机都能打 3 米 Q7”接了 2.75 米高机柜，订到 A330F——主舱门净高仅 256 cm，根本进不去！',
+      '16/20 尺长板核查：原厂 A330-200F 与 EFW A330P2F 官方提供 16/20 尺板选装锁轨构型，遇长件勿一刀切判死，须报执飞航司核实锁轨与侧门斜插包络。'
     ],
     compat: {
       PMC: { st: 'ok', label: '主力(限Q6)', cidx: 1, note: '最高 244cm，无 Q7 位！' },
@@ -12602,159 +12712,177 @@ const AIRCRAFT_DB = [
       PKC: { st: 'ok', label: '下舱兼容', cidx: 0, note: 'LD3 位兼容' },
       PQP: { st: 'warn', label: '极少使用', cidx: 0, note: '一般直接用 PMC/PLA' },
       PBA: { st: 'warn', label: '极少使用', cidx: 0, note: '非标少用' },
-      PRA: { st: 'warn', label: '限高且审转弯', cidx: 0, note: '限高 ≤240cm 且审侧门旋转' },
-      PGA: { st: 'no', label: '常规禁收', cidx: 0, note: '不支持 20 尺重板' }
+      PRA: { st: 'warn', label: '按航司构型核查', cidx: 0, note: 'A330-200F / EFW A330P2F 可选装16/20尺板锁轨，须报航司核查' },
+      PGA: { st: 'warn', label: '按航司构型核查', cidx: 0, note: 'A330-200F / EFW A330P2F 可选装16/20尺板锁轨，须报航司核查' }
     }
   },
   {
     id: 'B767F', group: 'freighter', groupLabel: '全货机 Freighter',
     name: 'B767-300F / BCF (快递与区域主力)',
-    shortTag: '主舱88板双排 · 门高218cm',
+    shortTag: '门高259-262/中线244 · 前下舱4块PMC',
     hasNoseDoor: false,
-    payloadRange: '~50–54 t（顺丰/FedEx/UPS/DHL 亚太与跨太主力机型）',
-    positionsSummary: '主舱双排纵放 24 块 PAG (88"×125") + 窄下舱 7 块 PQP (或 30 个 LD2 / 15 个 LD8)',
-    posMgw: '主舱 PAG 常见 6,033 kg（部分位 4,626 kg）· 下舱 PQP 2,449 kg',
-    bulkPieceLimit: '散货舱人工单件 ≤80 kg（极限 150 kg）',
-    floorLoadMain: 1465, floorLoadLower: 732, runningLoadNote: '主舱常见上限 ~1,465 kg/㎡ (300 lb/ft²)，下舱 ~732 kg/㎡',
-    safeBoxCm: { L: 300, W: 210, H: 196, note: '主舱认准 88 板净宽 ≤210 cm、净高 ≤196 cm（双排总限高 ~208 cm，主侧门高仅 218 cm）！' },
+    payloadRange: '~50–54 t（顺丰/ANA/Atlas/FedEx/UPS/DHL 亚太与跨太主力）',
+    positionsSummary: '主舱双排 24 块 PAG (或单排备选 19 块 PMC) + 下舱典型「前舱 4 块 96×125 PMC + 后舱 14 个 LD2」（或全下舱 30 个 LD2 / 15 个 LD8·PQP）',
+    posMgw: '主舱 PAG 新款 6,804 / 老款 4,626–6,033 kg · 前下舱 PMC 4,626 kg · 后下舱 PQP 2,449 kg',
+    bulkPieceLimit: '常见免批参考线 ≤80 kg（部分航司限 32–50 或 100–150 kg，以手册为准）',
+    floorLoadMain: 1221, floorLoadMainLabel: '1,221–1,465', floorLoadLower: 732,
+    runningLoadNote: '参考值：主舱 1,221–1,465 kg/㎡（如 ANA 767F 主舱为 1,221 [250 lb/ft²]，算垫木取保守值 1,221），下舱 732（以航司 W&B 为准）',
+    safeBoxCm: { L: 300, W: 210, H: 200, note: '主舱免审净宽 ≤210×净高 ≤200 cm（兼容 AAY 箱 208cm）；敞口 PAG / AAX 箱靠中线侧最高可达 244 cm (96")！' },
     doors: [
-      { id: 'side', name: '主舱侧门 (Main Side)', w: 340, h: 218, sopH: 208, primary: true, tag: '门高仅218cm' },
-      { id: 'lower_opt', name: '前下舱大货门', w: 244, h: 170, sopH: 160, tag: '767F原厂标配/BCF视选装' },
-      { id: 'lower_std', name: '标配下舱窄门', w: 178, h: 122, sopH: 114, tag: '标配门高122cm' },
+      { id: 'side', name: '主舱侧门 (Main Side)', w: 340, h: 262, sopH: 244, primary: true, tag: '门高259-262cm/中线最高244' },
+      { id: 'lower_fwd', name: '前下舱大货门 (Fwd Lower)', w: 340, h: 175, sopH: 160, tag: '宽340cm·前舱可装4块PMC' },
+      { id: 'lower_aft', name: '后下舱门 (Aft Lower)', w: 178, h: 175, sopH: 160, tag: '宽178cm·仅进LD2/LD8/PQP' },
       { id: 'bulk', name: '散货门 (Bulk)', w: 96, h: 114, sopH: 105, tag: '散装小件' }
     ],
     turnTable: [
-      '长 ≤318 cm：双排 PAG 限宽 ≤212 cm × 高 ≤208 cm（外侧大斜切）',
-      '若宽 215–232 cm（需用 96 板 PMC）：只能单排横放，需航司特批且加收舱位损失费',
-      '长 320–390 cm：机舱内宽仅 4.7m，仅宽 ≤130 × 高 ≤180 cm 窄件可审。'
+      '长 ≤318 cm：主舱双排敞口 PAG / AAX 靠中线最高 244 cm（外侧斜切及快递 AAY 箱限 208 cm）',
+      '宽 215–232 cm（96板 PMC）：前下舱大门可纵放 4 块低板（≤160cm），或主舱单排横放 19 块（需特批）',
+      '长 320–430 cm：主侧门净框 340×259–262 cm，窄件（宽 ≤135 × 高 ≤205 cm）可报航司审斜插转弯。'
     ],
     rules: {
-      maxH_std: 196, maxH_special: 208, maxW_std: 212, maxW_abs: 232,
-      maxL_std: 306, maxL_nose: 0, maxL_sideTurn: 390, maxPieceKg: 5800, isBulkOnly: false
+      maxH_std: 200, maxH_special: 240, maxW_std: 212, maxW_abs: 232,
+      maxL_std: 306, maxL_nose: 0, maxL_sideTurn: 430,
+      turnCurve: [[340, 212, 225], [390, 145, 195], [430, 130, 185]],
+      maxPieceKg: 5800, specialMaxPieceKg: 9000,
+      maxLotKg: 52000, maxLotCbm: 330, structMaxKg: 54000, structMaxCbm: 360, isBulkOnly: false
     },
     pitfalls: [
-      '千万别把 B767F 当成大宽体接 235 cm 高的 Q6 货——它的主舱门高只有 218 cm，超 208 cm 根本进不去！',
-      '下舱不能横放常规 318 cm 长的 PMC/PAG 大板，只能装 244 cm 长的 PQP 板或 DQF/DPE 小集装箱。'
+      '主舱限高纠偏：B767-300F/BCF 主侧门高约 259–262 cm (134×102/103")，中线高板位最高达 244 cm (96")！208 cm 仅是快递 AAY 箱或外侧台阶高，201–240 cm 高货带顶宽核查中线位可接，但绝无 300 cm Q7 位！',
+      '下舱前后门差异：前下舱标配 340×175 cm 大门可纵向装 4 块 96×125 PMC 低板（限高 160 cm）；后下舱门宽仅 178 cm 仅能装 LD2/LD8 箱或 PQP 板；地板载荷如 ANA 限 1,221 kg/㎡，重件注意铺垫木。'
     ],
     compat: {
-      PMC: { st: 'warn', label: '仅单排横放', cidx: 1, note: '主舱单排横放，无法双排，一般限制收运' },
-      PAG: { st: 'ok', label: '主舱头号主力', cidx: 1, note: '双排 24 板位完美契合' },
-      PLA: { st: 'warn', label: '下舱受限', cidx: 0, note: '不如 PQP 通用' },
-      PKC: { st: 'warn', label: '视导轨构型', cidx: 0, note: '下舱多用 LD2/LD8/PQP' },
-      PQP: { st: 'ok', label: '下舱专属标配', cidx: 0, note: '需配前下舱大货门' },
+      PMC: { st: 'warn', label: '前下舱4块/主舱单排', cidx: 0, note: '前下舱大门纵放4块低板；主舱仅能单排横放19块(需特批)' },
+      PAG: { st: 'ok', label: '主舱头号主力', cidx: 1, note: '主舱双排24块(中线244cm)+前下舱可纵放' },
+      PLA: { st: 'warn', label: '视前舱导轨构型', cidx: 0, note: '仅前下舱导轨兼容时可用，不如PMC/PQP常用' },
+      PKC: { st: 'warn', label: '视导轨构型', cidx: 0, note: '下舱主力为前PMC+后LD2/LD8/PQP' },
+      PQP: { st: 'ok', label: '全下舱通用标配', cidx: 0, note: '153cm窄边直进178cm后门，全下舱最多15块' },
       PBA: { st: 'ok', label: '主舱兼容', cidx: 0, note: '同为 88" 宽可直锁' },
-      PRA: { st: 'no', label: '常规禁收', cidx: 0, note: '门高与舱宽不支持' },
+      PRA: { st: 'no', label: '常规禁收', cidx: 0, note: '舱宽与锁轨常规不配 16 尺重板' },
       PGA: { st: 'no', label: '不可装', cidx: 0, note: '不可装 20 尺重板' }
     }
   },
   {
     id: 'B757F', group: 'freighter', groupLabel: '全货机 Freighter',
     name: 'B757-200PCF / SF (窄体中型货机)',
-    shortTag: '单排15板 · 下舱纯散货',
+    shortTag: '单排14-15板 · 拱顶208-213cm',
     hasNoseDoor: false,
-    payloadRange: '~28–31 t（国内干线及亚洲周边高频窄体长机身货机）',
-    positionsSummary: '主舱单排横放 15 块 PAG (88"×125" 圆拱) · 下舱纯散货舱 (无板箱)',
-    posMgw: '主舱 PAG/PBA 常见 4,536 kg（中翼重位可达 5.4t，首尾轻位 2.7–3.6t）',
-    bulkPieceLimit: '下舱全散装：人工单件 ≤80 kg（超 80–150 kg 须特批）',
-    floorLoadMain: 976, floorLoadLower: 732, runningLoadNote: '窄体主舱常见面载荷上限 ~976–1,220 kg/㎡ (200–250 lb/ft²)',
-    safeBoxCm: { L: 295, W: 205, H: 185, note: '主舱单排居中圆拱顶最高 ~205 cm，但两侧从约 130 cm 起快速向内圆弧收窄！' },
+    payloadRange: '~28–33 t（Precision -200PCF 15板位 / Boeing -200SF 14板位，结构上限达 36t）',
+    positionsSummary: '主舱单排横放 15 块 (-200PCF) 或 14 块 (-200SF) PAG (88"×125" 圆拱) · 下舱纯散货舱',
+    posMgw: '主舱 PAG/PBA 常见 4,536 kg（中翼重位可达 5.4–6.0t，首尾轻位 2.7–3.6t）',
+    bulkPieceLimit: '下舱纯散装：常见免批参考线 ≤80 kg（各航司 32–150 kg 不等，以手册为准）',
+    floorLoadMain: 976, floorLoadMainLabel: '976–1,220', floorLoadLower: 732,
+    runningLoadNote: '参考值：窄体主舱 976–1,220 kg/㎡ (200–250 lb/ft²)，下舱 732（以航司 W&B 手册为准）',
+    safeBoxCm: { L: 295, W: 205, H: 185, note: '主舱单排 AAY 通用高 208 cm（中心拱顶最高可达 208–213 cm），但两侧沿 125" 长边大幅圆弧收窄！' },
     doors: [
-      { id: 'side', name: '主舱侧货门 (Main Side)', w: 340, h: 218, sopH: 205, primary: true, tag: '单排圆拱主舱' },
+      { id: 'side', name: '主舱侧货门 (Main Side)', w: 340, h: 218, sopH: 208, primary: true, tag: 'AAY限208/拱顶最高213' },
       { id: 'bulk_fwd', name: '前/后下舱散货门', w: 140, h: 108, sopH: 98, tag: '纯人工散舱' }
     ],
     turnTable: [
-      '长 ≤305 cm：125" 边横跨机舱摆放，中心尖顶 ≤205 cm，高货必须居中',
+      '长 ≤305 cm：125" (318 cm) 长边横跨机舱摆放，中心拱顶 208–213 cm，高货必须居中',
       '长 310–370 cm：窄体机身内宽仅 ~3.54m，仅窄扁条形件（宽 ≤80 cm）可申请斜转进舱。'
     ],
     rules: {
-      maxH_std: 188, maxH_special: 204, maxW_std: 208, maxW_abs: 216,
-      maxL_std: 304, maxL_nose: 0, maxL_sideTurn: 370, maxPieceKg: 4800, isBulkOnly: false
+      maxH_std: 188, maxH_special: 210, maxW_std: 208, maxW_abs: 216,
+      maxL_std: 304, maxL_nose: 0, maxL_sideTurn: 370,
+      turnCurve: [[330, 140, 175], [370, 80, 150]],
+      maxPieceKg: 4800,
+      maxLotKg: 29000, maxLotCbm: 175, structMaxKg: 35000, structMaxCbm: 195, isBulkOnly: false
     },
     pitfalls: [
-      'B757F 主舱虽然能接 200 cm 高货，但那是正中间一条线！如果是 200×200×195 cm 的方木箱，两边上角一定会顶穿窄体圆筒舱壁！',
-      '下舱是 100% 人工散货舱，没有滚珠台，重托盘只能上主舱打板。'
+      '横跨圆拱碰撞铁律：B757F 单排板 318 cm 长边横跨机舱，208–213 cm 仅限正中心！若接 290×175×180 cm 宽长箱，两端上角必顶穿窄体圆筒舱壁！',
+      '下舱是 100% 纯散装舱无滚珠台，重托盘只能打板上主舱。'
     ],
     compat: {
       PMC: { st: 'no', label: '常规不装', cidx: 0, note: '主舱按 88×125 设计，下舱散装' },
-      PAG: { st: 'ok', label: '主舱绝对主力', cidx: 2, note: '单排 15 块对称圆拱板' },
+      PAG: { st: 'ok', label: '主舱绝对主力', cidx: 2, note: '单排 14–15 块对称圆拱板' },
       PLA: { st: 'no', label: '不适用', cidx: 0, note: '下舱不装集装板' },
       PKC: { st: 'no', label: '不适用', cidx: 0, note: '下舱不装集装板' },
       PQP: { st: 'no', label: '不适用', cidx: 0, note: '不适配 B757F' },
-      PBA: { st: 'ok', label: '兼容常用', cidx: 0, note: '88×108 短板直接兼容' },
+      PBA: { st: 'ok', label: '兼容短板', cidx: 0, note: '88×108 短板锁轨兼容' },
       PRA: { st: 'no', label: '不可装', cidx: 0, note: '窄体不可装超长板' },
       PGA: { st: 'no', label: '不可装', cidx: 0, note: '窄体不可装超长板' }
     }
   },
   {
     id: 'B737F', group: 'freighter', groupLabel: '全货机 Freighter',
-    name: 'B737-800BCF / -300F (支线货机)',
-    shortTag: '日韩/东南亚高频 · 约15–23t',
+    name: 'B737-800BCF / -300SF (支线货机)',
+    shortTag: '-800BCF门358×218 · 88×125主力',
     hasNoseDoor: false,
-    payloadRange: 'B737-800BCF/SF: ~22–23.5 t | 老款 -300F/-400F: ~14–19 t',
-    positionsSummary: '-800BCF 主舱单排 11 块 PAG (88×125) + 1 小位；老款 -300F 常用 8–10 块 PBA (88×108)',
-    posMgw: '主舱单板常见 3,628–4,536 kg · 下舱纯散货',
-    bulkPieceLimit: '下舱全散装：人工单件 ≤80 kg（门高仅 86–89 cm！）',
-    floorLoadMain: 976, floorLoadLower: 732, runningLoadNote: '主舱常见上限 ~976 kg/㎡ (200 lb/ft²)，重小件必铺垫木',
-    safeBoxCm: { L: 295, W: 205, H: 182, note: '新款 -800BCF 可接 3m 长件（装 88×125 板）；若遇老款 -300F 用 88×108 板则单件长须 ≤260 cm！' },
+    payloadRange: 'B737-800BCF/SF: ~21–23.5 t | -300SF/-400SF: ~14.5–19.5 t',
+    positionsSummary: '-800BCF 主舱 11 块 PAG(88×125)+1 小位（备选支持 10 块 PMC）；AEI -300SF 为 8–9 块、-400SF 约 10 块 88×125 位',
+    posMgw: '主舱单板常见 3,629–4,536 kg（尾位递减）· 下舱纯散货',
+    bulkPieceLimit: '下舱纯散装：常见免批参考线 ≤80 kg（门高仅 86–89 cm，以航司手册为准）',
+    floorLoadMain: 976, floorLoadLower: 732,
+    runningLoadNote: '参考值：主舱约 976 kg/㎡ (200 lb/ft²)，下舱 732 kg/㎡（以执飞航司 W&B 手册为准）',
+    safeBoxCm: { L: 295, W: 205, H: 184, note: '主流 -800BCF（AAY 限高 208 cm）及 AEI -300SF/-400SF 均配 88×125 板位可接 ~3m 长件（仅少数早期 PBA 老构型限 ≤260cm）！' },
     doors: [
-      { id: 'side', name: '主舱侧门 (Main Side)', w: 340, h: 213, sopH: 204, primary: true, tag: '单排陡圆拱' },
-      { id: 'bulk_fwd', name: '下舱散货门 (Belly)', w: 122, h: 89, sopH: 80, tag: '极矮散舱门!' }
+      { id: 'side', name: '主舱侧门 (-800BCF)', w: 358, h: 218, sopH: 208, primary: true, tag: '-800BCF门358×218/限208' },
+      { id: 'bulk_fwd', name: '下舱散货门 (Belly)', w: 122, h: 89, sopH: 78, tag: '极矮散舱门!' }
     ],
     turnTable: [
-      '-800BCF 长 ≤305 cm（-300F 长 ≤262 cm）：单排居中，中心限高 ~202–205 cm，两侧大幅圆拱收口',
-      '长 >315 cm：受窄体机舱宽度死锁，除极细管材特批外常规拒收。'
+      '长 ≤304 cm（主流 88×125 构型）：单排居中横放，-800BCF 标准限高 208 cm (82"，尾位及部分刚性内衬机限 180–203 cm)',
+      '备选构型：波音 -800BCF 备选布局支持 10 块 96×125 PMC（宽 207–232 cm 须核实构型）；少数早期 PBA 构型限长 ≤260 cm',
+      '长 >315 cm：受窄体机舱内宽 (~3.53m) 限制，除极细管材特批外常规拒收。'
     ],
     rules: {
-      maxH_std: 182, maxH_special: 202, maxW_std: 206, maxW_abs: 214,
-      maxL_std: 302, maxL_nose: 0, maxL_sideTurn: 345, maxPieceKg: 4200, isBulkOnly: false
+      maxH_std: 184, maxH_special: 208, maxW_std: 206, maxW_abs: 232,
+      maxL_std: 304, maxL_nose: 0, maxL_sideTurn: 355,
+      turnCurve: [[325, 120, 160], [355, 75, 135]],
+      maxPieceKg: 4200,
+      maxLotKg: 21000, maxLotCbm: 125, structMaxKg: 23500, structMaxCbm: 140, isBulkOnly: false
     },
     pitfalls: [
-      '订近洋全货机必问子机型：-800BCF 用 88×125 板能装 3 米货，老款 -300F 用 88×108 板超过 2.65 米就会超板长！',
-      '顶部收口极陡，宽 >160 cm 的方箱高度一旦超 165 cm 就会顶到两侧舱壁弧线。'
+      '板型纠偏：AEI 主流改装的 B737-300SF（8–9位+半板位）与 -400SF（10位）同 -800BCF（11位）一样均用 88×125 板！PBA(88×108) 仅用于少数早期特定老构型；另 -800BCF 备选支持 10 块 PMC。',
+      '圆拱弦宽限制：沿横跨机舱的 318 cm 方向两侧上部急剧内收，高宽方箱必须严查圆拱包络防撞顶壁！'
     ],
     compat: {
-      PMC: { st: 'no', label: '不可装', cidx: 0, note: '超 B737F 锁轨包络' },
-      PAG: { st: 'ok', label: '-800BCF主力', cidx: 2, note: '11 个主舱位标准规格' },
+      PMC: { st: 'warn', label: '选装构型可装', cidx: 1, note: '波音737-800BCF备选布局支持10块96×125板，按航司构型核查' },
+      PAG: { st: 'ok', label: '全系主流标配', cidx: 2, note: '-800BCF(11位)/-300SF(8–9位)主力' },
       PLA: { st: 'no', label: '不可装', cidx: 0, note: '下舱纯散货' },
       PKC: { st: 'no', label: '不可装', cidx: 0, note: '下舱纯散货' },
       PQP: { st: 'no', label: '不可装', cidx: 0, note: '不适配' },
-      PBA: { st: 'ok', label: '-300F/400F主力', cidx: 0, note: '88×108 经典短板' },
+      PBA: { st: 'ok', label: '兼容短板构型', cidx: 0, note: '少数早期特定老构型使用，88"轨兼容' },
       PRA: { st: 'no', label: '不可装', cidx: 0, note: '不可装超长板' },
       PGA: { st: 'no', label: '不可装', cidx: 0, note: '不可装超长板' }
     }
   },
   {
     id: 'A321P2F', group: 'freighter', groupLabel: '全货机 Freighter',
-    name: 'A321-200P2F / PCF (下舱可装箱!)',
-    shortTag: '主舱14板+下舱10个AKH箱 · ~27t',
+    name: 'A321-200P2F / PCF (下舱集装化!)',
+    shortTag: '主14板+下10个AKH/PKC · ~27t',
     hasNoseDoor: false,
-    payloadRange: '~27–28 t（近年亚太近洋航线快速增长的新一代窄体集装化改货机）',
-    positionsSummary: '主舱单排 14 块 PAG/AAY (88"×125") + 下舱可装 10 个 AKH (LD3-45) 矮集装箱！',
-    posMgw: '主舱单板约 4,000–4,536 kg · 下舱 AKH 集装箱 1,134 kg',
-    bulkPieceLimit: '尾部散舱人工单件 ≤80 kg（下舱打 AKH 箱可机械化装卸小托盘！）',
-    floorLoadMain: 976, floorLoadLower: 732, runningLoadNote: '主舱 ~976 kg/㎡，下舱 ~732 kg/㎡',
-    safeBoxCm: { L: 298, W: 206, H: 185, note: '主舱比 B737-800F 多 3 个板位且下舱门高 124 cm 能进 AKH 集装箱，装卸效率远高于 737F！' },
+    payloadRange: '~27–28 t（亚太与欧洲航线快速增长的新一代集装化窄体改货机）',
+    positionsSummary: '主舱单排 14 块 PAG/AAY (88"×125") + 下舱可装 10 个 AKH (LD3-45) 矮箱或 PKC 小板！',
+    posMgw: '主舱单板约 3,629–4,626 kg · 下舱 AKH 箱 / PKC 小板 1,134 kg',
+    bulkPieceLimit: '尾部散舱（门高仅 76cm!）：免批参考线 ≤80 kg（下舱可打 AKH/PKC 机械装卸）',
+    floorLoadMain: 976, floorLoadLower: 732,
+    runningLoadNote: '参考值：主舱约 976 kg/㎡，下舱约 732 kg/㎡（以执飞航司 W&B 手册为准）',
+    safeBoxCm: { L: 298, W: 206, H: 185, note: '主舱 AAY 标准限高 208 cm (82")；下舱门高 124 cm 可进 AKH 箱与 PKC 小板（注意尾散舱门高仅 76 cm）！' },
     doors: [
-      { id: 'side', name: '主舱大侧门 (Main Side)', w: 365, h: 216, sopH: 206, primary: true, tag: '门宽365cm' },
-      { id: 'lower', name: '下舱集装门 (Lower)', w: 182, h: 124, sopH: 114, tag: '可进AKH矮箱' },
-      { id: 'bulk', name: '尾部散货门 (Bulk)', w: 95, h: 95, sopH: 86, tag: '散装小件' }
+      { id: 'side', name: '主舱大侧门 (Main Side)', w: 365, h: 213, sopH: 208, primary: true, tag: '门宽365/限高208cm' },
+      { id: 'lower', name: '下舱集装门 (Lower)', w: 182, h: 124, sopH: 114, tag: '可进AKH箱/PKC板' },
+      { id: 'bulk', name: '尾部散货门 (Bulk)', w: 95, h: 76, sopH: 68, tag: '极矮散舱门(高76cm)!' }
     ],
     turnTable: [
-      '主舱长 ≤305 cm：单排横放 88×125 圆拱板，中心限高 ~206 cm',
-      '下舱长 ≤145 cm × 高 ≤108 cm：可装入 AKH 集装箱机械化上下机。'
+      '主舱长 ≤305 cm：单排横放 88×125 圆拱板，标准限高 208 cm (82")，两侧对称圆拱收口',
+      '下舱长 ≤146 × 宽 ≤142 × 高 ≤110 cm：可打 PKC 小板或装 AKH 矮箱（MGW 1,134 kg）机械化装卸。'
     ],
     rules: {
-      maxH_std: 185, maxH_special: 205, maxW_std: 208, maxW_abs: 215,
-      maxL_std: 304, maxL_nose: 0, maxL_sideTurn: 360, maxPieceKg: 4300, isBulkOnly: false
+      maxH_std: 185, maxH_special: 208, maxW_std: 208, maxW_abs: 215,
+      maxL_std: 304, maxL_nose: 0, maxL_sideTurn: 360,
+      turnCurve: [[335, 135, 170], [360, 85, 145]],
+      maxPieceKg: 4500,
+      maxLotKg: 26000, maxLotCbm: 155, structMaxKg: 28000, structMaxCbm: 170, isBulkOnly: false
     },
     pitfalls: [
-      '虽然下舱能装 AKH 集装箱（高 114 cm），但装不了宽体机的 PMC/PLA 集装板！超过 110 cm 高的托盘仍必须走上层主舱。'
+      '下舱优势与限制：EFW A321P2F 下舱支持 AKH 矮箱与 PKC 小板（限高 ~110–114 cm，MGW 1,134 kg），但装不了宽体 PMC/PLA 大板；超 110 cm 高托盘仍走上层主舱。',
+      '尾部 Comp 5 Bulk 散货门净高仅 76 cm（95×76 cm），80 cm 高散箱走散货门会卡住，须改走前/后 182×124 cm 下舱集装门！'
     ],
     compat: {
       PMC: { st: 'no', label: '不可装', cidx: 0, note: '窄体机身不收 96 板' },
-      PAG: { st: 'ok', label: '主舱14位主力', cidx: 2, note: '单排 88×125 圆拱轮廓' },
-      PLA: { st: 'no', label: '不可装', cidx: 0, note: '下舱仅收 AKH 矮箱' },
-      PKC: { st: 'no', label: '不适用', cidx: 0, note: '下舱限高 114cm 用 AKH' },
+      PAG: { st: 'ok', label: '主舱14位主力', cidx: 2, note: '单排 88×125 圆拱(限208cm)' },
+      PLA: { st: 'no', label: '不可装', cidx: 0, note: '下舱不收 125" 长板' },
+      PKC: { st: 'warn', label: '集装构型可装', cidx: 0, note: '越航/汉莎等集装化A321/A320及P2F支持PKC小板(限毛重1,134kg/限高~110cm)' },
       PQP: { st: 'no', label: '不可装', cidx: 0, note: '不适配' },
       PBA: { st: 'ok', label: '主舱可兼容', cidx: 0, note: '兼容 88 英寸锁轨' },
       PRA: { st: 'no', label: '不可装', cidx: 0, note: '窄体禁装超长板' },
@@ -12768,31 +12896,36 @@ const AIRCRAFT_DB = [
     name: 'B777-300ER (客机腹舱肚量王)',
     shortTag: '商业货量18–25t · 腹舱标杆',
     hasNoseDoor: false,
-    payloadRange: '满客扣行李后常可出 ~18–25 t 货位（6–10 块 PMC 低板 + 散舱，腹舱之王）',
+    payloadRange: '满客扣行李后常出 ~18–25 t 货位（6–10 块 PMC 低板；全舱物理上限 44 AKE / 14 板）',
     positionsSummary: '下舱可装 PMC / PAG / PLA / PKC 低板及 AKE 集装箱 + 尾部 Bulk 散舱',
-    posMgw: 'PMC/PAG 低板 4,626 kg · PLA 3,175 kg · PKC/AKE 1,588 kg',
-    bulkPieceLimit: '尾部 Bulk 散舱单件 ≤80 kg（门宽仅 91 cm，大件一律打下舱板）',
-    floorLoadMain: 0, floorLoadLower: 732, runningLoadNote: '腹舱地板面载荷上限 ~732 kg/㎡ (150 lb/ft²)，超压重货必铺枕木分摊！',
-    safeBoxCm: { L: 300, W: 230, H: 150, note: '腹舱黄金安全净尺：单件净高 ≤150 cm 闭眼接（打板封顶总高 160 cm，151–158 cm 属免垫临界区）！' },
+    posMgw: 'PMC 低板 4,626–5,035 kg (视锁位) · PAG 4,626 kg · PLA 3,175 kg · PKC/AKE 1,588 kg',
+    bulkPieceLimit: '常见免批参考线 ≤80 kg（部分外航限 32–50 或 100–150 kg，门宽 91 cm）',
+    floorLoadMain: 0, floorLoadLower: 732,
+    runningLoadNote: '参考值：腹舱约 732 kg/㎡ (150 lb/ft²)，线载荷约 1,450 kg/m（以执飞航司 W&B 手册为准）',
+    safeBoxCm: { L: 300, W: 230, H: 150, note: '腹舱黄金净尺：单件净高 ≤150 cm 稳接（常见实操收货线 160 cm / 63"，IATA 标准轮廓 64"/162.6 cm）！' },
     doors: [
-      { id: 'lower', name: '前/后下舱大货门', w: 269, h: 170, sopH: 160, primary: true, tag: '门高170/限高160' },
+      { id: 'lower', name: '前/后下舱大货门', w: 269, h: 170, sopH: 160, primary: true, tag: '门高170/实操常控160' },
       { id: 'bulk', name: '尾部散货门 (Bulk)', w: 91, h: 114, sopH: 105, tag: '小散件舱' }
     ],
     turnTable: [
-      '长 ≤318 cm（单块 PMC 内）：宽 ≤230 cm × 打板总高 ≤160 cm',
-      '长 320–410 cm（跨板细长件）：须提前向航司申请双板连板，宽须缩至 ≤115–130 cm × 高 ≤140 cm',
-      '长 >420 cm 或 净高 >158 cm：客机腹舱拒收，必须改订全货机 Main-deck！'
+      '长 ≤318 cm（单块 PMC 内）：宽 ≤230 cm × 常见打板总高 ≤160 cm (63")',
+      '长 320–410 cm（跨板件）：须提前申请双板连板，宽须缩至 ≤125 cm × 高 ≤140 cm（细管可申至 ~4.8m）',
+      '长 >420 cm 宽箱 或 净高 >158 cm：客机腹舱拒收，须改订全货机 Main-deck！'
     ],
     rules: {
       maxH_std: 150, maxH_special: 158, maxW_std: 230, maxW_abs: 238,
-      maxL_std: 306, maxL_nose: 0, maxL_sideTurn: 410, maxPieceKg: 4450, isBulkOnly: false
+      maxL_std: 306, maxL_nose: 0, maxL_sideTurn: 410,
+      turnCurve: [[340, 170, 148], [410, 125, 140]],
+      specialMaxL_slender: 480, specialSlenderMaxW: 45, specialSlenderMaxH: 45,
+      maxPieceKg: 4500, bellyAltMgw: 5035,
+      maxLotKg: 22000, maxLotCbm: 70, structMaxKg: 28000, structMaxCbm: 95, isBulkOnly: false
     },
     pitfalls: [
-      '新手头号误区：看到参数表写“下舱门高 170 cm”就敢收 165 cm 高的木箱——实际上门框要留滚珠高度与防撞净空，航司 ULD 打板总高铁律锁死 160 cm！',
-      '冬季跨太/跨欧强逆风航线，满客长途时可能临时减载拉货（Offload），大泡重货订 B777-300ER 比订 B787 稳得多。'
+      '高度口径辨析：下舱门虽高 170 cm，IATA 标准轮廓高为 64" (162.6 cm)，多数航司/货站预留滚珠与防撞净空后按 160 cm (63") 实操收货（含板垫总高）！',
+      '整票容量红线：虽号称腹舱王，满客单班商业可售货量通常约 18–25t / 60–75 CBM，若遇 50–100t 大票货必须拆票分批（Split）或改订全货机！'
     ],
     compat: {
-      PMC: { st: 'ok', label: '腹舱头号主力', cidx: 0, note: '仅限 LD 低板 ≤160cm' },
+      PMC: { st: 'ok', label: '腹舱头号主力', cidx: 0, note: 'LD 低板(常见≤160cm/63")' },
       PAG: { st: 'ok', label: '完全兼容', cidx: 0, note: 'LD 低板 ≤160cm' },
       PLA: { st: 'ok', label: '长条半板首选', cidx: 0, note: '省钱半板补位' },
       PKC: { st: 'ok', label: '灵活小板', cidx: 0, note: '专接卡 AKE 箱门方货' },
@@ -12805,32 +12938,37 @@ const AIRCRAFT_DB = [
   {
     id: 'A350_PAX', group: 'wb_belly', groupLabel: '宽体客机 Belly',
     name: 'A350-900 / -1000 (现代洲际主力)',
-    shortTag: '商业货量14–21t · 宽敞腹舱门',
+    shortTag: '商业货量14–21t · 尾散门高仅76cm!',
     hasNoseDoor: false,
-    payloadRange: 'A350-900: ~14–18 t (5–8 块板) | A350-1000: ~18–21 t',
-    positionsSummary: '下舱规整适配 PMC / PAG / PLA / PKC 低板与 AKE 集装箱 + 尾部散舱',
-    posMgw: 'PMC/PAG 低板 4,626 kg · PLA 3,175 kg · PKC/AKE 1,588 kg',
-    bulkPieceLimit: '尾部散舱人工单件 ≤80 kg（极限 150 kg）',
-    floorLoadMain: 0, floorLoadLower: 732, runningLoadNote: '腹舱地板面载荷上限 ~732 kg/㎡ (150 lb/ft²)',
-    safeBoxCm: { L: 300, W: 230, H: 150, note: '打板总高限 160 cm（单件稳妥净高 ≤150–152 cm），宽大下舱门装卸常规 PMC 板非常顺畅。' },
+    payloadRange: 'A350-900: ~14–18 t (5–8板) | -1000: ~18–21 t（物理全舱 36–44 AKE）',
+    positionsSummary: '下舱规整适配 PMC / PAG / PLA / PKC 低板与 AKE 集装箱 + 尾部极矮门散舱',
+    posMgw: 'PMC 低板 4,626–5,035 kg (视锁位) · PAG 4,626 kg · PLA 3,175 kg · PKC/AKE 1,588 kg',
+    bulkPieceLimit: '尾散舱门高仅 76 cm！免批参考线 ≤80 kg（各航司 32–150 kg 不等，以手册为准）',
+    floorLoadMain: 0, floorLoadLower: 732,
+    runningLoadNote: '参考值：腹舱约 732 kg/㎡ (150 lb/ft²)，以执飞航司 W&B 手册为准',
+    safeBoxCm: { L: 300, W: 230, H: 150, note: '下舱大货门宽达 279 cm 装 PMC 顺畅（实操常控 160 cm / 63"）；但尾部 Bulk 散舱门高仅 76 cm！' },
     doors: [
-      { id: 'lower', name: '前/后下舱大货门', w: 272, h: 170, sopH: 160, primary: true, tag: '限高160cm' },
-      { id: 'bulk', name: '尾部散货门 (Bulk)', w: 95, h: 112, sopH: 104, tag: '散装小件' }
+      { id: 'lower', name: '前/后下舱大货门', w: 279, h: 170, sopH: 160, primary: true, tag: '宽279/实操常控160cm' },
+      { id: 'bulk', name: '尾部散货门 (Bulk)', w: 95, h: 76, sopH: 68, tag: '极矮散舱门(高76cm)!' }
     ],
     turnTable: [
-      '长 ≤318 cm：标准 PMC 低板总高 ≤160 cm',
+      '长 ≤318 cm：标准 PMC 低板常见总高 ≤160 cm (63"，IATA 标准 64")',
       '长 320–400 cm：窄矮条形件（宽 ≤115 × 高 ≤140 cm）需提前向航司申请连板特批。'
     ],
     rules: {
       maxH_std: 150, maxH_special: 158, maxW_std: 230, maxW_abs: 238,
-      maxL_std: 306, maxL_nose: 0, maxL_sideTurn: 400, maxPieceKg: 4450, isBulkOnly: false
+      maxL_std: 306, maxL_nose: 0, maxL_sideTurn: 400,
+      turnCurve: [[340, 165, 148], [400, 115, 140]],
+      specialMaxL_slender: 470, specialSlenderMaxW: 45, specialSlenderMaxH: 45,
+      maxPieceKg: 4500, bellyAltMgw: 5035,
+      maxLotKg: 18000, maxLotCbm: 60, structMaxKg: 23000, structMaxCbm: 80, isBulkOnly: false
     },
     pitfalls: [
-      '中欧、中美及新航/国泰/卡航/国航/东航/南航极高频宽体机型，腹舱总高同样死卡 160 cm。',
-      '复合材料机身对锂电池/危险品温控及重件防撞固定检查严格，包装破损或木托铁钉外露易被货站拒收。'
+      'Bulk 散货门大坑：A350 尾部散货门净框仅 95 × 76 cm（比 A330 矮得多！），超过 68–70 cm 高的散件进不去散货舱，必须打进 AKE 箱或下舱板！',
+      '复合材料机身对重件垫木防滑、铁钉外露及锂电池检查极严。'
     ],
     compat: {
-      PMC: { st: 'ok', label: '腹舱主力', cidx: 0, note: 'LD 低板 ≤160cm' },
+      PMC: { st: 'ok', label: '腹舱主力', cidx: 0, note: 'LD 低板 ≤160cm(63")' },
       PAG: { st: 'ok', label: '完全兼容', cidx: 0, note: 'LD 低板 ≤160cm' },
       PLA: { st: 'ok', label: '半板常用', cidx: 0, note: '半宽长板' },
       PKC: { st: 'ok', label: '小板兼容', cidx: 0, note: '同 LD3 底位' },
@@ -12842,33 +12980,38 @@ const AIRCRAFT_DB = [
   },
   {
     id: 'B787_PAX', group: 'wb_belly', groupLabel: '宽体客机 Belly',
-    name: 'B787-8 / -9 / -10 (梦想客机·限高偏严)',
-    shortTag: '-8肚量小(8–11t) · 部分航司限156cm!',
+    name: 'B787-8 / -9 / -10 (梦想客机·敞口板偏严)',
+    shortTag: '-8肚量小(8–11t) · 敞口板常控156-158',
     hasNoseDoor: false,
-    payloadRange: '分化极大！B787-8 仅 ~8–11 t (2–4块板)；B787-9 ~13–17 t (5–7块板)',
-    positionsSummary: '下舱适配 PMC / PAG / PLA / PKC 低板与 AKE 集装箱 + 尾部散舱',
+    payloadRange: 'B787-8 仅 ~8–11 t (2–4板) | -9 ~13–17 t (5–7板) | -10 ~15–20 t (物理13板/40箱)',
+    positionsSummary: '下舱适配 PMC / PAG / PLA / PKC 低板与 AKE 箱（-8 短机身极易爆舱，-10 舱容大但航程短）',
     posMgw: 'PMC/PAG 低板 4,626 kg · PLA 3,175 kg · PKC/AKE 1,588 kg',
-    bulkPieceLimit: '尾部散舱人工单件 ≤80 kg（碳纤维机身散舱严禁无缓冲尖锐重物！）',
-    floorLoadMain: 0, floorLoadLower: 732, runningLoadNote: '腹舱地板面载荷上限 ~732 kg/㎡ (150 lb/ft²)',
-    safeBoxCm: { L: 300, W: 228, H: 148, note: '重点防坑：多家航司对 B787 腹舱打板总高严卡 155–158 cm（低于 B777 的 160 cm），单件净高建议 ≤148 cm！' },
+    bulkPieceLimit: '常见免批参考线 ≤80 kg（碳纤维散舱严禁尖锐重物裸压，以航司手册为准）',
+    floorLoadMain: 0, floorLoadLower: 732,
+    runningLoadNote: '参考值：腹舱约 732 kg/㎡ (150 lb/ft²)，以执飞航司 W&B 手册为准',
+    safeBoxCm: { L: 300, W: 228, H: 148, note: '重点防坑：虽 AKE 箱仍高 163 cm，但因复合舱顶灭火喷淋管防撞，多家航司对 B787 敞口板严控 156–158 cm！' },
     doors: [
-      { id: 'lower', name: '前/后下舱大货门', w: 269, h: 168, sopH: 158, primary: true, tag: '常卡156–158cm!' },
+      { id: 'lower', name: '前/后下舱大货门', w: 269, h: 170, sopH: 158, primary: true, tag: '敞口板常卡156-158cm!' },
       { id: 'bulk', name: '尾部散货门 (Bulk)', w: 102, h: 114, sopH: 104, tag: '外翻散舱门' }
     ],
     turnTable: [
-      '长 ≤318 cm：建议按总打板高 ≤156–158 cm 控制最为稳妥',
-      '长 >318 cm：B787（尤其短机身 -8）板位紧张，跨板超长件获批率很低。'
+      '长 ≤318 cm：敞口板建议按总打板高 ≤156–158 cm 控制最为稳妥',
+      '长 320–370 cm：B787（尤其 -8）板位紧张，跨板超长件获批率很低（细管可申至 ~4.5m）。'
     ],
     rules: {
       maxH_std: 148, maxH_special: 156, maxW_std: 228, maxW_abs: 236,
-      maxL_std: 306, maxL_nose: 0, maxL_sideTurn: 360, maxPieceKg: 4400, isBulkOnly: false
+      maxL_std: 306, maxL_nose: 0, maxL_sideTurn: 370,
+      turnCurve: [[335, 150, 145], [370, 110, 135]],
+      specialMaxL_slender: 450, specialSlenderMaxW: 45, specialSlenderMaxH: 45,
+      maxPieceKg: 4400,
+      maxLotKg: 15000, maxLotCbm: 48, structMaxKg: 20000, structMaxCbm: 65, isBulkOnly: false
     },
     pitfalls: [
-      '看清 -8 还是 -9！如果整票有 40 CBM 泡货订在 B787-8 客机上，扣完行李经常只剩 3 块板位，极易分批拉货（Split Shipment）！',
-      '单件 153 cm 高的货在 B777-300ER 也许免垫能塞进，换到部分外航 B787 会因 156 cm 红线直接卡掉。'
+      '看清 -8 / -9 / -10 子机型：整票 40 CBM 泡货订在 B787-8 上，扣完行李常只剩 2–4 块板位，极易分批拉货（-9/-10 宽裕得多）！',
+      '单件 153 cm 高货在 B777 或许免垫能走，换到部分外航 B787 敞口板会因舱顶喷淋管防撞线（156 cm）被拒。'
     ],
     compat: {
-      PMC: { st: 'ok', label: '腹舱主力', cidx: 0, note: '注意部分航司限高156–158cm' },
+      PMC: { st: 'ok', label: '腹舱主力', cidx: 0, note: '敞口板常限156–158cm' },
       PAG: { st: 'ok', label: '完全兼容', cidx: 0, note: 'LD 低板' },
       PLA: { st: 'ok', label: '半板常用', cidx: 0, note: '适合少货补位' },
       PKC: { st: 'ok', label: '小板兼容', cidx: 0, note: '同 AKE 底' },
@@ -12881,32 +13024,38 @@ const AIRCRAFT_DB = [
   {
     id: 'A330_PAX', group: 'wb_belly', groupLabel: '宽体客机 Belly',
     name: 'A330-200 / -300 (欧/亚/中东常客)',
-    shortTag: '商业货量10–16t · 标准160cm腹舱',
+    shortTag: '商业货量10–16t · 注意Bilge削角',
     hasNoseDoor: false,
-    payloadRange: 'A330-300: ~12–16 t (4–7块板) | A330-200: 远程线约 ~9–13 t',
-    positionsSummary: '下舱适配 PMC / PAG / PLA / PKC 低板与 AKE 集装箱 + 尾部散舱',
+    payloadRange: 'A330-300: ~12–16 t (4–7板) | -200: 远程线约 ~9–13 t（物理全舱 26–32 AKE）',
+    positionsSummary: '下舱适配 PMC / PAG / PLA / PKC 低板与 AKE 集装箱（125" 横跨两端需注意 Bilge 下角约束）',
     posMgw: 'PMC/PAG 低板 4,626 kg · PLA 3,175 kg · PKC/AKE 1,588 kg',
-    bulkPieceLimit: '尾部散舱人工单件 ≤80 kg（极限 150 kg）',
-    floorLoadMain: 0, floorLoadLower: 732, runningLoadNote: '腹舱地板面载荷上限 ~732 kg/㎡ (150 lb/ft²)',
-    safeBoxCm: { L: 300, W: 230, H: 150, note: '标准宽体腹舱尺度：单件净高 ≤150 cm 安全（打板总高限 160 cm）。' },
+    bulkPieceLimit: '常见免批参考线 ≤80 kg（斜置散舱门水平净高偏小，以航司手册为准）',
+    floorLoadMain: 0, floorLoadLower: 732,
+    runningLoadNote: '参考值：腹舱约 732 kg/㎡ (150 lb/ft²)，以执飞航司 W&B 手册为准',
+    safeBoxCm: { L: 296, W: 228, H: 150, note: '单件净高 ≤150 cm 稳妥（常见收货线 160 cm / 63"）；注意 A330 下腹较窄，满宽 305cm 贴地宽箱须防下角擦碰 Bilge！' },
     doors: [
-      { id: 'lower', name: '前/后下舱大货门', w: 270, h: 168, sopH: 160, primary: true, tag: '限高160cm' },
-      { id: 'bulk', name: '尾部散货门 (Bulk)', w: 95, h: 112, sopH: 104, tag: '散装小件' }
+      { id: 'lower', name: '前/后下舱大货门', w: 270, h: 168, sopH: 160, primary: true, tag: '实操常控160cm' },
+      { id: 'bulk', name: '尾部散货门 (Bulk)', w: 95, h: 107, sopH: 85, tag: '斜置门(平推限62-85)' }
     ],
     turnTable: [
-      '长 ≤318 cm：标准 PMC 低板总高 ≤160 cm',
-      '长 320–390 cm：仅窄扁件（宽 ≤110 × 高 ≤135 cm）可尝试申请连板。'
+      '长 ≤318 cm：标准 PMC 低板常见总高 ≤160 cm（两端下部注意下腹圆弧 Bilge 内缩）',
+      '长 320–390 cm：仅窄扁件（宽 ≤110 × 高 ≤135 cm）可尝试申请连板（细管可申至 ~4.5m）。'
     ],
     rules: {
-      maxH_std: 150, maxH_special: 158, maxW_std: 230, maxW_abs: 236,
-      maxL_std: 306, maxL_nose: 0, maxL_sideTurn: 390, maxPieceKg: 4450, isBulkOnly: false
+      maxH_std: 150, maxH_special: 158, maxW_std: 228, maxW_abs: 236,
+      maxL_std: 304, maxL_nose: 0, maxL_sideTurn: 390,
+      turnCurve: [[335, 155, 145], [390, 110, 135]],
+      specialMaxL_slender: 450, specialSlenderMaxW: 45, specialSlenderMaxH: 45,
+      maxPieceKg: 4450,
+      maxLotKg: 14000, maxLotCbm: 48, structMaxKg: 18000, structMaxCbm: 62, isBulkOnly: false
     },
     pitfalls: [
-      '国内二线城市直飞欧洲/中东/澳洲的补贴航线大量使用 A330-200，航程超 10 小时遇到逆风时可用货量缩水明显，重货订舱前先问航司当班 Payload。'
+      '二线直飞洲际航线大量使用 A330-200，超 10 小时逆风航程可用业载缩水明显，超 12t 整票货订舱前务必核实当班 Payload。',
+      'A330 下腹圆弧（Bilge）比 B777 收得早，装满 3m 宽度的方箱底部两端需留意 Contour P/H2 削角限制。'
     ],
     compat: {
-      PMC: { st: 'ok', label: '腹舱主力', cidx: 0, note: 'LD 低板 ≤160cm' },
-      PAG: { st: 'ok', label: '完全兼容', cidx: 0, note: 'LD 低板 ≤160cm' },
+      PMC: { st: 'ok', label: '腹舱主力', cidx: 0, note: 'LD 低板(注意端部Bilge)' },
+      PAG: { st: 'ok', label: '完全兼容', cidx: 0, note: '224cm窄宽更避让Bilge' },
       PLA: { st: 'ok', label: '半板常用', cidx: 0, note: '长条半板' },
       PKC: { st: 'ok', label: '小板兼容', cidx: 0, note: '同 AKE 底' },
       PQP: { st: 'warn', label: '一般不用', cidx: 0, note: '非主力' },
@@ -12917,37 +13066,41 @@ const AIRCRAFT_DB = [
   },
   {
     id: 'B767_PAX', group: 'wb_belly', groupLabel: '宽体客机 Belly',
-    name: 'B767-300ER (窄宽体·禁横放PMC!)',
-    shortTag: '标配门高仅122cm · 专用PQP/LD2',
+    name: 'B767-300ER (窄宽体·核查前舱构型)',
+    shortTag: '前大门可装4块PMC · 后门宽178限PQP',
     hasNoseDoor: false,
-    payloadRange: '~8–12 t（日本/北美/部分区域航线仍在运营的窄宽体客机）',
-    positionsSummary: '常规 125" PMC/PAG 横放不进！主力装 LD2(DPE)/LD8(DQF) 小箱，仅选装前大货门机可收 PQP 板',
-    posMgw: 'PQP / DQF 2,449 kg · DPE (LD2) 1,225 kg',
-    bulkPieceLimit: '散货舱人工单件 ≤80 kg',
-    floorLoadMain: 0, floorLoadLower: 732, runningLoadNote: '腹舱地板面载荷上限 ~732 kg/㎡',
-    safeBoxCm: { L: 160, W: 112, H: 112, note: '高危警示：未确认选装前大货门前，标配下舱门仅 178×122 cm！确认有前大货门才可按 PQP 接 230×140×150 cm！' },
+    payloadRange: '~8–13 t（ANA/JAL/美系等常见：配 340×175cm 前大门构型前舱可装 4 块 PMC）',
+    positionsSummary: '主流 -300ER 配前大货门(340×175cm)前舱可装 4 块 96×125 PMC/PAG + 后舱 LD2/LD8/PQP；少数窄门构型全舱仅收 LD2/LD8/PQP',
+    posMgw: '前舱 PMC/PAG 4,626 kg (核构型) · PQP/DQF 2,449 kg · DPE (LD2) 1,225 kg',
+    bulkPieceLimit: '常见免批参考线 ≤80 kg（部分外航限 32–50 或 100–150 kg，以手册为准）',
+    floorLoadMain: 0, floorLoadLower: 732,
+    runningLoadNote: '参考值：腹舱约 732 kg/㎡ (150 lb/ft²)，以执飞航司 W&B 手册为准',
+    safeBoxCm: { L: 232, W: 145, H: 150, note: '打 PQP 板（≤232×145×150 cm）全系前后门稳过！若长 233–318 或宽 146–232 cm，须确认该机配 340×175 cm 前大货门装前舱 PMC！' },
     doors: [
-      { id: 'lower_std', name: '标配下舱窄门', w: 178, h: 122, sopH: 114, primary: true, tag: '标配仅122cm高!' },
-      { id: 'lower_opt', name: '选装前大货门', w: 244, h: 170, sopH: 158, tag: '需核实是否选装' },
+      { id: 'lower_fwd', name: '前下舱大货门 (-300ER主流)', w: 340, h: 175, sopH: 160, primary: true, tag: '前舱可装4块PMC/PAG' },
+      { id: 'lower_aft', name: '后下舱门 / 窄门型前门', w: 178, h: 175, sopH: 160, tag: '宽178cm限LD2/LD8/PQP' },
       { id: 'bulk', name: '散货门 (Bulk)', w: 96, h: 114, sopH: 105, tag: '散装小件' }
     ],
     turnTable: [
-      '标配窄门机：单件高 >114 cm 直接卡死！',
-      '选装前大门机：单件长 ≤232 cm × 宽 ≤142 cm × 高 ≤150 cm（打 PQP 板）；超 240 cm 长硬箱极难入舱。'
+      '长 ≤232 × 宽 ≤145 × 高 ≤150 cm：打 PQP 板或 LD8 箱，连 178×175 cm 后门/窄前门亦直进无碍',
+      '长 233–318 × 宽 ≤232 × 高 ≤150 cm：须向执飞航司确认配 340×175 cm 前大货门与前舱 PMC 板位（前舱最多纵放 4 块）！'
     ],
     rules: {
-      maxH_std: 112, maxH_special: 152, maxW_std: 112, maxW_abs: 148,
-      maxL_std: 160, maxL_nose: 0, maxL_sideTurn: 240, maxPieceKg: 2350, isBulkOnly: false
+      maxH_std: 150, maxH_special: 158, maxW_std: 145, maxW_abs: 232,
+      maxL_std: 232, maxL_nose: 0, maxL_sideTurn: 318,
+      turnCurve: [[318, 232, 158]],
+      maxPieceKg: 4450, pqpMaxKg: 2350,
+      maxLotKg: 10000, maxLotCbm: 34, structMaxKg: 13500, structMaxCbm: 45, isBulkOnly: false
     },
     pitfalls: [
-      '千万别看到“B767 是双通道宽体客机”就按 PMC 大板收货——它的肚子比 A330/B777 瘦一大圈，3 米货横着根本塞不进去！'
+      '彻底纠偏：B767 前后下舱门高度均为 175 cm (69"，打板常控 160 cm / 63"，绝非 122 cm)！真正卡货的是门宽：主流 -300ER（如 ANA）配 340×175 cm 前大门，前舱可纵放 4 块 PMC/PAG；而后门及少数双小门客机门宽仅 178 cm，仅收 LD2/LD8/PQP！'
     ],
     compat: {
-      PMC: { st: 'no', label: '横放不进', cidx: 0, note: '125" 超 B767 下舱横宽' },
-      PAG: { st: 'no', label: '横放不进', cidx: 0, note: '125" 超 B767 下舱横宽' },
-      PLA: { st: 'warn', label: '极少特定纵放', cidx: 0, note: '须配大货门且导轨支持' },
-      PKC: { st: 'warn', label: '较少使用', cidx: 0, note: '常被 LD2/LD8 替代' },
-      PQP: { st: 'ok', label: '大门机专属板', cidx: 0, note: '需确认该机配 244×170cm 前门' },
+      PMC: { st: 'warn', label: '前舱可装4块(核构型)', cidx: 0, note: '配340×175cm前大门之-300ER前舱可装4块；后舱及少数双小门机仅收LD2/LD8/PQP' },
+      PAG: { st: 'warn', label: '前舱可装4块(核构型)', cidx: 0, note: '配340×175cm前大门之-300ER前舱可装4块；后舱及少数双小门机仅收LD2/LD8/PQP' },
+      PLA: { st: 'warn', label: '视前舱导轨构型', cidx: 0, note: '须配前大货门且导轨支持' },
+      PKC: { st: 'warn', label: '较少使用', cidx: 0, note: '常被 LD2(DPE)/LD8(DQF) 替代' },
+      PQP: { st: 'ok', label: '全系前后舱通用', cidx: 0, note: '153cm窄边进178cm门球垫旋转横锁' },
       PBA: { st: 'no', label: '不可装', cidx: 0, note: '不适用' },
       PRA: { st: 'no', label: '绝对禁装', cidx: 0, note: '禁装' },
       PGA: { st: 'no', label: '绝对禁装', cidx: 0, note: '禁装' }
@@ -12957,65 +13110,73 @@ const AIRCRAFT_DB = [
   /* --- Group 3: 2 Narrowbody Passenger Belly --- */
   {
     id: 'A320_PAX', group: 'nb_belly', groupLabel: '窄体客机 Belly',
-    name: 'A320 / A321 客机腹舱 (联运防坑)',
-    shortTag: '门高124cm · 散舱单件严限80kg!',
+    name: 'A320 / A321 客机腹舱 (分集装/散装)',
+    shortTag: '门高124cm · 集装机可装AKH/PKC!',
     hasNoseDoor: false,
-    payloadRange: '满客扣行李后仅约 ~1.5–3.5 t（国内二程转运及东南亚/日韩短途常见）',
-    positionsSummary: '不能装任何集装板！部分航司配 AKH 矮箱（高114cm），其余为纯人工散装腹舱',
-    posMgw: '若配 AKH 箱限 1,134 kg · 散装舱无板箱',
-    bulkPieceLimit: '死红线：散装人工搬运常规单件 ≤80 kg（超 80–150 kg 须航司特批，>150 kg 拒收！）',
-    floorLoadMain: 0, floorLoadLower: 732, runningLoadNote: '腹舱 ~732 kg/㎡，散舱严禁带尖锐铁脚重木箱直接压舱底',
-    safeBoxCm: { L: 135, W: 100, H: 105, note: '联运保命尺寸：单件高 ≤105 cm、单件重 ≤80 kg！任何 1.2m 高常规卡板货转 A320 必卡！' },
+    payloadRange: '满客扣行李后仅约 ~1.5–3.5 t（国内二程转运及东南亚/日韩/欧洲短途常见）',
+    positionsSummary: '分两类构型：集装化构型（如越航/汉莎等 A321/A320）可装 AKH 矮箱或 PKC 小板；纯散装构型为人工码放',
+    posMgw: '集装构型 AKH 箱 / PKC 小板 1,134 kg · 纯散装舱无板箱',
+    bulkPieceLimit: '纯散舱常见免批参考线 ≤80 kg（部分航司限 32–50 或 100–150 kg；集装构型可打 AKH/PKC）',
+    floorLoadMain: 0, floorLoadLower: 732,
+    runningLoadNote: '参考值：腹舱约 732 kg/㎡（散舱严禁尖锐支脚重箱裸压，以航司手册为准）',
+    safeBoxCm: { L: 135, W: 100, H: 105, note: '联运稳妥净尺：高 ≤105 cm、单件 ≤80 kg！若重 81–950 kg 且尺 ≤142×138×106 cm，须确认执飞航司为集装化构型申 AKH/PKC！' },
     doors: [
-      { id: 'lower', name: '前/后腹舱门 (Belly)', w: 182, h: 124, sopH: 112, primary: true, tag: '门高124cm(比737大)' }
+      { id: 'lower', name: '前/后腹舱门 (Belly)', w: 182, h: 124, sopH: 112, primary: true, tag: '高124cm(集装型进AKH/PKC)' }
     ],
     turnTable: [
-      '长 ≤140 cm：宽 ≤110 cm × 高 ≤108 cm',
-      '长 145–200 cm：矮舱拐弯急剧缩水，宽高须 ≤70 × 70 cm（仅细长纸管/布卷特批）。'
+      '长 ≤142 × 宽 ≤138 × 高 ≤106 cm：集装化构型可打 PKC 板/AKH 箱（限 MGW 1,134 kg）；纯散舱单件常限 ≤80–150 kg',
+      '长 145–200 cm：矮舱拐弯急剧缩水，宽高须 ≤70 × 70 cm（仅细长管卷特批）。'
     ],
     rules: {
-      maxH_std: 105, maxH_special: 114, maxW_std: 105, maxW_abs: 135,
-      maxL_std: 140, maxL_nose: 0, maxL_sideTurn: 200, maxPieceKg: 150, stdPieceKg: 80, isBulkOnly: true
+      maxH_std: 105, maxH_special: 112, maxW_std: 105, maxW_abs: 142,
+      maxL_std: 142, maxL_nose: 0, maxL_sideTurn: 200,
+      turnCurve: [[165, 95, 95], [200, 70, 70]],
+      maxPieceKg: 150, uldConfigMaxKg: 950, stdPieceKg: 80,
+      maxLotKg: 2800, maxLotCbm: 12, structMaxKg: 4200, structMaxCbm: 18, isBulkOnly: true
     },
     pitfalls: [
-      '头程/二程空空联运大坑：二程飞欧美是 B777 随便装，但国内头程（如内陆飞 PVG/CAN/PEK）如果是 A320 客机，高 130cm、重 200kg 的卡板当场卡在始发站！'
+      '联运构型核查：国内多数 A320 为纯人工散装舱（超 110cm 高或超 150kg 拒收）；但汉莎、越航、国泰港龙系等集装化 A321/A320 支持装 AKH 矮箱与 PKC 小板（限高 ~110cm、毛重 1,134kg），订舱前核实子构型可救活小重件！'
     ],
     compat: {
-      PMC: { st: 'no', label: '绝对不可装', cidx: 0, note: '窄体客机不装板' },
-      PAG: { st: 'no', label: '绝对不可装', cidx: 0, note: '窄体客机不装板' },
-      PLA: { st: 'no', label: '绝对不可装', cidx: 0, note: '窄体客机不装板' },
-      PKC: { st: 'no', label: '绝对不可装', cidx: 0, note: '仅部分机装 AKH 矮箱' },
-      PQP: { st: 'no', label: '绝对不可装', cidx: 0, note: '窄体客机不装板' },
-      PBA: { st: 'no', label: '绝对不可装', cidx: 0, note: '窄体客机不装板' },
-      PRA: { st: 'no', label: '绝对不可装', cidx: 0, note: '窄体客机不装板' },
-      PGA: { st: 'no', label: '绝对不可装', cidx: 0, note: '窄体客机不装板' }
+      PMC: { st: 'no', label: '绝对不可装', cidx: 0, note: '窄体客机不装 96 大板' },
+      PAG: { st: 'no', label: '绝对不可装', cidx: 0, note: '窄体客机不装 88 大板' },
+      PLA: { st: 'no', label: '绝对不可装', cidx: 0, note: '窄体客机不装半长板' },
+      PKC: { st: 'warn', label: '集装构型可装', cidx: 0, note: '越航/汉莎等集装化A321/A320及P2F支持PKC小板(限毛重1,134kg/限高~110cm)' },
+      PQP: { st: 'no', label: '绝对不可装', cidx: 0, note: '不适配' },
+      PBA: { st: 'no', label: '绝对不可装', cidx: 0, note: '不适配' },
+      PRA: { st: 'no', label: '绝对不可装', cidx: 0, note: '不适配' },
+      PGA: { st: 'no', label: '绝对不可装', cidx: 0, note: '不适配' }
     }
   },
   {
     id: 'B737_PAX', group: 'nb_belly', groupLabel: '窄体客机 Belly',
-    name: 'B737-800 / MAX 客机 (头号卡货王!)',
+    name: 'B737-800 / MAX 客机 (纯散舱卡货王!)',
     shortTag: '门高仅89cm! · 100%纯人工散装',
     hasNoseDoor: false,
-    payloadRange: '满客扣行李后仅约 ~1.0–2.5 t（所有卡板大货的禁区，仅适合小纸箱散货！）',
+    payloadRange: '满客扣行李后仅约 ~1.0–2.5 t（卡板高货禁区，仅适合小纸箱散货！）',
     positionsSummary: '全机 0 板 0 箱！100% 纯人工钻舱码放散货（Bulk Only）',
     posMgw: '无任何 ULD 板箱（纯散装舱）',
-    bulkPieceLimit: '死红线：单件常规 ≤80 kg（部分外航严卡 ≤50 kg，>120–150 kg 直接拒收！）',
-    floorLoadMain: 0, floorLoadLower: 732, runningLoadNote: '纯人工搬运无叉车无滚珠，托盘货若超 80cm 高或超 80kg 除非允许拆板散装否则拒收！',
-    safeBoxCm: { L: 100, W: 75, H: 75, note: '极矮舱门预警：前门物理高仅 89 cm（内翻门还占净空），单件高度一旦超过 78–80 cm 100% 卡在门外！' },
+    bulkPieceLimit: '常见免批参考线 ≤80 kg（部分外航严限 32–50 kg，亦有按 100–150 kg 控制，以手册为准）',
+    floorLoadMain: 0, floorLoadLower: 732,
+    runningLoadNote: '参考值：腹舱约 732 kg/㎡（纯人工无滚珠，超 80cm 高托盘不拆板必卡门，以手册为准）',
+    safeBoxCm: { L: 100, W: 75, H: 75, note: '极矮舱门预警：前门物理高仅 89 cm（内翻塞门占净空），单件高度一旦超 78–80 cm 必卡门外！' },
     doors: [
-      { id: 'fwd_bulk', name: '前腹舱门 (Fwd Bulk)', w: 122, h: 89, sopH: 78, primary: true, tag: '高仅89cm(实过≤80cm)!' },
+      { id: 'fwd_bulk', name: '前腹舱门 (Fwd Bulk)', w: 122, h: 89, sopH: 78, primary: true, tag: '高仅89cm(实过≤78-80)!' },
       { id: 'aft_bulk', name: '后腹舱门 (Aft Bulk)', w: 122, h: 84, sopH: 75, tag: '高仅84cm' }
     ],
     turnTable: [
-      '常规纸箱：长 ≤100 × 宽 ≤75 × 高 ≤75 cm（单件 ≤80 kg）闭眼接',
-      '细扁长条（截面 ≤35×35 cm）：斜塞最长约 180–210 cm 需提前报航司确认。'
+      '常规纸箱：长 ≤105 × 宽 ≤78 × 高 ≤76 cm（单件常见免批 ≤80 kg）稳妥直收',
+      '扁矮箱/细长条：高 ≤75 × 宽 ≤65 cm 查波音 Loading Chart 可达 185–205 cm（须提前报航司确认）。'
     ],
     rules: {
-      maxH_std: 76, maxH_special: 83, maxW_std: 78, maxW_abs: 108,
-      maxL_std: 105, maxL_nose: 0, maxL_sideTurn: 205, maxPieceKg: 140, stdPieceKg: 80, isBulkOnly: true
+      maxH_std: 76, maxH_special: 82, maxW_std: 78, maxW_abs: 108,
+      maxL_std: 105, maxL_nose: 0, maxL_sideTurn: 205,
+      turnCurve: [[150, 75, 76], [205, 65, 75]],
+      maxPieceKg: 140, stdPieceKg: 80,
+      maxLotKg: 2000, maxLotCbm: 9, structMaxKg: 3000, structMaxCbm: 13, isBulkOnly: true
     },
     pitfalls: [
-      '空运界第一高频惨案：客户一托 120×100×95 cm、重 160 kg 的普货走中转联运，有一段是 B737-800 客机——门只有 89cm 高且无机械装卸，整托死卡在中转站！'
+      '空运高频联运惨案：120×100×95 cm、重 130–160 kg 的托盘走中转联运，若其中一程是 B737-800 客机——门高仅 89 cm 且无集装设备，不拆板 100% 卡死在中转站！'
     ],
     compat: {
       PMC: { st: 'no', label: '纯散舱禁装板', cidx: 0, note: '无任何集装设备' },
@@ -13031,49 +13192,244 @@ const AIRCRAFT_DB = [
 ];
 
 const CONTAINERS = [
-  { code: 'AKE (LD3)', dim: '60.4" × 61.5" × 64" (底153×156 / 顶200×156 cm)', cbm: '~4.3–4.5 CBM', mgw: '1,588 kg (皮重 ~70–85 kg)', note: '宽体客机 belly 最常见散货/行李箱，单边斜切；门框净宽约 140 cm，卡门件可改打同底面积 PKC 小板。' },
-  { code: 'AKH (LD3-45)', dim: '底 60.4"×61.5" / 顶宽 96" × 高 45" (底153×156 / 顶244×153×高114 cm)', cbm: '~3.5–3.7 CBM', mgw: '1,134 kg (皮重 ~65–85 kg)', note: 'A320/A321 系列窄体客机及 A321P2F 改货机下舱专用双侧斜切矮箱（注：B737 客机无集装箱，全靠人工散装）。' },
-  { code: 'AMJ / AMA (M1)', dim: '96" × 125" × 96" (244×318×244 cm)', cbm: '~16.0–17.5 CBM', mgw: '6,804 kg (皮重 ~260–330 kg)', note: '基于 PMC 底板规格的主舱硬壳大箱（快递/防雨/高价货常用），带单边 Q6 斜切轮廓。' },
-  { code: 'AAY (主舱88箱)', dim: '88" × 125" × 82" (224×318×208 cm)', cbm: '~12.8–14.0 CBM', mgw: '6,033 kg (皮重 ~210–250 kg)', note: 'B767F（双排）及 B757F / B737-800BCF / A321P2F（单排圆拱）高频主舱硬壳箱。' },
-  { code: 'RAP / RKN (温控箱)', dim: 'RAP: 88"×125"×64" / RKN: 60.4"×61.5"(顶79")×64" (高163 cm)', cbm: '内净容积：RAP ~6.3–8.3 / RKN ~2.0–2.3 CBM', mgw: 'RAP 6,033 kg (皮重 ~450–1,100 kg!) | RKN 1,588 kg (皮重 ~265–635 kg)', note: '主动温控医药箱（Envirotainer/CSafe），保温壁极厚且带电池模块，自重极大、内净尺寸远小于外廓！' }
+  {
+    code: 'AKE (LD3)',
+    dim: '60.4" × 61.5" × 64" (底153×156 / 顶200×156×高163 cm)',
+    cbm: '~4.3–4.5 CBM',
+    mgw: '1,588 kg (皮重 ~70–85 kg)',
+    note: '宽体 belly 最常见散货/行李箱，单边斜切；门框净尺约 140×150 cm，卡门方件可改打同底盘 PKC 小板。'
+  },
+  {
+    code: 'AKH (LD3-45)',
+    dim: '底 60.4"×61.5" / 顶宽 96" × 高 45" (底153×156 / 顶244×156×高114 cm)',
+    cbm: '~3.5–3.7 CBM',
+    mgw: '1,134 kg (皮重 ~65–85 kg)',
+    note: '集装化 A320/A321 客机及 A321P2F 下舱专用双侧斜切矮箱，门框净尺约 142×105 cm（同锁位亦兼容 PKC 小板；B737 客机无集装箱）。'
+  },
+  {
+    code: 'AMJ / AMA (M1)',
+    dim: '96" × 125" × 96" (244×318×244 cm)',
+    cbm: '~16.0–17.5 CBM',
+    mgw: '6,804 kg (铝合金皮重 ~315–450 kg)',
+    note: 'PMC 底盘主舱硬壳大箱（轻量复合箱皮重 ~250–290 kg）：AMJ 为单边 Q6 斜切轮廓，AMA 原型为近矩形中线箱（门框净尺约 295×225 cm）。'
+  },
+  {
+    code: 'AAY / AAX (主舱88箱)',
+    dim: 'AAY: 88"×125"×82" (224×318×208 cm) | AAX: 高 96" (244 cm)',
+    cbm: 'AAY ~12.8–14.0 / AAX ~14.3–15.2 CBM',
+    mgw: '6,033–6,804 kg (皮重 ~210–260 kg)',
+    note: 'AAY 为双轮廓兼容箱（高 208 cm），用于 737-800BCF/A321P2F/757F 单排及快递 767F 双排联运；注意 B767F 门高 259–262 cm，装 AAX 箱或敞口 PAG 板靠中线可达 244 cm！'
+  },
+  {
+    code: 'RAP / RKN (温控箱)',
+    dim: 'RAP: 88"×125"×64" (224×318×163 cm) / RKN: 60.4"×61.5"(顶79")×64"',
+    cbm: '内净：RAP ~6.3–8.3 / RKN ~2.0–2.9 CBM',
+    mgw: 'RAP 认证6,033(宽体腹舱常限4,626kg!) | RKN 1,588 kg',
+    note: '按型号核皮重：压缩机型 Envirotainer RAP e2 ~1,100 kg / CSafe RAP ~1,213 kg，干冰型 RAP t2 ~470 kg（RKN e1/CSafe ~635–646 kg，t2 ~265 kg）；RAP 进宽体腹舱常受锁位限 4,626 kg（净载仅 ~3.4t）！'
+  }
 ];
 
 const LETTER_MAP = [
-  { letter: 'M', palletId: 'PMC', dimIn: '96" × 125" (宽×长)', dimCm: '244 × 318 cm (宽×长)', tag: 'Mega 主力大板', tip: 'M = Mega（主力之王），B747F / B777F / A330F 与宽体客机腹舱头号主力。' },
-  { letter: 'A', palletId: 'PAG', dimIn: '88" × 125" (宽×长)', dimCm: '224 × 318 cm (宽×长)', tag: '88板 / 767F·737F主力', tip: 'A = 88板（比 M 窄 20 cm），B767F 双排、B757F/B737-800BCF/A321P2F 单排当家主力。' },
+  { letter: 'M', palletId: 'PMC', dimIn: '96" × 125" (宽×长)', dimCm: '244 × 318 cm (宽×长)', tag: 'Mega 主力大板', tip: 'M = Mega（主力之王），B747F / B777F / A330F、宽体客机腹舱及前大门 B767 前下舱主力。' },
+  { letter: 'A', palletId: 'PAG', dimIn: '88" × 125" (宽×长)', dimCm: '224 × 318 cm (宽×长)', tag: '88板 / 767F·737F主力', tip: 'A = 88板（比 M 窄 20 cm），B767F 双排、B757F/B737-800BCF/-300SF/A321P2F 单排当家主力。' },
   { letter: 'L', palletId: 'PLA', dimIn: '60.4" × 125" (宽×长)', dimCm: '153 × 318 cm (宽×长)', tag: 'Long-half 长半板', tip: 'L = Long-half，长 318 cm 不变、宽减半 153 cm，宽体腹舱长条少货省钱首选。' },
-  { letter: 'K', palletId: 'PKC', dimIn: '60.4" × 61.5" (宽×长)', dimCm: '153 × 156 cm (宽×长)', tag: '同 AKE 底面积小板', tip: 'K = 联想 AKE（第二位都是 K），去掉外壳的敞口腹舱小板。' },
-  { letter: 'Q', palletId: 'PQP', dimIn: '60.4" × 96" (宽×长)', dimCm: '153 × 244 cm (宽×长)', tag: 'B767 腹舱专用', tip: 'Q = B767 窄腹舱专属板，96 英寸长正好横放进选装大货门的 B767 下舱。' },
-  { letter: 'B', palletId: 'PBA', dimIn: '88" × 108" (宽×长)', dimCm: '224 × 274 cm (宽×长)', tag: '老款窄体短板', tip: 'B = 108 短板，88×108 英寸，常见于经典 B737-300F / -400F。' },
-  { letter: 'R', palletId: 'PRA', dimIn: '96" × 196" (宽×长)', dimCm: '244 × 498 cm (宽×长)', tag: '16 尺超长板', tip: 'R = 16 尺超长板，近 5 米长，装大型机械/整车（缺板时常用双 PMC 连板替代）。' },
-  { letter: 'G', palletId: 'PGA', dimIn: '96" × 238.5" (宽×长)', dimCm: '244 × 606 cm (宽×长)', tag: '20 尺巨无霸板', tip: 'G = Giant 20 尺板，6 米级，皮重约半吨，认准原厂 B747F 机头鼻门直进。' }
+  { letter: 'K', palletId: 'PKC', dimIn: '60.4" × 61.5" (宽×长)', dimCm: '153 × 156 cm (宽×长)', tag: '同 AKE/AKH 底小板', tip: 'K = 同 AKE/AKH 底盘敞口小板，宽体腹舱及集装化 A320/A321/A321P2F 下舱均可兼容。' },
+  { letter: 'Q', palletId: 'PQP', dimIn: '60.4" × 96" (宽×长)', dimCm: '153 × 244 cm (宽×长)', tag: 'B767 后舱/窄门板', tip: 'Q = B767 窄下舱通用板（亦称 FQA/PNA），153 cm 窄边直进 178×175 cm 后舱门/窄门横锁。' },
+  { letter: 'B', palletId: 'PBA', dimIn: '88" × 108" (宽×长)', dimCm: '224 × 274 cm (宽×长)', tag: '传统窄体短板', tip: 'B = 108 传统窄体短板（88×108 英寸），现仅用于少数早期特定改装老机型及特定航司支线构型。' },
+  { letter: 'R', palletId: 'PRA', dimIn: '96" × 196" (宽×长)', dimCm: '244 × 498 cm (宽×长)', tag: '16 尺箱式重板', tip: 'R = 16 尺重型长板（厚芯 55–70mm，皮重 400–470 kg），装大型机械（缺板常用双 PMC 连板）。' },
+  { letter: 'G', palletId: 'PGA', dimIn: '96" × 238.5" (宽×长)', dimCm: '244 × 606 cm (宽×长)', tag: '20 尺巨无霸重板', tip: 'G = Giant 20 尺重板（厚芯 55–70mm，皮重 ~500 kg，MGW 11.3–13.6t），宽大件认准原厂 B747F 鼻门。' }
 ];
 
 /* ===================== 3. 20-QUESTION DUAL QUIZ BANK ===================== */
 const QUIZ_BANK = [
   // 10 Pallet Questions
-  { cat: 'pallet', q: '日常空运出口占比最高、俗称“96板”的主力通用板型代码是？', opts: ['PAG', 'PMC', 'PLA', 'PBA'], ans: 1, exp: 'PMC（96" × 125"，即 244 × 318 cm）是宽体腹舱和大型 Freighter 最核心的主力板型。' },
-  { cat: 'pallet', q: '在 B777F / B747F 主舱双排纵列打 PMC Q6 高板（244 cm）时，真实的轮廓收口形状是？', opts: ['左右两侧对称削角', '靠机身中线侧垂直平齐，仅靠机舱外壁侧单边弧形收口', '四面全部垂直无收口', '顶部呈球形'], ans: 1, exp: '大货机主舱双排并列时，靠中线侧直上直下，只有外侧贴着圆形机舱壁做单边弧切！' },
-  { cat: 'pallet', q: '看到板型代码第 2 位字母是“A”（如 PAG / PAJ），它的底板尺寸比 PMC（96板）差在哪里？', opts: ['长度短了 50 cm', '长度一样都是 318 cm，宽度窄了 20 cm（224 vs 244 cm）', '面积大了一倍', '只能装温控货'], ans: 1, exp: 'PAG 为 88"×125"（224×318 cm），比 PMC 窄 20 cm，专配 B767F 双排及窄体货机单排。' },
-  { cat: 'pallet', q: '单件货物长 145 × 宽 145 × 高 140 cm，体积不大但卡住 AKE 集装箱门框进不去，最匹配的腹舱小板是？', opts: ['PKC (60.4"×61.5")', 'PRA (16尺板)', 'PBA (88"×108")', 'PGA (20尺板)'], ans: 0, exp: 'PKC 底面积与 AKE（LD3）一致，去掉了箱壳门框限制，非常适合这类方正单件。' },
-  { cat: 'pallet', q: '货量只有约 6.5 CBM，但单件钢管长 265 cm 装不进 AKE 集装箱，走宽体客机腹舱选哪种板最省钱？', opts: ['PLA 腹舱半板 (60.4"×125")', 'PKC 小板', 'PGA 20尺板', 'AKH 矮箱'], ans: 0, exp: 'PLA 长 318 cm、宽 153 cm，既能装下 2.65m 长货，又只占半块 PMC 舱位。' },
-  { cat: 'pallet', q: '以下哪款板型专门用于横放进选装了前大货门的 B767 较窄腹舱？', opts: ['PQP (60.4" × 96")', 'PRA (96" × 196")', 'PMC (96" × 125")', 'PBA (88" × 108")'], ans: 0, exp: 'B767 下舱窄，125" 大板横放不进，必须用 96"（244 cm）长的 PQP 专用板。' },
-  { cat: 'pallet', q: '目前亚洲近洋航线主流窄体改货机 B737-800BCF 与 A321P2F，主舱标准大位通常采用哪种底板尺寸？', opts: ['88" × 125" (PAG / AAY 圆拱轮廓)', '96" × 125" (PMC)', '60.4" × 125" (PLA)', '96" × 196" (PRA)'], ans: 0, exp: '老款 B737-300F 多用 88×108（PBA），而新款 B737-800BCF（11位）和 A321P2F（14位）主舱均用 88×125！' },
-  { cat: 'pallet', q: '关于标准空运铝制集装板（如 PMC）的物理形态与皮重，以下正确的是？', opts: ['厚 15cm 自带叉车孔且零皮重', '板芯极薄（约 4.5 mm，无叉车孔），含网皮重约 115–130 kg，严禁叉车裸铲', '用木头制作', '随便超 MGW 没关系'], ans: 1, exp: '空运铝板靠滚珠台与拖板车流转，无叉车孔，算最大净载重必须扣掉空板皮重和垫木重。' },
-  { cat: 'pallet', q: '单件 4.2 米长设备在二线机场订 B777F 主舱，当地货站没有现成 16 尺 PRA 长板时，最常规的替代方案是？', opts: ['向航司申请用两块标准 PMC 做连板（Married / Overhang Pallet）配载', '硬塞进一块 PMC 悬空伸出 1 米不锁网', '塞进客机散货舱', '锯断货物'], ans: 0, exp: '一线处理 3.2–4.8m 长货最常用的就是双 PMC 连板方案，提前报航司审批锁位与垫木即可。' },
-  { cat: 'pallet', q: '主动式温控集装箱（如 RAP / RKN）与同尺寸普通板箱相比，操作最容易踩的坑是？', opts: ['没有任何区别', '保温箱壁极厚且带电池压缩机，空箱皮重高达 450–1,100 kg，内部可用净尺寸远小于外廓', '只能走窄体客机', '不限高度'], ans: 1, exp: '订 RAP/RKN 医药箱绝对不能按外部 88×125 算装货体积，必须核对具体型号（如 Envirotainer e2）的内部净尺寸和极大皮重。' },
+  {
+    cat: 'pallet',
+    q: '日常空运出口占比最高、俗称“96板”的主力通用板型代码是？',
+    opts: ['PAG', 'PMC', 'PLA', 'PBA'],
+    ans: 1,
+    exp: 'PMC（96" × 125"，即 244 × 318 cm）是宽体腹舱和大型 Freighter 最核心的主力板型。'
+  },
+  {
+    cat: 'pallet',
+    q: '在 B777F / B747F 主舱双排纵列打 PMC Q6 高板（244 cm）时，真实的轮廓收口形状是？',
+    opts: ['左右两侧对称削角', '靠机身中线侧垂直平齐，仅靠机舱外壁侧单边弧形收口', '四面全部垂直无收口', '顶部呈球形'],
+    ans: 1,
+    exp: '大货机主舱双排并列时，靠中线侧直上直下，只有外侧贴着圆形机舱壁做单边弧切（Q6 ≈ IATA Contour A/U/J）！'
+  },
+  {
+    cat: 'pallet',
+    q: '看到板型代码第 2 位字母是“A”（如 PAG / PAJ），它的底板尺寸比 PMC（96板）差在哪里？',
+    opts: ['长度短了 50 cm', '长度一样都是 318 cm，宽度窄了 20 cm（224 vs 244 cm）', '面积大了一倍', '只能装温控货'],
+    ans: 1,
+    exp: 'PAG 为 88"×125"（224×318 cm），比 PMC 窄 20 cm；新款主舱 MGW 多为 6,804 kg（老款或特定锁位为 4,626–6,033 kg）。'
+  },
+  {
+    cat: 'pallet',
+    q: '单件货物长 142 × 宽 140 × 高 140 cm，体积不大但卡住 AKE 集装箱门框（净宽约 140cm）进不去，最匹配的腹舱小板是？',
+    opts: ['PKC (60.4"×61.5")', 'PRA (16尺板)', 'PBA (88"×108")', 'PGA (20尺板)'],
+    ans: 0,
+    exp: 'PKC 底面积与 AKE/AKH 一致，去掉了箱壳门框限制，非常适合这类方正单件（集装化 A320/A321 及 A321P2F 下舱亦支持 PKC 限高 ~110cm）。'
+  },
+  {
+    cat: 'pallet',
+    q: '货量只有约 6.5 CBM，但单件钢管长 265 cm 装不进 AKE 集装箱，走宽体客机腹舱选哪种板最省钱？',
+    opts: ['PLA 腹舱半板 (60.4"×125")', 'PKC 小板', 'PGA 20尺板', 'AKH 矮箱'],
+    ans: 0,
+    exp: 'PLA 长 318 cm、宽 153 cm，既能装下 2.65m 长货，又只占半块 PMC 舱位。'
+  },
+  {
+    cat: 'pallet',
+    q: '关于 B767-300ER / -300F 的下舱门尺寸与集装板装载能力，以下哪项符合波音与主流航司（如 ANA/Atlas）真实构型？',
+    opts: [
+      '配 340×175 cm 前大货门时前舱可装 4 块 PMC/PAG 低板；178×175 cm 后下舱门（及少数窄门客机）受门宽限制仅能装 PQP (60.4"×96") 板或 LD2/LD8 箱',
+      '所有 B767 下舱门高只有 122 cm，连 LD2 箱都塞不进',
+      '前后下舱都能随便横放 10 块 125" 长的 PMC 大板',
+      'B767 下舱可以装 20 尺 PGA 重板'
+    ],
+    ans: 0,
+    exp: 'B767 前后下舱门高度均为 175 cm (69"，打板常控 160 cm/63")：主流 -300ER 与全系 -300F 前门宽 340 cm 可纵放 4 块 PMC；后门及少数窄门机宽仅 178 cm 专配 PQP 板或 LD2/LD8 箱。'
+  },
+  {
+    cat: 'pallet',
+    q: '目前主流窄体改货机 B737-800BCF、AEI B737-300SF/400SF 与 A321P2F，主舱标准大位主要采用哪种底板尺寸？',
+    opts: ['88" × 125" (PAG / AAY 圆拱轮廓)', '60.4" × 125" (PLA)', '60.4" × 61.5" (PKC)', '96" × 196" (PRA)'],
+    ans: 0,
+    exp: '主流 B737-800BCF（11位）、A321P2F（14位）及 AEI B737-300SF（8–9位）/-400SF（10位）主舱均采用 88"×125" 板位（注：-800BCF 另有 10 块 PMC 备选构型；PBA 88×108 仅见于少数早期特定老构型）。'
+  },
+  {
+    cat: 'pallet',
+    q: '关于空运铝制集装板（常规 10 尺 PMC vs 16/20 尺重板 PRA/PGA）的物理构造与皮重，正确的是？',
+    opts: [
+      '全部厚 15cm 自带叉车插孔且零皮重',
+      '10尺 PMC 为 ~4–4.5mm 薄实心锻铝板（皮重 ~120kg），16/20尺重板为 55–70mm 中空箱式铝结构（PRA 皮重 400–470kg / PGA ~500kg），全系严禁叉车裸铲板底',
+      '全部用木头制作',
+      '算 MGW 不用扣空板皮重'
+    ],
+    ans: 1,
+    exp: '空运铝板靠滚珠台与拖板车流转无裸铲叉车孔；尤其 16 尺 PRA（400–470 kg）与 20 尺 PGA（480–550 kg）自重极大且板厚 6–7 cm，算 MGW 和净高必扣！'
+  },
+  {
+    cat: 'pallet',
+    q: '单件 4.2 米长设备在二线机场订 B777F 主舱，当地货站没有现成 16 尺 PRA 长板时，最常规的替代方案是？',
+    opts: ['向航司申请用两块标准 PMC 做连板（Married / Overhang Pallet）配载', '硬塞进一块 PMC 悬空伸出 1 米不锁网', '塞进客机散货舱', '锯断货物'],
+    ans: 0,
+    exp: '一线处理 3.2–4.8m 长货最常用的就是双 PMC 连板方案，提前报航司审批锁位、跨梁枕木与双板基重计费即可。'
+  },
+  {
+    cat: 'pallet',
+    q: '温控医药集装箱（如 RAP / RKN）与同尺寸普通板箱相比，操作最容易踩的坑是？',
+    opts: [
+      '没有任何区别',
+      '皮重按型号悬殊（压缩机型 RAP e2 ~1,100kg / CSafe ~1,213kg，干冰型 t2 ~470kg），内净容积远小于外廓，且 RAP 进宽体腹舱常受锁位限重 4,626 kg',
+      '只能走窄体客机',
+      '不限高度'
+    ],
+    ans: 1,
+    exp: 'RAP 虽箱体认证 6,033 kg，但进宽体腹舱常受锁位限制锁死 4,626 kg，扣去 e2/CSafe 约 1.1–1.2t 皮重后净装药仅约 3.4t！'
+  },
 
   // 10 Aircraft Weight & Door Limit Questions
-  { cat: 'aircraft', q: '一托 120×100×95 cm、重 160 kg 的卡板货走中转联运，头程是 B737-800 客机腹舱，会发生什么？', opts: ['顺利装机起飞', '当场卡死！B737 客机前腹舱门高仅约 89 cm（实过 ≤80 cm）且纯人工散舱单件常限 80–150 kg', '自动打上 PMC 板', '装进下舱 AKH 集装箱'], ans: 1, exp: 'B737 客机全机无集装箱、门高仅 89 cm 且纯人工搬运，95 cm 高的不拆板托盘 100% 进不去门！' },
-  { cat: 'aircraft', q: '为什么 B777-300ER 客机下舱大货门净高有 170 cm，货站收腹舱板货却死卡总高 ≤160 cm（单件净高建议 ≤150 cm）？', opts: ['货站故意刁难', '门框需预留滚珠轨道高度与入舱防撞净空，IATA LD 低板封顶高就是 160 cm（且含铝板与木托垫木高度）', '客机不能装超 100 cm 的货', '为了省油'], ans: 1, exp: '舱门物理高度 ≠ 允许打板高度！单件净高 156 cm 的木箱加上板垫极易突破 160 cm 腹舱红线。' },
-  { cat: 'aircraft', q: '一票净高 280 cm 的大型测试机柜要订全货机 Q7 超高板位，以下哪款全货机【绝对装不下】？', opts: ['B747-400F', 'B777F', 'A330-200F / -300P2F', 'B747-8F'], ans: 2, exp: 'A330F 主舱侧门净高仅 256 cm，主舱最高仅支持 Q6（~244 cm），完全没有 300 cm 的 Q7 板位！' },
-  { cat: 'aircraft', q: '单件 5.7 米长、2.1 米宽、2.2 米高的精密设备走 20 尺 PGA 板，想免转弯笔直进舱，必须认准哪种机型？', opts: ['B747-400BCF 客改货', '波音原厂 B747-400F / -400ERF / -8F（带机头鼻门 Nose Door）', 'B777F', 'B767-300F'], ans: 1, exp: '只有原厂 B747F 系列才有机头掀开式鼻门；B747BCF 客改货与 B777F 均无鼻门，5.7m×2.1m 宽大件在侧门口转不过 90° 弯！' },
-  { cat: 'aircraft', q: '单件注塑模具长 100 × 宽 100 × 高 120 cm，重 2,928 kg，走宽体客机腹舱（地板限载 732 kg/㎡），至少需在货底加铺多大受力面积的枕木/槽钢（Shoring）？', opts: ['不用铺垫木', '至少 4.00 ㎡（2928 ÷ 732 = 4.0 ㎡）', '1.50 ㎡', '10.0 ㎡'], ans: 1, exp: '原接触面积仅 1.0 ㎡（压强 2,928 kg/㎡ 超标 4 倍），按 2,928 ÷ 732 = 4.0 ㎡ 铺设长枕木跨梁分摊即可合规。' },
-  { cat: 'aircraft', q: '顺丰、FedEx 等大量运营的 B767-300F 全货机，主舱侧货门物理高度与双排打板限高大约是多少？', opts: ['门高 305 cm / 限高 300 cm', '门高仅 218 cm / 双排 88" 板常规限高约 208 cm', '门高 160 cm / 限高 150 cm', '不限高度'], ans: 1, exp: 'B767F 主舱门高仅 218 cm，双排装 PAG（88板）常规限高约 208 cm，接不了 230–244 cm 的高货！' },
-  { cat: 'aircraft', q: '同样是波音 B787 梦想客机，为什么订整票 45 CBM 大泡货时业务员特别怕碰到 B787-8（相比 B787-9 或 B777-300ER）？', opts: ['B787-8 飞得慢', 'B787-8 机身短，满客扣行李后往往仅剩 2–4 块板位（8–11t），极易分批拉货；且部分航司对 787 腹舱限高严卡 156 cm', 'B787-8 不能装 PMC 板', 'B787-8 没有腹舱门'], ans: 1, exp: 'B787-8 腹舱商业货量远小于 B777-300ER（18–25t），大票货走 787-8 极易爆舱拉货。' },
-  { cat: 'aircraft', q: '在窄体全货机家族里，哪款新锐改货机【下舱也能装 AKH 集装箱】（而 B737F 和 B757F 下舱只能纯人工散装）？', opts: ['A321-200P2F / PCF', 'B737-300F', 'B737-800BCF', 'B757-200PCF'], ans: 0, exp: 'A321P2F 保留了空客宽大的下舱门（182×124 cm），主舱装 14 块 88×125 板的同时，下舱可装 10 个 AKH 集装箱。' },
-  { cat: 'aircraft', q: '走客机尾部散货舱（Bulk Hold）或窄体客机腹舱时，国内外航司最普遍的「单件免特批人工搬运限重线」是多少？', opts: ['单件 ≤ 80 kg（部分外航更严卡 32–50 kg，超 80–150 kg 需提前报批，>150 kg 常直接拒收）', '单件 ≤ 1,000 kg', '单件 ≤ 500 kg', '只要塞得进门就不限重'], ans: 0, exp: '散货舱空间狭小无滚珠轨道，全靠装卸工弯腰手搬，80 kg 是行业最核心的人工散舱警戒线。' },
-  { cat: 'aircraft', q: '关于侧货门装机的“长度—宽高转弯折减”规律，以下哪句符合真实物理情况？', opts: ['只要货物宽度和高度小于舱门宽×高，不管多长（哪怕 8 米）都能推进侧舱门', '侧舱门进货需在门口拐 90° 弯顺机身走，因此单件越长，允许通过的最大宽度和高度就越大幅缩水', '越长的货允许越高', '只有客机需要拐弯，B777F 侧门不用拐弯'], ans: 1, exp: '除原厂 B747F 鼻门直进外，所有侧门装超长件（>3.2m）都受门口旋转几何包络约束，长货必须查航司 Loading Chart。' }
+  {
+    cat: 'aircraft',
+    q: '一托 120×100×95 cm、重 160 kg 的卡板货走中转联运，头程是 B737-800 客机腹舱，会发生什么？',
+    opts: [
+      '顺利装机起飞',
+      '当场卡死！B737 客机前腹舱门高仅 89 cm（内翻门实过 ≤78–80 cm），且纯人工散舱单件免批线常为 ≤80 kg（超限拒收）',
+      '自动打上 PMC 板',
+      '装进下舱 AKH 集装箱'
+    ],
+    ans: 1,
+    exp: 'B737 客机全机 0 板 0 箱、前门高仅 89 cm 且纯人工搬运，95 cm 高不拆板托盘 100% 卡在门外！'
+  },
+  {
+    cat: 'aircraft',
+    q: '为什么 B777-300ER 下舱门净高有 170 cm，多数航司/货站收腹舱板货却常按总高 ≤160 cm (63") 控制（单件净高建议 ≤150 cm）？',
+    opts: [
+      '货站故意刁难',
+      'IATA 下舱标准轮廓高为 64" (162.6 cm)，而 160 cm (63") 是多数航司/货站预留滚珠与防撞余量的常见实操收货线（非 IATA 硬性死规定，含板垫总高）',
+      '客机不能装超 100 cm 的货',
+      '为了省油'
+    ],
+    ans: 1,
+    exp: '严格区分标准与实操：IATA 下舱轮廓（及 AKE 箱高）为 64" (162.6 cm)，160 cm (63") 是常见防撞实操线；扣铝板与木托后单件净高超 150–152 cm 须提前核实免垫直装。'
+  },
+  {
+    cat: 'aircraft',
+    q: '一票净高 280 cm 的大型测试机柜要订全货机 Q7 超高板位，以下哪款全货机【绝对装不下】？',
+    opts: ['B747-400F', 'B777F', 'A330-200F / -300P2F', 'B747-8F'],
+    ans: 2,
+    exp: 'A330F 主舱侧门净高仅 256 cm（B767F 亦为 259–262 cm），主舱最高均限 244 cm (Q6)，绝无 300 cm 的 Q7 板位！'
+  },
+  {
+    cat: 'aircraft',
+    q: '单件 5.7 米长、2.1 米宽、2.2 米高的精密设备走 20 尺 PGA 板，想免转弯笔直进舱，必须认准哪种机型？',
+    opts: ['B747-400BCF 客改货', '波音原厂 B747-400F / -400ERF / -8F（带机头鼻门 Nose Door）', 'B777F', 'B767-300F'],
+    ans: 1,
+    exp: '只有原厂 B747F 系列才有机头掀开式鼻门；B747BCF 客改货无鼻门，B777F 虽细长窄件可送审斜插至 ~8.5m，但 5.7m×2.1m×2.2m 宽大件在侧门口转不过 90° 弯！'
+  },
+  {
+    cat: 'aircraft',
+    q: '单件平底模具 100×100×120 cm、净重 2,928 kg 走宽体客机腹舱（参考面载荷 732 kg/㎡），仅按裸货重算理论最小受力面积是多少（实操还须叠加什么）？',
+    opts: ['不用铺垫木', '裸货理论 4.00 ㎡（2928÷732），实操须再把空板皮重(~120kg)+枕木自重计入总荷载且顺机身枕木长 ≥120 cm', '1.50 ㎡', '50 cm 短木块即可'],
+    ans: 1,
+    exp: '裸货压强 2,928 kg/㎡ 超标 4 倍；实操算垫木须计入板皮+枕木总重（含板垫约需 4.35–4.50 ㎡），且飞机横梁间距 50.8 cm，顺机身长枕木须 ≥120 cm 刚性跨梁！'
+  },
+  {
+    cat: 'aircraft',
+    q: '关于顺丰、ANA、Atlas 等大量运营的 B767-300F / BCF 全货机，其主舱侧货门与主舱限高真实规格是？',
+    opts: [
+      '门高 305 cm / 全舱可打 300 cm Q7 超高板',
+      '门净框约 340×259–262 cm，主舱敞口 88" 板靠中线最高可达 244 cm（208 cm 仅为快递 AAY 箱或外侧收口高），无 Q7 位',
+      '门高仅 218 cm，超 208 cm 全部卡门拒收',
+      '可双排并放 96" PMC 大板'
+    ],
+    ans: 1,
+    exp: 'Boeing/ANA/Atlas 官方数据：B767-300F 主侧门高 259–262 cm (102–103")，中线最高可达 244 cm (96")；208 cm 仅是快递联运 AAY 箱或外侧台阶限高，201–240 cm 高货核查顶宽与中线位即可装！'
+  },
+  {
+    cat: 'aircraft',
+    q: '同样是波音 B787 梦想客机，为什么订整票 45 CBM 大泡货时业务员特别怕碰到 B787-8（相比 B787-9/-10 或 B777-300ER）？',
+    opts: [
+      'B787-8 飞得慢',
+      'B787-8 机身短，满客扣行李后常仅剩 2–4 块板位（8–11t），极易分批拉货；且部分航司对 787 敞口板严控 156–158 cm',
+      'B787-8 不能装 PMC 板',
+      'B787-8 没有腹舱门'
+    ],
+    ans: 1,
+    exp: 'B787-8 商业货量远小于 B777-300ER（18–25t）及 B787-9/-10（13–20t），大票泡货订 787-8 极易爆舱拆票。'
+  },
+  {
+    cat: 'aircraft',
+    q: '在窄体全货机家族里，哪款改货机【下舱也能装 AKH 集装箱与 PKC 小板】（而 B737F 和 B757F 下舱只能纯人工散装）？',
+    opts: ['A321-200P2F / PCF', 'B737-300SF', 'B737-800BCF', 'B757-200PCF'],
+    ans: 0,
+    exp: 'A321P2F 下舱门达 182×124 cm，主舱装 14 块 88×125 板的同时，下舱可装 10 个 AKH 集装箱或 PKC 小板（注：其尾散货门高仅 76 cm）。'
+  },
+  {
+    cat: 'aircraft',
+    q: '关于客机散货舱（Bulk Hold）或窄体纯散装腹舱的单件人工搬运限重，以下哪种认知最准确？',
+    opts: [
+      '行业常见免批参考线为 ≤80 kg，但并非全球硬性统一规定（部分外航严限 32–50 kg，亦有航司按 100–150 kg 控制，须查航司手册）',
+      '全球所有航司一律锁死 80.0 kg 绝无例外',
+      '散货舱单件 ≤ 1,000 kg 免批直收',
+      '只要塞得进门就不限重'
+    ],
+    ans: 0,
+    exp: '80 kg 是常见免批经验参考线，美系/欧系部分站点严控 32–50 kg，而集装化 A320/A321 若打 AKH 箱/PKC 板则可机械装卸更重货件。'
+  },
+  {
+    cat: 'aircraft',
+    q: '关于侧货门装机的“长度—宽高转弯折减”规律，以下哪句符合真实物理情况？',
+    opts: [
+      '只要货物宽度和高度小于舱门宽×高，不管多长都能推进侧舱门',
+      '侧舱门进货需在门口拐弯顺机身走，单件越长允许通过的宽高越缩水（如 B777F 细长窄件专项送审可斜进 ~8.5m，宽大高箱则不行）',
+      '越长的货允许越高',
+      '客改货 B747BCF 不用拐弯'
+    ],
+    ans: 1,
+    exp: '除原厂 B747F 鼻门直进外，所有侧门装超长件均受门口旋转包络约束，超出常规表但落在工程极限内的窄长件须附三视图送航司专项核查。'
+  }
 ];
 
 /* ===================== APPLICATION STATE ===================== */
@@ -13097,6 +13453,7 @@ const state = {
   showPmcRef: true,
   scaleSort: 'default',
   activeLetter: 'M',
+  baseContactType: 'flat', // 'flat' (100%) | 'skid' (35%) | 'feet' (15%)
   // Multi-row Smart Workbench canonical CM items
   cargoRows: [
     { L: 220, W: 140, H: 156, kg: 1450, pcs: 2 }
@@ -13173,9 +13530,13 @@ function addBoxFaces(faces, x0, y0, z0, x1, y1, z1, rgb, stroke, lineWidth = 0.8
 function getZSpanAtHeight(y, cW, H, shape) {
   const hw = cW / 2;
   if (shape === 'belly-chamfer') {
-    if (y <= H * 0.90) return [-hw, hw];
-    const b = (cW * 0.025) * ((y - H * 0.90) / (H * 0.10));
-    return [-hw + b, hw - b];
+    if (y < H * 0.14) {
+      const bBot = (cW * 0.028) * ((H * 0.14 - y) / (H * 0.14));
+      return [-hw + bBot, hw - bBot];
+    }
+    if (y <= H * 0.88) return [-hw, hw];
+    const bTop = (cW * 0.025) * ((y - H * 0.88) / (H * 0.12));
+    return [-hw + bTop, hw - bTop];
   }
   if (shape === 'main-asym') {
     if (y <= H * 0.56) return [-hw, hw];
@@ -13209,7 +13570,7 @@ function getContourProfilePts(W, H, shape) {
     leftSide.push([zMin, y]);
     rightSide.push([zMax, y]);
   }
-  const poly = [[-W/2, 0], [W/2, 0]];
+  const poly = [[leftSide[0][0], 0], [rightSide[0][0], 0]];
   for (let i = 1; i <= steps; i++) poly.push(rightSide[i]);
   for (let i = steps; i >= 1; i--) poly.push(leftSide[i]);
   return poly;
@@ -13218,13 +13579,13 @@ function getContourProfilePts(W, H, shape) {
 function buildScene3D(p, contour, style) {
   const faces = [], lines = [];
   const L = p.lengthCm, W = p.widthCm, H = contour.heightCm;
-  const deckH = 2.2, hL = L / 2, hW = W / 2;
+  const deckH = p.isMachinery ? 6.2 : 2.2, hL = L / 2, hW = W / 2;
 
   faces.push({
     pts: [[-hL-18, -deckH-1, -hW-18], [hL+18, -deckH-1, -hW-18], [hL+18, -deckH-1, hW+18], [-hL-18, -deckH-1, hW+18]],
     rgb: [15, 23, 42], stroke: null, lineWidth: 0, alpha: 0.10, unlit: true
   });
-  addBoxFaces(faces, -hL, -deckH, -hW, hL, 0, hW, [196, 206, 218], '#64748b', 0.9, 1);
+  addBoxFaces(faces, -hL, -deckH, -hW, hL, 0, hW, p.isMachinery ? [180, 192, 206] : [196, 206, 218], '#64748b', 0.9, 1);
 
   const railH = 2.2, railW = 4.2;
   const railSegs = Math.max(2, Math.round(L / 140));
@@ -13240,7 +13601,7 @@ function buildScene3D(p, contour, style) {
   for (let gz = -hW + 45; gz < hW; gz += 45) lines.push({ a: [-hL+6, 0.4, gz], b: [hL-6, 0.4, gz], color: 'rgba(71,85,105,0.26)', width: 0.9 });
 
   const margin = 8, cL0 = -hL + margin, cL1 = hL - margin, cL = cL1 - cL0, cW = W - margin * 2, cZ0 = -cW / 2, cZ1 = cW / 2;
-  const isArchAlongL = contour.shape === 'narrow-arch';
+  const isArchAlongL = contour.shape === 'narrow-arch' || contour.shape === 'belly-chamfer';
   const prof = getContourProfilePts(isArchAlongL ? cL : cW, H, contour.shape);
 
   if (style === 'wire') {
@@ -13553,9 +13914,9 @@ function render2DSvg(p) {
     <line x1="${(ox-18).toFixed(1)}" y1="${oy.toFixed(1)}" x2="${(ox-18).toFixed(1)}" y2="${(oy+bh).toFixed(1)}" stroke="var(--svg-dim)" stroke-width="1.8"/>
     <text x="${(ox-26).toFixed(1)}" y="184" text-anchor="end" font-size="12.5" font-weight="800" fill="var(--svg-dim)">${fmtDimVal(p.widthCm, p.widthIn)}</text>
     <g transform="translate(16,14)">
-      <rect width="340" height="44" rx="8" fill="var(--bg-surface)" fill-opacity="0.95" stroke="var(--border-color)"/>
+      <rect width="390" height="44" rx="8" fill="var(--bg-surface)" fill-opacity="0.95" stroke="var(--border-color)"/>
       <text x="12" y="19" font-size="12.5" font-weight="800" fill="var(--text-primary)">${p.isMachinery ? p.code + ' 特种重板净底面示意' : palName + ' 参考排布：约 ' + best.count + ' 托'}</text>
-      <text x="12" y="36" font-size="11" fill="var(--text-muted)">已扣除四周约 12 cm 边轨锁扣与防撞余量</text>
+      <text x="12" y="36" font-size="10.8" fill="var(--text-muted)">已扣四周12cm锁轨余量（PMC欧标紧贴内轨可拼6托·高托外侧需阶梯降高）</text>
     </g>
   </svg>`;
 }
@@ -13567,66 +13928,101 @@ function renderFuselageSvg(p, contour) {
   const isBellyOnly = p.fuselageMode === 'wide-belly';
   const isBellyContour = contour.id === 'ld';
 
-  let title = '', content = '';
+  let title = '', content = '', footerNote = '';
   if (isNarrowContour) {
-    title = `窄体货机横截面（B737-800BCF / A321P2F / B757F main-deck 单排居中横放 ${p.code}）`;
-    content = `<circle cx="380" cy="195" r="126" fill="var(--svg-fuselage-fill)" stroke="var(--svg-fuselage)" stroke-width="5"/>
-      <line x1="258" y1="226" x2="502" y2="226" stroke="var(--svg-deck-side)" stroke-width="4"/>
-      <path d="M 304 226 L 304 156 Q 312 92 380 86 Q 448 92 456 156 L 456 226 Z" fill="var(--svg-cargo-fill)" stroke="var(--svg-cargo-stroke)" stroke-width="2.2"/>
-      <text x="380" y="162" text-anchor="middle" font-size="15" font-weight="800" fill="var(--accent-primary)">${p.code} 单排居中</text>
-      <text x="380" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-secondary)">对称大圆拱收口 · 中心限高 ~${fmtDimVal(contour.heightCm, contour.heightIn)}</text>
-      <text x="380" y="275" text-anchor="middle" font-size="12" fill="var(--text-muted)">窄体下舱：B737F/B757F 纯散货；仅 A321P2F 下舱可装 AKH 矮箱</text>`;
+    title = `窄体货机横截面（B737-800BCF / A321P2F / B757F main-deck 单排居中 ${p.code}）`;
+    footerNote = '窄体圆拱收口：737-800BCF/A321P2F 限高208cm，757F 208–213cm；A321P2F 下舱可装 10×AKH 或 PKC';
+    content = `<circle cx="380" cy="179" r="118" fill="var(--svg-fuselage-fill)" stroke="var(--svg-fuselage)" stroke-width="5"/>
+      <line x1="268" y1="212" x2="492" y2="212" stroke="var(--svg-deck-side)" stroke-width="4"/>
+      <path d="M 306 212 L 306 146 Q 314 84 380 78 Q 446 84 454 146 L 454 212 Z" fill="var(--svg-cargo-fill)" stroke="var(--svg-cargo-stroke)" stroke-width="2.2"/>
+      <text x="380" y="154" text-anchor="middle" font-size="14" font-weight="800" fill="var(--accent-primary)">${p.code} 单排居中</text>
+      <text x="380" y="175" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-secondary)">中心限高 ~${fmtDimVal(contour.heightCm, contour.heightIn)}</text>
+      <text x="380" y="254" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--text-muted)">${p.id === 'PKC' ? '下舱：AKH / PKC' : '下舱：散货 / AKH'}</text>`;
   } else if (isB767Main) {
-    title = `中型宽体货机 B767-300F 横截面（主舱双排纵放 88" ${p.code} + 下舱 PQP 专用板）`;
-    content = `<ellipse cx="380" cy="192" rx="142" ry="148" fill="var(--svg-fuselage-fill)" stroke="var(--svg-fuselage)" stroke-width="5"/>
-      <line x1="240" y1="210" x2="520" y2="210" stroke="var(--svg-deck-side)" stroke-width="4"/>
-      <line x1="276" y1="308" x2="484" y2="308" stroke="var(--svg-deck-side)" stroke-width="3.5"/>
-      <path d="M 264 210 L 264 148 L 306 102 L 376 102 L 376 210 Z" fill="var(--svg-cargo-fill)" stroke="var(--svg-cargo-stroke)" stroke-width="2.2"/>
-      <path d="M 384 210 L 384 102 L 454 102 L 496 148 L 496 210 Z" fill="var(--svg-cargo-fill)" stroke="var(--svg-cargo-stroke)" stroke-width="2.2"/>
-      <text x="380" y="162" text-anchor="middle" font-size="13" font-weight="800" fill="var(--accent-primary)">B767F 主舱双排 88" 板 (限高 ~208 cm)</text>
-      <text x="380" y="180" text-anchor="middle" font-size="11" fill="var(--text-secondary)">机舱宽约 4.7m：装 88" 双排刚好，96" PMC 无法双排并放！</text>
-      <path d="M 308 308 L 308 240 L 452 240 L 452 308 Z" fill="var(--bg-muted)" stroke="var(--border-color)" stroke-width="1.4" stroke-dasharray="4 3"/>
-      <text x="380" y="278" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">B767 窄下舱：仅适配 PQP (96"长) 或 DQF/DPE 小箱</text>`;
+    title = `中型宽体货机 B767-300F 横截面（主舱双排纵放 88" ${p.code} 最高244cm + 下舱前PMC/后PQP）`;
+    footerNote = '主侧门 340×259–262cm (AAY箱高208cm·中线高板位244cm)；前340cm大门下舱可装4块PMC，后舱装LD2/PQP';
+    content = `<ellipse cx="380" cy="180" rx="136" ry="138" fill="var(--svg-fuselage-fill)" stroke="var(--svg-fuselage)" stroke-width="5"/>
+      <line x1="246" y1="198" x2="514" y2="198" stroke="var(--svg-deck-side)" stroke-width="4"/>
+      <line x1="298" y1="290" x2="462" y2="290" stroke="var(--svg-deck-side)" stroke-width="3.5"/>
+      <path d="M 268 198 L 268 138 L 310 82 L 376 82 L 376 198 Z" fill="var(--svg-cargo-fill)" stroke="var(--svg-cargo-stroke)" stroke-width="2.2"/>
+      <path d="M 384 198 L 384 82 L 450 82 L 492 138 L 492 198 Z" fill="var(--svg-cargo-fill)" stroke="var(--svg-cargo-stroke)" stroke-width="2.2"/>
+      <text x="322" y="148" text-anchor="middle" font-size="11.8" font-weight="800" fill="var(--accent-primary)">88" ${p.code}</text>
+      <text x="322" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-secondary)">外侧 ${fmtDimVal(208, 82)}</text>
+      <text x="438" y="148" text-anchor="middle" font-size="11.8" font-weight="800" fill="var(--accent-primary)">88" ${p.code}</text>
+      <text x="438" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-secondary)">中线 ${fmtDimVal(244, 96)}</text>
+      <path d="M 312 290 L 312 228 L 448 228 L 448 290 Z" fill="var(--bg-muted)" stroke="var(--border-color)" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <text x="380" y="255" text-anchor="middle" font-size="10.8" font-weight="700" fill="var(--text-secondary)">前PMC / 后LD2·PQP</text>
+      <text x="380" y="273" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--text-muted)">腹舱限高 ${fmtDimVal(160, 63)}</text>`;
   } else if (isB767Belly) {
-    title = 'B767 客机/货机窄腹舱横截面（单排横放 PQP 60.4"×96" 专用板）';
-    content = `<ellipse cx="380" cy="190" rx="142" ry="148" fill="var(--svg-fuselage-fill)" stroke="var(--svg-fuselage)" stroke-width="5"/>
-      <line x1="240" y1="204" x2="520" y2="204" stroke="var(--svg-deck-side)" stroke-width="4"/>
-      <text x="380" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-muted)">上层主舱（客机为旅客舱 / B767F 为双排 PAG 主舱）</text>
-      <line x1="276" y1="306" x2="484" y2="306" stroke="var(--svg-deck-side)" stroke-width="3.5"/>
-      <path d="M 306 306 L 306 234 L 454 234 L 454 306 Z" fill="var(--svg-cargo-fill)" stroke="var(--svg-cargo-stroke)" stroke-width="2.2"/>
-      <text x="380" y="268" text-anchor="middle" font-size="14" font-weight="800" fill="var(--accent-primary)">PQP (60.4"×96")</text>
-      <text x="380" y="286" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-secondary)">限高 ~160 cm · 125" 大板横放不进此下舱</text>`;
+    title = 'B767-300ER / -300F 窄腹舱横截面（PQP 全系通用 · 前大门舱可纵放 4 块 PMC）';
+    footerNote = '178cm 后门/窄门通用 PQP (LD8底)；配 340×175cm 前大门之 B767-300ER/-300F 前舱可纵放 4 块 PMC';
+    content = `<ellipse cx="380" cy="180" rx="136" ry="138" fill="var(--svg-fuselage-fill)" stroke="var(--svg-fuselage)" stroke-width="5"/>
+      <line x1="246" y1="196" x2="514" y2="196" stroke="var(--svg-deck-side)" stroke-width="4"/>
+      <text x="380" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)">上层主舱 (客舱 / 767F 双排 PAG)</text>
+      <line x1="298" y1="290" x2="462" y2="290" stroke="var(--svg-deck-side)" stroke-width="3.5"/>
+      <path d="M 312 290 L 312 224 L 448 224 L 448 290 Z" fill="var(--svg-cargo-fill)" stroke="var(--svg-cargo-stroke)" stroke-width="2.2"/>
+      <text x="380" y="253" text-anchor="middle" font-size="12.8" font-weight="800" fill="var(--accent-primary)">PQP (60.4"×96")</text>
+      <text x="380" y="273" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-secondary)">常见限高 ${fmtDimVal(160, 63)}</text>`;
   } else {
     const highlightMain = !isBellyOnly && !isBellyContour;
     const highlightBelly = isBellyOnly || isBellyContour;
-    const extraLongNote = p.isMachinery ? '（纵向顺机身锁固占 1.5–2 板位 · 6m高长件认准原厂B747F鼻门）' : '';
     title = highlightMain
       ? `大型宽体货机横截面（B747F / B777F${contour.id === 'q7' ? '' : ' / A330F'} main-deck 双排单边收口）`
-      : `大型宽体机横截面（B777 / B787 / A350 / A330 / B747 widebody belly 腹舱低板）`;
-    const topY = contour.id === 'q7' ? 66 : 86;
-    content = `<circle cx="380" cy="192" r="158" fill="var(--svg-fuselage-fill)" stroke="var(--svg-fuselage)" stroke-width="5"/>
-      <line x1="224" y1="210" x2="536" y2="210" stroke="var(--svg-deck-side)" stroke-width="4"/>
-      <line x1="268" y1="316" x2="492" y2="316" stroke="var(--svg-deck-side)" stroke-width="3.5"/>
-      <path d="M 250 210 L 250 132 Q 268 ${topY+8} 302 ${topY} L 375 ${topY} L 375 210 Z" fill="${highlightMain ? 'var(--svg-cargo-fill)' : 'var(--bg-muted)'}" stroke="${highlightMain ? 'var(--svg-cargo-stroke)' : 'var(--border-color)'}" stroke-width="${highlightMain ? 2.2 : 1.2}" opacity="${highlightMain ? 1 : 0.45}"/>
-      <path d="M 385 210 L 385 ${topY} L 458 ${topY} Q 492 ${topY+8} 510 132 L 510 210 Z" fill="${highlightMain ? 'var(--svg-cargo-fill)' : 'var(--bg-muted)'}" stroke="${highlightMain ? 'var(--svg-cargo-stroke)' : 'var(--border-color)'}" stroke-width="${highlightMain ? 2.2 : 1.2}" opacity="${highlightMain ? 1 : 0.45}"/>
-      <text x="380" y="148" text-anchor="middle" font-size="12.5" font-weight="800" fill="${highlightMain ? 'var(--accent-primary)' : 'var(--text-muted)'}">${highlightMain ? `MAIN-DECK 双排单边收口 · ${contour.name} (${contour.heightCm} cm)` : '主舱（客机载客 / 大货机双排装 Q6·Q7）'}</text>
-      ${extraLongNote ? `<text x="380" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="var(--amber-text)">${extraLongNote}</text>` : ''}
+      : '大型宽体机横截面（B777 / B787 / A350 / A330 / B747 widebody belly 腹舱低板）';
+    footerNote = p.isMachinery
+      ? '16/20尺重板中空箱式厚芯 55–70mm；宽大20尺件走原厂 B747F 鼻门，B777F/BCF 侧门须核转弯表'
+      : (highlightMain
+        ? '大型货机主舱双排单边收口；下舱腹舱 IATA 轮廓高 64"(162.6cm)，多数航司实操常控 ≤160cm(63")'
+        : 'IATA 下舱标准高 64"(162.6cm)，航司实操常控 ≤160cm(63")；A330 及后舱收窄位需随下腹弧削角');
+    const topY = contour.id === 'q7' ? 66 : 84;
+    const mainFill = highlightMain ? 'var(--svg-cargo-fill)' : 'var(--bg-muted)';
+    const mainStr = highlightMain ? 'var(--svg-cargo-stroke)' : 'var(--border-color)';
+    const mainSw = highlightMain ? 2.2 : 1.2;
+    const mainOp = highlightMain ? 1 : 0.45;
+    const mainSub = p.isMachinery
+      ? `箱式厚芯 55–70mm · 限高 ${fmtDimVal(contour.heightCm, contour.heightIn)}`
+      : `单边随圆拱收口 · 限高 ${fmtDimVal(contour.heightCm, contour.heightIn)}`;
+    content = `<circle cx="380" cy="179" r="142" fill="var(--svg-fuselage-fill)" stroke="var(--svg-fuselage)" stroke-width="5"/>
+      <line x1="240" y1="196" x2="520" y2="196" stroke="var(--svg-deck-side)" stroke-width="4"/>
+      <line x1="294" y1="288" x2="466" y2="288" stroke="var(--svg-deck-side)" stroke-width="3.5"/>
+      <path d="M 256 196 L 256 130 Q 272 ${topY+8} 304 ${topY} L 375 ${topY} L 375 196 Z" fill="${mainFill}" stroke="${mainStr}" stroke-width="${mainSw}" opacity="${mainOp}"/>
+      <path d="M 385 196 L 385 ${topY} L 456 ${topY} Q 488 ${topY+8} 504 130 L 504 196 Z" fill="${mainFill}" stroke="${mainStr}" stroke-width="${mainSw}" opacity="${mainOp}"/>
+      ${highlightMain
+        ? `<text x="380" y="143" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent-primary)">MAIN-DECK 双排 · ${contour.name}</text>
+      <text x="380" y="162" text-anchor="middle" font-size="10.8" font-weight="700" fill="${p.isMachinery ? 'var(--amber-text)' : 'var(--text-secondary)'}">${mainSub}</text>`
+        : `<text x="380" y="152" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--text-muted)">上层主舱 (客舱 / 货机 Q6·Q7)</text>`}
       ${p.id === 'PKC' || p.id === 'PLA' ? `
-        <rect x="298" y="244" width="76" height="72" fill="var(--svg-cargo-fill)" stroke="var(--svg-cargo-stroke)" stroke-width="2.2"/>
-        <path d="M 386 316 L 462 316 L 486 282 L 486 244 L 386 244 Z" fill="var(--bg-muted)" stroke="var(--border-color)" stroke-width="1.3" stroke-dasharray="4 3"/>
-        <text x="336" y="284" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent-primary)">${p.code} 平顶板</text>
-        <text x="434" y="284" text-anchor="middle" font-size="11" fill="var(--text-muted)">对侧 AKE 箱(带斜探角)</text>
+        <rect x="300" y="228" width="76" height="60" fill="var(--svg-cargo-fill)" stroke="var(--svg-cargo-stroke)" stroke-width="2.2"/>
+        <path d="M 384 288 L 456 288 L 478 260 L 478 228 L 384 228 Z" fill="var(--bg-muted)" stroke="var(--border-color)" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <text x="338" y="254" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--accent-primary)">${p.code}</text>
+        <text x="338" y="271" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-secondary)">≤${fmtDimVal(160, 63)}</text>
+        <text x="428" y="254" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-muted)">对侧 AKE</text>
+        <text x="428" y="271" text-anchor="middle" font-size="9.8" font-weight="600" fill="var(--text-muted)">64"/163cm</text>
       ` : `
-        <rect x="298" y="242" width="164" height="74" fill="${highlightBelly ? 'var(--svg-cargo-fill)' : 'var(--bg-muted)'}" stroke="${highlightBelly ? 'var(--svg-cargo-stroke)' : 'var(--border-color)'}" stroke-width="${highlightBelly ? 2.2 : 1.2}" opacity="${highlightBelly ? 1 : 0.45}"/>
-        <text x="380" y="282" text-anchor="middle" font-size="12.5" font-weight="800" fill="${highlightBelly ? 'var(--accent-primary)' : 'var(--text-muted)'}">${highlightBelly ? `BELLY 腹舱平顶低板 · ${p.code} (总限高 ≤160 cm)` : 'BELLY 腹舱平顶板区 (总限高 ≤160 cm)'}</text>
+        <path d="M 294 288 L 266 254 L 266 226 L 494 226 L 494 254 L 466 288 Z" fill="none" stroke="var(--border-color)" stroke-width="1.1" stroke-dasharray="4 3"/>
+        <rect x="298" y="226" width="164" height="62" fill="${highlightBelly ? 'var(--svg-cargo-fill)' : 'var(--bg-muted)'}" stroke="${highlightBelly ? 'var(--svg-cargo-stroke)' : 'var(--border-color)'}" stroke-width="${highlightBelly ? 2.2 : 1.2}" opacity="${highlightBelly ? 1 : 0.45}"/>
+        <text x="380" y="252" text-anchor="middle" font-size="11.8" font-weight="800" fill="${highlightBelly ? 'var(--accent-primary)' : 'var(--text-muted)'}">${highlightBelly ? p.code + ' 腹舱低板' : 'BELLY 腹舱低板'}</text>
+        <text x="380" y="271" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--text-secondary)">实操 ${fmtDimVal(160, 63)} (IATA 64")</text>
       `}`;
   }
-  return `<svg viewBox="0 0 760 365" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="365" fill="var(--bg-canvas)"/><text x="380" y="26" text-anchor="middle" font-size="13.2" font-weight="800" fill="var(--text-primary)">${title}</text>${content}</svg>`;
+  const footBar = `<rect x="24" y="331" width="712" height="26" rx="6" fill="var(--bg-surface)" stroke="var(--border-color)" stroke-width="1"/><text x="380" y="348" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-secondary)">${footerNote}</text>`;
+  return `<svg viewBox="0 0 760 365" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="365" fill="var(--bg-canvas)"/><text x="380" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text-primary)">${title}</text>${content}${footBar}</svg>`;
 }
 
 /* ===================== MODE B: 1:1 REAL-SCALE CARGO DOOR CANVAS ===================== */
+function getMostRestrictiveRowForAircraft(ac) {
+  const rows = state.cargoRows && state.cargoRows.length ? state.cargoRows : [{ L: 120, W: 100, H: 140, kg: 500, pcs: 1 }];
+  const rankMap = { red: 3, yellow: 2, green: 1 };
+  let bestIdx = 0, bestScore = -1, bestEval = null;
+  rows.forEach((r, idx) => {
+    const ev = evaluateSingleAircraftForCargo(ac, [r], { ignoreLotTotal: true });
+    const score = (rankMap[ev.status] || 1) * 1e6 + r.H * 100 + Math.max(r.L, r.W);
+    if (score > bestScore) { bestScore = score; bestIdx = idx; bestEval = ev; }
+  });
+  return { row: rows[bestIdx], rowIdx: bestIdx, singleEval: bestEval, lotEval: evaluateSingleAircraftForCargo(ac, rows) };
+}
+
 function renderAircraftDoorCanvasSvg(ac) {
-  // Draw 175cm human + all doors of this aircraft on a unified floor baseline!
   const doors = ac.doors;
   const totalRealW = 85 + doors.reduce((s, d) => s + d.w + 48, 0);
   const maxRealH = Math.max(210, ...doors.map(d => d.h));
@@ -13634,7 +14030,6 @@ function renderAircraftDoorCanvasSvg(ac) {
   const floorY = 318;
 
   let curX = 28;
-  // 175 cm human silhouette
   const humH = 175 * scale;
   const headR = Math.max(4.5, humH * 0.085);
   const hx = curX + 18 * scale;
@@ -13647,18 +14042,20 @@ function renderAircraftDoorCanvasSvg(ac) {
   `;
   curX += 72 * scale;
 
-  // First cargo row for live overlay test
-  const row0 = state.cargoRows[0] || { L: 120, W: 100, H: 140, kg: 500 };
-  const boxLongL = Math.max(row0.L, row0.W);
-  const boxCrossW = Math.min(row0.L, row0.W); // narrowest horizontal edge enters door width
-  const boxNetH = row0.H;
-  const boxBuiltH = ac.rules.isBulkOnly ? boxNetH : (boxNetH + 10); // +10cm pallet+skid allowance if ULD
+  const { row: targetRow, rowIdx, singleEval, lotEval } = getMostRestrictiveRowForAircraft(ac);
+  const boxLongL = Math.max(targetRow.L, targetRow.W);
+  const boxCrossW = Math.min(targetRow.L, targetRow.W);
+  const boxNetH = targetRow.H;
+  const padH = ac.rules.isBulkOnly ? 0 : (boxLongL > 306 ? 12 : 8);
+  const boxBuiltH = boxNetH + padH;
 
-  // Pick best target door for overlay (prioritize primary doors; for B747F over-length <=244cm height prioritize nose door)
   let bestDoorIdx = Math.max(0, doors.findIndex(d => d.primary));
   if (ac.hasNoseDoor && boxLongL > ac.rules.maxL_std && boxNetH <= 244) {
     const noseIdx = doors.findIndex(d => d.id === 'nose');
     if (noseIdx >= 0) bestDoorIdx = noseIdx;
+  } else if (ac.id === 'B767_PAX' && boxLongL <= 232 && boxCrossW <= 145) {
+    const aftIdx = doors.findIndex(d => d.id === 'lower_aft');
+    if (aftIdx >= 0 && boxLongL <= 232) bestDoorIdx = 0;
   } else {
     doors.forEach((d, idx) => {
       if (d.primary && (!doors[bestDoorIdx].primary || d.w * d.h > doors[bestDoorIdx].w * doors[bestDoorIdx].h)) {
@@ -13675,43 +14072,45 @@ function renderAircraftDoorCanvasSvg(ac) {
     const dy = floorY - dh;
     const sopY = floorY - d.sopH * scale;
 
+    // Subtle cabin contour guide inside main side door
+    let contourHintSvg = '';
+    if (d.id === 'side' && ['B757F', 'B737F', 'A321P2F'].includes(ac.id)) {
+      contourHintSvg = `<path d="M ${(dx+8).toFixed(1)} ${floorY} L ${(dx+8).toFixed(1)} ${(floorY - dh*0.52).toFixed(1)} Q ${(dx+dw*0.22).toFixed(1)} ${(sopY+2).toFixed(1)} ${(dx+dw/2).toFixed(1)} ${sopY.toFixed(1)} Q ${(dx+dw*0.78).toFixed(1)} ${(sopY+2).toFixed(1)} ${(dx+dw-8).toFixed(1)} ${(floorY - dh*0.52).toFixed(1)} L ${(dx+dw-8).toFixed(1)} ${floorY}" fill="none" stroke="var(--accent-border)" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+    } else if (d.id === 'side' && ac.group === 'freighter') {
+      contourHintSvg = `<path d="M ${(dx+8).toFixed(1)} ${floorY} L ${(dx+8).toFixed(1)} ${(floorY - dh*0.56).toFixed(1)} Q ${(dx+dw*0.18).toFixed(1)} ${(sopY+3).toFixed(1)} ${(dx+dw*0.36).toFixed(1)} ${sopY.toFixed(1)} L ${(dx+dw-8).toFixed(1)} ${sopY.toFixed(1)}" fill="none" stroke="var(--accent-border)" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+    }
+
     let overlayHtml = '';
     if (state.overlayCargoOnDoor && idx === bestDoorIdx) {
-      const cwPx = boxCrossW * scale;
-      const chNetPx = boxNetH * scale;
-      const chBuiltPx = boxBuiltH * scale;
+      const cwPx = Math.min(dw * 1.25, boxCrossW * scale);
+      const chNetPx = Math.min(285, boxNetH * scale);
+      const chBuiltPx = Math.min(295, boxBuiltH * scale);
       const cx = dx + (dw - cwPx) / 2;
-      const stdHLimit = Math.min(d.sopH, ac.rules.maxH_std);
-      const fitsDoor = boxCrossW <= d.w - 4 && boxNetH <= stdHLimit;
-      const isEdgeH = !fitsDoor && !ac.rules.isBulkOnly && boxCrossW <= d.w - 4 && boxNetH <= d.sopH;
-      const fitsTight = !fitsDoor && !isEdgeH && boxCrossW <= d.w && boxNetH <= d.h;
-      const fillCol = fitsDoor ? 'rgba(22, 163, 74, 0.28)' : ((isEdgeH || fitsTight) ? 'rgba(217, 119, 6, 0.30)' : 'rgba(220, 38, 38, 0.30)');
-      const strokeCol = fitsDoor ? '#16a34a' : ((isEdgeH || fitsTight) ? '#d97706' : '#dc2626');
-      const statusTxt = fitsDoor ? '✓ 净尺可过' : (isEdgeH ? '! 临界高(核查板垫)' : (fitsTight ? '! 卡打板限高' : '✗ 超门框卡死'));
+      const finalSt = singleEval.status === 'red' ? 'red' : (lotEval.status === 'yellow' ? 'yellow' : singleEval.status);
+      const fillCol = finalSt === 'green' ? 'rgba(22, 163, 74, 0.26)' : (finalSt === 'yellow' ? 'rgba(217, 119, 6, 0.28)' : 'rgba(220, 38, 38, 0.28)');
+      const strokeCol = finalSt === 'green' ? '#16a34a' : (finalSt === 'yellow' ? '#d97706' : '#dc2626');
+      const cleanBadge = (singleEval.status === 'red' ? singleEval.badge : lotEval.badge).replace(/^(?:🟢|🟡|🔴)\s*/u, '');
+      const statusTxt = finalSt === 'green' ? '✓ 可直收通过' : (finalSt === 'yellow' ? `! ${cleanBadge}` : `✗ ${cleanBadge}`);
 
       overlayHtml = `
         ${!ac.rules.isBulkOnly ? `<rect x="${cx.toFixed(1)}" y="${(floorY - chBuiltPx).toFixed(1)}" width="${cwPx.toFixed(1)}" height="${chBuiltPx.toFixed(1)}" fill="none" stroke="${strokeCol}" stroke-width="1.2" stroke-dasharray="3 2"/>` : ''}
         <rect x="${cx.toFixed(1)}" y="${(floorY - chNetPx).toFixed(1)}" width="${cwPx.toFixed(1)}" height="${chNetPx.toFixed(1)}" rx="3" fill="${fillCol}" stroke="${strokeCol}" stroke-width="2"/>
-        <text x="${(dx + dw/2).toFixed(1)}" y="${Math.max(24, floorY - chNetPx - 6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="${strokeCol}">货箱 ${Math.round(boxCrossW)}×${Math.round(boxNetH)}cm (${statusTxt})</text>
+        <text x="${(dx + dw/2).toFixed(1)}" y="${Math.max(24, floorY - chNetPx - 6).toFixed(1)}" text-anchor="middle" font-size="10.8" font-weight="800" fill="${strokeCol}">#${rowIdx+1}行 ${Math.round(boxCrossW)}×${Math.round(boxNetH)}cm (${statusTxt})</text>
       `;
     }
 
     doorsSvg += `
       <g>
-        <!-- Door Frame -->
         <rect x="${dx.toFixed(1)}" y="${dy.toFixed(1)}" width="${dw.toFixed(1)}" height="${dh.toFixed(1)}" rx="6"
           fill="var(--bg-surface)" stroke="${d.primary ? 'var(--accent-primary)' : 'var(--svg-deck-side)'}" stroke-width="${d.primary ? 2.6 : 1.8}"/>
-        <!-- Commercial SOP Build-up Height Line -->
+        ${contourHintSvg}
         <line x1="${(dx + 3).toFixed(1)}" y1="${sopY.toFixed(1)}" x2="${(dx + dw - 3).toFixed(1)}" y2="${sopY.toFixed(1)}"
           stroke="var(--svg-dim)" stroke-width="1.4" stroke-dasharray="5 3"/>
-        <text x="${(dx + dw - 5).toFixed(1)}" y="${(sopY - 4).toFixed(1)}" text-anchor="end" font-size="10" font-weight="700" fill="var(--svg-dim)">实操限高 ${fmtDimVal(d.sopH)}</text>
-
+        <text x="${(dx + dw - 5).toFixed(1)}" y="${(sopY - 4).toFixed(1)}" text-anchor="end" font-size="10" font-weight="700" fill="var(--svg-dim)">限高 ${fmtDimVal(d.sopH)}</text>
         ${overlayHtml}
-
-        <!-- Door Title & Dimensions below floor -->
-        <text x="${(dx + dw/2).toFixed(1)}" y="${floorY + 17}" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--text-primary)">${d.name}</text>
-        <text x="${(dx + dw/2).toFixed(1)}" y="${floorY + 32}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-primary)">净框 ${fmtPairCm(d.w, d.h)}</text>
-        <text x="${(dx + dw/2).toFixed(1)}" y="${Math.max(15, dy - 7).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-muted)">${d.tag}</text>
+        <text x="${(dx + dw/2).toFixed(1)}" y="${floorY + 17}" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--text-primary)">${d.name}</text>
+        <text x="${(dx + dw/2).toFixed(1)}" y="${floorY + 32}" text-anchor="middle" font-size="10.8" font-weight="700" fill="var(--accent-primary)">净框 ${fmtPairCm(d.w, d.h)}</text>
+        <text x="${(dx + dw/2).toFixed(1)}" y="${Math.max(15, dy - 7).toFixed(1)}" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--text-muted)">${d.tag}</text>
       </g>
     `;
     curX += dw + 44 * scale;
@@ -13808,7 +14207,7 @@ function renderViewport() {
   } else if (state.viewMode === 'photo') {
     const hasMultiPhoto = p.id === 'PMC' || p.id === 'PAG';
     stageHtml = `<div class="svg-stage-toolbar">
-        <span>AI 棚拍写实 3D 渲染（全系校准无叉车孔超薄航空铝板 · 纯净底图 + 精准尺寸角标）</span>
+        <span>AI 棚拍写实 3D 渲染（区分 10尺薄锻铝板 ~4.5mm 与 16/20尺重型箱式厚芯 55–70mm · 全系无裸铲叉车孔）</span>
         <span class="badge ${hasMultiPhoto ? 'badge-green' : 'badge-amber'}">${hasMultiPhoto ? '点击上方 Contour 按钮实时切换对应轮廓实景图' : '真实物理比例校准 · 适用于 PPT 培训'}</span>
       </div>
       <div class="photo-stage">
@@ -13819,7 +14218,7 @@ function renderViewport() {
         <button type="button" class="photo-zoom-btn" id="openLightboxBtn">放大全屏预览</button>
       </div>
       <div class="photo-reality-note">
-        <strong>真实物理校准与防坑提示：</strong>全系 12 张棚拍渲染图均按真实 ULD 物理规格校准为<strong>无叉车插孔的超薄实心航空铝板（铝合金板芯仅厚约 4–4.5 mm，四周锁轨框高约 20 mm）</strong>，且 <strong>PMC / PAG 支持点击上方不同 Contour 按钮动态切换平顶低板、单边斜切高板与窄体圆拱实景图</strong>。货站实操全靠滚珠台（Roller Bed）与拖板车流转，严禁叉车裸铲铝板！
+        <strong>真实物理构造与防坑提示：</strong>10 尺及以下常规板（PMC/PAG/PLA/PKC/PQP/PBA）采用<strong>厚约 4–4.5 mm 实心锻铝薄板 + ~20 mm 锁轨框</strong>；16/20 尺重板（PRA/PGA）采用<strong>双层蒙皮夹梁/中空挤压箱式厚板（厚 55–70 mm，算净高须扣 6–7 cm 板厚）</strong>。全系均无裸铲叉车插孔，货站全靠滚珠台（Roller Bed）与拖板车流转，严禁叉车裸铲铝板！
       </div>`;
   } else if (state.viewMode === '2d') {
     subToolbar = `<div class="stage-subcontrols">
@@ -13987,10 +14386,10 @@ function renderAircraftMode() {
     <!-- 1:1 Real Scale Door Canvas -->
     <div class="svg-stage">
       <div class="svg-stage-toolbar">
-        <span><strong>1:1 实比例全舱门对比画布</strong>（红虚线为航司打板/实操封顶高，含 175 cm 人像比例尺）</span>
+        <span><strong>1:1 实比例全舱门对比画布</strong>（红虚线为实操封顶高 · 蓝虚线为主舱机身轮廓 · 含 175 cm 人像）</span>
         <label class="checkbox-pill">
           <input type="checkbox" id="toggleOverlayDoor" ${state.overlayCargoOnDoor ? 'checked' : ''}>
-          叠画下方审单台第 1 行货箱过门模拟
+          叠画下方审单台最严苛行过门与配载模拟
         </label>
       </div>
       <div class="svg-wrap" style="min-height:345px;">${renderAircraftDoorCanvasSvg(ac)}</div>
@@ -14010,7 +14409,7 @@ function renderAircraftMode() {
         </ul>
       </div>
       <div class="tier-card tier-turn">
-        <h4>③ 超长件侧门 90° 转弯折减规律</h4>
+        <h4>③ 超长件侧门转弯与特种折减</h4>
         <ul>${ac.turnTable.map(t => `<li>${t}</li>`).join('')}</ul>
       </div>
     </div>
@@ -14028,13 +14427,13 @@ function renderAircraftMode() {
         <div class="kpi-sub">${ac.posMgw.includes('·') ? ac.posMgw.split('·')[1].trim() : '须扣除空板皮重与垫木重量'}</div>
       </div>
       <div class="kpi-box">
-        <div class="kpi-label">散货舱 / 窄体单件人工红线</div>
-        <div class="kpi-val">${ac.rules.isBulkOnly ? '常规 ≤80 kg (死红线!)' : '散舱单件 ≤80 kg'}</div>
+        <div class="kpi-label">散货舱单件免批参考线</div>
+        <div class="kpi-val">${ac.rules.isBulkOnly ? '常见参考 ≤80 kg (查手册)' : '散舱参考 ≤80 kg'}</div>
         <div class="kpi-sub">${ac.bulkPieceLimit}</div>
       </div>
       <div class="kpi-box">
-        <div class="kpi-label">机舱地板压强上限 (kg/㎡)</div>
-        <div class="kpi-val">${ac.floorLoadMain ? `主 ${ac.floorLoadMain} / 下 ${ac.floorLoadLower}` : `腹舱 ${ac.floorLoadLower} kg/㎡`}</div>
+        <div class="kpi-label">地板面载荷参考值 (kg/㎡)</div>
+        <div class="kpi-val">${ac.floorLoadMain ? `主 ${ac.floorLoadMainLabel || ac.floorLoadMain} / 下 ${ac.floorLoadLowerLabel || ac.floorLoadLower}` : `腹舱 ${ac.floorLoadLower} kg/㎡`}</div>
         <div class="kpi-sub">${ac.runningLoadNote}</div>
       </div>
     </div>
@@ -14045,7 +14444,7 @@ function renderAircraftMode() {
     </div>
 
     <div>
-      <div style="font-size:13px;font-weight:800;margin-bottom:4px;">该机型对 8 种常规 ULD 板型的适配矩阵（点击可用板型直跳模式 A 看 3D 轮廓）：</div>
+      <div style="font-size:13px;font-weight:800;margin-bottom:4px;">该机型对 8 种常规 ULD 板型的适配矩阵（点击可用/核查板型直跳模式 A 看 3D 轮廓）：</div>
       <div class="compat-matrix-cards">${compatCards}</div>
     </div>
   `;
@@ -14070,27 +14469,169 @@ function renderAircraftMode() {
 }
 
 /* ===================== SMART CARGO AUDIT & SHORING WORKBENCH ===================== */
-function evaluateSingleAircraftForCargo(ac, rows) {
-  // Returns { status: 'green'|'yellow'|'red', badge: string, reason: string }
+function getContactFactor(cType) {
+  if (cType === 'feet') return 0.15;
+  if (cType === 'skid') return 0.35;
+  return 1.0;
+}
+
+function getContactLabel(cType) {
+  if (cType === 'feet') return '四脚/局部支脚 (~15%实触)';
+  if (cType === 'skid') return '滑木底座托盘 (~35%实触)';
+  return '满铺平底箱 (100%底面)';
+}
+
+function calcShoringMetrics(item, cType) {
+  const pL = Math.max(item.L, item.W), pW = Math.min(item.L, item.W);
+  const kg = item.kg || 0;
+  const cFactor = getContactFactor(cType || state.baseContactType);
+  const outerAreaSqm = Math.max(0.04, (pL / 100) * (pW / 100));
+  const effAreaSqm = Math.max(0.02, outerAreaSqm * cFactor);
+  const estTareKg = pL > 484 ? 520 : (pL > 306 ? 440 : 120);
+  // Est shoring lumber weight (~3.75% of cargo, min 25kg; with 120kg pallet tare totals ~7.5–8% overhead on 3.2t mold = 3,440kg)
+  const estShoringKg = Math.max(25, Math.round(kg * 0.0375));
+  const grossLoadKg = kg + estTareKg + estShoringKg;
+  const bareLocalPressure = Math.round(kg / effAreaSqm);
+  const linearLoadKgPerM = Math.round(grossLoadKg / Math.max(0.45, pL / 100));
+  return {
+    pL, pW, kg, cFactor, outerAreaSqm, effAreaSqm, estTareKg, estShoringKg, grossLoadKg,
+    bareLocalPressure, linearLoadKgPerM,
+    main1465Gross: +(grossLoadKg / 1465).toFixed(2),
+    main1465Bare: +(kg / 1465).toFixed(2),
+    belly732Gross: +(grossLoadKg / 732).toFixed(2),
+    belly732Bare: +(kg / 732).toFixed(2),
+    heavy1953Gross: +(grossLoadKg / 1953).toFixed(2),
+    heavy1953Bare: +(kg / 1953).toFixed(2),
+    ana767Gross: +(grossLoadKg / 1221).toFixed(2)
+  };
+}
+
+function evalTurnCurve(planL, planW, H, r) {
+  if (planL <= r.maxL_std) return planW <= r.maxW_abs && H <= r.maxH_special;
+  const curve = r.turnCurve || [[r.maxL_sideTurn, r.maxW_std * 0.6, r.maxH_special * 0.8]];
+  if (planL > curve[curve.length - 1][0]) return false;
+  let prevL = r.maxL_std, prevW = r.maxW_std, prevH = r.maxH_special;
+  for (let i = 0; i < curve.length; i++) {
+    const [curL, curW, curH] = curve[i];
+    if (planL <= curL) {
+      const t = (planL - prevL) / Math.max(1, curL - prevL);
+      const allowW = prevW + (curW - prevW) * t;
+      const allowH = prevH + (curH - prevH) * t;
+      return planW <= allowW + 0.5 && H <= allowH + 0.5;
+    }
+    prevL = curL; prevW = curW; prevH = curH;
+  }
+  return false;
+}
+
+function evaluateSingleAircraftForCargo(ac, rows, opts) {
+  const options = opts || {};
+  const cType = options.baseContactType || state.baseContactType || 'flat';
   let worst = 'green';
+  let specialEngReview = false;
+  let lotSplitWarn = false;
   const reasons = [];
   const r = ac.rules;
   const maxFloorLimit = ac.floorLoadMain || ac.floorLoadLower || 732;
+
+  let totalKg = 0, totalCbm = 0;
+  rows.forEach(it => {
+    const pcs = Math.max(1, it.pcs || 1);
+    totalKg += (it.kg || 0) * pcs;
+    totalCbm += (((it.L * it.W * it.H) / 1e6) * pcs);
+  });
 
   for (let i = 0; i < rows.length; i++) {
     const item = rows[i];
     const planL = Math.max(item.L, item.W), planW = Math.min(item.L, item.W);
     const H = item.H, kg = item.kg;
-    const areaSqm = Math.max(0.04, (planL / 100) * (planW / 100));
-    const pressure = Math.round(kg / areaSqm);
+    const sh = calcShoringMetrics(item, cType);
+    const needsShoring = sh.bareLocalPressure > maxFloorLimit;
+    const uldGross = needsShoring ? sh.grossLoadKg : (kg + sh.estTareKg);
 
-    // 1. Piece Weight Check
-    if (kg > r.maxPieceKg) {
-      return { status: 'red', badge: '🔴 超重拒收', reason: `单件 ${kg}kg 超该机型上限 (~${r.maxPieceKg}kg)` };
-    }
-    if (r.isBulkOnly && kg > (r.stdPieceKg || 80)) {
-      worst = 'yellow';
-      reasons.push(`散舱单件 ${kg}kg 超 80kg 人工线，须航司特批`);
+    // 1. Piece Weight & Single-Position ULD MGW Check
+    if (ac.id === 'A320_PAX') {
+      const fitsAkhPkc = planL <= 146 && planW <= 142 && H <= 108;
+      if (kg > (r.uldConfigMaxKg || 950)) {
+        return { status: 'red', badge: '🔴 超重拒收', reason: `单件 ${kg}kg 含板箱皮重超集装化 A320/321 AKH/PKC 极限(1,134kg)` };
+      }
+      if (kg > r.maxPieceKg) {
+        if (!fitsAkhPkc) {
+          return { status: 'red', badge: '🔴 超重拒收', reason: `单件 ${kg}kg 超纯散舱上限(150kg)且尺寸超 AKH/PKC 范围` };
+        }
+        worst = 'yellow';
+        reasons.push(`纯散舱拒收(>150kg)；若执飞航司为集装化A321/A320可申AKH箱/PKC板(限MGW 1,134kg)`);
+      } else if (kg > (r.stdPieceKg || 80)) {
+        worst = 'yellow';
+        reasons.push(`单件 ${kg}kg 超散舱常见免批线(80kg)，纯散舱须特批或选集装化A321/A320打AKH/PKC`);
+      }
+    } else if (r.isBulkOnly) {
+      if (kg > r.maxPieceKg) {
+        return { status: 'red', badge: '🔴 超重拒收', reason: `纯人工散舱单件 ${kg}kg 超上限 (~${r.maxPieceKg}kg)` };
+      }
+      if (kg > (r.stdPieceKg || 80)) {
+        worst = 'yellow';
+        reasons.push(`单件 ${kg}kg 超散舱常见免批参考线(80kg，部分航司限32-50kg)，须核实手册特批`);
+      }
+    } else {
+      const absMaxKg = r.specialMaxPieceKg || r.maxPieceKg;
+      if (kg > absMaxKg) {
+        return { status: 'red', badge: '🔴 超重拒收', reason: `单件 ${kg}kg 超该机型特种工程极限 (~${absMaxKg}kg)` };
+      }
+      if (kg > r.maxPieceKg) {
+        worst = 'yellow';
+        specialEngReview = true;
+        reasons.push(`单件 ${kg}kg 超常规阈值，属特种重件区间(最高~${(absMaxKg/1000).toFixed(1)}t)，须附三视图/支脚图送航司配载专项审核`);
+      }
+      // Single-pallet MGW check (with pallet tare + shoring weight)
+      if (ac.group === 'wb_belly') {
+        if (ac.id === 'B767_PAX') {
+          if (uldGross > 4626) {
+            return { status: 'red', badge: '🔴 含板垫超MGW', reason: `含板皮+垫木毛重(~${uldGross}kg)超 B767 前舱 PMC 锁位上限(4,626kg)` };
+          }
+          if (uldGross > 2449) {
+            worst = 'yellow';
+            reasons.push(`含板垫毛重 ~${uldGross}kg 超PQP(2,449kg)，须向执飞航司确认配340×175cm前大货门与前舱PMC板位`);
+          }
+        } else {
+          const bellyMaxMgw = r.bellyAltMgw || 4626;
+          if (uldGross > bellyMaxMgw) {
+            return { status: 'red', badge: '🔴 含板垫超腹舱MGW', reason: `含板皮+垫木毛重(~${uldGross}kg)超腹舱单板MGW上限(${bellyMaxMgw}kg)` };
+          }
+          if (uldGross > 4626) {
+            worst = 'yellow';
+            reasons.push(`含板皮+垫木毛重(~${uldGross}kg)超常规4,626kg锁位，须核实国泰等航司5,035kg锁位或改走货机`);
+          }
+        }
+      } else if (ac.group === 'freighter') {
+        if (['B757F', 'B737F', 'A321P2F'].includes(ac.id)) {
+          const nbHardMgw = ac.id === 'B757F' ? 5440 : 4626;
+          if (uldGross > nbHardMgw) {
+            return { status: 'red', badge: '🔴 含板垫超单板MGW', reason: `含板皮+垫木毛重(~${uldGross}kg)超窄体主舱单板MGW(${nbHardMgw}kg)` };
+          }
+          if (uldGross > 3800) {
+            worst = 'yellow';
+            reasons.push(`含板垫毛重 ~${uldGross}kg 需排主舱中翼重载锁位`);
+          }
+        } else {
+          if (planL <= 306 && uldGross > 6804) {
+            worst = 'yellow';
+            specialEngReview = true;
+            reasons.push(`含板垫毛重(~${uldGross}kg)超标准10尺板6,804kg，须申重型长板/跨板分荷专项审核`);
+          } else if (planL > 306 && uldGross > 13608) {
+            worst = 'yellow';
+            specialEngReview = true;
+            reasons.push(`含重板皮重(${sh.estTareKg}kg)+垫梁总重(~${uldGross}kg)超20尺重板13,608kg上限，须走多板跨锁专项配载`);
+          } else if (planL > 306 && uldGross > 11340) {
+            worst = 'yellow';
+            specialEngReview = true;
+            reasons.push(`含重板皮重(${sh.estTareKg}kg)+垫梁总重(~${uldGross}kg)超11,340kg，须申13,608kg重位或跨板专项配载`);
+          } else if ((ac.id === 'B767F' || ac.id === 'A330F') && uldGross > 6033) {
+            worst = 'yellow';
+            reasons.push(`含板垫毛重(~${uldGross}kg)须核实 6,804kg 新款板证与主舱重锁位`);
+          }
+        }
+      }
     }
 
     // 2. Width Check
@@ -14099,9 +14640,17 @@ function evaluateSingleAircraftForCargo(ac, rows) {
     }
     if (planW > r.maxW_std) {
       worst = 'yellow';
-      reasons.push(ac.id === 'B767_PAX'
-        ? `长/宽超标配窄门，须核实该机配 244×170cm 前大货门(打PQP板)`
-        : `宽 ${Math.round(planW)}cm 超常规净宽 (${r.maxW_std}cm)，需特批排位`);
+      if (ac.id === 'B767_PAX') {
+        reasons.push(`长/宽超PQP(232×145cm)，须向执飞航司确认配 340×175cm 前大货门与前舱 PMC 板位`);
+      } else if (ac.id === 'B767F') {
+        reasons.push(`宽 ${Math.round(planW)}cm 超双排88板(212cm)，须走前下舱PMC(≤160cm)或特批主舱单排PMC`);
+      } else if (ac.id === 'B737F') {
+        reasons.push(`宽 ${Math.round(planW)}cm 超88板，须核实执飞737-800BCF是否选装10块96×125 PMC构型`);
+      } else if (ac.id === 'A320_PAX') {
+        reasons.push(`宽 ${Math.round(planW)}cm 须确认执飞为集装化A321/A320构型打PKC小板/AKH箱`);
+      } else {
+        reasons.push(`宽 ${Math.round(planW)}cm 超常规净宽(${r.maxW_std}cm)，需特批排位`);
+      }
     }
 
     // 3. Height Check
@@ -14110,77 +14659,149 @@ function evaluateSingleAircraftForCargo(ac, rows) {
     }
     if (H > r.maxH_std) {
       worst = 'yellow';
-      if (ac.group === 'freighter' && r.maxH_special >= 285) {
-        reasons.push(`净高 ${Math.round(H)}cm 超 Q6，须申主舱 Q7 高板位`);
+      if (ac.id === 'B767F') {
+        reasons.push(`净高 ${Math.round(H)}cm 超200cm：需带顶宽核查中线高板位(最高244cm/避开AAY箱)`);
+      } else if (ac.group === 'freighter' && r.maxH_special >= 285) {
+        reasons.push(`净高 ${Math.round(H)}cm 超Q6(244cm)，须申主舱中后段Q7高板位`);
       } else {
-        reasons.push(`净高 ${Math.round(H)}cm 卡打板临界区，须确认免木托/窄顶位`);
+        reasons.push(`净高 ${Math.round(H)}cm 处打板临界区，须确认免木托直装与舱顶净空`);
       }
     }
 
-    // 4. Length & Door Turning Envelope Check
-    const absMaxL = Math.max(r.maxL_std, r.maxL_nose || 0, r.maxL_sideTurn || 0);
+    // 4. Narrowbody Freighter Transverse Circular Arch Collision Check
+    if (['B757F', 'B737F', 'A321P2F'].includes(ac.id)) {
+      const builtH = Math.min(r.maxH_special, H + 8);
+      const [zMin, zMax] = getZSpanAtHeight(builtH, 306, r.maxH_special, 'narrow-arch');
+      const availChord = Math.round(zMax - zMin);
+      if (planL > 210) {
+        if (planL > availChord) {
+          return {
+            status: 'red',
+            badge: '🔴 顶穿窄体圆拱舱壁',
+            reason: `打板高 ~${Math.round(builtH)}cm 处圆拱可用弦宽仅 ~${availChord}cm，长 ${Math.round(planL)}cm 横跨必撞顶壁`
+          };
+        }
+      } else if (planW > availChord) {
+        return {
+          status: 'red',
+          badge: '🔴 顶穿窄体圆拱舱壁',
+          reason: `打板高 ~${Math.round(builtH)}cm 处圆拱弦宽仅 ~${availChord}cm，宽 ${Math.round(planW)}cm 上角撞舱壁`
+        };
+      } else if (planL > availChord) {
+        worst = 'yellow';
+        reasons.push(`高处圆拱净弦宽约 ${availChord}cm，须将 ${Math.round(planW)}cm 窄边横跨机舱居中码放`);
+      }
+    }
+
+    // 5. Length & Piecewise Door Turning / Special Slender Envelope Check
+    const slenderMaxL = r.specialMaxL_slender || 0;
+    const noseSpecL = r.specialMaxL_nose || 0;
+    const absMaxL = Math.max(r.maxL_std, r.maxL_nose || 0, noseSpecL, r.maxL_sideTurn || 0, slenderMaxL);
     if (planL > absMaxL) {
-      return { status: 'red', badge: '🔴 超长拒收', reason: `长 ${Math.round(planL)}cm 超该机侧门转弯极限 (${absMaxL}cm)` };
+      return { status: 'red', badge: '🔴 超长拒收', reason: `长 ${Math.round(planL)}cm 超该机型物理与斜插极限 (${absMaxL}cm)` };
     }
     if (planL > r.maxL_std) {
-      const turnRatio = (planL - r.maxL_std) / Math.max(1, (r.maxL_sideTurn - r.maxL_std));
-      const allowedTurnW = r.maxW_std * (1 - 0.42 * turnRatio);
-      const allowedTurnH = r.maxH_special * (1 - 0.22 * turnRatio);
-      const canTurnSide = planL <= r.maxL_sideTurn && planW <= allowedTurnW && H <= allowedTurnH;
+      const canTurnSide = evalTurnCurve(planL, planW, H, r);
+      const canSlenderSpec = slenderMaxL > 0 && planL <= slenderMaxL &&
+        planW <= (r.specialSlenderMaxW || 110) && H <= (r.specialSlenderMaxH || 150);
 
       if (ac.id === 'B767_PAX') {
-        if (planL > 232 && (planW > 120 || H > 140)) {
-          return { status: 'red', badge: '🔴 侧门拐弯卡死', reason: `长 ${Math.round(planL)}×宽 ${Math.round(planW)}×高 ${Math.round(H)}cm 在 B767 下舱门转不过弯` };
+        if (planL > 318 || planW > 232 || H > 158) {
+          return { status: 'red', badge: '🔴 超前大门包络', reason: `尺寸超 B767 前下舱大门(340×175cm)与 PMC 包络` };
         }
         worst = 'yellow';
-        reasons.push(`长/宽超标配窄门，须核实该机配 244×170cm 前大货门(打PQP板)`);
-      } else if (ac.hasNoseDoor && planL <= r.maxL_nose) {
-        if (H > 240) {
-          if (planL > r.maxL_sideTurn) {
-            return { status: 'red', badge: '🔴 鼻门超高/侧门超长', reason: `长 ${Math.round(planL)}×高 ${Math.round(H)}cm：高超鼻门(249cm)且长超侧门转弯` };
-          }
-          if (!canTurnSide) {
-            return { status: 'red', badge: '🔴 鼻门超高且侧门拐弯卡死', reason: `长 ${Math.round(planL)}×宽 ${Math.round(planW)}×高 ${Math.round(H)}cm：高超鼻门且侧门转不过 90° 弯` };
-          }
-          worst = 'yellow';
-          reasons.push(`高超鼻门，须核查侧门斜插转弯`);
-        } else {
-          worst = 'yellow';
-          if (canTurnSide) {
-            reasons.push(`长 ${Math.round(planL)}cm 可走机头鼻门直进，或侧门双板连板`);
+        reasons.push(`长/宽超PQP(232×145cm)，须向执飞航司确认配 340×175cm 前大货门与前舱 PMC 板位`);
+      } else if (ac.hasNoseDoor) {
+        if (H <= 240 && planW <= 236) {
+          if (planL <= r.maxL_nose) {
+            worst = 'yellow';
+            reasons.push(canTurnSide ? `长 ${Math.round(planL)}cm 可走机头鼻门直进或侧门双板连板` : `长 ${Math.round(planL)}cm 须认准原厂B747F机头鼻门+超长板/连板`);
+          } else if (planW <= 220 && H <= 230) {
+            worst = 'yellow';
+            specialEngReview = true;
+            reasons.push(`超12m特种长件(${Math.round(planL)}cm)，须送原厂B747F航司配载部专项核准鼻门跨板锁位`);
           } else {
-            reasons.push(`长 ${Math.round(planL)}cm 须走原厂机头鼻门 + 超长板/连板`);
+            return { status: 'red', badge: '🔴 超鼻门走廊包络', reason: `超12m长件宽高超原厂鼻门走廊包络` };
           }
+        } else {
+          if (!canTurnSide) {
+            return { status: 'red', badge: '🔴 鼻门超高且侧门卡死', reason: `高 ${Math.round(H)}cm 超鼻门(244cm)，且侧门转不过 90° 弯` };
+          }
+          worst = 'yellow';
+          reasons.push(`高超鼻门限高，须走主侧门斜插转弯+双板连板`);
         }
       } else {
-        // Side door turning penalty check: if both very long AND wide/tall -> reject!
-        if (!canTurnSide) {
-          return { status: 'red', badge: '🔴 侧门拐弯卡死', reason: `长 ${Math.round(planL)}×宽 ${Math.round(planW)}×高 ${Math.round(H)}cm 在侧门口转不过 90° 弯` };
+        if (canTurnSide) {
+          worst = 'yellow';
+          reasons.push(ac.id === 'B737_PAX'
+            ? `扁长件(${Math.round(planL)}cm)须查波音737散舱Loading Chart确认斜进`
+            : `长 ${Math.round(planL)}cm 须申双板连板/长板并报航司查转弯表`);
+        } else if (canSlenderSpec) {
+          worst = 'yellow';
+          specialEngReview = true;
+          reasons.push(`细长件(${Math.round(planL)}cm)属特种斜插区间(最高~${(slenderMaxL/100).toFixed(1)}m)，须附三视图送航司配载专项审核`);
+        } else {
+          return { status: 'red', badge: '🔴 侧门拐弯卡死', reason: `长 ${Math.round(planL)}×宽 ${Math.round(planW)}×高 ${Math.round(H)}cm 超侧门 90° 转弯包络` };
         }
-        worst = 'yellow';
-        reasons.push(`长 ${Math.round(planL)}cm 须走双板连板/长板并报航司查转弯表`);
       }
     }
 
-    // 5. Fuselage arch corner check for wide+tall box
-    if (!r.isBulkOnly && planW >= 180 && H >= r.maxH_special - 22) {
+    // 6. Widebody outer-upper contour check
+    if (!r.isBulkOnly && !['B757F', 'B737F', 'A321P2F'].includes(ac.id) && planW >= 180 && H >= r.maxH_special - 22) {
       worst = 'yellow';
-      reasons.push(`既宽且高，外上角需核查机舱壁弧度 Contour`);
+      reasons.push(`既宽且高，外上角需核查机舱壁单边收口 Contour`);
     }
 
-    // 6. Floor Load Shoring Check
-    if (pressure > maxFloorLimit) {
+    // 7. Floor Load + FAA Foot Load + Running Load Check
+    if (needsShoring) {
       worst = 'yellow';
-      const needArea = (kg / maxFloorLimit).toFixed(2);
-      reasons.push(`压强 ${pressure}kg/㎡ 超标，需铺 ≥${needArea}㎡ 垫木`);
+      const needSqm = (sh.grossLoadKg / maxFloorLimit).toFixed(2);
+      const footTag = cType === 'feet'
+        ? `四脚实触压强 ${sh.bareLocalPressure.toLocaleString()}kg/㎡`
+        : (cType === 'skid' ? `滑木实触压强 ${sh.bareLocalPressure.toLocaleString()}kg/㎡` : `压强 ${sh.bareLocalPressure.toLocaleString()}kg/㎡`);
+      if (ac.floorLoadHeavyZone && sh.bareLocalPressure <= ac.floorLoadHeavyZone) {
+        reasons.push(`${footTag}超常规主舱1,465，需铺≥${needSqm}㎡垫木或申中翼1,953重位`);
+      } else {
+        reasons.push(`${footTag}超标，含板垫需铺≥${needSqm}㎡长枕木(≥120cm跨梁)`);
+      }
+    } else if (!r.isBulkOnly) {
+      const linLim = ac.group === 'freighter' ? 2950 : 1500;
+      if (sh.linearLoadKgPerM > linLim) {
+        worst = 'yellow';
+        const reqSpanCm = Math.max(120, Math.ceil((sh.grossLoadKg / linLim) * 100));
+        reasons.push(`顺机身线载荷 ~${sh.linearLoadKgPerM}kg/m 偏高，须铺长≥${reqSpanCm}cm纵梁分摊`);
+      }
     }
+  }
+
+  // 8. Whole-Shipment Single-Flight Commercial Capacity Check
+  if (!options.ignoreLotTotal && r.maxLotKg && (totalKg > r.maxLotKg || totalCbm > r.maxLotCbm)) {
+    worst = 'yellow';
+    lotSplitWarn = true;
+    const overStruct = (r.structMaxKg && totalKg > r.structMaxKg) || (r.structMaxCbm && totalCbm > r.structMaxCbm);
+    if (overStruct) {
+      reasons.unshift(`整票 ${Math.round(totalKg).toLocaleString()}kg / ${totalCbm.toFixed(1)}m³ 远超整机上限(~${(r.maxLotKg/1000).toFixed(1)}t/${r.maxLotCbm}m³)，必须拆票分批(Split)或多架次包机`);
+    } else {
+      reasons.unshift(`整票 ${Math.round(totalKg).toLocaleString()}kg / ${totalCbm.toFixed(1)}m³ 超单班常载(~${(r.maxLotKg/1000).toFixed(1)}t/${r.maxLotCbm}m³)，需分批或包舱核位`);
+    }
+  } else if (!options.ignoreLotTotal && ac.id === 'B787_PAX' && (totalKg > 9500 || totalCbm > 30)) {
+    worst = 'yellow';
+    reasons.push(`整票 ${totalCbm.toFixed(1)}m³ 若遇短机身B787-8(仅8-11t)极易分批拉货，须核 -9/-10`);
   }
 
   if (worst === 'green') {
     const posHint = ac.group === 'freighter' ? '主/下舱常规直收' : (ac.group === 'wb_belly' ? '腹舱低板直收' : '散货舱直收');
-    return { status: 'green', badge: '🟢 可直收', reason: `${posHint}（尺寸重量均在安全线内）` };
+    return { status: 'green', badge: '🟢 可直收', reason: `${posHint}（单件与整票均在常规安全线内）` };
   }
-  return { status: 'yellow', badge: '🟡 需特批/垫木', reason: [...new Set(reasons)].slice(0, 2).join('；') };
+
+  let yBadge = '🟡 需特批/垫木';
+  if (lotSplitWarn) yBadge = '🟡 超单班常载(需分批/包机核舱)';
+  else if (specialEngReview) yBadge = '🟡 送航司配载专项审核(附三视图/支脚图)';
+  else if (ac.id === 'B767F' && reasons.some(s => s.includes('中线高板位'))) yBadge = '🟡 核中线高板位(最高244cm)';
+  else if (ac.id === 'B767_PAX' && reasons.some(s => s.includes('前大货门'))) yBadge = '🟡 核前舱大门构型';
+  else if (ac.id === 'A320_PAX' && reasons.some(s => s.includes('集装化'))) yBadge = '🟡 核集装化构型(AKH/PKC)';
+
+  return { status: 'yellow', badge: yBadge, reason: [...new Set(reasons)].slice(0, 2).join('；') };
 }
 
 function renderCargoRowsInputs() {
@@ -14213,7 +14834,7 @@ function renderCargoRowsInputs() {
       else if (field === 'pcs') state.cargoRows[idx].pcs = Math.max(1, Math.round(val));
       else state.cargoRows[idx][field] = val * toCm;
       evaluateAndRenderWorkbench();
-      if (state.topMode === 'aircraft' && idx === 0 && state.overlayCargoOnDoor) renderAircraftMode();
+      if (state.topMode === 'aircraft' && state.overlayCargoOnDoor) renderAircraftMode();
     });
   });
 
@@ -14233,7 +14854,7 @@ function evaluateAndRenderWorkbench() {
   const rows = state.cargoRows;
   let totalPcs = 0, totalKg = 0, totalCbm = 0;
   let maxL = 0, maxW = 0, maxH = 0, maxSingleKg = 0;
-  let worstPressure = 0, worstPressureItem = rows[0];
+  let worstSh = calcShoringMetrics(rows[0], state.baseContactType);
 
   rows.forEach(r => {
     const pcs = Math.max(1, r.pcs || 1);
@@ -14245,9 +14866,8 @@ function evaluateAndRenderWorkbench() {
     if (pW > maxW) maxW = pW;
     if (r.H > maxH) maxH = r.H;
     if (r.kg > maxSingleKg) maxSingleKg = r.kg;
-    const area = Math.max(0.04, (pL / 100) * (pW / 100));
-    const pres = Math.round(r.kg / area);
-    if (pres > worstPressure) { worstPressure = pres; worstPressureItem = r; }
+    const sh = calcShoringMetrics(r, state.baseContactType);
+    if (sh.bareLocalPressure > worstSh.bareLocalPressure) worstSh = sh;
   });
 
   const volWt167 = Math.round(totalCbm * 167);
@@ -14262,41 +14882,45 @@ function evaluateAndRenderWorkbench() {
   // Recommend primary ULD Pallet
   let recPalletCode = 'PMC (96×125 低板/高板)', recPalletJump = 'PMC';
   if (redCount === AIRCRAFT_DB.length) { recPalletCode = '⚠️ 超常规客/货机极限（需拆解分装或申请特种包机）'; recPalletJump = 'PGA'; }
+  else if (maxL > 585) { recPalletCode = '多板跨锁 / PGA(20尺板) · 特种超长送审'; recPalletJump = 'PGA'; }
   else if (maxL > 484) { recPalletCode = 'PGA (20尺超长板) 或 双PMC特种连板'; recPalletJump = 'PGA'; }
   else if (maxL > 306) { recPalletCode = 'PRA (16尺板) 或 双PMC连板 (Married Pallet)'; recPalletJump = 'PRA'; }
-  else if (maxH > 234) { recPalletCode = 'PMC (主舱 Q7 超高板 ~300cm)'; recPalletJump = 'PMC'; }
-  else if (maxH > 152) { recPalletCode = maxW <= 212 ? 'PMC (Q6) 或 PAG (88板货机主舱)' : 'PMC (主舱 Q6 标准高板 ~244cm)'; recPalletJump = 'PMC'; }
+  else if (maxH > 238) { recPalletCode = 'PMC (主舱 Q7 超高板 ~300cm)'; recPalletJump = 'PMC'; }
+  else if (maxH > 152) { recPalletCode = maxW <= 212 ? 'PMC (Q6) 或 PAG (88板货机主舱 ≤244cm)' : 'PMC (主舱 Q6 标准高板 ~244cm)'; recPalletJump = 'PMC'; }
   else if (totalCbm <= 3.3 && maxL <= 145 && maxW <= 143 && totalKg <= 1500) { recPalletCode = 'PKC (腹舱小板) 或 AKE/PMC 拼板'; recPalletJump = 'PKC'; }
   else if (totalCbm <= 6.5 && maxW <= 143 && totalKg <= 3000) { recPalletCode = 'PLA (腹舱半板 153×318cm) 或 PMC 拼板'; recPalletJump = 'PLA'; }
-  else { recPalletCode = 'PMC (宽体腹舱 LD 低板 ≤160cm 主力)'; recPalletJump = 'PMC'; }
+  else { recPalletCode = 'PMC (宽体腹舱 LD 低板 · 常见≤160cm/63")'; recPalletJump = 'PMC'; }
 
-  // Shoring Calculation
+  // Shoring Calculation (3 tiers + Tare + Shoring Wt + min 120cm + Running Load)
   let shoringHtml = '', shoringTextPlain = '';
-  const wpArea = Math.max(0.04, (Math.max(worstPressureItem.L, worstPressureItem.W)/100) * (Math.min(worstPressureItem.L, worstPressureItem.W)/100));
-  if (worstPressure > 1953) {
-    const needMainSqm = (worstPressureItem.kg / 1953).toFixed(2);
-    const sugLen = Math.min(600, Math.ceil(( (worstPressureItem.kg / 1953) / Math.max(1.0, Math.min(worstPressureItem.L, worstPressureItem.W)/100) ) * 100));
+  const contactTag = getContactLabel(state.baseContactType);
+  if (worstSh.bareLocalPressure > 732) {
+    const sugW_m = Math.max(1.2, Math.min(2.2, worstSh.pW / 100 + 0.4));
+    const sugMainLenCm = Math.max(120, Math.ceil((worstSh.main1465Gross / sugW_m) * 100));
+    const sugBellyLenCm = Math.max(120, Math.ceil((worstSh.belly732Gross / Math.min(2.2, Math.max(1.5, sugW_m))) * 100));
+    const marriedWarn = sugBellyLenCm > 306 ? '（超单块PMC净长306cm，走腹舱须双板连板或改走货机主舱！）' : '';
     shoringHtml = `<div class="shoring-box">
-      <strong>⚠️ 重型点载荷超标（峰值 ~${worstPressure.toLocaleString()} kg/㎡）：</strong><br>
-      已同时超出客机腹舱（732 kg/㎡）与大货机主舱（1,953 kg/㎡）直接承重极限！<br>
-      • <strong>上货机主舱至少需铺垫木面积：≥ ${needMainSqm} ㎡</strong>（建议货底纵向铺长约 <strong>${sugLen} cm</strong> 的枕木/槽钢跨梁分摊）。
+      <strong>📐 垫木（Shoring）与三级地板承重核算（${contactTag} · 实触 ${worstSh.effAreaSqm.toFixed(2)} ㎡）：</strong><br>
+      局部触地压强 <strong>~${worstSh.bareLocalPressure.toLocaleString()} kg/㎡</strong>；计入空板皮重(${worstSh.estTareKg}kg)+预估枕木重(~${worstSh.estShoringKg}kg)后<strong>总荷载 ~${worstSh.grossLoadKg.toLocaleString()} kg</strong>：<br>
+      • <strong>普通货机主舱（1,465 kg/㎡）：</strong>含板垫需铺 <strong>≥ ${worstSh.main1465Gross.toFixed(2)} ㎡</strong>（裸货 ${worstSh.main1465Bare.toFixed(2)} ㎡；ANA 767F 按 1,221 需 ≥ ${worstSh.ana767Gross.toFixed(2)} ㎡）<br>
+      • <strong>宽体客机腹舱（732 kg/㎡）：</strong>含板垫需铺 <strong>≥ ${worstSh.belly732Gross.toFixed(2)} ㎡</strong>（裸货 ${worstSh.belly732Bare.toFixed(2)} ㎡，铺长约 ${sugBellyLenCm} cm）${marriedWarn}<br>
+      • <strong>B747 中翼重载位（1,953 kg/㎡）：</strong>含板垫需铺 <strong>≥ ${worstSh.heavy1953Gross.toFixed(2)} ㎡</strong>（裸货 ${worstSh.heavy1953Bare.toFixed(2)} ㎡）<br>
+      <span style="font-size:11.5px;">铁律：飞机地板横梁间距 <strong>50.8 cm (20")</strong>，顺机身枕木长须 <strong>≥ ${Math.max(120, sugMainLenCm)} cm</strong>（最低 ≥120 cm 刚性井字跨梁；顺机身线载荷 ~${worstSh.linearLoadKgPerM} kg/m）。</span>
     </div>`;
-    shoringTextPlain = `峰值压强 ${worstPressure} kg/㎡ 超主舱极限，上主舱至少需加铺 ≥${needMainSqm} ㎡ 枕木/槽钢(Shoring)`;
-  } else if (worstPressure > 732) {
-    const needBellySqm = (worstPressureItem.kg / 732).toFixed(2);
-    const sugWidthM = Math.max(1.2, Math.min(2.2, Math.min(worstPressureItem.L, worstPressureItem.W)/100 + 0.3));
-    const sugLenCm = Math.ceil(((worstPressureItem.kg / 732) / sugWidthM) * 100);
-    shoringHtml = `<div class="shoring-box">
-      <strong>📐 自动算垫木（Shoring）：峰值压强 ~${worstPressure.toLocaleString()} kg/㎡</strong><br>
-      • <strong>走大货机主舱（限 1,953 kg/㎡）：</strong>无需大面积扩压（常规垫木即可）。<br>
-      • <strong>走宽体客机腹舱（限 732 kg/㎡）：至少需铺设 ≥ ${needBellySqm} ㎡ 垫木底面</strong>（如铺宽 ${(sugWidthM*100).toFixed(0)} cm × 长约 <strong>${sugLenCm} cm</strong> 枕木分摊，原底座仅 ${wpArea.toFixed(2)} ㎡）。
-    </div>`;
-    shoringTextPlain = `峰值压强 ${worstPressure} kg/㎡（主舱直收合规；若走客机腹舱需加铺 ≥${needBellySqm} ㎡ 枕木分摊）`;
+    shoringTextPlain = `${contactTag}局部压强 ${worstSh.bareLocalPressure} kg/㎡（总荷载含板垫 ~${worstSh.grossLoadKg}kg）：普通主舱(1,465)需 ≥${worstSh.main1465Gross.toFixed(2)}㎡(裸货${worstSh.main1465Bare.toFixed(2)}㎡)，客机腹舱(732)需 ≥${worstSh.belly732Gross.toFixed(2)}㎡(裸货${worstSh.belly732Bare.toFixed(2)}㎡)，747中翼(1,953)需 ≥${worstSh.heavy1953Gross.toFixed(2)}㎡，顺机身枕木长 ≥120cm`;
   } else {
     shoringHtml = `<div class="shoring-box safe">
-      <strong>✓ 地板压强合规（峰值 ~${worstPressure.toLocaleString()} kg/㎡ ≤ 732 kg/㎡）：</strong>客机腹舱与货机主舱地板均可正常承重。
+      <strong>✓ 地板压强合规（${contactTag} · 局部峰值 ~${worstSh.bareLocalPressure.toLocaleString()} kg/㎡ ≤ 732 kg/㎡）：</strong>客机腹舱与货机主舱均可正常承重（顺机身线载荷 ~${worstSh.linearLoadKgPerM} kg/m）。
     </div>`;
-    shoringTextPlain = `峰值压强 ${worstPressure} kg/㎡（符合 ≤732 kg/㎡ 标准，无需特殊扩压垫木）`;
+    shoringTextPlain = `${contactTag}局部压强 ${worstSh.bareLocalPressure} kg/㎡（≤732 kg/㎡ 合规免特殊扩压垫木）`;
+  }
+
+  // Commercial Pivot Weight / Married Pallet Deadfreight Alert
+  let pivotAlertHtml = '';
+  if (maxL > 306 || maxH > 152 || worstSh.bareLocalPressure > 1465) {
+    pivotAlertHtml = `<div class="pivot-alert">
+      <strong>💰 整板基重（Pivot Weight）报价防亏提醒：</strong>此货触发${maxL > 306 ? '「超长双板连板 / 16·20尺专板」' : (maxH > 152 ? '「货机主舱 Q6/Q7 高板」' : '「重型垫木不可叠泡货」')}，航司常按整板最低计费基重（如 PMC 低板 ~1.65–2t、Q6 ~2.8–3.2t、Q7 ~3.6–4t，双连板按 2 块板基重收死舱费 Deadfreight）核算，切勿仅按散货 1:167 裸报！
+    </div>`;
   }
 
   document.getElementById('wbSummaryPanel').innerHTML = `
@@ -14304,7 +14928,7 @@ function evaluateAndRenderWorkbench() {
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;margin-bottom:10px;">
       <div style="background:var(--bg-surface);padding:8px 10px;border-radius:8px;border:1px solid var(--border-light);">
         <span style="color:var(--text-muted);">总件重 / 体积：</span><br>
-        <strong>${totalPcs} 件 · ${Math.round(totalKg).toLocaleString()} kg · ${totalCbm.toFixed(2)} CBM</strong>
+        <strong>${totalPcs.toLocaleString()} 件 · ${Math.round(totalKg).toLocaleString()} kg · ${totalCbm.toFixed(2)} CBM</strong>
       </div>
       <div style="background:var(--bg-surface);padding:8px 10px;border-radius:8px;border:1px solid var(--border-light);">
         <span style="color:var(--text-muted);">1:167 计费重参考：</span><br>
@@ -14316,6 +14940,7 @@ function evaluateAndRenderWorkbench() {
       <button type="button" class="pill active" id="wbJumpPalletBtn" style="margin-left:6px;">看 ${recPalletJump} 3D模型</button>
     </div>
     ${shoringHtml}
+    ${pivotAlertHtml}
   `;
 
   document.getElementById('wbJumpPalletBtn').addEventListener('click', () => {
@@ -14325,7 +14950,7 @@ function evaluateAndRenderWorkbench() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  document.getElementById('wbPassStats').textContent = `🟢 可直收 ${greenList.length} 款 · 🟡 需特批/垫木 ${yellowList.length} 款 · 🔴 拒收 ${redCount} 款`;
+  document.getElementById('wbPassStats').textContent = `🟢 可直收 ${greenList.length} 款 · 🟡 需特批/核舱/垫木 ${yellowList.length} 款 · 🔴 拒收 ${redCount} 款`;
 
   const boardEl = document.getElementById('wbPassBoard');
   boardEl.innerHTML = results.map(({ ac, res }) => `
@@ -14348,15 +14973,14 @@ function evaluateAndRenderWorkbench() {
     });
   });
 
-  // Build professional copyable audit conclusion text
   const dimsSummary = rows.map((r, i) => `(${i+1}) ${Math.round(r.L)}×${Math.round(r.W)}×${Math.round(r.H)}cm / ${r.kg}kg × ${r.pcs}pcs`).join('；');
   latestAuditCopyText = [
     `【空运货物配载与机型审单结论】`,
-    `• 货物明细：${dimsSummary}（合计 ${totalPcs} 件 / ${Math.round(totalKg)} kg / ${totalCbm.toFixed(2)} CBM，1:167参考计费重 ~${chgWt} kg）`,
+    `• 货物明细：${dimsSummary}（合计 ${totalPcs} 件 / ${Math.round(totalKg)} kg / ${totalCbm.toFixed(2)} CBM，1:167计费重参考 ~${chgWt} kg）`,
     `• 推荐板型：${recPalletCode}`,
     `• 地板载荷与垫木(Shoring)：${shoringTextPlain}`,
-    `• 可直收主力机型(${greenList.length}款)：${greenList.length ? greenList.join('、') : '无（均需特批或超限）'}`,
-    yellowList.length ? `• 需特批/加条件机型：${yellowList.slice(0, 5).join(' | ')}` : ``
+    `• 可直收主力机型(${greenList.length}款)：${greenList.length ? greenList.join('、') : '无（需分批核舱、特批或超限）'}`,
+    yellowList.length ? `• 需特批/核舱/垫木机型：${yellowList.slice(0, 6).join(' | ')}` : ``
   ].filter(Boolean).join('\n');
 }
 
@@ -14364,34 +14988,74 @@ function evaluateAndRenderWorkbench() {
 function renderMasterTable() {
   const wrap = document.getElementById('masterTableWrap');
   const acRows = AIRCRAFT_DB.map(ac => {
-    const mainD = ac.doors[0];
+    const keyDoors = ac.doors.filter((d, idx) => d.primary || idx === 0 || (ac.id.startsWith('B767') && idx <= 2));
+    const doorStr = keyDoors.map(d => `${d.name.replace(/ \(.*\)/, '')}: ${fmtPairCm(d.w, d.h)} (限高 ${fmtDimVal(d.sopH)})`).join('；');
+    const sb = ac.safeBoxCm;
+    const flStr = ac.floorLoadMain
+      ? `主 ${ac.floorLoadMainLabel || ac.floorLoadMain} / 下 ${ac.floorLoadLowerLabel || ac.floorLoadLower}`
+      : `腹舱 ${ac.floorLoadLower}`;
     return `<tr>
       <td><strong>${ac.name}</strong></td>
       <td>${ac.groupLabel}</td>
-      <td>${mainD.name}: ${mainD.w}×${mainD.h} cm (实操限高 ${mainD.sopH} cm)</td>
-      <td>≤ ${ac.safeBoxCm.L}×${ac.safeBoxCm.W}×${ac.safeBoxCm.H} cm</td>
+      <td>${doorStr}</td>
+      <td>≤ ${fmtDimVal(sb.L)}×${fmtDimVal(sb.W)}×${fmtDimVal(sb.H)}</td>
       <td>${ac.payloadRange.split('|')[0]}</td>
       <td>${ac.posMgw.split('·')[0]}</td>
       <td>${ac.bulkPieceLimit}</td>
-      <td>${ac.floorLoadMain ? `主 ${ac.floorLoadMain} / 下 ${ac.floorLoadLower}` : `${ac.floorLoadLower}`} kg/㎡</td>
+      <td>${flStr} kg/㎡ <span style="color:var(--text-muted);font-size:11px;">(参考值)</span></td>
+    </tr>`;
+  }).join('');
+
+  const palRows = PALLETS.map(p => {
+    const usCnt = computeBestPalletPacking(p.lengthCm, p.widthCm, 120, 100).best.count;
+    const euCnt = computeBestPalletPacking(p.lengthCm, p.widthCm, 120, 80).best.count;
+    const cStr = p.contours.map(c => `${c.name}: ${fmtDimVal(c.heightCm, c.heightIn)} (${c.cbm}m³)`).join(' / ');
+    const mgws = [...new Set(p.contours.map(c => c.mgw))].join(' / ');
+    const packStr = p.isMachinery ? p.overhangSpec.split('·')[0].trim() : `美标 ${usCnt} 托 / 欧标 ${euCnt} 托`;
+    return `<tr>
+      <td><strong>${p.code}</strong> (${p.alias})</td>
+      <td>${p.categoryLabel}</td>
+      <td><strong>${fmtLen(p)}</strong> (${p.lengthMm}×${p.widthMm}mm)</td>
+      <td>${p.areaSqm} ㎡</td>
+      <td>${p.tareKg}</td>
+      <td>${cStr}</td>
+      <td><strong>${mgws}</strong></td>
+      <td>${packStr}</td>
     </tr>`;
   }).join('');
 
   wrap.innerHTML = `
+    <div class="master-subbar">上表：15 款主流客/货机舱门净尺寸、业载、散舱参考线与地板载荷一页式速查表（地板载荷以执飞航司 W&amp;B 手册为准）</div>
     <table class="master-table">
       <thead>
         <tr>
           <th>机型名称 (15款)</th>
           <th>分类</th>
-          <th>主力舱门净宽×高 & 实操封顶</th>
-          <th>日常免审单件安全净尺</th>
+          <th>核心舱门净宽×高 &amp; 实操限高</th>
+          <th>日常免审安全净尺</th>
           <th>商业参考货量</th>
           <th>单板/箱 MGW</th>
-          <th>散舱/窄体单件红线</th>
-          <th>地板面载荷上限</th>
+          <th>散舱免批参考线</th>
+          <th>地板面载荷参考值</th>
         </tr>
       </thead>
       <tbody>${acRows}</tbody>
+    </table>
+    <div class="master-subbar">下表：8 种常规空运 ULD 集装板核心尺寸、空板皮重、Contour 限高与最大毛重（MGW）速查表</div>
+    <table class="master-table">
+      <thead>
+        <tr>
+          <th>IATA 板型代码</th>
+          <th>分类</th>
+          <th>底板长 × 宽</th>
+          <th>面积</th>
+          <th>含网皮重</th>
+          <th>常用打板轮廓 (Contour) 限高 &amp; 参考方数</th>
+          <th>最大毛重 (MGW)</th>
+          <th>常规托盘 / 特种配载</th>
+        </tr>
+      </thead>
+      <tbody>${palRows}</tbody>
     </table>
   `;
 }
@@ -14590,15 +15254,29 @@ document.getElementById('addCargoRowBtn').addEventListener('click', () => {
 document.querySelectorAll('[data-wbpreset]').forEach(btn => {
   btn.addEventListener('click', () => {
     const key = btn.dataset.wbpreset;
+    state.baseContactType = 'flat';
+    document.querySelectorAll('[data-basetype]').forEach(b => b.classList.toggle('active', b.dataset.basetype === 'flat'));
     if (key === 'std') state.cargoRows = [{ L: 120, W: 100, H: 145, kg: 650, pcs: 4 }];
     else if (key === 'nb_trap') state.cargoRows = [{ L: 115, W: 95, H: 95, kg: 130, pcs: 2 }];
     else if (key === 'belly_edge') state.cargoRows = [{ L: 140, W: 120, H: 156, kg: 900, pcs: 2 }];
     else if (key === 'heavy_shoring') state.cargoRows = [{ L: 110, W: 100, H: 130, kg: 3200, pcs: 1 }];
     else if (key === 'nose_only') state.cargoRows = [{ L: 560, W: 185, H: 215, kg: 6800, pcs: 1 }];
     else if (key === 'multi_lot') state.cargoRows = [{ L: 230, W: 165, H: 195, kg: 2100, pcs: 2 }, { L: 120, W: 100, H: 135, kg: 520, pcs: 3 }];
+    else if (key === 'lot_100t') state.cargoRows = [{ L: 100, W: 100, H: 100, kg: 100, pcs: 1000 }];
+    else if (key === 'b777f_spec') state.cargoRows = [{ L: 680, W: 105, H: 140, kg: 14500, pcs: 1 }];
     renderCargoRowsInputs();
     evaluateAndRenderWorkbench();
     if (state.topMode === 'aircraft') renderAircraftMode();
+  });
+});
+
+document.querySelectorAll('[data-basetype]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-basetype]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.baseContactType = btn.dataset.basetype;
+    evaluateAndRenderWorkbench();
+    if (state.topMode === 'aircraft' && state.overlayCargoOnDoor) renderAircraftMode();
   });
 });
 
