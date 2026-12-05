@@ -1,5 +1,5 @@
 {
-  "pageUpdated": "2026-12-05T14:00:20+08:00",
+  "pageUpdated": "2026-12-05T18:00:21+08:00",
   "lastSuccessfulCheck": null,
   "runStatus": "failed",
   "items": [
@@ -1994,27 +1994,6 @@
   ],
   "runs": [
     {
-      "runId": "run-20261105T180005-de9baee6b0",
-      "startedAt": "2026-11-05T18:00:05+08:00",
-      "finishedAt": "2026-11-05T18:00:11+08:00",
-      "status": "failed",
-      "regionsSearched": [],
-      "added": 0,
-      "updated": 0,
-      "unsearchedRegions": [
-        "亚洲",
-        "欧洲",
-        "北美",
-        "拉美",
-        "中东",
-        "非洲",
-        "大洋洲"
-      ],
-      "sourceGaps": [
-        "本轮研究或候选校验失败，已保留旧事件；详情仅留在私有运行目录"
-      ]
-    },
-    {
       "runId": "run-20261106T093008-7b2188120e",
       "startedAt": "2026-11-06T09:30:08+08:00",
       "finishedAt": "2026-11-06T09:30:13+08:00",
@@ -3882,10 +3861,31 @@
       "sourceGaps": [
         "本轮研究或候选校验失败，已保留旧事件；详情仅留在私有运行目录"
       ]
+    },
+    {
+      "runId": "run-20261205T180016-a9b5dd2779",
+      "startedAt": "2026-12-05T18:00:16+08:00",
+      "finishedAt": "2026-12-05T18:00:21+08:00",
+      "status": "failed",
+      "regionsSearched": [],
+      "added": 0,
+      "updated": 0,
+      "unsearchedRegions": [
+        "亚洲",
+        "欧洲",
+        "北美",
+        "拉美",
+        "中东",
+        "非洲",
+        "大洋洲"
+      ],
+      "sourceGaps": [
+        "本轮研究或候选校验失败，已保留旧事件；详情仅留在私有运行目录"
+      ]
     }
   ],
   "schemaVersion": 1,
-  "runId": "run-20261205T140016-096b8b64c3",
-  "lastAttemptAt": "2026-12-05T14:00:16+08:00",
-  "lastCompletedAt": "2026-12-05T14:00:20+08:00"
+  "runId": "run-20261205T180016-a9b5dd2779",
+  "lastAttemptAt": "2026-12-05T18:00:16+08:00",
+  "lastCompletedAt": "2026-12-05T18:00:21+08:00"
 }
