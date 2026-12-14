@@ -276,7 +276,7 @@
 
   function evaluateHubConnection(feeds, spoke) {
     const validFeeds = feeds.filter(function (f) {
-      if (spoke.carrier === 'D0' && f.dest !== spoke.hub) return false;
+      if ((spoke.carrier === 'D0' || spoke.carrier === 'CV') && f.dest !== spoke.hub) return false;
       return originMatchesFilter(f.origin);
     });
     if (!validFeeds.length) return null;
@@ -823,6 +823,8 @@
         transferWarn = '<div class="transfer-tag">SIN 单枢纽空侧直转（SATS / Coolport 客货同场衔接，不含 TR 酷航）</div>';
       } else if (hg.carrier === 'D0') {
         transferWarn = '<div class="transfer-tag">LEJ / EMA 欧洲枢纽空侧直转（宽/窄体货机及保税 RFS 联运）</div>';
+      } else if (hg.carrier === 'CV') {
+        transferWarn = '<div class="transfer-tag">LUX / MXP 纯 B747F 鼻门主舱同场直转（另配欧陆活跃 RFS 407 条，其中 LUX/MXP 始发双认证 117 条）</div>';
       }
 
       const daysBlocks = hg.tracks.map(function (tr) {
@@ -1164,7 +1166,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'SIN', 'ICN', 'TPE', 'LEJ', 'EMA', 'FRA', 'AMS', 'LGG', 'LHR', 'STN', 'ORD', 'DFW', 'LAX', 'JFK', 'NMI', 'GRU', 'EZE', 'SYD', 'WSI'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'SIN', 'ICN', 'TPE', 'LEJ', 'EMA', 'FRA', 'AMS', 'LGG', 'LHR', 'STN', 'ORD', 'DFW', 'LAX', 'JFK', 'NLU', 'GDL', 'NMI', 'GRU', 'EZE', 'SYD', 'WSI'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;
