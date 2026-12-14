@@ -273,6 +273,7 @@
 
   function evaluateHubConnection(feeds, spoke) {
     const validFeeds = feeds.filter(function (f) {
+      if (spoke.carrier === 'D0' && f.dest !== spoke.hub) return false;
       return originMatchesFilter(f.origin);
     });
     if (!validFeeds.length) return null;
