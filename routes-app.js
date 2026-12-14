@@ -814,6 +814,8 @@
         }
       } else if (hg.carrier === 'QR') {
         transferWarn = '<div class="transfer-tag">DOH 单枢纽空侧直转（客货同场无跨场陆运）</div>';
+      } else if (hg.carrier === 'EY') {
+        transferWarn = '<div class="transfer-tag">AUH 单枢纽放射状空侧直转（客货同场免跨场陆运 · 留意二程窄体与 ACMI 湿租限制）</div>';
       } else if (hg.carrier === 'SQ') {
         transferWarn = '<div class="transfer-tag">SIN 单枢纽空侧直转（SATS / Coolport 客货同场衔接，不含 TR 酷航）</div>';
       } else if (hg.carrier === 'D0') {
@@ -1159,7 +1161,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'CTU', 'CKG', 'KMG', 'CGO', 'IST', 'DWC', 'DXB', 'DOH', 'SIN', 'ICN', 'TPE', 'LEJ', 'EMA', 'FRA', 'AMS', 'LGG', 'LHR', 'STN', 'ORD', 'DFW', 'LAX', 'JFK', 'GRU', 'EZE', 'SYD', 'WSI'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'SIN', 'ICN', 'TPE', 'LEJ', 'EMA', 'FRA', 'AMS', 'LGG', 'LHR', 'STN', 'ORD', 'DFW', 'LAX', 'JFK', 'GRU', 'EZE', 'SYD', 'WSI'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;
