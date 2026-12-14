@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>航线库｜全球航司运力与航点检索引擎｜冯瑞智</title>
-  <meta name="description" content="融合 CA、CK、CZ、HU/Y8、TK、EK、KE、CI 等主力航司集团全球货运航线与时刻表：支持航点反查、五大中国货带 O-D 路径比选、main-deck 舱门筛线与第六航权头二程机型匹配。">
+  <meta name="description" content="融合 CA、CK、CZ、HU/Y8、TK、EK、QR、KE、CI 等主力航司集团全球货运航线与时刻表：支持航点反查、五大中国货带 O-D 路径比选、main-deck 舱门筛线与第六航权头二程机型匹配。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://fengruizhi.cc/routes.html">
   <meta name="robots" content="index,follow">
@@ -1224,7 +1224,8 @@
     }
     @media (max-width: 640px) {
       .header-inner, .hub-shell { padding-left: 14px; padding-right: 14px; }
-      .site-nav { gap: 14px; }
+      .header-right { max-width: 100%; }
+      .site-nav { gap: 12px !important; flex-wrap: wrap; max-width: 100%; }
       .kpi-grid { grid-template-columns: 1fr; }
       .console-card { padding: 14px; }
       .panel-head { padding: 14px; }
@@ -1349,6 +1350,7 @@
         <button type="button" class="chip is-active" data-carrier="HU_Y8"><span class="chip-dot" style="background:#B45309"></span>HU/Y8 · 880/871</button>
         <button type="button" class="chip is-active" data-carrier="TK"><span class="chip-dot" style="background:#BE123C"></span>TK · 235</button>
         <button type="button" class="chip is-active" data-carrier="EK"><span class="chip-dot" style="background:#7E22CE"></span>EK · 176</button>
+        <button type="button" class="chip is-active" data-carrier="QR"><span class="chip-dot" style="background:#8A1538"></span>QR · 157</button>
         <button type="button" class="chip is-active" data-carrier="KE"><span class="chip-dot" style="background:#0369A1"></span>KE · 180</button>
         <button type="button" class="chip is-active" data-carrier="CI"><span class="chip-dot" style="background:#1D4ED8"></span>CI · 297</button>
       </div>
@@ -1422,7 +1424,7 @@
       <div class="panel-head">
         <div>
           <h2 id="directHeading">一、中国出港直飞 / 第五航权串飞通道</h2>
-          <p class="panel-head-sub">涵盖 CA、CK、CZ、HU/Y8 跨境直飞航线、KE 经 ANC 直达北美第五航权 Freighter，以及直达海外枢纽本地（IST / DWC / DXB / ICN / TPE）的头程运力。</p>
+          <p class="panel-head-sub">涵盖 CA、CK、CZ、HU/Y8 跨境直飞航线、KE 经 ANC 直达北美第五航权 Freighter，以及直达海外枢纽本地（IST / DWC / DXB / DOH / ICN / TPE）的头程运力。</p>
         </div>
         <span class="count-pill" id="directResultCount">0 条通道</span>
       </div>
@@ -1451,7 +1453,7 @@
       <div class="panel-head">
         <div>
           <h2 id="hubHeading">二、第六航权超级枢纽一程中转通道（头二程机型匹配）</h2>
-          <p class="panel-head-sub">自动将所选中国货带头程与海外主枢纽（IST / DWC·DXB / ICN / TPE）二程航段配对，标出头二程机型限高差异或跨场卡车接驳要求。</p>
+          <p class="panel-head-sub">自动将所选中国货带头程与海外主枢纽（IST / DWC·DXB / DOH / ICN / TPE）二程航段配对，标出头二程机型限高差异或跨场卡车接驳要求。</p>
         </div>
         <span class="count-pill" id="hubResultCount">0 组中转通道</span>
       </div>
@@ -1511,7 +1513,7 @@
     </div>
   </footer>
 
-  <script src="routes-data.js?v=20261214-3"></script>
-  <script src="routes-app.js?v=20261214-3"></script>
+  <script src="routes-data.js?v=20261214-4"></script>
+  <script src="routes-app.js?v=20261214-4"></script>
 </body>
 </html>
