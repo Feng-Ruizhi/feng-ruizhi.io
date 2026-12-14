@@ -195,12 +195,12 @@ select:focus-visible {
 
 .home-canvas {
   width: 100%;
-  min-height: min(520px, 64dvh);
+  min-height: min(500px, 62dvh);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 56px;
-  padding: 28px 0 12px;
+  justify-content: center;
+  gap: 44px;
+  padding: 20px 0;
 }
 
 .home-identity h1 {
@@ -286,14 +286,30 @@ select:focus-visible {
 .home-arc {
   width: 100%;
   display: flex;
-  justify-content: flex-end;
-  padding-top: 12px;
+  justify-content: center;
+  padding-top: 8px;
 }
 
 .home-arc svg {
-  width: min(560px, 100%);
+  width: min(620px, 100%);
   height: auto;
   display: block;
+  overflow: visible;
+}
+
+@keyframes originPulse {
+  0% {
+    r: 5;
+    opacity: 0.48;
+  }
+  70%, 100% {
+    r: 15;
+    opacity: 0;
+  }
+}
+
+.arc-origin-pulse {
+  animation: originPulse 3.6s var(--ease-out) infinite;
 }
 
 /* Subpage Headings */

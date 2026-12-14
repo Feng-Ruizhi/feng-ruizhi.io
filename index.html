@@ -7,7 +7,7 @@
   <meta name="description" content="冯瑞智，深圳大运国际航空货运，十年一线经验，关注全球航线连接与实务。">
   <meta name="google-site-verification" content="57x6zQO3ju52dWBPM4M5QUCH7kzMkn6P5f5mj-TvhgM">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261214-6">
+  <link rel="stylesheet" href="style.css?v=20261214-7">
   <link rel="canonical" href="https://fengruizhi.cc/">
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="冯瑞智｜深圳大运 · 国际航空货运">
@@ -55,14 +55,27 @@
       </div>
 
       <div class="home-arc" aria-hidden="true">
-        <svg viewBox="0 0 640 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <line x1="24" y1="142" x2="616" y2="142" stroke="#CFD9E3" stroke-width="1.5"/>
-          <line x1="148" y1="134" x2="148" y2="150" stroke="#9FB0C2" stroke-width="1.5"/>
-          <line x1="320" y1="134" x2="320" y2="150" stroke="#9FB0C2" stroke-width="1.5"/>
-          <line x1="492" y1="134" x2="492" y2="150" stroke="#9FB0C2" stroke-width="1.5"/>
-          <path d="M56 142C184 36 412 18 576 74" stroke="#0052CC" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="56" cy="142" r="5" fill="#0F1C2E"/>
-          <path d="M563 59L586 76L558 83L566 72Z" fill="#0052CC"/>
+        <svg viewBox="0 0 680 186" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Coordinate datum axis & ticks -->
+          <line x1="28" y1="148" x2="652" y2="148" stroke="#CFD9E3" stroke-width="1.5"/>
+          <line x1="168" y1="140" x2="168" y2="156" stroke="#9FB0C2" stroke-width="1.5"/>
+          <line x1="340" y1="140" x2="340" y2="156" stroke="#9FB0C2" stroke-width="1.5"/>
+          <line x1="512" y1="140" x2="512" y2="156" stroke="#9FB0C2" stroke-width="1.5"/>
+
+          <!-- Planned flight corridor guide line -->
+          <path d="M64 148C198 38 438 18 612 78" stroke="#C5D3E2" stroke-width="1.5" stroke-dasharray="4 5" stroke-linecap="round"/>
+
+          <!-- Dynamic active trajectory curve -->
+          <path id="home-flight-path" d="M64 148C198 38 438 18 612 78" stroke="#0052CC" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- Origin hub node with subtle departure pulse -->
+          <circle class="arc-origin-pulse" cx="64" cy="148" r="5" fill="none" stroke="#0052CC" stroke-width="1.5"/>
+          <circle cx="64" cy="148" r="5" fill="#0F1C2E"/>
+
+          <!-- Swept-wing widebody aircraft silhouette (oriented along trajectory tangent) -->
+          <g id="home-flight-plane" transform="translate(612, 78) rotate(19)">
+            <path d="M14.5 0C12.5 -1.45 9.5 -2.05 5.5 -2.05L2.2 -2.05L-4.2 -13.4L-6.8 -13.4L-3.2 -2.05L-9.2 -1.95L-12.6 -6.1L-14.2 -6.1L-12.2 -1.35L-13.8 0L-12.2 1.35L-14.2 6.1L-12.6 6.1L-9.2 1.95L-3.2 2.05L-6.8 13.4L-4.2 13.4L2.2 2.05L5.5 2.05C9.5 2.05 12.5 1.45 14.5 0Z" fill="#0052CC"/>
+          </g>
         </svg>
       </div>
     </section>
@@ -79,5 +92,59 @@
   </footer>
 
   <script src="profile-modal.js?v=20261214-4" defer></script>
+  <script>
+    (function () {
+      var path = document.getElementById("home-flight-path");
+      var plane = document.getElementById("home-flight-plane");
+      if (!path || !plane || typeof path.getTotalLength !== "function") return;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      var totalLen = path.getTotalLength();
+      path.style.strokeDasharray = totalLen.toFixed(2);
+
+      var FLIGHT_MS = 5600;
+      var HOLD_MS = 1600;
+      var FADE_MS = 700;
+      var CYCLE_MS = FLIGHT_MS + HOLD_MS + FADE_MS;
+      var startTs = null;
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function setPose(progress, opacity) {
+        var s = progress * totalLen;
+        var pt = path.getPointAtLength(s);
+        var p1 = path.getPointAtLength(Math.max(0, s - 2.5));
+        var p2 = path.getPointAtLength(Math.min(totalLen, s + 2.5));
+        var deg = Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI;
+
+        path.style.strokeDashoffset = ((1 - progress) * totalLen).toFixed(2);
+        path.style.opacity = opacity;
+        plane.setAttribute("transform", "translate(" + pt.x.toFixed(2) + "," + pt.y.toFixed(2) + ") rotate(" + deg.toFixed(2) + ")");
+        plane.style.opacity = opacity;
+      }
+
+      function tick(ts) {
+        if (!startTs) startTs = ts;
+        var elapsed = (ts - startTs) % CYCLE_MS;
+
+        if (elapsed <= FLIGHT_MS) {
+          var t = elapsed / FLIGHT_MS;
+          var p = easeInOutCubic(t);
+          var fadeIn = Math.min(1, elapsed / 320);
+          setPose(p, fadeIn.toFixed(3));
+        } else if (elapsed <= FLIGHT_MS + HOLD_MS) {
+          setPose(1, "1");
+        } else {
+          var fadeOut = 1 - (elapsed - FLIGHT_MS - HOLD_MS) / FADE_MS;
+          setPose(1, Math.max(0, fadeOut).toFixed(3));
+        }
+        window.requestAnimationFrame(tick);
+      }
+
+      window.requestAnimationFrame(tick);
+    })();
+  </script>
 </body>
 </html>
