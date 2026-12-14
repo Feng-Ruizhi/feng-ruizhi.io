@@ -900,7 +900,7 @@
 
     grid.innerHTML = list.map(function (g) {
       const isLocked = state.originPort === g.code;
-      const cArr = Array.from(g.carriers).map(function (cid) { return cid.replace('_Y8', '/Y8'); });
+      const cArr = Array.from(g.carriers).map(function (cid) { return cid.replace(/_/g, '/'); });
       return '<button type="button" class="gw-card' + (isLocked ? ' is-locked' : '') + '" data-lock-origin="' + esc(g.code) + '">' +
         '<div class="gw-card-top">' +
           '<span class="gw-code">' + esc(g.code) + '</span>' +
@@ -1150,7 +1150,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'CTU', 'CKG', 'CGO', 'IST', 'DWC', 'DXB', 'DOH', 'ICN', 'TPE', 'FRA', 'AMS', 'LGG', 'LHR', 'STN', 'ORD', 'LAX', 'JFK', 'GRU', 'SIN', 'SYD'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'CTU', 'CKG', 'KMG', 'CGO', 'IST', 'DWC', 'DXB', 'DOH', 'ICN', 'TPE', 'FRA', 'AMS', 'LGG', 'LHR', 'STN', 'ORD', 'LAX', 'JFK', 'GRU', 'EZE', 'SIN', 'SYD'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;
