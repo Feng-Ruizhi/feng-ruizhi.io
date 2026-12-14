@@ -305,6 +305,10 @@
         ? '支持全段 main-deck（含 B747F 鼻门）'
         : '支持全段 main-deck（>163cm 高板）';
       e2eClass = 'badge-good';
+    } else if (hasFeedFWide && spoke.gauge === 'F_NARROW') {
+      e2eLevel = 'F_NARROW';
+      e2eLabel = '二程纯窄体货机（主舱限高 ≤213cm，须核板型轮廓）';
+      e2eClass = 'badge-caution';
     } else if (hasFeedFWide && spoke.gauge === 'WB') {
       e2eLevel = 'F_TO_WB';
       e2eLabel = '二程无货机：头程主舱转腹舱（枢纽限高 ~160cm）';
@@ -373,7 +377,7 @@
   });
 
   const SVC_ORDER = { 'F': 3, 'WB': 2, 'NB': 1 };
-  const E2E_ORDER = { 'MAIN_DECK': 5, 'WB_TO_F': 4, 'F_TO_WB': 3, 'WIDE_ULD': 2, 'NB': 1 };
+  const E2E_ORDER = { 'MAIN_DECK': 5, 'WB_TO_F': 4, 'F_NARROW': 3.5, 'F_TO_WB': 3, 'WIDE_ULD': 2, 'NB': 1 };
 
   function computeFilteredResults() {
     const q = state.query.trim();
@@ -809,6 +813,8 @@
         }
       } else if (hg.carrier === 'QR') {
         transferWarn = '<div class="transfer-tag">DOH 单枢纽空侧直转（客货同场无跨场陆运）</div>';
+      } else if (hg.carrier === 'D0') {
+        transferWarn = '<div class="transfer-tag">LEJ / EMA 欧洲枢纽空侧直转（宽/窄体货机及保税 RFS 联运）</div>';
       }
 
       const daysBlocks = hg.tracks.map(function (tr) {
@@ -1150,7 +1156,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'CTU', 'CKG', 'KMG', 'CGO', 'IST', 'DWC', 'DXB', 'DOH', 'ICN', 'TPE', 'FRA', 'AMS', 'LGG', 'LHR', 'STN', 'ORD', 'LAX', 'JFK', 'GRU', 'EZE', 'SIN', 'SYD'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'CTU', 'CKG', 'KMG', 'CGO', 'IST', 'DWC', 'DXB', 'DOH', 'ICN', 'TPE', 'LEJ', 'EMA', 'FRA', 'AMS', 'LGG', 'LHR', 'STN', 'ORD', 'LAX', 'JFK', 'GRU', 'EZE', 'SIN', 'SYD'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;
