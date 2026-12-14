@@ -274,7 +274,7 @@ select:focus-visible {
 /* Learning Tools Directory Switcher Cards */
 .tools-switcher {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 18px;
   margin-bottom: 28px;
 }
@@ -321,6 +321,8 @@ a.tool-card:hover {
 .tool-badge {
   display: inline-flex;
   align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
   padding: 2px 9px;
   border-radius: 999px;
   font-size: 0.75rem;
@@ -1031,13 +1033,14 @@ a.tool-card:hover {
   .header-inner,
   .page-shell,
   .footer-inner {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-left: 16px;
+    padding-right: 16px;
   }
 
   .header-inner {
     min-height: 64px;
-    gap: 12px;
+    gap: 10px;
+    flex-wrap: wrap;
   }
 
   .brand-sub {
@@ -1045,7 +1048,8 @@ a.tool-card:hover {
   }
 
   .site-nav {
-    gap: 18px;
+    gap: 13px;
+    flex-wrap: wrap;
   }
 
   .page-shell {
