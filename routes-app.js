@@ -191,6 +191,9 @@
 
     if (/^[A-Z]{3}$/.test(q) && DATA.airports[q]) {
       if (destCode === q) return { matched: true, isMetroPeer: false, primaryCode: q };
+      if (legObj && Array.isArray(legObj.via) && legObj.via.indexOf(q) !== -1 && q !== 'ANC' && q !== 'NQZ') {
+        return { matched: true, isMetroPeer: false, primaryCode: q };
+      }
       if (state.includeMetro && portToPeers[q] && portToPeers[q].indexOf(destCode) !== -1) {
         return { matched: true, isMetroPeer: true, primaryCode: q };
       }
@@ -1161,7 +1164,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'SIN', 'ICN', 'TPE', 'LEJ', 'EMA', 'FRA', 'AMS', 'LGG', 'LHR', 'STN', 'ORD', 'DFW', 'LAX', 'JFK', 'GRU', 'EZE', 'SYD', 'WSI'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'NNG', 'NTG', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'SIN', 'ICN', 'TPE', 'LEJ', 'EMA', 'FRA', 'AMS', 'LGG', 'LHR', 'STN', 'ORD', 'DFW', 'LAX', 'JFK', 'NMI', 'GRU', 'EZE', 'SYD', 'WSI'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;
