@@ -428,7 +428,281 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
-/* Market Notices Dispatch Ledger (notices.html) */
+/* Bulletin Board / Notice Board (notices.html) */
+.bulletin-issue-date {
+  margin-top: 10px !important;
+  font-size: var(--text-sm) !important;
+  color: var(--muted);
+}
+
+.bulletin-issue-date strong {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.bulletin-root {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.bulletin-standby {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 0 0 12px 12px;
+  padding: 28px 30px;
+}
+
+.bulletin-standby-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.bulletin-standby-head h2 {
+  margin: 0;
+  font-size: var(--text-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.bulletin-standby-head span {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.bulletin-standby p {
+  margin: 0;
+  max-width: 64ch;
+  font-size: var(--text-body);
+  color: var(--muted);
+}
+
+.bulletin-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--ink);
+  border-radius: 0 0 12px 12px;
+  padding: 26px 30px;
+}
+
+.bulletin-card.is-pinned {
+  background-color: var(--surface);
+  border-top: 4px solid var(--accent);
+}
+
+.bulletin-tag {
+  margin: 0 0 8px;
+  font-size: var(--text-sm);
+  font-weight: 650;
+  color: var(--accent);
+}
+
+.bulletin-tag.is-ink {
+  color: var(--muted);
+}
+
+.bulletin-card h2 {
+  margin: 0;
+  font-size: var(--text-heading);
+  line-height: 1.38;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.bulletin-meta {
+  margin: 8px 0 18px;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.bulletin-keypoints {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0 0 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.bulletin-keypoints dt {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.bulletin-keypoints dd {
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.bulletin-prose p {
+  margin: 0 0 12px;
+  max-width: 65ch;
+  font-size: var(--text-body);
+  color: var(--ink);
+}
+
+.bulletin-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.bulletin-source {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.bulletin-source summary {
+  cursor: pointer;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.bulletin-source img {
+  display: block;
+  max-width: min(620px, 100%);
+  height: auto;
+  margin-top: 14px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+.bulletin-alert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.bulletin-alert-item h3 {
+  margin: 0 0 6px;
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.bulletin-alert-item p {
+  margin: 0;
+  font-size: var(--text-body);
+  color: var(--muted);
+}
+
+.bulletin-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.bulletin-board.is-single {
+  grid-template-columns: 1fr;
+}
+
+.bulletin-col-side {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.bulletin-region {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--ink);
+  border-radius: 0 0 12px 12px;
+  padding: 0 24px;
+}
+
+.bulletin-region-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.bulletin-region-head h2 {
+  margin: 0;
+  font-size: var(--text-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.bulletin-count {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.bulletin-row {
+  display: grid;
+  grid-template-columns: minmax(136px, 168px) minmax(0, 1fr);
+  gap: 8px 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.bulletin-row:last-child {
+  border-bottom: none;
+}
+
+.bulletin-route {
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.bulletin-carrier {
+  display: inline-block;
+  min-width: 26px;
+  color: var(--accent);
+}
+
+.bulletin-body {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bulletin-body p {
+  margin: 0;
+  font-size: var(--text-body);
+  color: var(--ink);
+}
+
+.bulletin-ask {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.bulletin-ask:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Market Notices Dispatch Ledger (Archive Table) */
 .dispatch-sheet {
   background-color: var(--surface);
   border: 1px solid var(--line);
@@ -1708,7 +1982,10 @@ a.tool-card:hover {
 @media (max-width: 900px) {
   .inquiry-layout,
   .tools-switcher,
-  .contact-meta-strip {
+  .contact-meta-strip,
+  .bulletin-board,
+  .bulletin-alert-grid,
+  .bulletin-keypoints {
     grid-template-columns: 1fr;
   }
 
@@ -1773,6 +2050,9 @@ a.tool-card:hover {
   .dispatch-toolbar,
   .pinned-notice,
   .closing-panel,
+  .bulletin-standby,
+  .bulletin-card,
+  .bulletin-region,
   .preset-bar,
   .calc-form,
   .meter-zone,
@@ -1831,6 +2111,16 @@ a.tool-card:hover {
   .search-field {
     max-width: none;
     width: 100%;
+  }
+
+  .bulletin-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .bulletin-body {
+    flex-direction: column;
+    gap: 6px;
   }
 }
 

@@ -1,82 +1,39 @@
-/* 深圳大运日常市场公告数据源（首页与 notices.html 共用，离线 file:// 与公网均直接生效）
- * 更新方式：把当日最新市场通告粘贴给助手，自动按下方字段结构清洗写入本文件。
+/* 深圳大运日常市场公告数据源（板报通知模式，离线 file:// 与公网均直接生效）
  *
- * 字段约定：
- * updatedAt: 'YYYY-MM-DD'
- * statusNote: 顶部状态说明
- * pinned: null 或 { title, date, scope, summary }
- * items: [
- *   {
- *     id: '唯一标识',
- *     date: 'YYYY-MM-DD',
- *     region: '欧洲' | '美洲' | '中东印巴' | '亚太与拉美' | '口岸通知',
- *     origin: 'SZX',          // 起运口岸 IATA 三字码，用于一键带参跳询价
- *     dest: 'FRA',            // 目的机场 IATA 三字码（多点用斜杠，询价取首站）
- *     routeLabel: 'SZX / CAN → FRA / LHR',
- *     spec: 'Freighter · main-deck / widebody belly',
- *     detail: '当日舱位动态、收泡偏好、CCO 或交仓窗口说明',
- *     state: '待填入实盘' | '正常收货' | '余位偏紧' | '特惠收泡',
- *     isTemplate: true        // 填入真实通告后改为 false
- *   }
- * ]
+ * 使用说明：
+ * 1. 无新公告时保持 pinned: null, alerts: [], sections: []，页面自动显示清爽的空板报状态。
+ * 2. 有新通告时，将微信群或公司通知原文发给助手，即可按以下三类板报区块填入：
+ *
+ *   issueDate: "2026-12-14", // 板报更新日期（留空则不显示日期条）
+ *   pinned: {                // 置顶公司正式通知（如节假日免仓期、前置仓交仓新规）
+ *     label: "置顶通知 · 仓储服务",
+ *     title: "通知标题",
+ *     meta: "深圳市大运国际货运有限公司 · 发文日期：2026-12-14",
+ *     keyPoints: [ { label: "适用时间", value: "..." } ],
+ *     paragraphs: [ "正文第一段", "正文第二段" ],
+ *     image: ""              // 可选：通知盖章原图路径
+ *   },
+ *   alerts: [                // 重要航班/口岸动态通告（如天气装载调整、航司集中调班）
+ *     {
+ *       label: "重要通告",
+ *       title: "通告标题",
+ *       date: "2026-12-14",
+ *       items: [ { heading: "小标题（可选）", text: "具体通知内容" } ]
+ *     }
+ *   ],
+ *   sections: [              // 分航向日常收货板报（左列航司+航线，右列一句话实盘收货通知）
+ *     {
+ *       id: "europe",
+ *       region: "欧洲",
+ *       notices: [
+ *         { carrier: "CA", route: "PEK-VIE", origin: "PEK", dest: "VIE", text: "收货通知正文" }
+ *       ]
+ *     }
+ *   ]
  */
 window.NOTICES_DATA = {
-  updatedAt: "2026-12-14",
-  statusNote: "公告板框架已就绪，待填入今日实盘通告；具体舱位与单票运价以实单确认为准。",
-  pinned: {
-    title: "口岸交仓与前置仓运营通知（版式占位 · 待填入今日实盘通知）",
-    date: "2026-12-14",
-    scope: "SZX / CAN / CTU / HKG",
-    summary: "此处固定展示深圳大运重要口岸通知，如前置仓截货与安检放行安排、节假日免仓期政策、航司集中调班或货站特殊收运要求。发送当日通知原文后即刻替换。"
-  },
-  items: [
-    {
-      id: "tpl-eu-corridor",
-      date: "2026-12-14",
-      region: "欧洲",
-      origin: "SZX",
-      dest: "FRA",
-      routeLabel: "SZX / CAN / HKG → FRA / LHR / AMS / BUD",
-      spec: "Freighter main-deck 与直飞 widebody belly · 支持欧洲内陆 RFS 衔接",
-      detail: "【欧线收货槽位 · 待填入今日通告】用于发布当日欧线主干航司重板与平泡余位、起收批次及卡转覆盖节点。",
-      state: "待填入实盘",
-      isTemplate: true
-    },
-    {
-      id: "tpl-am-corridor",
-      date: "2026-12-14",
-      region: "美洲",
-      origin: "SZX",
-      dest: "ORD",
-      routeLabel: "SZX / CAN / HKG → ORD / LAX / JFK / MEX",
-      spec: "B777F / B747F 北太平洋走廊与宽体腹舱包板",
-      detail: "【美洲收货槽位 · 待填入今日通告】用于发布北美及拉美干线近期可接货型、泡货分泡政策、超重位及二程衔接窗口。",
-      state: "待填入实盘",
-      isTemplate: true
-    },
-    {
-      id: "tpl-me-corridor",
-      date: "2026-12-14",
-      region: "中东印巴",
-      origin: "SZX",
-      dest: "DXB",
-      routeLabel: "SZX / CAN / CTU → DXB / IST / DOH / DEL",
-      spec: "直飞宽体与第六航权超级枢纽中转网络",
-      detail: "【中东印巴与欧非中转槽位 · 待填入今日通告】用于发布中东直飞板位及经 IST / DXB / AUH 二程宽体转运航点动态。",
-      state: "待填入实盘",
-      isTemplate: true
-    },
-    {
-      id: "tpl-apac-corridor",
-      date: "2026-12-14",
-      region: "亚太与拉美",
-      origin: "SZX",
-      dest: "SIN",
-      routeLabel: "SZX / CAN / HKG → SIN / BKK / NRT / AKL",
-      spec: "高密高频直飞 belly 与区域 Freighter 补充",
-      detail: "【亚太及澳新收货槽位 · 待填入今日通告】用于发布东南亚、日韩及澳新高频航班当日赶班 CCO 与特货收运安排。",
-      state: "待填入实盘",
-      isTemplate: true
-    }
-  ]
+  issueDate: "",
+  pinned: null,
+  alerts: [],
+  sections: []
 };
