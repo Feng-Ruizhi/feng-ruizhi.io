@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>深圳大运日常市场公告｜冯瑞智</title>
+  <meta name="description" content="深圳大运国际航空货运日常市场公告板：同步 SZX、CAN、CTU、HKG 口岸交仓安排、欧美及全球主干航线近期舱位动态与收货通知。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=20261214-4">
+  <link rel="canonical" href="https://fengruizhi.cc/notices.html">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="深圳大运日常市场公告｜冯瑞智">
+  <meta property="og:description" content="同步口岸交仓安排、主干航线舱位动态与近期收货偏好，支持一键带航线发起实单询价。">
+  <meta property="og:url" content="https://fengruizhi.cc/notices.html">
+  <meta property="og:type" content="website">
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">冯瑞智</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="notes.html">笔记</a>
+        <a href="routes.html">航线库</a>
+        <a href="calculator.html">学习工具</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a href="inquiry.html" class="nav-inquiry">询价</a>
+        <a href="wechat.html">联系</a>
+        <a href="notices.html" aria-current="page">深圳大运日常市场公告</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <div class="page-head">
+      <h1>深圳大运日常市场公告</h1>
+      <p id="notices-status-line">同步 SZX / CAN / CTU / HKG 口岸交仓通知、主干航线舱位动态、机型调整与近期收货偏好。具体可用舱位及单票运价以实单确认为准。</p>
+    </div>
+
+    <section class="dispatch-sheet" aria-label="市场公告列表">
+      <div class="dispatch-toolbar">
+        <div class="segmented" role="radiogroup" aria-label="按区域筛选公告">
+          <label>
+            <input type="radio" name="notice-region" value="" checked>
+            <span>全部航向</span>
+          </label>
+          <label>
+            <input type="radio" name="notice-region" value="欧洲">
+            <span>欧洲</span>
+          </label>
+          <label>
+            <input type="radio" name="notice-region" value="美洲">
+            <span>美洲</span>
+          </label>
+          <label>
+            <input type="radio" name="notice-region" value="中东印巴">
+            <span>中东印巴</span>
+          </label>
+          <label>
+            <input type="radio" name="notice-region" value="亚太与拉美">
+            <span>亚太与拉美</span>
+          </label>
+        </div>
+
+        <label class="search-field" aria-label="搜索市场公告">
+          <input id="notice-search" type="search" placeholder="搜索三字码、航司或货型（如 FRA）">
+        </label>
+      </div>
+
+      <div id="notices-pinned" class="pinned-notice"></div>
+
+      <div class="dispatch-table-wrap">
+        <table class="dispatch-table">
+          <thead>
+            <tr>
+              <th scope="col">区域与更新日</th>
+              <th scope="col">口岸与航线覆盖</th>
+              <th scope="col">近期舱位与交仓动态</th>
+              <th scope="col" class="dispatch-action-cell">状态与操作</th>
+            </tr>
+          </thead>
+          <tbody id="notices-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="closing-panel">
+      <div>
+        <h2>需要查询未列出的目的港、分泡比例或特种货过门方案？</h2>
+        <p>直接在线提交您的品名与件重尺，或先在航线库核查 8 大航司集团全球时刻与执飞机型。</p>
+      </div>
+      <a class="primary-btn" href="inquiry.html">提交实单询价 →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 冯瑞智 · 深圳大运国际航空货运</span>
+      <div class="footer-links">
+        <a href="index.html">返回首页</a>
+        <a href="inquiry.html">在线询价</a>
+        <a href="routes.html">航线库</a>
+        <a href="wechat.html">微信与公众号</a>
+        <a href="https://www.linkedin.com/in/%E7%91%9E%E6%99%BA-%E5%86%AF-088648386/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="notices-data.js?v=20261214-2" defer></script>
+  <script src="notices.js?v=20261214-2" defer></script>
+</body>
+</html>

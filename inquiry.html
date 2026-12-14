@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>实单询价｜深圳大运 · 冯瑞智</title>
+  <meta name="description" content="深圳大运国际航空货运在线实单询价台：填写起运口岸、目的港三字码、品名货性与件重尺，自动折算 1:167 计费重并直投工作邮箱留档。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=20261214-4">
+  <link rel="canonical" href="https://fengruizhi.cc/inquiry.html">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="实单询价｜深圳大运 · 冯瑞智">
+  <meta property="og:description" content="提交起目的港三字码与件重尺，自动折算 1:167 计费重并直投工作邮箱留档，工作时间快速反馈舱位与方案。">
+  <meta property="og:url" content="https://fengruizhi.cc/inquiry.html">
+  <meta property="og:type" content="website">
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">冯瑞智</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="notes.html">笔记</a>
+        <a href="routes.html">航线库</a>
+        <a href="calculator.html">学习工具</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a href="inquiry.html" class="nav-inquiry" aria-current="page">询价</a>
+        <a href="wechat.html">联系</a>
+        <a href="notices.html">深圳大运日常市场公告</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <div class="page-head">
+      <h1>在线实单询价</h1>
+      <p>填写航线与货物明细后直接在网页提交，询价单将自动附带 1:167 体积重与泡比测算推送至工作邮箱留档，工作时间快速回复舱位与报价。</p>
+    </div>
+
+    <div id="inquiry-receipt" class="receipt-banner" role="status" aria-live="polite" hidden></div>
+
+    <div class="inquiry-layout">
+      <form id="inquiry-form" class="inquiry-sheet" novalidate>
+        <!-- Honeypot anti-spam -->
+        <input type="text" id="inq-honey" name="_honey" tabindex="-1" autocomplete="off" hidden>
+
+        <div class="inquiry-group">
+          <h2>航线与交货计划</h2>
+
+          <div class="field-row-top">
+            <div class="field">
+              <span>起运口岸</span>
+              <div class="segmented" role="radiogroup" aria-label="起运口岸选择">
+                <label>
+                  <input type="radio" name="origin_port" value="SZX" checked>
+                  <span>SZX</span>
+                </label>
+                <label>
+                  <input type="radio" name="origin_port" value="CAN">
+                  <span>CAN</span>
+                </label>
+                <label>
+                  <input type="radio" name="origin_port" value="HKG">
+                  <span>HKG</span>
+                </label>
+                <label>
+                  <input type="radio" name="origin_port" value="CTU">
+                  <span>CTU</span>
+                </label>
+                <label>
+                  <input type="radio" name="origin_port" value="PVG / 其他">
+                  <span>PVG / 其他</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="inquiry-grid-2">
+            <label class="field">
+              <span>目的机场三字码 <span class="field-hint">（必填，如 FRA / ORD / MEX）</span></span>
+              <input id="inq-dest" name="dest_airport" type="text" maxlength="24" placeholder="例如 FRA" required>
+            </label>
+            <label class="field">
+              <span>预计货好 / 交仓日期</span>
+              <input id="inq-ready-date" name="ready_date" type="date">
+            </label>
+          </div>
+        </div>
+
+        <div class="inquiry-group">
+          <h2>货物属性与件重尺</h2>
+
+          <div class="field-row-top">
+            <div class="field">
+              <span>货物性质</span>
+              <div class="segmented" role="radiogroup" aria-label="货物性质选择">
+                <label>
+                  <input type="radio" name="cargo_type" value="普货" checked>
+                  <span>普货</span>
+                </label>
+                <label>
+                  <input type="radio" name="cargo_type" value="带电货物">
+                  <span>带电货物</span>
+                </label>
+                <label>
+                  <input type="radio" name="cargo_type" value="敏感 / 特货">
+                  <span>敏感 / 特货</span>
+                </label>
+                <label>
+                  <input type="radio" name="cargo_type" value="超大超重件">
+                  <span>超大超重件</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="inquiry-grid-2 field-row-top">
+            <label class="field">
+              <span>品名 <span class="field-hint">（必填，中英文均可）</span></span>
+              <input id="inq-commodity" name="commodity" type="text" maxlength="80" placeholder="例如 蓝牙耳机 / 机械配件 / 服装" required>
+            </label>
+            <label class="field">
+              <span>包装方式</span>
+              <select id="inq-packing" name="packing">
+                <option value="纸箱 (CTN)">纸箱 (CTN)</option>
+                <option value="卡板 (PLT)">卡板 (PLT)</option>
+                <option value="木箱 (PLY)">木箱 (PLY)</option>
+                <option value="裸装 / 异形件">裸装 / 异形件</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="inquiry-grid-3">
+            <label class="field">
+              <span>件数 (pcs)</span>
+              <input id="inq-pcs" name="pieces" type="number" min="1" step="1" placeholder="例如 45">
+            </label>
+            <label class="field">
+              <span>总实重 (kg) <span class="field-hint">（必填）</span></span>
+              <input id="inq-gross" name="gross_kg" type="number" min="0.1" step="any" placeholder="例如 680" required>
+            </label>
+            <label class="field">
+              <span>总体积 (CBM) <span class="field-hint">（必填）</span></span>
+              <input id="inq-cbm" name="volume_cbm" type="number" min="0.01" step="any" placeholder="例如 6.2" required>
+            </label>
+          </div>
+
+          <div class="inquiry-grid-2" style="margin-top: 16px;">
+            <label class="field">
+              <span>最大单件尺寸 L×W×H (cm) <span class="field-hint">（超高超宽必填）</span></span>
+              <input id="inq-dims" name="max_dims" type="text" maxlength="60" placeholder="例如 120×100×155">
+            </label>
+            <label class="field">
+              <span>时效或航线偏好</span>
+              <select id="inq-service" name="service_pref">
+                <option value="直飞与高性价比中转皆可">直飞与高性价比中转皆可</option>
+                <option value="仅看直飞航班">仅看直飞航班</option>
+                <option value="急货赶最近航班">急货赶最近航班</option>
+                <option value="重货 / 泡货优选经济方案">重货 / 泡货优选经济方案</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="inq-door-alert" class="door-alert" hidden>
+            检测到单件高度超过 160 cm，常规客机 widebody belly 下货舱限高受限，需核查 Freighter main-deck 舱门。可同步打开 <a class="inline-link" href="uld.html" target="_blank" rel="noopener">ULD 与客/货机舱门看板 ↗</a> 预审。
+          </div>
+        </div>
+
+        <div class="inquiry-group">
+          <h2>联系方式与补充要求</h2>
+
+          <div class="inquiry-grid-3">
+            <label class="field">
+              <span>联系人 / 公司简称 <span class="field-hint">（必填）</span></span>
+              <input id="inq-name" name="contact_name" type="text" maxlength="60" placeholder="您的称呼或公司名" required>
+            </label>
+            <label class="field">
+              <span>微信号或联系电话 <span class="field-hint">（必填）</span></span>
+              <input id="inq-contact" name="contact_wechat_phone" type="text" maxlength="60" placeholder="方便回复报价的微信或电话" required>
+            </label>
+            <label class="field">
+              <span>回执邮箱 <span class="field-hint">（选填）</span></span>
+              <input id="inq-email" name="contact_email" type="email" maxlength="80" placeholder="name@company.com">
+            </label>
+          </div>
+
+          <label class="field" style="margin-top: 16px;">
+            <span>补充说明 <span class="field-hint">（如锂电池 UN 编号与鉴定书、目标分泡、报关提货需求等）</span></span>
+            <textarea id="inq-remark" name="remark" rows="3" maxlength="500" placeholder="选填：补充特殊操作要求或关联市场公告信息"></textarea>
+          </label>
+        </div>
+
+        <div class="inquiry-submit-bar">
+          <p class="inquiry-submit-note">提交后直接推送提醒并留档；仅用于当票航线询价核舱，不对外公开任何货主与同行信息。</p>
+          <button id="inq-submit-btn" class="primary-btn" type="submit">提交在线询价单 →</button>
+        </div>
+      </form>
+
+      <aside class="inquiry-aside" aria-label="实时计费重测算与直联方式">
+        <section class="summary-sheet">
+          <h2>实时计费重与货型预估</h2>
+          <dl class="calc-readout">
+            <div>
+              <dt>询价航段</dt>
+              <dd id="sum-route">SZX → 待填目的港</dd>
+            </div>
+            <div>
+              <dt>总实重</dt>
+              <dd id="sum-gross">待输入</dd>
+            </div>
+            <div>
+              <dt>1:167 体积重</dt>
+              <dd id="sum-vol">待输入</dd>
+            </div>
+            <div>
+              <dt>基准计费重（不分泡）</dt>
+              <dd id="sum-cw" class="is-highlight">待输入</dd>
+            </div>
+            <div>
+              <dt>比重与货型判定</dt>
+              <dd id="sum-density">待输入</dd>
+            </div>
+          </dl>
+          <p class="direct-channel-note">如需提前试算分 1/2 泡、2/3 泡等效单价，可使用 <a class="inline-link" href="calculator.html">五档分泡计算器 →</a></p>
+        </section>
+
+        <section class="summary-sheet">
+          <h2>加急实单微信直联</h2>
+          <p class="direct-channel-note" style="margin-top: 0;">当日赶班急货或包板大货，提交表单后也可同步扫码添加个人微信，发送询价单号加速核舱。</p>
+          <div class="mini-qr-row">
+            <img src="wechat-qr.jpg" alt="冯瑞智个人微信二维码">
+            <p><strong>冯瑞智 · <a class="affil-link" href="lucky-way-profile.pdf" target="_blank" rel="noopener" data-open-profile aria-haspopup="dialog">深圳大运</a></strong>（<a class="inline-link" href="lucky-way-profile.pdf" target="_blank" rel="noopener" data-open-profile aria-haspopup="dialog">企业简介</a>）<br>工作邮箱：bill.feng@lucky-way.com<br>口岸：SZX / CAN / CTU / HKG</p>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <section id="inquiry-archive-section" class="archive-section" aria-labelledby="archive-heading" hidden>
+      <div class="section-bar">
+        <h2 id="archive-heading">本机已提交询价留档</h2>
+        <div>
+          <button id="btn-export-csv" class="text-action" type="button">导出 CSV 表格</button>
+          <button id="btn-clear-archive" class="text-action" type="button">清空本机留档</button>
+        </div>
+      </div>
+      <div class="dispatch-sheet">
+        <div class="dispatch-table-wrap">
+          <table class="dispatch-table">
+            <thead>
+              <tr>
+                <th scope="col">询价单号与时间</th>
+                <th scope="col">航段与货性</th>
+                <th scope="col">件重尺与基准计费重</th>
+                <th scope="col" class="dispatch-action-cell">操作</th>
+              </tr>
+            </thead>
+            <tbody id="inquiry-archive-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 冯瑞智 · 深圳大运国际航空货运</span>
+      <div class="footer-links">
+        <a href="index.html">返回首页</a>
+        <a href="notices.html">日常市场公告</a>
+        <a href="routes.html">航线库</a>
+        <a href="wechat.html">微信与公众号</a>
+        <a href="https://www.linkedin.com/in/%E7%91%9E%E6%99%BA-%E5%86%AF-088648386/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="profile-modal.js?v=20261214-4" defer></script>
+  <script src="inquiry.js?v=20261214-2" defer></script>
+</body>
+</html>
