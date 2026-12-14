@@ -2,6 +2,7 @@
   'use strict';
 
   const notes = Array.isArray(window.NOTES_DATA) ? window.NOTES_DATA : [];
+  const defaultTitle = document.title;
   const el = (tag, text, className) => {
     const node = document.createElement(tag);
     if (text !== undefined) node.textContent = text;
@@ -76,7 +77,10 @@
     const category = getSelectedCategory();
     const filtered = notes.filter(item => {
       const matchCategory = !category || item.category === category;
-      const haystack = [item.title, item.summary, item.category, item.date].join(' ').toLowerCase();
+      const bodyText = Array.isArray(item.blocks)
+        ? item.blocks.map(b => (b && b.text) ? b.text : '').join(' ')
+        : '';
+      const haystack = [item.title, item.summary, item.category, item.date, bodyText].join(' ').toLowerCase();
       const matchQuery = !query || haystack.includes(query);
       return matchCategory && matchQuery;
     });
@@ -100,18 +104,20 @@
     if (!target || !readerView) {
       if (readerView) readerView.hidden = true;
       archiveView.hidden = false;
+      document.title = defaultTitle;
       renderArchive();
       return;
     }
     archiveView.hidden = true;
     readerView.hidden = false;
     readerView.replaceChildren();
+    document.title = `${target.title || '实务笔记'}｜冯瑞智`;
 
     const back = el('a', '← 返回笔记列表', 'reader-back');
     back.href = '#';
     back.addEventListener('click', event => {
       event.preventDefault();
-      history.pushState('', document.title, window.location.pathname + window.location.search);
+      history.pushState('', defaultTitle, window.location.pathname + window.location.search);
       syncRoute();
     });
 
@@ -135,6 +141,7 @@
     });
 
     readerView.append(back, meta, title, body);
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
   function syncRoute() {
@@ -145,6 +152,7 @@
     } else {
       if (readerView) readerView.hidden = true;
       archiveView.hidden = false;
+      document.title = defaultTitle;
       renderArchive();
     }
   }

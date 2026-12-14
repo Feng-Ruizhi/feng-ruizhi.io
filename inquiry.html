@@ -6,11 +6,12 @@
   <title>实单询价｜深圳大运 · 冯瑞智</title>
   <meta name="description" content="深圳大运国际航空货运在线实单询价台：填写起运口岸、目的港三字码、品名货性与件重尺，自动折算 1:167 计费重并直投工作邮箱留档。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261214-8">
+  <link rel="stylesheet" href="style.css?v=20261214-9">
   <link rel="canonical" href="https://fengruizhi.cc/inquiry.html">
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="实单询价｜深圳大运 · 冯瑞智">
   <meta property="og:description" content="提交起目的港三字码与件重尺，自动折算 1:167 计费重并直投工作邮箱留档，工作时间快速反馈舱位与方案。">
+  <meta property="og:image" content="https://fengruizhi.cc/og-cover.png">
   <meta property="og:url" content="https://fengruizhi.cc/inquiry.html">
   <meta property="og:type" content="website">
 </head>
@@ -28,7 +29,7 @@
         <span class="nav-sep" aria-hidden="true"></span>
         <a href="inquiry.html" class="nav-inquiry" aria-current="page">询价</a>
         <a href="wechat.html">联系</a>
-        <a href="notices.html">深圳大运日常市场公告</a>
+        <a href="notices.html">市场公告</a>
       </nav>
     </div>
   </header>
@@ -66,15 +67,30 @@
                   <span>HKG</span>
                 </label>
                 <label>
+                  <input type="radio" name="origin_port" value="PEK">
+                  <span>PEK</span>
+                </label>
+                <label>
+                  <input type="radio" name="origin_port" value="PVG">
+                  <span>PVG</span>
+                </label>
+                <label>
                   <input type="radio" name="origin_port" value="CTU">
                   <span>CTU</span>
                 </label>
                 <label>
-                  <input type="radio" name="origin_port" value="PVG / 其他">
-                  <span>PVG / 其他</span>
+                  <input type="radio" name="origin_port" value="OTHER">
+                  <span>其他口岸</span>
                 </label>
               </div>
             </div>
+          </div>
+
+          <div id="inq-origin-custom-wrap" class="field-row-top" hidden>
+            <label class="field">
+              <span>自定义起运机场三字码 <span class="field-hint">（如 CGO / EHU / XMN / WUX / CKG）</span></span>
+              <input id="inq-origin-custom" name="origin_custom" type="text" maxlength="24" placeholder="请输入实际起运口岸三字码或城市">
+            </label>
           </div>
 
           <div class="inquiry-grid-2">
@@ -163,9 +179,7 @@
             </label>
           </div>
 
-          <div id="inq-door-alert" class="door-alert" hidden>
-            检测到单件高度超过 160 cm，常规客机 widebody belly 下货舱限高受限，需核查 Freighter main-deck 舱门。可同步打开 <a class="inline-link" href="uld.html" target="_blank" rel="noopener">ULD 与客/货机舱门看板 ↗</a> 预审。
-          </div>
+          <div id="inq-door-alert" class="door-alert" hidden></div>
         </div>
 
         <div class="inquiry-group">
@@ -258,15 +272,16 @@
     <div class="footer-inner">
       <span>© 2026 冯瑞智 · 深圳大运国际航空货运</span>
       <div class="footer-links">
-        <a href="index.html">返回首页</a>
-        <a href="notices.html">日常市场公告</a>
+        <a href="index.html">首页</a>
         <a href="routes.html">航线库</a>
+        <a href="notices.html">市场公告</a>
+        <a href="calculator.html">学习工具</a>
         <a href="wechat.html">微信与公众号</a>
         <a href="https://www.linkedin.com/in/%E7%91%9E%E6%99%BA-%E5%86%AF-088648386/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </div>
     </div>
   </footer>
 
-  <script src="inquiry.js?v=20261214-2" defer></script>
+  <script src="inquiry.js?v=20261214-3" defer></script>
 </body>
 </html>

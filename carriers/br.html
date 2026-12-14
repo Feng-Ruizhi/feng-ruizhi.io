@@ -403,6 +403,7 @@ tr:hover td { background: var(--table-hover); }
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="BR 长荣航空货运（695）全球货运航线与时刻表画报｜航线库｜冯瑞智">
   <meta property="og:description" content="长荣航空货运（主单前缀 695）2026-12 W51/W52 与实飞货运网络画报：覆盖 695 主单 9 架自营 B777F 主舱（TPE 出港 55/W）与 57 商站宽窄体客机 belly（TPE 主枢纽第六航权中转 + TSA/KHH 副枢纽隔离，全欧 6 站纯宽体腹舱 35–36/W，不含地面 RFS 卡班）。">
+  <meta property="og:image" content="https://fengruizhi.cc/og-cover.png">
   <meta property="og:url" content="https://fengruizhi.cc/carriers/br.html">
   <meta property="og:type" content="article">
 
@@ -549,6 +550,31 @@ tr:hover td { background: var(--table-hover); }
     font-size: 13px;
   }
   .frz-site-footer-links a:hover { color: #38BDF8; }
+  @media (max-width: 720px) {
+    .frz-site-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 8px 14px;
+      gap: 4px;
+    }
+    .frz-site-nav {
+      width: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 14px !important;
+    }
+    .frz-site-nav::-webkit-scrollbar { display: none; }
+    .frz-carrier-bar-inner { padding: 8px 14px; }
+    .frz-carrier-pills {
+      width: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .frz-carrier-pills::-webkit-scrollbar { display: none; }
+  }
 </style>
 
 </head>
@@ -562,10 +588,10 @@ tr:hover td { background: var(--table-hover); }
       <a href="../notes.html">笔记</a>
       <a href="../routes.html" aria-current="page">航线库</a>
       <a href="../calculator.html">学习工具</a>
-      <span aria-hidden="true" style="width:1px;height:14px;background:#9baec3;"></span>
+      <span aria-hidden="true" style="width:1px;height:14px;background:#9baec3;flex-shrink:0;"></span>
       <a href="../inquiry.html" style="color:#7DD3FC;font-weight:600;">询价</a>
       <a href="../wechat.html">联系</a>
-      <a href="../notices.html">深圳大运日常市场公告</a>
+      <a href="../notices.html">市场公告</a>
     </nav>
   </div>
 </div>
@@ -574,7 +600,7 @@ tr:hover td { background: var(--table-hover); }
     <a class="frz-back-btn" href="../routes.html">← 返回全球航线库总台（跨航司检索）</a>
     <div class="frz-carrier-pills">
       <span class="frz-pill-label">专馆快切：</span>
-      <a class="frz-carrier-pill" href="ca.html">CA · 999</a><a class="frz-carrier-pill" href="mu-ck.html">MU/CK · 781/112</a><a class="frz-carrier-pill" href="cz.html">CZ · 784</a><a class="frz-carrier-pill" href="hu-y8.html">HU/Y8 · 880/871</a><a class="frz-carrier-pill" href="3u.html">3U · 876</a><a class="frz-carrier-pill" href="o3.html">O3 · 921</a><a class="frz-carrier-pill" href="tk.html">TK · 235</a><a class="frz-carrier-pill" href="ek.html">EK · 176</a><a class="frz-carrier-pill" href="qr.html">QR · 157</a><a class="frz-carrier-pill" href="ey.html">EY · 607</a><a class="frz-carrier-pill" href="sq.html">SQ · 618</a><a class="frz-carrier-pill" href="ke.html">KE · 180</a><a class="frz-carrier-pill" href="ci.html">CI · 297</a><a class="frz-carrier-pill" href="d0.html">D0 · 936</a><a class="frz-carrier-pill" href="cv.html">CV · 172</a><a class="frz-carrier-pill is-active" href="br.html">BR · 695</a>
+      <a class="frz-carrier-pill" href="ca.html">CA · 999</a><a class="frz-carrier-pill" href="mu-ck.html">MU/CK · 781/112</a><a class="frz-carrier-pill" href="cz.html">CZ · 784</a><a class="frz-carrier-pill" href="hu-y8.html">HU/Y8 · 880/871</a><a class="frz-carrier-pill" href="3u.html">3U · 876</a><a class="frz-carrier-pill" href="o3.html">O3 · 921</a><a class="frz-carrier-pill" href="tk.html">TK · 235</a><a class="frz-carrier-pill" href="ek.html">EK · 176</a><a class="frz-carrier-pill" href="qr.html">QR · 157</a><a class="frz-carrier-pill" href="ey.html">EY · 607</a><a class="frz-carrier-pill" href="sq.html">SQ · 618</a><a class="frz-carrier-pill" href="ke.html">KE · 180</a><a class="frz-carrier-pill" href="ci.html">CI · 297</a><a class="frz-carrier-pill" href="d0.html">D0 · 936</a><a class="frz-carrier-pill" href="cv.html">CV · 172</a><a class="frz-carrier-pill is-active" href="br.html">BR · 695</a><a class="frz-carrier-pill" href="sv.html">SV · 065</a>
     </div>
   </div>
 </div>
@@ -894,7 +920,7 @@ tr:hover td { background: var(--table-hover); }
           <h3><span class="badge b-info">风控锁 3</span> 35 个探针站与地面 RFS 边界</h3>
           <p><strong>1. W51 TPE 方向未列自营航班的 35 个探针站：</strong>FRA、BRU、LGG、LUX、IST、MEX、NLU、ONT、EWR、BOS、MIA、SJC、HNL、SYD、MEL、AKL、BOM、MAA、BLR、PNH / 已迁 KTI、RGN、BKI、NGO、TOY、OKJ、TAK、WUX、TAO、FOC、WUH、CSX、SHE、NKG、CGO、TFU / 实飞 CTU。仅证 W51 TPE 出发周班表未列，不外推永久停航。</p>
           <p><strong>2. RFS 卡班边界：</strong>空中时刻表不含欧美内陆（如 LAX/ORD/DFW/ATL/JFK 或欧洲六门户延伸）地面保税卡车，须单票核查 Through-AWB、班期与车厢类型。</p>
-          <p><strong>3. 副枢纽网络范围：</strong>除已列明的 TSA / KHH 航线外，RMQ 确认 W51 无 BR 国际航班。</p>
+          <p><strong>3. 副枢纽网络范围：</strong>2026-12-14 已在线补测 TSA / KHH / RMQ 49 组未查候选方向，均返回 0 条额外 BR 航线，RMQ 确认 W51 无 BR 国际航班。</p>
         </div>
       </div>
     </section>
