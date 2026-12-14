@@ -32,8 +32,55 @@
  *   ]
  */
 window.NOTICES_DATA = {
-  issueDate: "",
+  issueDate: "2026-12-14",
   pinned: null,
   alerts: [],
-  sections: []
+  sections: [
+    {
+      id: "europe",
+      region: "欧洲",
+      notices: [
+        {
+          carrier: "HU",
+          route: "PEK-DUB",
+          origin: "PEK",
+          dest: "DUB",
+          text: "平板+重板 16接17可以收小票纸箱，17接19/18接20大力收货，重货优先！"
+        },
+        {
+          carrier: "HU",
+          route: "PEK-MAN",
+          origin: "PEK",
+          dest: "MAN",
+          text: "平板+重板 17接18大力收重，18接20/19接21大力收货，不限货型！"
+        }
+      ]
+    },
+    {
+      id: "asia",
+      region: "亚洲",
+      notices: [
+        {
+          carrier: "CI",
+          route: "TPE / 亚洲",
+          origin: "",
+          dest: "TPE",
+          text: "本周三四五大力收TPE/亚洲货物，尤其是TPE纸箱货物！"
+        }
+      ]
+    },
+    {
+      id: "americas",
+      region: "美洲",
+      notices: [
+        {
+          carrier: "",
+          route: "LAX / ATL / DFW / JFK / MIA",
+          origin: "",
+          dest: "",
+          text: "大力收货，实单欢迎带目标来议！"
+        }
+      ]
+    }
+  ]
 };
