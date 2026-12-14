@@ -63,6 +63,7 @@ table{width:100%;border-collapse:collapse;min-width:940px;font-variant-numeric:t
     flex-wrap: wrap;
   }
   .frz-site-nav a {
+    flex-shrink: 0;
     font-size: 13.5px;
     font-weight: 500;
     color: #94A3B8;
@@ -116,11 +117,14 @@ table{width:100%;border-collapse:collapse;min-width:940px;font-variant-numeric:t
     flex-wrap: wrap;
   }
   .frz-carrier-pills span.frz-pill-label {
+    flex-shrink: 0;
+    white-space: nowrap;
     font-size: 13px;
     color: #94A3B8;
     margin-right: 2px;
   }
   .frz-carrier-pill {
+    flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     padding: 3px 9px;
@@ -220,7 +224,7 @@ table{width:100%;border-collapse:collapse;min-width:940px;font-variant-numeric:t
     <a class="frz-back-btn" href="../routes.html">← 返回全球航线库总台（跨航司检索）</a>
     <div class="frz-carrier-pills">
       <span class="frz-pill-label">专馆快切：</span>
-      <a class="frz-carrier-pill" href="ca.html">CA · 999</a><a class="frz-carrier-pill" href="mu-ck.html">MU/CK · 781/112</a><a class="frz-carrier-pill" href="cz.html">CZ · 784</a><a class="frz-carrier-pill" href="hu-y8.html">HU/Y8 · 880/871</a><a class="frz-carrier-pill" href="3u.html">3U · 876</a><a class="frz-carrier-pill" href="o3.html">O3 · 921</a><a class="frz-carrier-pill" href="tk.html">TK · 235</a><a class="frz-carrier-pill" href="ek.html">EK · 176</a><a class="frz-carrier-pill is-active" href="qr.html">QR · 157</a><a class="frz-carrier-pill" href="ey.html">EY · 607</a><a class="frz-carrier-pill" href="sq.html">SQ · 618</a><a class="frz-carrier-pill" href="ke.html">KE · 180</a><a class="frz-carrier-pill" href="ci.html">CI · 297</a><a class="frz-carrier-pill" href="d0.html">D0 · 936</a><a class="frz-carrier-pill" href="cv.html">CV · 172</a><a class="frz-carrier-pill" href="br.html">BR · 695</a><a class="frz-carrier-pill" href="sv.html">SV · 065</a>
+      <a class="frz-carrier-pill" href="ca.html">CA · 999</a><a class="frz-carrier-pill" href="mu-ck.html">MU/CK · 781/112</a><a class="frz-carrier-pill" href="cz.html">CZ · 784</a><a class="frz-carrier-pill" href="hu-y8.html">HU/Y8 · 880/871</a><a class="frz-carrier-pill" href="3u.html">3U · 876</a><a class="frz-carrier-pill" href="o3.html">O3 · 921</a><a class="frz-carrier-pill" href="tk.html">TK · 235</a><a class="frz-carrier-pill" href="ek.html">EK · 176</a><a class="frz-carrier-pill is-active" href="qr.html">QR · 157</a><a class="frz-carrier-pill" href="ey.html">EY · 607</a><a class="frz-carrier-pill" href="sq.html">SQ · 618</a><a class="frz-carrier-pill" href="ke.html">KE · 180</a><a class="frz-carrier-pill" href="ci.html">CI · 297</a><a class="frz-carrier-pill" href="d0.html">D0 · 936</a><a class="frz-carrier-pill" href="cv.html">CV · 172</a><a class="frz-carrier-pill" href="br.html">BR · 695</a><a class="frz-carrier-pill" href="sv.html">SV · 065</a><a class="frz-carrier-pill" href="cx.html">CX · 160</a><a class="frz-carrier-pill" href="kj.html">KJ · 994</a>
     </div>
   </div>
 </div>
@@ -743,7 +747,7 @@ $('#fleetQ').addEventListener('input',()=>{
 </script>
 <footer class="frz-site-footer">
   <div class="frz-site-footer-inner">
-    <span>免责声明：基于公开时刻表与航班实飞轨迹整理，仅供国际空运航线研究参考；具体舱位、执飞机型及截单时刻以航司当日确认为准。 © 2026 冯瑞智</span>
+    <span>免责声明：基于公开时刻表与航班实飞轨迹整理，仅供国际空运航线研究参考；示意数字以航司确认为准，具体舱位、执飞机型及截单时刻以航司当日确认为准。 © 2026 冯瑞智</span>
     <div class="frz-site-footer-links">
       <a href="../routes.html">全球航线库总台</a>
       <a href="../uld.html">ULD 舱门速查</a>

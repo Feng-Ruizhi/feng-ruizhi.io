@@ -193,7 +193,7 @@
     '布达佩斯': 'BUD', '华沙': 'WAW', '布拉格': 'PRG', '奥斯陆': 'OSL', '哥本哈根': 'CPH', '斯德哥尔摩': 'ARN', '赫尔辛基': 'HEL',
     '里斯本': 'LIS', '波尔图': 'OPO', '雅典': 'ATH', '布加勒斯特': 'OTP', '索非亚': 'SOF', '贝尔格莱德': 'BEG', '莫斯科': 'SVO',
     '芝加哥': 'ORD', '洛杉矶': 'LAX', '纽约': 'JFK', '纽瓦克': 'EWR', '旧金山': 'SFO', '西雅图': 'SEA', '达拉斯': 'DFW', '休斯敦': 'IAH', '休斯顿': 'IAH',
-    '亚特兰大': 'ATL', '迈阿密': 'MIA', '波士顿': 'BOS', '华盛顿': 'IAD', '底特律': 'DTW', '明尼阿波利斯': 'MSP', '丹佛': 'DEN', '菲尼克斯': 'PHX', '凤凰城': 'PHX',
+    '亚特兰大': 'ATL', '迈阿密': 'MIA', '波士顿': 'BOS', '波特兰': 'PDX', '华盛顿': 'IAD', '底特律': 'DTW', '明尼阿波利斯': 'MSP', '丹佛': 'DEN', '菲尼克斯': 'PHX', '凤凰城': 'PHX',
     '辛辛那提': 'CVG', '路易斯维尔': 'SDF', '孟菲斯': 'MEM', '安克雷奇': 'ANC', '夏威夷': 'HNL', '檀香山': 'HNL', '拉斯维加斯': 'LAS', '奥兰多': 'MCO', '费城': 'PHL', '夏洛特': 'CLT',
     '多伦多': 'YYZ', '温哥华': 'YVR', '蒙特利尔': 'YUL', '卡尔加里': 'YYC', '埃德蒙顿': 'YEG',
     '墨西哥城': 'MEX', '瓜达拉哈拉': 'GDL', '蒙特雷': 'MTY', '圣保罗': 'GRU', '坎皮纳斯': 'VCP', '里约热内卢': 'GIG', '里约': 'GIG',
@@ -205,7 +205,7 @@
     '台北': 'TPE', '桃园': 'TPE', '高雄': 'KHH', '松山': 'TSA', '香港': 'HKG', '澳门': 'MFM',
     '曼谷': 'BKK', '清迈': 'CNX', '普吉': 'HKT', '吉隆坡': 'KUL', '槟城': 'PEN', '雅加达': 'CGK', '巴厘岛': 'DPS', '泗水': 'SUB',
     '马尼拉': 'MNL', '克拉克': 'CRK', '宿务': 'CEB', '胡志明': 'SGN', '胡志明市': 'SGN', '西贡': 'SGN', '河内': 'HAN', '岘港': 'DAD', '金边': 'KTI', '万象': 'VTE', '仰光': 'RGN', '斯里巴加湾': 'BWN',
-    '孟买': 'BOM', '新德里': 'DEL', '德里': 'DEL', '金奈': 'MAA', '班加罗尔': 'BLR', '海得拉巴': 'HYD', '加尔各答': 'CCU', '艾哈迈达巴德': 'AMD', '科钦': 'COK',
+    '孟买': 'BOM', '新孟买': 'NMI', '新德里': 'DEL', '德里': 'DEL', '金奈': 'MAA', '班加罗尔': 'BLR', '海得拉巴': 'HYD', '加尔各答': 'CCU', '艾哈迈达巴德': 'AMD', '科钦': 'COK',
     '达卡': 'DAC', '科伦坡': 'CMB', '卡拉奇': 'KHI', '拉合尔': 'LHE', '伊斯兰堡': 'ISB', '加德满都': 'KTM',
     '阿拉木图': 'ALA', '塔什干': 'TAS', '阿斯塔纳': 'NQZ', '巴库': 'GYD', '第比利斯': 'TBS', '比什凯克': 'FRU',
     '悉尼': 'SYD', '墨尔本': 'MEL', '布里斯班': 'BNE', '珀斯': 'PER', '阿德莱德': 'ADL', '奥克兰': 'AKL', '基督城': 'CHC'
@@ -348,7 +348,8 @@
 
   function evaluateHubConnection(feeds, spoke, forcedOrigin) {
     const validFeeds = feeds.filter(function (f) {
-      if ((spoke.carrier === 'D0' || spoke.carrier === 'CV' || spoke.carrier === 'BR' || spoke.carrier === 'SV') && f.dest !== spoke.hub) return false;
+      if (f.origin === spoke.hub) return false;
+      if ((spoke.carrier === 'D0' || spoke.carrier === 'CV' || spoke.carrier === 'BR' || spoke.carrier === 'SV' || spoke.carrier === 'CX' || spoke.carrier === 'KJ') && f.dest !== spoke.hub) return false;
       if (forcedOrigin && f.origin !== forcedOrigin) return false;
       return originMatchesFilter(f.origin);
     });
@@ -369,6 +370,7 @@
     }
 
     const hasFeedFWide = fitFeeds.some(function (f) { return f.gauge === 'F_WIDE'; });
+    const hasFeedFNarrow = fitFeeds.some(function (f) { return f.gauge === 'F_NARROW'; });
     const hasFeedNose = fitFeeds.some(function (f) { return f.nose; });
     const hasFeedWB = fitFeeds.some(function (f) { return f.gauge === 'F_WIDE' || f.gauge === 'WB'; });
 
@@ -398,6 +400,12 @@
       e2eLevel = 'WIDE_ULD';
       e2eLabel = '全段宽体大板（PMC/PAG 下舱）';
       e2eClass = 'badge-info';
+    } else if (hasFeedFNarrow && (spoke.gauge === 'F_WIDE' || spoke.gauge === 'F_NARROW')) {
+      e2eLevel = 'F_NARROW';
+      e2eLabel = spoke.gauge === 'F_WIDE'
+        ? '头程窄体货机主舱 → 二程宽体主舱（受头程 B737F/A321F 主舱轮廓约束）'
+        : '全段窄体货机主舱（受 B737F/A321F 主舱轮廓约束）';
+      e2eClass = 'badge-caution';
     }
 
     let crossHubTransfer = false;
@@ -919,6 +927,10 @@
         transferWarn = '<div class="transfer-tag">TPE 主枢纽空侧同场中转（9 架 B777F 主舱 + 宽体腹舱；注意 SHA→TSA 与 PVG/HKG/MFM→KHH 落副枢纽，跨场转 TPE 须另核岛内保税卡转）</div>';
       } else if (hg.carrier === 'SV') {
         transferWarn = '<div class="transfer-tag">严分沙特三城枢纽同场衔接（RUH 主飞 B777F · JED 执飞 ASL A330-300P2F 赴 NBO/AMS · DMM 承接华南/华北 789 腹舱，跨城转运须另核保税陆桥与拆板规则）</div>';
+      } else if (hg.carrier === 'CX') {
+        transferWarn = '<div class="transfer-tag">HKG 超级母港空侧同场中转（20 架鼻门 B747F 主舱 + 142 架宽体腹舱；注意 CSX/HAK/TAO/WNZ/XIY 头程为纯 A321neo 窄体，华民 AHK A330F 无鼻门）</div>';
+      } else if (hg.carrier === 'KJ') {
+        transferWarn = '<div class="transfer-tag">ICN 母港纯货机同场中转（6 原厂鼻门 B747-400F 与 3 侧门 BDSF 混排，超长件必锁尾号；YNT/TAO/CTU 头程为 B737-800SF 窄体主舱；另配欧美 92 条 RFS）</div>';
       }
 
       const daysBlocks = hg.tracks.map(function (tr) {
@@ -1261,7 +1273,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SIN', 'ICN', 'TPE', 'KTI', 'LEJ', 'EMA', 'FRA', 'AMS', 'LGG', 'LHR', 'STN', 'NBO', 'ORD', 'DFW', 'LAX', 'JFK', 'NLU', 'GDL', 'NMI', 'GRU', 'EZE', 'SYD', 'WSI'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SIN', 'ICN', 'TPE', 'KTI', 'LEJ', 'EMA', 'FRA', 'VIE', 'ALA', 'AMS', 'LGG', 'LHR', 'STN', 'NBO', 'ORD', 'DFW', 'LAX', 'PDX', 'JFK', 'MIA', 'NLU', 'GDL', 'NMI', 'GRU', 'EZE', 'SYD', 'WSI'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;
