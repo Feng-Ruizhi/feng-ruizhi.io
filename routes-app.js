@@ -350,6 +350,19 @@
     const validFeeds = feeds.filter(function (f) {
       if (f.origin === spoke.hub) return false;
       if ((spoke.carrier === 'D0' || spoke.carrier === 'CV' || spoke.carrier === 'BR' || spoke.carrier === 'SV' || spoke.carrier === 'CX' || spoke.carrier === 'KJ') && f.dest !== spoke.hub) return false;
+      if (spoke.carrier === 'NH_KZ') {
+        if (f.dest === 'KIX') return false;
+        const sAwb = String(spoke.awb || '');
+        const sHas205 = sAwb.indexOf('205') !== -1;
+        const sHas933 = sAwb.indexOf('933') !== -1;
+        if (sHas933 && !sHas205) {
+          if (f.awb !== '933' || f.dest !== 'NRT') return false;
+        } else if (sHas205 && !sHas933) {
+          if (f.awb !== '205') return false;
+        } else {
+          if (f.awb === '933' && f.dest !== 'NRT') return false;
+        }
+      }
       if (forcedOrigin && f.origin !== forcedOrigin) return false;
       return originMatchesFilter(f.origin);
     });
@@ -409,7 +422,7 @@
     }
 
     let crossHubTransfer = false;
-    if (spoke.carrier === 'EK') {
+    if (spoke.carrier === 'EK' || spoke.carrier === 'NH_KZ') {
       const sameHubFeed = fitFeeds.some(function (f) { return f.dest === spoke.hub; });
       const diffHubFeed = fitFeeds.some(function (f) { return f.dest !== spoke.hub; });
       if (!sameHubFeed && diffHubFeed) crossHubTransfer = true;
@@ -574,6 +587,14 @@
       const hg = hubGroupMap[hKey];
       if (hg.hubs.indexOf(conn.hub) === -1) hg.hubs.push(conn.hub);
       hg.tracks.push(conn);
+      if (hg.carrier === 'NH_KZ') {
+        if (!hg.awbTokens) hg.awbTokens = new Set();
+        String(conn.awb || '').split('/').forEach(function (tk) {
+          const t = tk.trim();
+          if (t) hg.awbTokens.add(t);
+        });
+        hg.awb = ['205', '933'].filter(function (x) { return hg.awbTokens.has(x); }).join(' / ') || conn.awb;
+      }
 
       const sfq = conn.freqAct > 0 ? conn.freqAct : conn.freqPlan;
       hg.totalSpokeFreq += sfq;
@@ -884,6 +905,7 @@
         const verifyPill = tr.freqAct > 0
           ? '<span class="verify-pill is-atd">实飞</span>'
           : '<span class="verify-pill is-plan">月表</span>';
+        const awbTxt = hg.carrier === 'NH_KZ' ? (' · 主单 ' + esc(tr.awb)) : '';
         const viaTxt = tr.via && tr.via.length ? (' · 经停 ' + esc(tr.via.join('/'))) : '';
         return '<div class="spoke-track-box' + (tr.spokeService === 'F' ? ' is-f-track' : '') + '">' +
           '<div class="spoke-track-top">' +
@@ -891,7 +913,7 @@
             ' ' + svcBadgeHtml(tr.spokeService, tr.spokeNose) +
             ' <strong class="freq-main">' + freqVal + '/W</strong> ' + verifyPill +
           '</div>' +
-          '<div class="spoke-track-ac">' + esc((tr.spokeAc || []).join(' / ')) + viaTxt + '</div>' +
+          '<div class="spoke-track-ac">' + esc((tr.spokeAc || []).join(' / ')) + awbTxt + viaTxt + '</div>' +
         '</div>';
       }).join('');
 
@@ -931,6 +953,16 @@
         transferWarn = '<div class="transfer-tag">HKG 超级母港空侧同场中转（20 架鼻门 B747F 主舱 + 142 架宽体腹舱；注意 CSX/HAK/TAO/WNZ/XIY 头程为纯 A321neo 窄体，华民 AHK A330F 无鼻门）</div>';
       } else if (hg.carrier === 'KJ') {
         transferWarn = '<div class="transfer-tag">ICN 母港纯货机同场中转（6 原厂鼻门 B747-400F 与 3 侧门 BDSF 混排，超长件必锁尾号；YNT/TAO/CTU 头程为 B737-800SF 窄体主舱；另配欧美 92 条 RFS）</div>';
+      } else if (hg.carrier === 'NH_KZ') {
+        if (best.crossHub === true) {
+          transferWarn = '<div class="transfer-tag is-truck">HND ↔ NRT 双场保税 RFS 卡转（车程 2h，跨场全流程需预留 8–14h+ 跨夜且禁第 1/2/6/7 类 DG' + (hg.hubs.length > 1 ? '；HND 宽体轨可同场直转' : '') + '）</div>';
+        } else if (hg.hubs.length > 1) {
+          transferWarn = '<div class="transfer-tag">NRT 主舱同场直转 · HND 宽体同场直转（若由 HND 客腹转 NRT 主舱须 8–14h+ 跨夜保税 RFS 且禁第 1/2/6/7 类 DG；亚洲区内 KZ/5Y 仅签纯 933 主单）</div>';
+        } else if (hg.hubs[0] === 'HND') {
+          transferWarn = '<div class="transfer-tag">HND 单枢纽宽体空侧同场直转（0 货机，全段限高 ~160cm，免跨场陆运）</div>';
+        } else {
+          transferWarn = '<div class="transfer-tag">NRT 货机母港空侧同场直转（欧美干线 205/933 双向互挂，亚洲区内 KZ/5Y 仅签纯 933 主单；留意 HKG KZ202 晚点风险）</div>';
+        }
       }
 
       const daysBlocks = hg.tracks.map(function (tr) {
@@ -943,12 +975,13 @@
         if (tr.note && notes.indexOf(tr.note) === -1) notes.push(tr.note);
       });
 
+      const dispCarrier = hg.carrier.replace(/_/g, '/');
       return '<tr>' +
         '<td>' +
           '<div class="carrier-cell">' +
             '<span class="carrier-dot" style="background:' + esc(cMeta.color) + '"></span>' +
             '<div>' +
-              '<div class="carrier-code">' + esc(hg.carrier) + ' <span class="awb-num">' + esc(hg.awb) + '</span></div>' +
+              '<div class="carrier-code">' + esc(dispCarrier) + ' <span class="awb-num">' + esc(hg.awb) + '</span></div>' +
               '<div class="carrier-name">经 <code>' + esc(hg.hubs.join(' / ')) + '</code> 中转</div>' +
             '</div>' +
           '</div>' +
@@ -967,7 +1000,7 @@
         '<td>' +
           (notes.length ? '<div class="note-text">' + esc(notes[0]) + '</div>' : '') +
           '<div class="action-links">' +
-            '<a class="is-ask-link" href="' + esc(buildRouteInquiryHref(state.originPort !== 'ALL' ? state.originPort : (hg.feeds[0] ? hg.feeds[0].port : ''), hg.dest, hg.carrier + ' (' + hg.awb + ')', '经 ' + hg.hubs.join('/') + ' 中转至 ' + hg.dest + '（' + best.e2eLabel + '）')) + '">询价 →</a>' +
+            '<a class="is-ask-link" href="' + esc(buildRouteInquiryHref(state.originPort !== 'ALL' ? state.originPort : (hg.feeds[0] ? hg.feeds[0].port : ''), hg.dest, dispCarrier + ' (' + hg.awb + ')', '经 ' + hg.hubs.join('/') + ' 中转至 ' + hg.dest + '（' + best.e2eLabel + '）')) + '">询价 →</a>' +
             '<a href="' + esc(cMeta.page) + '">航司专馆 ↗</a>' +
             '<a href="uld.html">核舱门</a>' +
           '</div>' +
@@ -1273,7 +1306,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SIN', 'ICN', 'TPE', 'KTI', 'LEJ', 'EMA', 'FRA', 'VIE', 'ALA', 'AMS', 'LGG', 'LHR', 'STN', 'NBO', 'ORD', 'DFW', 'LAX', 'PDX', 'JFK', 'MIA', 'NLU', 'GDL', 'NMI', 'GRU', 'EZE', 'SYD', 'WSI'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SIN', 'ICN', 'NRT', 'HND', 'TPE', 'KTI', 'LEJ', 'EMA', 'FRA', 'VIE', 'ALA', 'AMS', 'LGG', 'LHR', 'STN', 'NBO', 'ORD', 'DFW', 'LAX', 'PDX', 'JFK', 'MIA', 'NLU', 'GDL', 'NMI', 'GRU', 'EZE', 'SYD', 'WSI'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;
