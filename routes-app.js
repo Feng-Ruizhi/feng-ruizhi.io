@@ -349,7 +349,7 @@
   function evaluateHubConnection(feeds, spoke, forcedOrigin) {
     const validFeeds = feeds.filter(function (f) {
       if (f.origin === spoke.hub) return false;
-      if ((spoke.carrier === 'D0' || spoke.carrier === 'CV' || spoke.carrier === 'BR' || spoke.carrier === 'SV' || spoke.carrier === 'CX' || spoke.carrier === 'KJ') && f.dest !== spoke.hub) return false;
+      if ((spoke.carrier === 'D0' || spoke.carrier === 'CV' || spoke.carrier === 'BR' || spoke.carrier === 'SV' || spoke.carrier === 'CX' || spoke.carrier === 'KJ' || spoke.carrier === '5Y') && f.dest !== spoke.hub) return false;
       if (spoke.carrier === 'NH_KZ') {
         if (f.dest === 'KIX') return false;
         const sAwb = String(spoke.awb || '');
@@ -953,6 +953,8 @@
         transferWarn = '<div class="transfer-tag">HKG 超级母港空侧同场中转（20 架鼻门 B747F 主舱 + 142 架宽体腹舱；注意 CSX/HAK/TAO/WNZ/XIY 头程为纯 A321neo 窄体，华民 AHK A330F 无鼻门）</div>';
       } else if (hg.carrier === 'KJ') {
         transferWarn = '<div class="transfer-tag">ICN 母港纯货机同场中转（6 原厂鼻门 B747-400F 与 3 侧门 BDSF 混排，超长件必锁尾号；YNT/TAO/CTU 头程为 B737-800SF 窄体主舱；另配欧美 92 条 RFS）</div>';
+      } else if (hg.carrier === '5Y') {
+        transferWarn = '<div class="transfer-tag">MIA 官方南美定期表母港中转（须单核 MIA 联运换机与 369 主单条款，严禁默认自 HKG 等口岸起全程同机直达南美；大中华跨太头程多涉包机/CMI，出货前必核当班控舱方）</div>';
       } else if (hg.carrier === 'NH_KZ') {
         if (best.crossHub === true) {
           transferWarn = '<div class="transfer-tag is-truck">HND ↔ NRT 双场保税 RFS 卡转（车程 2h，跨场全流程需预留 8–14h+ 跨夜且禁第 1/2/6/7 类 DG' + (hg.hubs.length > 1 ? '；HND 宽体轨可同场直转' : '') + '）</div>';
@@ -1306,7 +1308,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SIN', 'ICN', 'NRT', 'HND', 'TPE', 'KTI', 'LEJ', 'EMA', 'FRA', 'VIE', 'ALA', 'AMS', 'LGG', 'LHR', 'STN', 'NBO', 'ORD', 'DFW', 'LAX', 'PDX', 'JFK', 'MIA', 'NLU', 'GDL', 'NMI', 'GRU', 'EZE', 'SYD', 'WSI'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SIN', 'ICN', 'NRT', 'HND', 'TPE', 'KTI', 'LEJ', 'EMA', 'FRA', 'VIE', 'ALA', 'GYD', 'AMS', 'LGG', 'ZAZ', 'LHR', 'STN', 'NBO', 'ORD', 'DFW', 'LAX', 'PDX', 'JFK', 'MIA', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'SCL', 'EZE', 'SYD', 'WSI'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;
