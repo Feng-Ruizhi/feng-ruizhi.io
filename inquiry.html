@@ -6,7 +6,7 @@
   <title>实单询价｜深圳大运 · 冯瑞智</title>
   <meta name="description" content="深圳大运国际航空货运在线实单询价台：支持多规装箱单一键解析、带电/特货与叠放属性细化、1:167 计费重与舱门预审，支持在线直投或免填隐私一键复制标准询盘发微信。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261215-2">
+  <link rel="stylesheet" href="style.css?v=20261215-3">
   <link rel="canonical" href="https://fengruizhi.cc/inquiry.html">
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="实单询价｜深圳大运 · 冯瑞智">
@@ -48,7 +48,10 @@
         <input type="text" id="inq-honey" name="_honey" tabindex="-1" autocomplete="off" hidden>
 
         <div class="inquiry-group">
-          <h2>航线与交货计划</h2>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+            <h2 style="margin:0;">航线与交货计划</h2>
+            <button type="button" class="text-action js-inq-reset-form" title="清空当前航段与货物明细草稿，重新填写">清空重填</button>
+          </div>
 
           <div class="field-row-top">
             <div class="field">
@@ -295,6 +298,7 @@
         <div class="inquiry-submit-bar">
           <p class="inquiry-submit-note">草稿自动暂存防刷新丢失；可在线直投留档，或免填联系方式直接复制标准托书文本去微信粘贴。</p>
           <div class="inquiry-submit-actions">
+            <button type="button" class="text-action js-inq-reset-form" style="margin-right:4px;">清空重填</button>
             <button id="inq-copy-wechat-btn" class="secondary-btn" type="button">免填联系方式 · 一键复制标准询盘发微信</button>
             <button id="inq-submit-btn" class="primary-btn" type="submit">提交在线询价单 →</button>
           </div>
@@ -326,7 +330,7 @@
               <dd id="sum-density">待输入</dd>
             </div>
           </dl>
-          <p class="direct-channel-note">如需提前试算分 1/2 泡、2/3 泡等效单价，可使用 <a class="inline-link" id="aside-calc-link" href="calculator.html" target="_blank" rel="noopener">五档分泡计算器 ↗</a></p>
+          <p class="direct-channel-note">如需提前试算各档分泡总价、阶梯靠级或双渠道比价，可使用 <a class="inline-link" id="aside-calc-link" href="calculator.html" target="_blank" rel="noopener">分泡与靠级比价计算器 ↗</a></p>
         </section>
 
         <section class="summary-sheet" aria-labelledby="direct-contact-heading">

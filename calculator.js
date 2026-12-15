@@ -1,13 +1,15 @@
 (function (root) {
   'use strict';
 
-  // Strictly monotonic by bubble charge ratio (20% -> 30% -> 33.33% -> 40% -> 50% -> 100% baseline)
+  // Strictly monotonic by bubble charge ratio (20% -> 30% -> 33.33% -> 40% -> 50% -> 60% -> 70% -> 100% baseline)
   const methods = [
     ['分8成', 0.2],
     ['分7成', 0.3],
     ['分2/3 VOL', 1 / 3],
     ['分6成', 0.4],
     ['分1/2 VOL', 0.5],
+    ['分4成', 0.6],
+    ['分3成', 0.7],
     ['不分泡基准', 1]
   ];
 
@@ -55,11 +57,15 @@
     }
     let basisKey = 'volume';
     let volStandard = '167';
+    let customRatio = null;
     if (typeof addonBasisOrOpts === 'string') {
       basisKey = normalizeAddonBasis(addonBasisOrOpts);
     } else if (addonBasisOrOpts && typeof addonBasisOrOpts === 'object') {
       basisKey = normalizeAddonBasis(addonBasisOrOpts.addonBasis);
       volStandard = normalizeVolStandard(addonBasisOrOpts.volStandard);
+      if (Number.isFinite(addonBasisOrOpts.customRatio) && addonBasisOrOpts.customRatio >= 0 && addonBasisOrOpts.customRatio <= 1) {
+        customRatio = addonBasisOrOpts.customRatio;
+      }
     }
 
     const divisorPerCbm = volStandard === '6000' ? (1000 / 6) : 167;
@@ -70,8 +76,12 @@
     const baselineAddonWeight = basisKey === 'gross' ? gross : fullWeight;
     const baselineCost = rate * fullWeight + addon * baselineAddonWeight;
 
-    const rows = methods.map(([name, ratio]) => {
-      const isBaseline = ratio === 1;
+    const methodList = customRatio === null
+      ? methods.map(([name, ratio]) => ({ name, ratio, isCustom: false }))
+      : [{ name: '自定义分泡', ratio: customRatio, isCustom: true }, ...methods.map(([name, ratio]) => ({ name, ratio, isCustom: false }))];
+
+    const rows = methodList.map(({ name, ratio, isCustom }) => {
+      const isBaseline = !isCustom && ratio === 1;
       const rawShared = bubble ? gross + (volume - gross) * ratio : gross;
       const weight = volStandard === '6000' ? roundHalfKg(rawShared) : rawShared;
       const addonWeight = basisKey === 'shared'
@@ -87,6 +97,7 @@
         name,
         ratio,
         isBaseline,
+        isCustom,
         weight,
         addonWeight,
         converted,
@@ -145,38 +156,62 @@
     return calculate(normalized[0], normalized[1], normalized[2], normalized[3], addonBasisOrOpts);
   }
 
-  // Parse multi-line WeChat / Excel packing list strings like "60*40*50 25ctns", "800x600x750mm*10件"
+  function unitTokenToCmScale(unitToken, fallbackScale) {
+    if (!unitToken) return fallbackScale;
+    const u = String(unitToken).trim().toLowerCase();
+    if (u === 'mm' || u === '毫米') return 0.1;
+    if (u === 'cm' || u === '厘米' || u === '公分') return 1;
+    if (u === 'm' || u === '米') return 100;
+    if (u === '"' || u === 'in' || u === 'inch' || u === 'inches' || u === '英寸') return 2.54;
+    return fallbackScale;
+  }
+
+  function detectLineUnitScale(lineText, defaultScale) {
+    const sanitized = String(lineText || '').replace(/cbm|m[3³2²]/gi, ' ');
+    const m = sanitized.match(/(毫米|厘米|公分|英寸|mm|cm|inches|inch|\bin\b|米|(?:^|[^a-zA-Z])m(?![a-zA-Z0-9³²]))/i);
+    if (!m) {
+      if (/\d\s*"/.test(sanitized)) return 2.54;
+      return defaultScale;
+    }
+    const token = m[1].replace(/^[^a-zA-Z\u4e00-\u9fa5"]+/, '');
+    return unitTokenToCmScale(token, defaultScale);
+  }
+
+  // Parse multi-line WeChat / Excel packing list strings like "60*40*50 25ctns", "120cm*100cm*145cm*2托", "20箱 60*40*50cm"
   function parsePackingListText(rawText, defaultUnit) {
-    const defUnit = defaultUnit === 'mm' || defaultUnit === 'inch' ? defaultUnit : 'cm';
-    const lines = String(rawText || '').split(/[\r\n;；]+/).map(s => s.trim()).filter(Boolean);
+    const defScale = defaultUnit === 'mm' ? 0.1 : (defaultUnit === 'inch' ? 2.54 : 1);
+    const cleaned = String(rawText || '').replace(/(\d),(?=\d{3}(?:\D|$))/g, '$1');
+    const lines = cleaned.split(/[\r\n;；]+/).map(s => s.trim()).filter(Boolean);
     const parsedRows = [];
+    const lineRe = /(\d+(?:\.\d+)?)\s*(毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m(?![a-zA-Z0-9³²]))?\s*[xX×*＊\/]\s*(\d+(?:\.\d+)?)\s*(毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m(?![a-zA-Z0-9³²]))?\s*[xX×*＊\/]\s*(\d+(?:\.\d+)?)\s*(毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m(?![a-zA-Z0-9³²]))?(?:\s*(?:[xX×*＊\/／,，]|共|-|\s)\s*(\d+)\s*(?:ctns?|cartons?|pcs?|plts?|pallets?|pkgs?|boxes?|箱|件|托|板|卡板)?)?/i;
 
     lines.forEach(line => {
-      // Match L * W * H [optional unit] [optional * or space Pcs]
-      const m = line.match(/(\d+(?:\.\d+)?)\s*[*xX×]\s*(\d+(?:\.\d+)?)\s*[*xX×]\s*(\d+(?:\.\d+)?)\s*(mm|毫米|cm|厘米|inch|in|英寸|"|m|米)?(?:\s*(?:[*xX×/／,，]|\s)\s*(\d+)\s*(?:件|箱|托|卡板|ctns?|ctn|pcs?|pallets?|plts?|boxes?)?)?/i);
+      const m = line.match(lineRe);
       if (!m) return;
       const rawL = Number(m[1]);
-      const rawW = Number(m[2]);
-      const rawH = Number(m[3]);
+      const rawW = Number(m[3]);
+      const rawH = Number(m[5]);
       if (![rawL, rawW, rawH].every(n => Number.isFinite(n) && n > 0)) return;
 
-      const uTok = (m[4] || '').toLowerCase();
-      let unitFactorToCm = defUnit === 'mm' ? 0.1 : (defUnit === 'inch' ? 2.54 : 1);
-      if (uTok === 'mm' || uTok === '毫米') unitFactorToCm = 0.1;
-      else if (uTok === 'cm' || uTok === '厘米') unitFactorToCm = 1;
-      else if (uTok === 'm' || uTok === '米') unitFactorToCm = 100;
-      else if (uTok === 'inch' || uTok === 'in' || uTok === '英寸' || uTok === '"') unitFactorToCm = 2.54;
+      const explicitUnit = m[6] || m[4] || m[2] || '';
+      const sharedScale = explicitUnit
+        ? unitTokenToCmScale(explicitUnit, defScale)
+        : detectLineUnitScale(line, defScale);
+      const scL = m[2] ? unitTokenToCmScale(m[2], sharedScale) : sharedScale;
+      const scW = m[4] ? unitTokenToCmScale(m[4], sharedScale) : sharedScale;
+      const scH = m[6] ? unitTokenToCmScale(m[6], sharedScale) : sharedScale;
 
-      let pcs = m[5] ? Math.max(1, Math.round(Number(m[5]))) : 1;
-      if (!m[5]) {
-        const tailPcs = line.slice(m.index + m[0].length).match(/(\d+)\s*(?:件|箱|托|卡板|ctns?|pcs?|pallets?|plts?|boxes?)/i);
-        if (tailPcs) pcs = Math.max(1, Math.round(Number(tailPcs[1])));
+      let pcs = m[7] ? Math.max(1, Math.round(Number(m[7]))) : 0;
+      if (!pcs) {
+        const rest = line.slice(0, m.index) + ' ' + line.slice(m.index + m[0].length);
+        const qMatch = rest.match(/(\d+)\s*(?:ctns?|cartons?|pcs?|plts?|pallets?|pkgs?|boxes?|箱|件|托|板|卡板)/i);
+        pcs = qMatch ? Math.max(1, Math.round(Number(qMatch[1]))) : 1;
       }
 
       parsedRows.push({
-        L: +(rawL * unitFactorToCm).toFixed(1),
-        W: +(rawW * unitFactorToCm).toFixed(1),
-        H: +(rawH * unitFactorToCm).toFixed(1),
+        L: +(rawL * scL).toFixed(1),
+        W: +(rawW * scW).toFixed(1),
+        H: +(rawH * scH).toFixed(1),
         pcs
       });
     });
@@ -194,8 +229,65 @@
 
     if (!activeTiers.length) return null;
 
-    // Natural tier: highest minKg <= cw, or fallback to lowest available tier
-    let naturalTier = activeTiers[0];
+    // Case 1: cw is below the lowest entered tier threshold (e.g. cw=32kg when N(<45kg) is blank and +45kg is the lowest filled tier)
+    const firstTier = activeTiers[0];
+    if (cw < firstTier.minKg) {
+      const thresholdRawCost = firstTier.minKg * firstTier.rate;
+      const thresholdCost = Math.max(minCharge, thresholdRawCost);
+      const minTriggered = minCharge > 0 && thresholdRawCost < minCharge;
+
+      let bestOption = {
+        type: 'threshold',
+        tier: firstTier,
+        billedCw: firstTier.minKg,
+        rate: firstTier.rate,
+        cost: thresholdCost,
+        minTriggered
+      };
+
+      const higherCandidates = [];
+      for (const nextT of activeTiers) {
+        if (nextT.minKg > firstTier.minKg) {
+          const breakPointKg = nextT.rate < firstTier.rate
+            ? (nextT.minKg * nextT.rate) / firstTier.rate
+            : nextT.minKg;
+          const bumpCost = Math.max(minCharge, nextT.minKg * nextT.rate);
+          higherCandidates.push({
+            tier: nextT,
+            billedCw: nextT.minKg,
+            rate: nextT.rate,
+            cost: bumpCost,
+            breakPointKg
+          });
+          if (bumpCost + 1e-6 < bestOption.cost) {
+            bestOption = {
+              type: 'bump',
+              tier: nextT,
+              billedCw: nextT.minKg,
+              rate: nextT.rate,
+              cost: bumpCost,
+              breakPointKg,
+              saved: thresholdCost - bumpCost
+            };
+          }
+        }
+      }
+
+      return {
+        inputCw: cw,
+        underMinBracket: true,
+        minCharge,
+        naturalTier: firstTier,
+        naturalCost: thresholdCost,
+        minTriggered,
+        bestOption,
+        nextCandidate: higherCandidates[0] || null,
+        higherCandidates
+      };
+    }
+
+    // Case 2: cw >= lowest available tier threshold
+    let naturalTier = firstTier;
     for (const t of activeTiers) {
       if (cw >= t.minKg) naturalTier = t;
     }
@@ -243,6 +335,7 @@
 
     return {
       inputCw: cw,
+      underMinBracket: false,
       minCharge,
       naturalTier,
       naturalCost,
@@ -596,6 +689,7 @@
       result.rows.forEach(r => {
         const tr = document.createElement('tr');
         if (r.isBaseline) tr.className = 'is-baseline-row';
+        else if (r.isCustom) tr.className = 'is-custom-row';
         const saveText = r.isBaseline
           ? '基准对照'
           : (r.savedCost > 0.004 ? `省 ${fmtMoney(r.savedCost)}` : '0.00');
@@ -659,6 +753,14 @@
     updateCrossPageLinks();
   }
 
+  function getOptionalCustomRatio() {
+    const raw = String($('custom-bubble-pct')?.value ?? '').trim();
+    if (raw === '') return null;
+    const pct = Number(raw);
+    if (!Number.isFinite(pct) || pct < 0 || pct > 100) return null;
+    return pct / 100;
+  }
+
   function tryLiveCalculate(showValidationError) {
     const gStr = String($('gross').value || '').trim();
     const cStr = String($('cbm').value || '').trim();
@@ -668,6 +770,12 @@
     if (!gStr || !cStr || !rStr) {
       if (showValidationError) {
         resetResults('请填齐大于 0 的实重、体积与参与分泡单价。', true);
+      } else if (gStr && cStr && Number(gStr) > 0 && Number(cStr) > 0) {
+        const std = getSelectedVolStandard();
+        const div = std === '6000' ? (1000 / 6) : 167;
+        const vol = std === '6000' ? roundHalfKg(Number(cStr) * div) : Number(cStr) * div;
+        const stdTag = std === '6000' ? '÷6000 主单口径' : '1:167 市场口径';
+        resetResults(`已带入实重 ${fmt(Number(gStr))} kg / 体积 ${Number(cStr)} CBM（${stdTag}体积重 ${fmt(vol)} kg），输入上方「参与分泡单价」即刻生成各档总运费。`, false);
       } else {
         resetResults('填写货物实重、体积与单价即可实时显示分泡总价、靠级与配泡结果。', false);
       }
@@ -677,7 +785,8 @@
     try {
       const parsed = parseInputs([gStr, cStr, rStr, aStr === '' ? '0' : aStr], {
         addonBasis: getSelectedAddonBasis(),
-        volStandard: getSelectedVolStandard()
+        volStandard: getSelectedVolStandard(),
+        customRatio: getOptionalCustomRatio()
       });
       renderCalculation(parsed);
     } catch (error) {
@@ -734,8 +843,16 @@
 
     if (res.bestOption.type === 'bump') {
       verdictEl.className = 'verdict-banner is-win';
-      verdictEl.innerHTML = `<strong>触发自动靠级优惠（立省 ${fmtMoney(res.bestOption.saved)}）：</strong>当前计费重 <strong>${fmt(res.inputCw)} kg</strong> 已越过 <strong>${res.bestOption.tier.label}</strong> 靠级临界点（<strong>${fmt(res.bestOption.breakPointKg)} kg</strong>）——按本档 ${res.naturalTier.label} 实算需 ${fmt(res.inputCw)} × ${fmt(res.naturalTier.rate)} = ${fmtMoney(res.naturalCost)}；<strong>靠 ${res.bestOption.billedCw} kg 等级按 ${fmt(res.bestOption.rate)}/kg 计收仅需 ${fmtMoney(res.bestOption.cost)}</strong>！`;
-      latestTierCopyText = `【阶梯运价靠级测算】当前计费重 ${fmt(res.inputCw)} kg（超靠级临界点 ${fmt(res.bestOption.breakPointKg)} kg）：按 ${res.naturalTier.label} 实算为 ${fmtMoney(res.naturalCost)}，靠 ${res.bestOption.tier.label}（${res.bestOption.billedCw} kg × ${fmt(res.bestOption.rate)}/kg）计收仅 ${fmtMoney(res.bestOption.cost)}，立省 ${fmtMoney(res.bestOption.saved)}。`;
+      const baseDesc = res.underMinBracket
+        ? `按 ${res.naturalTier.label} 门槛（${res.naturalTier.minKg} kg × ${fmt(res.naturalTier.rate)}）需 ${fmtMoney(res.naturalCost)}`
+        : `按本档 ${res.naturalTier.label} 实算需 ${fmt(res.inputCw)} × ${fmt(res.naturalTier.rate)} = ${fmtMoney(res.naturalCost)}`;
+      verdictEl.innerHTML = `<strong>触发自动靠级优惠（立省 ${fmtMoney(res.bestOption.saved)}）：</strong>当前计费重 <strong>${fmt(res.inputCw)} kg</strong> 已越过 <strong>${res.bestOption.tier.label}</strong> 靠级临界点（<strong>${fmt(res.bestOption.breakPointKg)} kg</strong>）——${baseDesc}；<strong>靠 ${res.bestOption.billedCw} kg 等级按 ${fmt(res.bestOption.rate)}/kg 计收仅需 ${fmtMoney(res.bestOption.cost)}</strong>！`;
+      latestTierCopyText = `【阶梯运价靠级测算】当前计费重 ${fmt(res.inputCw)} kg（超靠级临界点 ${fmt(res.bestOption.breakPointKg)} kg）：原档计收为 ${fmtMoney(res.naturalCost)}，靠 ${res.bestOption.tier.label}（${res.bestOption.billedCw} kg × ${fmt(res.bestOption.rate)}/kg）计收仅 ${fmtMoney(res.bestOption.cost)}，立省 ${fmtMoney(res.bestOption.saved)}。`;
+    } else if (res.bestOption.type === 'threshold') {
+      verdictEl.className = 'verdict-banner is-info';
+      const minTag = res.minTriggered ? `（触发最低收费 M = ${fmtMoney(res.minCharge)}）` : '';
+      verdictEl.innerHTML = `<strong>未填 N (&lt;45kg) 散货单价，按最低已填档 ${res.naturalTier.label} 门槛起算：</strong>当前计费重 <strong>${fmt(res.inputCw)} kg</strong> 低于 ${res.naturalTier.minKg} kg 门槛，按 <strong>${res.bestOption.billedCw} kg × ${fmt(res.bestOption.rate)}/kg = ${fmtMoney(res.bestOption.cost)}</strong>${minTag} 计收（如有 N 档散货单价可补填上方 N 栏比选）。`;
+      latestTierCopyText = `【阶梯运价靠级测算】当前计费重 ${fmt(res.inputCw)} kg（低于 ${res.naturalTier.label} 门槛且未设散货 N 价），按 ${res.bestOption.billedCw} kg × ${fmt(res.bestOption.rate)}/kg 门槛计收，主运费 ${fmtMoney(res.bestOption.cost)}${minTag}。`;
     } else {
       verdictEl.className = 'verdict-banner is-info';
       const minTag = res.minTriggered ? `（触发最低收费 M = ${fmtMoney(res.minCharge)}）` : '';
@@ -837,6 +954,7 @@
   $('calc-reset-btn')?.addEventListener('click', () => {
     ['gross', 'cbm', 'rate'].forEach(id => { $(id).value = ''; });
     $('addon').value = '0';
+    if ($('custom-bubble-pct')) $('custom-bubble-pct').value = '';
     const manualRadio = document.querySelector('input[name="preset"][value="custom"]');
     if (manualRadio) manualRadio.checked = true;
     resetResults('已清空参数，请重新填写货物实重、体积与单价。', false);
@@ -969,6 +1087,55 @@
     const updateEnd = () => nav.classList.toggle('is-scrolled-end', nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 6);
     nav.addEventListener('scroll', updateEnd, { passive: true });
     updateEnd();
+  })();
+
+  (function applyInitialUrlParams() {
+    const rawSearch = (window.location.search || '').replace(/^\?/, '');
+    const rawHash = (window.location.hash || '').replace(/^#/, '');
+    const merged = [rawSearch, rawHash].filter(Boolean).join('&');
+    if (!merged) return;
+    let params;
+    try {
+      params = new URLSearchParams(merged);
+    } catch {
+      return;
+    }
+
+    const grossP = (params.get('gross') || '').trim();
+    const cbmP = (params.get('cbm') || '').trim();
+    const rateP = (params.get('rate') || '').trim();
+    const addonP = (params.get('addon') || '').trim();
+    const stdP = (params.get('std') || '').trim();
+    const customPctP = (params.get('custom_pct') || '').trim();
+    const dimsP = (params.get('dims') || '').trim();
+
+    if (stdP === '6000' || stdP === '167') {
+      const r = document.querySelector(`input[name="vol-standard"][value="${stdP}"]`);
+      if (r) r.checked = true;
+    }
+    if (customPctP && $('custom-bubble-pct') && Number.isFinite(Number(customPctP))) {
+      $('custom-bubble-pct').value = customPctP;
+    }
+    if (dimsP) {
+      const rows = parsePackingListText(dimsP, 'cm');
+      if (rows.length) {
+        packRowsCm = rows;
+        if ($('pack-paste-input')) $('pack-paste-input').value = dimsP.replace(/;\s*/g, '\n');
+        renderPackRows();
+        syncPackingSummary(!cbmP);
+      }
+    }
+    if (grossP && Number(grossP) > 0) $('gross').value = grossP;
+    if (cbmP && Number(cbmP) > 0) $('cbm').value = cbmP;
+    if (rateP && Number(rateP) > 0) $('rate').value = rateP;
+    if (addonP && Number(addonP) >= 0) $('addon').value = addonP;
+
+    if (grossP || cbmP || rateP || dimsP) {
+      tryLiveCalculate(false);
+      if ((grossP || cbmP) && !rateP && $('rate')) {
+        $('rate').focus();
+      }
+    }
   })();
 
   updateCrossPageLinks();

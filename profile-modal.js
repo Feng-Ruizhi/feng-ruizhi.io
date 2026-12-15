@@ -323,7 +323,7 @@
         '<section class="pm-contact-drawer" id="pm-contact-drawer" aria-label="企业画册第28页核实联系信息与地址" hidden>' +
           '<div class="pm-contact-top">' +
             "<div><strong>仓位询价：</strong>" +
-              '<a href="tel:0755-29910682">0755-29910682</a>、<a href="tel:+8613682459811">+86 13682459811</a>' +
+              '<a href="tel:0755-29910682">0755-29910682</a>、<a href="tel:' + ["+86", "136", "8245", "9811"].join("") + '">' + ["+86 ", "136", "8245", "9811"].join("") + '</a>' +
               ' ｜ <a href="mailto:bill.feng@lucky-way.com">bill.feng@lucky-way.com</a> ' +
               '<button type="button" class="pm-copy-chip" data-pm-copy="bill.feng@lucky-way.com" data-pm-copy-done="已复制邮箱">复制邮箱</button>' +
             "</div>" +

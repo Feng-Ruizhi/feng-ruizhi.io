@@ -6,7 +6,7 @@
   <title>学习工具｜冯瑞智 · 深圳大运</title>
   <meta name="description" content="冯瑞智的国际空运学习与业务工具箱：包含空运分泡计费重与总运费计算器（支持多规箱单秒贴、1:167与÷6000切换、阶梯靠级Break-point、双渠道总价PK与重货配泡测算）、常规 ULD 板型 3D 与客/货机舱门限重看板、全球航司运力检索引擎。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261215-2">
+  <link rel="stylesheet" href="style.css?v=20261215-3">
   <link rel="canonical" href="https://fengruizhi.cc/calculator.html">
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="学习工具｜冯瑞智 · 深圳大运">
@@ -205,6 +205,25 @@
     .results-table tr.is-baseline-row td.save-val {
       color: var(--muted);
       font-weight: 500;
+    }
+    .results-table tr.is-custom-row {
+      background-color: var(--surface-tint);
+    }
+    .custom-ratio-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--text-sm);
+    }
+    .custom-ratio-inline input {
+      width: 96px;
+      padding: 6px 9px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: var(--text-sm);
+      color: var(--ink);
+      background-color: var(--surface);
     }
     .row-copy-btn {
       padding: 4px 10px;
@@ -501,7 +520,18 @@
         </div>
         <div class="tool-card-foot">
           <span>进入全球航线库 →</span>
-          <span>多航司 × 全球航点</span>
+          <span>23 航司 × 448 站</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="winds.html">
+        <div>
+          <h2>中国出港四季高空风向与 MTOW 载量看板</h2>
+          <p>动态可视化五大洲际货运走廊西风急流季节规律、地面季风与万米高空风剖面对比，以及欧线冬季顶风增油挤占商业 Payload 算账模拟器。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入风向与载量看板 →</span>
+          <span>四季风场 × 载损模拟</span>
         </div>
       </a>
     </nav>
@@ -627,6 +657,15 @@
             </div>
           </div>
 
+          <div class="addon-basis-bar">
+            <span class="addon-basis-label">自定义收泡比例<span class="addon-basis-sub">（选填，主表已含收泡 20%～70% 及全泡共 8 档；谈妥特殊比例如收泡 45% / 65% 可直接填入）</span></span>
+            <label class="custom-ratio-inline">
+              <span>收泡</span>
+              <input id="custom-bubble-pct" type="number" min="0" max="100" step="any" placeholder="如 45 或 65">
+              <span>%</span>
+            </label>
+          </div>
+
           <div class="form-actions">
             <span class="field-hint">提示：修改任意数值实时自动重算；每行右侧支持「仅复制该单档对客报价」（隐藏其余底价档位）。</span>
             <div style="display:flex;gap:10px;align-items:center;">
@@ -720,7 +759,10 @@
               参与靠级比选的计费重基数：
               <select id="tier-cw-source">
                 <option value="full">按上方 100% 不分泡计费重</option>
+                <option value="0.7">按上方「分 3 成（收泡 70%）」计费重</option>
+                <option value="0.6">按上方「分 4 成（收泡 60%）」计费重</option>
                 <option value="0.5">按上方「分 1/2 VOL」计费重</option>
+                <option value="0.4">按上方「分 6 成」计费重</option>
                 <option value="0.3333" selected>按上方「分 2/3 VOL」计费重</option>
                 <option value="0.3">按上方「分 7 成」计费重</option>
                 <option value="0.2">按上方「分 8 成」计费重</option>
@@ -775,6 +817,8 @@
                     <option value="0.3333333333333333" selected>分 2/3 VOL（收泡 33.3%）</option>
                     <option value="0.4">分 6 成（收泡 40%）</option>
                     <option value="0.5">分 1/2 VOL（收泡 50%）</option>
+                    <option value="0.6">分 4 成（收泡 60%）</option>
+                    <option value="0.7">分 3 成（收泡 70%）</option>
                     <option value="1">不分泡（100% 体积重）</option>
                   </select>
                 </label>
@@ -798,6 +842,8 @@
                   <span>分泡政策</span>
                   <select id="ab-b-ratio">
                     <option value="1" selected>不分泡（100% 体积重）</option>
+                    <option value="0.7">分 3 成（收泡 70%）</option>
+                    <option value="0.6">分 4 成（收泡 60%）</option>
                     <option value="0.5">分 1/2 VOL（收泡 50%）</option>
                     <option value="0.4">分 6 成（收泡 40%）</option>
                     <option value="0.3333333333333333">分 2/3 VOL（收泡 33.3%）</option>
@@ -847,6 +893,6 @@
     </div>
   </footer>
 
-  <script src="calculator.js?v=20261215-2" defer></script>
+  <script src="calculator.js?v=20261215-3" defer></script>
 </body>
 </html>

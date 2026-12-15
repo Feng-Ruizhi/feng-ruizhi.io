@@ -7,7 +7,7 @@
   <meta name="description" content="冯瑞智，深圳大运国际航空货运（2004年成立，6000吨+/月自营货量，3000m²+自有前置仓，WCA/天虎全球代理网络），关注全球航线连接与空运实务。">
   <meta name="google-site-verification" content="57x6zQO3ju52dWBPM4M5QUCH7kzMkn6P5f5mj-TvhgM">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261215-2">
+  <link rel="stylesheet" href="style.css?v=20261215-3">
   <link rel="canonical" href="https://fengruizhi.cc/">
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="冯瑞智｜深圳大运 · 国际航空货运">
@@ -63,11 +63,12 @@
 
         <div class="home-cta-bar">
           <form id="home-route-form" class="home-search-form" action="routes.html" role="search">
-            <input id="home-route-q" type="search" maxlength="36" placeholder="输入目的港三字码或起讫对（如 FRA / SZX-ORD）查直飞与中转" aria-label="输入目的港三字码或起讫对查询航线">
+            <input id="home-route-q" type="search" maxlength="36" placeholder="输入三字码、城市简称或航司（如 FRA / 深圳-法兰 / LH / 020）" aria-label="输入目的港三字码、城市或航司查询航线">
             <button type="submit" class="secondary-btn">查航线运力 →</button>
           </form>
           <a class="primary-btn" href="inquiry.html?from=home">立即实单询价 →</a>
         </div>
+        <a id="home-bulletin-ticker" class="home-bulletin-ticker" href="notices.html" hidden></a>
       </div>
 
       <div class="home-arc" aria-hidden="true">
@@ -102,7 +103,7 @@
         </a>
         <a class="home-quick-card" href="notices.html">
           <strong>市场公告 →</strong>
-          <span>深圳大运近期收货与口岸通告</span>
+          <span id="home-notices-sub">深圳大运近期收货与口岸通告</span>
         </a>
         <a class="home-quick-card" href="inquiry.html?from=home">
           <strong>在线实单询价 →</strong>
@@ -110,7 +111,7 @@
         </a>
         <a class="home-quick-card" href="calculator.html">
           <strong>学习与实务工具 →</strong>
-          <span>分泡计算器与 ULD 舱门看板</span>
+          <span>分泡靠级计算器、ULD 舱门与风向载损</span>
         </a>
       </nav>
     </section>
@@ -130,7 +131,8 @@
     </div>
   </footer>
 
-  <script src="profile-modal.js?v=20261215-2" defer></script>
+  <script src="notices-data.js?v=20261215-3" defer></script>
+  <script src="profile-modal.js?v=20261215-3" defer></script>
   <script>
     (function () {
       var routeForm = document.getElementById("home-route-form");
@@ -141,6 +143,70 @@
           var q = routeInput.value.trim();
           window.location.href = q ? ("routes.html#q=" + encodeURIComponent(q)) : "routes.html";
         });
+      }
+
+      function hydrateHomeBulletin() {
+        var data = window.NOTICES_DATA;
+        if (!data || typeof data !== "object") return;
+        var ticker = document.getElementById("home-bulletin-ticker");
+        var cardSub = document.getElementById("home-notices-sub");
+        if (!ticker && !cardSub) return;
+
+        var d = new Date();
+        var todayIso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+        function isFresh(vu) {
+          var v = String(vu || "").trim();
+          return !/^\d{4}-\d{2}-\d{2}$/.test(v) || v >= todayIso;
+        }
+
+        var items = [];
+        if (data.pinned && data.pinned.title && isFresh(data.pinned.validUntil)) {
+          items.push(String(data.pinned.title).trim());
+        }
+        if (Array.isArray(data.alerts)) {
+          data.alerts.forEach(function (al) {
+            if (al && al.title && isFresh(al.validUntil)) items.push(String(al.title).trim());
+          });
+        }
+        var activeNoticeCount = 0;
+        if (Array.isArray(data.sections)) {
+          data.sections.forEach(function (sec) {
+            if (!sec || !Array.isArray(sec.notices)) return;
+            sec.notices.forEach(function (n) {
+              if (!n || !isFresh(n.validUntil)) return;
+              activeNoticeCount++;
+              var tag = [n.carrier, n.route].filter(Boolean).join(" ").trim();
+              if (tag && items.indexOf(tag) === -1) items.push(tag);
+            });
+          });
+        }
+
+        if (!items.length) return;
+        var shortDate = data.issueDate ? String(data.issueDate).slice(5) : "";
+        var summaryText = items.slice(0, 4).join(" · ") + (items.length > 4 ? (" 等 " + items.length + " 项") : "");
+
+        if (ticker) {
+          ticker.hidden = false;
+          ticker.textContent = "";
+          var badge = document.createElement("span");
+          badge.className = "home-bulletin-tag";
+          badge.textContent = shortDate ? ("市场公告 · " + shortDate + " 在收") : "市场公告 · 当期在收";
+          var body = document.createElement("span");
+          body.textContent = summaryText;
+          var arrow = document.createElement("span");
+          arrow.className = "home-bulletin-arrow";
+          arrow.textContent = "查看收货板报 →";
+          ticker.append(badge, body, arrow);
+        }
+        if (cardSub) {
+          cardSub.textContent = (shortDate ? (shortDate + " 更新：") : "当期在收：") + items.slice(0, 3).join(" / ") + (activeNoticeCount > 3 ? " 等" : "");
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", hydrateHomeBulletin);
+      } else {
+        hydrateHomeBulletin();
       }
 
       var path = document.getElementById("home-flight-path");

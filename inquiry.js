@@ -844,10 +844,44 @@
 
     if (doorAlert) {
       if (alertParts.length > 0) {
+        var isNonStack = getStackableSummary().indexOf("不可") !== -1;
+        var stackFlag = isNonStack ? 0 : 1;
+        var uldRowsArr = [];
+        if (rowAgg.validRows.length > 0) {
+          var rowPerKg = (gross > 0 && rowAgg.totalPcs > 0) ? Math.max(1, Math.round(gross / rowAgg.totalPcs)) : 500;
+          rowAgg.validRows.forEach(function (vr) {
+            uldRowsArr.push(Math.round(vr.lCm) + "x" + Math.round(vr.wCm) + "x" + Math.round(vr.hCm) + "x" + rowPerKg + "x" + vr.qty + "x" + stackFlag);
+          });
+        } else {
+          var parsedSingle = parsePackingListText(dimsInput && dimsInput.value);
+          if (parsedSingle.length > 0) {
+            var totSinglePcs = parsedSingle.reduce(function (acc, it) { return acc + (it.qty || 1); }, 0);
+            var effTotPcs = pcs > 0 && parsedSingle.length === 1 && parsedSingle[0].qty === 1 ? pcs : totSinglePcs;
+            var perKg = (gross > 0 && effTotPcs > 0) ? Math.max(1, Math.round(gross / effTotPcs)) : 500;
+            parsedSingle.forEach(function (it, idx) {
+              var sc = unitToCmScale(it.unit);
+              var q = (idx === 0 && parsedSingle.length === 1 && it.qty === 1 && pcs > 1) ? pcs : (it.qty || 1);
+              uldRowsArr.push(Math.round(it.l * sc) + "x" + Math.round(it.w * sc) + "x" + Math.round(it.h * sc) + "x" + perKg + "x" + q + "x" + stackFlag);
+            });
+          } else if (effHeight > 0 || effEdge > 0) {
+            var estL = Math.round(effEdge || 120);
+            var estH = Math.round(effHeight || 165);
+            var estQ = effPcs > 0 ? effPcs : 1;
+            var estKg = (gross > 0 && estQ > 0) ? Math.max(1, Math.round(gross / estQ)) : 500;
+            uldRowsArr.push(estL + "x100x" + estH + "x" + estKg + "x" + estQ + "x" + stackFlag);
+          }
+        }
+        var uldParams = new URLSearchParams();
+        uldParams.set("wb", "1");
+        if (uldRowsArr.length > 0) {
+          uldParams.set("rows", uldRowsArr.join(";"));
+        }
+        var uldHref = "uld.html#" + uldParams.toString();
+
         doorAlert.hidden = false;
         doorAlert.innerHTML =
           alertParts.join("<br>") +
-          ' <a class="inline-link" href="uld.html" target="_blank" rel="noopener">打开 ULD 与客/货机舱门看板预审 ↗</a>';
+          ' <a class="inline-link" id="inq-door-uld-link" href="' + esc(uldHref) + '" target="_blank" rel="noopener">打开 ULD 与客/货机舱门看板带参预审 ↗</a>';
       } else {
         doorAlert.hidden = true;
         doorAlert.innerHTML = "";
@@ -859,6 +893,7 @@
       var cp = new URLSearchParams();
       if (gross > 0) cp.set("gross", String(gross));
       if (cbm > 0) cp.set("cbm", String(cbm));
+      if (rowAgg.detailText) cp.set("dims", rowAgg.detailText);
       var cqs = cp.toString();
       asideCalcLink.href = cqs ? ("calculator.html?" + cqs) : "calculator.html";
     }
@@ -1160,12 +1195,20 @@
     });
   }
 
-  function resetCargoFields() {
+  function resetCargoFields(alsoResetOrigin) {
+    var fullReset = alsoResetOrigin === true;
+    if (fullReset) {
+      setRadioValue("origin_port", "SZX");
+      if (originCustomInput) originCustomInput.value = "";
+      syncOriginCustomVisibility();
+    }
     if (destInput) destInput.value = "";
     if (carrierInput) carrierInput.value = "";
     setCheckedList("cargo_type_multi", ["普货"]);
     setCheckedList("battery_subtag", []);
     setCheckedList("special_subtag", []);
+    if (packingSelect) packingSelect.value = "纸箱 (CTN)";
+    setRadioValue("stackable_pref", "可叠放 (Stackable)");
     forceShowStackable = false;
     if (commodityInput) commodityInput.value = "";
     if (pcsInput) pcsInput.value = "";
@@ -1175,16 +1218,31 @@
     if (dimRowsList) dimRowsList.innerHTML = "";
     if (pasteTextarea) pasteTextarea.value = "";
     if (remarkInput) remarkInput.value = "";
+    if (receiptBox) receiptBox.hidden = true;
     lastAutoFilledCbm = null;
     lastAutoFilledPcs = null;
     lastAutoFilledDims = null;
     clearCargoDraft();
+    if (fullReset) {
+      saveDraft();
+      try {
+        if (window.location.search) {
+          history.replaceState(null, "", window.location.pathname + window.location.hash);
+        }
+      } catch (e) {}
+    }
     computeMetrics();
     if (destInput) {
       destInput.scrollIntoView({ behavior: "smooth", block: "center" });
       destInput.focus();
     }
   }
+
+  document.querySelectorAll(".js-inq-reset-form").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      resetCargoFields(true);
+    });
+  });
 
   async function pushOnlineInquiry(record) {
     if (window.location.protocol === "file:") {

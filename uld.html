@@ -15237,29 +15237,35 @@ function applyUrlHashToWorkbench() {
   let params;
   try { params = new URLSearchParams(raw); } catch { return false; }
   let touchedWb = params.get('wb') === '1';
+  let touchedAny = touchedWb;
 
   const unitParam = params.get('unit');
   if (unitParam === 'cm' || unitParam === 'inch') {
     state.unit = unitParam;
     document.querySelectorAll('[data-unit]').forEach(b => b.classList.toggle('active', b.dataset.unit === unitParam));
+    touchedAny = true;
   }
   const baseParam = params.get('base');
   if (['flat', 'skid', 'feet'].includes(baseParam)) {
     state.baseContactType = baseParam;
     document.querySelectorAll('[data-basetype]').forEach(b => b.classList.toggle('active', b.dataset.basetype === baseParam));
+    touchedAny = true;
   }
   const modeParam = params.get('mode');
   if (modeParam === 'aircraft' || modeParam === 'pallet') {
     state.topMode = modeParam;
+    touchedAny = true;
   }
   const acParam = params.get('ac');
   if (acParam && AIRCRAFT_DB.some(a => a.id === acParam)) {
     state.selectedAcId = acParam;
     state.topMode = 'aircraft';
+    touchedAny = true;
   }
   const palParam = params.get('pal');
   if (palParam && PALLETS.some(p => p.id === palParam)) {
     state.selectedId = palParam;
+    touchedAny = true;
   }
 
   const rowsParam = params.get('rows');
@@ -15281,9 +15287,10 @@ function applyUrlHashToWorkbench() {
     if (parsed.length) {
       state.cargoRows = parsed;
       touchedWb = true;
+      touchedAny = true;
     }
   }
-  return touchedWb;
+  return { touchedWb, touchedAny };
 }
 
 function renderCargoRowsInputs() {
@@ -15941,18 +15948,24 @@ function syncTopNavScroll() {
   updateMask();
 }
 
-const hadInitialWbHash = applyUrlHashToWorkbench();
+const initialUldHashRes = applyUrlHashToWorkbench() || {};
 renderAll();
 renderContainers();
 syncTopNavScroll();
-if (hadInitialWbHash) {
+if (initialUldHashRes.touchedWb) {
   setTimeout(() => {
     document.getElementById('auditWorkbenchSection')?.scrollIntoView({ behavior: 'smooth' });
   }, 60);
 }
 window.addEventListener('hashchange', () => {
   suppressHashSync = true;
-  if (applyUrlHashToWorkbench()) renderAll();
+  const hRes = applyUrlHashToWorkbench();
+  if (hRes && hRes.touchedAny) {
+    renderAll();
+    if (hRes.touchedWb) {
+      document.getElementById('auditWorkbenchSection')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
   suppressHashSync = false;
 });
 </script>
