@@ -422,7 +422,7 @@
     }
 
     let crossHubTransfer = false;
-    if (spoke.carrier === 'EK' || spoke.carrier === 'NH_KZ') {
+    if (spoke.carrier === 'EK' || spoke.carrier === 'NH_KZ' || spoke.carrier === 'LH') {
       const sameHubFeed = fitFeeds.some(function (f) { return f.dest === spoke.hub; });
       const diffHubFeed = fitFeeds.some(function (f) { return f.dest !== spoke.hub; });
       if (!sameHubFeed && diffHubFeed) crossHubTransfer = true;
@@ -965,6 +965,16 @@
         } else {
           transferWarn = '<div class="transfer-tag">NRT 货机母港空侧同场直转（欧美干线 205/933 双向互挂，亚洲区内 KZ/5Y 仅签纯 933 主单；留意 HKG KZ202 晚点风险）</div>';
         }
+      } else if (hg.carrier === 'LH') {
+        if (best.crossHub === true) {
+          transferWarn = '<div class="transfer-tag is-truck">FRA ↔ MUC 双母港保税 RFS 陆桥接驳（两场相距约 300km，跨场转运需预留 12–18h+ 中转时窗；MUC 为 0 货机纯客腹母港，限高 ~160cm）</div>';
+        } else if (hg.hubs.length > 1) {
+          transferWarn = '<div class="transfer-tag">FRA 货机+客腹同场直转 · MUC 纯宽体客腹同场直转（注意 LH 旗下 B747-8i / B747-400 100% 为纯客机腹舱无鼻门、限高 ~160cm；跨 FRA↔MUC 接驳须走保税 RFS）</div>';
+        } else if (hg.hubs[0] === 'MUC') {
+          transferWarn = '<div class="transfer-tag">MUC 纯宽体客腹副母港同场直转（0 货机，全段限高 ~160cm；PEK/PVG 头程客班同场免陆运，HKG/CTU/SZX 头程须经 FRA 保税 RFS 接驳）</div>';
+        } else {
+          transferWarn = '<div class="transfer-tag">FRA 欧洲主母港空侧同场直转（12 架 B777F 主舱 + 宽体腹舱；注意 LH 旗下 B747-8i / B747-400 100% 为纯客机腹舱无鼻门、限高 ~160cm）</div>';
+        }
       }
 
       const daysBlocks = hg.tracks.map(function (tr) {
@@ -1308,7 +1318,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SIN', 'ICN', 'NRT', 'HND', 'TPE', 'KTI', 'LEJ', 'EMA', 'FRA', 'VIE', 'ALA', 'GYD', 'AMS', 'LGG', 'ZAZ', 'LHR', 'STN', 'NBO', 'ORD', 'DFW', 'LAX', 'PDX', 'JFK', 'MIA', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'SCL', 'EZE', 'SYD', 'WSI'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SIN', 'ICN', 'NRT', 'HND', 'TPE', 'KTI', 'LEJ', 'EMA', 'FRA', 'MUC', 'VIE', 'ALA', 'GYD', 'AMS', 'LGG', 'ZAZ', 'LHR', 'STN', 'NBO', 'ORD', 'DFW', 'LAX', 'PDX', 'JFK', 'MIA', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'SCL', 'EZE', 'SYD', 'WSI'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;
