@@ -4,7 +4,7 @@
   var STORAGE_KEY = "lwl_inquiry_archive_v1";
   var DRAFT_KEY = "lwl_inquiry_draft_v2";
   var API_ENDPOINT = "/api/inquiry";
-  var API_TIMEOUT_MS = 8000;
+  var API_TIMEOUT_MS = 12000;
   var FALLBACK_MAIL = ["bill.feng", "lucky-way.com"].join("@");
 
   /* Mobile horizontal top-nav right-fade mask & active link centering */
