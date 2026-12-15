@@ -185,7 +185,7 @@
   });
 
   const CN_CITY_ALIAS = {
-    '法兰克福': 'FRA', '阿姆斯特丹': 'AMS', '列日': 'LGG', '卢森堡': 'LUX', '莱比锡': 'LEJ',
+    '法兰克福': 'FRA', '阿姆斯特丹': 'AMS', '列日': 'LGG', '烈日': 'LGG', '马斯特里赫特': 'MST', '卢森堡': 'LUX', '莱比锡': 'LEJ',
     '伦敦': 'LHR', '曼彻斯特': 'MAN', '伯明翰': 'BHX', '爱丁堡': 'EDI', '格拉斯哥': 'GLA', '东米德兰兹': 'EMA',
     '巴黎': 'CDG', '里昂': 'LYS', '马赛': 'MRS', '慕尼黑': 'MUC', '柏林': 'BER', '汉堡': 'HAM', '杜塞尔多夫': 'DUS', '斯图加特': 'STR', '科隆': 'CGN', '汉诺威': 'HAJ',
     '米兰': 'MXP', '罗马': 'FCO', '威尼斯': 'VCE', '博洛尼亚': 'BLQ', '马德里': 'MAD', '巴塞罗那': 'BCN', '萨拉戈萨': 'ZAZ',
@@ -199,15 +199,15 @@
     '墨西哥城': 'MEX', '瓜达拉哈拉': 'GDL', '蒙特雷': 'MTY', '圣保罗': 'GRU', '坎皮纳斯': 'VCP', '里约热内卢': 'GIG', '里约': 'GIG',
     '布宜诺斯艾利斯': 'EZE', '圣地亚哥': 'SCL', '波哥大': 'BOG', '利马': 'LIM', '基多': 'UIO', '巴拿马城': 'PTY', '圣何塞': 'SJO', '圣地亚哥德智利': 'SCL',
     '迪拜': 'DXB', '阿勒马克图姆': 'DWC', '多哈': 'DOH', '阿布扎比': 'AUH', '伊斯坦布尔': 'IST',
-    '利雅得': 'RUH', '吉达': 'JED', '达曼': 'DMM', '科威特': 'KWI', '巴林': 'BAH', '马斯喀特': 'MCT', '安曼': 'AMM', '特拉维夫': 'TLV', '开罗': 'CAI',
-    '约翰内斯堡': 'JNB', '开普敦': 'CPT', '内罗毕': 'NBO', '亚的斯亚贝巴': 'ADD', '拉各斯': 'LOS', '阿克拉': 'ACC', '卡萨布兰卡': 'CMN', '阿尔及尔': 'ALG', '突尼斯': 'TUN', '毛里求斯': 'MRU',
+    '利雅得': 'RUH', '吉达': 'JED', '达曼': 'DMM', '沙迦': 'SHJ', '科威特': 'KWI', '巴林': 'BAH', '马斯喀特': 'MCT', '安曼': 'AMM', '特拉维夫': 'TLV', '开罗': 'CAI',
+    '约翰内斯堡': 'JNB', '开普敦': 'CPT', '内罗毕': 'NBO', '亚的斯亚贝巴': 'ADD', '拉各斯': 'LOS', '阿克拉': 'ACC', '洛美': 'LFW', '金沙萨': 'FIH', '基加利': 'KGL', '恩德培': 'EBB', '达累斯萨拉姆': 'DAR', '达喀尔': 'DSS', '阿比让': 'ABJ', '卢萨卡': 'LUN', '哈拉雷': 'HRE', '利伯维尔': 'LBV', '杜阿拉': 'DLA', '罗安达': 'LAD', '马普托': 'MPM', '卡萨布兰卡': 'CMN', '阿尔及尔': 'ALG', '突尼斯': 'TUN', '毛里求斯': 'MRU',
     '新加坡': 'SIN', '首尔': 'ICN', '仁川': 'ICN', '釜山': 'PUS', '东京': 'NRT', '成田': 'NRT', '羽田': 'HND', '大阪': 'KIX', '名古屋': 'NGO', '福冈': 'FUK', '札幌': 'CTS',
     '台北': 'TPE', '桃园': 'TPE', '高雄': 'KHH', '松山': 'TSA', '香港': 'HKG', '澳门': 'MFM',
     '曼谷': 'BKK', '清迈': 'CNX', '普吉': 'HKT', '吉隆坡': 'KUL', '槟城': 'PEN', '雅加达': 'CGK', '巴厘岛': 'DPS', '泗水': 'SUB',
     '马尼拉': 'MNL', '克拉克': 'CRK', '宿务': 'CEB', '胡志明': 'SGN', '胡志明市': 'SGN', '西贡': 'SGN', '河内': 'HAN', '岘港': 'DAD', '金边': 'KTI', '万象': 'VTE', '仰光': 'RGN', '斯里巴加湾': 'BWN',
     '孟买': 'BOM', '新孟买': 'NMI', '新德里': 'DEL', '德里': 'DEL', '金奈': 'MAA', '班加罗尔': 'BLR', '海得拉巴': 'HYD', '加尔各答': 'CCU', '艾哈迈达巴德': 'AMD', '科钦': 'COK',
     '达卡': 'DAC', '科伦坡': 'CMB', '卡拉奇': 'KHI', '拉合尔': 'LHE', '伊斯兰堡': 'ISB', '加德满都': 'KTM',
-    '阿拉木图': 'ALA', '塔什干': 'TAS', '阿斯塔纳': 'NQZ', '巴库': 'GYD', '第比利斯': 'TBS', '比什凯克': 'FRU',
+    '阿拉木图': 'ALA', '塔什干': 'TAS', '阿斯塔纳': 'NQZ', '卡拉干达': 'KGF', '巴库': 'GYD', '第比利斯': 'TBS', '比什凯克': 'FRU',
     '悉尼': 'SYD', '墨尔本': 'MEL', '布里斯班': 'BNE', '珀斯': 'PER', '阿德莱德': 'ADL', '奥克兰': 'AKL', '基督城': 'CHC'
   };
 
@@ -349,7 +349,7 @@
   function evaluateHubConnection(feeds, spoke, forcedOrigin) {
     const validFeeds = feeds.filter(function (f) {
       if (f.origin === spoke.hub) return false;
-      if ((spoke.carrier === 'D0' || spoke.carrier === 'CV' || spoke.carrier === 'BR' || spoke.carrier === 'SV' || spoke.carrier === 'CX' || spoke.carrier === 'KJ' || spoke.carrier === '5Y') && f.dest !== spoke.hub) return false;
+      if ((spoke.carrier === 'D0' || spoke.carrier === 'CV' || spoke.carrier === 'BR' || spoke.carrier === 'SV' || spoke.carrier === 'CX' || spoke.carrier === 'KJ' || spoke.carrier === '5Y' || spoke.carrier === 'ET') && f.dest !== spoke.hub) return false;
       if (spoke.carrier === 'NH_KZ') {
         if (f.dest === 'KIX') return false;
         const sAwb = String(spoke.awb || '');
@@ -975,6 +975,14 @@
         } else {
           transferWarn = '<div class="transfer-tag">FRA 欧洲主母港空侧同场直转（12 架 B777F 主舱 + 宽体腹舱；注意 LH 旗下 B747-8i / B747-400 100% 为纯客机腹舱无鼻门、限高 ~160cm）</div>';
         }
+      } else if (hg.carrier === 'ET') {
+        if (hg.hubs.length > 1) {
+          transferWarn = '<div class="transfer-tag">ADD 高原主母港空侧直转（海拔 2,334m 重板受限载约束）· LGG 欧陆纯货中枢直转（全机队 0 架 B747F 无鼻门；二程往非/中东/南亚高频换 B737 窄体，大板必锁宽体号）</div>';
+        } else if (hg.hubs[0] === 'LGG') {
+          transferWarn = '<div class="transfer-tag">LGG 欧陆纯货中枢同场中转（0 客班；PVG/CGO→LGG 直达主舱多涉协议控舱或电商专线，经 LGG 续转二程须向航司单票核实联运分舱）</div>';
+        } else {
+          transferWarn = '<div class="transfer-tag">ADD 高原主枢纽空侧同场中转（海拔 2,334m 远程重板受限载约束；全机队 0 架 B747F 无鼻门，二程往非/中东/南亚高频换 B737-800SF 窄体货机或 B737 散货舱，大板必锁宽体号）</div>';
+        }
       }
 
       const daysBlocks = hg.tracks.map(function (tr) {
@@ -1318,7 +1326,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SIN', 'ICN', 'NRT', 'HND', 'TPE', 'KTI', 'LEJ', 'EMA', 'FRA', 'MUC', 'VIE', 'ALA', 'GYD', 'AMS', 'LGG', 'ZAZ', 'LHR', 'STN', 'NBO', 'ORD', 'DFW', 'LAX', 'PDX', 'JFK', 'MIA', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'SCL', 'EZE', 'SYD', 'WSI'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'ADD', 'SIN', 'ICN', 'NRT', 'HND', 'TPE', 'KTI', 'LEJ', 'EMA', 'FRA', 'MUC', 'VIE', 'ALA', 'KGF', 'GYD', 'AMS', 'LGG', 'ZAZ', 'LHR', 'STN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'DFW', 'LAX', 'PDX', 'JFK', 'MIA', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'SCL', 'EZE', 'SYD', 'WSI'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;
