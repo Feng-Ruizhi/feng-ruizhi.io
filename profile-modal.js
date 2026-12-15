@@ -33,6 +33,9 @@
 
   function execFallbackCopy(text) {
     try {
+      if (document.queryCommandSupported && document.queryCommandSupported("copy") === false) {
+        return false;
+      }
       var ta = document.createElement("textarea");
       ta.value = text;
       ta.setAttribute("readonly", "");
@@ -40,25 +43,76 @@
       ta.style.top = "-9999px";
       ta.style.opacity = "0";
       document.body.appendChild(ta);
+      ta.focus();
       ta.select();
+      if (typeof ta.setSelectionRange === "function") {
+        ta.setSelectionRange(0, ta.value.length);
+      }
       var ok = document.execCommand("copy");
       document.body.removeChild(ta);
-      return !!ok;
+      return ok === true;
     } catch (e) {
       return false;
     }
   }
 
+  function showManualCopyFallback(btn, text) {
+    var host =
+      (btn && (btn.closest(".pm-contact-drawer") || btn.closest(".contact-meta-strip") || btn.parentElement)) ||
+      document.body;
+    var bar = host.querySelector(".pm-manual-copy-bar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.className = "pm-manual-copy-bar";
+      bar.setAttribute("role", "status");
+      var label = document.createElement("span");
+      label.textContent = "自动复制受限，请按 ⌘C / Ctrl+C 或长按复制：";
+      var inp = document.createElement("input");
+      inp.type = "text";
+      inp.readOnly = true;
+      inp.className = "pm-manual-copy-input";
+      inp.setAttribute("aria-label", "手动复制内容");
+      bar.appendChild(label);
+      bar.appendChild(inp);
+      host.appendChild(bar);
+    }
+    var inputEl = bar.querySelector(".pm-manual-copy-input");
+    if (inputEl) {
+      inputEl.value = text;
+      inputEl.focus();
+      inputEl.select();
+      if (typeof inputEl.setSelectionRange === "function") {
+        inputEl.setSelectionRange(0, inputEl.value.length);
+      }
+    }
+  }
+
+  function handleCopyFailure(text, btn) {
+    flashCopyBtn(btn, "复制受限 · 请手动复制");
+    showManualCopyFallback(btn, text);
+  }
+
   function copyString(text, btn, doneText) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
       navigator.clipboard.writeText(text).then(function () {
+        var host = btn && (btn.closest(".pm-contact-drawer") || btn.closest(".contact-meta-strip") || btn.parentElement);
+        var oldBar = host && host.querySelector(".pm-manual-copy-bar");
+        if (oldBar) oldBar.remove();
         flashCopyBtn(btn, doneText);
       }).catch(function () {
-        if (execFallbackCopy(text)) flashCopyBtn(btn, doneText);
+        if (execFallbackCopy(text)) {
+          flashCopyBtn(btn, doneText);
+        } else {
+          handleCopyFailure(text, btn);
+        }
       });
       return;
     }
-    if (execFallbackCopy(text)) flashCopyBtn(btn, doneText);
+    if (execFallbackCopy(text)) {
+      flashCopyBtn(btn, doneText);
+    } else {
+      handleCopyFailure(text, btn);
+    }
   }
 
   document.addEventListener("click", function (e) {

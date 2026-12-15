@@ -6,7 +6,7 @@
   <title>实单询价｜深圳大运 · 冯瑞智</title>
   <meta name="description" content="深圳大运国际航空货运在线实单询价台：支持多规装箱单一键解析、带电/特货与叠放属性细化、1:167 计费重与舱门预审，支持在线直投或免填隐私一键复制标准询盘发微信。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261215-3">
+  <link rel="stylesheet" href="style.css?v=20261215-5">
   <link rel="canonical" href="https://fengruizhi.cc/inquiry.html">
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="实单询价｜深圳大运 · 冯瑞智">
@@ -53,9 +53,9 @@
             <button type="button" class="text-action js-inq-reset-form" title="清空当前航段与货物明细草稿，重新填写">清空重填</button>
           </div>
 
-          <div class="field-row-top">
+          <div class="field-row-top" id="inq-origin-field">
             <div class="field">
-              <span>起运口岸</span>
+              <span>起运口岸 <span class="field-hint">（必选，标准三字 IATA 代码）</span></span>
               <div class="segmented" role="radiogroup" aria-label="起运口岸选择">
                 <label>
                   <input type="radio" name="origin_port" value="SZX" checked>
@@ -86,6 +86,7 @@
                   <span>其他口岸</span>
                 </label>
               </div>
+              <div id="inq-origin-pending-hint" class="door-alert" hidden>当前跳转方案未指定单一起运口岸，请先点选实际出港口岸（如 SZX / CAN / HKG / PEK / PVG / CTU 或其他口岸）。</div>
             </div>
           </div>
 
@@ -241,11 +242,12 @@
             </div>
 
             <div id="inq-paste-panel" class="dim-paste-panel" hidden>
-              <textarea id="inq-packing-paste" rows="3" placeholder="粘贴微信或表格箱单文本，每行或分号分隔，例如：&#10;60*40*50*25ctns&#10;120*100*145cm * 2plts"></textarea>
+              <textarea id="inq-packing-paste" rows="3" placeholder="粘贴微信或 Excel 表格箱单文本，支持长×宽×高×件数或制表符分列，例如：&#10;60*40*50*25ctns&#10;2件 100×100×100cm 80kg"></textarea>
               <div class="dim-paste-foot">
-                <span class="field-hint">支持自动识别 cm / mm / m / inch 与 ctns / pcs / plts / 箱 / 件 / 托</span>
+                <span class="field-hint">自动识别 cm / mm / m / inch 与件数（自动排除 kg / CBM 干扰，支持 Excel 多列直贴）</span>
                 <button type="button" id="btn-parse-packing" class="secondary-btn is-sm">一键识别并回填汇总</button>
               </div>
+              <div id="inq-paste-error-alert" class="door-alert is-err" hidden></div>
             </div>
 
             <div id="inq-dim-rows" class="dim-rows-list"></div>
@@ -253,10 +255,16 @@
           </div>
 
           <div class="inquiry-grid-2" style="margin-top: 16px;">
-            <label class="field">
-              <span>最大单件尺寸 L×W×H <span class="field-hint">（支持 cm / mm / m / inch）</span></span>
+            <div class="field">
+              <label for="inq-dims">
+                <span>最大单件尺寸 L×W×H <span class="field-hint">（支持 cm / mm / m / inch）</span></span>
+              </label>
               <input id="inq-dims" name="max_dims" type="text" maxlength="120" placeholder="例如 120×100×155cm 或由上方箱规自动提取">
-            </label>
+              <label class="inq-inline-check" id="inq-dims-tbd-wrap">
+                <input type="checkbox" id="inq-dims-tbd" name="dims_tbd">
+                <span>具体单件尺寸待补（大件 / 卡板暂未量尺时请勾选，初询将标明尺寸待核）</span>
+              </label>
+            </div>
             <label class="field">
               <span>时效或航线偏好</span>
               <select id="inq-service" name="service_pref">
@@ -289,6 +297,8 @@
             </label>
           </div>
 
+          <div id="inq-remark-stale-alert" class="door-alert" hidden></div>
+
           <label class="field" style="margin-top: 16px;">
             <span>补充说明 <span class="field-hint">（如目标分泡、交货死线、EXW 提货报关或关联航线备注）</span></span>
             <textarea id="inq-remark" name="remark" rows="3" maxlength="500" placeholder="选填：补充特殊操作要求或关联市场公告信息"></textarea>
@@ -296,7 +306,13 @@
         </div>
 
         <div class="inquiry-submit-bar">
-          <p class="inquiry-submit-note">草稿自动暂存防刷新丢失；可在线直投留档，或免填联系方式直接复制标准托书文本去微信粘贴。</p>
+          <div class="inquiry-submit-meta">
+            <label class="inq-archive-opt">
+              <input type="checkbox" id="inq-save-local-opt" checked>
+              <span>在本机浏览器保留询价记录（存当前浏览器 localStorage，最多 30 条，公共设备可取消）</span>
+            </label>
+            <p class="inquiry-submit-note">当前填写草稿仅暂存于本标签页（sessionStorage，关闭标签页即清除）；亦可免填联系方式直接复制标准托书文本去微信粘贴。</p>
+          </div>
           <div class="inquiry-submit-actions">
             <button type="button" class="text-action js-inq-reset-form" style="margin-right:4px;">清空重填</button>
             <button id="inq-copy-wechat-btn" class="secondary-btn" type="button">免填联系方式 · 一键复制标准询盘发微信</button>
@@ -330,7 +346,7 @@
               <dd id="sum-density">待输入</dd>
             </div>
           </dl>
-          <p class="direct-channel-note">如需提前试算各档分泡总价、阶梯靠级或双渠道比价，可使用 <a class="inline-link" id="aside-calc-link" href="calculator.html" target="_blank" rel="noopener">分泡与靠级比价计算器 ↗</a></p>
+          <p class="direct-channel-note">口径说明：本页按 1:167 市场预估口径（按未取整原值判重泡、向上进整 1 kg 参考，不据此推定最终结算应收重）；IATA 航司主单（L×W×H÷6000，0.5 kg 进位）及分泡靠级比价请用 <a class="inline-link" id="aside-calc-link" href="calculator.html" target="_blank" rel="noopener">分泡与靠级比价计算器 ↗</a></p>
         </section>
 
         <section class="summary-sheet" aria-labelledby="direct-contact-heading">
@@ -352,10 +368,13 @@
 
     <section id="inquiry-archive-section" class="archive-section" aria-labelledby="archive-heading" hidden>
       <div class="section-bar">
-        <h2 id="archive-heading">本机已提交询价留档</h2>
+        <div>
+          <h2 id="archive-heading">本机询价记录</h2>
+          <p class="archive-subnote">仅保存在当前设备浏览器（localStorage 最多保留最近 30 条，区分已在线送达与未送达暂存记录，支持单条移除或整批清空）。</p>
+        </div>
         <div>
           <button id="btn-export-csv" class="text-action" type="button">导出 CSV 表格</button>
-          <button id="btn-clear-archive" class="text-action" type="button">清空本机留档</button>
+          <button id="btn-clear-archive" class="text-action" type="button">清空本机记录</button>
         </div>
       </div>
       <div class="dispatch-sheet">
@@ -363,7 +382,7 @@
           <table class="dispatch-table">
             <thead>
               <tr>
-                <th scope="col">询价单号与时间</th>
+                <th scope="col">询价单号与送达状态</th>
                 <th scope="col">航段与货性</th>
                 <th scope="col">件重尺与基准计费重</th>
                 <th scope="col" class="dispatch-action-cell">操作</th>
@@ -390,6 +409,6 @@
     </div>
   </footer>
 
-  <script src="inquiry.js?v=20261215-3" defer></script>
+  <script src="inquiry.js?v=20261215-5" defer></script>
 </body>
 </html>

@@ -146,16 +146,18 @@
 
   function evaluateValidity(validUntil) {
     var v = String(validUntil || "").trim();
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return { state: "none", html: "" };
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return { state: "none", validUntil: "", html: "" };
     var today = getTodayIsoLocal();
     if (v < today) {
       return {
         state: "expired",
-        html: '<span class="bulletin-validity is-expired">本批收货窗已过 · 最新舱位请单询</span>'
+        validUntil: v,
+        html: '<span class="bulletin-validity is-expired">本批收货窗已截止（截至 ' + esc(v) + "）</span>"
       };
     }
     return {
       state: "valid",
+      validUntil: v,
       html: '<span class="bulletin-validity is-valid">在收有效 · 截至 ' + esc(v) + "</span>"
     };
   }
@@ -231,54 +233,80 @@
     );
   }
 
+  function renderNoticeRow(n, opts) {
+    var options = opts || {};
+    var isExpiredArchive = !!options.isExpiredArchive;
+    var regionPrefix = options.region ? ('<span class="bulletin-expired-region-tag">' + esc(options.region) + "</span>") : "";
+    var valInfo = evaluateValidity(n.validUntil);
+    var hasExplicitOrigin = /^[A-Z]{3}$/.test(String(n.origin || "").trim().toUpperCase());
+    var originBadgeHtml = (!hasExplicitOrigin && !isExpiredArchive)
+      ? '<span class="bulletin-origin-tbd">多口岸 · 询价选起运港</span>'
+      : "";
+
+    var dests = normalizeNoticeDests(n);
+    var pillsHtml = "";
+    if (!isExpiredArchive && dests.length > 1) {
+      pillsHtml =
+        '<div class="bulletin-dest-pills" aria-label="单目的港快捷询价">' +
+          '<span class="bulletin-dest-hint">选目的港直询：</span>' +
+          dests.map(function (code) {
+            return (
+              '<a class="bulletin-dest-pill" data-dest-pill="' + esc(code) + '" href="' + esc(buildInquiryHref(n, code)) + '">' +
+                esc(code) + "<span>询价 →</span>" +
+              "</a>"
+            );
+          }).join("") +
+        "</div>";
+    }
+
+    var actionsHtml = isExpiredArchive
+      ? (
+          '<div class="bulletin-actions">' +
+            '<a class="bulletin-routes-link" href="' + esc(buildRoutesHref(n)) + '">查时刻 →</a>' +
+          "</div>"
+        )
+      : (
+          '<div class="bulletin-actions">' +
+            '<a class="bulletin-routes-link" href="' + esc(buildRoutesHref(n)) + '">查时刻 →</a>' +
+            '<a class="bulletin-ask" href="' + esc(buildInquiryHref(n)) + '">询价 →</a>' +
+          "</div>"
+        );
+
+    return (
+      '<article class="bulletin-row' + (valInfo.state === "expired" ? " is-expired-row" : "") + '">' +
+        '<div class="bulletin-route-wrap">' +
+          '<h3 class="bulletin-route">' +
+            regionPrefix +
+            (n.carrier ? '<span class="bulletin-carrier">' + esc(n.carrier) + "</span> " : "") +
+            "<span>" + esc(n.route) + "</span>" +
+          "</h3>" +
+          '<div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+            originBadgeHtml +
+            valInfo.html +
+          "</div>" +
+        "</div>" +
+        '<div class="bulletin-content-col">' +
+          '<div class="bulletin-body">' +
+            "<p>" + esc(n.text) + "</p>" +
+            actionsHtml +
+          "</div>" +
+          pillsHtml +
+        "</div>" +
+      "</article>"
+    );
+  }
+
   function renderSection(sec) {
     var notices = sec.notices || [];
     var rowsHtml = notices.map(function (n) {
-      var valInfo = evaluateValidity(n.validUntil);
-      var dests = normalizeNoticeDests(n);
-      var pillsHtml = "";
-      if (dests.length > 1) {
-        pillsHtml =
-          '<div class="bulletin-dest-pills" aria-label="单目的港快捷询价">' +
-            '<span class="bulletin-dest-hint">选目的港直询：</span>' +
-            dests.map(function (code) {
-              return (
-                '<a class="bulletin-dest-pill" data-dest-pill="' + esc(code) + '" href="' + esc(buildInquiryHref(n, code)) + '">' +
-                  esc(code) + "<span>询价 →</span>" +
-                "</a>"
-              );
-            }).join("") +
-          "</div>";
-      }
-
-      return (
-        '<article class="bulletin-row' + (valInfo.state === "expired" ? " is-expired-row" : "") + '">' +
-          '<div class="bulletin-route-wrap">' +
-            '<h3 class="bulletin-route">' +
-              (n.carrier ? '<span class="bulletin-carrier">' + esc(n.carrier) + "</span> " : "") +
-              "<span>" + esc(n.route) + "</span>" +
-            "</h3>" +
-            valInfo.html +
-          "</div>" +
-          '<div class="bulletin-content-col">' +
-            '<div class="bulletin-body">' +
-              "<p>" + esc(n.text) + "</p>" +
-              '<div class="bulletin-actions">' +
-                '<a class="bulletin-routes-link" href="' + esc(buildRoutesHref(n)) + '">查时刻 →</a>' +
-                '<a class="bulletin-ask" href="' + esc(buildInquiryHref(n)) + '">询价 →</a>' +
-              "</div>" +
-            "</div>" +
-            pillsHtml +
-          "</div>" +
-        "</article>"
-      );
+      return renderNoticeRow(n, { isExpiredArchive: false });
     }).join("");
 
     return (
       '<section class="bulletin-region" id="' + esc(sec.id || "") + '">' +
         '<div class="bulletin-region-head">' +
           "<h2>" + esc(sec.region) + "</h2>" +
-          '<span class="bulletin-count">' + notices.length + " 条通知</span>" +
+          '<span class="bulletin-count">' + notices.length + " 条在收通知</span>" +
         "</div>" +
         '<div class="bulletin-list">' + rowsHtml + "</div>" +
       "</section>"
@@ -374,23 +402,73 @@
 
   function render() {
     var data = window.NOTICES_DATA || {};
-    var hasPinned = !!(data.pinned && data.pinned.title);
-    var alerts = Array.isArray(data.alerts) ? data.alerts : [];
-    var sections = Array.isArray(data.sections) ? data.sections.filter(function (s) {
+    var rawPinned = (data.pinned && data.pinned.title) ? data.pinned : null;
+    var rawAlerts = Array.isArray(data.alerts) ? data.alerts : [];
+    var rawSections = Array.isArray(data.sections) ? data.sections.filter(function (s) {
       return s && Array.isArray(s.notices) && s.notices.length > 0;
     }) : [];
     var newsHtml = renderVerifiedCargoNews(window.CARGO_NEWS_DATA);
 
+    var activePinned = null;
+    var expiredBlocks = [];
+    var expiredCount = 0;
+
+    if (rawPinned) {
+      if (evaluateValidity(rawPinned.validUntil).state === "expired") {
+        expiredBlocks.push(renderPinned(rawPinned));
+        expiredCount++;
+      } else {
+        activePinned = rawPinned;
+      }
+    }
+
+    var activeAlerts = [];
+    rawAlerts.forEach(function (a) {
+      if (!a) return;
+      if (evaluateValidity(a.validUntil).state === "expired") {
+        expiredBlocks.push(renderAlert(a));
+        expiredCount++;
+      } else {
+        activeAlerts.push(a);
+      }
+    });
+
+    var activeSections = [];
+    var expiredNoticeRowsHtml = [];
+    rawSections.forEach(function (sec) {
+      var actList = [];
+      (sec.notices || []).forEach(function (n) {
+        if (!n) return;
+        if (evaluateValidity(n.validUntil).state === "expired") {
+          expiredNoticeRowsHtml.push(renderNoticeRow(n, { isExpiredArchive: true, region: sec.region }));
+          expiredCount++;
+        } else {
+          actList.push(n);
+        }
+      });
+      if (actList.length > 0) {
+        activeSections.push({
+          id: sec.id,
+          region: sec.region,
+          notices: actList
+        });
+      }
+    });
+
+    var hasAnyConfigured = !!(rawPinned || rawAlerts.length || rawSections.length);
+    var hasAnyActive = !!(activePinned || activeAlerts.length || activeSections.length);
+
     if (issueDateEl) {
-      if (data.issueDate && (hasPinned || alerts.length || sections.length)) {
+      if (data.issueDate && hasAnyConfigured) {
         issueDateEl.hidden = false;
-        issueDateEl.innerHTML = "板报更新日期：<strong>" + esc(data.issueDate) + "</strong>";
+        issueDateEl.innerHTML = "板报更新日期：<strong>" + esc(data.issueDate) + "</strong>" +
+          (!hasAnyActive && expiredCount > 0 ? " · 本期通告收货窗口均已截止" : "");
       } else {
         issueDateEl.hidden = true;
       }
     }
 
-    if (!hasPinned && !alerts.length && !sections.length && !newsHtml) {
+    if (!hasAnyConfigured && !newsHtml) {
       root.innerHTML =
         '<section class="bulletin-standby" aria-label="公告板当前状态">' +
           '<div class="bulletin-standby-head">' +
@@ -403,23 +481,50 @@
     }
 
     var html = [];
-    if (hasPinned) html.push(renderPinned(data.pinned));
-    alerts.forEach(function (a) { html.push(renderAlert(a)); });
+    if (activePinned) html.push(renderPinned(activePinned));
+    activeAlerts.forEach(function (a) { html.push(renderAlert(a)); });
 
-    if (sections.length === 1) {
-      html.push('<div class="bulletin-board is-single">' + renderSection(sections[0]) + "</div>");
-    } else if (sections.length > 1) {
-      var primary = renderSection(sections[0]);
-      var secondary = sections.slice(1).map(renderSection).join("");
+    if (activeSections.length === 1) {
+      html.push('<div class="bulletin-board is-single">' + renderSection(activeSections[0]) + "</div>");
+    } else if (activeSections.length > 1) {
+      var primary = renderSection(activeSections[0]);
+      var secondary = activeSections.slice(1).map(renderSection).join("");
       html.push(
         '<div class="bulletin-board">' +
           '<div class="bulletin-col-main">' + primary + "</div>" +
           '<div class="bulletin-col-side">' + secondary + "</div>" +
         "</div>"
       );
+    } else if (!hasAnyActive && expiredCount > 0) {
+      html.push(
+        '<section class="bulletin-standby" aria-label="当期在收状态">' +
+          '<div class="bulletin-standby-head">' +
+            "<h2>当期在收通知板</h2>" +
+            "<span>上期批次已截止归档</span>" +
+          "</div>" +
+          "<p>上一批收货窗口已过截止日期并自动收起至下方历史归档区（不再开放旧批次直询入口）。如需查询最新航班时刻或今日实单舱位，请进入航线库或直接发起实单询价。</p>" +
+        "</section>"
+      );
     }
 
     if (newsHtml) html.push(newsHtml);
+
+    if (expiredCount > 0) {
+      var expiredBodyInner = expiredBlocks.join("") +
+        (expiredNoticeRowsHtml.length
+          ? ('<div class="bulletin-list">' + expiredNoticeRowsHtml.join("") + "</div>")
+          : "");
+      html.push(
+        '<details class="bulletin-expired-archive" id="bulletin-expired-archive">' +
+          "<summary>" +
+            "<span>已截止历史通告（" + expiredCount + " 条）</span>" +
+            "<span>点击展开回查历史口径 ↓</span>" +
+          "</summary>" +
+          '<div class="bulletin-expired-body">' + expiredBodyInner + "</div>" +
+        "</details>"
+      );
+    }
+
     root.innerHTML = html.join("");
   }
 

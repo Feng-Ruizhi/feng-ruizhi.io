@@ -1445,7 +1445,7 @@
   </div>
 </footer>
 
-<script src="world-map-geo.js?v=20261215-8"></script>
+<script src="world-map-geo.js?v=20261215-10"></script>
 <script>
   // ==================== REAL GEO PROJECTION & GREAT-CIRCLE ENGINE ====================
   const LON_MIN = -34, LON_SPAN = 360, LAT_MAX = 80, LAT_MIN = -48, MAP_W = 3600, MAP_H = 1360;
@@ -2300,28 +2300,65 @@
     segPayload.textContent = `货 ${cur.usableCargo.toFixed(1)}t`;
 
     const ratio = cur.usableCargo / ac.maxStructPayload;
+    const structGap = Math.max(0, ac.maxStructPayload - cur.usableCargo);
+    const zeroStructGap = Math.max(0, ac.maxStructPayload - zero.usableCargo);
+    const isFullStruct = structGap < 0.05;
+
     segPayload.classList.remove('warn', 'danger');
     const payloadValEl = document.getElementById('simPayloadVal');
     const adviceEl = document.getElementById('simAdviceBox');
 
-    if (ratio < 0.78) {
+    let windCauseClause = '';
+    if (windKt < 0) {
+      windCauseClause = Math.abs(cargoDelta) >= 0.05
+        ? `${windKt} kt 顶风多耗航油造成净扣载 <strong>${cargoDelta.toFixed(1)} t</strong>`
+        : `${windKt} kt 顶风增油已被 MTOW 富余吸收（风致净扣载 0.0 t）`;
+    } else if (windKt > 0) {
+      windCauseClause = cargoDelta >= 0.05
+        ? `+${windKt} kt 顺风省油较静风基准回补 <strong>+${cargoDelta.toFixed(1)} t</strong>`
+        : `+${windKt} kt 顺风省油（已受物理结构上限封顶）`;
+    } else {
+      windCauseClause = `当前为 <strong>0 kt 静风基准</strong>（风致增减 0.0 t，非顶风所致）`;
+    }
+
+    const zeroBaseClause = zeroStructGap >= 0.05
+      ? `0 kt 静风基准受 ${curDist} nm 航程基础航油占用 MTOW 影响，可用 <strong>${zero.usableCargo.toFixed(1)} t</strong>（静风航程扣载 -${zeroStructGap.toFixed(1)} t）`
+      : `0 kt 静风基准可装满结构上限 <strong>${ac.maxStructPayload.toFixed(1)} t</strong>（静风航程扣载 0.0 t）`;
+
+    if (isFullStruct) {
+      payloadValEl.style.color = 'var(--good)';
+      adviceEl.className = 'sim-alert good';
+      if (windKt > 0 && zeroStructGap >= 0.05) {
+        adviceEl.innerHTML = `<strong>✅ 顺风省油推满物理结构上限：</strong>${zeroBaseClause}；得益于 ${windCauseClause}，<code>${ac.name}</code> 可跑满物理结构上限 <strong>${ac.maxStructPayload.toFixed(1)} t</strong>。`;
+      } else if (windKt < 0) {
+        adviceEl.innerHTML = `<strong>✅ 顶风未破物理结构上限：</strong>当前航段（${curDist} nm）MTOW 余量充足，虽遇 ${windKt} kt 顶风增油，<code>${ac.name}</code> 仍可跑满物理结构上限 <strong>${ac.maxStructPayload.toFixed(1)} t</strong>（较结构上限差额 0.0 t）。`;
+      } else if (windKt === 0) {
+        adviceEl.innerHTML = `<strong>✅ 静风即达物理结构上限：</strong>当前航段（${curDist} nm）在 0 kt 静风基准下未触碰 MTOW 瓶颈，<code>${ac.name}</code> 可跑满物理结构上限 <strong>${ac.maxStructPayload.toFixed(1)} t</strong>。`;
+      } else {
+        adviceEl.innerHTML = `<strong>✅ 结构满载宽裕区：</strong>${zeroBaseClause}，叠加 +${windKt} kt 顺风进一步省油，<code>${ac.name}</code> 稳定跑满物理结构上限 <strong>${ac.maxStructPayload.toFixed(1)} t</strong>。`;
+      }
+    } else if (ratio < 0.78) {
       segPayload.classList.add('danger');
       payloadValEl.style.color = 'var(--bad)';
       adviceEl.className = 'sim-alert bad';
       if (acKey === 'belly') {
-        adviceEl.innerHTML = `<strong>🚨 腹舱重度减载预警：</strong>旅客与行李（${ac.paxWeight} t）刚性优先，强顶风多烧的航油几乎全从 <code>widebody belly</code> 份额里扣！当前可用腹舱仅剩 <strong>${cur.usableCargo.toFixed(1)} t</strong>（缩水 ${((1 - ratio)*100).toFixed(0)}%），重货与晚交散货极易被拉货（offload）。`;
+        adviceEl.innerHTML = `<strong>🚨 腹舱重度限载预警（较 ${ac.maxStructPayload.toFixed(1)} t 结构上限少 ${structGap.toFixed(1)} t）：</strong>旅客与行李（${ac.paxWeight} t）刚性优先，当前模拟可用 <code>widebody belly</code> 仅剩 <strong>${cur.usableCargo.toFixed(1)} t</strong>（缩水 ${((1 - ratio) * 100).toFixed(0)}%）。拆因：${zeroBaseClause}；${windCauseClause}。重货与晚交散货极易被拉货（offload）。`;
       } else {
-        adviceEl.innerHTML = `<strong>🚨 主舱重度扣载区：</strong>直飞顶风迫使多带航油，<code>${ac.name}</code> 可用 payload 被削减至 <strong>${cur.usableCargo.toFixed(1)} t</strong>。此时航司可能改排${rObj.stopLabel}补油，可将可用货量拉回 <strong>${stopRef.usableCargo.toFixed(1)} t</strong> 左右。`;
+        const stopHint = !rObj.isStop && stopRef.usableCargo > cur.usableCargo + 0.5
+          ? `此时航司若改排${rObj.stopLabel}分段补油，可将单班可用 payload 拉回 <strong>${stopRef.usableCargo.toFixed(1)} t</strong> 左右。`
+          : '';
+        adviceEl.innerHTML = `<strong>🚨 主舱重度扣载区（较 ${ac.maxStructPayload.toFixed(1)} t 结构上限少 ${structGap.toFixed(1)} t）：</strong><code>${ac.name}</code> 当前模拟可用 payload 降至 <strong>${cur.usableCargo.toFixed(1)} t</strong>。拆因：${zeroBaseClause}；${windCauseClause}。${stopHint}`;
       }
     } else if (ratio < 0.94) {
       segPayload.classList.add('warn');
       payloadValEl.style.color = 'var(--warn)';
       adviceEl.className = 'sim-alert warn';
-      adviceEl.innerHTML = `<strong>⚠️ 轻中度控载区：</strong>顶风航油开始触碰 MTOW 天花板，可用 payload 约 <strong>${cur.usableCargo.toFixed(1)} t</strong>（距结构上限少 ${(ac.maxStructPayload - cur.usableCargo).toFixed(1)} t）。建议订舱时留意高密重板配比及 <code>cargo cut-off (CCO)</code> 进仓顺序。`;
+      adviceEl.innerHTML = `<strong>⚠️ 中度 MTOW 控载区（未达 ${ac.maxStructPayload.toFixed(1)} t 结构上限，差额 -${structGap.toFixed(1)} t）：</strong>当前模拟可用 payload 为 <strong>${cur.usableCargo.toFixed(1)} t</strong>。拆因：${zeroBaseClause}；${windCauseClause}。建议订舱时留意高密重板配比及 <code>cargo cut-off (CCO)</code> 进仓顺序。`;
     } else {
-      payloadValEl.style.color = 'var(--good)';
-      adviceEl.className = 'sim-alert good';
-      adviceEl.innerHTML = `<strong>✅ 结构满载宽裕区：</strong>得益于顺风省油或航段距离适中，起飞总重未卡死 MTOW 上限，<code>${ac.name}</code> 可跑满物理可用载量上限 <strong>${cur.usableCargo.toFixed(1)} t</strong>，无需因高空风被动拉货。`;
+      segPayload.classList.add('warn');
+      payloadValEl.style.color = 'var(--warn)';
+      adviceEl.className = 'sim-alert warn';
+      adviceEl.innerHTML = `<strong>⚠️ 接近满载但已微幅限载（未跑满 ${ac.maxStructPayload.toFixed(1)} t 结构上限，差额 -${structGap.toFixed(1)} t）：</strong><code>${ac.name}</code> 当前模拟可用 payload 为 <strong>${cur.usableCargo.toFixed(1)} t</strong>。拆因：${zeroBaseClause}；${windCauseClause}。临界满舱航班请留意重泡配比与交仓时效。`;
     }
 
     // Comparison Bars

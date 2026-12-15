@@ -6,7 +6,7 @@
   <title>深圳大运日常市场公告｜冯瑞智</title>
   <meta name="description" content="深圳大运国际航空货运日常市场公告板：发布口岸交仓与仓储服务通知、航班装载调整及各航线收货通告。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261215-3">
+  <link rel="stylesheet" href="style.css?v=20261215-5">
   <link rel="canonical" href="https://fengruizhi.cc/notices.html">
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="深圳大运日常市场公告｜冯瑞智">
@@ -49,6 +49,63 @@
     }
     .bulletin-row.is-expired-row {
       opacity: 0.88;
+    }
+    .bulletin-origin-tbd {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background-color: var(--surface-tint);
+      border: 1px solid #BDD2F2;
+      white-space: nowrap;
+    }
+    .bulletin-expired-archive {
+      margin-top: 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background-color: var(--surface);
+      overflow: hidden;
+    }
+    .bulletin-expired-archive > summary {
+      cursor: pointer;
+      padding: 13px 18px;
+      font-size: var(--text-sm);
+      font-weight: 650;
+      color: var(--muted);
+      background-color: rgba(243, 246, 249, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      list-style: none;
+      user-select: none;
+    }
+    .bulletin-expired-archive > summary::-webkit-details-marker {
+      display: none;
+    }
+    .bulletin-expired-archive[open] > summary {
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .bulletin-expired-body {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .bulletin-expired-region-tag {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+      margin-right: 6px;
     }
     .bulletin-content-col {
       display: flex;
@@ -246,7 +303,7 @@
     </div>
   </footer>
 
-  <script src="notices-data.js?v=20261215-2" defer></script>
-  <script src="notices.js?v=20261215-2" defer></script>
+  <script src="notices-data.js?v=20261215-5" defer></script>
+  <script src="notices.js?v=20261215-5" defer></script>
 </body>
 </html>

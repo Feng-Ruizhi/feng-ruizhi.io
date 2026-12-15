@@ -197,22 +197,40 @@ async function fetchWithTimeout(url, options, timeoutMs) {
   }
 }
 
+function getShanghaiTodayYmd() {
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Shanghai",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).formatToParts(new Date());
+    const y = (parts.find((p) => p.type === "year") || {}).value;
+    const m = (parts.find((p) => p.type === "month") || {}).value;
+    const d = (parts.find((p) => p.type === "day") || {}).value;
+    if (y && m && d) return `${y}-${m}-${d}`;
+  } catch (e) {}
+  return new Date().toISOString().slice(0, 10);
+}
+
 function computeAuthoritativeMetrics(grossRaw, cbmRaw) {
-  const gross = Math.round(grossRaw * 100) / 100;
-  const cbm = Math.round(cbmRaw * 1000) / 1000;
-  const volWeight = Math.round(cbm * 167 * 10) / 10;
-  const chargeableWeight = Math.ceil(Math.max(gross, volWeight));
-  const ratio = Math.round(gross / cbm);
+  const gross = Number(Number(grossRaw).toFixed(4));
+  const cbm = Number(Number(cbmRaw).toFixed(4));
+  const rawVolWeight = cbm * 167;
+  const volWeight = Number(rawVolWeight.toFixed(3));
+  const chargeableWeight = Math.ceil(Math.max(gross, rawVolWeight) - 1e-9);
+  const rawDensity = gross / cbm;
+  const ratioDisp = Number(rawDensity.toFixed(1));
   let cargoClass = "高泡货（建议核分泡）";
-  if (ratio >= 250) cargoClass = "重货";
-  else if (ratio >= 167) cargoClass = "平重货";
-  else if (ratio >= 100) cargoClass = "常规泡货";
+  if (rawDensity >= 250 - 1e-9) cargoClass = "重货";
+  else if (rawDensity >= 167 - 1e-9) cargoClass = "平重货";
+  else if (rawDensity >= 100 - 1e-9) cargoClass = "常规泡货";
   return {
     gross: gross,
     cbm: cbm,
     volWeight: volWeight,
     chargeableWeight: chargeableWeight,
-    densityText: `1:${ratio} kg/CBM (${cargoClass})`
+    densityText: `1:${ratioDisp} kg/CBM (${cargoClass})`
   };
 }
 
@@ -274,10 +292,34 @@ module.exports = async function handler(req, res) {
     const contactName = cleanStr(rawRec.contactName, 80);
     const contactInfo = cleanStr(rawRec.contactInfo, 80);
     const contactEmail = cleanStr(rawRec.contactEmail, 100);
+    const rawPiecesStr = rawRec.pieces == null ? "" : String(rawRec.pieces).trim();
+    const rawReadyDate = cleanStr(rawRec.readyDate, 20);
 
     if (!origin || !dest || !commodity || !contactName || !contactInfo) {
       res.status(400).json({ ok: false, error: "Missing required inquiry fields" });
       return;
+    }
+    if (!/^[A-Z]{3}$/.test(origin) || !/^[A-Z]{3}$/.test(dest)) {
+      res.status(400).json({ ok: false, error: "Invalid IATA 3-letter airport code for origin or destination" });
+      return;
+    }
+    if (origin === dest) {
+      res.status(400).json({ ok: false, error: "Origin and destination airport cannot be identical" });
+      return;
+    }
+    if (rawPiecesStr !== "" && !/^[1-9]\d{0,6}$/.test(rawPiecesStr)) {
+      res.status(400).json({ ok: false, error: "Invalid pieces count: must be a positive integer" });
+      return;
+    }
+    if (rawReadyDate !== "") {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(rawReadyDate) || Number.isNaN(Date.parse(rawReadyDate + "T00:00:00Z"))) {
+        res.status(400).json({ ok: false, error: "Invalid readyDate format (YYYY-MM-DD required)" });
+        return;
+      }
+      if (rawReadyDate < getShanghaiTodayYmd()) {
+        res.status(400).json({ ok: false, error: "readyDate cannot be earlier than today" });
+        return;
+      }
     }
     if (
       !Number.isFinite(grossNum) ||
@@ -565,3 +607,4 @@ module.exports._resetRateBucketsForTest = function () {
 module.exports._sanitizePromptData = sanitizePromptData;
 module.exports._isGrokBotDelivered = isGrokBotDelivered;
 module.exports._buildGrokBotPayload = buildGrokBotPayload;
+module.exports._computeAuthoritativeMetrics = computeAuthoritativeMetrics;

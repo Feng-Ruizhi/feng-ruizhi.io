@@ -25,13 +25,18 @@
   };
 
   const TIER_BRACKETS = [
-    { key: 'n', label: 'N (<45kg)', minKg: 0 },
-    { key: '45', label: '+45kg', minKg: 45 },
-    { key: '100', label: '+100kg', minKg: 100 },
-    { key: '300', label: '+300kg', minKg: 300 },
-    { key: '500', label: '+500kg', minKg: 500 },
-    { key: '1000', label: '+1000kg', minKg: 1000 }
+    { key: 'n', label: 'N (<45kg)', minKg: 0, maxKg: 45 },
+    { key: '45', label: '+45kg', minKg: 45, maxKg: 100 },
+    { key: '100', label: '+100kg', minKg: 100, maxKg: 300 },
+    { key: '300', label: '+300kg', minKg: 300, maxKg: 500 },
+    { key: '500', label: '+500kg', minKg: 500, maxKg: 1000 },
+    { key: '1000', label: '+1000kg', minKg: 1000, maxKg: Infinity }
   ];
+
+  function cleanNum(v) {
+    const n = Number(v);
+    return Number.isFinite(n) ? Number(n.toFixed(4)) : 0;
+  }
 
   const presets = {
     ecommerce: { gross: '320', cbm: '4.5', rate: '28', addon: '1.5' },
@@ -71,8 +76,9 @@
     const divisorPerCbm = volStandard === '6000' ? (1000 / 6) : 167;
     const rawVolume = cbm * divisorPerCbm;
     const volume = volStandard === '6000' ? roundHalfKg(rawVolume) : rawVolume;
-    const bubble = volume > gross;
-    const fullWeight = bubble ? volume : (volStandard === '6000' ? roundHalfKg(gross) : gross);
+    const bubble = rawVolume > gross + 1e-9;
+    const roundedGross = volStandard === '6000' ? roundHalfKg(gross) : gross;
+    const fullWeight = bubble ? Math.max(volume, roundedGross) : roundedGross;
     const baselineAddonWeight = basisKey === 'gross' ? gross : fullWeight;
     const baselineCost = rate * fullWeight + addon * baselineAddonWeight;
 
@@ -177,46 +183,149 @@
     return unitTokenToCmScale(token, defaultScale);
   }
 
-  // Parse multi-line WeChat / Excel packing list strings like "60*40*50 25ctns", "120cm*100cm*145cm*2托", "20箱 60*40*50cm"
-  function parsePackingListText(rawText, defaultUnit) {
+  function stripWeightAndVolumeTokens(text) {
+    return String(text || '')
+      .replace(/(?:单件重|单重|毛重|净重|总重|实重|weight|g\.?w\.?|n\.?w\.?)?\s*[:：=]?\s*\d+(?:\.\d+)?\s*(?:kgs?|g|lbs?|tons?|t|公斤|千克|吨|磅)(?:\s*\/\s*(?:ctns?|pcs?|plts?|箱|件|托|板))?(?![a-zA-Z])/gi, ' ')
+      .replace(/(?:总体积|体积|方数|vol(?:ume)?)?\s*[:：=]?\s*\d+(?:\.\d+)?\s*(?:cbm|m3|m³|立方米?|方)(?![a-zA-Z])/gi, ' ');
+  }
+
+  function isLikelyHeaderLine(line, isFirstNonEmpty) {
+    const s = String(line || '').trim();
+    if (!s) return true;
+    if (!isFirstNonEmpty) return false;
+    return /^(?:序号|箱号|品名|货物|唛头|长|宽|高|尺寸|箱规|规格|件数|箱数|托数|数量|单重|毛重|净重|重量|总重|实重|体积|方数|单位|备注|no\.?|item|cargo|length|width|height|l|w|h|dim(?:ension)?s?|size|qty|quantity|pcs|ctns?|cartons?|plts?|pallets?|weight|g\.?w\.?|n\.?w\.?|cbm|vol(?:ume)?|m3|m³|cm|mm|m|inch|in|kg|kgs|[\s\t,，/|()（）[\]【】*×xX:：_-])+$/i.test(s);
+  }
+
+  // Parse multi-line WeChat / Excel packing list strings with strict weight-exclusion, tab-column support, and unparsed line tracking
+  function parsePackingListDetailed(rawText, defaultUnit) {
     const defScale = defaultUnit === 'mm' ? 0.1 : (defaultUnit === 'inch' ? 2.54 : 1);
     const cleaned = String(rawText || '').replace(/(\d),(?=\d{3}(?:\D|$))/g, '$1');
-    const lines = cleaned.split(/[\r\n;；]+/).map(s => s.trim()).filter(Boolean);
+    const rawLines = cleaned.split(/[\r\n;；]+/);
     const parsedRows = [];
-    const lineRe = /(\d+(?:\.\d+)?)\s*(毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m(?![a-zA-Z0-9³²]))?\s*[xX×*＊\/]\s*(\d+(?:\.\d+)?)\s*(毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m(?![a-zA-Z0-9³²]))?\s*[xX×*＊\/]\s*(\d+(?:\.\d+)?)\s*(毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m(?![a-zA-Z0-9³²]))?(?:\s*(?:[xX×*＊\/／,，]|共|-|\s)\s*(\d+)\s*(?:ctns?|cartons?|pcs?|plts?|pallets?|pkgs?|boxes?|箱|件|托|板|卡板)?)?/i;
+    const unparsed = [];
 
-    lines.forEach(line => {
-      const m = line.match(lineRe);
-      if (!m) return;
-      const rawL = Number(m[1]);
-      const rawW = Number(m[3]);
-      const rawH = Number(m[5]);
-      if (![rawL, rawW, rawH].every(n => Number.isFinite(n) && n > 0)) return;
+    const tripleRe = /(\d+(?:\.\d+)?)\s*(毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m(?![a-zA-Z0-9³²]))?\s*[xX×*＊\/]\s*(\d+(?:\.\d+)?)\s*(毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m(?![a-zA-Z0-9³²]))?\s*[xX×*＊\/]\s*(\d+(?:\.\d+)?)\s*(毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m(?![a-zA-Z0-9³²]))?(?:\s*[xX×*＊]\s*(\d+)(?![.\d]|\s*(?:毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m|kgs?|g|lbs?|tons?|t|cbm|公斤|千克|吨|磅|立方|方))\s*(?:ctns?|cartons?|pcs?|plts?|pallets?|pkgs?|boxes?|sets?|箱|件|托|板|卡板|包|捆)?|\s*(?:[\/／,，]|共|-|\s)\s*(\d+)\s*(?:ctns?|cartons?|pcs?|plts?|pallets?|pkgs?|boxes?|sets?|箱|件|托|板|卡板|包|捆))?/i;
+    const pcsTokenRe = /(\d+)\s*(?:ctns?|cartons?|pcs?|plts?|pallets?|pkgs?|boxes?|sets?|箱|件|托|板|卡板|包|捆)(?![a-zA-Z])/i;
+    const wtVolCellRe = /^(?:单件重|单重|毛重|净重|总重|实重|体积|方数|weight|gw|nw|vol(?:ume)?)?\s*[:：=]?\s*\d+(?:\.\d+)?\s*(?:kgs?|g|lbs?|tons?|t|cbm|m3|m³|公斤|千克|吨|磅|立方米?|方)(?:\s*\/\s*(?:ctns?|pcs?|plts?|箱|件|托|板))?$/i;
+    const pcsCellRe = /^(\d+)\s*(?:ctns?|cartons?|pcs?|plts?|pallets?|pkgs?|boxes?|sets?|箱|件|托|板|卡板|包|捆)$/i;
+    const dimCellRe = /^(\d+(?:\.\d+)?)\s*(毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m(?![a-zA-Z0-9³²]))?$/i;
 
-      const explicitUnit = m[6] || m[4] || m[2] || '';
-      const sharedScale = explicitUnit
-        ? unitTokenToCmScale(explicitUnit, defScale)
-        : detectLineUnitScale(line, defScale);
-      const scL = m[2] ? unitTokenToCmScale(m[2], sharedScale) : sharedScale;
-      const scW = m[4] ? unitTokenToCmScale(m[4], sharedScale) : sharedScale;
-      const scH = m[6] ? unitTokenToCmScale(m[6], sharedScale) : sharedScale;
+    let seenFirstNonEmpty = false;
+    rawLines.forEach((origLine, idx) => {
+      const line = origLine.trim();
+      if (!line) return;
+      const isFirst = !seenFirstNonEmpty;
+      seenFirstNonEmpty = true;
+      if (isLikelyHeaderLine(line, isFirst)) return;
 
-      let pcs = m[7] ? Math.max(1, Math.round(Number(m[7]))) : 0;
-      if (!pcs) {
-        const rest = line.slice(0, m.index) + ' ' + line.slice(m.index + m[0].length);
-        const qMatch = rest.match(/(\d+)\s*(?:ctns?|cartons?|pcs?|plts?|pallets?|pkgs?|boxes?|箱|件|托|板|卡板)/i);
-        pcs = qMatch ? Math.max(1, Math.round(Number(qMatch[1]))) : 1;
+      const lineNo = idx + 1;
+      const stripped = stripWeightAndVolumeTokens(line);
+      const m = stripped.match(tripleRe);
+      if (m) {
+        const rawL = Number(m[1]);
+        const rawW = Number(m[3]);
+        const rawH = Number(m[5]);
+        if ([rawL, rawW, rawH].every(n => Number.isFinite(n) && n > 0)) {
+          const explicitUnit = m[6] || m[4] || m[2] || '';
+          const sharedScale = explicitUnit
+            ? unitTokenToCmScale(explicitUnit, defScale)
+            : detectLineUnitScale(stripped, defScale);
+          const scL = m[2] ? unitTokenToCmScale(m[2], sharedScale) : sharedScale;
+          const scW = m[4] ? unitTokenToCmScale(m[4], sharedScale) : sharedScale;
+          const scH = m[6] ? unitTokenToCmScale(m[6], sharedScale) : sharedScale;
+
+          let pcs = 0;
+          if (m[7]) pcs = Math.max(1, Math.round(Number(m[7])));
+          else if (m[8]) pcs = Math.max(1, Math.round(Number(m[8])));
+
+          if (!pcs) {
+            const rest = (stripped.slice(0, m.index) + ' ' + stripped.slice(m.index + m[0].length)).trim();
+            const qMatch = rest.match(pcsTokenRe);
+            if (qMatch) {
+              pcs = Math.max(1, Math.round(Number(qMatch[1])));
+            } else if (line.includes('\t')) {
+              const tailTabs = stripped.slice(m.index + m[0].length).split(/\t+/).map(s => s.trim()).filter(Boolean);
+              const bareInt = tailTabs.find(c => /^\d+$/.test(c) && Number(c) >= 1);
+              pcs = bareInt ? Math.round(Number(bareInt)) : 1;
+            } else {
+              pcs = 1;
+            }
+          }
+
+          parsedRows.push({
+            L: cleanNum(rawL * scL),
+            W: cleanNum(rawW * scW),
+            H: cleanNum(rawH * scH),
+            pcs
+          });
+          return;
+        }
       }
 
-      parsedRows.push({
-        L: +(rawL * scL).toFixed(1),
-        W: +(rawW * scW).toFixed(1),
-        H: +(rawH * scH).toFixed(1),
-        pcs
-      });
+      // Excel Tab-delimited multi-column fallback (e.g. "100\t80\t60\t5" or "50cm\t40cm\t35cm\t20件\t80kg")
+      if (line.includes('\t')) {
+        const cells = line.split(/\t+/).map(c => c.trim()).filter(Boolean);
+        let explicitPcs = 0;
+        const dimCells = [];
+        let hasUnexpectedNumeric = false;
+
+        cells.forEach(cell => {
+          if (wtVolCellRe.test(cell)) return;
+          const pm = cell.match(pcsCellRe);
+          if (pm && !explicitPcs) {
+            explicitPcs = Math.max(1, Math.round(Number(pm[1])));
+            return;
+          }
+          const dm = cell.match(dimCellRe);
+          if (dm) {
+            dimCells.push({ val: Number(dm[1]), unit: dm[2] || '' });
+            return;
+          }
+          if (/\d/.test(cell) && !/^(?:#?\d+|箱号\d+|item\s*\d+|no\.?\s*\d+)$/i.test(cell)) {
+            const subStripped = stripWeightAndVolumeTokens(cell).trim();
+            const subPcs = subStripped.match(pcsCellRe);
+            if (subPcs && !explicitPcs) {
+              explicitPcs = Math.max(1, Math.round(Number(subPcs[1])));
+            } else if (/\d/.test(subStripped)) {
+              hasUnexpectedNumeric = true;
+            }
+          }
+        });
+
+        if (!hasUnexpectedNumeric && dimCells.length >= 3 && dimCells.length <= 4) {
+          let pcs = explicitPcs;
+          let dimsUse = dimCells;
+          if (!pcs && dimCells.length === 4 && !dimCells[3].unit && Number.isInteger(dimCells[3].val) && dimCells[3].val >= 1) {
+            pcs = dimCells[3].val;
+            dimsUse = dimCells.slice(0, 3);
+          } else if (!pcs && dimCells.length === 3) {
+            pcs = 1;
+          }
+          if (dimsUse.length === 3 && pcs >= 1 && dimsUse.every(d => Number.isFinite(d.val) && d.val > 0)) {
+            const explicitU = dimsUse[2].unit || dimsUse[1].unit || dimsUse[0].unit || '';
+            const sharedScale = explicitU ? unitTokenToCmScale(explicitU, defScale) : detectLineUnitScale(stripped, defScale);
+            const sc0 = dimsUse[0].unit ? unitTokenToCmScale(dimsUse[0].unit, sharedScale) : sharedScale;
+            const sc1 = dimsUse[1].unit ? unitTokenToCmScale(dimsUse[1].unit, sharedScale) : sharedScale;
+            const sc2 = dimsUse[2].unit ? unitTokenToCmScale(dimsUse[2].unit, sharedScale) : sharedScale;
+            parsedRows.push({
+              L: cleanNum(dimsUse[0].val * sc0),
+              W: cleanNum(dimsUse[1].val * sc1),
+              H: cleanNum(dimsUse[2].val * sc2),
+              pcs
+            });
+            return;
+          }
+        }
+      }
+
+      unparsed.push({ lineNo, raw: line });
     });
 
-    return parsedRows;
+    return { rows: parsedRows, unparsed };
+  }
+
+  function parsePackingListText(rawText, defaultUnit) {
+    return parsePackingListDetailed(rawText, defaultUnit).rows;
   }
 
   // Evaluate IATA Weight Break-point optimization (M / N / +45 / +100 / +300 / +500 / +1000kg)
@@ -229,69 +338,84 @@
 
     if (!activeTiers.length) return null;
 
-    // Case 1: cw is below the lowest entered tier threshold (e.g. cw=32kg when N(<45kg) is blank and +45kg is the lowest filled tier)
-    const firstTier = activeTiers[0];
-    if (cw < firstTier.minKg) {
-      const thresholdRawCost = firstTier.minKg * firstTier.rate;
-      const thresholdCost = Math.max(minCharge, thresholdRawCost);
-      const minTriggered = minCharge > 0 && thresholdRawCost < minCharge;
+    // Locate the exact standard IATA bracket that cw belongs to (e.g. 80kg -> +45kg; 32kg -> N (<45kg))
+    const expectedBracket = TIER_BRACKETS.find(b => cw >= b.minKg && cw < b.maxKg) || TIER_BRACKETS[TIER_BRACKETS.length - 1];
+    const directFilledTier = activeTiers.find(t => t.key === expectedBracket.key) || null;
+    const higherFilledTiers = activeTiers.filter(t => t.minKg > cw);
+    const highestFilledTier = activeTiers[activeTiers.length - 1];
 
-      let bestOption = {
-        type: 'threshold',
-        tier: firstTier,
-        billedCw: firstTier.minKg,
-        rate: firstTier.rate,
-        cost: thresholdCost,
-        minTriggered
-      };
+    // Never borrow N (<45kg) for cw >= 45kg, and never borrow a lower tier across an empty intermediate bracket!
+    // Only allow open-ended top-tier inheritance when the tariff ends at a +45/+100/+300/+500 tier (no higher tier filled above it) and cw >= that top tier.
+    let naturalTier = directFilledTier;
+    if (!naturalTier && expectedBracket.key !== 'n' && higherFilledTiers.length === 0 && highestFilledTier.minKg >= 45 && cw >= highestFilledTier.minKg) {
+      naturalTier = highestFilledTier;
+    }
 
-      const higherCandidates = [];
-      for (const nextT of activeTiers) {
-        if (nextT.minKg > firstTier.minKg) {
-          const breakPointKg = nextT.rate < firstTier.rate
-            ? (nextT.minKg * nextT.rate) / firstTier.rate
-            : nextT.minKg;
-          const bumpCost = Math.max(minCharge, nextT.minKg * nextT.rate);
-          higherCandidates.push({
-            tier: nextT,
-            billedCw: nextT.minKg,
-            rate: nextT.rate,
-            cost: bumpCost,
-            breakPointKg
-          });
-          if (bumpCost + 1e-6 < bestOption.cost) {
-            bestOption = {
-              type: 'bump',
-              tier: nextT,
-              billedCw: nextT.minKg,
-              rate: nextT.rate,
-              cost: bumpCost,
-              breakPointKg,
-              saved: thresholdCost - bumpCost
-            };
-          }
+    // Case 1: Applicable bracket for cw is missing — never multiply cw by N(<45kg) or by +100kg rate!
+    if (!naturalTier) {
+      const hasSkippedLowerN = expectedBracket.key !== 'n' && activeTiers.some(t => t.key === 'n');
+      const thresholdCandidates = higherFilledTiers.map(nextT => {
+        const rawCost = nextT.minKg * nextT.rate;
+        const cost = Math.max(minCharge, rawCost);
+        return {
+          tier: nextT,
+          billedCw: nextT.minKg,
+          rate: nextT.rate,
+          cost,
+          minTriggered: minCharge > 0 && rawCost < minCharge
+        };
+      });
+
+      if (!thresholdCandidates.length) {
+        return {
+          inputCw: cw,
+          underMinBracket: true,
+          missingBracket: expectedBracket,
+          hasSkippedLowerN,
+          minCharge,
+          naturalTier: null,
+          naturalCost: null,
+          minTriggered: false,
+          bestOption: {
+            type: 'missing_tier',
+            missingBracket: expectedBracket
+          },
+          nextCandidate: null,
+          higherCandidates: []
+        };
+      }
+
+      let bestThreshold = thresholdCandidates[0];
+      for (const cand of thresholdCandidates) {
+        if (cand.cost + 1e-6 < bestThreshold.cost) {
+          bestThreshold = cand;
         }
       }
 
       return {
         inputCw: cw,
         underMinBracket: true,
+        missingBracket: expectedBracket,
+        hasSkippedLowerN,
         minCharge,
-        naturalTier: firstTier,
-        naturalCost: thresholdCost,
-        minTriggered,
-        bestOption,
-        nextCandidate: higherCandidates[0] || null,
-        higherCandidates
+        naturalTier: bestThreshold.tier,
+        naturalCost: bestThreshold.cost,
+        minTriggered: bestThreshold.minTriggered,
+        bestOption: {
+          type: 'threshold',
+          tier: bestThreshold.tier,
+          billedCw: bestThreshold.billedCw,
+          rate: bestThreshold.rate,
+          cost: bestThreshold.cost,
+          minTriggered: bestThreshold.minTriggered,
+          missingBracket: expectedBracket
+        },
+        nextCandidate: thresholdCandidates[1] || null,
+        higherCandidates: thresholdCandidates
       };
     }
 
-    // Case 2: cw >= lowest available tier threshold
-    let naturalTier = firstTier;
-    for (const t of activeTiers) {
-      if (cw >= t.minKg) naturalTier = t;
-    }
-
+    // Case 2: Applicable natural tier rate is present
     const naturalRawCost = cw * naturalTier.rate;
     const naturalCost = Math.max(minCharge, naturalRawCost);
     const minTriggered = minCharge > 0 && naturalRawCost < minCharge;
@@ -306,36 +430,36 @@
     };
 
     const higherCandidates = [];
-    for (const nextT of activeTiers) {
-      if (nextT.minKg > cw) {
-        const breakPointKg = nextT.rate < naturalTier.rate
-          ? (nextT.minKg * nextT.rate) / naturalTier.rate
-          : nextT.minKg;
-        const bumpCost = Math.max(minCharge, nextT.minKg * nextT.rate);
-        higherCandidates.push({
+    for (const nextT of higherFilledTiers) {
+      const breakPointKg = nextT.rate < naturalTier.rate
+        ? (nextT.minKg * nextT.rate) / naturalTier.rate
+        : nextT.minKg;
+      const bumpCost = Math.max(minCharge, nextT.minKg * nextT.rate);
+      higherCandidates.push({
+        tier: nextT,
+        billedCw: nextT.minKg,
+        rate: nextT.rate,
+        cost: bumpCost,
+        breakPointKg
+      });
+      if (bumpCost + 1e-6 < bestOption.cost) {
+        bestOption = {
+          type: 'bump',
           tier: nextT,
           billedCw: nextT.minKg,
           rate: nextT.rate,
           cost: bumpCost,
-          breakPointKg
-        });
-        if (bumpCost + 1e-6 < bestOption.cost) {
-          bestOption = {
-            type: 'bump',
-            tier: nextT,
-            billedCw: nextT.minKg,
-            rate: nextT.rate,
-            cost: bumpCost,
-            breakPointKg,
-            saved: naturalCost - bumpCost
-          };
-        }
+          breakPointKg,
+          saved: naturalCost - bumpCost
+        };
       }
     }
 
     return {
       inputCw: cw,
       underMinBracket: false,
+      missingBracket: null,
+      hasSkippedLowerN: false,
       minCharge,
       naturalTier,
       naturalCost,
@@ -354,8 +478,9 @@
     const div = std === '6000' ? (1000 / 6) : 167;
     const rawVol = cbm * div;
     const volWt = std === '6000' ? roundHalfKg(rawVol) : rawVol;
-    const isBubble = volWt > gross;
-    const fullWt = isBubble ? volWt : (std === '6000' ? roundHalfKg(gross) : gross);
+    const isBubble = rawVol > gross + 1e-9;
+    const roundedGross = std === '6000' ? roundHalfKg(gross) : gross;
+    const fullWt = isBubble ? Math.max(volWt, roundedGross) : roundedGross;
 
     function calcOne(ch) {
       const ratio = Number.isFinite(ch.ratio) ? ch.ratio : 1;
@@ -380,6 +505,7 @@
       calculate,
       parseInputs,
       parsePackingListText,
+      parsePackingListDetailed,
       evaluateTierBreakpoint,
       evaluateChannelPk,
       methods,
@@ -398,6 +524,8 @@
   let copyToken = 0;
   // Canonical packing rows in CM: [{ L, W, H, pcs }]
   let packRowsCm = [];
+  let lastUnparsedLines = [];
+  let unparsedConfirmed = true;
   let latestTierCopyText = '';
   let latestAbCopyText = '';
 
@@ -419,42 +547,130 @@
     return u === 'mm' || u === 'inch' ? u : 'cm';
   }
 
-  async function copyTextToClipboard(text, onDone) {
+  function tryFallbackExecCopy(text) {
+    let ta = null;
     try {
-      await navigator.clipboard.writeText(text);
-      if (onDone) onDone(true);
-    } catch {
-      const ta = document.createElement('textarea');
+      ta = document.createElement('textarea');
       ta.value = text;
+      ta.setAttribute('readonly', '');
       ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand('copy'); } catch {}
+      const ok = document.execCommand('copy') === true;
       document.body.removeChild(ta);
-      if (onDone) onDone(false);
+      return ok;
+    } catch {
+      if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
+      return false;
     }
   }
+
+  async function copyTextToClipboard(text, onDone) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        await navigator.clipboard.writeText(text);
+        if (onDone) onDone(true);
+        return true;
+      } catch {
+        const ok = tryFallbackExecCopy(text);
+        if (onDone) onDone(ok);
+        return ok;
+      }
+    }
+    const ok = tryFallbackExecCopy(text);
+    if (onDone) onDone(ok);
+    return ok;
+  }
+
+  function showManualCopyFallback(boxId, taId, text) {
+    const box = $(boxId);
+    const ta = $(taId);
+    if (!box || !ta) return;
+    box.hidden = false;
+    ta.value = text;
+    setTimeout(() => {
+      ta.focus();
+      ta.select();
+    }, 20);
+  }
+
+  function hideManualCopyFallback(boxId) {
+    const box = $(boxId);
+    if (box) box.hidden = true;
+  }
+
+  document.querySelectorAll('[data-close-manual]').forEach(btn => {
+    btn.addEventListener('click', () => hideManualCopyFallback(btn.dataset.closeManual));
+  });
 
   function flashBtnText(btn, msg) {
     if (!btn) return;
     const prev = btn.dataset.origText || btn.textContent;
     btn.dataset.origText = prev;
     btn.textContent = msg;
-    setTimeout(() => { btn.textContent = prev; }, 1800);
+    setTimeout(() => { btn.textContent = prev; }, 2200);
+  }
+
+  function hidePackParseAlert() {
+    const alertEl = $('pack-parse-alert');
+    if (alertEl) {
+      alertEl.hidden = true;
+      alertEl.replaceChildren();
+    }
+  }
+
+  function renderPackParseAlert() {
+    const alertEl = $('pack-parse-alert');
+    if (!alertEl) return;
+    if (!lastUnparsedLines.length) {
+      hidePackParseAlert();
+      return;
+    }
+    alertEl.hidden = false;
+    alertEl.replaceChildren();
+
+    const title = document.createElement('strong');
+    title.textContent = `检测到 ${lastUnparsedLines.length} 行格式无法自动识别长×宽×高：`;
+    alertEl.append(title, document.createElement('br'));
+
+    const detail = document.createElement('span');
+    detail.textContent = lastUnparsedLines
+      .map(u => `第 ${u.lineNo} 行「${u.raw}」`)
+      .join('；') + (unparsedConfirmed ? '（已确认忽略未识别行，仅按已识别行汇总）' : '（为防漏算，尚未自动覆盖主表总 CBM，请修正上方文本后重新识别，或确认仅按已识别行汇总）');
+    alertEl.append(detail);
+
+    if (!unparsedConfirmed && packRowsCm.length > 0) {
+      const actions = document.createElement('div');
+      actions.className = 'pack-parse-alert-actions';
+      const confirmBtn = document.createElement('button');
+      confirmBtn.type = 'button';
+      confirmBtn.className = 'mini-btn is-primary';
+      confirmBtn.id = 'btn-confirm-partial-pack';
+      confirmBtn.textContent = `确认忽略未识别行，仅按已识别 ${packRowsCm.length} 行填入总 CBM`;
+      confirmBtn.addEventListener('click', () => {
+        unparsedConfirmed = true;
+        renderPackParseAlert();
+        syncPackingSummary(true);
+      });
+      actions.append(confirmBtn);
+      alertEl.append(actions);
+    }
   }
 
   /* ===================== PACKING LIST MULTI-ROW PANEL ===================== */
   function getPackingStats() {
     let totalPcs = 0;
     let totalCbm = 0;
-    const valid = packRowsCm.filter(r => r.L > 0 && r.W > 0 && r.H > 0 && r.pcs > 0);
+    const activeRows = (lastUnparsedLines.length > 0 && !unparsedConfirmed) ? [] : packRowsCm;
+    const valid = activeRows.filter(r => r.L > 0 && r.W > 0 && r.H > 0 && r.pcs > 0);
     valid.forEach(r => {
       totalPcs += r.pcs;
       totalCbm += ((r.L * r.W * r.H) / 1e6) * r.pcs;
     });
     const dimsStr = valid
-      .map(r => `${Math.round(r.L)}x${Math.round(r.W)}x${Math.round(r.H)}cm*${r.pcs}pcs`)
+      .map(r => `${cleanNum(r.L)}x${cleanNum(r.W)}x${cleanNum(r.H)}cm*${r.pcs}pcs`)
       .join('; ');
     return { valid, totalPcs, totalCbm, dimsStr };
   }
@@ -472,9 +688,9 @@
       div.className = 'pack-row';
       div.innerHTML = `
         <span class="pack-row-idx">#${idx + 1}</span>
-        <input type="number" min="0" step="any" data-pfield="L" placeholder="长 (${unit})" value="${row.L ? +(row.L * factorFromCm).toFixed(1) : ''}">
-        <input type="number" min="0" step="any" data-pfield="W" placeholder="宽 (${unit})" value="${row.W ? +(row.W * factorFromCm).toFixed(1) : ''}">
-        <input type="number" min="0" step="any" data-pfield="H" placeholder="高 (${unit})" value="${row.H ? +(row.H * factorFromCm).toFixed(1) : ''}">
+        <input type="number" min="0" step="any" data-pfield="L" placeholder="长 (${unit})" value="${row.L ? cleanNum(row.L * factorFromCm) : ''}">
+        <input type="number" min="0" step="any" data-pfield="W" placeholder="宽 (${unit})" value="${row.W ? cleanNum(row.W * factorFromCm) : ''}">
+        <input type="number" min="0" step="any" data-pfield="H" placeholder="高 (${unit})" value="${row.H ? cleanNum(row.H * factorFromCm) : ''}">
         <input type="number" min="1" step="1" data-pfield="pcs" placeholder="件数" value="${row.pcs || 1}">
         <button type="button" class="mini-btn" data-pdel="${idx}">删除</button>
       `;
@@ -483,14 +699,14 @@
           const f = inp.dataset.pfield;
           const v = Math.max(0, Number(inp.value) || 0);
           if (f === 'pcs') packRowsCm[idx].pcs = Math.max(1, Math.round(v || 1));
-          else packRowsCm[idx][f] = +(v * toCm).toFixed(2);
-          syncPackingSummary(true);
+          else packRowsCm[idx][f] = cleanNum(v * toCm);
+          syncPackingSummary(unparsedConfirmed);
         });
       });
       div.querySelector('[data-pdel]').addEventListener('click', () => {
         packRowsCm.splice(idx, 1);
         renderPackRows();
-        syncPackingSummary(true);
+        syncPackingSummary(unparsedConfirmed);
       });
       listEl.append(div);
     });
@@ -498,9 +714,27 @@
   }
 
   function syncPackingSummary(autoWriteCbm) {
-    const { valid, totalPcs, totalCbm } = getPackingStats();
+    const rawValid = packRowsCm.filter(r => r.L > 0 && r.W > 0 && r.H > 0 && r.pcs > 0);
+    const rawTotalPcs = rawValid.reduce((s, r) => s + r.pcs, 0);
+    const rawTotalCbm = rawValid.reduce((s, r) => s + ((r.L * r.W * r.H) / 1e6) * r.pcs, 0);
     const readout = $('pack-total-readout');
     const pill = $('pack-summary-pill');
+
+    if (lastUnparsedLines.length > 0 && !unparsedConfirmed) {
+      const partRounded = +rawTotalCbm.toFixed(3);
+      if (readout) {
+        readout.textContent = rawValid.length
+          ? `存在 ${lastUnparsedLines.length} 行未识别（暂缓同步至主表）：已识别 ${rawValid.length} 组 · ${rawTotalPcs} 件 · ${partRounded} CBM，请先修正未识别行或点击上方确认按钮。`
+          : `共 ${lastUnparsedLines.length} 行未识别到有效长×宽×高格式，请核对上方红色提示。`;
+      }
+      if (pill) {
+        pill.textContent = `含 ${lastUnparsedLines.length} 行未识别 · 待确认`;
+      }
+      updateCrossPageLinks();
+      return;
+    }
+
+    const { valid, totalPcs, totalCbm } = getPackingStats();
     if (!valid.length) {
       if (readout) readout.textContent = '尚未录入有效分箱尺寸（可在上方粘贴箱单或点击「+ 添加箱规行」）。';
       if (pill) pill.textContent = $('packing-panel')?.open ? '收起面板 ↑' : '点击展开 ↓';
@@ -526,10 +760,12 @@
     const grossVal = String($('gross')?.value || '').trim();
     const cbmVal = String($('cbm')?.value || '').trim();
     const { valid, totalPcs, dimsStr } = getPackingStats();
+    const totalGross = Number(grossVal) > 0 ? cleanNum(grossVal) : 0;
+    const totalCbmNum = Number(cbmVal) > 0 ? cleanNum(cbmVal) : 0;
 
     const inqParams = new URLSearchParams();
-    if (Number(grossVal) > 0) inqParams.set('gross', String(+Number(grossVal).toFixed(2)));
-    if (Number(cbmVal) > 0) inqParams.set('cbm', String(+Number(cbmVal).toFixed(3)));
+    if (totalGross > 0) inqParams.set('gross', String(totalGross));
+    if (totalCbmNum > 0) inqParams.set('cbm', String(totalCbmNum));
     if (totalPcs > 0) inqParams.set('pcs', String(totalPcs));
     if (dimsStr) inqParams.set('dims', dimsStr);
     inqParams.set('from', 'calculator');
@@ -541,18 +777,22 @@
     if (uldLink) {
       const uldHash = new URLSearchParams();
       uldHash.set('wb', '1');
-      if (valid.length) {
-        const totalGross = Number(grossVal) > 0 ? Number(grossVal) : 0;
-        const perPieceKg = totalGross > 0 && totalPcs > 0 ? Math.max(1, Math.round(totalGross / totalPcs)) : 500;
+      if (valid.length === 1) {
+        // Single spec row: exact per-piece weight if totalGross entered, else 0 (triggers ULD missing-weight prompt, never fake 500kg!)
+        const r = valid[0];
+        const perPieceKg = totalGross > 0 && r.pcs > 0 ? cleanNum(totalGross / r.pcs) : 0;
+        uldHash.set('rows', `${cleanNum(r.L)}x${cleanNum(r.W)}x${cleanNum(r.H)}x${perPieceKg}x${r.pcs}x1`);
+      } else if (valid.length > 1) {
+        // Multi-row packing list without per-row weights: never average total gross across different sizes; pass 0 unit weight + lot_gross hint
         const rowsParam = valid
-          .map(r => `${Math.round(r.L)}x${Math.round(r.W)}x${Math.round(r.H)}x${perPieceKg}x${r.pcs}x1`)
+          .map(r => `${cleanNum(r.L)}x${cleanNum(r.W)}x${cleanNum(r.H)}x0x${r.pcs}x1`)
           .join(';');
         uldHash.set('rows', rowsParam);
-      } else if (Number(cbmVal) > 0 || Number(grossVal) > 0) {
-        const g = Number(grossVal) > 0 ? Math.round(Number(grossVal)) : 500;
-        const c = Number(cbmVal) > 0 ? Number(cbmVal) : 1.68;
-        const edgeCm = Math.max(40, Math.min(300, Math.round(Math.cbrt(c * 1e6))));
-        uldHash.set('rows', `${edgeCm}x${edgeCm}x${edgeCm}x${g}x1x1`);
+        if (totalGross > 0) uldHash.set('lot_gross', String(totalGross));
+      } else if (totalCbmNum > 0 || totalGross > 0) {
+        // No dimensions entered: never fabricate a Math.cbrt cube! Pass empty dimensions (0x0x0) so ULD prompts for real L×W×H
+        uldHash.set('rows', `0x0x0x${totalGross > 0 ? totalGross : 0}x1x1`);
+        if (totalCbmNum > 0) uldHash.set('lot_cbm', String(totalCbmNum));
       }
       uldLink.href = `uld.html#${uldHash.toString()}`;
     }
@@ -664,7 +904,16 @@
       cpBtn.className = 'row-copy-btn';
       cpBtn.textContent = '复制报价';
       cpBtn.addEventListener('click', () => {
-        copyTextToClipboard(buildSingleRowCustomerQuote(result, baseRow), () => flashBtnText(cpBtn, '✓ 已复制'));
+        const quoteTxt = buildSingleRowCustomerQuote(result, baseRow);
+        copyTextToClipboard(quoteTxt, ok => {
+          if (ok) {
+            hideManualCopyFallback('calc-row-manual-copy');
+            flashBtnText(cpBtn, '✓ 已复制');
+          } else {
+            flashBtnText(cpBtn, '请手动复制 ↓');
+            showManualCopyFallback('calc-row-manual-copy', 'calc-row-manual-ta', quoteTxt);
+          }
+        });
       });
       actTd.append(cpBtn);
       tr.append(actTd);
@@ -674,7 +923,7 @@
         heavyPanel.hidden = false;
         const hm = result.heavyMetrics;
         const ratioInt = Math.round(hm.densityKgPerCbm);
-        const tierHint = ratioInt >= 500 ? '1:500 超高比重特价档' : (ratioInt >= 300 ? '1:300 重货优惠档' : '平重货区间');
+        const tierHint = hm.densityKgPerCbm >= 500 ? '1:500 超高比重特价档' : (hm.densityKgPerCbm >= 300 ? '1:300 重货优惠档' : '平重货区间');
         $('heavy-density-val').textContent = `1 : ${ratioInt}（${hm.densityKgPerCbm.toFixed(1)} kg/CBM）`;
         $('heavy-flat-cbm-val').textContent = `${hm.maxFlatCbm.toFixed(2)} CBM（当前仅 ${result.cbm} CBM）`;
         $('heavy-free-cbm-val').textContent = hm.freeBubbleCbm > 0.005
@@ -714,7 +963,16 @@
         cpBtn.className = 'row-copy-btn';
         cpBtn.textContent = '复制本档';
         cpBtn.addEventListener('click', () => {
-          copyTextToClipboard(buildSingleRowCustomerQuote(result, r), () => flashBtnText(cpBtn, '✓ 已复制'));
+          const quoteTxt = buildSingleRowCustomerQuote(result, r);
+          copyTextToClipboard(quoteTxt, ok => {
+            if (ok) {
+              hideManualCopyFallback('calc-row-manual-copy');
+              flashBtnText(cpBtn, '✓ 已复制');
+            } else {
+              flashBtnText(cpBtn, '请手动复制 ↓');
+              showManualCopyFallback('calc-row-manual-copy', 'calc-row-manual-ta', quoteTxt);
+            }
+          });
         });
         actTd.append(cpBtn);
         tr.append(actTd);
@@ -808,7 +1066,8 @@
     const std = getSelectedVolStandard();
     const div = std === '6000' ? (1000 / 6) : 167;
     const vol = std === '6000' ? roundHalfKg(c * div) : c * div;
-    if (vol <= g || src === 'full') return Math.max(g, vol);
+    const gRounded = std === '6000' ? roundHalfKg(g) : g;
+    if (vol <= g || src === 'full') return Math.max(gRounded, vol);
     let ratio = 1;
     if (src === 'custom_ratio') {
       const cr = getOptionalCustomRatio();
@@ -847,18 +1106,31 @@
     const res = evaluateTierBreakpoint(cw, tierRates);
     if (!res) return;
 
+    if (res.bestOption.type === 'missing_tier') {
+      verdictEl.className = 'verdict-banner is-info';
+      const missLbl = res.missingBracket ? res.missingBracket.label : '对应重量档';
+      const skipNote = res.hasSkippedLowerN ? '（已填的 N (<45kg) 散货价仅适用于 45kg 以下，严禁跨空档直乘当前计费重）' : '';
+      verdictEl.innerHTML = `<strong>缺少本档 ${missLbl} 及更高档有效单价：</strong>当前计费重 <strong>${fmt(res.inputCw)} kg</strong> 归属 <strong>${missLbl}</strong> 档${skipNote}，请补填上方 <strong>${missLbl}</strong> 或更高门槛档单价后再测算。`;
+      latestTierCopyText = '';
+      if (copyBtn) copyBtn.disabled = true;
+      return;
+    }
+
     if (res.bestOption.type === 'bump') {
       verdictEl.className = 'verdict-banner is-win';
-      const baseDesc = res.underMinBracket
-        ? `按 ${res.naturalTier.label} 门槛（${res.naturalTier.minKg} kg × ${fmt(res.naturalTier.rate)}）需 ${fmtMoney(res.naturalCost)}`
-        : `按本档 ${res.naturalTier.label} 实算需 ${fmt(res.inputCw)} × ${fmt(res.naturalTier.rate)} = ${fmtMoney(res.naturalCost)}`;
+      const baseDesc = `按本档 ${res.naturalTier.label} 实算需 ${fmt(res.inputCw)} × ${fmt(res.naturalTier.rate)} = ${fmtMoney(res.naturalCost)}`;
       verdictEl.innerHTML = `<strong>触发自动靠级优惠（立省 ${fmtMoney(res.bestOption.saved)}）：</strong>当前计费重 <strong>${fmt(res.inputCw)} kg</strong> 已越过 <strong>${res.bestOption.tier.label}</strong> 靠级临界点（<strong>${fmt(res.bestOption.breakPointKg)} kg</strong>）——${baseDesc}；<strong>靠 ${res.bestOption.billedCw} kg 等级按 ${fmt(res.bestOption.rate)}/kg 计收仅需 ${fmtMoney(res.bestOption.cost)}</strong>！`;
-      latestTierCopyText = `【阶梯运价靠级测算】当前计费重 ${fmt(res.inputCw)} kg（超靠级临界点 ${fmt(res.bestOption.breakPointKg)} kg）：原档计收为 ${fmtMoney(res.naturalCost)}，靠 ${res.bestOption.tier.label}（${res.bestOption.billedCw} kg × ${fmt(res.bestOption.rate)}/kg）计收仅 ${fmtMoney(res.bestOption.cost)}，立省 ${fmtMoney(res.bestOption.saved)}。`;
+      latestTierCopyText = `【阶梯运价靠级测算】当前计费重 ${fmt(res.inputCw)} kg（超靠级临界点 ${fmt(res.bestOption.breakPointKg)} kg）：原档 ${res.naturalTier.label} 实算为 ${fmtMoney(res.naturalCost)}，靠 ${res.bestOption.tier.label}（${res.bestOption.billedCw} kg × ${fmt(res.bestOption.rate)}/kg）计收仅 ${fmtMoney(res.bestOption.cost)}，立省 ${fmtMoney(res.bestOption.saved)}。`;
     } else if (res.bestOption.type === 'threshold') {
       verdictEl.className = 'verdict-banner is-info';
+      const missLbl = res.missingBracket ? res.missingBracket.label : '适用低档';
+      const skipNote = res.hasSkippedLowerN ? '（注：已填 N (<45kg) 仅适用于 <45kg 散货，不跨空档套用）' : '';
       const minTag = res.minTriggered ? `（触发最低收费 M = ${fmtMoney(res.minCharge)}）` : '';
-      verdictEl.innerHTML = `<strong>未填 N (&lt;45kg) 散货单价，按最低已填档 ${res.naturalTier.label} 门槛起算：</strong>当前计费重 <strong>${fmt(res.inputCw)} kg</strong> 低于 ${res.naturalTier.minKg} kg 门槛，按 <strong>${res.bestOption.billedCw} kg × ${fmt(res.bestOption.rate)}/kg = ${fmtMoney(res.bestOption.cost)}</strong>${minTag} 计收（如有 N 档散货单价可补填上方 N 栏比选）。`;
-      latestTierCopyText = `【阶梯运价靠级测算】当前计费重 ${fmt(res.inputCw)} kg（低于 ${res.naturalTier.label} 门槛且未设散货 N 价），按 ${res.bestOption.billedCw} kg × ${fmt(res.bestOption.rate)}/kg 门槛计收，主运费 ${fmtMoney(res.bestOption.cost)}${minTag}。`;
+      const otherThresholds = res.higherCandidates.length > 1
+        ? `；其余已填高档门槛候选：${res.higherCandidates.filter(c => c.tier.key !== res.bestOption.tier.key).map(c => `${c.tier.label} 门槛 ${c.billedCw} kg × ${fmt(c.rate)} = ${fmtMoney(c.cost)}`).join('、')}`
+        : '';
+      verdictEl.innerHTML = `<strong>未填本档 ${missLbl} 单价，仅展示按已填高档门槛起算方案：</strong>当前计费重 <strong>${fmt(res.inputCw)} kg</strong> 所属 <strong>${missLbl}</strong> 单价未填${skipNote}，不得直接用 ${res.bestOption.tier.label} 单价乘 ${fmt(res.inputCw)} kg；按已填更高档门槛计收最优为 <strong>${res.bestOption.tier.label}（${res.bestOption.billedCw} kg × ${fmt(res.bestOption.rate)}/kg = ${fmtMoney(res.bestOption.cost)}）</strong>${minTag}${otherThresholds}。请补填上方 <strong>${missLbl}</strong> 单价后再对比本档实算。`;
+      latestTierCopyText = `【阶梯运价靠级测算】当前计费重 ${fmt(res.inputCw)} kg（未填本档 ${missLbl} 单价），按已填高档 ${res.bestOption.tier.label} 门槛（${res.bestOption.billedCw} kg × ${fmt(res.bestOption.rate)}/kg）起算，主运费 ${fmtMoney(res.bestOption.cost)}${minTag}。`;
     } else {
       verdictEl.className = 'verdict-banner is-info';
       const minTag = res.minTriggered ? `（触发最低收费 M = ${fmtMoney(res.minCharge)}）` : '';
@@ -975,13 +1247,32 @@
     tryLiveCalculate(true);
   });
 
+  function clearPackingMemoryAndUrl() {
+    packRowsCm = [];
+    lastUnparsedLines = [];
+    unparsedConfirmed = true;
+    if ($('pack-paste-input')) $('pack-paste-input').value = '';
+    hidePackParseAlert();
+    hideManualCopyFallback('calc-row-manual-copy');
+    hideManualCopyFallback('tier-manual-copy');
+    hideManualCopyFallback('ab-manual-copy');
+    renderPackRows();
+    syncPackingSummary(false);
+    try {
+      if (window.location.search || window.location.hash) {
+        history.replaceState(null, '', window.location.pathname);
+      }
+    } catch {}
+  }
+
   $('calc-reset-btn')?.addEventListener('click', () => {
     ['gross', 'cbm', 'rate'].forEach(id => { $(id).value = ''; });
     $('addon').value = '0';
     if ($('custom-bubble-pct')) $('custom-bubble-pct').value = '';
     const manualRadio = document.querySelector('input[name="preset"][value="custom"]');
     if (manualRadio) manualRadio.checked = true;
-    resetResults('已清空参数，请重新填写货物实重、体积与单价。', false);
+    clearPackingMemoryAndUrl();
+    resetResults('已清空参数与箱规明细，请重新填写货物实重、体积与单价。', false);
     $('gross').focus();
   });
 
@@ -991,6 +1282,7 @@
 
   document.querySelectorAll('input[name="preset"]').forEach(radio => {
     radio.addEventListener('change', () => {
+      clearPackingMemoryAndUrl();
       const preset = presets[radio.value];
       if (!preset) {
         resetResults('已切换至手动输入，请填写货物参数。', false);
@@ -1011,25 +1303,51 @@
     r.addEventListener('change', () => renderPackRows());
   });
   $('btn-add-pack-row')?.addEventListener('click', () => {
+    lastUnparsedLines = [];
+    unparsedConfirmed = true;
+    hidePackParseAlert();
     packRowsCm.push({ L: 60, W: 40, H: 50, pcs: 10 });
     renderPackRows();
     syncPackingSummary(true);
   });
   $('btn-parse-pack')?.addEventListener('click', () => {
     const raw = $('pack-paste-input')?.value || '';
-    const rows = parsePackingListText(raw, getSelectedPackUnit());
+    const { rows, unparsed } = parsePackingListDetailed(raw, getSelectedPackUnit());
+    lastUnparsedLines = unparsed;
     if (!rows.length) {
-      $('pack-total-readout').textContent = '未识别到有效长×宽×高格式，请按「60*40*50 25ctns」格式输入。';
+      packRowsCm = [];
+      unparsedConfirmed = false;
+      renderPackRows();
+      if (!unparsed.length && String(raw).trim()) {
+        lastUnparsedLines = [{ lineNo: 1, raw: String(raw).trim().slice(0, 60) }];
+      }
+      renderPackParseAlert();
+      $('pack-total-readout').textContent = '未识别到有效长×宽×高格式，请按「60*40*50 25ctns」或 Excel 四列「长 宽 高 件数」格式输入。';
+      syncPackingSummary(false);
       return;
     }
     packRowsCm = rows;
+    unparsedConfirmed = unparsed.length === 0;
+    renderPackParseAlert();
     renderPackRows();
+    if (unparsedConfirmed) {
+      syncPackingSummary(true);
+    } else {
+      if ($('packing-panel')) $('packing-panel').open = true;
+      syncPackingSummary(false);
+    }
+  });
+  $('btn-apply-pack')?.addEventListener('click', () => {
+    unparsedConfirmed = true;
+    renderPackParseAlert();
     syncPackingSummary(true);
   });
-  $('btn-apply-pack')?.addEventListener('click', () => syncPackingSummary(true));
   $('btn-clear-pack')?.addEventListener('click', () => {
     packRowsCm = [];
+    lastUnparsedLines = [];
+    unparsedConfirmed = true;
     if ($('pack-paste-input')) $('pack-paste-input').value = '';
+    hidePackParseAlert();
     renderPackRows();
     syncPackingSummary(false);
   });
@@ -1053,7 +1371,16 @@
   });
   $('btn-tier-copy')?.addEventListener('click', () => {
     if (!latestTierCopyText) return;
-    copyTextToClipboard(latestTierCopyText, () => flashBtnText($('btn-tier-copy'), '✓ 已复制'));
+    const btn = $('btn-tier-copy');
+    copyTextToClipboard(latestTierCopyText, ok => {
+      if (ok) {
+        hideManualCopyFallback('tier-manual-copy');
+        flashBtnText(btn, '✓ 已复制');
+      } else {
+        flashBtnText(btn, '请手动复制 ↓');
+        showManualCopyFallback('tier-manual-copy', 'tier-manual-ta', latestTierCopyText);
+      }
+    });
   });
 
   // Dual-Channel A/B PK events
@@ -1081,7 +1408,16 @@
   });
   $('btn-ab-copy')?.addEventListener('click', () => {
     if (!latestAbCopyText) return;
-    copyTextToClipboard(latestAbCopyText, () => flashBtnText($('btn-ab-copy'), '✓ 已复制'));
+    const btn = $('btn-ab-copy');
+    copyTextToClipboard(latestAbCopyText, ok => {
+      if (ok) {
+        hideManualCopyFallback('ab-manual-copy');
+        flashBtnText(btn, '✓ 已复制');
+      } else {
+        flashBtnText(btn, '请手动复制 ↓');
+        showManualCopyFallback('ab-manual-copy', 'ab-manual-ta', latestAbCopyText);
+      }
+    });
   });
 
   $('calc-copy').addEventListener('click', async () => {
@@ -1091,12 +1427,15 @@
     await copyTextToClipboard(text, ok => {
       if (token !== copyToken) return;
       if (ok) {
+        flashBtnText($('calc-copy'), '✓ 已复制全档文本');
         $('calc-status').textContent = '测算说明已复制到剪贴板，可直接粘贴发送。';
         $('calc-status').className = 'status-line';
       } else {
+        flashBtnText($('calc-copy'), '自动复制受限 · 请手动复制');
         $('calc-output').focus();
         $('calc-output').select();
-        $('calc-status').textContent = '已全选测算文本，请按 ⌘C（Windows 按 Ctrl+C）复制。';
+        $('calc-status').textContent = '当前环境限制自动复制，已全选下方测算文本，请按 ⌘C（Windows 按 Ctrl+C）或长按手动复制。';
+        $('calc-status').className = 'status-line is-error';
       }
     });
   });

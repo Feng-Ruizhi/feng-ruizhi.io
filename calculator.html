@@ -6,7 +6,7 @@
   <title>学习工具｜冯瑞智 · 深圳大运</title>
   <meta name="description" content="冯瑞智的国际空运学习与业务工具箱：包含空运分泡计费重与总运费计算器（支持多规箱单秒贴、1:167与÷6000切换、阶梯靠级Break-point、双渠道总价PK与重货配泡测算）、常规 ULD 板型 3D 与客/货机舱门限重看板、全球航司运力检索引擎。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261215-3">
+  <link rel="stylesheet" href="style.css?v=20261215-5">
   <link rel="canonical" href="https://fengruizhi.cc/calculator.html">
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="学习工具｜冯瑞智 · 深圳大运">
@@ -177,6 +177,58 @@
       background-color: var(--surface);
       border: 1px solid var(--line);
       font-size: var(--text-sm);
+    }
+    .pack-parse-alert {
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid #FCA5A5;
+      background-color: #FEF2F2;
+      color: #991B1B;
+      font-size: var(--text-sm);
+      line-height: 1.55;
+    }
+    .pack-parse-alert strong {
+      color: #7F1D1D;
+    }
+    .pack-parse-alert-actions {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .calc-manual-copy-box {
+      margin: 12px 24px 0;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #FDBA74;
+      background-color: #FFF7ED;
+      font-size: var(--text-sm);
+      color: var(--ink);
+    }
+    .adv-module .calc-manual-copy-box {
+      margin: 12px 0 0;
+    }
+    .calc-manual-copy-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #9A3412;
+    }
+    .calc-manual-copy-box textarea {
+      width: 100%;
+      min-height: 88px;
+      padding: 8px 10px;
+      border: 1px solid #FDBA74;
+      border-radius: 6px;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      resize: vertical;
     }
     /* Results Table & Row Copy */
     .results-table th,
@@ -594,6 +646,8 @@
                 </div>
               </div>
 
+              <div id="pack-parse-alert" class="pack-parse-alert" role="alert" hidden></div>
+
               <div id="pack-rows-list" class="pack-rows-list"></div>
 
               <div class="pack-summary-bar">
@@ -710,6 +764,14 @@
           </table>
         </div>
 
+        <div id="calc-row-manual-copy" class="calc-manual-copy-box" hidden>
+          <div class="calc-manual-copy-head">
+            <span id="calc-row-manual-title">当前环境限制自动写入剪贴板，已全选下方报价文本，请按 ⌘C / Ctrl+C 或长按手动复制：</span>
+            <button type="button" class="mini-btn" data-close-manual="calc-row-manual-copy">收起</button>
+          </div>
+          <textarea id="calc-row-manual-ta" readonly></textarea>
+        </div>
+
         <!-- Heavy Cargo Density & Bubble Absorption View (Shown automatically when gross >= volume) -->
         <div id="heavy-cargo-panel" class="heavy-cargo-panel" hidden>
           <h3 class="heavy-cargo-title" id="heavy-panel-headline">高比重重货诊断与可吃泡（配泡）空间测算</h3>
@@ -787,6 +849,13 @@
           </div>
 
           <div id="tier-verdict" class="verdict-banner">填写上方货物重量体积（或切为手动指定计费重）并输入至少两档阶梯单价，即可自动算出靠级临界点与立省金额。</div>
+          <div id="tier-manual-copy" class="calc-manual-copy-box" hidden>
+            <div class="calc-manual-copy-head">
+              <span>当前环境限制自动复制，已全选靠级结论，请按 ⌘C / Ctrl+C 或长按手动复制：</span>
+              <button type="button" class="mini-btn" data-close-manual="tier-manual-copy">收起</button>
+            </div>
+            <textarea id="tier-manual-ta" readonly></textarea>
+          </div>
         </div>
 
         <!-- Module 3: Dual-Channel A vs B All-in Total Freight PK -->
@@ -865,6 +934,13 @@
           </div>
 
           <div id="ab-verdict" class="verdict-banner">在上方填写货物实重与体积后，输入 A / B 两家渠道报价即可实时比出总运费胜负。</div>
+          <div id="ab-manual-copy" class="calc-manual-copy-box" hidden>
+            <div class="calc-manual-copy-head">
+              <span>当前环境限制自动复制，已全选 A/B 比价结论，请按 ⌘C / Ctrl+C 或长按手动复制：</span>
+              <button type="button" class="mini-btn" data-close-manual="ab-manual-copy">收起</button>
+            </div>
+            <textarea id="ab-manual-ta" readonly></textarea>
+          </div>
         </div>
 
         <!-- Cross-Page Action Conversion Bar -->
@@ -896,6 +972,6 @@
     </div>
   </footer>
 
-  <script src="calculator.js?v=20261215-4" defer></script>
+  <script src="calculator.js?v=20261215-5" defer></script>
 </body>
 </html>

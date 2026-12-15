@@ -748,6 +748,50 @@
     .site-bottom-links { flex-wrap: wrap; gap: 12px 18px; }
   }
 
+  .cargo-row input.is-invalid-input {
+    border-color: #ef4444 !important;
+    background: rgba(239, 68, 68, 0.07) !important;
+  }
+  .btn[disabled], a.btn.is-disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+  .uld-manual-copy-box {
+    margin-top: 10px;
+    padding: 11px 13px;
+    border-radius: 9px;
+    border: 1px solid var(--amber-border);
+    background: var(--amber-bg);
+    font-size: 12.5px;
+    color: var(--text-primary);
+  }
+  .uld-manual-copy-box textarea {
+    width: 100%;
+    min-height: 84px;
+    margin-top: 6px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--amber-border);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+  .shoring-tier-line {
+    margin-top: 4px;
+    line-height: 1.55;
+  }
+  .shoring-row-item {
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px dashed var(--amber-border);
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
 </style>
 </head>
 <body>
@@ -893,6 +937,14 @@
         </div>
       </div>
       <span style="font-size:11.5px;color:var(--text-muted);">注：4.5mm 铝板属柔性蒙皮不计入扩压面积，滑木/四脚设备须按实际触地面积核算局部压强！</span>
+    </div>
+
+    <div id="uldManualCopyBox" class="uld-manual-copy-box" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong id="uldManualCopyTitle">当前环境限制自动复制，已全选下方内容，请按 ⌘C / Ctrl+C 或长按手动复制：</strong>
+        <button type="button" class="btn" id="closeUldManualCopyBtn" style="padding:3px 9px;font-size:11.5px;">收起</button>
+      </div>
+      <textarea id="uldManualCopyTextarea" readonly></textarea>
     </div>
 
     <div class="cargo-rows-wrap" id="cargoRowsWrap"></div>
@@ -13560,6 +13612,7 @@ const state = {
   cargoRows: [
     { L: 220, W: 140, H: 156, kg: 1450, pcs: 2, stackable: true }
   ],
+  pendingLotHint: '',
   quizBank: 'all',
   quizIdx: 0,
   quizScore: 0,
@@ -14112,8 +14165,48 @@ function renderFuselageSvg(p, contour) {
 }
 
 /* ===================== MODE B: 1:1 REAL-SCALE CARGO DOOR CANVAS ===================== */
+function cleanUldNum(v) {
+  const n = Number(v);
+  return Number.isFinite(n) && n > 0 ? Number(n.toFixed(4)) : 0;
+}
+
+function fmtPressureVal(rawP) {
+  if (!Number.isFinite(rawP) || rawP <= 0) return '0';
+  const r1 = Number(rawP.toFixed(1));
+  return Number.isInteger(r1)
+    ? Math.round(r1).toLocaleString('en-US')
+    : r1.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}
+
+function validateWorkbenchRows(rows) {
+  const list = Array.isArray(rows) ? rows : [];
+  if (!list.length) {
+    return { valid: false, rowErrors: ['请至少录入 1 行货物尺寸、单件重与件数'], fieldErrorsByRow: [] };
+  }
+  const rowErrors = [];
+  const fieldErrorsByRow = [];
+  list.forEach((r, idx) => {
+    const missing = [];
+    const badFields = {};
+    if (!(Number.isFinite(r.L) && r.L > 0)) { missing.push('长 L'); badFields.L = true; }
+    if (!(Number.isFinite(r.W) && r.W > 0)) { missing.push('宽 W'); badFields.W = true; }
+    if (!(Number.isFinite(r.H) && r.H > 0)) { missing.push('净高 H'); badFields.H = true; }
+    if (!(Number.isFinite(r.kg) && r.kg > 0)) { missing.push('单件重 (kg)'); badFields.kg = true; }
+    if (!(Number.isFinite(r.pcs) && r.pcs >= 1 && Number.isInteger(r.pcs))) { missing.push('有效件数 (≥1 整数)'); badFields.pcs = true; }
+    fieldErrorsByRow.push(badFields);
+    if (missing.length) {
+      rowErrors.push(`第 #${idx + 1} 行待补齐：${missing.join('、')}`);
+    }
+  });
+  return { valid: rowErrors.length === 0, rowErrors, fieldErrorsByRow };
+}
+
 function getMostRestrictiveRowForAircraft(ac) {
-  const rows = state.cargoRows && state.cargoRows.length ? state.cargoRows : [{ L: 120, W: 100, H: 140, kg: 500, pcs: 1 }];
+  const vCheck = validateWorkbenchRows(state.cargoRows);
+  if (!vCheck.valid) {
+    return { valid: false, row: { L: 0, W: 0, H: 0, kg: 0, pcs: 0 }, rowIdx: 0, singleEval: null, lotEval: null };
+  }
+  const rows = state.cargoRows;
   const rankMap = { red: 3, yellow: 2, green: 1 };
   let bestIdx = 0, bestScore = -1, bestEval = null;
   rows.forEach((r, idx) => {
@@ -14121,7 +14214,7 @@ function getMostRestrictiveRowForAircraft(ac) {
     const score = (rankMap[ev.status] || 1) * 1e6 + r.H * 100 + Math.max(r.L, r.W);
     if (score > bestScore) { bestScore = score; bestIdx = idx; bestEval = ev; }
   });
-  return { row: rows[bestIdx], rowIdx: bestIdx, singleEval: bestEval, lotEval: evaluateSingleAircraftForCargo(ac, rows) };
+  return { valid: true, row: rows[bestIdx], rowIdx: bestIdx, singleEval: bestEval, lotEval: evaluateSingleAircraftForCargo(ac, rows) };
 }
 
 function renderAircraftDoorCanvasSvg(ac) {
@@ -14144,13 +14237,18 @@ function renderAircraftDoorCanvasSvg(ac) {
   `;
   curX += 72 * scale;
 
-  const { row: targetRow, rowIdx, singleEval, lotEval } = getMostRestrictiveRowForAircraft(ac);
-  const boxLongL = Math.max(targetRow.L, targetRow.W);
-  const boxCrossW = Math.min(targetRow.L, targetRow.W);
-  const boxNetH = targetRow.H;
+  const mr = getMostRestrictiveRowForAircraft(ac);
+  const hasValidWbCargo = mr.valid;
+  const targetRow = mr.row;
+  const rowIdx = mr.rowIdx;
+  const singleEval = mr.singleEval;
+  const lotEval = mr.lotEval;
+  const boxLongL = hasValidWbCargo ? Math.max(targetRow.L, targetRow.W) : 0;
+  const boxCrossW = hasValidWbCargo ? Math.min(targetRow.L, targetRow.W) : 0;
+  const boxNetH = hasValidWbCargo ? targetRow.H : 0;
   const maxFloorLim = ac.floorLoadMain || ac.floorLoadLower || 732;
-  const targetSh = calcShoringMetrics(targetRow, state.baseContactType);
-  const targetBu = calcBuildUpHeight(ac, targetRow, targetSh, maxFloorLim, state.baseContactType);
+  const targetSh = hasValidWbCargo ? calcShoringMetrics(targetRow, state.baseContactType) : null;
+  const targetBu = hasValidWbCargo ? calcBuildUpHeight(ac, targetRow, targetSh, maxFloorLim, state.baseContactType) : { padH: 0, builtH: 0 };
   const padH = targetBu.padH;
   const boxBuiltH = targetBu.builtH;
 
@@ -14200,7 +14298,7 @@ function renderAircraftDoorCanvasSvg(ac) {
     }
 
     let overlayHtml = '';
-    if (state.overlayCargoOnDoor && idx === bestDoorIdx) {
+    if (state.overlayCargoOnDoor && idx === bestDoorIdx && hasValidWbCargo) {
       // On narrowbody single-row transverse freighters (B737F/B757F/A321P2F), cargo >210cm spans transversely across the circular fuselage arch
       const spanCmOnCanvas = (isNarrowTransverseSide && boxLongL > 210) ? boxLongL : boxCrossW;
       const cwPx = Math.min(dw * 1.25, spanCmOnCanvas * scale);
@@ -14657,44 +14755,82 @@ function getContactLabel(cType) {
 }
 
 function calcShoringMetrics(item, cType) {
-  const pL = Math.max(item.L, item.W), pW = Math.min(item.L, item.W);
+  const pL = Math.max(item.L || 0, item.W || 0), pW = Math.min(item.L || 0, item.W || 0);
   const kg = item.kg || 0;
   const cFactor = getContactFactor(cType || state.baseContactType);
-  const outerAreaSqm = Math.max(0.04, (pL / 100) * (pW / 100));
-  const effAreaSqm = Math.max(0.02, outerAreaSqm * cFactor);
+  // Real geometric base area without silent 0.04/0.02 sqm floor inflation (only 1e-6 zero-division guard)
+  const outerAreaSqm = Math.max(1e-6, (pL / 100) * (pW / 100));
+  const effAreaSqm = Math.max(1e-6, outerAreaSqm * cFactor);
+  const isPointConcentrated = outerAreaSqm < 0.04 && (kg / effAreaSqm) > 732;
   const estTareKg = pL > 484 ? 520 : (pL > 306 ? 440 : 120);
   // Est shoring lumber weight (~3.75% of cargo, min 25kg; with 120kg pallet tare totals ~7.5–8% overhead on 3.2t mold = 3,440kg)
   const estShoringKg = Math.max(25, Math.round(kg * 0.0375));
   const grossLoadKg = kg + estTareKg + estShoringKg;
-  const bareLocalPressure = Math.round(kg / effAreaSqm);
-  const linearLoadKgPerM = Math.round(grossLoadKg / Math.max(0.45, pL / 100));
+  const rawBarePressure = kg / effAreaSqm;
+  const bareLocalPressure = Math.round(rawBarePressure);
+  const pressureText = fmtPressureVal(rawBarePressure);
+  const effSpanForLinearM = Math.max(0.508, pL / 100);
+  const activeGrossForLinear = rawBarePressure > 732
+    ? grossLoadKg
+    : (kg + estTareKg * Math.min(1, (pL / 100) / 3.18));
+  const rawLinearLoadKgPerM = activeGrossForLinear / effSpanForLinearM;
+  const linearLoadKgPerM = Math.round(rawLinearLoadKgPerM);
+
+  const main1465GrossRaw = grossLoadKg / 1465;
+  const main1465BareRaw = kg / 1465;
+  const belly732GrossRaw = grossLoadKg / 732;
+  const belly732BareRaw = kg / 732;
+  const heavy1953GrossRaw = grossLoadKg / 1953;
+  const heavy1953BareRaw = kg / 1953;
+  const ana767GrossRaw = grossLoadKg / 1221;
+
+  const main1465Gross = +main1465GrossRaw.toFixed(2);
+  const main1465Bare = +main1465BareRaw.toFixed(2);
+  const belly732Gross = +belly732GrossRaw.toFixed(2);
+  const belly732Bare = +belly732BareRaw.toFixed(2);
+  const heavy1953Gross = +heavy1953GrossRaw.toFixed(2);
+  const heavy1953Bare = +heavy1953BareRaw.toFixed(2);
+  const ana767Gross = +ana767GrossRaw.toFixed(2);
+
+  const sugW_m = Math.max(1.2, Math.min(2.2, pW / 100 + 0.4));
+  const bellySpreadW_m = Math.min(2.2, Math.max(1.5, sugW_m));
+  const sugMainLenCm = Math.max(120, Math.ceil((main1465Gross / sugW_m) * 100));
+  const sugBellyLenCm = Math.max(120, Math.ceil((belly732Gross / bellySpreadW_m) * 100));
+  const exceedsSinglePmcBelly = pL > 306 || (rawBarePressure > 732 && sugBellyLenCm > 306);
+  const exceedsSinglePmcMain = pL > 306 || (rawBarePressure > 1465 && sugMainLenCm > 306);
+
   return {
-    pL, pW, kg, cFactor, outerAreaSqm, effAreaSqm, estTareKg, estShoringKg, grossLoadKg,
-    bareLocalPressure, linearLoadKgPerM,
-    main1465Gross: +(grossLoadKg / 1465).toFixed(2),
-    main1465Bare: +(kg / 1465).toFixed(2),
-    belly732Gross: +(grossLoadKg / 732).toFixed(2),
-    belly732Bare: +(kg / 732).toFixed(2),
-    heavy1953Gross: +(grossLoadKg / 1953).toFixed(2),
-    heavy1953Bare: +(kg / 1953).toFixed(2),
-    ana767Gross: +(grossLoadKg / 1221).toFixed(2)
+    pL, pW, kg, cFactor, outerAreaSqm, effAreaSqm, isPointConcentrated,
+    estTareKg, estShoringKg, grossLoadKg,
+    rawBarePressure, bareLocalPressure, pressureText,
+    rawLinearLoadKgPerM, linearLoadKgPerM,
+    main1465GrossRaw, main1465BareRaw, belly732GrossRaw, belly732BareRaw,
+    heavy1953GrossRaw, heavy1953BareRaw, ana767GrossRaw,
+    main1465Gross, main1465Bare, belly732Gross, belly732Bare,
+    heavy1953Gross, heavy1953Bare, ana767Gross,
+    sugW_m, bellySpreadW_m, sugMainLenCm, sugBellyLenCm,
+    exceedsSinglePmcBelly, exceedsSinglePmcMain
   };
 }
 
-// Compute realistic built-up ULD height: net cargo H + ULD deck thickness (2cm for 10ft thin sheet, 6.5cm for 16/20ft PRA/PGA box-beam) + mandatory shoring timber height (+10~12cm when floor load exceeded)
+// Compute realistic built-up ULD height: net cargo H + ULD deck thickness + mandatory shoring timber/spreader height when unrounded floor load exceeded
 function calcBuildUpHeight(ac, item, sh, maxFloorLimit, cType) {
   const planL = Math.max(item.L || 0, item.W || 0);
   const H = item.H || 0;
+  const needsShoring = (sh.rawBarePressure > maxFloorLimit) || sh.isPointConcentrated;
   if (ac.rules.isBulkOnly) {
-    return { deckH: 0, shoringH: 0, padH: 0, builtH: H, needsShoring: false, isHeavyDeck: false };
+    const shoringH = needsShoring ? 4.0 : 0;
+    const builtH = +(H + shoringH).toFixed(1);
+    return { deckH: 0, shoringH, padH: shoringH, builtH, needsShoring, isHeavyDeck: false };
   }
-  const needsShoring = sh.bareLocalPressure > maxFloorLimit;
   const isHeavyDeck = ac.group === 'freighter' && !['B757F', 'B737F', 'A321P2F'].includes(ac.id) && planL > 306;
   const deckH = isHeavyDeck ? 6.5 : 2.0;
   let shoringH = 0;
   if (needsShoring) {
-    const pressureRatio = sh.bareLocalPressure / Math.max(1, maxFloorLimit);
-    shoringH = (cType === 'feet' || pressureRatio > 2.2) ? 12.0 : 10.0;
+    const pressureRatio = sh.rawBarePressure / Math.max(1, maxFloorLimit);
+    shoringH = sh.isPointConcentrated && sh.rawBarePressure <= maxFloorLimit
+      ? 4.0
+      : ((cType === 'feet' || pressureRatio > 2.2) ? 12.0 : 10.0);
   }
   const padH = +(deckH + shoringH).toFixed(1);
   const builtH = +(H + padH).toFixed(1);
@@ -15022,21 +15158,36 @@ function evaluateSingleAircraftForCargo(ac, rows, opts) {
       }
     }
 
-    // 7. Floor Load + FAA Foot Load + Running Load Check
+    // 7. Floor Load + FAA Foot Load + Small-Base Point Load + Running Load Check (unrounded precision)
     if (needsShoring) {
       worst = 'yellow';
-      const needSqm = (sh.grossLoadKg / maxFloorLimit).toFixed(2);
       const footTag = cType === 'feet'
-        ? `四脚实触压强 ${sh.bareLocalPressure.toLocaleString()}kg/㎡`
-        : (cType === 'skid' ? `滑木实触压强 ${sh.bareLocalPressure.toLocaleString()}kg/㎡` : `压强 ${sh.bareLocalPressure.toLocaleString()}kg/㎡`);
-      if (ac.floorLoadHeavyZone && sh.bareLocalPressure <= ac.floorLoadHeavyZone) {
-        primaryReasons.push(`${footTag}超常规主舱1,465，需铺≥${needSqm}㎡垫木或申中翼1,953重位`);
+        ? `四脚实触压强 ${sh.pressureText}kg/㎡`
+        : (cType === 'skid' ? `滑木实触压强 ${sh.pressureText}kg/㎡` : `压强 ${sh.pressureText}kg/㎡`);
+      if (r.isBulkOnly) {
+        const bareNeedSqm = Math.max(0.05, +(sh.kg / maxFloorLimit).toFixed(2)).toFixed(2);
+        primaryReasons.push(`${footTag}超散舱地板限载(${maxFloorLimit}kg/㎡)，严禁裸放直收，须加铺≥${bareNeedSqm}㎡硬质扩压底板`);
+      } else if (sh.isPointConcentrated && sh.rawBarePressure <= maxFloorLimit) {
+        const safeSpreadSqm = Math.max(0.05, +(sh.kg / 732).toFixed(2)).toFixed(2);
+        primaryReasons.push(`小底面(${(sh.outerAreaSqm * 10000).toFixed(0)}c㎡)集中点载荷 ${sh.pressureText}kg/㎡，严禁单件裸压4.5mm柔性铝板，须加铺≥${safeSpreadSqm}㎡硬质扩压底板`);
       } else {
-        primaryReasons.push(`${footTag}超标，含板垫需铺≥${needSqm}㎡长枕木(≥120cm跨梁)`);
+        const acNeedSqmNum = +(sh.grossLoadKg / maxFloorLimit).toFixed(2);
+        const needSqm = acNeedSqmNum.toFixed(2);
+        const acSpreadW = maxFloorLimit <= 732 ? sh.bellySpreadW_m : sh.sugW_m;
+        const acReqSpanCm = Math.max(120, Math.ceil((acNeedSqmNum / acSpreadW) * 100));
+        const spanOverNote = acReqSpanCm > 306 ? '，超单块PMC净长306cm须双板连板' : '';
+        if (sh.isPointConcentrated) {
+          const bareSpreadSqm = Math.max(0.05, +(sh.kg / maxFloorLimit).toFixed(2)).toFixed(2);
+          primaryReasons.push(`小底面集中点载荷(${footTag})超限，严禁裸放，须加铺硬质扩压底板(裸货≥${bareSpreadSqm}㎡ / 含板垫≥${needSqm}㎡)`);
+        } else if (ac.floorLoadHeavyZone && sh.rawBarePressure <= ac.floorLoadHeavyZone) {
+          primaryReasons.push(`${footTag}超常规主舱1,465，需铺≥${needSqm}㎡枕木(顺机身≥${acReqSpanCm}cm跨梁${spanOverNote})或申中翼1,953重位`);
+        } else {
+          primaryReasons.push(`${footTag}超标，含板垫需铺≥${needSqm}㎡长枕木(顺机身≥${acReqSpanCm}cm跨梁${spanOverNote})`);
+        }
       }
     } else if (!r.isBulkOnly) {
       const linLim = ac.group === 'freighter' ? 2950 : 1500;
-      if (sh.linearLoadKgPerM > linLim) {
+      if (sh.rawLinearLoadKgPerM > linLim) {
         worst = 'yellow';
         const reqSpanCm = Math.max(120, Math.ceil((sh.grossLoadKg / linLim) * 100));
         secondaryReasons.push(`顺机身线载荷 ~${sh.linearLoadKgPerM}kg/m 偏高，须铺长≥${reqSpanCm}cm纵梁分摊`);
@@ -15203,11 +15354,11 @@ function serializeWorkbenchHash() {
   const p = new URLSearchParams();
   p.set('wb', '1');
   const rowsStr = state.cargoRows.map(r => [
-    Math.round(r.L || 0),
-    Math.round(r.W || 0),
-    Math.round(r.H || 0),
-    +(r.kg || 0).toFixed(1),
-    Math.max(1, Math.round(r.pcs || 1)),
+    cleanUldNum(r.L),
+    cleanUldNum(r.W),
+    cleanUldNum(r.H),
+    cleanUldNum(r.kg),
+    (Number.isFinite(r.pcs) && r.pcs >= 1 && Number.isInteger(r.pcs)) ? r.pcs : 0,
     r.stackable === false ? 0 : 1
   ].join('x')).join(';');
   if (rowsStr) p.set('rows', rowsStr);
@@ -15268,19 +15419,44 @@ function applyUrlHashToWorkbench() {
     touchedAny = true;
   }
 
+  const lotGrossParam = params.get('lot_gross');
+  const lotCbmParam = params.get('lot_cbm');
+  const hintParts = [];
+  if (lotGrossParam && Number(lotGrossParam) > 0) hintParts.push(`已带入整票总实重 ${Number(lotGrossParam)} kg（多行不同尺寸不自动均摊编造单重，请逐行填写各规格真实单件重）`);
+  if (lotCbmParam && Number(lotCbmParam) > 0) hintParts.push(`已带入整票总体积 ${Number(lotCbmParam)} CBM（仅凭总体积不自动捏造假正方体尺寸，请补录单件真实长×宽×高）`);
+  state.pendingLotHint = hintParts.join('；');
+
   const rowsParam = params.get('rows');
   if (rowsParam) {
     const parsed = [];
     rowsParam.split(';').forEach(seg => {
-      const parts = seg.trim().split(/[*xX×,]/).map(Number);
-      if (parts.length >= 3 && [parts[0], parts[1], parts[2]].every(n => Number.isFinite(n) && n > 0)) {
+      const rawTokens = seg.trim().split(/[*xX×,]/);
+      if (rawTokens.length >= 3) {
+        const parsePos = tok => {
+          if (tok === undefined || tok.trim() === '') return NaN;
+          const n = Number(tok);
+          return Number.isFinite(n) && n > 0 ? cleanUldNum(n) : NaN;
+        };
+        const L = parsePos(rawTokens[0]);
+        const W = parsePos(rawTokens[1]);
+        const H = parsePos(rawTokens[2]);
+        // Never fallback missing/zero unit weight to fake 500kg! Leave NaN so input renders empty and triggers completion guard.
+        const kg = parsePos(rawTokens[3]);
+        let pcs = 1;
+        let raw_pcs = '1';
+        if (rawTokens.length >= 5 && rawTokens[4].trim() !== '') {
+          const pNum = Number(rawTokens[4]);
+          pcs = Number.isFinite(pNum) ? pNum : NaN;
+          raw_pcs = rawTokens[4].trim();
+        }
+        const stackable = rawTokens.length >= 6 ? Number(rawTokens[5]) !== 0 : true;
         parsed.push({
-          L: parts[0],
-          W: parts[1],
-          H: parts[2],
-          kg: Number.isFinite(parts[3]) && parts[3] >= 0 ? parts[3] : 500,
-          pcs: Number.isFinite(parts[4]) && parts[4] >= 1 ? Math.round(parts[4]) : 1,
-          stackable: parts.length >= 6 ? parts[5] !== 0 : true
+          L, W, H, kg, pcs, stackable,
+          raw_L: Number.isFinite(L) ? String(L) : '',
+          raw_W: Number.isFinite(W) ? String(W) : '',
+          raw_H: Number.isFinite(H) ? String(H) : '',
+          raw_kg: Number.isFinite(kg) ? String(kg) : '',
+          raw_pcs: (Number.isFinite(pcs) && pcs >= 1 && Number.isInteger(pcs)) ? String(pcs) : (raw_pcs === '0' ? '' : raw_pcs)
         });
       }
     });
@@ -15293,6 +15469,37 @@ function applyUrlHashToWorkbench() {
   return { touchedWb, touchedAny };
 }
 
+function formatRowInputDisplay(row, field, factor) {
+  const v = row[field];
+  if (field === 'pcs') {
+    if (Number.isFinite(v) && v >= 1 && Number.isInteger(v)) return String(v);
+    return row.raw_pcs !== undefined ? row.raw_pcs : '';
+  }
+  if (field === 'kg') {
+    if (Number.isFinite(v) && v > 0) return String(cleanUldNum(v));
+    return row.raw_kg !== undefined ? row.raw_kg : '';
+  }
+  if (Number.isFinite(v) && v > 0) {
+    return String(Number((v * factor).toFixed(4)));
+  }
+  const rk = 'raw_' + field;
+  return row[rk] !== undefined ? row[rk] : '';
+}
+
+function syncRowInputErrorStyles() {
+  const wrap = document.getElementById('cargoRowsWrap');
+  if (!wrap) return;
+  const vCheck = validateWorkbenchRows(state.cargoRows);
+  wrap.querySelectorAll('.cargo-row').forEach(rowEl => {
+    const idx = Number(rowEl.dataset.ridx);
+    const bad = vCheck.fieldErrorsByRow[idx] || {};
+    rowEl.querySelectorAll('input[data-field]').forEach(inp => {
+      const f = inp.dataset.field;
+      inp.classList.toggle('is-invalid-input', Boolean(bad[f]));
+    });
+  });
+}
+
 function renderCargoRowsInputs() {
   const wrap = document.getElementById('cargoRowsWrap');
   const u = state.unit === 'cm' ? 'cm' : 'inch';
@@ -15303,11 +15510,11 @@ function renderCargoRowsInputs() {
     return `
     <div class="cargo-row" data-ridx="${idx}">
       <div class="row-idx">#${idx + 1}</div>
-      <div class="input-group"><label>长 L (${u})</label><input type="number" step="any" data-field="L" value="${+(row.L * factor).toFixed(1)}"></div>
-      <div class="input-group"><label>宽 W (${u})</label><input type="number" step="any" data-field="W" value="${+(row.W * factor).toFixed(1)}"></div>
-      <div class="input-group"><label>净高 H (${u})</label><input type="number" step="any" data-field="H" value="${+(row.H * factor).toFixed(1)}"></div>
-      <div class="input-group"><label>单件重 (kg)</label><input type="number" step="any" data-field="kg" value="${row.kg}"></div>
-      <div class="input-group"><label>件数 (Pcs)</label><input type="number" min="1" step="1" data-field="pcs" value="${row.pcs}"></div>
+      <div class="input-group"><label>长 L (${u})</label><input type="number" min="0.1" step="any" placeholder="必填" data-field="L" value="${formatRowInputDisplay(row, 'L', factor)}"></div>
+      <div class="input-group"><label>宽 W (${u})</label><input type="number" min="0.1" step="any" placeholder="必填" data-field="W" value="${formatRowInputDisplay(row, 'W', factor)}"></div>
+      <div class="input-group"><label>净高 H (${u})</label><input type="number" min="0.1" step="any" placeholder="必填" data-field="H" value="${formatRowInputDisplay(row, 'H', factor)}"></div>
+      <div class="input-group"><label>单件重 (kg)</label><input type="number" min="0.1" step="any" placeholder="必填单重" data-field="kg" value="${formatRowInputDisplay(row, 'kg', 1)}"></div>
+      <div class="input-group"><label>件数 (Pcs)</label><input type="number" min="1" step="1" placeholder="≥1整数" data-field="pcs" value="${formatRowInputDisplay(row, 'pcs', 1)}"></div>
       <div class="input-group">
         <label>叠放属性</label>
         <button type="button" class="stack-toggle-btn ${isStack ? '' : 'is-nonstack'}" data-togglestack="${idx}">
@@ -15321,16 +15528,26 @@ function renderCargoRowsInputs() {
   `;
   }).join('');
 
+  syncRowInputErrorStyles();
+
   wrap.querySelectorAll('input').forEach(inp => {
     inp.addEventListener('input', e => {
       const rowEl = e.target.closest('.cargo-row');
       const idx = Number(rowEl.dataset.ridx);
       const field = e.target.dataset.field;
-      const val = Math.max(0, Number(e.target.value) || 0);
+      const rawStr = e.target.value.trim();
+      const numVal = rawStr === '' ? NaN : Number(rawStr);
       const toCm = state.unit === 'cm' ? 1 : 2.54;
-      if (field === 'kg') state.cargoRows[idx].kg = val;
-      else if (field === 'pcs') state.cargoRows[idx].pcs = Math.max(1, Math.round(val));
-      else state.cargoRows[idx][field] = val * toCm;
+      state.cargoRows[idx]['raw_' + field] = rawStr;
+      if (field === 'kg') {
+        state.cargoRows[idx].kg = Number.isFinite(numVal) && numVal > 0 ? cleanUldNum(numVal) : numVal;
+      } else if (field === 'pcs') {
+        state.cargoRows[idx].pcs = Number.isFinite(numVal) ? numVal : NaN;
+      } else {
+        state.cargoRows[idx][field] = Number.isFinite(numVal) && numVal > 0 ? cleanUldNum(numVal * toCm) : numVal;
+      }
+      state.pendingLotHint = '';
+      syncRowInputErrorStyles();
       evaluateAndRenderWorkbench();
       syncWorkbenchUrlHash();
       if (state.topMode === 'aircraft' && state.overlayCargoOnDoor) renderAircraftMode();
@@ -15363,12 +15580,49 @@ let latestAuditCopyText = '';
 
 function evaluateAndRenderWorkbench() {
   const rows = state.cargoRows;
+  const shareBtn = document.getElementById('copyShareLinkBtn');
+  const copyBtn = document.getElementById('copyAuditBtn');
+  const vCheck = validateWorkbenchRows(rows);
+  syncRowInputErrorStyles();
+
+  // #02 & #37: Pause all green/yellow/red aircraft approvals and disable share/copy/inquiry when any row has missing or <=0 dimension/weight/pcs
+  if (!vCheck.valid) {
+    latestAuditCopyText = '';
+    if (shareBtn) shareBtn.disabled = true;
+    if (copyBtn) copyBtn.disabled = true;
+    const lotHintHtml = state.pendingLotHint
+      ? `<div style="margin-bottom:7px;padding:7px 10px;border-radius:7px;background:var(--accent-soft);border:1px solid var(--accent-border);font-size:12px;">${state.pendingLotHint}</div>`
+      : '';
+    const errLinesHtml = vCheck.rowErrors.map((msg, i) => `<div style="margin-top:3px;">${i + 1}. <strong>${msg}</strong></div>`).join('');
+    document.getElementById('wbSummaryPanel').innerHTML = `
+      <div style="font-size:14px;font-weight:800;margin-bottom:8px;color:#b45309;">⏸ 待补齐完整件重尺参数（已暂停整票放行判定）</div>
+      ${lotHintHtml}
+      <div class="shoring-box">
+        <strong>请补齐以下必填项（长、宽、净高、单件重须大于 0，件数须为 ≥1 整数）：</strong>
+        ${errLinesHtml}
+        <div style="margin-top:6px;font-size:11.5px;color:var(--text-secondary);">为防止缺重或零件误判“可直收”，系统在每行三维尺寸、真实单件重与件数全部填齐前不输出放行绿灯，亦暂停分享、复制结论与一键转询价。</div>
+      </div>
+      <div class="wb-cta-strip">
+        <a class="btn is-disabled" aria-disabled="true" tabindex="-1">待补齐参数后筛适配航线</a>
+        <a class="btn btn-primary is-disabled" id="wbToInquiryLink" aria-disabled="true" tabindex="-1">待补齐参数后一键实单询价</a>
+      </div>
+    `;
+    document.getElementById('wbPassStats').textContent = `⏸ 待补齐参数（${vCheck.rowErrors.join(' ｜ ')}）`;
+    document.getElementById('wbPassBoard').innerHTML = `
+      <div style="grid-column:1 / -1;padding:18px 16px;border-radius:10px;border:1px dashed var(--amber-border);background:var(--amber-bg);font-size:13px;line-height:1.6;color:var(--text-primary);">
+        <strong>已暂停 15 款客/货机通行判定：</strong>${vCheck.rowErrors.join('；')}。请在上方对应红色高亮输入框内补齐真实单件尺寸、单件重量与件数，系统将即时重算舱门净空、局部触地压强与垫木方案。
+      </div>
+    `;
+    return;
+  }
+
+  if (shareBtn) shareBtn.disabled = false;
+  if (copyBtn) copyBtn.disabled = false;
+
   let totalPcs = 0, totalKg = 0, totalCbm = 0;
   let maxL = 0, maxW = 0, maxH = 0, maxSingleKg = 0;
-  let worstSh = calcShoringMetrics(rows[0], state.baseContactType);
-
-  rows.forEach(r => {
-    const pcs = Math.max(1, r.pcs || 1);
+  const rowMetrics = rows.map((r, idx) => {
+    const pcs = r.pcs;
     totalPcs += pcs;
     totalKg += r.kg * pcs;
     totalCbm += ((r.L * r.W * r.H) / 1000000) * pcs;
@@ -15378,17 +15632,36 @@ function evaluateAndRenderWorkbench() {
     if (r.H > maxH) maxH = r.H;
     if (r.kg > maxSingleKg) maxSingleKg = r.kg;
     const sh = calcShoringMetrics(r, state.baseContactType);
-    if (sh.bareLocalPressure > worstSh.bareLocalPressure) worstSh = sh;
+    return { row: r, idx, pcs, sh };
   });
 
-  const volWt167 = Math.round(totalCbm * 167);
-  const chgWt = Math.max(Math.round(totalKg), volWt167);
+  // Aggregate each limiting dimension independently across ALL rows (#03)
+  let peakPressureEntry = rowMetrics[0];
+  let maxShoringAreaEntry = rowMetrics[0];
+  let maxMainSpanCm = 120;
+  let maxBellySpanCm = 120;
+  let totalMain1465GrossSqm = 0;
+  let totalBelly732GrossSqm = 0;
+  rowMetrics.forEach(entry => {
+    if (entry.sh.rawBarePressure > peakPressureEntry.sh.rawBarePressure) peakPressureEntry = entry;
+    if (entry.sh.main1465GrossRaw > maxShoringAreaEntry.sh.main1465GrossRaw) maxShoringAreaEntry = entry;
+    if (entry.sh.rawBarePressure > 732 || entry.sh.isPointConcentrated) {
+      if (entry.sh.sugMainLenCm > maxMainSpanCm) maxMainSpanCm = entry.sh.sugMainLenCm;
+      if (entry.sh.sugBellyLenCm > maxBellySpanCm) maxBellySpanCm = entry.sh.sugBellyLenCm;
+      totalMain1465GrossSqm += entry.sh.main1465GrossRaw * entry.pcs;
+      totalBelly732GrossSqm += entry.sh.belly732GrossRaw * entry.pcs;
+    }
+  });
+
+  const volWt167 = +(totalCbm * 167).toFixed(1);
+  const chgWt = Math.ceil(Math.max(totalKg, totalCbm * 167) - 1e-9);
 
   // Evaluate all 15 aircraft
   const results = AIRCRAFT_DB.map(ac => ({ ac, res: evaluateSingleAircraftForCargo(ac, rows) }));
   const greenList = results.filter(x => x.res.status === 'green').map(x => x.ac.name.split(' (')[0]);
   const yellowList = results.filter(x => x.res.status === 'yellow').map(x => `${x.ac.name.split(' (')[0]}(${x.res.reason})`);
-  const redCount = results.filter(x => x.res.status === 'red').length;
+  const redList = results.filter(x => x.res.status === 'red').map(x => `${x.ac.name.split(' (')[0]}(${x.res.reason})`);
+  const redCount = redList.length;
 
   // Recommend primary ULD Pallet
   let recPalletCode = 'PMC (96×125 低板/高板)', recPalletJump = 'PMC';
@@ -15402,38 +15675,94 @@ function evaluateAndRenderWorkbench() {
   else if (totalCbm <= 6.5 && maxW <= 143 && totalKg <= 3000) { recPalletCode = 'PLA (腹舱半板 153×318cm) 或 PMC 拼板'; recPalletJump = 'PLA'; }
   else { recPalletCode = 'PMC (宽体腹舱 LD 低板 · 常见≤160cm/63")'; recPalletJump = 'PMC'; }
 
-  // Shoring Calculation (3 tiers + Tare + Shoring Wt + min 120cm + Running Load)
+  // Shoring Calculation: per-row evaluation + independent metric aggregation + unified dynamic span (#01, #03, #40)
   let shoringHtml = '', shoringTextPlain = '';
   const contactTag = getContactLabel(state.baseContactType);
-  if (worstSh.bareLocalPressure > 732) {
-    const sugW_m = Math.max(1.2, Math.min(2.2, worstSh.pW / 100 + 0.4));
-    const sugMainLenCm = Math.max(120, Math.ceil((worstSh.main1465Gross / sugW_m) * 100));
-    const sugBellyLenCm = Math.max(120, Math.ceil((worstSh.belly732Gross / Math.min(2.2, Math.max(1.5, sugW_m))) * 100));
-    const marriedWarn = sugBellyLenCm > 306 ? '（超单块PMC净长306cm，走腹舱须双板连板或改走货机主舱！）' : '';
+  const constrainedEntries = rowMetrics.filter(e =>
+    e.sh.rawBarePressure > 732 ||
+    e.sh.isPointConcentrated ||
+    e.sh.rawLinearLoadKgPerM > 1500 ||
+    e.sh.pL > 306 ||
+    e.sh.exceedsSinglePmcBelly
+  );
+
+  if (constrainedEntries.length > 0 && rows.length === 1) {
+    const sh = rowMetrics[0].sh;
+    const marriedBellyNote = sh.sugBellyLenCm > 306
+      ? '（超单块 PMC 净长 306 cm，走 widebody belly 须双板连板或改走 Freighter main-deck！）'
+      : '';
+    const cargoOverLenNote = sh.pL > 306
+      ? `；货物单边 ${cleanUldNum(sh.pL)} cm 超单块 PMC 净长 306 cm，须按双板连板或 16/20 尺长板配载`
+      : '';
+    const pointLoadBanner = sh.isPointConcentrated
+      ? `<div class="shoring-tier-line" style="color:#b91c1c;font-weight:700;">集中点载荷警示：单件底面积仅 ${(sh.outerAreaSqm * 10000).toFixed(0)} c㎡（&lt;0.04 ㎡），严禁裸压 4.5 mm 柔性铝板或散舱地板，必须加铺硬质扩压底板分摊！</div>`
+      : '';
     shoringHtml = `<div class="shoring-box">
-      <strong>📐 垫木（Shoring）与三级地板承重核算（${contactTag} · 实触 ${worstSh.effAreaSqm.toFixed(2)} ㎡）：</strong><br>
-      局部触地压强 <strong>~${worstSh.bareLocalPressure.toLocaleString()} kg/㎡</strong>；计入空板皮重(${worstSh.estTareKg}kg)+预估枕木重(~${worstSh.estShoringKg}kg)后<strong>总荷载 ~${worstSh.grossLoadKg.toLocaleString()} kg</strong>：<br>
-      • <strong>普通货机主舱（1,465 kg/㎡）：</strong>含板垫需铺 <strong>≥ ${worstSh.main1465Gross.toFixed(2)} ㎡</strong>（裸货 ${worstSh.main1465Bare.toFixed(2)} ㎡；ANA 767F 按 1,221 需 ≥ ${worstSh.ana767Gross.toFixed(2)} ㎡）<br>
-      • <strong>宽体客机腹舱（732 kg/㎡）：</strong>含板垫需铺 <strong>≥ ${worstSh.belly732Gross.toFixed(2)} ㎡</strong>（裸货 ${worstSh.belly732Bare.toFixed(2)} ㎡，铺长约 ${sugBellyLenCm} cm）${marriedWarn}<br>
-      • <strong>B747 中翼重载位（1,953 kg/㎡）：</strong>含板垫需铺 <strong>≥ ${worstSh.heavy1953Gross.toFixed(2)} ㎡</strong>（裸货 ${worstSh.heavy1953Bare.toFixed(2)} ㎡）<br>
-      <span style="font-size:11.5px;">铁律：飞机地板横梁间距 <strong>50.8 cm (20")</strong>，顺机身枕木长须 <strong>≥ ${Math.max(120, sugMainLenCm)} cm</strong>（最低 ≥120 cm 刚性井字跨梁；顺机身线载荷 ~${worstSh.linearLoadKgPerM} kg/m）。</span>
+      <strong>📐 垫木（Shoring）与三级地板承重核算（${contactTag} · 实触 ${sh.effAreaSqm < 0.05 ? sh.effAreaSqm.toFixed(4) : sh.effAreaSqm.toFixed(2)} ㎡）：</strong>
+      ${pointLoadBanner}
+      <div class="shoring-tier-line">局部触地压强 <strong>~${sh.pressureText} kg/㎡</strong>；计入空板皮重(${sh.estTareKg}kg)+预估枕木重(~${sh.estShoringKg}kg)后<strong>总荷载 ~${sh.grossLoadKg.toLocaleString()} kg</strong>${cargoOverLenNote}：</div>
+      <div class="shoring-tier-line">1. <strong>普通 Freighter main-deck（1,465 kg/㎡）：</strong>含板垫需铺 <strong>≥ ${sh.main1465Gross.toFixed(2)} ㎡</strong>（裸货 ${sh.main1465Bare.toFixed(2)} ㎡；ANA 767F 按 1,221 需 ≥ ${sh.ana767Gross.toFixed(2)} ㎡）</div>
+      <div class="shoring-tier-line">2. <strong>客机 widebody belly（732 kg/㎡）：</strong>含板垫需铺 <strong>≥ ${sh.belly732Gross.toFixed(2)} ㎡</strong>（裸货 ${sh.belly732Bare.toFixed(2)} ㎡，顺机身铺长约 ${sh.sugBellyLenCm} cm）${marriedBellyNote}</div>
+      <div class="shoring-tier-line">3. <strong>B747 中翼重载位（1,953 kg/㎡）：</strong>含板垫需铺 <strong>≥ ${sh.heavy1953Gross.toFixed(2)} ㎡</strong>（裸货 ${sh.heavy1953Bare.toFixed(2)} ㎡）</div>
+      <div class="shoring-tier-line" style="font-size:11.5px;">铁律：飞机地板横梁间距 <strong>50.8 cm (20")</strong>，顺机身枕木长须 <strong>≥ ${sh.sugMainLenCm} cm</strong>（顺机身线载荷 ~${sh.linearLoadKgPerM} kg/m）。</div>
     </div>`;
-    shoringTextPlain = `${contactTag}局部压强 ${worstSh.bareLocalPressure} kg/㎡（总荷载含板垫 ~${worstSh.grossLoadKg}kg）：普通主舱(1,465)需 ≥${worstSh.main1465Gross.toFixed(2)}㎡(裸货${worstSh.main1465Bare.toFixed(2)}㎡)，客机腹舱(732)需 ≥${worstSh.belly732Gross.toFixed(2)}㎡(裸货${worstSh.belly732Bare.toFixed(2)}㎡)，747中翼(1,953)需 ≥${worstSh.heavy1953Gross.toFixed(2)}㎡，顺机身枕木长 ≥120cm`;
+    const plainPointTag = sh.isPointConcentrated ? '【小底面集中点载荷须铺硬质扩压底板】' : '';
+    shoringTextPlain = `${plainPointTag}${contactTag}局部压强 ${sh.pressureText} kg/㎡（总荷载含板垫 ~${sh.grossLoadKg}kg）：普通 main-deck(1,465)需 ≥${sh.main1465Gross.toFixed(2)}㎡(裸货${sh.main1465Bare.toFixed(2)}㎡)，widebody belly(732)需 ≥${sh.belly732Gross.toFixed(2)}㎡(裸货${sh.belly732Bare.toFixed(2)}㎡，铺长约 ${sh.sugBellyLenCm}cm${marriedBellyNote})，747中翼(1,953)需 ≥${sh.heavy1953Gross.toFixed(2)}㎡，顺机身枕木长 ≥${sh.sugMainLenCm}cm${cargoOverLenNote}`;
+  } else if (constrainedEntries.length > 0) {
+    // Multi-row constrained cargo: aggregate peak pressure, max single-piece shoring area/span, cumulative area, AND list every constrained row (#03 & #40)
+    const maxAreaSh = maxShoringAreaEntry.sh;
+    const anyOverBoardLen = constrainedEntries.some(e => e.sh.pL > 306 || e.sh.sugBellyLenCm > 306 || e.sh.sugMainLenCm > 306);
+    const overBoardBanner = anyOverBoardLen
+      ? `（含超单块 PMC 净长 306 cm 限制，走 widebody belly 须双板连板或改走 Freighter main-deck！）`
+      : '';
+    const perRowHtml = constrainedEntries.map(e => {
+      const s = e.sh;
+      const r = e.row;
+      const tags = [];
+      if (s.isPointConcentrated) tags.push('小底面集中点载荷');
+      if (s.pL > 306) tags.push(`单边长 ${cleanUldNum(s.pL)}cm 超单块PMC净长306cm`);
+      if (s.sugBellyLenCm > 306) tags.push(`belly 扩压铺长约 ${s.sugBellyLenCm}cm 超单块PMC净长306cm`);
+      const tagStr = tags.length ? ` ｜ <strong>⚠️ ${tags.join('；')}</strong>` : '';
+      return `<div class="shoring-row-item">
+        <strong>第 #${e.idx + 1} 行（${cleanUldNum(r.L)}×${cleanUldNum(r.W)}×${cleanUldNum(r.H)} cm / ${cleanUldNum(r.kg)} kg × ${e.pcs} 件）：</strong>局部压强 <strong>~${s.pressureText} kg/㎡</strong>（含板垫总荷载 ~${s.grossLoadKg.toLocaleString()} kg）→ main-deck(1,465)单件需铺 <strong>≥ ${s.main1465Gross.toFixed(2)} ㎡</strong>（裸 ${s.main1465Bare.toFixed(2)} ㎡，顺机身枕木 <strong>≥ ${s.sugMainLenCm} cm</strong>）；widebody belly(732)单件需铺 <strong>≥ ${s.belly732Gross.toFixed(2)} ㎡</strong>（裸 ${s.belly732Bare.toFixed(2)} ㎡，铺长约 ${s.sugBellyLenCm} cm）${tagStr}
+      </div>`;
+    }).join('');
+
+    const perRowPlain = constrainedEntries.map(e => {
+      const s = e.sh;
+      const r = e.row;
+      const overNote = (s.pL > 306 || s.sugBellyLenCm > 306)
+        ? ` [超单块PMC净长306cm：${s.pL > 306 ? '货长' + cleanUldNum(s.pL) + 'cm' : 'belly铺长约' + s.sugBellyLenCm + 'cm'}]`
+        : '';
+      return `[#${e.idx + 1}行 ${cleanUldNum(r.L)}×${cleanUldNum(r.W)}×${cleanUldNum(r.H)}cm/${cleanUldNum(r.kg)}kg×${e.pcs}件：压强 ${s.pressureText}kg/㎡，main-deck ≥${s.main1465Gross.toFixed(2)}㎡(裸${s.main1465Bare.toFixed(2)}㎡)/枕木≥${s.sugMainLenCm}cm，belly ≥${s.belly732Gross.toFixed(2)}㎡(裸${s.belly732Bare.toFixed(2)}㎡)/铺长约${s.sugBellyLenCm}cm${overNote}]`;
+    }).join('；');
+
+    shoringHtml = `<div class="shoring-box">
+      <strong>📐 多行货物分项与汇总垫木（Shoring）核算（${contactTag} · 共 ${constrainedEntries.length}/${rows.length} 行触发承重或板长限制）：</strong>
+      <div class="shoring-tier-line">1. <strong>整票峰值局部压强：</strong>~${peakPressureEntry.sh.pressureText} kg/㎡（来自第 #${peakPressureEntry.idx + 1} 行）</div>
+      <div class="shoring-tier-line">2. <strong>最大单件扩压与枕木跨长：</strong>来自第 #${maxShoringAreaEntry.idx + 1} 行 —— Freighter main-deck 需 <strong>≥ ${maxAreaSh.main1465Gross.toFixed(2)} ㎡</strong>（裸 ${maxAreaSh.main1465Bare.toFixed(2)} ㎡，顺机身枕木 <strong>≥ ${maxMainSpanCm} cm</strong>）；widebody belly 需 <strong>≥ ${maxAreaSh.belly732Gross.toFixed(2)} ㎡</strong>（裸 ${maxAreaSh.belly732Bare.toFixed(2)} ㎡，铺长约 ${maxBellySpanCm} cm）${overBoardBanner}</div>
+      <div class="shoring-tier-line">3. <strong>超压件累计扩压总面积：</strong>main-deck 合计 ≥ ${totalMain1465GrossSqm.toFixed(2)} ㎡ ｜ widebody belly 合计 ≥ ${totalBelly732GrossSqm.toFixed(2)} ㎡</div>
+      ${perRowHtml}
+    </div>`;
+    shoringTextPlain = `${contactTag}多行汇总：峰值压强 ${peakPressureEntry.sh.pressureText}kg/㎡(#${peakPressureEntry.idx + 1}行)，最大单件扩压 main-deck ≥${maxAreaSh.main1465Gross.toFixed(2)}㎡(枕木≥${maxMainSpanCm}cm) / belly ≥${maxAreaSh.belly732Gross.toFixed(2)}㎡(铺长约${maxBellySpanCm}cm)${overBoardBanner}，累计扩压 main-deck ≥${totalMain1465GrossSqm.toFixed(2)}㎡ / belly ≥${totalBelly732GrossSqm.toFixed(2)}㎡；逐行明细：${perRowPlain}`;
   } else {
+    const pSh = peakPressureEntry.sh;
     shoringHtml = `<div class="shoring-box safe">
-      <strong>✓ 地板压强合规（${contactTag} · 局部峰值 ~${worstSh.bareLocalPressure.toLocaleString()} kg/㎡ ≤ 732 kg/㎡）：</strong>客机腹舱与货机主舱均可正常承重（顺机身线载荷 ~${worstSh.linearLoadKgPerM} kg/m）。
+      <strong>✓ 地板压强合规（${contactTag} · 局部峰值 ~${pSh.pressureText} kg/㎡ ≤ 732 kg/㎡）：</strong>客机 widebody belly 与 Freighter main-deck 均可正常承重（顺机身线载荷 ~${pSh.linearLoadKgPerM} kg/m）。
     </div>`;
-    shoringTextPlain = `${contactTag}局部压强 ${worstSh.bareLocalPressure} kg/㎡（≤732 kg/㎡ 合规免特殊扩压垫木）`;
+    shoringTextPlain = `${contactTag}局部峰值压强 ${pSh.pressureText} kg/㎡（≤732 kg/㎡ 合规免特殊扩压垫木）`;
   }
 
   // Commercial Pivot Weight / Married Pallet / Non-Stackable Deadfreight Alert
   const bellyPmcEst = estimateRequiredUldPositions(rows, AIRCRAFT_DB.find(a => a.id === 'B777_PAX'));
   const mainPmcEst = estimateRequiredUldPositions(rows, AIRCRAFT_DB.find(a => a.id === 'B777F'));
   const hasNonStack = rows.some(r => r.stackable === false);
+  const hasStack = rows.some(r => r.stackable !== false);
+  const isMixedStack = hasNonStack && hasStack;
   const displayPmcCount = maxH > 158 || maxL > 306 ? mainPmcEst.requiredPositions : bellyPmcEst.requiredPositions;
 
   let pivotAlertHtml = '';
-  if (maxL > 306 || maxH > 152 || worstSh.bareLocalPressure > 1465 || hasNonStack) {
+  if (maxL > 306 || maxH > 152 || peakPressureEntry.sh.rawBarePressure > 1465 || hasNonStack) {
     const triggerReason = maxL > 306
       ? '「超长双板连板 / 16·20尺专板」'
       : (maxH > 152 ? '「货机主舱 Q6/Q7 高板」' : (hasNonStack ? `「不可叠放禁压（占约 ${displayPmcCount} 块 PMC 板位）」` : '「重型垫木不可叠泡货」'));
@@ -15442,7 +15771,7 @@ function evaluateAndRenderWorkbench() {
     </div>`;
   }
 
-  // Build standardized cross-page links to routes.html & inquiry.html
+  // Build standardized cross-page links to routes.html & inquiry.html (#38 & #39)
   const b747Eval = results.find(x => x.ac.id === 'B747F')?.res;
   const b777fEval = results.find(x => x.ac.id === 'B777F')?.res;
   const wbBellyAnyGreen = results.some(x => x.ac.group === 'wb_belly' && x.res.status === 'green');
@@ -15465,13 +15794,23 @@ function evaluateAndRenderWorkbench() {
   }
   const routesHref = `routes.html#cargo=${routeCargoFilter}`;
 
+  const uldRowsSerialized = rows
+    .map(r => `${cleanUldNum(r.L)}*${cleanUldNum(r.W)}*${cleanUldNum(r.H)}*${cleanUldNum(r.kg)}*${r.pcs}*${r.stackable === false ? 0 : 1}`)
+    .join(';');
+  const perRowBriefForNote = rows
+    .map((r, i) => `#${i + 1} ${cleanUldNum(r.L)}×${cleanUldNum(r.W)}×${cleanUldNum(r.H)}cm 单重${cleanUldNum(r.kg)}kg×${r.pcs}件[${r.stackable === false ? '不可叠放' : '可叠放'}]`)
+    .join('；');
+  const stackSummaryTag = isMixedStack ? '混合叠放(含禁叠与可叠行)' : (hasNonStack ? '不可叠放禁压' : '可叠放');
+
   const inqParams = new URLSearchParams();
   inqParams.set('pcs', String(totalPcs));
-  inqParams.set('gross', String(Math.round(totalKg)));
-  inqParams.set('cbm', String(+totalCbm.toFixed(3)));
-  inqParams.set('dims', rows.map(r => `${Math.round(r.L)}x${Math.round(r.W)}x${Math.round(r.H)}cm*${r.pcs}pcs${r.stackable === false ? '(不可叠)' : ''}`).join('; '));
+  inqParams.set('gross', String(cleanUldNum(totalKg)));
+  inqParams.set('cbm', String(cleanUldNum(totalCbm)));
+  inqParams.set('dims', rows.map(r => `${cleanUldNum(r.L)}x${cleanUldNum(r.W)}x${cleanUldNum(r.H)}cm*${r.pcs}pcs`).join('; '));
+  inqParams.set('uld_rows', uldRowsSerialized);
   inqParams.set('stackable', hasNonStack ? '0' : '1');
-  inqParams.set('note', `ULD审单：预计占 ~${displayPmcCount} 块 PMC 板位｜推荐 ${recPalletJump}${hasNonStack ? '｜不可叠放禁压' : ''}`);
+  if (routeCargoFilter !== 'ALL') inqParams.set('fit', routeCargoFilter);
+  inqParams.set('note', `ULD审单：预计占 ~${displayPmcCount} 块 PMC 板位｜推荐 ${recPalletJump}｜${stackSummaryTag}｜分行明细：${perRowBriefForNote}`);
   inqParams.set('from', 'uld');
   const inquiryHref = `inquiry.html?${inqParams.toString()}`;
 
@@ -15480,15 +15819,15 @@ function evaluateAndRenderWorkbench() {
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;margin-bottom:8px;">
       <div style="background:var(--bg-surface);padding:8px 10px;border-radius:8px;border:1px solid var(--border-light);">
         <span style="color:var(--text-muted);">总件重 / 体积：</span><br>
-        <strong>${totalPcs.toLocaleString()} 件 · ${Math.round(totalKg).toLocaleString()} kg · ${totalCbm.toFixed(2)} CBM</strong>
+        <strong>${totalPcs.toLocaleString()} 件 · ${cleanUldNum(totalKg).toLocaleString()} kg · ${totalCbm.toFixed(2)} CBM</strong>
       </div>
       <div style="background:var(--bg-surface);padding:8px 10px;border-radius:8px;border:1px solid var(--border-light);">
         <span style="color:var(--text-muted);">预计最少占板位数：</span><br>
-        <strong style="color:var(--accent-primary);">~${displayPmcCount} 块 PMC 板位</strong> <span style="font-size:11px;color:var(--text-muted);">(${hasNonStack ? '含不可叠放' : '可叠放排布'})</span>
+        <strong style="color:var(--accent-primary);">~${displayPmcCount} 块 PMC 板位</strong> <span style="font-size:11px;color:var(--text-muted);">(${isMixedStack ? '混合可叠/禁叠' : (hasNonStack ? '不可叠放排布' : '可叠放排布')})</span>
       </div>
     </div>
     <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;padding:6px 10px;background:var(--bg-surface);border-radius:7px;border:1px solid var(--border-light);">
-      1:167 散货计费重参考：<strong>~${chgWt.toLocaleString()} kg</strong> (${volWt167 > totalKg ? '泡货' : '重货'})${bellyPmcEst.requiredPositions !== mainPmcEst.requiredPositions ? ` · 走腹舱约占 ${bellyPmcEst.requiredPositions} 板 / 走货机主舱约占 ${mainPmcEst.requiredPositions} 板` : ''}
+      1:167 散货计费重参考：<strong>~${chgWt.toLocaleString()} kg</strong> (${totalCbm * 167 > totalKg + 1e-9 ? '泡货' : '重货'})${bellyPmcEst.requiredPositions !== mainPmcEst.requiredPositions ? ` · 走 belly 约占 ${bellyPmcEst.requiredPositions} 板 / 走 Freighter main-deck 约占 ${mainPmcEst.requiredPositions} 板` : ''}
     </div>
     <div style="font-size:13px;padding:9px 11px;border-radius:8px;background:var(--accent-soft);border:1px solid var(--accent-border);">
       <strong>推荐板型：</strong>${recPalletCode}
@@ -15532,15 +15871,17 @@ function evaluateAndRenderWorkbench() {
     });
   });
 
-  const dimsSummary = rows.map((r, i) => `(${i+1}) ${Math.round(r.L)}×${Math.round(r.W)}×${Math.round(r.H)}cm / ${r.kg}kg × ${r.pcs}pcs${r.stackable === false ? ' [不可叠放]' : ''}`).join('；');
+  // #25 & #38 & #40: Full 15-aircraft un-truncated summary including all yellow & all red rejected aircraft
+  const dimsSummary = rows.map((r, i) => `(${i + 1}) ${cleanUldNum(r.L)}×${cleanUldNum(r.W)}×${cleanUldNum(r.H)}cm / ${cleanUldNum(r.kg)}kg × ${r.pcs}pcs${r.stackable === false ? ' [不可叠放]' : ' [可叠放]'}`).join('；');
   latestAuditCopyText = [
-    `【空运货物配载与机型审单结论】`,
-    `1. 货物明细：${dimsSummary}（合计 ${totalPcs} 件 / ${Math.round(totalKg)} kg / ${totalCbm.toFixed(2)} CBM，1:167计费重参考 ~${chgWt} kg）`,
+    `【空运货物配载与机型审单结论（共核 15 款主力机型）】`,
+    `1. 货物明细：${dimsSummary}（合计 ${totalPcs} 件 / ${cleanUldNum(totalKg)} kg / ${totalCbm.toFixed(2)} CBM，1:167 计费重参考 ~${chgWt} kg）`,
     `2. 预计占板与板型：约占 ~${displayPmcCount} 块 PMC 板位｜推荐 ${recPalletCode}`,
     `3. 地板载荷与垫木(Shoring)：${shoringTextPlain}`,
-    `4. 可直收主力机型(${greenList.length}款)：${greenList.length ? greenList.join('、') : '无（需分批核舱、特批或超限）'}`,
-    yellowList.length ? `5. 需特批/核舱/垫木机型：${yellowList.slice(0, 6).join(' | ')}` : ``
-  ].filter(Boolean).join('\n');
+    `4. 可直收主力机型（${greenList.length} 款）：${greenList.length ? greenList.join('、') : '无（需分批核舱、特批或加铺垫木）'}`,
+    `5. 需特批/核舱/垫木机型（${yellowList.length} 款）：${yellowList.length ? yellowList.join(' ｜ ') : '无'}`,
+    `6. 超限拒收机型（${redList.length} 款）：${redList.length ? redList.join(' ｜ ') : '无'}`
+  ].join('\n');
 }
 
 /* ===================== MASTER TABLE, SCALE, DECODER, CONTAINERS, QUIZ ===================== */
@@ -15805,6 +16146,7 @@ document.getElementById('acFilterPills').querySelectorAll('.pill').forEach(pill 
 });
 
 document.getElementById('addCargoRowBtn').addEventListener('click', () => {
+  state.pendingLotHint = '';
   state.cargoRows.push({ L: 120, W: 100, H: 140, kg: 500, pcs: 1, stackable: true });
   renderCargoRowsInputs();
   evaluateAndRenderWorkbench();
@@ -15814,6 +16156,7 @@ document.getElementById('addCargoRowBtn').addEventListener('click', () => {
 document.querySelectorAll('[data-wbpreset]').forEach(btn => {
   btn.addEventListener('click', () => {
     const key = btn.dataset.wbpreset;
+    state.pendingLotHint = '';
     state.baseContactType = 'flat';
     document.querySelectorAll('[data-basetype]').forEach(b => b.classList.toggle('active', b.dataset.basetype === 'flat'));
     if (key === 'std') state.cargoRows = [{ L: 120, W: 100, H: 145, kg: 650, pcs: 4, stackable: true }];
@@ -15843,46 +16186,90 @@ document.querySelectorAll('[data-basetype]').forEach(btn => {
   });
 });
 
+function tryExecCommandCopy(text) {
+  let ta = null;
+  try {
+    ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy') === true;
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) {
+    if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
+    return false;
+  }
+}
+
+function showUldManualCopyFallback(titleText, contentText) {
+  const box = document.getElementById('uldManualCopyBox');
+  const titleEl = document.getElementById('uldManualCopyTitle');
+  const ta = document.getElementById('uldManualCopyTextarea');
+  if (!box || !ta) return;
+  if (titleEl) titleEl.textContent = titleText;
+  ta.value = contentText;
+  box.hidden = false;
+  setTimeout(() => {
+    ta.focus();
+    ta.select();
+  }, 20);
+}
+
+function hideUldManualCopyFallback() {
+  const box = document.getElementById('uldManualCopyBox');
+  if (box) box.hidden = true;
+}
+
+document.getElementById('closeUldManualCopyBtn')?.addEventListener('click', hideUldManualCopyFallback);
+
+function flashUldBtn(btn, msg) {
+  if (!btn) return;
+  const orig = btn.dataset.origLabel || btn.textContent;
+  btn.dataset.origLabel = orig;
+  btn.textContent = msg;
+  setTimeout(() => { btn.textContent = orig; }, 2200);
+}
+
+function copyUldTextWithVerify(text, btn, okMsg, labelName) {
+  if (!text) return;
+  const onResult = ok => {
+    if (ok) {
+      hideUldManualCopyFallback();
+      flashUldBtn(btn, okMsg);
+    } else {
+      flashUldBtn(btn, '自动复制受限 · 请手动复制 ↓');
+      showUldManualCopyFallback(
+        `当前环境限制自动写入剪贴板，已为您展开并全选「${labelName}」，请按 ⌘C / Ctrl+C 或长按手动复制：`,
+        text
+      );
+    }
+  };
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    navigator.clipboard.writeText(text).then(() => onResult(true)).catch(() => {
+      onResult(tryExecCommandCopy(text));
+    });
+  } else {
+    onResult(tryExecCommandCopy(text));
+  }
+}
+
 document.getElementById('copyShareLinkBtn')?.addEventListener('click', () => {
+  if (!validateWorkbenchRows(state.cargoRows).valid) return;
   syncWorkbenchUrlHash();
   const btn = document.getElementById('copyShareLinkBtn');
-  const shareUrl = window.location.href;
-  const done = () => {
-    const old = btn.textContent;
-    btn.textContent = '✓ 已复制审单链接！';
-    setTimeout(() => { btn.textContent = old; }, 2000);
-  };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(shareUrl).then(done).catch(() => fallbackCopy(shareUrl, done));
-  } else {
-    fallbackCopy(shareUrl, done);
-  }
+  copyUldTextWithVerify(window.location.href, btn, '✓ 已复制审单链接！', '审单分享链接');
 });
 
 document.getElementById('copyAuditBtn').addEventListener('click', () => {
+  if (!validateWorkbenchRows(state.cargoRows).valid || !latestAuditCopyText) return;
   const btn = document.getElementById('copyAuditBtn');
-  const done = () => {
-    const old = btn.textContent;
-    btn.textContent = '✓ 已复制审单结论！';
-    setTimeout(() => { btn.textContent = old; }, 2000);
-  };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(latestAuditCopyText).then(done).catch(() => fallbackCopy(latestAuditCopyText, done));
-  } else {
-    fallbackCopy(latestAuditCopyText, done);
-  }
+  copyUldTextWithVerify(latestAuditCopyText, btn, '✓ 已复制审单结论！', '审单结论全文');
 });
-
-function fallbackCopy(text, cb) {
-  const ta = document.createElement('textarea');
-  ta.value = text;
-  ta.style.position = 'fixed'; ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand('copy'); } catch (e) {}
-  document.body.removeChild(ta);
-  cb();
-}
 
 document.getElementById('toggleMasterTableBtn').addEventListener('click', () => {
   state.masterTableOpen = !state.masterTableOpen;
