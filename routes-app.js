@@ -261,6 +261,76 @@
     return subMap[t] || '';
   }
 
+  // 航司二字码 / 子航司码 / 中英文航司名检索词典（注意保留纯国家名如“土耳其/阿联酋/新加坡/沙特/卢森堡/埃塞”归目的地检索）
+  const CARRIER_QUERY_MAP = {
+    'CA': { carrier: 'CA' }, 'CCA': { carrier: 'CA' }, 'CAO': { carrier: 'CA' }, '国航': { carrier: 'CA' }, '国货航': { carrier: 'CA' }, '中国国航': { carrier: 'CA' }, 'AIR CHINA': { carrier: 'CA' },
+    'MU_CK': { carrier: 'MU_CK' }, 'MU/CK': { carrier: 'MU_CK' }, 'MU': { carrier: 'MU_CK', awb: '781' }, '东航': { carrier: 'MU_CK', awb: '781' }, '东方航空': { carrier: 'MU_CK', awb: '781' }, 'CHINA EASTERN': { carrier: 'MU_CK' },
+    'CK': { carrier: 'MU_CK', awb: '112' }, '中货航': { carrier: 'MU_CK', awb: '112' }, '中国货运航空': { carrier: 'MU_CK', awb: '112' }, 'CHINA CARGO': { carrier: 'MU_CK', awb: '112' },
+    'CZ': { carrier: 'CZ' }, 'CSN': { carrier: 'CZ' }, '南航': { carrier: 'CZ' }, '南航物流': { carrier: 'CZ' }, '南方航空': { carrier: 'CZ' }, 'CHINA SOUTHERN': { carrier: 'CZ' },
+    'HU_Y8': { carrier: 'HU_Y8' }, 'HU/Y8': { carrier: 'HU_Y8' }, 'HU': { carrier: 'HU_Y8', awb: '880' }, '海航': { carrier: 'HU_Y8' }, '海南航空': { carrier: 'HU_Y8', awb: '880' }, '海航货运': { carrier: 'HU_Y8' }, 'HAINAN AIRLINES': { carrier: 'HU_Y8' },
+    'Y8': { carrier: 'HU_Y8', awb: '871' }, '金鹏': { carrier: 'HU_Y8', awb: '871' }, '金鹏航空': { carrier: 'HU_Y8', awb: '871' }, 'SUPARNA': { carrier: 'HU_Y8', awb: '871' },
+    '3U': { carrier: '3U' }, 'CSC': { carrier: '3U' }, '川航': { carrier: '3U' }, '四川航空': { carrier: '3U' }, '川航物流': { carrier: '3U' }, 'SICHUAN AIRLINES': { carrier: '3U' },
+    'O3': { carrier: 'O3' }, 'CSS': { carrier: 'O3' }, '顺丰': { carrier: 'O3' }, '顺丰航空': { carrier: 'O3' }, 'SF AIRLINES': { carrier: 'O3' },
+    'TK': { carrier: 'TK' }, 'THY': { carrier: 'TK' }, '土航': { carrier: 'TK' }, '土耳其航空': { carrier: 'TK' }, '土耳其货运': { carrier: 'TK' }, 'TURKISH CARGO': { carrier: 'TK' }, 'TURKISH AIRLINES': { carrier: 'TK' },
+    'EK': { carrier: 'EK' }, 'UAE': { carrier: 'EK' }, '阿航': { carrier: 'EK' }, '阿联酋航空': { carrier: 'EK' }, '阿联酋货运': { carrier: 'EK' }, 'EMIRATES': { carrier: 'EK' }, 'SKYCARGO': { carrier: 'EK' },
+    'QR': { carrier: 'QR' }, 'QTR': { carrier: 'QR' }, '卡航': { carrier: 'QR' }, '卡塔尔航空': { carrier: 'QR' }, '卡塔尔货运': { carrier: 'QR' }, 'QATAR AIRWAYS': { carrier: 'QR' }, 'QATAR CARGO': { carrier: 'QR' },
+    'EY': { carrier: 'EY' }, 'ETD': { carrier: 'EY' }, '阿提哈德': { carrier: 'EY' }, '阿提哈德航空': { carrier: 'EY' }, 'ETIHAD': { carrier: 'EY' },
+    'SQ': { carrier: 'SQ' }, 'SIA': { carrier: 'SQ' }, '新航': { carrier: 'SQ' }, '新加坡航空': { carrier: 'SQ' }, '新加坡货运': { carrier: 'SQ' }, 'SINGAPORE AIRLINES': { carrier: 'SQ' },
+    'KE': { carrier: 'KE' }, 'KAL': { carrier: 'KE' }, '大韩': { carrier: 'KE' }, '大韩航空': { carrier: 'KE' }, 'KOREAN AIR': { carrier: 'KE' },
+    'CI': { carrier: 'CI' }, 'CAL': { carrier: 'CI' }, '华航': { carrier: 'CI' }, '中华航空': { carrier: 'CI' }, 'CHINA AIRLINES': { carrier: 'CI' },
+    'D0': { carrier: 'D0' }, 'DHL': { carrier: 'D0' }, 'DHK': { carrier: 'D0' }, 'DHL航空': { carrier: 'D0' }, 'DHL英国航空': { carrier: 'D0' },
+    'CV': { carrier: 'CV' }, 'CLX': { carrier: 'CV' }, '卢货航': { carrier: 'CV' }, '卢森堡货运': { carrier: 'CV' }, '卢森堡国际货运': { carrier: 'CV' }, 'CARGOLUX': { carrier: 'CV' },
+    'BR': { carrier: 'BR' }, 'EVA': { carrier: 'BR' }, '长荣': { carrier: 'BR' }, '长荣航空': { carrier: 'BR' }, '长荣货运': { carrier: 'BR' }, 'EVA AIR': { carrier: 'BR' },
+    'SV': { carrier: 'SV' }, 'SVA': { carrier: 'SV' }, '沙特航': { carrier: 'SV' }, '沙特航空': { carrier: 'SV' }, '沙特货运': { carrier: 'SV' }, 'SAUDIA': { carrier: 'SV' },
+    'CX': { carrier: 'CX' }, 'CPA': { carrier: 'CX' }, 'AHK': { carrier: 'CX' }, '国泰': { carrier: 'CX' }, '国泰航空': { carrier: 'CX' }, '国泰货运': { carrier: 'CX' }, '华民': { carrier: 'CX' }, '华民航空': { carrier: 'CX' }, 'CATHAY': { carrier: 'CX' }, 'CATHAY CARGO': { carrier: 'CX' },
+    'KJ': { carrier: 'KJ' }, 'AIH': { carrier: 'KJ' }, '仁川航空': { carrier: 'KJ' }, '仁川货运': { carrier: 'KJ' }, 'AIR INCHEON': { carrier: 'KJ' },
+    'NH_KZ': { carrier: 'NH_KZ' }, 'NH/KZ': { carrier: 'NH_KZ' }, 'NH': { carrier: 'NH_KZ', awb: '205' }, 'ANA': { carrier: 'NH_KZ' }, '全日空': { carrier: 'NH_KZ' },
+    'KZ': { carrier: 'NH_KZ', awb: '933' }, 'NCA': { carrier: 'NH_KZ', awb: '933' }, '日货航': { carrier: 'NH_KZ', awb: '933' }, '日本货物航空': { carrier: 'NH_KZ', awb: '933' },
+    '5Y': { carrier: '5Y' }, 'GTI': { carrier: '5Y' }, '阿特拉斯': { carrier: '5Y' }, '阿特拉斯航空': { carrier: '5Y' }, 'ATLAS': { carrier: '5Y' }, 'ATLAS AIR': { carrier: '5Y' },
+    'LH': { carrier: 'LH' }, 'GEC': { carrier: 'LH' }, 'DLH': { carrier: 'LH' }, '汉莎': { carrier: 'LH' }, '汉莎航空': { carrier: 'LH' }, '汉莎货运': { carrier: 'LH' }, 'LUFTHANSA': { carrier: 'LH' },
+    'ET': { carrier: 'ET' }, 'ETH': { carrier: 'ET' }, '埃塞航': { carrier: 'ET' }, '埃塞航空': { carrier: 'ET' }, '埃塞货运': { carrier: 'ET' }, '埃塞俄比亚航空': { carrier: 'ET' }, '埃塞俄比亚货运': { carrier: 'ET' }, 'ETHIOPIAN': { carrier: 'ET' }
+  };
+
+  function parseCarrierAndRemainderQuery(rawQ) {
+    const trimmed = String(rawQ || '').trim();
+    if (!trimmed) return { carrierRule: null, restQuery: '' };
+    const up = trimmed.toUpperCase();
+    if (CARRIER_QUERY_MAP[up]) {
+      return { carrierRule: CARRIER_QUERY_MAP[up], restQuery: '' };
+    }
+    // 支持“航司 + 空格 + 航点/方向/O-D”（如 "LH FRA"、"汉莎 法兰"、"O3 鄂州"、"CA 美西"）
+    const spIdx = trimmed.search(/\s+/);
+    if (spIdx > 0) {
+      const head = trimmed.slice(0, spIdx).trim().toUpperCase();
+      const tail = trimmed.slice(spIdx).trim();
+      if (CARRIER_QUERY_MAP[head] && tail) {
+        return { carrierRule: CARRIER_QUERY_MAP[head], restQuery: tail };
+      }
+      const lastSp = trimmed.lastIndexOf(' ');
+      if (lastSp > 0) {
+        const rightTok = trimmed.slice(lastSp + 1).trim().toUpperCase();
+        const leftPart = trimmed.slice(0, lastSp).trim();
+        if (CARRIER_QUERY_MAP[rightTok] && leftPart) {
+          return { carrierRule: CARRIER_QUERY_MAP[rightTok], restQuery: leftPart };
+        }
+      }
+    }
+    return { carrierRule: null, restQuery: trimmed };
+  }
+
+  function legMatchesCarrierRule(carrierId, awbStr, rule) {
+    if (!rule) return true;
+    if (carrierId !== rule.carrier) return false;
+    if (rule.awb) {
+      const toks = String(awbStr || '').split(/[^0-9]+/).filter(Boolean);
+      if (toks.length > 0 && toks.indexOf(rule.awb) === -1) return false;
+    }
+    return true;
+  }
+
+  const EU_BASE_PORTS = new Set(['FRA', 'HHN', 'AMS', 'MST', 'LGG', 'LUX', 'LHR', 'STN', 'MAN', 'CDG', 'MXP', 'BRU', 'MUC', 'LEJ', 'VIE', 'MAD', 'ZAZ', 'BUD', 'ZRH']);
+  const US_BASE_PORTS = new Set(['LAX', 'ONT', 'ORD', 'RFD', 'JFK', 'EWR', 'MIA', 'DFW', 'ATL', 'SFO', 'SEA', 'IAH', 'CVG']);
+
   const CN_METRO_ORIGIN_EXPAND = {
     '上海': ['PVG', 'SHA'],
     '北京': ['PEK', 'PKX'],
@@ -285,6 +355,28 @@
     if (/^[A-Z]{3}$/.test(t) && DATA.airports[t]) return t;
     return '';
   }
+
+  // 补充本地高频口语简称兜底（构建前/离线直跑亦即时生效）
+  const LOCAL_COLLOQUIAL_ALIASES = {
+    '法兰': 'FRA', 'FRANKFURT': 'FRA',
+    '阿姆': 'AMS', 'AMSTERDAM': 'AMS',
+    '曼城': 'MAN', 'MANCHESTER': 'MAN',
+    '布鲁': 'BRU', 'BRUSSELS': 'BRU',
+    '哥哈': 'CPH', 'COPENHAGEN': 'CPH',
+    '洛城': 'LAX', 'LOS ANGELES': 'LAX',
+    '芝城': 'ORD', 'CHICAGO': 'ORD',
+    '三藩': 'SFO', 'SAN FRANCISCO': 'SFO',
+    'LONDON': 'LHR', 'MIAMI': 'MIA', 'NEW YORK': 'JFK', 'DALLAS': 'DFW', 'ATLANTA': 'ATL',
+    'PARIS': 'CDG', 'MILAN': 'MXP', 'LIEGE': 'LGG', 'LUXEMBOURG': 'LUX', 'MUNICH': 'MUC',
+    'MADRID': 'MAD', 'ISTANBUL': 'IST', 'DUBAI': 'DXB', 'DOHA': 'DOH', 'ABU DHABI': 'AUH',
+    'RIYADH': 'RUH', 'JEDDAH': 'JED', 'ADDIS ABABA': 'ADD', 'JOHANNESBURG': 'JNB',
+    'SINGAPORE': 'SIN', 'SEOUL': 'ICN', 'INCHEON': 'ICN', 'TOKYO': 'NRT', 'BANGKOK': 'BKK',
+    'SYDNEY': 'SYD', 'MELBOURNE': 'MEL', 'TORONTO': 'YYZ', 'VANCOUVER': 'YVR',
+    'MEXICO CITY': 'MEX', 'SAO PAULO': 'GRU', 'HONG KONG': 'HKG', 'TAIPEI': 'TPE'
+  };
+  Object.keys(LOCAL_COLLOQUIAL_ALIASES).forEach(function (k) {
+    if (!CN_CITY_ALIAS[k]) CN_CITY_ALIAS[k] = LOCAL_COLLOQUIAL_ALIASES[k];
+  });
 
   function isMainlandChinaPort(code) {
     if (!code || code === 'HKG' || code === 'MFM') return false;
@@ -391,6 +483,13 @@
       return { matched: ap.country === 'CHINESE TAIPEI', isMetroPeer: false, primaryCode: '' };
     }
 
+    if (q === '欧基港' || q === '欧洲基本港') {
+      return { matched: EU_BASE_PORTS.has(destCode), isMetroPeer: false, primaryCode: '' };
+    }
+    if (q === '美基港' || q === '美国基本港') {
+      return { matched: US_BASE_PORTS.has(destCode), isMetroPeer: false, primaryCode: '' };
+    }
+
     // P0-9 精准拆分美线/加线/墨线、美西/美中/美东、南亚/中亚/高加索
     if (q === '美线' || q === '美国' || q === 'USA' || q === 'US' || q === 'UNITED STATES') {
       return { matched: ap.country === 'UNITED STATES' && !ap.tech_only, isMetroPeer: false, primaryCode: '' };
@@ -449,7 +548,8 @@
       }
     }
 
-    if (/^[A-Z]{2,3}$/.test(q) && destCode.indexOf(q) === 0) {
+    // 严禁 2 字母前缀盲猜 3 字母机场代码（防止 LH->LHR、CA->CAN/CAI 等二字航司码串台）
+    if (/^[A-Z]{3}$/.test(q) && destCode === q) {
       return { matched: true, isMetroPeer: false, primaryCode: '' };
     }
     if (q.length >= 2 && q !== '印度' && (ap.country_cn || '').indexOf(q) !== -1) {
@@ -702,7 +802,10 @@
   const E2E_ORDER = { 'MAIN_DECK': 5, 'WB_TO_F': 4, 'F_NARROW': 3.5, 'F_TO_WB': 3, 'WIDE_ULD': 2, 'NB': 1 };
 
   function computeFilteredResults() {
-    const q = state.query.trim();
+    const rawTrimmed = state.query.trim();
+    const cqParsed = parseCarrierAndRemainderQuery(rawTrimmed);
+    const carrierRule = cqParsed.carrierRule;
+    const q = cqParsed.restQuery;
     const parsedOd = parseOdQuery(q);
     const singleOrigin = parsedOd ? null : parseSingleMainlandOriginQuery(q);
     const forcedOrigins = parsedOd ? parsedOd.origins : (singleOrigin ? singleOrigin.origins : null);
@@ -715,6 +818,7 @@
 
     DATA.direct_legs.forEach(function (leg) {
       if (!state.carriers.has(leg.carrier)) return;
+      if (!legMatchesCarrierRule(leg.carrier, leg.awb, carrierRule)) return;
       if (DATA.airports[leg.dest] && DATA.airports[leg.dest].tech_only) return;
       if (forcedOrigins && forcedOrigins.length) {
         if (forcedOrigins.indexOf(leg.origin) === -1) return;
@@ -783,6 +887,7 @@
 
     DATA.hub_spokes.forEach(function (spoke) {
       if (!state.carriers.has(spoke.carrier)) return;
+      if (!legMatchesCarrierRule(spoke.carrier, spoke.awb, carrierRule)) return;
       if (DATA.airports[spoke.dest] && DATA.airports[spoke.dest].tech_only) return;
       const feeds = carrierHubFeeds[spoke.carrier] || [];
       const conn = evaluateHubConnection(feeds, spoke, forcedOrigins);
@@ -1012,6 +1117,56 @@
     }
   }
 
+  // 将航线执飞机型精准映射到 uld.html AIRCRAFT_DB 15 款标准机型 ID（直达 1:1 舱门截面）
+  function mapRouteAcToUldId(service, nose, gauge, acList) {
+    const joined = Array.isArray(acList) ? acList.join(' ').toUpperCase() : String(acList || '').toUpperCase();
+    if (service === 'F' || gauge === 'F_WIDE' || gauge === 'F_NARROW') {
+      if (nose || /747-8F|747-400F|B747F/.test(joined)) return 'B747F';
+      if (/747/.test(joined)) return 'B747BCF';
+      if (/777/.test(joined)) return 'B777F';
+      if (/330|300/.test(joined)) return 'A330F';
+      if (/767/.test(joined)) return 'B767F';
+      if (/757/.test(joined)) return 'B757F';
+      if (/321/.test(joined)) return 'A321P2F';
+      if (/737/.test(joined) || gauge === 'F_NARROW') return 'B737F';
+      return 'B777F';
+    }
+    if (service === 'WB' || gauge === 'WB') {
+      if (/350/.test(joined)) return 'A350_PAX';
+      if (/787/.test(joined)) return 'B787_PAX';
+      if (/330/.test(joined)) return 'A330_PAX';
+      if (/767/.test(joined)) return 'B767_PAX';
+      return 'B777_PAX';
+    }
+    if (/737/.test(joined)) return 'B737_PAX';
+    return 'A320_PAX';
+  }
+
+  const CODE_TO_PRIMARY_CN = {};
+  if (DATA.airport_aliases) {
+    Object.keys(DATA.airport_aliases).forEach(function (aliasKey) {
+      const code = DATA.airport_aliases[aliasKey];
+      if (code && !CODE_TO_PRIMARY_CN[code] && /[\u4e00-\u9fa5]/.test(aliasKey)) {
+        CODE_TO_PRIMARY_CN[code] = aliasKey;
+      }
+    });
+  }
+
+  function getAirportPrimaryCn(code) {
+    return (code && CODE_TO_PRIMARY_CN[code]) || '';
+  }
+
+  function formatDestSubMeta(code, apObj) {
+    const cn = getAirportPrimaryCn(code);
+    const country = (apObj && apObj.country) || '';
+    if (cn && country) return cn + ' · ' + country;
+    return cn || country;
+  }
+
+  function buildRouteUldHref(uldAcId) {
+    return uldAcId ? ('uld.html#mode=aircraft&ac=' + encodeURIComponent(uldAcId)) : 'uld.html';
+  }
+
   function renderMetroBanner(res) {
     const box = $('#metroBanner');
     if (res && res.singleOrigin) {
@@ -1045,31 +1200,70 @@
       return;
     }
 
-    const targetCode = resolveQueryAirportCode(state.query);
+    const effQuery = parseCarrierAndRemainderQuery(state.query).restQuery;
+    const targetCode = resolveQueryAirportCode(effQuery);
     const peers = targetCode && portToPeers[targetCode] ? portToPeers[targetCode] : [];
+    const isRegionalOutboundHub = (targetCode === 'HKG' || targetCode === 'MFM' || targetCode === 'TPE' || targetCode === 'KHH') && !parseOdQuery(effQuery) && state.originPort !== targetCode;
 
-    if (!targetCode || !peers.length) {
+    if (!targetCode || (!peers.length && !isRegionalOutboundHub)) {
       box.hidden = true;
       return;
     }
 
     box.hidden = false;
-    const peerTags = peers.map(function (p) { return '<code>' + esc(p) + '</code>'; }).join(' / ');
+    const textParts = [];
+    const btnParts = [];
+
+    if (peers.length) {
+      const peerTags = peers.map(function (p) { return '<code>' + esc(p) + '</code>'; }).join(' / ');
+      textParts.push(
+        '<strong>同城 / 共场货运节点联动：</strong>检索 <code>' + esc(targetCode) + '</code> 关联同组机场 ' + peerTags +
+        (state.includeMetro ? '（已自动并列展示）' : '（当前仅显示单机场）')
+      );
+      btnParts.push(
+        '<button type="button" class="btn-subtle" id="btnToggleMetro">' +
+        (state.includeMetro ? '仅看 ' + esc(targetCode) + ' 单场' : '开启同城共场联动') +
+        '</button>'
+      );
+    }
+
+    if (isRegionalOutboundHub) {
+      textParts.push(
+        '<strong>母港双向检索：</strong>当前展示飞往 <code>' + esc(targetCode) + '</code> 的跨境航线；如需核查以 <code>' + esc(targetCode) + '</code> 为始发母港飞往全球的直飞与中转运力，可一键切换为始发港。'
+      );
+      btnParts.push(
+        '<button type="button" class="btn-subtle" id="btnSwitchRegionalOrigin">' +
+        '切换查看 ' + esc(targetCode) + ' 始发全球航线 →' +
+        '</button>'
+      );
+    }
+
     box.innerHTML =
-      '<div class="metro-banner-text">' +
-      '<strong>同城 / 共场货运节点联动：</strong>' +
-      '检索 <code>' + esc(targetCode) + '</code> 关联同组机场 ' + peerTags +
-      (state.includeMetro ? '（已自动并列展示，防止漏查客货异场运力）' : '（当前已关闭同城联动，仅显示单机场）') +
-      '</div>' +
-      '<button type="button" class="btn-subtle" id="btnToggleMetro">' +
-      (state.includeMetro ? '仅看 ' + esc(targetCode) + ' 单场' : '开启同城共场联动') +
-      '</button>';
+      '<div class="metro-banner-text">' + textParts.join('<br>') + '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' + btnParts.join('') + '</div>';
 
     const btn = $('#btnToggleMetro');
     if (btn) {
       btn.addEventListener('click', function () {
         state.includeMetro = !state.includeMetro;
         updateAll();
+      });
+    }
+    const regOrigBtn = $('#btnSwitchRegionalOrigin');
+    if (regOrigBtn) {
+      regOrigBtn.addEventListener('click', function () {
+        const b = (DATA.airports[targetCode] && DATA.airports[targetCode].belt) || 'ALL_CN';
+        if (b === 'TW') {
+          state.belt = 'TW';
+        } else if (state.belt !== 'ALL_CN' && state.belt !== 'ALL_GC' && state.belt !== b) {
+          state.belt = b;
+        }
+        state.originPort = targetCode;
+        state.query = '';
+        syncControlsFromState();
+        updateAll();
+        const inp = $('#searchInput');
+        if (inp) inp.focus();
       });
     }
   }
@@ -1172,7 +1366,7 @@
       renderedPlanCatalog[planKey] = {
         key: planKey,
         shortLabel: grp.origin + '→' + grp.dest + ' · ' + grp.op,
-        origin: explicitOrigin,
+        origin: grp.origin,
         rowOrigin: grp.origin,
         dest: grp.dest,
         carrierLabel: carrierLabel,
@@ -1180,11 +1374,12 @@
       };
 
       const askHref = buildRouteInquiryHref(
-        explicitOrigin,
+        grp.origin,
         grp.dest,
         carrierLabel,
         '意向直飞航线：' + grp.origin + '→' + grp.dest + ' ' + (grp.hasF ? 'Freighter 主舱' : 'belly 腹舱') + '（' + formatDaysCompact(leadTrack.days) + '）'
       );
+      const directUldHref = buildRouteUldHref(mapRouteAcToUldId(leadTrack.service, leadTrack.nose, leadTrack.gauge, leadTrack.ac));
 
       return '<tr' + (isPicked ? ' class="is-plan-picked"' : '') + '>' +
         '<td>' +
@@ -1205,7 +1400,7 @@
         '</td>' +
         '<td>' +
           '<div><button type="button" class="port-chip is-dest" data-pick-dest="' + esc(grp.dest) + '">' + esc(grp.dest) + '</button>' + metroTag + rfsTag + hubFeedTag + '</div>' +
-          '<div class="cell-sub">' + esc(apDest.country || '') + '</div>' +
+          '<div class="cell-sub">' + esc(formatDestSubMeta(grp.dest, apDest)) + '</div>' +
           viaHtml +
         '</td>' +
         '<td><div class="subtrack-stack">' + acBlocks + '</div></td>' +
@@ -1216,7 +1411,7 @@
           '<div class="action-links">' +
             '<a class="is-ask-link" href="' + esc(askHref) + '">询价 →</a>' +
             '<a href="' + esc(cMeta.page) + '">航司专馆 ↗</a>' +
-            '<a href="uld.html">核舱门</a>' +
+            '<a href="' + esc(directUldHref) + '">核舱门</a>' +
             '<a href="winds.html">风向载损</a>' +
           '</div>' +
         '</td>' +
@@ -1403,24 +1598,29 @@
       });
 
       const leadTr = hg.tracks[0];
-      const origSummary = explicitOrigin || hg.feeds.slice(0, 3).map(function (f) { return f.port; }).join('/');
+      const hubInquiryOrigin = explicitOrigin || (hg.feeds.length === 1 ? hg.feeds[0].port : '');
+      const origSummary = hubInquiryOrigin || hg.feeds.slice(0, 3).map(function (f) { return f.port; }).join('/');
       const leadFreqTxt = leadTr.freqAct > 0 ? ('实飞 ' + leadTr.freqAct + '/W') : ('月表 ' + leadTr.freqPlan + '/W');
       renderedPlanCatalog[planKey] = {
         key: planKey,
-        shortLabel: (explicitOrigin || ('经' + hg.hub)) + '→' + hg.dest + ' · ' + dispCarrier,
-        origin: explicitOrigin,
-        rowOrigin: explicitOrigin,
+        shortLabel: (hubInquiryOrigin || ('经' + hg.hub)) + '→' + hg.dest + ' · ' + dispCarrier,
+        origin: hubInquiryOrigin,
+        rowOrigin: hubInquiryOrigin,
         dest: hg.dest,
         carrierLabel: carrierLabel,
         wechatLine: origSummary + '→' + hg.dest + '｜' + carrierLabel + '｜经 ' + hg.hub + '｜' + (leadTr.spokeAc || []).join('/') + '（' + best.e2eLabel + '）｜二程' + leadFreqTxt + '｜' + formatDaysCompact(leadTr.days)
       };
 
       const askHref = buildRouteInquiryHref(
-        explicitOrigin,
+        hubInquiryOrigin,
         hg.dest,
         carrierLabel,
         '经 ' + hg.hub + ' 中转至 ' + hg.dest + '（' + best.e2eLabel + '）'
       );
+      const hubBottleneckUldId = (best.e2eLevel === 'WB_TO_F')
+        ? 'B777_PAX'
+        : ((best.e2eLevel === 'NB') ? 'A320_PAX' : mapRouteAcToUldId(best.spokeService, best.spokeNose, best.spokeGauge, best.spokeAc));
+      const hubUldHref = buildRouteUldHref(hubBottleneckUldId);
 
       const trClasses = [];
       if (isTbdRow) trClasses.push('is-tbd-row');
@@ -1441,7 +1641,7 @@
         '</td>' +
         '<td><div class="feed-pool">' + feedBadges + extraFeeds + '</div></td>' +
         '<td>' +
-          '<div class="cell-sub" style="margin-bottom:5px">' + esc(apDest.country || '') + metroTag + '</div>' +
+          '<div class="cell-sub" style="margin-bottom:5px">' + esc(formatDestSubMeta(hg.dest, apDest)) + metroTag + '</div>' +
           '<div class="subtrack-stack">' + spokeTracksHtml + '</div>' +
         '</td>' +
         '<td>' +
@@ -1455,7 +1655,7 @@
           '<div class="action-links">' +
             '<a class="is-ask-link" href="' + esc(askHref) + '">询价 →</a>' +
             '<a href="' + esc(cMeta.page) + '">航司专馆 ↗</a>' +
-            '<a href="uld.html">核舱门</a>' +
+            '<a href="' + esc(hubUldHref) + '">核舱门</a>' +
           '</div>' +
         '</td>' +
       '</tr>';
@@ -2144,12 +2344,13 @@
 
     const askLink = $('#btnCompareInquiry');
     if (askLink) {
-      const explicitOrigs = Array.from(new Set(items.map(function (x) { return x.origin; }).filter(Boolean)));
+      const allHaveOrig = items.every(function (x) { return !!x.origin; });
+      const uniqueOrigs = Array.from(new Set(items.map(function (x) { return x.origin; }).filter(Boolean)));
       const dests = Array.from(new Set(items.map(function (x) { return x.dest; }).filter(Boolean)));
       const carriers = Array.from(new Set(items.map(function (x) { return x.carrierLabel; }).filter(Boolean)));
       const summaryLines = items.map(function (it, idx) { return (idx + 1) + '. ' + it.wechatLine; }).join('；');
       askLink.setAttribute('href', buildRouteInquiryHref(
-        explicitOrigs.length === 1 ? explicitOrigs[0] : '',
+        (allHaveOrig && uniqueOrigs.length === 1) ? uniqueOrigs[0] : '',
         dests[0] || '',
         carriers.join(' / '),
         '多航司比选方案（' + items.length + '条）：' + summaryLines

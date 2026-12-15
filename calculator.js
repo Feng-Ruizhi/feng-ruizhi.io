@@ -809,7 +809,13 @@
     const div = std === '6000' ? (1000 / 6) : 167;
     const vol = std === '6000' ? roundHalfKg(c * div) : c * div;
     if (vol <= g || src === 'full') return Math.max(g, vol);
-    const ratio = src === '0.3333' ? (1 / 3) : Number(src);
+    let ratio = 1;
+    if (src === 'custom_ratio') {
+      const cr = getOptionalCustomRatio();
+      ratio = cr !== null ? cr : 1;
+    } else {
+      ratio = src === '0.3333' ? (1 / 3) : Number(src);
+    }
     const rawCw = g + (vol - g) * ratio;
     return std === '6000' ? roundHalfKg(rawCw) : rawCw;
   }
@@ -875,19 +881,37 @@
 
     const gross = Number($('gross')?.value || 0);
     const cbm = Number($('cbm')?.value || 0);
+    const optCr = getOptionalCustomRatio();
+    function resolveAbChannelRatio(selectId) {
+      const sel = $(selectId);
+      const rawVal = sel?.value || '1';
+      if (rawVal === 'custom_ratio') {
+        const eff = optCr !== null ? optCr : 1;
+        return {
+          ratio: eff,
+          policyText: optCr !== null ? `自定义收泡 ${(eff * 100).toFixed(1).replace(/\.0$/, '')}%` : '自定义未填（暂按100%全泡）'
+        };
+      }
+      return {
+        ratio: Number(rawVal || 1),
+        policyText: sel?.selectedOptions?.[0]?.textContent || ''
+      };
+    }
+    const ratioA = resolveAbChannelRatio('ab-a-ratio');
+    const ratioB = resolveAbChannelRatio('ab-b-ratio');
     const chA = {
       rate: Number($('ab-a-rate')?.value || 0),
-      ratio: Number($('ab-a-ratio')?.value || 1),
+      ratio: ratioA.ratio,
       addon: Number($('ab-a-addon')?.value || 0),
       flat: Number($('ab-a-flat')?.value || 0),
-      policyText: $('ab-a-ratio')?.selectedOptions?.[0]?.textContent || ''
+      policyText: ratioA.policyText
     };
     const chB = {
       rate: Number($('ab-b-rate')?.value || 0),
-      ratio: Number($('ab-b-ratio')?.value || 1),
+      ratio: ratioB.ratio,
       addon: Number($('ab-b-addon')?.value || 0),
       flat: Number($('ab-b-flat')?.value || 0),
-      policyText: $('ab-b-ratio')?.selectedOptions?.[0]?.textContent || ''
+      policyText: ratioB.policyText
     };
 
     const pk = evaluateChannelPk(gross, cbm, getSelectedVolStandard(), chA, chB);
