@@ -1534,6 +1534,12 @@ function nodeInfoHtml(code, withClose = false) {
 function syncStationDropdown(targetList) {
   const sel = $('#stationPick');
   if (!sel) return;
+  if (!targetList.length && !activeEndpoints.size) {
+    sel.disabled = true;
+    sel.innerHTML = '<option value="">当前筛选无匹配航点</option>';
+    return;
+  }
+  sel.disabled = false;
   const sorted = targetList.slice().sort((a, b) => {
     const na = NODES[a], nb = NODES[b];
     const fa = (na.frt_in || 0) + (na.frt_out || 0), fb = (nb.frt_in || 0) + (nb.frt_out || 0);

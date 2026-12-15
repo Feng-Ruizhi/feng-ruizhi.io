@@ -1171,8 +1171,9 @@ function filters(){
   updateLayerLabels();
   for(const [c,pin] of pins){drawPinShape(pin,c)}
   const opts=Object.keys(S).filter(allowed).sort();
+  $('#stationPick').disabled=!opts.length;
   if(!opts.length){
-    $('#stationPick').innerHTML='<option value="">当前视图无匹配航点</option>';
+    $('#stationPick').innerHTML='<option value="">当前筛选无匹配航点</option>';
   }else{
     $('#stationPick').innerHTML=opts.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
   }

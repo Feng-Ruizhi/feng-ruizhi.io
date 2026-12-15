@@ -835,7 +835,9 @@ function updateLayerLabels(){
 function filters(){
   updateLayerLabels();
   const opts=Object.keys(S).filter(allowed).sort();
-  $('#stationPick').innerHTML=opts.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
+  const spEl=$('#stationPick');
+  spEl.disabled=!opts.length;
+  spEl.innerHTML=opts.length?opts.map(c=>'<option value="'+c+'">'+c+'</option>').join(''):'<option value="">当前筛选无匹配航点</option>';
   for(const t of tracks){
     let ok=false;
     if(modeKey==='tech'){
@@ -854,7 +856,12 @@ function filters(){
     t.on=ok;
   }
   if(spot&&!opts.includes(spot))spot=null;
-  select(opts.includes(active)?active:(opts.includes('HKG')?'HKG':opts[0]||'LUX'),false,0,0,false);
+  if(!opts.length){
+    active='';if(tip)tip.hidden=true;
+    $('#detail').innerHTML='<b>当前筛选组合下无匹配航点</b><span>请切换运力图层、区域视图或筛选模式查看。</span>';
+    applySpotlight();layout();return;
+  }
+  select(opts.includes(active)?active:(opts.includes('HKG')?'HKG':opts[0]),false,0,0,false);
 }
 
 buttons('#mapTabs',k=>{focus=k;spot=null;filters();frameRegion()});

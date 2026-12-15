@@ -414,7 +414,7 @@ const data=JSON.parse(document.getElementById('schedule').textContent);
 const $=s=>document.querySelector(s);
 const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const S=data.stations;
-const kinds={base:'核心枢纽',both:'客货共飞',f:'纯货机',w:'纯宽体客班',n:'纯窄体客班'};
+const kinds={base:'核心枢纽',both:'客货共飞',f:'纯货机',wn:'宽窄混飞客班',w:'纯宽体客班',n:'纯窄体客班'};
 const colors={f:'#F59E0B',w:'#38BDF8',n:'#34D399'};
 const LON_MIN=-34, LON_SPAN=360, LAT_MAX=80, LAT_MIN=-48, MAP_W=3600, MAP_H=1360;
 const millerY=lat=>{const c=Math.max(LAT_MIN,Math.min(LAT_MAX,lat));return 1.25*Math.log(Math.tan(Math.PI/4+0.4*c*Math.PI/180))};
@@ -493,6 +493,7 @@ function kindAt(code,wk=weekKey){
   if(s.kind==='base'&&(hf||hw||hn))return 'base';
   if(hf&&(hw||hn))return 'both';
   if(hf)return 'f';
+  if(hw&&hn)return 'wn';
   if(hw)return 'w';
   if(hn)return 'n';
   return '';
@@ -520,16 +521,34 @@ function allowed(code){
   if(layer==='f')return hf&&!hw&&!hn;
   return true;
 }
+function lockedOdSummaryCA(code,wk){
+  if(gwFilter==='ALL'||!S[code]||S[code].chn)return null;
+  const gset=gwFilter.split('/');
+  const wkField=(wk==='all'?'base':wk.toLowerCase());
+  const rows=(data.od_directory||[]).filter(r=>gset.includes(r.gw)&&r.dest===code&&(wk==='all'?(Math.max(r.base||0,r.act||0,r.sched||0)>0):((r[wkField]||0)>0)));
+  const otherRows=(data.od_directory||[]).filter(r=>!gset.includes(r.gw)&&r.dest===code&&(wk==='all'?(Math.max(r.base||0,r.act||0,r.sched||0)>0):((r[wkField]||0)>0)));
+  const parts=rows.map(r=>{
+    const fq=wk==='all'?Math.max(r.base||0,r.act||0,r.sched||0):(r[wkField]||0);
+    return r.gw+'→'+code+' '+r.mode_label+' '+fq+'/W'+(r.fns?' ['+r.fns+' · '+r.ac+']':'');
+  });
+  return {parts, hasOther:otherRows.length>0};
+}
 function info(code){
   const s=S[code], k=kindAt(code);
   const od=(s.od&&s.od[weekKey])||(s.od&&s.od.all)||{};
   const roleTag=s.chn?(s.belt_label+'出境口岸 · 直通 '+s.peer_count+' 外站'):(code==='ANC'?'北太平洋经停枢纽':(s.region+' · 由 '+s.peer_count+' 个中国口岸直飞'));
   const fTxt=od.f||'无', wTxt=od.w||'无', nTxt=od.n||'无';
-  const dirLbl=s.chn?'直飞外站':'来源口岸';
-  const lines=['<b>'+code+' · '+(kinds[k]||'本窗无班')+'（'+safe(roleTag)+'）· '+weekLabel(weekKey)+'</b>'];
-  if(fTxt!=='无'||k==='f'||k==='both'||k==='base')lines.push('<span>Freighter '+dirLbl+' ▶ '+safe(fTxt)+'</span>');
-  if(wTxt!=='无'||(fTxt==='无'&&nTxt==='无'))lines.push('<span>widebody '+dirLbl+' ▶ '+safe(wTxt)+'</span>');
-  if(nTxt!=='无')lines.push('<span>narrowbody '+dirLbl+' ▶ '+safe(nTxt)+'</span>');
+  const lock=lockedOdSummaryCA(code,weekKey);
+  const dirLbl=s.chn?'直飞外站':(lock?'全网各口岸合计参考':'来源口岸');
+  const lines=['<b>'+code+' · '+(kinds[k]||'该窗无班')+'（'+safe(roleTag)+'）· '+weekLabel(weekKey)+'</b>'];
+  if(lock){
+    lines.push('<span><strong style="color:#FFD38A">当前锁定口岸（'+safe(gwFilter)+' → '+code+'）</strong> ▶ '+(lock.parts.length?safe(lock.parts.join(' ｜ ')):'经停过站 / 无独立终到班次')+'</span>');
+  }
+  if(!lock||lock.hasOther||!lock.parts.length){
+    if(fTxt!=='无'||k==='f'||k==='both'||k==='base')lines.push('<span>Freighter '+dirLbl+' ▶ '+safe(fTxt)+'</span>');
+    if(wTxt!=='无'||(fTxt==='无'&&nTxt==='无'))lines.push('<span>widebody '+dirLbl+' ▶ '+safe(wTxt)+'</span>');
+    if(nTxt!=='无')lines.push('<span>narrowbody '+dirLbl+' ▶ '+safe(nTxt)+'</span>');
+  }
   return lines.join('');
 }
 function nearest(e,fallback){
@@ -605,6 +624,9 @@ function drawPinShape(pin,k){
   else if(k==='both'){
     elem('circle',{r:4.6,fill:colors.w,stroke:'#142B40','stroke-width':.8},pin);
     elem('circle',{r:2.4,fill:colors.f},pin);
+  }else if(k==='wn'){
+    elem('circle',{r:3.6,fill:colors.w,stroke:'#142B40','stroke-width':.8},pin);
+    elem('circle',{r:1.8,fill:colors.n},pin);
   }else if(k==='w'){
     elem('circle',{r:3.2,fill:colors.w,stroke:'#142B40','stroke-width':.8},pin);
   }else if(k==='n'){
@@ -745,7 +767,9 @@ function filters(){
   updateLayerLabels();
   for(const [c,pin] of pins)drawPinShape(pin,kindAt(c));
   const opts=Object.keys(S).filter(allowed).sort();
-  $('#stationPick').innerHTML=opts.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
+  const spEl=$('#stationPick');
+  spEl.disabled=!opts.length;
+  spEl.innerHTML=opts.length?opts.map(c=>'<option value="'+c+'">'+c+'</option>').join(''):'<option value="">当前筛选无匹配航点</option>';
   const gset=gwFilter==='ALL'?null:gwFilter.split('/');
   for(const t of tracks){
     const inWk=weekKey==='all'||t.wks.includes(weekKey);
@@ -754,9 +778,14 @@ function filters(){
     const modeOk=layer==='all'||(layer==='freight'&&t.mode==='f')||(layer==='wide'&&t.mode==='w')||(layer==='narrow'&&t.mode==='n')||(layer==='both'&&(t.mode==='f'||t.mode==='w'||t.mode==='n'))||(layer==='f'&&t.mode==='f');
     t.on=inWk&&inFoc&&inGw&&modeOk&&allowed(t.a)&&allowed(t.b);
   }
+  if(!opts.length){
+    active='';spot=false;if(tip)tip.hidden=true;
+    $('#detail').innerHTML='<b>当前筛选组合下无匹配航点</b><span>请切换出港口岸、运力图层、区域或周次查看。</span>';
+    updateSpotUI();layout();return;
+  }
   let nextActive=active;
   if(gset&&gset.length===1&&opts.includes(gset[0]))nextActive=gset[0];
-  else if(!opts.includes(active))nextActive=opts[0]||'PEK';
+  else if(!opts.includes(active))nextActive=opts[0];
   select(nextActive);
 }
 buttons('#mapTabs',k=>{focus=k;filters();frameRegion()});
@@ -799,14 +828,24 @@ function jumpToMap(code,mk,gw=''){
   focus='global';
   $('#mapTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key==='global')));
   const stObj=S[code], gwObj=(gw&&S[gw])?S[gw]:null;
-  if(stObj&&mk&&weekKey!=='all'){
+  if(stObj&&weekKey!=='all'){
     const hasInWk=wk=>{
+      if(gwObj&&gwObj.chn&&!stObj.chn){
+        const wf=wk.toLowerCase();
+        const hit=(data.od_directory||[]).some(r=>r.gw===gw&&r.dest===code&&(!mk||r.mode===mk)&&(r[wf]||0)>0);
+        if(hit)return true;
+      }
+      if(!mk){
+        const sw=stObj.weeks[wk]||{};
+        return Object.keys(sw.f||{}).length>0||Object.keys(sw.w||{}).length>0||Object.keys(sw.n||{}).length>0;
+      }
+      if(gwObj&&gwObj.chn&&!stObj.chn)return false;
       const okCode=Object.keys(((stObj.weeks[wk])||{})[mk]||{}).length>0;
       const okGw=!gwObj||Object.keys(((gwObj.weeks[wk])||{})[mk]||{}).length>0;
       return okCode&&okGw;
     };
     if(!hasInWk(weekKey)){
-      weekKey=hasInWk('BASE')?'BASE':(['SCHED','ACT'].find(hasInWk)||'all');
+      weekKey=hasInWk('BASE')?'BASE':(['ACT','SCHED'].find(hasInWk)||'all');
       $('#weekPick').value=weekKey;
     }
   }

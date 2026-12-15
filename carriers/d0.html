@@ -1583,7 +1583,9 @@ function applyMapFilters() {
   const isD0Layer = mapLayer === "d0_global";
   for (const [c, pin] of pins) drawPinShape(pin, c, isD0Layer);
   const opts = Object.keys(S).filter(allowed).sort((a, b) => (a === "LEJ" ? -1 : (b === "LEJ" ? 1 : a.localeCompare(b))));
-  $("#stationPick").innerHTML = opts.map(c => `<option value="${c}">${c} · ${safe(mapLayer === "d0_global" && S[c].d0_global ? ("D0 出" + S[c].d0_global.out_w168 + "/进" + S[c].d0_global.in_w168) : S[c].mode_label)}</option>`).join("");
+  const spEl = $("#stationPick");
+  spEl.disabled = !opts.length;
+  spEl.innerHTML = opts.length ? opts.map(c => `<option value="${c}">${c} · ${safe(mapLayer === "d0_global" && S[c].d0_global ? ("D0 出" + S[c].d0_global.out_w168 + "/进" + S[c].d0_global.in_w168) : S[c].mode_label)}</option>`).join("") : '<option value="">当前筛选无匹配航点</option>';
   for (const t of tracks) {
     if (mapLayer === "d0_global") {
       t.on = t.isD0Global && allowed(t.a) && allowed(t.b);
@@ -1591,7 +1593,12 @@ function applyMapFilters() {
       t.on = !t.isD0Global && allowed(t.a) && allowed(t.b) && (t.dest === "LIS" ? allowed("LIS") : allowed(t.dest));
     }
   }
-  if (!opts.includes(active)) active = "LEJ";
+  if (!opts.length) {
+    active = ""; spot = false; if (tip) tip.hidden = true;
+    $("#detail").innerHTML = '<b>当前筛选组合下无匹配航点</b><span>请切换运力图层、区域视图或筛选模式查看。</span>';
+    updateSpotUI(); layout(); return;
+  }
+  if (!opts.includes(active)) active = opts.includes("LEJ") ? "LEJ" : opts[0];
   selectStation(active);
 }
 

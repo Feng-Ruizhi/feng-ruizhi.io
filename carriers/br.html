@@ -1267,9 +1267,16 @@ function applyMapFilters() {
   }
   $('#mapStats').textContent = `当前可见航段：B777F ${visF} · widebody ${visW} · narrowbody ${visN}`;
   const opts = Object.keys(S).filter(stationVisible).sort();
-  $('#stationPick').innerHTML = opts.map(c => `<option value="${c}">${c}</option>`).join('');
+  const spEl = $('#stationPick');
+  spEl.disabled = !opts.length;
+  spEl.innerHTML = opts.length ? opts.map(c => `<option value="${c}">${c}</option>`).join('') : '<option value="">当前筛选无匹配航点</option>';
   if (spot && !opts.includes(spot)) spot = null;
-  selectStation(opts.includes(active) ? active : (opts[0] || 'TPE'), false, 0, 0, false);
+  if (!opts.length) {
+    active = ''; if (tip) tip.hidden = true;
+    $('#mapDetail').innerHTML = '<b>当前筛选组合下无匹配航点</b><span>请切换运力图层、区域视图或筛选模式查看。</span>';
+    applySpotlight(); layoutMap(); return;
+  }
+  selectStation(opts.includes(active) ? active : opts[0], false, 0, 0, false);
 }
 
 function applySpotlight() {

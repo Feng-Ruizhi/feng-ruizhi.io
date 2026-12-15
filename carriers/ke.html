@@ -558,13 +558,20 @@ function zoom(factor){
 }
 function filters(){
   const options=Object.keys(S).filter(allowed).sort();
-  $('#stationPick').innerHTML=options.map(c=>'<option>'+c+'</option>').join('');
+  const spEl=$('#stationPick');
+  spEl.disabled=!options.length;
+  spEl.innerHTML=options.length?options.map(c=>'<option value="'+c+'">'+c+'</option>').join(''):'<option value="">当前筛选无匹配航点</option>';
   for(const t of tracks){
     const endpoint=c=>S[c].kind!=='base'&&allowed(c);
     t.on=(endpoint(t.a)||endpoint(t.b))&&!(t.mode==='p'&&['f','freight'].includes(layer))&&!(t.mode==='f'&&['p','pass'].includes(layer));
     t.path.style.display=t.dot.style.display=t.on?'':'none';
   }
-  select(options.includes(active)?active:options.find(c=>S[c].kind!=='base')||'ICN');
+  if(!options.length){
+    active='';if(tip)tip.hidden=true;
+    $('#detail').innerHTML='<b>当前筛选组合下无匹配航点</b><span>请切换运力图层、区域视图或筛选模式查看。</span>';
+    layout();return;
+  }
+  select(options.includes(active)?active:(options.find(c=>S[c].kind!=='base')||options[0]));
 }
 buttons('#mapTabs',key=>{focus=key;filters();frameRegion()});
 buttons('#layers',key=>{layer=key;filters()});

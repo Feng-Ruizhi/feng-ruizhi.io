@@ -1179,7 +1179,9 @@ function filters(preferCode=null){
   syncMapTabs();
   updateLayerLabels();
   const opts=Object.keys(S).filter(allowed).sort();
-  $('#stationPick').innerHTML=opts.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
+  const spEl=$('#stationPick');
+  spEl.disabled=!opts.length;
+  spEl.innerHTML=opts.length?opts.map(c=>'<option value="'+c+'">'+c+'</option>').join(''):'<option value="">当前筛选无匹配航点</option>';
   const isTarget=c=>allowed(c)&&c!=='ICN';
   const relayLegOk=t=>{
     if(layer==='corridor'&&( (isTarget(t.a)&&inFocusRegion(t.b))||(isTarget(t.b)&&inFocusRegion(t.a)) ))return true;
@@ -1202,12 +1204,17 @@ function filters(preferCode=null){
   }
   if(spot&&!opts.includes(spot))spot=null;
   if(prevFocus!==focus)frameRegion();
+  if(!opts.length){
+    active='';if(tip)tip.hidden=true;
+    $('#detail').innerHTML='<b>当前筛选组合下无匹配航点</b><span>请切换运力图层、区域视图或筛选模式查看。</span>';
+    applySpotlight();layout();return;
+  }
   const defFocus=FOCUS_DEFAULT[focus]||'ICN';
   let nextAct=null;
   if(preferCode&&opts.includes(preferCode))nextAct=preferCode;
   else if(opts.includes(active))nextAct=active;
   else if(opts.includes(defFocus))nextAct=defFocus;
-  else nextAct=opts.find(c=>c!=='ICN')||opts[0]||'ICN';
+  else nextAct=opts.find(c=>c!=='ICN')||opts[0];
   select(nextAct,false,0,0,false);
 }
 

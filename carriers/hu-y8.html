@@ -521,16 +521,31 @@ function allowed(code){
   if(layer==='f')return hf&&!hw&&!hn;
   return true;
 }
+function lockedOdSummaryHU(code,wk){
+  if(gwFilter==='ALL'||!S[code]||S[code].chn)return null;
+  const gset=gwFilter.split('/');
+  const wkVal=(r)=>wk==='all'?Math.max(r.w50||0,r.w51||0,r.w52||0,r.w02||0):(r[wk.toLowerCase()]||0);
+  const rows=(data.od_directory||[]).filter(r=>gset.includes(r.gw)&&r.dest===code&&wkVal(r)>0);
+  const otherRows=(data.od_directory||[]).filter(r=>!gset.includes(r.gw)&&r.dest===code&&wkVal(r)>0);
+  const parts=rows.map(r=>r.gw+'→'+code+' '+r.mode_label+' '+wkVal(r)+'/W'+(r.fn?' ['+r.fn+']':''));
+  return {parts, hasOther:otherRows.length>0};
+}
 function info(code){
   const s=S[code], k=kindAt(code);
   const od=(s.od&&s.od[weekKey])||(s.od&&s.od.all)||{};
   const roleTag=s.chn?(s.belt_label+'出境口岸 · 直通 '+s.peer_count+' 目的站'):(code==='ANC'?'Y8 北太平洋经停枢纽':(code==='TIJ'?'HU 拉美经停站':(s.region+' · 由 '+s.peer_count+' 个中国口岸直飞')));
   const fTxt=od.f||'无', wTxt=od.w||'无', nTxt=od.n||'无';
-  const dirLbl=s.chn?'出境去向':'来源口岸';
-  const lines=['<b>'+code+' · '+(kinds[k]||'本窗无班')+'（'+safe(roleTag)+'）· '+weekLabel(weekKey)+'</b>'];
-  if(fTxt!=='无'||k==='f'||k==='both'||k==='base')lines.push('<span>Y8(871) Freighter '+dirLbl+' ▶ '+safe(fTxt)+'</span>');
-  if(wTxt!=='无'||(fTxt==='无'&&nTxt==='无'))lines.push('<span>HU(880) widebody '+dirLbl+' ▶ '+safe(wTxt)+'</span>');
-  if(nTxt!=='无')lines.push('<span>HU(880) narrowbody '+dirLbl+' ▶ '+safe(nTxt)+'</span>');
+  const lock=lockedOdSummaryHU(code,weekKey);
+  const dirLbl=s.chn?'出境去向':(lock?'全网各口岸合计参考':'来源口岸');
+  const lines=['<b>'+code+' · '+(kinds[k]||'该窗无班')+'（'+safe(roleTag)+'）· '+weekLabel(weekKey)+'</b>'];
+  if(lock){
+    lines.push('<span><strong style="color:#FFD38A">当前锁定口岸（'+safe(gwFilter)+' → '+code+'）</strong> ▶ '+(lock.parts.length?safe(lock.parts.join(' ｜ ')):'经停过站')+'</span>');
+  }
+  if(!lock||lock.hasOther||!lock.parts.length){
+    if(fTxt!=='无'||k==='f'||k==='both'||k==='base')lines.push('<span>Y8(871) Freighter '+dirLbl+' ▶ '+safe(fTxt)+'</span>');
+    if(wTxt!=='无'||(fTxt==='无'&&nTxt==='无'))lines.push('<span>HU(880) widebody '+dirLbl+' ▶ '+safe(wTxt)+'</span>');
+    if(nTxt!=='无')lines.push('<span>HU(880) narrowbody '+dirLbl+' ▶ '+safe(nTxt)+'</span>');
+  }
   return lines.join('');
 }
 function nearest(e,fallback){
@@ -746,7 +761,9 @@ function filters(){
   updateLayerLabels();
   for(const [c,pin] of pins)drawPinShape(pin,kindAt(c));
   const opts=Object.keys(S).filter(allowed).sort();
-  $('#stationPick').innerHTML=opts.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
+  const spEl=$('#stationPick');
+  spEl.disabled=!opts.length;
+  spEl.innerHTML=opts.length?opts.map(c=>'<option value="'+c+'">'+c+'</option>').join(''):'<option value="">当前筛选无匹配航点</option>';
   const gset=gwFilter==='ALL'?null:gwFilter.split('/');
   for(const t of tracks){
     const inWk=weekKey==='all'||t.wks.includes(weekKey);
@@ -755,9 +772,14 @@ function filters(){
     const modeOk=layer==='all'||(layer==='freight'&&t.mode==='f')||(layer==='wide'&&t.mode==='w')||(layer==='narrow'&&t.mode==='n')||(layer==='both'&&(t.mode==='f'||t.mode==='w'||t.mode==='n'))||(layer==='f'&&t.mode==='f');
     t.on=inWk&&inFoc&&inGw&&modeOk&&allowed(t.a)&&allowed(t.b);
   }
+  if(!opts.length){
+    active='';spot=false;if(tip)tip.hidden=true;
+    $('#detail').innerHTML='<b>当前筛选组合下无匹配航点</b><span>请切换出港口岸、运力图层、区域或周次查看。</span>';
+    updateSpotUI();layout();return;
+  }
   let nextActive=active;
   if(gset&&gset.length===1&&opts.includes(gset[0]))nextActive=gset[0];
-  else if(!opts.includes(active))nextActive=opts[0]||'NKG';
+  else if(!opts.includes(active))nextActive=opts[0];
   select(nextActive);
 }
 buttons('#mapTabs',k=>{focus=k;filters();frameRegion()});
@@ -802,6 +824,12 @@ function jumpToMap(code,mk,gw=''){
   const stObj=S[code], gwObj=(gw&&S[gw])?S[gw]:null;
   if(stObj&&weekKey!=='all'){
     const hasInWk=wk=>{
+      if(gwObj&&gwObj.chn&&!stObj.chn){
+        const wf=wk.toLowerCase();
+        const hit=(data.od_directory||[]).some(r=>r.gw===gw&&r.dest===code&&(!mk||mk==='both'||mk==='m'||r.mode===mk)&&(r[wf]||0)>0);
+        if(hit)return true;
+        if(mk)return false;
+      }
       const sw=stObj.weeks[wk]||{};
       const okCode=Object.keys(sw.f||{}).length>0||Object.keys(sw.w||{}).length>0||Object.keys(sw.n||{}).length>0;
       const gwk=gwObj?(gwObj.weeks[wk]||{}):null;

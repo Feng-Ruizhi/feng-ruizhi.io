@@ -1171,9 +1171,19 @@ function updateVisibility() {
       activeEndpoints.add(t.b);
     }
   }
-  if (curHub !== 'ALL') activeEndpoints.add(curHub);
+  const hasOnTrack = tracks.some(t => t.on);
+  if (hasOnTrack && curHub !== 'ALL') activeEndpoints.add(curHub);
   for (const [code, pin] of pins) drawPin(pin, NODES[code], curTier);
   if (spot && !pinVisible(spot)) spot = null;
+  const visCodes = Object.keys(NODES).filter(pinVisible);
+  if (!hasOnTrack || !visCodes.length) {
+    spot = null;
+    $('#map-detail').innerHTML = '<b>当前筛选组合下无匹配航点</b><span>请切换运力图层、区域视图或筛选模式查看。</span>';
+    applySpotlight();
+    layout();
+    return;
+  }
+  if (!visCodes.includes(activeCode)) activeCode = visCodes.includes('RUH') ? 'RUH' : visCodes[0];
   $('#map-detail').innerHTML = nodeInfoHtml(activeCode);
   applySpotlight();
   layout();

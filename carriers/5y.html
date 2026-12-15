@@ -925,8 +925,9 @@ function updateLayerLabels(){
 function filters(){
   updateLayerLabels();
   const opts=Object.keys(S).filter(allowed).sort();
+  $('#stationPick').disabled=!opts.length;
   if(!opts.length){
-    $('#stationPick').innerHTML='<option value="">当前视图无匹配航点</option>';
+    $('#stationPick').innerHTML='<option value="">当前筛选无匹配航点</option>';
   }else{
     $('#stationPick').innerHTML=opts.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
   }
@@ -937,7 +938,7 @@ function filters(){
   }
   if(spot&&!opts.includes(spot))spot=null;
   if(!opts.length){
-    tip.hidden=true;
+    active='';spot=null;tip.hidden=true;
     updateHud();
     $('#detail').innerHTML='<b>当前区域在此筛选视角下无匹配航点</b><span>点右侧「重置视图」或切换上方区域与视角即可恢复。</span><span>SKD计划时刻 ≠ 实际执飞 ≠ 当前可售舱位 ≠ 货物接受/订舱确认。</span>';
     applySpotlight();
