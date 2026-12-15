@@ -6,7 +6,7 @@
   <title>深圳大运日常市场公告｜冯瑞智</title>
   <meta name="description" content="深圳大运国际航空货运日常市场公告板：发布口岸交仓与仓储服务通知、航班装载调整及各航线收货通告。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261214-9">
+  <link rel="stylesheet" href="style.css?v=20261215-2">
   <link rel="canonical" href="https://fengruizhi.cc/notices.html">
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="深圳大运日常市场公告｜冯瑞智">
@@ -14,6 +14,187 @@
   <meta property="og:image" content="https://fengruizhi.cc/og-cover.png">
   <meta property="og:url" content="https://fengruizhi.cc/notices.html">
   <meta property="og:type" content="website">
+  <style>
+    .bulletin-row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .bulletin-route-wrap {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .bulletin-validity {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+    .bulletin-validity.is-valid {
+      background-color: var(--status-ok-bg);
+      color: var(--status-ok);
+      border: 1px solid #A7F3D0;
+    }
+    .bulletin-validity.is-expired {
+      background-color: var(--status-warn-bg);
+      color: var(--status-warn);
+      border: 1px solid #FED7AA;
+    }
+    .bulletin-row.is-expired-row {
+      opacity: 0.88;
+    }
+    .bulletin-content-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .bulletin-dest-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .bulletin-dest-hint {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+    .bulletin-dest-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background-color: var(--surface-tint);
+      border: 1px solid #BDD2F2;
+      color: var(--accent);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      line-height: 1.4;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+    .bulletin-dest-pill span {
+      font-weight: 500;
+      font-size: 0.75rem;
+      opacity: 0.88;
+    }
+    .bulletin-dest-pill:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--surface);
+    }
+    .bulletin-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+    .bulletin-routes-link {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .bulletin-routes-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .bulletin-card.is-cargo-news {
+      border-top: 3px solid var(--accent);
+    }
+    .cargo-news-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .cargo-news-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background-color: var(--bg);
+    }
+    .cargo-news-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .cargo-news-item h3 {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .cargo-news-item p {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .cargo-news-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.8125rem;
+    }
+    .cargo-news-sources {
+      display: inline-flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cargo-news-sources a {
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    @media (max-width: 900px) {
+      .cargo-news-list {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 720px) {
+      .site-nav[data-nav-fade="right"] {
+        -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+        mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+      }
+      .site-nav[data-nav-fade="left"] {
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 100%);
+        mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 100%);
+      }
+      .site-nav[data-nav-fade="both"] {
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 28px), transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 28px), transparent 100%);
+      }
+      .site-nav[data-nav-fade="none"] {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+    }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">跳至正文</a>
@@ -65,7 +246,7 @@
     </div>
   </footer>
 
-  <script src="notices-data.js?v=20261214-6" defer></script>
-  <script src="notices.js?v=20261214-5" defer></script>
+  <script src="notices-data.js?v=20261215-2" defer></script>
+  <script src="notices.js?v=20261215-2" defer></script>
 </body>
 </html>

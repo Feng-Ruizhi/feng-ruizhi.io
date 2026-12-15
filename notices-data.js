@@ -1,35 +1,17 @@
 /* 深圳大运日常市场公告数据源（板报通知模式，离线 file:// 与公网均直接生效）
  *
- * 使用说明：
- * 1. 无新公告时保持 pinned: null, alerts: [], sections: []，页面自动显示清爽的空板报状态。
- * 2. 有新通告时，将微信群或公司通知原文发给助手，即可按以下三类板报区块填入：
- *
- *   issueDate: "2026-12-14", // 板报更新日期（留空则不显示日期条）
- *   pinned: {                // 置顶公司正式通知（如节假日免仓期、前置仓交仓新规）
- *     label: "置顶通知 · 仓储服务",
- *     title: "通知标题",
- *     meta: "深圳市大运国际货运有限公司 · 发文日期：2026-12-14",
- *     keyPoints: [ { label: "适用时间", value: "..." } ],
- *     paragraphs: [ "正文第一段", "正文第二段" ],
- *     image: ""              // 可选：通知盖章原图路径
- *   },
- *   alerts: [                // 重要航班/口岸动态通告（如天气装载调整、航司集中调班）
- *     {
- *       label: "重要通告",
- *       title: "通告标题",
- *       date: "2026-12-14",
- *       items: [ { heading: "小标题（可选）", text: "具体通知内容" } ]
- *     }
- *   ],
- *   sections: [              // 分航向日常收货板报（左列航司+航线，右列一句话实盘收货通知）
- *     {
- *       id: "europe",
- *       region: "欧洲",
- *       notices: [
- *         { carrier: "CA", route: "PEK-VIE", origin: "PEK", dest: "VIE", text: "收货通知正文" }
- *       ]
- *     }
- *   ]
+ * 快速更新方式：
+ * 1. 命令行一键转写日常微信收货广播（自动解析航司/O-D/多目的港并刷新版本号）：
+ *    python3 /Users/fengruizhi/dashboard/antigravity/update_notices.py "SZX-LGG ET D4/D6 散货泡货大力收"
+ * 2. 无新公告时保持 pinned: null, alerts: [], sections: []（或运行 update_notices.py --clear），页面自动显示空板报状态。
+ * 3. 单条收货通知支持字段：
+ *    carrier: "HU"                       // 可选：执飞航司二字码
+ *    route: "PEK-DUB"                    // 航线或航向展示名（机场统一使用三字 IATA 代码）
+ *    origin: "PEK"                       // 可选：锁定出港口岸（未锁口岸留空 ""，跳询价时不硬塞默认口岸）
+ *    dest: "DUB"                         // 可选：单一目的港三字码
+ *    dests: ["LAX","ATL","DFW","JFK"]    // 可选：多目的港三字码数组，前端自动渲染单点快捷询价胶囊
+ *    validUntil: "2026-12-21"            // 可选：本批收货窗口截止日（YYYY-MM-DD），超期自动展示温和提示徽标
+ *    text: "收货通知正文"
  */
 window.NOTICES_DATA = {
   issueDate: "2026-12-14",
@@ -45,6 +27,8 @@ window.NOTICES_DATA = {
           route: "PEK-DUB",
           origin: "PEK",
           dest: "DUB",
+          dests: ["DUB"],
+          validUntil: "2026-12-20",
           text: "平板+重板 16接17可以收小票纸箱，17接19/18接20大力收货，重货优先！"
         },
         {
@@ -52,6 +36,8 @@ window.NOTICES_DATA = {
           route: "PEK-MAN",
           origin: "PEK",
           dest: "MAN",
+          dests: ["MAN"],
+          validUntil: "2026-12-21",
           text: "平板+重板 17接18大力收重，18接20/19接21大力收货，不限货型！"
         }
       ]
@@ -65,6 +51,8 @@ window.NOTICES_DATA = {
           route: "TPE / 亚洲",
           origin: "",
           dest: "TPE",
+          dests: ["TPE"],
+          validUntil: "2026-12-18",
           text: "本周三四五大力收TPE/亚洲货物，尤其是TPE纸箱货物！"
         }
       ]
@@ -78,6 +66,8 @@ window.NOTICES_DATA = {
           route: "LAX / ATL / DFW / JFK / MIA",
           origin: "",
           dest: "",
+          dests: ["LAX", "ATL", "DFW", "JFK", "MIA"],
+          validUntil: "2026-12-21",
           text: "大力收货，实单欢迎带目标来议！"
         }
       ]

@@ -6,6 +6,8 @@
  *   date: '2026-12-01',
  *   category: '口岸实操', // 可选：'航线与运力' | '口岸实操' | '市场观察'
  *   summary: '一句话核心摘要',
+ *   airports: ['SZX', 'HKG', 'FRA'], // 关联机场三字 IATA 代码（供三字码检索）
+ *   tags: ['交仓', '安检', 'widebody belly'], // 检索关键词标签
  *   blocks: [
  *     { type: 'p', text: '正文段落内容' },
  *     { type: 'h2', text: '小节标题' },
@@ -20,6 +22,19 @@ window.NOTES_DATA = [
     "date": "2026-11-30",
     "category": "航线与运力",
     "summary": "往东顺风、往西顶风、往南影响小；冬季差异最大，欧线最容易因顶风多带油而挤占 payload。附交互看板。",
+    "airports": [
+      "PVG", "PEK", "CGO", "CAN", "SZX", "HKG", "TAO",
+      "FRA", "AMS", "LHR", "LGG", "BUD",
+      "ALA", "TAS", "GYD", "DXB", "DWC", "DOH",
+      "ANC", "LAX", "SFO", "ORD", "JFK", "NRT",
+      "SIN", "BKK", "SGN", "SYD", "MEL", "AKL"
+    ],
+    "tags": [
+      "西风急流", "高空风", "顶风减载", "顺风", "逆风", "欧线", "美线", "美西", "美东",
+      "中东", "东南亚", "澳新", "北走廊", "南走廊", "技术经停", "补油",
+      "冬春航季", "夏秋航季", "MTOW", "payload", "widebody belly", "Freighter",
+      "main-deck", "B777F", "B747-400F", "PACOTS", "RFS", "BSA", "CCO", "ETD", "ETA"
+    ],
     "blocks": [
       {
         "type": "p",

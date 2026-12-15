@@ -73,15 +73,18 @@
   }
 
   function renderArchive() {
-    const query = (document.getElementById('note-search')?.value || '').trim().toLowerCase();
+    const rawQuery = (document.getElementById('note-search')?.value || '').trim().toLowerCase();
+    const tokens = rawQuery ? rawQuery.split(/\s+/).filter(Boolean) : [];
     const category = getSelectedCategory();
     const filtered = notes.filter(item => {
       const matchCategory = !category || item.category === category;
       const bodyText = Array.isArray(item.blocks)
         ? item.blocks.map(b => (b && b.text) ? b.text : '').join(' ')
         : '';
-      const haystack = [item.title, item.summary, item.category, item.date, bodyText].join(' ').toLowerCase();
-      const matchQuery = !query || haystack.includes(query);
+      const airportsText = Array.isArray(item.airports) ? item.airports.join(' ') : '';
+      const tagsText = Array.isArray(item.tags) ? item.tags.join(' ') : '';
+      const haystack = [item.title, item.summary, item.category, item.date, airportsText, tagsText, bodyText].join(' ').toLowerCase();
+      const matchQuery = !tokens.length || tokens.every(tok => haystack.includes(tok));
       return matchCategory && matchQuery;
     });
 
@@ -145,10 +148,18 @@
   }
 
   function syncRoute() {
-    const hash = window.location.hash || '';
-    const match = hash.match(/^#note=(.+)$/);
-    if (match) {
-      renderReader(decodeURIComponent(match[1]));
+    const rawHash = (window.location.hash || '').replace(/^#/, '');
+    let noteId = '';
+    if (rawHash) {
+      try {
+        noteId = (new URLSearchParams(rawHash).get('note') || '').trim();
+      } catch {
+        const match = rawHash.match(/(?:^|&)note=([^&]+)/);
+        noteId = match ? decodeURIComponent(match[1]).trim() : '';
+      }
+    }
+    if (noteId) {
+      renderReader(noteId);
     } else {
       if (readerView) readerView.hidden = true;
       archiveView.hidden = false;
@@ -163,5 +174,18 @@
   document.getElementById('note-search')?.addEventListener('input', renderArchive);
   window.addEventListener('hashchange', syncRoute);
 
+  function syncSiteNavCenter() {
+    const nav = document.querySelector('.site-nav');
+    if (!nav) return;
+    const active = nav.querySelector('[aria-current="page"]');
+    if (active && nav.scrollWidth > nav.clientWidth + 4) {
+      nav.scrollLeft = Math.max(0, active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2);
+    }
+    const updateEnd = () => nav.classList.toggle('is-scrolled-end', nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 6);
+    nav.addEventListener('scroll', updateEnd, { passive: true });
+    updateEnd();
+  }
+
   syncRoute();
+  syncSiteNavCenter();
 })();

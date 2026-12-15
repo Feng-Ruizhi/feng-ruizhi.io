@@ -4,16 +4,447 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>学习工具｜冯瑞智 · 深圳大运</title>
-  <meta name="description" content="冯瑞智的国际空运学习与业务工具箱：包含五档分泡计费重与等效单价计算器、空运常规 ULD 板型 3D 与客/货机舱门限重看板、全球航司运力与航点检索引擎。">
+  <meta name="description" content="冯瑞智的国际空运学习与业务工具箱：包含空运分泡计费重与总运费计算器（支持多规箱单秒贴、1:167与÷6000切换、阶梯靠级Break-point、双渠道总价PK与重货配泡测算）、常规 ULD 板型 3D 与客/货机舱门限重看板、全球航司运力检索引擎。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261214-9">
+  <link rel="stylesheet" href="style.css?v=20261215-2">
   <link rel="canonical" href="https://fengruizhi.cc/calculator.html">
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="学习工具｜冯瑞智 · 深圳大运">
-  <meta property="og:description" content="收录空运五档分泡计费测算工具、ULD 板型 3D 与客货机舱门限重看板及全球航司航线库，本地浏览器即时交互。">
+  <meta property="og:description" content="收录空运分泡与阶梯靠级总运费测算工具、ULD 板型 3D 与客货机舱门限重看板及全球航司航线库，本地浏览器即时交互。">
   <meta property="og:image" content="https://fengruizhi.cc/og-cover.png">
   <meta property="og:url" content="https://fengruizhi.cc/calculator.html">
   <meta property="og:type" content="website">
+  <style>
+    .calc-top-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+    }
+    .addon-basis-bar {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+    }
+    .addon-basis-label {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .addon-basis-sub {
+      font-weight: 400;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+    /* Multi-spec Packing Paste & Row Builder */
+    .packing-panel {
+      margin-bottom: 18px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background-color: var(--bg);
+      overflow: hidden;
+    }
+    .packing-panel summary {
+      cursor: pointer;
+      padding: 11px 16px;
+      font-size: var(--text-sm);
+      font-weight: 650;
+      color: var(--accent);
+      background-color: var(--surface-tint);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      list-style: none;
+      user-select: none;
+    }
+    .packing-panel summary::-webkit-details-marker {
+      display: none;
+    }
+    .packing-panel[open] summary {
+      border-bottom: 1px solid var(--line);
+    }
+    .packing-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .packing-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+    }
+    .pack-paste-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .pack-paste-grid textarea {
+      width: 100%;
+      min-height: 76px;
+      font-family: inherit;
+      font-size: var(--text-sm);
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background-color: var(--surface);
+      color: var(--ink);
+      resize: vertical;
+    }
+    .pack-paste-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: center;
+    }
+    .mini-btn {
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 150ms, color 150ms, background-color 150ms;
+    }
+    .mini-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--surface-tint);
+    }
+    .mini-btn.is-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--surface);
+    }
+    .mini-btn.is-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--surface);
+    }
+    .pack-rows-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pack-row {
+      display: grid;
+      grid-template-columns: 32px repeat(4, minmax(0, 1fr)) auto;
+      gap: 8px;
+      align-items: center;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .pack-row-idx {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-align: center;
+    }
+    .pack-row input {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: var(--text-sm);
+      color: var(--ink);
+      background-color: var(--bg);
+    }
+    .pack-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      font-size: var(--text-sm);
+    }
+    /* Results Table & Row Copy */
+    .results-table th,
+    .results-table td {
+      padding: 12px 14px;
+    }
+    .results-table th:first-child,
+    .results-table td:first-child {
+      padding-left: 24px;
+    }
+    .results-table th:last-child,
+    .results-table td:last-child {
+      padding-right: 24px;
+    }
+    .results-table td.cost-val {
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .results-table td.save-val {
+      font-weight: 600;
+      color: var(--status-ok);
+    }
+    .results-table tr.is-baseline-row {
+      background-color: rgba(230, 236, 242, 0.42);
+    }
+    .results-table tr.is-baseline-row td.save-val {
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .row-copy-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .row-copy-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--surface-tint);
+    }
+    /* Heavy Cargo Density & Bubble Absorption Panel */
+    .heavy-cargo-panel {
+      margin: 16px 24px 8px;
+      padding: 16px 20px;
+      border-radius: 10px;
+      background-color: var(--status-ok-bg);
+      border: 1px solid #6EE7B7;
+    }
+    .heavy-cargo-title {
+      margin: 0 0 10px;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--status-ok);
+    }
+    .heavy-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .heavy-kpi-box {
+      background-color: var(--surface);
+      border: 1px solid #A7F3D0;
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+    .heavy-kpi-box span {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+    .heavy-kpi-box strong {
+      display: block;
+      font-size: 1.0625rem;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+    /* Advanced Modules: Tier Break-point & A/B Channel PK */
+    .adv-module {
+      padding: 22px 28px;
+      border-top: 1px solid var(--line);
+      background-color: var(--surface);
+    }
+    .adv-module-alt {
+      background-color: rgba(243, 246, 249, 0.55);
+    }
+    .adv-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-bottom: 14px;
+    }
+    .adv-head h3 {
+      margin: 0;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .adv-head p {
+      margin: 3px 0 0;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .tier-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .tier-target-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-bottom: 12px;
+      font-size: var(--text-sm);
+    }
+    .tier-target-row select,
+    .ab-card select {
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .verdict-banner {
+      padding: 13px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+      font-size: var(--text-sm);
+      line-height: 1.6;
+      color: var(--ink);
+    }
+    .verdict-banner.is-win {
+      background-color: var(--status-ok-bg);
+      border-color: #6EE7B7;
+    }
+    .verdict-banner.is-info {
+      background-color: var(--surface-tint);
+      border-color: #BDD2F2;
+    }
+    .ab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .ab-card {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .ab-card.is-winner {
+      border-color: var(--status-ok);
+      box-shadow: 0 0 0 1px var(--status-ok);
+    }
+    .ab-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-weight: 700;
+      font-size: var(--text-sm);
+    }
+    .ab-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .ab-readout {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+      font-size: var(--text-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    /* Bottom Cross-Tool Conversion CTA Strip */
+    .calc-conversion-bar {
+      padding: 20px 28px;
+      border-top: 1px solid var(--line);
+      background-color: var(--surface-tint);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px 20px;
+    }
+    .calc-conversion-text strong {
+      display: block;
+      font-size: var(--text-body);
+      color: var(--ink);
+    }
+    .calc-conversion-text span {
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .calc-conversion-btns {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    @media (max-width: 900px) {
+      .tier-inputs-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .ab-grid,
+      .heavy-kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+      .results-table th,
+      .results-table td {
+        padding: 10px 11px;
+      }
+      .results-table th:first-child,
+      .results-table td:first-child {
+        padding-left: 14px;
+      }
+      .results-table th:last-child,
+      .results-table td:last-child {
+        padding-right: 14px;
+      }
+      .pack-paste-grid {
+        grid-template-columns: 1fr;
+      }
+      .pack-paste-btns {
+        flex-direction: row;
+      }
+      .pack-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .pack-row-idx {
+        text-align: left;
+      }
+      .tier-inputs-grid,
+      .ab-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .adv-module,
+      .calc-conversion-bar {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+      .heavy-cargo-panel {
+        margin-left: 16px;
+        margin-right: 16px;
+      }
+    }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">跳至正文</a>
@@ -37,25 +468,25 @@
   <main id="main" class="page-shell">
     <div class="page-head">
       <h1>学习与实务工具</h1>
-      <p>将日常空运计费规则、集装板舱门限重与跨航司时刻核查做成即开即用的交互工具。下方已直接展开五档分泡计算器。</p>
+      <p>将日常空运计费靠级规则、集装板舱门限重与跨航司时刻核查做成即开即用的交互工具。下方已直接展开空运分泡、靠级与双渠道比价工作台。</p>
     </div>
 
     <nav class="tools-switcher" aria-label="学习工具列表">
       <div class="tool-card is-current" aria-current="true">
         <div>
-          <h2>空运五档分泡与等效单价计算器</h2>
-          <p>按 CBM × 167 折算体积重，一键测算不吃泡至分 2/3 泡五档计费重与等效单价，自动生成可复制报价说明。</p>
+          <h2>空运分泡、阶梯靠级与双渠道比价计算器</h2>
+          <p>支持多规箱单秒贴、1:167 与 ÷6000 主单切换、分 8 成至不分泡单调总价测算、+45～+1000kg 自动靠级比选、A/B 渠道 PK 与重货配泡反推。</p>
         </div>
         <div class="tool-card-foot">
           <span>正在下方工作台展开 ↓</span>
-          <span>CBM × 167</span>
+          <span>1:167 / ÷6000</span>
         </div>
       </div>
 
       <a class="tool-card" href="uld.html">
         <div>
           <h2>空运 ULD 板型 3D 与客/货机舱门限重看板</h2>
-          <p>8 种常规集装板 360° 模型与 12 张物理棚拍图、15 款主流机型 1:1 舱门过门模拟、审单算垫木工作台及 20 题速测。</p>
+          <p>8 种常规集装板 360° 模型与 12 张物理棚拍图、15 款主流机型 1:1 舱门过门模拟、不可叠放占板数与算垫木工作台及 20 题速测。</p>
         </div>
         <div class="tool-card-foot">
           <span>进入宽屏交互看板 →</span>
@@ -78,7 +509,7 @@
     <section class="workbench-section is-standalone" aria-label="分泡计算工作台">
       <div class="workbench-sheet">
         <div class="preset-bar">
-          <span class="preset-label">空运分泡计算（体积重按 CBM × 167 折算）</span>
+          <span class="preset-label" id="calc-standard-title">空运分泡与总运费实时测算（无需勾选确认，输入即算）</span>
           <div class="segmented" role="radiogroup" aria-label="货物试算示例">
             <label>
               <input type="radio" name="preset" value="custom" checked>
@@ -94,12 +525,57 @@
             </label>
             <label>
               <input type="radio" name="preset" value="heavy">
-              <span>重货对照</span>
+              <span>重货配泡对照</span>
             </label>
           </div>
         </div>
 
         <form id="calculator" class="calc-form" novalidate>
+          <!-- Collapsible Multi-Spec Packing List Paste & Row Builder -->
+          <details class="packing-panel" id="packing-panel">
+            <summary>
+              <span>多规箱单秒贴 / 逐行长宽高汇总（粘贴微信或 Excel 箱单自动折算总 CBM）</span>
+              <span id="pack-summary-pill">点击展开 ↓</span>
+            </summary>
+            <div class="packing-body">
+              <div class="packing-toolbar">
+                <span class="addon-basis-label">默认尺寸单位<span class="addon-basis-sub">（粘贴行自带 mm / m / inch 时自动优先识别）</span></span>
+                <div class="segmented" role="radiogroup" aria-label="箱规尺寸单位">
+                  <label>
+                    <input type="radio" name="pack-unit" value="cm" checked>
+                    <span>厘米 (cm)</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="pack-unit" value="mm">
+                    <span>毫米 (mm)</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="pack-unit" value="inch">
+                    <span>英寸 (inch)</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="pack-paste-grid">
+                <textarea id="pack-paste-input" placeholder="直接粘贴微信/Excel 多行装箱单，例如：&#10;60*40*50 25ctns&#10;80x60x75cm*10件"></textarea>
+                <div class="pack-paste-btns">
+                  <button type="button" class="mini-btn is-primary" id="btn-parse-pack">识别并填入体积</button>
+                  <button type="button" class="mini-btn" id="btn-add-pack-row">+ 添加箱规行</button>
+                </div>
+              </div>
+
+              <div id="pack-rows-list" class="pack-rows-list"></div>
+
+              <div class="pack-summary-bar">
+                <span id="pack-total-readout">尚未录入分箱尺寸（可在上方粘贴箱单或点击「+ 添加箱规行」）。</span>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="mini-btn" id="btn-clear-pack">清空箱规</button>
+                  <button type="button" class="mini-btn is-primary" id="btn-apply-pack">同步总 CBM 至主表</button>
+                </div>
+              </div>
+            </div>
+          </details>
+
           <div class="input-grid">
             <label class="field">
               <span>实重 (kg)</span>
@@ -115,21 +591,53 @@
             </label>
             <label class="field">
               <span>附加单价 (/kg)</span>
-              <input id="addon" type="number" min="0" step="any" value="0" required>
+              <input id="addon" type="number" min="0" step="any" value="0">
             </label>
           </div>
 
+          <div class="addon-basis-bar">
+            <span class="addon-basis-label">计泡折算标准<span class="addon-basis-sub">（庄家市场 1:167 vs IATA 航司主单 ÷6000 + 0.5kg 进位）</span></span>
+            <div class="segmented" role="radiogroup" aria-label="计泡折算标准">
+              <label>
+                <input type="radio" name="vol-standard" value="167" checked>
+                <span>1:167（市场庄家口径）</span>
+              </label>
+              <label>
+                <input type="radio" name="vol-standard" value="6000">
+                <span>÷6000（IATA 主单 166.67 + 0.5kg 进位）</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="addon-basis-bar">
+            <span class="addon-basis-label">附加费计费基数<span class="addon-basis-sub">（燃油 / 战险 / 地面单价按何种重量计收）</span></span>
+            <div class="segmented" role="radiogroup" aria-label="附加费计费基数">
+              <label>
+                <input type="radio" name="addon-basis" value="volume" checked>
+                <span>按 100% 体积重</span>
+              </label>
+              <label>
+                <input type="radio" name="addon-basis" value="shared">
+                <span>同分泡计费重</span>
+              </label>
+              <label>
+                <input type="radio" name="addon-basis" value="gross">
+                <span>按实重</span>
+              </label>
+            </div>
+          </div>
+
           <div class="form-actions">
-            <label class="confirm-check">
-              <input id="confirm" type="checkbox" required>
-              <span>已确认输入单价可按分泡后的计费重收费</span>
-            </label>
-            <button class="primary-btn" type="submit">计算五种方案</button>
+            <span class="field-hint">提示：修改任意数值实时自动重算；每行右侧支持「仅复制该单档对客报价」（隐藏其余底价档位）。</span>
+            <div style="display:flex;gap:10px;align-items:center;">
+              <button class="mini-btn" id="calc-reset-btn" type="button">清空重置</button>
+              <button class="primary-btn" type="submit">立即测算</button>
+            </div>
           </div>
         </form>
 
         <div class="meter-zone">
-          <p id="calc-status" class="status-line is-muted" role="status" aria-live="polite">请填写货物实重、体积与单价后计算。</p>
+          <p id="calc-status" class="status-line is-muted" role="status" aria-live="polite">填写货物实重、体积与单价即可实时显示分泡总价、靠级与配泡结果（或点上方预设体验）。</p>
           <div id="weight-meter" class="weight-meter" hidden>
             <div class="meter-track" aria-hidden="true">
               <div id="meter-gross" class="meter-gross" style="width: 50%"></div>
@@ -149,26 +657,178 @@
                 <th scope="col">分泡方案与收泡比例</th>
                 <th scope="col" class="num">分泡计费重</th>
                 <th scope="col" class="num">等效不分泡单价 (/kg)</th>
-                <th scope="col" class="num">含附加单价 (/kg)</th>
+                <th scope="col" class="num">含附加折算单价 (/kg)</th>
+                <th scope="col" class="num">预计总运费（含附加）</th>
+                <th scope="col" class="num">较不分泡节省</th>
+                <th scope="col" class="num">对客单发</th>
               </tr>
             </thead>
             <tbody id="calc-results">
               <tr class="empty-row">
-                <td colspan="4">填写上方实重、体积与单价后，点击「计算五种方案」生成对比结果。</td>
+                <td colspan="7">填写上方实重、体积与单价（或点选右上角试算示例），实时生成分泡方案与 100% 不分泡基准总运费对比。</td>
               </tr>
             </tbody>
           </table>
         </div>
 
+        <!-- Heavy Cargo Density & Bubble Absorption View (Shown automatically when gross >= volume) -->
+        <div id="heavy-cargo-panel" class="heavy-cargo-panel" hidden>
+          <h3 class="heavy-cargo-title" id="heavy-panel-headline">高比重重货诊断与可吃泡（配泡）空间测算</h3>
+          <div class="heavy-kpi-grid">
+            <div class="heavy-kpi-box">
+              <span>当前货物实测比重</span>
+              <strong id="heavy-density-val">—</strong>
+            </div>
+            <div class="heavy-kpi-box">
+              <span>1:167 平货临界总体积</span>
+              <strong id="heavy-flat-cbm-val">—</strong>
+            </div>
+            <div class="heavy-kpi-box">
+              <span>可免费搭泡空间（不增主单计费重）</span>
+              <strong id="heavy-free-cbm-val">—</strong>
+            </div>
+          </div>
+          <p class="field-hint" id="heavy-panel-tip" style="margin:10px 0 0;color:var(--ink);"></p>
+        </div>
+
         <div class="output-zone">
           <div class="output-head">
-            <label for="calc-output">可复制测算说明</label>
-            <button id="calc-copy" class="text-action" type="button" disabled>复制测算文本</button>
+            <label for="calc-output">全档位汇总测算文本（内部比对用；对直客报价建议点表内「复制本档」）</label>
+            <button id="calc-copy" class="text-action" type="button" disabled>复制全档测算文本</button>
           </div>
           <div class="output-box">
-            <textarea id="calc-output" rows="7" readonly placeholder="计算完成后自动生成测算文本，可一键复制发送。"></textarea>
+            <textarea id="calc-output" rows="8" readonly placeholder="输入实重、体积与单价后自动生成测算文本，可一键复制发送。"></textarea>
           </div>
-          <p class="formula-note">计算口径：泡货计费重 = 实重 + (体积重 - 实重) × 收泡比例；等效单价 = 参与分泡单价 × 分泡计费重 ÷ 体积重，再叠加附加单价（同一币种）。重货统一按实重计费，单价不折算。未含最低收费及其他另收杂费，实际计费口径须与承运渠道确认。</p>
+          <p class="formula-note">计算口径：泡货计费重 = 实重 + (体积重 − 实重) × 收泡比例；预计总运费 = 参与分泡单价 × 分泡计费重 + 附加单价 × 所选附加费基数重（同一币种，切勿用分泡计费重重复乘折算单价）；含附加折算单价 = 预计总运费 ÷ 全泡计费重。未含最低收费及其他单票固定杂费，实际结算口径以承运渠道确认为准。</p>
+        </div>
+
+        <!-- Module 2: M / N / +45 / +100 / +300 / +500 / +1000kg Break-point Auto Tier Selector -->
+        <div class="adv-module adv-module-alt" id="tier-breakpoint-section">
+          <div class="adv-head">
+            <div>
+              <h3>阶梯运价自动靠级比选（M / N / +45 / +100 / +300 / +500 / +1000kg Break-point）</h3>
+              <p>填入报价表各重量档单价（只需填相邻两档以上），自动计算临界靠级重量并对比「本档实算」与「靠高一档门槛计费」谁更省钱。</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="mini-btn" id="btn-tier-preset">填入典型阶梯价表</button>
+              <button type="button" class="mini-btn" id="btn-tier-copy" disabled>复制靠级结论</button>
+            </div>
+          </div>
+
+          <div class="tier-target-row">
+            <label style="font-weight:600;">
+              参与靠级比选的计费重基数：
+              <select id="tier-cw-source">
+                <option value="full">按上方 100% 不分泡计费重</option>
+                <option value="0.5">按上方「分 1/2 VOL」计费重</option>
+                <option value="0.3333" selected>按上方「分 2/3 VOL」计费重</option>
+                <option value="0.3">按上方「分 7 成」计费重</option>
+                <option value="0.2">按上方「分 8 成」计费重</option>
+                <option value="custom">手动指定计费重 (kg)</option>
+              </select>
+            </label>
+            <label id="tier-custom-cw-wrap" style="display:none;align-items:center;gap:6px;font-weight:600;">
+              <span>指定计费重 (kg)：</span>
+              <input id="tier-custom-cw" type="number" min="0" step="any" value="272" style="width:110px;padding:6px 9px;border:1px solid var(--line);border-radius:6px;">
+            </label>
+          </div>
+
+          <div class="tier-inputs-grid">
+            <label class="field"><span>M (最低收费)</span><input id="tier-m" type="number" min="0" step="any" placeholder="如 350"></label>
+            <label class="field"><span>N (&lt;45kg)</span><input id="tier-n" type="number" min="0" step="any" placeholder="如 42"></label>
+            <label class="field"><span>+45kg</span><input id="tier-45" type="number" min="0" step="any" placeholder="如 34"></label>
+            <label class="field"><span>+100kg</span><input id="tier-100" type="number" min="0" step="any" placeholder="如 28"></label>
+            <label class="field"><span>+300kg</span><input id="tier-300" type="number" min="0" step="any" placeholder="如 24.5"></label>
+            <label class="field"><span>+500kg</span><input id="tier-500" type="number" min="0" step="any" placeholder="如 22"></label>
+            <label class="field"><span>+1000kg</span><input id="tier-1000" type="number" min="0" step="any" placeholder="如 20.5"></label>
+          </div>
+
+          <div id="tier-verdict" class="verdict-banner">填写上方货物重量体积（或切为手动指定计费重）并输入至少两档阶梯单价，即可自动算出靠级临界点与立省金额。</div>
+        </div>
+
+        <!-- Module 3: Dual-Channel A vs B All-in Total Freight PK -->
+        <div class="adv-module" id="ab-pk-section">
+          <div class="adv-head">
+            <div>
+              <h3>双渠道总价 PK 卡（高单价分泡庄家 vs 低单价不分泡直单）</h3>
+              <p>共享上方货物的实重、体积与计泡标准，一键核出「单价高但给分泡」与「单价低但吃全泡」到底哪家落地总价更省。</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="mini-btn" id="btn-ab-preset">填入典型 A/B 比价示例</button>
+              <button type="button" class="mini-btn" id="btn-ab-copy" disabled>复制 A/B 比价结论</button>
+            </div>
+          </div>
+
+          <div class="ab-grid">
+            <div class="ab-card" id="ab-card-a">
+              <div class="ab-card-head">
+                <span>方案 A（例如：庄家包板分泡价）</span>
+                <span id="ab-badge-a" style="color:var(--accent);">待测算</span>
+              </div>
+              <div class="ab-fields">
+                <label class="field"><span>空运单价 (/kg)</span><input id="ab-a-rate" type="number" min="0" step="any" placeholder="如 31"></label>
+                <label class="field">
+                  <span>分泡政策</span>
+                  <select id="ab-a-ratio">
+                    <option value="0.2">分 8 成（收泡 20%）</option>
+                    <option value="0.3">分 7 成（收泡 30%）</option>
+                    <option value="0.3333333333333333" selected>分 2/3 VOL（收泡 33.3%）</option>
+                    <option value="0.4">分 6 成（收泡 40%）</option>
+                    <option value="0.5">分 1/2 VOL（收泡 50%）</option>
+                    <option value="1">不分泡（100% 体积重）</option>
+                  </select>
+                </label>
+                <label class="field"><span>附加单价 (/kg, 按全泡)</span><input id="ab-a-addon" type="number" min="0" step="any" value="0"></label>
+                <label class="field"><span>单票杂费 (报关/提单等)</span><input id="ab-a-flat" type="number" min="0" step="any" value="300"></label>
+              </div>
+              <div class="ab-readout">
+                <span id="ab-a-cw">计费重：—</span>
+                <strong id="ab-a-total">总价：—</strong>
+              </div>
+            </div>
+
+            <div class="ab-card" id="ab-card-b">
+              <div class="ab-card-head">
+                <span>方案 B（例如：航司直单全泡价）</span>
+                <span id="ab-badge-b" style="color:var(--accent);">待测算</span>
+              </div>
+              <div class="ab-fields">
+                <label class="field"><span>空运单价 (/kg)</span><input id="ab-b-rate" type="number" min="0" step="any" placeholder="如 20.5"></label>
+                <label class="field">
+                  <span>分泡政策</span>
+                  <select id="ab-b-ratio">
+                    <option value="1" selected>不分泡（100% 体积重）</option>
+                    <option value="0.5">分 1/2 VOL（收泡 50%）</option>
+                    <option value="0.4">分 6 成（收泡 40%）</option>
+                    <option value="0.3333333333333333">分 2/3 VOL（收泡 33.3%）</option>
+                    <option value="0.3">分 7 成（收泡 30%）</option>
+                    <option value="0.2">分 8 成（收泡 20%）</option>
+                  </select>
+                </label>
+                <label class="field"><span>附加单价 (/kg, 按全泡)</span><input id="ab-b-addon" type="number" min="0" step="any" value="2.0"></label>
+                <label class="field"><span>单票杂费 (报关/提单等)</span><input id="ab-b-flat" type="number" min="0" step="any" value="200"></label>
+              </div>
+              <div class="ab-readout">
+                <span id="ab-b-cw">计费重：—</span>
+                <strong id="ab-b-total">总价：—</strong>
+              </div>
+            </div>
+          </div>
+
+          <div id="ab-verdict" class="verdict-banner">在上方填写货物实重与体积后，输入 A / B 两家渠道报价即可实时比出总运费胜负。</div>
+        </div>
+
+        <!-- Cross-Page Action Conversion Bar -->
+        <div class="calc-conversion-bar">
+          <div class="calc-conversion-text">
+            <strong>算完计费重了？一键带货量去核实实单舱位或核查机型舱门</strong>
+            <span>自动携带当前已填的实重、总 CBM、件数与多规箱单参数，免重复手工录入。</span>
+          </div>
+          <div class="calc-conversion-btns">
+            <a id="calc-to-uld" class="mini-btn" href="uld.html#wb=1">去 ULD 看板核舱门与装板 →</a>
+            <a id="calc-to-routes" class="mini-btn" href="routes.html">去航线库查时刻 →</a>
+            <a id="calc-to-inquiry" class="primary-btn" href="inquiry.html?from=calculator">带此货量一键实单询价 →</a>
+          </div>
         </div>
       </div>
     </section>
@@ -187,6 +847,6 @@
     </div>
   </footer>
 
-  <script src="calculator.js?v=20261130-2" defer></script>
+  <script src="calculator.js?v=20261215-2" defer></script>
 </body>
 </html>

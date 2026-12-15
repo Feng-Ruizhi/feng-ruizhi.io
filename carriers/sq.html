@@ -146,6 +146,73 @@ table{width:100%;border-collapse:collapse;min-width:940px;font-variant-numeric:t
     border-color: #38BDF8;
     color: #FFFFFF;
   }
+  .frz-carrier-cta {
+    background: linear-gradient(90deg, #0A2540 0%, #0F345B 100%);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: #F1F5F9;
+  }
+  .frz-carrier-cta-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 9px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .frz-cta-lead {
+    font-size: 13.5px;
+    color: #E2E8F0;
+  }
+  .frz-cta-lead strong {
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+  .frz-cta-lead code {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(15, 23, 42, 0.55);
+    color: #7DD3FC;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+  }
+  .frz-cta-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .frz-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 13px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .frz-cta-btn.is-primary {
+    background: #0284C7;
+    border: 1px solid #38BDF8;
+    color: #FFFFFF;
+  }
+  .frz-cta-btn.is-primary:hover {
+    background: #0369A1;
+  }
+  .frz-cta-btn.is-secondary {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    color: #E2E8F0;
+  }
+  .frz-cta-btn.is-secondary:hover {
+    border-color: #38BDF8;
+    color: #FFFFFF;
+  }
   .frz-site-footer {
     background: #071220;
     border-top: 1px solid rgba(148, 163, 184, 0.2);
@@ -176,29 +243,114 @@ table{width:100%;border-collapse:collapse;min-width:940px;font-variant-numeric:t
   }
   .frz-site-footer-links a:hover { color: #38BDF8; }
   @media (max-width: 720px) {
+    /* P1-9(3) 收敛专馆移动端常驻吸顶至单行 <=52px，内部 .nav 及次级胶囊条随页面自然滚走 */
+    .frz-site-top {
+      position: sticky;
+      top: 0;
+      z-index: 75;
+    }
+    body .nav {
+      position: static !important;
+      top: auto !important;
+    }
     .frz-site-inner {
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 8px 14px;
-      gap: 4px;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      padding: 7px 12px;
+      gap: 10px;
+      min-height: 44px;
+    }
+    .frz-site-brand {
+      font-size: 15px;
+      flex-shrink: 0;
     }
     .frz-site-nav {
+      flex: 1;
+      min-width: 0;
+      width: auto;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 13px !important;
+      padding-right: 18px;
+      -webkit-mask-image: linear-gradient(to right, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 84%, transparent 100%);
+    }
+    .frz-site-nav.is-at-end {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .frz-site-nav::-webkit-scrollbar { display: none; }
+    .frz-carrier-bar-inner { padding: 8px 12px; gap: 8px; }
+    .frz-carrier-pills {
       width: 100%;
       flex-wrap: nowrap;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      gap: 14px !important;
+      padding-right: 22px;
+      -webkit-mask-image: linear-gradient(to right, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 84%, transparent 100%);
     }
-    .frz-site-nav::-webkit-scrollbar { display: none; }
-    .frz-carrier-bar-inner { padding: 8px 14px; }
-    .frz-carrier-pills {
-      width: 100%;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
+    .frz-carrier-pills.is-at-end {
+      -webkit-mask-image: none;
+      mask-image: none;
     }
     .frz-carrier-pills::-webkit-scrollbar { display: none; }
+    .frz-carrier-cta-inner {
+      padding: 8px 12px;
+      gap: 8px;
+    }
+    .frz-cta-actions {
+      width: 100%;
+    }
+    .frz-cta-btn {
+      flex: 1;
+      padding: 7px 10px;
+      font-size: 12.5px;
+    }
+    /* P1-9(2) 专馆地图默认释放单指纵向滚屏 */
+    .mapscroll,
+    .mapscroll svg,
+    .mapbox svg,
+    .svg-scroll {
+      touch-action: pan-y;
+    }
+    /* P1-9(4) 窄屏宽表首列冻结，不透明底色 + 右侧微阴影防看串行 */
+    .tscroll table th:first-child,
+    .tscroll table td:first-child,
+    .tbl-wrap table th:first-child,
+    .tbl-wrap table td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background-color: var(--surface, var(--panel, var(--card, var(--paper, var(--bg, #FFFFFF)))));
+      box-shadow: 2px 0 6px rgba(15, 23, 42, 0.10);
+    }
+    .tscroll table thead th:first-child,
+    .tbl-wrap table thead th:first-child {
+      z-index: 4;
+      background-color: var(--panel-2, var(--surface, var(--panel, var(--card, #F1F5F9))));
+    }
+    .tscroll table td[colspan]:first-child,
+    .tbl-wrap table td[colspan]:first-child {
+      position: static;
+      box-shadow: none;
+    }
+  }
+  /* P0-3 移动端宽表与矩阵横向滚动保护：消除 .panel/.card { overflow: hidden } 同权重后序覆盖 */
+  .panel.tscroll,
+  .card.tscroll,
+  .action.tscroll,
+  .info.tscroll,
+  .tscroll,
+  .tbl-wrap,
+  .svg-scroll {
+    overflow-x: auto !important;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
   }
 </style>
 
@@ -228,6 +380,15 @@ table{width:100%;border-collapse:collapse;min-width:940px;font-variant-numeric:t
     </div>
   </div>
 </div>
+<div class="frz-carrier-cta" role="region" aria-label="本航司实单询价与跨航司比选导流">
+  <div class="frz-carrier-cta-inner">
+    <span class="frz-cta-lead"><strong>SQ · 新加坡航空货运</strong>（主单 <code>618</code>）排舱与跨航司联动：</span>
+    <div class="frz-cta-actions">
+      <a class="frz-cta-btn is-primary" href="../inquiry.html?carrier=SQ+%28618%29&from=carrier">询本航司实单舱位 →</a>
+      <a class="frz-cta-btn is-secondary" href="../routes.html#carriers=SQ">在航线库总台横向比对 →</a>
+    </div>
+  </div>
+</div>
 
 <nav class="nav"><div class="wrap"><a href="#top" class="brand"><b>SQ Cargo · 618</b>2026-12 视觉画报</a><div class="links"><a href="#play">鼻门与腹舱图鉴</a><a href="#regions">八大板块仪表与总盘</a><a href="#china">大中华 11 口岸棋盘</a><a href="#rotations">环球环线图解与全网速查</a><a href="#ops">12架货机台账与行动历</a></div></div></nav>
 <header class="hero" id="top"><div class="wrap"><div class="title"><div><div class="kicker">SINGAPORE AIRLINES / SIA CARGO · SQ / SIA (AWB 618)　/　HUB SIN　/　DEC 2026</div><h1>SIN 超级枢纽全球货运时刻表与 7 架鼻门 B747-400F 实飞视觉画报</h1><p>7/7 架自营鼻门 B747-400F 满勤实飞 107 段（含在途日均 12.91 h/架）× 153 架自营客机覆盖 80 客站 1,238/W（宽体 73.5%）· 严格隔离 5 架 DHL CMI B777F</p></div><div><div class="badges"><span class="badge">618 主单 · 7 架鼻门 B747-400F 实飞与排班</span><span class="badge">可售性待 SIA Cargo / KrisCargo 确认</span></div><p class="guard">SKD计划时刻 ≠ 实际执飞 ≠ 当前可售舱位 ≠ 货物接受/订舱确认</p></div></div>
@@ -247,7 +408,7 @@ table{width:100%;border-collapse:collapse;min-width:940px;font-variant-numeric:t
 <section id="rotations"><div class="head"><h2>撤出中东·环球东出机制图解与全网 86 站速查</h2><p>左图对比「中东清零 + OAG 虚挂拦截」与「东向环球 + 欧印双核」主舱重构，右图拆解大中华货源三级分流漏斗；下表默认 84 站并显式展示货机进/出与虚挂。</p></div><div class="panel info tscroll"><svg viewBox="0 0 1240 404" role="img" aria-label="SQ 撤出 SHJ 环球东出机制天平与大中华三级分道配载漏斗图"><rect width="1240" height="404" fill="#F8FAFA"/><path d="M620 16v372" stroke="#CFD9DD" stroke-width="1.5"/><text x="20" y="38" fill="#13283D" font-size="21" font-weight="700">一撤一立：中东清零与 7 架 B747-400F 东向环球重构</text><rect x="20" y="54" width="580" height="104" rx="7" fill="#FFF4F2" stroke="#E2A99F"/><text x="34" y="82" fill="#B4281E" font-size="15.5" font-weight="700">已清零停飞与 OAG 虚挂红灯（严禁盲接单）</text><text x="34" y="110" fill="#55302B" font-size="14">中东全面清零：SIN→SHJ / DXB / RUH / JED 实测全为 0/W（RUH 延至 2027-03）</text><text x="34" y="138" fill="#B91C1C" font-size="14" font-weight="700">13 段 OAG 虚挂 0 实飞：NRT SQ7601(3/W) · HKG→MAA(D1/D5) · AKL→SYD→SIN</text><rect x="20" y="172" width="284" height="106" rx="7" fill="#FEF4E2" stroke="#DFA953"/><text x="34" y="200" fill="#92400E" font-size="15.5" font-weight="700">1. 东向跨洋环球大环线 (8/W)</text><text x="34" y="228" fill="#13283D" font-size="14">SIN→HKG→ANC→LAX/DFW</text><text x="34" y="256" fill="#6B3E08" font-size="14">6/W 东出 AMS/BRU · 2/W 折返 HKG</text><rect x="316" y="172" width="284" height="106" rx="7" fill="#E3EEF9" stroke="#8FB4DC"/><text x="330" y="200" fill="#1353C6" font-size="15.5" font-weight="700">2. 欧印双核与非欧鲜花环</text><text x="330" y="228" fill="#13283D" font-size="14">SIN→BLR/MAA→AMS/BRU/LHR</text><text x="330" y="256" fill="#214658" font-size="14">SIN→JNB→NBO→AMS→SIN (1/W)</text><rect x="20" y="290" width="580" height="94" rx="7" fill="#E3F4EE" stroke="#86C5B2"/><text x="34" y="318" fill="#0A6954" font-size="15.5" font-weight="700">3. 大中华区域主舱与澳新环线（稳态进出闭合）</text><text x="34" y="346" fill="#13283D" font-size="14">PVG→SIN 6/W · CAN→SIN 3/W · HKG→SIN 6/W ｜ 澳新 SIN→SYD/MEL→AKL 3/W</text><text x="34" y="370" fill="#0A6954" font-size="14" font-weight="700">大中华稳态占商业外站货机出港 24/66 (36.4%)，彻底区隔非商业 ANC 技术经停</text><text x="640" y="38" fill="#13283D" font-size="21" font-weight="700">大中华 11 口岸 → SIN / HKG 双核三级分道配载漏斗</text><rect x="640" y="54" width="170" height="196" rx="7" fill="#E3EEF9" stroke="#8FB4DC"/><text x="652" y="82" fill="#1353C6" font-size="15.5" font-weight="700">大中华 11 口岸</text><text x="652" y="114" fill="#13283D" font-size="21" font-weight="700">F 24 · 客 154</text><text x="652" y="146" fill="#214658" font-size="14">HKG：15F + 35B</text><text x="652" y="174" fill="#214658" font-size="14">PVG：6F + 28B</text><text x="652" y="202" fill="#214658" font-size="14">CAN：3F + 14B</text><text x="652" y="230" fill="#214658" font-size="14">另有 8 纯客口岸</text><path d="M814 102h18m-6-6 6 6-6 6M814 198h18m-6-6 6 6-6 6" stroke="#26546A" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="836" y="54" width="172" height="94" rx="7" fill="#FEF4E2" stroke="#DFA953"/><text x="848" y="80" fill="#8A4E04" font-size="15.5" font-weight="700">Lane A 鼻门主舱</text><text x="848" y="106" fill="#13283D" font-size="14">HKG→ANC 8/W 美线</text><text x="848" y="132" fill="#6B3E08" font-size="14">PVG/CAN→SIN 9/W</text><rect x="836" y="156" width="172" height="94" rx="7" fill="#E3F4EE" stroke="#86C5B2"/><text x="848" y="182" fill="#0A6954" font-size="15.5" font-weight="700">Lane B 宽体腹舱</text><text x="848" y="208" fill="#13283D" font-size="14">B77W 8P+9C 王牌</text><text x="848" y="234" fill="#214658" font-size="14">B78X 6P+9C 主力</text><path d="M1012 102h18m-6-6 6 6-6 6M1012 198h18m-6-6 6 6-6 6" stroke="#1D3B73" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="1034" y="54" width="186" height="94" rx="6" fill="#EEF3FA" stroke="#8FB4DC"/><text x="1046" y="80" fill="#1D3B73" font-size="15.5" font-weight="700">欧美澳主舱交付</text><text x="1046" y="106" fill="#13283D" font-size="14">DFW 4 · LAX 4 (PGA)</text><text x="1046" y="132" fill="#13283D" font-size="14">AMS6 · BRU5 · LHR2</text><rect x="1034" y="156" width="186" height="94" rx="6" fill="#F2F5F8" stroke="#BDCAD4"/><text x="1046" y="182" fill="#13283D" font-size="15.5" font-weight="700">第五航权与双场</text><text x="1046" y="208" fill="#3D5263" font-size="14">FRA→JFK · NRT→LAX</text><text x="1046" y="234" fill="#3D5263" font-size="14">SYD+WSI 35/W · MAD</text><rect x="640" y="266" width="580" height="118" rx="7" fill="#FFF4F2" stroke="#E2A99F"/><text x="654" y="294" fill="#B91C1C" font-size="15.5" font-weight="700">Lane C 红线拦截：窄体散装 × A359 ULR 限载 × DHL CMI 隔离</text><text x="654" y="324" fill="#55302B" font-size="14">1. SZX/CKG/XMN/PUS 等 15 纯窄体 + 12 混排站禁接整板，大件切 HKG/CAN/TFU</text><text x="654" y="354" fill="#55302B" font-size="14">2. 5 架 DHL CMI B777F（CVG/HNL/NGO/ICN）与 TR 酷航严禁混入 618 自营报价</text></svg></div>
 <h3 style="margin:20px 0 10px">全网 86 站客货精准速查表（默认展示自营 84 站，显式展示货机进/出与 OAG 虚挂）</h3><div class="panel"><div class="tools"><div class="tabs" id="routeMode"><button type="button" data-key="all" aria-pressed="true">全部</button><button type="button" data-key="f" aria-pressed="false">含 B747-400F</button><button type="button" data-key="p" aria-pressed="false">含客机 belly</button><button type="button" data-key="nb" aria-pressed="false">B737M8窄体/混排</button></div><div class="tabs" id="routeTabs"><button type="button" data-key="all" aria-pressed="true">全网</button><button type="button" data-key="GREATER_CHINA" aria-pressed="false">大中华</button><button type="button" data-key="EUROPE" aria-pressed="false">欧洲</button><button type="button" data-key="AMERICAS" aria-pressed="false">北美</button><button type="button" data-key="OCEANIA" aria-pressed="false">澳新</button><button type="button" data-key="SOUTH_ASIA" aria-pressed="false">南亚</button><button type="button" data-key="SOUTHEAST_ASIA" aria-pressed="false">东南亚</button><button type="button" data-key="NORTHEAST_ASIA" aria-pressed="false">东北亚</button><button type="button" data-key="AFRICA_ME" aria-pressed="false">非洲</button><button type="button" data-key="HUB" aria-pressed="false">SIN</button></div></div><div class="tools"><label class="switch"><input id="fGhost" type="checkbox">含 OAG 虚挂/差异站</label><label class="switch"><input id="fCargo" type="checkbox">仅纯货机/技术站</label><label class="switch"><input id="fFf" type="checkbox">第五航权/延伸站</label><label class="switch"><input id="fIso" type="checkbox">展开隔离 DHL 独有站 (CVG/HNL)</label><input type="search" id="routeQ" placeholder="搜三字码/国名，如 WSI / 印度 / 澳洲" aria-label="搜索全网航点"></div><div class="count" id="routeN" aria-live="polite"></div><div class="tscroll"><table><thead><tr><th>类型</th><th>航点与板块</th><th>B747-400F（稳态实飞 / OAG）</th><th>客班周频（宽/窄）</th><th>主力客机型（官方 ULD 参考）</th><th>航线排班与实操提示</th></tr></thead><tbody id="routeRows"></tbody></table></div></div>
 <details class="panel fleetPanel" open><summary>7 架自营鼻门 B747-400F 全量实飞航线与第五航权/技术经停逐班核验总表（五大航线群 · 100% 物理机号核对）</summary><div class="tscroll"><table><thead><tr><th>航线走廊与航权属性</th><th>完整物理串飞路由（标明技术经停）</th><th>核验航班号与班期</th><th>周频口径</th><th>排仓与衔接实操边界</th></tr></thead><tbody><tr><td><strong>1. 跨太平洋第五航权直飞（ANC 仅技术经停）</strong><small><span class="tagF">第五航权直达 · ANC 技术加油</span></small></td><td class="monoCell"><strong>SIN → HKG → [ANC 技术经停] → DFW</strong></td><td class="monoCell">SQ7922(D2) · SQ7976(D3) · SQ7952(D4) · SQ7980(D6)</td><td><strong>实飞 4/W（OAG 4/W）</strong></td><td>HKG 11:30–20:15 始发直抵 DFW 14:35–23:20（同日达）；ANC 仅 80 min 加油换组不拆板，D4/D6 续飞 BRU</td></tr><tr><td><strong>1. 跨太平洋第五航权直飞（ANC 仅技术经停）</strong><small><span class="tagF">第五航权直达 · ANC 技术加油</span></small></td><td class="monoCell"><strong>SIN → HKG → [ANC 技术经停] → LAX</strong></td><td class="monoCell">SQ7966(D1) · SQ7974(D1) · SQ7988(D3) · SQ7914(D5)</td><td><strong>实飞 4/W（OAG 4/W）</strong></td><td>HKG 07:15–20:40 始发直抵 LAX 07:10–20:40（同日达）；ANC 仅 75–90 min 加油换组，全数东出 AMS/BRU</td></tr><tr><td><strong>1. 跨太平洋第五航权折返 HKG</strong><small><span class="tagF">第五航权回程 · ANC 技术加油</span></small></td><td class="monoCell"><strong>DFW → [ANC 技术经停] → HKG → SIN</strong></td><td class="monoCell">SQ7921(D3/D4) · SQ7963(D3/D5)</td><td><strong>实飞 2/W（OAG 2/W）</strong></td><td>美中南返 HKG / 返 SIN 西向折返线；DFW 03:15/19:25 经 ANC 返抵 HKG 后续飞 SIN</td></tr><tr><td><strong>2. 美欧跨大西洋第五航权环球续飞</strong><small><span class="tagF">第五航权跨洋续飞</span></small></td><td class="monoCell"><strong>DFW → BRU → MAA/BLR → SIN</strong></td><td class="monoCell">SQ7951(D4→MAA) · SQ7979(D7→BLR)</td><td><strong>实飞 2/W（OAG 2/W）</strong></td><td>承接 HKG→DFW 机队东向直飞 BRU（物理窗含 12-03 延误 SQ7951 为 3 班），经南亚双核返母港</td></tr><tr><td><strong>2. 美欧跨大西洋第五航权环球续飞</strong><small><span class="tagF">第五航权跨洋续飞</span></small></td><td class="monoCell"><strong>LAX → AMS / BRU → SIN (或经 BLR/MAA)</strong></td><td class="monoCell">AMS: SQ7987(D3→BLR) · SQ7953(D5→SIN) ｜ BRU: SQ7339(D1→SIN) · SQ7973(D1→MAA)</td><td><strong>实飞 4/W（AMS 2 + BRU 2）</strong></td><td>承接全部 4/W HKG→LAX 东出大西洋赴西欧主舱，其中 2/W 由 AMS/BRU 直返 SIN</td></tr><tr><td><strong>3. 欧印双核与英伦第五航权主舱（中东 0/W）</strong><small><span class="tagF">第五航权串联 · 直挂 LHR</span></small></td><td class="monoCell"><strong>SIN → BLR → AMS → LHR ｜ 回程 LHR → BLR → SIN</strong></td><td class="monoCell">去程 SQ7396(D4) · SQ7394(D6) ｜ 回程 SQ7395(D4) · SQ7393(D6)</td><td><strong>实飞 2/W（OAG 另挂 D3 SQ7374 虚挂）</strong></td><td>撤出 SHJ 后西欧主力干线；AMS→LHR 2/W 第五航权直挂英国主舱，LHR 经 BLR 返 SIN</td></tr><tr><td><strong>3. 欧印双核与英伦第五航权主舱（中东 0/W）</strong><small><span class="tagF">第五航权直挂（虚挂重灾）</span></small></td><td class="monoCell"><strong>SIN → HKG → MAA → BRU → SIN ｜ SIN ↔ MAA ↔ AMS</strong></td><td class="monoCell">HKG线: SQ7308(D2)/SQ7363(D3) ｜ MAA线: SQ7372/7371(D7)</td><td><strong>HKG→MAA→BRU 实飞 1/W (OAG 3) ｜ MAA↔AMS 1/W</strong></td><td>D1 SQ7058 / D5 SQ7366 / D6 SQ7365 为 OAG 虚挂 0 实飞；HKG 赴南亚/西欧主舱锁定 D2 SQ7308</td></tr><tr><td><strong>4. 大中华第三/四航权点对点鼻门干线</strong><small><span class="tagF">第三/四航权主干</span></small></td><td class="monoCell"><strong>PVG ↔ SIN ｜ CAN ↔ SIN ｜ HKG ↔ SIN (区域专班)</strong></td><td class="monoCell">PVG: SQ7831/45/47/55/57/95 ｜ CAN: SQ7819/21/23 ｜ HKG: SQ7803/59/61/67</td><td><strong>PVG 6/W · CAN 3/W · HKG区域 4/W (+2 美线尾段)</strong></td><td>PVG 缺 D2、CAN 飞 D2/3/5 全凌晨出港早抵 SIN；样本周窗初 9V-SFN 已在 HKG 执飞 D6 SQ7867（故 D6 SQ7868 未派）</td></tr><tr><td><strong>5. 非欧鲜花环线 × 澳新塔斯曼第五航权环线</strong><small><span class="tagF">第五航权冷链环线</span></small></td><td class="monoCell"><strong>SIN → JNB → NBO → AMS → SIN ｜ SIN → SYD/MEL → AKL → MEL/SIN</strong></td><td class="monoCell">非欧: SQ7344/7343(D7/D1) ｜ 澳新: SQ7290/89 · SQ7298/97 · SQ7294/93</td><td><strong>非欧 1/W ｜ 澳新 3/W（OAG D7 SQ7233 虚挂 0 实飞）</strong></td><td>NBO 为纯货机东非鲜花专线直飞 AMS；澳新 SYD 2/W + MEL 1/W 经 AKL 组成塔斯曼闭环</td></tr></tbody></table></div></details>
-<details class="panel fleetPanel"><summary>展开核验：客机第五航权与延伸航段（精确 52 段/W）＋ 完整 13 段 OAG 虚挂红灯清单（补全 SQ7233 AKL→SYD）</summary><div class="tscroll"><table><thead><tr><th>第五航权/延伸航段</th><th>周频</th><th>执飞机型（官方板箱位）</th><th>航班号与时刻核验</th></tr></thead><tbody><tr><td class="monoCell"><strong>FRA→JFK</strong></td><td><strong>7/W</strong></td><td>B777-300ER (8P+9C)</td><td>SQ26 08:35→11:15 (跨大西洋黄金宽体腹舱)</td></tr><tr><td class="monoCell"><strong>JFK→FRA</strong></td><td><strong>7/W</strong></td><td>B777-300ER (8P+9C)</td><td>SQ25 20:15→09:50+1 (实核 7/W，纠正旧版 6/W 笔误)</td></tr><tr><td class="monoCell"><strong>NRT→LAX</strong></td><td><strong>7/W</strong></td><td>B777-300ER (8P+9C)</td><td>SQ12 18:15→11:15 (跨太平洋黄金宽体腹舱)</td></tr><tr><td class="monoCell"><strong>LAX→NRT</strong></td><td><strong>7/W</strong></td><td>B777-300ER (8P+9C)</td><td>SQ11 12:45→17:40+1</td></tr><tr><td class="monoCell"><strong>JNB→CPT</strong></td><td><strong>7/W</strong></td><td>A350-900 (4P+13C)</td><td>SQ478 07:10→09:25 (南非延伸经停)</td></tr><tr><td class="monoCell"><strong>CPT→JNB</strong></td><td><strong>7/W</strong></td><td>A350-900 (4P+13C)</td><td>SQ479 10:40→12:40</td></tr><tr><td class="monoCell"><strong>BCN→MAD</strong></td><td><strong>5/W</strong></td><td>A350-900 (4P+13C)</td><td>SQ388 07:40→08:50 (W26 新开西班牙延伸)</td></tr><tr><td class="monoCell"><strong>MAD→BCN</strong></td><td><strong>5/W</strong></td><td>A350-900 (4P+13C)</td><td>SQ387 10:00→11:15</td></tr></tbody></table></div><div class="tscroll" style="border-top:2px solid var(--line)"><table><thead><tr><th>虚挂航班号</th><th>OAG 挂出航段</th><th>OAG 计划周频</th><th>当地 ETD→ETA</th><th>物理实飞核验结论</th></tr></thead><tbody><tr><td class="monoCell"><strong>SQ7058</strong></td><td class="monoCell"><strong>HKG → MAA</strong></td><td><strong>1/W</strong> (D1)</td><td class="monoCell">07:15→10:25</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出但 ACTUAL_7D 实飞 0</td></tr><tr><td class="monoCell"><strong>SQ7058</strong></td><td class="monoCell"><strong>MAA → BRU</strong></td><td><strong>1/W</strong> (D1)</td><td class="monoCell">12:25→18:35</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出但 ACTUAL_7D 实飞 0</td></tr><tr><td class="monoCell"><strong>SQ7058</strong></td><td class="monoCell"><strong>SIN → HKG</strong></td><td><strong>1/W</strong> (D1)</td><td class="monoCell">00:30→04:45</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出但 ACTUAL_7D 实飞 0</td></tr><tr><td class="monoCell"><strong>SQ7233</strong></td><td class="monoCell"><strong>AKL → SYD</strong></td><td><strong>1/W</strong> (D7)</td><td class="monoCell">10:45→12:10</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出前序段（AKL→SYD→SIN），ACTUAL_7D 实飞 0</td></tr><tr><td class="monoCell"><strong>SQ7233</strong></td><td class="monoCell"><strong>SYD → SIN</strong></td><td><strong>1/W</strong> (D7)</td><td class="monoCell">14:10→19:20</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出但 ACTUAL_7D 实飞 0</td></tr><tr><td class="monoCell"><strong>SQ7365</strong></td><td class="monoCell"><strong>BRU → SIN</strong></td><td><strong>1/W</strong> (D6)</td><td class="monoCell">10:05→05:45+1</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出但 ACTUAL_7D 实飞 0</td></tr><tr><td class="monoCell"><strong>SQ7366</strong></td><td class="monoCell"><strong>HKG → MAA</strong></td><td><strong>1/W</strong> (D5)</td><td class="monoCell">20:05→23:05</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出但 ACTUAL_7D 实飞 0</td></tr><tr><td class="monoCell"><strong>SQ7366</strong></td><td class="monoCell"><strong>MAA → BRU</strong></td><td><strong>1/W</strong> (D6)</td><td class="monoCell">01:05→07:05</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出但 ACTUAL_7D 实飞 0</td></tr><tr><td class="monoCell"><strong>SQ7366</strong></td><td class="monoCell"><strong>SIN → HKG</strong></td><td><strong>1/W</strong> (D5)</td><td class="monoCell">13:30→17:40</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出但 ACTUAL_7D 实飞 0</td></tr><tr><td class="monoCell"><strong>SQ7374</strong></td><td class="monoCell"><strong>BLR → AMS</strong></td><td><strong>1/W</strong> (D3)</td><td class="monoCell">08:10→14:30</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出但 ACTUAL_7D 实飞 0</td></tr><tr><td class="monoCell"><strong>SQ7374</strong></td><td class="monoCell"><strong>SIN → BLR</strong></td><td><strong>1/W</strong> (D3)</td><td class="monoCell">04:00→05:50</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出但 ACTUAL_7D 实飞 0</td></tr><tr><td class="monoCell"><strong>SQ7601</strong></td><td class="monoCell"><strong>NRT → SIN</strong></td><td><strong>3/W</strong> (D245)</td><td class="monoCell">22:40→04:55+1</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出但 ACTUAL_7D 实飞 0</td></tr><tr><td class="monoCell"><strong>SQ7868</strong></td><td class="monoCell"><strong>SIN → HKG</strong></td><td><strong>1/W</strong> (D6)</td><td class="monoCell">12:45→17:00</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出但 ACTUAL_7D 实飞 0</td></tr></tbody></table></div></details></section>
+<details class="panel fleetPanel"><summary>展开核验：客机第五航权与延伸航段（精确 52 段/W）＋ 完整 13 段 OAG 虚挂红灯清单（补全 SQ7233 AKL→SYD）</summary><div class="tscroll"><table><thead><tr><th>第五航权/延伸航段</th><th>周频</th><th>执飞机型（官方板箱位）</th><th>航班号与时刻核验</th></tr></thead><tbody><tr><td class="monoCell"><strong>FRA→JFK</strong></td><td><strong>7/W</strong></td><td>B777-300ER (8P+9C)</td><td>SQ26 08:35→11:15 (跨大西洋黄金宽体腹舱)</td></tr><tr><td class="monoCell"><strong>JFK→FRA</strong></td><td><strong>7/W</strong></td><td>B777-300ER (8P+9C)</td><td>SQ25 20:15→09:50+1 （每日 1 班 7/W 跨大西洋宽体）</td></tr><tr><td class="monoCell"><strong>NRT→LAX</strong></td><td><strong>7/W</strong></td><td>B777-300ER (8P+9C)</td><td>SQ12 18:15→11:15 (跨太平洋黄金宽体腹舱)</td></tr><tr><td class="monoCell"><strong>LAX→NRT</strong></td><td><strong>7/W</strong></td><td>B777-300ER (8P+9C)</td><td>SQ11 12:45→17:40+1</td></tr><tr><td class="monoCell"><strong>JNB→CPT</strong></td><td><strong>7/W</strong></td><td>A350-900 (4P+13C)</td><td>SQ478 07:10→09:25 (南非延伸经停)</td></tr><tr><td class="monoCell"><strong>CPT→JNB</strong></td><td><strong>7/W</strong></td><td>A350-900 (4P+13C)</td><td>SQ479 10:40→12:40</td></tr><tr><td class="monoCell"><strong>BCN→MAD</strong></td><td><strong>5/W</strong></td><td>A350-900 (4P+13C)</td><td>SQ388 07:40→08:50 (W26 新开西班牙延伸)</td></tr><tr><td class="monoCell"><strong>MAD→BCN</strong></td><td><strong>5/W</strong></td><td>A350-900 (4P+13C)</td><td>SQ387 10:00→11:15</td></tr></tbody></table></div><div class="tscroll" style="border-top:2px solid var(--line)"><table><thead><tr><th>虚挂航班号</th><th>OAG 挂出航段</th><th>OAG 计划周频</th><th>当地 ETD→ETA</th><th>物理实飞核验结论</th></tr></thead><tbody><tr><td class="monoCell"><strong>SQ7058</strong></td><td class="monoCell"><strong>HKG → MAA</strong></td><td><strong>1/W</strong> (D1)</td><td class="monoCell">07:15→10:25</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出但 ACTUAL_7D 实飞 0</td></tr><tr><td class="monoCell"><strong>SQ7058</strong></td><td class="monoCell"><strong>MAA → BRU</strong></td><td><strong>1/W</strong> (D1)</td><td class="monoCell">12:25→18:35</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出但 ACTUAL_7D 实飞 0</td></tr><tr><td class="monoCell"><strong>SQ7058</strong></td><td class="monoCell"><strong>SIN → HKG</strong></td><td><strong>1/W</strong> (D1)</td><td class="monoCell">00:30→04:45</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出但 ACTUAL_7D 实飞 0</td></tr><tr><td class="monoCell"><strong>SQ7233</strong></td><td class="monoCell"><strong>AKL → SYD</strong></td><td><strong>1/W</strong> (D7)</td><td class="monoCell">10:45→12:10</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出前序段（AKL→SYD→SIN），ACTUAL_7D 实飞 0</td></tr><tr><td class="monoCell"><strong>SQ7233</strong></td><td class="monoCell"><strong>SYD → SIN</strong></td><td><strong>1/W</strong> (D7)</td><td class="monoCell">14:10→19:20</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出但 ACTUAL_7D 实飞 0</td></tr><tr><td class="monoCell"><strong>SQ7365</strong></td><td class="monoCell"><strong>BRU → SIN</strong></td><td><strong>1/W</strong> (D6)</td><td class="monoCell">10:05→05:45+1</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出但 ACTUAL_7D 实飞 0</td></tr><tr><td class="monoCell"><strong>SQ7366</strong></td><td class="monoCell"><strong>HKG → MAA</strong></td><td><strong>1/W</strong> (D5)</td><td class="monoCell">20:05→23:05</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出但 ACTUAL_7D 实飞 0</td></tr><tr><td class="monoCell"><strong>SQ7366</strong></td><td class="monoCell"><strong>MAA → BRU</strong></td><td><strong>1/W</strong> (D6)</td><td class="monoCell">01:05→07:05</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出但 ACTUAL_7D 实飞 0</td></tr><tr><td class="monoCell"><strong>SQ7366</strong></td><td class="monoCell"><strong>SIN → HKG</strong></td><td><strong>1/W</strong> (D5)</td><td class="monoCell">13:30→17:40</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出但 ACTUAL_7D 实飞 0</td></tr><tr><td class="monoCell"><strong>SQ7374</strong></td><td class="monoCell"><strong>BLR → AMS</strong></td><td><strong>1/W</strong> (D3)</td><td class="monoCell">08:10→14:30</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出但 ACTUAL_7D 实飞 0</td></tr><tr><td class="monoCell"><strong>SQ7374</strong></td><td class="monoCell"><strong>SIN → BLR</strong></td><td><strong>1/W</strong> (D3)</td><td class="monoCell">04:00→05:50</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出但 ACTUAL_7D 实飞 0</td></tr><tr><td class="monoCell"><strong>SQ7601</strong></td><td class="monoCell"><strong>NRT → SIN</strong></td><td><strong>3/W</strong> (D245)</td><td class="monoCell">22:40→04:55+1</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出但 ACTUAL_7D 实飞 0</td></tr><tr><td class="monoCell"><strong>SQ7868</strong></td><td class="monoCell"><strong>SIN → HKG</strong></td><td><strong>1/W</strong> (D6)</td><td class="monoCell">12:45→17:00</td><td><span class="tagWarn">实飞 0</span>　OAG 挂出但 ACTUAL_7D 实飞 0</td></tr></tbody></table></div></details></section>
 <section id="ops"><div class="head"><h2>160 架自营机队脉搏、12 架货机实飞台账与 12 月行动历</h2><p>严格采用 SIA Cargo 官方板箱位规格；汇总 160 架自营机队子型结构，并列示 7 架自营 B747-400F 与 5 架隔离 DHL B777F 周实飞利用率与串飞链。</p></div><div class="panel pulse"><div><small>自营鼻门 B747-412F</small><b>7 / 7 架（含在途 12.91 h/日）</b><div class="bar"><i style="width:100%;background:#D99B00"></i></div><small>官方 main-deck 30P + 下舱 9P+2C · 实飞 107 段</small></div><div><small>腹舱第一王牌 B777-300ER</small><b>22 架（8P + 9C）</b><div class="bar"><i style="width:86%;background:#1D3B73"></i></div><small>主投 HKG/PVG/PEK/LHR/FRA→JFK/NRT→LAX/SYD</small></div><div><small>区域宽体主力 B787-10</small><b>28 架（6P + 9C）</b><div class="bar"><i style="width:76%;background:#0284C7"></i></div><small>大中华/日韩/澳印主力（SQ 自营无 787-8/9）</small></div><div><small>A350-900 子型拆分（65 架）</small><b>34 LH · 24 MH · 7 ULR</b><div class="bar"><i style="width:92%;background:#0C7A62"></i></div><small>常规 4P+13C；7 架 ULR (9V-SG*) 美线油载极紧</small></div><div><small>A380 (12) + B737M8 (26)</small><b>38 架需防腹舱受限</b><div class="bar"><i style="width:45%;background:#C8102E"></i></div><small>A380 仅 4P+1C；B737M8 纯散装覆盖 27 站</small></div></div>
 <details class="panel fleetPanel" open><summary>12 架物理 Freighter 逐机 7 日实飞台账（7 架自营 9V-SF* + 5 架隔离 DHL 9V-DH* · 含跨日在途估算）</summary><div class="tools"><input type="search" id="fleetQ" placeholder="按机号、归属池或外站过滤，如 9V-SFM 或 DFW" aria-label="过滤12架货机台账"><span class="small" style="color:var(--muted)">外站数严格剔除母港 SIN；日均利用率并列呈现完飞时长与含跨日在途/备降估算值</span></div><div class="tscroll"><table><thead><tr><th>归属池</th><th>注册机号与型号</th><th>完飞 / 总段</th><th>空中时长</th><th>日均利用率</th><th>真实外站数</th><th>7 日物理串飞链（ACTUAL_7D: 12/04–12/10）与异常标注</th></tr></thead><tbody id="fleetRows"><tr><td><span class="tagF">SIA Cargo 自营</span></td><td><strong>9V-SFI</strong><small>B747-412F (鼻门自营)</small></td><td class="monoCell">18 / 18</td><td class="monoCell">82.22 h<small>含在途 82.22 h</small></td><td><strong>11.75 h/日</strong></td><td><strong>6 站</strong><small>AKL, CAN, HKG, MEL, PVG, SYD</small></td><td class="monoCell">HKG → SIN → CAN → SIN → MEL → AKL → MEL → SIN → PVG → SIN → HKG → SIN → SYD → AKL → MEL → SIN → PVG → SIN → PVG<small style="color:#4D6273">全部航段已完飞闭合</small></td></tr><tr><td><span class="tagF">SIA Cargo 自营</span></td><td><strong>9V-SFK</strong><small>B747-412F (鼻门自营)</small></td><td class="monoCell">13 / 13</td><td class="monoCell">79.81 h<small>含在途 79.81 h</small></td><td><strong>11.40 h/日</strong></td><td><strong>7 站</strong><small>AKL, BRU, DFW, HKG, MAA, PVG, SYD</small></td><td class="monoCell">DFW → BRU → MAA → SIN → PVG → SIN → PVG → SIN → HKG → MAA → BRU → SIN → SYD → AKL<small style="color:#4D6273">全部航段已完飞闭合</small></td></tr><tr><td><span class="tagF">SIA Cargo 自营</span></td><td><strong>9V-SFM</strong><small>B747-412F (鼻门自营)</small></td><td class="monoCell">13 / 14 (含未落地)</td><td class="monoCell">81.15 h<small>含在途 89.71 h</small></td><td><strong>12.82 h/日 (完飞 11.59)</strong></td><td><strong>9 站</strong><small>AMS, ANC, BLR, CAN, HKG, JNB, LAX, NBO, PVG</small></td><td class="monoCell">BLR → SIN → PVG → SIN → JNB → NBO → AMS → SIN → CAN → SIN → HKG → ANC → LAX → AMS → BLR<small style="color:#B91C1C">2026-12-10 SQ7987 AMS→BLR 备降 MAA (预估 8.56h)</small></td></tr><tr><td><span class="tagF">SIA Cargo 自营</span></td><td><strong>9V-SFN</strong><small>B747-412F (鼻门自营)</small></td><td class="monoCell">14 / 14</td><td class="monoCell">79.50 h<small>含在途 79.50 h</small></td><td><strong>11.36 h/日</strong></td><td><strong>6 站</strong><small>AMS, ANC, CAN, DFW, HKG, MAA</small></td><td class="monoCell">HKG → SIN → MAA → AMS → MAA → SIN → CAN → SIN → HKG → ANC → DFW → ANC → HKG → SIN → CAN<small style="color:#4D6273">全部航段已完飞闭合</small></td></tr><tr><td><span class="tagF">SIA Cargo 自营</span></td><td><strong>9V-SFO</strong><small>B747-412F (鼻门自营)</small></td><td class="monoCell">16 / 16</td><td class="monoCell">80.40 h<small>含在途 80.40 h</small></td><td><strong>11.49 h/日</strong></td><td><strong>8 站</strong><small>AMS, ANC, BLR, BRU, DFW, HKG, LHR, PVG</small></td><td class="monoCell">HKG → SIN → HKG → SIN → HKG → ANC → DFW → BRU → BLR → SIN → PVG → SIN → HKG → SIN → BLR → AMS → LHR<small style="color:#4D6273">全部航段已完飞闭合</small></td></tr><tr><td><span class="tagF">SIA Cargo 自营</span></td><td><strong>9V-SFP</strong><small>B747-412F (鼻门自营)</small></td><td class="monoCell">15 / 16 (含未落地)</td><td class="monoCell">105.87 h<small>含在途 114.08 h</small></td><td><strong>16.30 h/日 (完飞 15.12)</strong></td><td><strong>8 站</strong><small>AKL, AMS, ANC, BRU, DFW, HKG, LAX, MAA</small></td><td class="monoCell">AKL → SIN → HKG → ANC → LAX → AMS → SIN → HKG → ANC → LAX → BRU → MAA → SIN → HKG → ANC → DFW → BRU<small style="color:#4D6273">2026-12-10 SQ7951 DFW→BRU 跨日在途 (预估 8.21h)</small></td></tr><tr><td><span class="tagF">SIA Cargo 自营</span></td><td><strong>9V-SFQ</strong><small>B747-412F (鼻门自营)</small></td><td class="monoCell">16 / 16</td><td class="monoCell">106.77 h<small>含在途 106.77 h</small></td><td><strong>15.25 h/日</strong></td><td><strong>8 站</strong><small>AMS, ANC, BLR, BRU, DFW, HKG, LAX, LHR</small></td><td class="monoCell">BLR → SIN → BLR → AMS → LHR → BLR → SIN → HKG → ANC → LAX → BRU → SIN → HKG → ANC → DFW → ANC → HKG<small style="color:#4D6273">全部航段已完飞闭合</small></td></tr><tr><td><span class="tagWarn">隔离 DHL CMI</span></td><td><strong>9V-DHA</strong><small>B777F (隔离 DHL CMI)</small></td><td class="monoCell">13 / 14 (含未落地)</td><td class="monoCell">99.54 h<small>含在途 109.37 h</small></td><td><strong>15.62 h/日 (完飞 14.22)</strong></td><td><strong>8 站</strong><small>BKK, CVG, HNL, ICN, LAX, NGO, SYD, TPE</small></td><td class="monoCell">CVG → HNL → SYD → SIN → TPE → NGO → CVG → LAX → SYD → SIN → BKK → ICN → CVG → HNL → SYD<small style="color:#4D6273">2026-12-10 SQ7441 HNL→SYD 跨日在途 (预估 9.83h)</small></td></tr><tr><td><span class="tagWarn">隔离 DHL CMI</span></td><td><strong>9V-DHB</strong><small>B777F (隔离 DHL CMI)</small></td><td class="monoCell">14 / 14</td><td class="monoCell">109.65 h<small>含在途 109.65 h</small></td><td><strong>15.66 h/日</strong></td><td><strong>7 站</strong><small>BKK, CVG, HNL, ICN, LAX, NGO, SYD</small></td><td class="monoCell">NGO → LAX → HNL → SIN → BKK → NGO → LAX → SYD → SIN → BKK → ICN → CVG → HNL → SYD → SIN<small style="color:#4D6273">全部航段已完飞闭合</small></td></tr><tr><td><span class="tagWarn">隔离 DHL CMI</span></td><td><strong>9V-DHC</strong><small>B777F (隔离 DHL CMI)</small></td><td class="monoCell">11 / 11</td><td class="monoCell">85.99 h<small>含在途 85.99 h</small></td><td><strong>12.28 h/日</strong></td><td><strong>7 站</strong><small>BKK, CVG, HNL, ICN, LAX, NGO, SYD</small></td><td class="monoCell">SYD → SIN → BKK → ICN → CVG → NGO → SIN → NGO → LAX → HNL → SIN → NGO<small style="color:#4D6273">全部航段已完飞闭合</small></td></tr><tr><td><span class="tagWarn">隔离 DHL CMI</span></td><td><strong>9V-DHD</strong><small>B777F (隔离 DHL CMI)</small></td><td class="monoCell">11 / 12 (含未落地)</td><td class="monoCell">89.98 h<small>含在途 102.32 h</small></td><td><strong>14.62 h/日 (完飞 12.85)</strong></td><td><strong>4 站</strong><small>CVG, HNL, LAX, NGO</small></td><td class="monoCell">SIN → NGO → CVG → NGO → SIN → NGO → LAX → HNL → SIN → NGO → LAX → HNL → SIN<small style="color:#4D6273">2026-12-10 SQ7415 HNL→SIN 跨日在途 (预估 12.34h)</small></td></tr><tr><td><span class="tagWarn">隔离 DHL CMI</span></td><td><strong>9V-DHE</strong><small>B777F (隔离 DHL CMI)</small></td><td class="monoCell">13 / 14 (含未落地)</td><td class="monoCell">96.36 h<small>含在途 108.53 h</small></td><td><strong>15.50 h/日 (完飞 13.77)</strong></td><td><strong>6 站</strong><small>BKK, CVG, HNL, ICN, LAX, SYD</small></td><td class="monoCell">SIN → BKK → ICN → CVG → LAX → SYD → SIN → ICN → CVG → HNL → SYD → SIN → BKK → ICN → CVG<small style="color:#4D6273">2026-12-10 SQ7436 ICN→CVG 跨日在途 (预估 12.17h)</small></td></tr></tbody></table></div></details>
 <div class="actions"><article class="action"><strong>W51 华东/华南鼻门锁舱</strong><p>PVG 6/W（缺 D2）与 CAN 3/W（D2/3/5）凌晨起飞早抵 SIN，圣诞前大板重货与超长工程件优先抢主舱。</p></article><article class="action"><strong>赴美避 ULR 切主舱/B77W</strong><p>规避 SIN 直飞美线 A359 ULR 油载拉货风险，优先切 HKG→ANC→DFW/LAX 8/W 主舱或 FRA/NRT 第五航权 B77W。</p></article><article class="action"><strong>窄体三站大件转港分流</strong><p>SZX / CKG / XMN 全程及 CAN 凌晨 SQ853 均为 B737M8 散舱，整板分别分流至 HKG / CAN 午班或 TFU B78X。</p></article><article class="action"><strong>澳新双场与欧洲新点抢位</strong><p>善用 W26 新开 WSI 7/W（SYD+WSI 双场 35/W）与 BCN→MAD 5/W 纯宽体，以及冬季加班 CTS 7/W 释放的腹舱。</p></article><article class="action"><strong>OAG 13 段虚挂二次复核</strong><p>涉及 NRT 货机 SQ7601、HKG→MAA D1/D5、BLR→AMS D3、AKL→SYD→SIN D7 务必先经 KrisCargo 核实派机。</p></article><article class="action"><strong>W52 圣诞跨年减班与隔离预警</strong><p>12/24–01/03 严防欧澳货机临时并班及 BLR/MAA 备降连锁延误；严禁将 5 架 DHL CMI B777F 误按 618 自营对外报价。</p></article></div></section>
@@ -844,6 +1005,8 @@ $('#fleetQ').addEventListener('input',()=>{
   <div class="frz-site-footer-inner">
     <span>免责声明：基于公开时刻表与航班实飞轨迹整理，仅供国际空运航线研究参考；示意数字以航司确认为准，具体舱位、执飞机型及截单时刻以航司当日确认为准。 © 2026 冯瑞智</span>
     <div class="frz-site-footer-links">
+      <a href="../notices.html">日常市场公告</a>
+      <a href="../inquiry.html?carrier=SQ+%28618%29&from=carrier">在线询价</a>
       <a href="../routes.html">全球航线库总台</a>
       <a href="../uld.html">ULD 舱门速查</a>
       <a href="../calculator.html">分泡测算工具</a>
@@ -851,5 +1014,70 @@ $('#fleetQ').addEventListener('input',()=>{
     </div>
   </div>
 </footer>
+<script id="frz-site-chrome-js">
+(function(){
+  function bindHorizontalCenterAndFade(scroller, activeSel) {
+    if (!scroller) return;
+    function updateEndState() {
+      var atEnd = scroller.scrollWidth - scroller.clientWidth - scroller.scrollLeft <= 6;
+      scroller.classList.toggle('is-at-end', atEnd);
+    }
+    var active = scroller.querySelector(activeSel);
+    if (active && scroller.scrollWidth > scroller.clientWidth) {
+      var target = active.offsetLeft - (scroller.clientWidth - active.offsetWidth) / 2;
+      scroller.scrollLeft = Math.max(0, target);
+    }
+    updateEndState();
+    scroller.addEventListener('scroll', updateEndState, { passive: true });
+    window.addEventListener('resize', updateEndState);
+  }
+  function initChromeEnhancements() {
+    bindHorizontalCenterAndFade(document.querySelector('.frz-site-nav'), '[aria-current="page"]');
+    bindHorizontalCenterAndFade(document.querySelector('.frz-carrier-pills'), '.frz-carrier-pill.is-active');
+    /* 专馆地图双指 Pointer 捏合缩放 + 1.0x 单指纵向滚屏释放 */
+    document.querySelectorAll('.mapscroll').forEach(function(wrap) {
+      var svg = wrap.querySelector('svg');
+      if (!svg) return;
+      var pts = new Map();
+      var pinch0 = null;
+      var scale = 1;
+      svg.style.touchAction = 'pan-y';
+      svg.addEventListener('pointerdown', function(e) {
+        if (e.pointerType !== 'touch') return;
+        pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pts.size === 2) {
+          var arr = Array.from(pts.values());
+          pinch0 = { d: Math.hypot(arr[1].x - arr[0].x, arr[1].y - arr[0].y) || 1, s: scale };
+          svg.style.touchAction = 'none';
+        }
+      });
+      svg.addEventListener('pointermove', function(e) {
+        if (!pts.has(e.pointerId)) return;
+        pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pts.size === 2 && pinch0) {
+          var arr = Array.from(pts.values());
+          var d = Math.hypot(arr[1].x - arr[0].x, arr[1].y - arr[0].y) || 1;
+          scale = Math.max(1, Math.min(3.5, pinch0.s * (d / pinch0.d)));
+          svg.style.width = (scale * 100).toFixed(1) + '%';
+          wrap.style.overflow = scale > 1.02 ? 'auto' : '';
+          svg.style.touchAction = scale > 1.02 ? 'pan-x pan-y' : 'pan-y';
+        }
+      });
+      function clearPt(e) {
+        pts.delete(e.pointerId);
+        if (pts.size < 2) pinch0 = null;
+        if (scale <= 1.02) svg.style.touchAction = 'pan-y';
+      }
+      svg.addEventListener('pointerup', clearPt);
+      svg.addEventListener('pointercancel', clearPt);
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initChromeEnhancements);
+  } else {
+    initChromeEnhancements();
+  }
+})();
+</script>
 
 </body></html>

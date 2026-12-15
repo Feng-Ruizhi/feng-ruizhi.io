@@ -1,12 +1,34 @@
 (function (root) {
   'use strict';
 
+  // Strictly monotonic by bubble charge ratio (20% -> 30% -> 33.33% -> 40% -> 50% -> 100% baseline)
   const methods = [
     ['分8成', 0.2],
     ['分7成', 0.3],
-    ['分6成', 0.4],
     ['分2/3 VOL', 1 / 3],
-    ['分1/2 VOL', 0.5]
+    ['分6成', 0.4],
+    ['分1/2 VOL', 0.5],
+    ['不分泡基准', 1]
+  ];
+
+  const ADDON_BASIS_LABELS = {
+    volume: '按 100% 体积重',
+    shared: '同分泡计费重',
+    gross: '按实重'
+  };
+
+  const VOL_STANDARD_LABELS = {
+    '167': 'CBM × 167（市场庄家口径）',
+    '6000': 'L×W×H÷6000（IATA 主单 166.67 + 0.5kg 进位）'
+  };
+
+  const TIER_BRACKETS = [
+    { key: 'n', label: 'N (<45kg)', minKg: 0 },
+    { key: '45', label: '+45kg', minKg: 45 },
+    { key: '100', label: '+100kg', minKg: 100 },
+    { key: '300', label: '+300kg', minKg: 300 },
+    { key: '500', label: '+500kg', minKg: 500 },
+    { key: '1000', label: '+1000kg', minKg: 1000 }
   ];
 
   const presets = {
@@ -15,50 +37,442 @@
     heavy: { gross: '1200', cbm: '4', rate: '25', addon: '0' }
   };
 
-  function calculate(gross, cbm, rate, addon) {
+  function normalizeAddonBasis(addonBasis) {
+    return Object.prototype.hasOwnProperty.call(ADDON_BASIS_LABELS, addonBasis) ? addonBasis : 'volume';
+  }
+
+  function normalizeVolStandard(std) {
+    return String(std) === '6000' ? '6000' : '167';
+  }
+
+  function roundHalfKg(w) {
+    return Math.ceil((w - 1e-9) * 2) / 2;
+  }
+
+  function calculate(gross, cbm, rate, addon, addonBasisOrOpts) {
     if (![gross, cbm, rate, addon].every(Number.isFinite) || gross <= 0 || cbm <= 0 || rate <= 0 || addon < 0) {
       throw new Error('请填写大于 0 的实重、体积与单价，附加单价须为 0 或正数。');
     }
-    const volume = cbm * 167;
+    let basisKey = 'volume';
+    let volStandard = '167';
+    if (typeof addonBasisOrOpts === 'string') {
+      basisKey = normalizeAddonBasis(addonBasisOrOpts);
+    } else if (addonBasisOrOpts && typeof addonBasisOrOpts === 'object') {
+      basisKey = normalizeAddonBasis(addonBasisOrOpts.addonBasis);
+      volStandard = normalizeVolStandard(addonBasisOrOpts.volStandard);
+    }
+
+    const divisorPerCbm = volStandard === '6000' ? (1000 / 6) : 167;
+    const rawVolume = cbm * divisorPerCbm;
+    const volume = volStandard === '6000' ? roundHalfKg(rawVolume) : rawVolume;
     const bubble = volume > gross;
+    const fullWeight = bubble ? volume : (volStandard === '6000' ? roundHalfKg(gross) : gross);
+    const baselineAddonWeight = basisKey === 'gross' ? gross : fullWeight;
+    const baselineCost = rate * fullWeight + addon * baselineAddonWeight;
+
     const rows = methods.map(([name, ratio]) => {
-      const weight = bubble ? gross + (volume - gross) * ratio : gross;
-      const converted = bubble ? (rate * weight) / volume : rate;
-      return { name, ratio, weight, converted, total: converted + addon };
+      const isBaseline = ratio === 1;
+      const rawShared = bubble ? gross + (volume - gross) * ratio : gross;
+      const weight = volStandard === '6000' ? roundHalfKg(rawShared) : rawShared;
+      const addonWeight = basisKey === 'shared'
+        ? weight
+        : (basisKey === 'gross' ? gross : fullWeight);
+      const baseCost = rate * weight;
+      const addonCost = addon * addonWeight;
+      const totalCost = baseCost + addonCost;
+      const savedCost = Math.max(0, baselineCost - totalCost);
+      const converted = bubble ? baseCost / volume : rate;
+      const total = totalCost / fullWeight;
+      return {
+        name,
+        ratio,
+        isBaseline,
+        weight,
+        addonWeight,
+        converted,
+        total,
+        baseCost,
+        addonCost,
+        totalCost,
+        savedCost
+      };
     });
-    if (!Number.isFinite(volume) || rows.some(r => ![r.weight, r.converted, r.total].every(Number.isFinite))) {
+
+    const densityKgPerCbm = gross / cbm;
+    const maxFlatCbm = gross / divisorPerCbm;
+    const freeBubbleCbm = Math.max(0, maxFlatCbm - cbm);
+    const freeBubbleWeightKg = Math.max(0, gross - volume);
+
+    if (
+      !Number.isFinite(volume) ||
+      !Number.isFinite(baselineCost) ||
+      rows.some(r => ![r.weight, r.converted, r.total, r.totalCost, r.savedCost].every(Number.isFinite))
+    ) {
       throw new Error('输入数值超出计算范围，请核对后重试。');
     }
-    return { gross, cbm, rate, addon, volume, bubble, rows };
+
+    return {
+      gross,
+      cbm,
+      rate,
+      addon,
+      volStandard,
+      volStandardLabel: VOL_STANDARD_LABELS[volStandard],
+      divisorPerCbm,
+      addonBasis: basisKey,
+      addonBasisLabel: ADDON_BASIS_LABELS[basisKey],
+      volume,
+      fullWeight,
+      baselineCost,
+      bubble,
+      heavyMetrics: {
+        densityKgPerCbm,
+        maxFlatCbm,
+        freeBubbleCbm,
+        freeBubbleWeightKg
+      },
+      rows
+    };
   }
 
-  function parseInputs(values) {
-    if (values.some(v => String(v).trim() === '')) {
-      throw new Error('请填齐四项参数，无附加单价时填 0。');
+  function parseInputs(values, addonBasisOrOpts) {
+    const normalized = values.map((v, idx) => {
+      const s = String(v ?? '').trim();
+      if (idx === 3 && s === '') return 0;
+      if (s === '') throw new Error('请填齐实重、体积与参与分泡单价。');
+      return Number(s);
+    });
+    return calculate(normalized[0], normalized[1], normalized[2], normalized[3], addonBasisOrOpts);
+  }
+
+  // Parse multi-line WeChat / Excel packing list strings like "60*40*50 25ctns", "800x600x750mm*10件"
+  function parsePackingListText(rawText, defaultUnit) {
+    const defUnit = defaultUnit === 'mm' || defaultUnit === 'inch' ? defaultUnit : 'cm';
+    const lines = String(rawText || '').split(/[\r\n;；]+/).map(s => s.trim()).filter(Boolean);
+    const parsedRows = [];
+
+    lines.forEach(line => {
+      // Match L * W * H [optional unit] [optional * or space Pcs]
+      const m = line.match(/(\d+(?:\.\d+)?)\s*[*xX×]\s*(\d+(?:\.\d+)?)\s*[*xX×]\s*(\d+(?:\.\d+)?)\s*(mm|毫米|cm|厘米|inch|in|英寸|"|m|米)?(?:\s*(?:[*xX×/／,，]|\s)\s*(\d+)\s*(?:件|箱|托|卡板|ctns?|ctn|pcs?|pallets?|plts?|boxes?)?)?/i);
+      if (!m) return;
+      const rawL = Number(m[1]);
+      const rawW = Number(m[2]);
+      const rawH = Number(m[3]);
+      if (![rawL, rawW, rawH].every(n => Number.isFinite(n) && n > 0)) return;
+
+      const uTok = (m[4] || '').toLowerCase();
+      let unitFactorToCm = defUnit === 'mm' ? 0.1 : (defUnit === 'inch' ? 2.54 : 1);
+      if (uTok === 'mm' || uTok === '毫米') unitFactorToCm = 0.1;
+      else if (uTok === 'cm' || uTok === '厘米') unitFactorToCm = 1;
+      else if (uTok === 'm' || uTok === '米') unitFactorToCm = 100;
+      else if (uTok === 'inch' || uTok === 'in' || uTok === '英寸' || uTok === '"') unitFactorToCm = 2.54;
+
+      let pcs = m[5] ? Math.max(1, Math.round(Number(m[5]))) : 1;
+      if (!m[5]) {
+        const tailPcs = line.slice(m.index + m[0].length).match(/(\d+)\s*(?:件|箱|托|卡板|ctns?|pcs?|pallets?|plts?|boxes?)/i);
+        if (tailPcs) pcs = Math.max(1, Math.round(Number(tailPcs[1])));
+      }
+
+      parsedRows.push({
+        L: +(rawL * unitFactorToCm).toFixed(1),
+        W: +(rawW * unitFactorToCm).toFixed(1),
+        H: +(rawH * unitFactorToCm).toFixed(1),
+        pcs
+      });
+    });
+
+    return parsedRows;
+  }
+
+  // Evaluate IATA Weight Break-point optimization (M / N / +45 / +100 / +300 / +500 / +1000kg)
+  function evaluateTierBreakpoint(cw, tierRates) {
+    if (!Number.isFinite(cw) || cw <= 0) return null;
+    const minCharge = Number.isFinite(tierRates.m) && tierRates.m > 0 ? tierRates.m : 0;
+    const activeTiers = TIER_BRACKETS
+      .filter(t => Number.isFinite(tierRates[t.key]) && tierRates[t.key] > 0)
+      .map(t => ({ ...t, rate: tierRates[t.key] }));
+
+    if (!activeTiers.length) return null;
+
+    // Natural tier: highest minKg <= cw, or fallback to lowest available tier
+    let naturalTier = activeTiers[0];
+    for (const t of activeTiers) {
+      if (cw >= t.minKg) naturalTier = t;
     }
-    return calculate(...values.map(Number));
+
+    const naturalRawCost = cw * naturalTier.rate;
+    const naturalCost = Math.max(minCharge, naturalRawCost);
+    const minTriggered = minCharge > 0 && naturalRawCost < minCharge;
+
+    let bestOption = {
+      type: 'natural',
+      tier: naturalTier,
+      billedCw: cw,
+      rate: naturalTier.rate,
+      cost: naturalCost,
+      minTriggered
+    };
+
+    const higherCandidates = [];
+    for (const nextT of activeTiers) {
+      if (nextT.minKg > cw) {
+        const breakPointKg = nextT.rate < naturalTier.rate
+          ? (nextT.minKg * nextT.rate) / naturalTier.rate
+          : nextT.minKg;
+        const bumpCost = Math.max(minCharge, nextT.minKg * nextT.rate);
+        higherCandidates.push({
+          tier: nextT,
+          billedCw: nextT.minKg,
+          rate: nextT.rate,
+          cost: bumpCost,
+          breakPointKg
+        });
+        if (bumpCost + 1e-6 < bestOption.cost) {
+          bestOption = {
+            type: 'bump',
+            tier: nextT,
+            billedCw: nextT.minKg,
+            rate: nextT.rate,
+            cost: bumpCost,
+            breakPointKg,
+            saved: naturalCost - bumpCost
+          };
+        }
+      }
+    }
+
+    return {
+      inputCw: cw,
+      minCharge,
+      naturalTier,
+      naturalCost,
+      minTriggered,
+      bestOption,
+      nextCandidate: higherCandidates[0] || null,
+      higherCandidates
+    };
+  }
+
+  // Evaluate Dual-Channel A vs B Total Cost PK
+  function evaluateChannelPk(gross, cbm, volStandard, chA, chB) {
+    if (!Number.isFinite(gross) || gross <= 0 || !Number.isFinite(cbm) || cbm <= 0) return null;
+    if (!Number.isFinite(chA.rate) || chA.rate <= 0 || !Number.isFinite(chB.rate) || chB.rate <= 0) return null;
+    const std = normalizeVolStandard(volStandard);
+    const div = std === '6000' ? (1000 / 6) : 167;
+    const rawVol = cbm * div;
+    const volWt = std === '6000' ? roundHalfKg(rawVol) : rawVol;
+    const isBubble = volWt > gross;
+    const fullWt = isBubble ? volWt : (std === '6000' ? roundHalfKg(gross) : gross);
+
+    function calcOne(ch) {
+      const ratio = Number.isFinite(ch.ratio) ? ch.ratio : 1;
+      const rawCw = isBubble ? gross + (volWt - gross) * ratio : gross;
+      const cw = std === '6000' ? roundHalfKg(rawCw) : rawCw;
+      const addon = Number.isFinite(ch.addon) && ch.addon >= 0 ? ch.addon : 0;
+      const flat = Number.isFinite(ch.flat) && ch.flat >= 0 ? ch.flat : 0;
+      const totalCost = cw * ch.rate + fullWt * addon + flat;
+      const eqAllInPerFullKg = totalCost / fullWt;
+      return { cw, ratio, rate: ch.rate, addon, flat, totalCost, eqAllInPerFullKg };
+    }
+
+    const resA = calcOne(chA);
+    const resB = calcOne(chB);
+    const diff = Math.abs(resA.totalCost - resB.totalCost);
+    const winner = diff < 0.01 ? 'tie' : (resA.totalCost < resB.totalCost ? 'A' : 'B');
+    return { gross, cbm, volWt, fullWt, isBubble, resA, resB, diff, winner };
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { calculate, parseInputs };
+    module.exports = {
+      calculate,
+      parseInputs,
+      parsePackingListText,
+      evaluateTierBreakpoint,
+      evaluateChannelPk,
+      methods,
+      ADDON_BASIS_LABELS
+    };
     return;
   }
 
   const $ = id => document.getElementById(id);
   const fmt = n => n.toFixed(2);
+  const fmtMoney = n => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const form = $('calculator');
   if (!form) return;
 
   let currentResult = null;
   let copyToken = 0;
+  // Canonical packing rows in CM: [{ L, W, H, pcs }]
+  let packRowsCm = [];
+  let latestTierCopyText = '';
+  let latestAbCopyText = '';
 
+  function getSelectedRadio(name, fallback) {
+    const checked = document.querySelector(`input[name="${name}"]:checked`);
+    return checked ? checked.value : fallback;
+  }
+
+  function getSelectedAddonBasis() {
+    return normalizeAddonBasis(getSelectedRadio('addon-basis', 'volume'));
+  }
+
+  function getSelectedVolStandard() {
+    return normalizeVolStandard(getSelectedRadio('vol-standard', '167'));
+  }
+
+  function getSelectedPackUnit() {
+    const u = getSelectedRadio('pack-unit', 'cm');
+    return u === 'mm' || u === 'inch' ? u : 'cm';
+  }
+
+  async function copyTextToClipboard(text, onDone) {
+    try {
+      await navigator.clipboard.writeText(text);
+      if (onDone) onDone(true);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch {}
+      document.body.removeChild(ta);
+      if (onDone) onDone(false);
+    }
+  }
+
+  function flashBtnText(btn, msg) {
+    if (!btn) return;
+    const prev = btn.dataset.origText || btn.textContent;
+    btn.dataset.origText = prev;
+    btn.textContent = msg;
+    setTimeout(() => { btn.textContent = prev; }, 1800);
+  }
+
+  /* ===================== PACKING LIST MULTI-ROW PANEL ===================== */
+  function getPackingStats() {
+    let totalPcs = 0;
+    let totalCbm = 0;
+    const valid = packRowsCm.filter(r => r.L > 0 && r.W > 0 && r.H > 0 && r.pcs > 0);
+    valid.forEach(r => {
+      totalPcs += r.pcs;
+      totalCbm += ((r.L * r.W * r.H) / 1e6) * r.pcs;
+    });
+    const dimsStr = valid
+      .map(r => `${Math.round(r.L)}x${Math.round(r.W)}x${Math.round(r.H)}cm*${r.pcs}pcs`)
+      .join('; ');
+    return { valid, totalPcs, totalCbm, dimsStr };
+  }
+
+  function renderPackRows() {
+    const listEl = $('pack-rows-list');
+    if (!listEl) return;
+    const unit = getSelectedPackUnit();
+    const factorFromCm = unit === 'mm' ? 10 : (unit === 'inch' ? (1 / 2.54) : 1);
+    const toCm = unit === 'mm' ? 0.1 : (unit === 'inch' ? 2.54 : 1);
+
+    listEl.replaceChildren();
+    packRowsCm.forEach((row, idx) => {
+      const div = document.createElement('div');
+      div.className = 'pack-row';
+      div.innerHTML = `
+        <span class="pack-row-idx">#${idx + 1}</span>
+        <input type="number" min="0" step="any" data-pfield="L" placeholder="长 (${unit})" value="${row.L ? +(row.L * factorFromCm).toFixed(1) : ''}">
+        <input type="number" min="0" step="any" data-pfield="W" placeholder="宽 (${unit})" value="${row.W ? +(row.W * factorFromCm).toFixed(1) : ''}">
+        <input type="number" min="0" step="any" data-pfield="H" placeholder="高 (${unit})" value="${row.H ? +(row.H * factorFromCm).toFixed(1) : ''}">
+        <input type="number" min="1" step="1" data-pfield="pcs" placeholder="件数" value="${row.pcs || 1}">
+        <button type="button" class="mini-btn" data-pdel="${idx}">删除</button>
+      `;
+      div.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const f = inp.dataset.pfield;
+          const v = Math.max(0, Number(inp.value) || 0);
+          if (f === 'pcs') packRowsCm[idx].pcs = Math.max(1, Math.round(v || 1));
+          else packRowsCm[idx][f] = +(v * toCm).toFixed(2);
+          syncPackingSummary(true);
+        });
+      });
+      div.querySelector('[data-pdel]').addEventListener('click', () => {
+        packRowsCm.splice(idx, 1);
+        renderPackRows();
+        syncPackingSummary(true);
+      });
+      listEl.append(div);
+    });
+    syncPackingSummary(false);
+  }
+
+  function syncPackingSummary(autoWriteCbm) {
+    const { valid, totalPcs, totalCbm } = getPackingStats();
+    const readout = $('pack-total-readout');
+    const pill = $('pack-summary-pill');
+    if (!valid.length) {
+      if (readout) readout.textContent = '尚未录入有效分箱尺寸（可在上方粘贴箱单或点击「+ 添加箱规行」）。';
+      if (pill) pill.textContent = $('packing-panel')?.open ? '收起面板 ↑' : '点击展开 ↓';
+      updateCrossPageLinks();
+      return;
+    }
+    const cbmRounded = +totalCbm.toFixed(3);
+    if (readout) {
+      readout.textContent = `已汇总 ${valid.length} 组箱规 · 共 ${totalPcs} 件 · 合计 ${cbmRounded} CBM`;
+    }
+    if (pill) {
+      pill.textContent = `已汇总 ${totalPcs} 件 / ${cbmRounded} CBM`;
+    }
+    if (autoWriteCbm && cbmRounded > 0) {
+      $('cbm').value = String(cbmRounded);
+      tryLiveCalculate();
+    }
+    updateCrossPageLinks();
+  }
+
+  /* ===================== CROSS-PAGE CONVERSION LINKS ===================== */
+  function updateCrossPageLinks() {
+    const grossVal = String($('gross')?.value || '').trim();
+    const cbmVal = String($('cbm')?.value || '').trim();
+    const { valid, totalPcs, dimsStr } = getPackingStats();
+
+    const inqParams = new URLSearchParams();
+    if (Number(grossVal) > 0) inqParams.set('gross', String(+Number(grossVal).toFixed(2)));
+    if (Number(cbmVal) > 0) inqParams.set('cbm', String(+Number(cbmVal).toFixed(3)));
+    if (totalPcs > 0) inqParams.set('pcs', String(totalPcs));
+    if (dimsStr) inqParams.set('dims', dimsStr);
+    inqParams.set('from', 'calculator');
+
+    const inqLink = $('calc-to-inquiry');
+    if (inqLink) inqLink.href = `inquiry.html?${inqParams.toString()}`;
+
+    const uldLink = $('calc-to-uld');
+    if (uldLink) {
+      const uldHash = new URLSearchParams();
+      uldHash.set('wb', '1');
+      if (valid.length) {
+        const totalGross = Number(grossVal) > 0 ? Number(grossVal) : 0;
+        const perPieceKg = totalGross > 0 && totalPcs > 0 ? Math.max(1, Math.round(totalGross / totalPcs)) : 500;
+        const rowsParam = valid
+          .map(r => `${Math.round(r.L)}x${Math.round(r.W)}x${Math.round(r.H)}x${perPieceKg}x${r.pcs}x1`)
+          .join(';');
+        uldHash.set('rows', rowsParam);
+      } else if (Number(cbmVal) > 0 || Number(grossVal) > 0) {
+        const g = Number(grossVal) > 0 ? Math.round(Number(grossVal)) : 500;
+        const c = Number(cbmVal) > 0 ? Number(cbmVal) : 1.68;
+        const edgeCm = Math.max(40, Math.min(300, Math.round(Math.cbrt(c * 1e6))));
+        uldHash.set('rows', `${edgeCm}x${edgeCm}x${edgeCm}x${g}x1x1`);
+      }
+      uldLink.href = `uld.html#${uldHash.toString()}`;
+    }
+  }
+
+  /* ===================== MAIN BUBBLE SHARING RENDERER ===================== */
   function renderEmptyRow(message) {
     const tbody = $('calc-results');
     tbody.replaceChildren();
     const tr = document.createElement('tr');
     tr.className = 'empty-row';
     const td = document.createElement('td');
-    td.colSpan = 4;
+    td.colSpan = 7;
     td.textContent = message;
     tr.append(td);
     tbody.append(tr);
@@ -67,26 +481,52 @@
   function resetResults(statusText, isError) {
     currentResult = null;
     copyToken++;
-    renderEmptyRow('填写上方实重、体积与单价后，点击「计算五种方案」生成对比结果。');
+    renderEmptyRow('填写上方实重、体积与单价（或点选右上角试算示例），实时生成分泡方案与 100% 不分泡基准总运费对比。');
     $('calc-output').value = '';
     $('calc-copy').disabled = true;
+    const heavyPanel = $('heavy-cargo-panel');
+    if (heavyPanel) heavyPanel.hidden = true;
     const status = $('calc-status');
     status.textContent = statusText;
     status.className = isError ? 'status-line is-error' : 'status-line is-muted';
     const meter = $('weight-meter');
     if (meter) meter.hidden = true;
+    updateTierSection();
+    updateAbSection();
+    updateCrossPageLinks();
+  }
+
+  function buildSingleRowCustomerQuote(result, row) {
+    const { totalPcs, dimsStr } = getPackingStats();
+    const basis = result.bubble ? '全泡计费重' : '实重';
+    const pcsPart = totalPcs > 0 ? `${totalPcs} 件｜` : '';
+    const dimsPart = dimsStr ? `（箱规：${dimsStr}）` : '';
+    const lines = [
+      '【国际空运运费测算单】',
+      `货物参数：${pcsPart}实重 ${fmt(result.gross)} kg｜体积 ${result.cbm} CBM${dimsPart}`,
+      `体积重：${fmt(result.volume)} kg（${result.volStandardLabel}）`,
+      result.bubble
+        ? `计费方案：${row.name}（计费重 ${fmt(row.weight)} kg）`
+        : `计费方案：重货按实重计费（计费重 ${fmt(result.fullWeight)} kg）`,
+      `单价明细：空运单价 ${fmt(result.rate)}/kg${result.bubble && !row.isBaseline ? `（折合全泡等效 ${fmt(row.converted)}/kg）` : ''}${result.addon > 0 ? ` + 附加费 ${fmt(result.addon)}/kg（${result.addonBasisLabel}）` : ''}`,
+      `预计总运费：${fmtMoney(row.totalCost)}${result.bubble && !row.isBaseline && row.savedCost > 0.004 ? `（较 100% 不分泡省 ${fmtMoney(row.savedCost)}，折合${basis}全包 ${fmt(row.total)}/kg）` : ''}`,
+      '注：未含最低收费及报关/提单等单票固定杂费，实际舱位与结算口径以正式订舱确认为准。'
+    ];
+    return lines.join('\n');
   }
 
   function renderCalculation(result) {
     currentResult = result;
-    const basis = result.bubble ? '体积重' : '实重';
+    const basis = result.bubble ? '全泡体积重' : '实重';
     const diff = result.volume - result.gross;
+    const addonNote = result.addon > 0 ? ` · 附加费${result.addonBasisLabel}` : '';
+    const stdShort = result.volStandard === '6000' ? '÷6000 主单口径' : '1:167 市场口径';
 
     const status = $('calc-status');
     status.className = 'status-line';
     status.textContent = result.bubble
-      ? `体积重 ${fmt(result.volume)} kg · 泡货（泡重差 ${fmt(diff)} kg，按五档比例折算）`
-      : `体积重 ${fmt(result.volume)} kg · 重货（实重 ≥ 体积重，统一按实重 ${fmt(result.gross)} kg 计费）`;
+      ? `体积重 ${fmt(result.volume)} kg（${stdShort}）· 泡货（泡重差 +${fmt(diff)} kg，按收泡 20%→100% 单调对比${addonNote}）`
+      : `体积重 ${fmt(result.volume)} kg（${stdShort}）· 高比重重货（实重 ≥ 体积重，按实重 ${fmt(result.fullWeight)} kg 直计，已自动展开下方配泡空间${addonNote}）`;
 
     const meter = $('weight-meter');
     if (meter) {
@@ -98,19 +538,25 @@
       $('meter-bubble').style.width = bubblePct.toFixed(2) + '%';
       $('legend-gross').textContent = `实重 ${fmt(result.gross)} kg`;
       $('legend-volume').textContent = result.bubble
-        ? `泡重差 +${fmt(diff)} kg（体积重 ${fmt(result.volume)} kg）`
-        : `体积重 ${fmt(result.volume)} kg（无泡重差）`;
+        ? `泡重差 +${fmt(diff)} kg（100% 体积重 ${fmt(result.volume)} kg）`
+        : `体积重 ${fmt(result.volume)} kg（无泡重差 · 可吃泡余量 ${fmt(result.heavyMetrics.freeBubbleWeightKg)} kg）`;
     }
 
     const tbody = $('calc-results');
     tbody.replaceChildren();
-    result.rows.forEach(r => {
+
+    const heavyPanel = $('heavy-cargo-panel');
+    if (!result.bubble) {
+      // Heavy cargo: render 1 clean direct-gross billing row instead of 6 duplicate rows, plus rich heavy-cargo absorption panel!
+      const baseRow = result.rows[result.rows.length - 1];
       const tr = document.createElement('tr');
       const cells = [
-        { text: `${r.name}（收泡 ${(r.ratio * 100).toFixed(2)}%）`, cls: '' },
-        { text: `${fmt(r.weight)} kg`, cls: 'num' },
-        { text: fmt(r.converted), cls: 'num' },
-        { text: fmt(r.total), cls: 'num strong-val' }
+        { text: '重货按实重直计（实重 ≥ 体积重，免分泡）', cls: '' },
+        { text: `${fmt(baseRow.weight)} kg`, cls: 'num' },
+        { text: fmt(baseRow.converted), cls: 'num' },
+        { text: fmt(baseRow.total), cls: 'num strong-val' },
+        { text: fmtMoney(baseRow.totalCost), cls: 'num cost-val' },
+        { text: `可配泡 +${result.heavyMetrics.freeBubbleCbm.toFixed(2)} CBM`, cls: 'num save-val' }
       ];
       cells.forEach(c => {
         const td = document.createElement('td');
@@ -118,43 +564,287 @@
         td.textContent = c.text;
         tr.append(td);
       });
+      const actTd = document.createElement('td');
+      actTd.className = 'num';
+      const cpBtn = document.createElement('button');
+      cpBtn.type = 'button';
+      cpBtn.className = 'row-copy-btn';
+      cpBtn.textContent = '复制报价';
+      cpBtn.addEventListener('click', () => {
+        copyTextToClipboard(buildSingleRowCustomerQuote(result, baseRow), () => flashBtnText(cpBtn, '✓ 已复制'));
+      });
+      actTd.append(cpBtn);
+      tr.append(actTd);
       tbody.append(tr);
-    });
 
-    $('calc-output').value = [
-      '分泡测算（不替代渠道正式报价）',
-      `实重 ${fmt(result.gross)} kg｜体积 ${result.cbm} CBM｜体积重 ${fmt(result.volume)} kg（CBM × 167）`,
-      `参与分泡单价 ${fmt(result.rate)}/kg｜附加单价 ${fmt(result.addon)}/kg`,
-      ...result.rows.map(
-        r => `${r.name}（收泡 ${(r.ratio * 100).toFixed(2)}%）：计费重 ${fmt(r.weight)} kg，等效单价 ${fmt(r.converted)}/kg，含附加单价 ${fmt(r.total)}/kg（按${basis}）`
-      ),
-      '注：等效单价先折算再叠加附加单价（同一币种），未含最低收费及其他杂费，实际计费口径以承运渠道确认为准。'
-    ].join('\n');
+      if (heavyPanel) {
+        heavyPanel.hidden = false;
+        const hm = result.heavyMetrics;
+        const ratioInt = Math.round(hm.densityKgPerCbm);
+        const tierHint = ratioInt >= 500 ? '1:500 超高比重特价档' : (ratioInt >= 300 ? '1:300 重货优惠档' : '平重货区间');
+        $('heavy-density-val').textContent = `1 : ${ratioInt}（${hm.densityKgPerCbm.toFixed(1)} kg/CBM）`;
+        $('heavy-flat-cbm-val').textContent = `${hm.maxFlatCbm.toFixed(2)} CBM（当前仅 ${result.cbm} CBM）`;
+        $('heavy-free-cbm-val').textContent = hm.freeBubbleCbm > 0.005
+          ? `+${hm.freeBubbleCbm.toFixed(2)} CBM（约 ${fmt(hm.freeBubbleWeightKg)} kg 泡差）`
+          : '刚好 1:167 平货临界点';
+        $('heavy-panel-tip').textContent = hm.freeBubbleCbm > 0.005
+          ? `实操策略：① 向航司/庄家询 ${tierHint} 重货底价；② 若与轻泡货合票混拼，最多可免费吃进 ${hm.freeBubbleCbm.toFixed(2)} CBM 净泡空间而不增加主单 ${fmt(result.fullWeight)} kg 计费重。`
+          : `当前货物刚好处于平货平衡线（${tierHint}），按实重 ${fmt(result.fullWeight)} kg 计收。`;
+      }
+    } else {
+      if (heavyPanel) heavyPanel.hidden = true;
+      result.rows.forEach(r => {
+        const tr = document.createElement('tr');
+        if (r.isBaseline) tr.className = 'is-baseline-row';
+        const saveText = r.isBaseline
+          ? '基准对照'
+          : (r.savedCost > 0.004 ? `省 ${fmtMoney(r.savedCost)}` : '0.00');
+        const cells = [
+          { text: `${r.name}（收泡 ${(r.ratio * 100).toFixed(2)}%）`, cls: '' },
+          { text: `${fmt(r.weight)} kg`, cls: 'num' },
+          { text: fmt(r.converted), cls: 'num' },
+          { text: fmt(r.total), cls: 'num strong-val' },
+          { text: fmtMoney(r.totalCost), cls: 'num cost-val' },
+          { text: saveText, cls: 'num save-val' }
+        ];
+        cells.forEach(c => {
+          const td = document.createElement('td');
+          if (c.cls) td.className = c.cls;
+          td.textContent = c.text;
+          tr.append(td);
+        });
+        const actTd = document.createElement('td');
+        actTd.className = 'num';
+        const cpBtn = document.createElement('button');
+        cpBtn.type = 'button';
+        cpBtn.className = 'row-copy-btn';
+        cpBtn.textContent = '复制本档';
+        cpBtn.addEventListener('click', () => {
+          copyTextToClipboard(buildSingleRowCustomerQuote(result, r), () => flashBtnText(cpBtn, '✓ 已复制'));
+        });
+        actTd.append(cpBtn);
+        tr.append(actTd);
+        tbody.append(tr);
+      });
+    }
+
+    if (!result.bubble) {
+      const hm = result.heavyMetrics;
+      const baseRow = result.rows[result.rows.length - 1];
+      $('calc-output').value = [
+        '重货计费与配泡空间测算（不替代渠道正式报价）',
+        `实重 ${fmt(result.gross)} kg｜体积 ${result.cbm} CBM｜体积重 ${fmt(result.volume)} kg（${result.volStandardLabel}）`,
+        `实测比重 1:${Math.round(hm.densityKgPerCbm)}（${hm.densityKgPerCbm.toFixed(1)} kg/CBM）｜计费重 ${fmt(baseRow.weight)} kg（重货按实重）`,
+        `单价 ${fmt(result.rate)}/kg + 附加单价 ${fmt(result.addon)}/kg → 预计总运费 ${fmtMoney(baseRow.totalCost)}`,
+        `配泡空间：平货临界总体积 ${hm.maxFlatCbm.toFixed(2)} CBM，可免费混拼 +${hm.freeBubbleCbm.toFixed(2)} CBM 净泡空间（折合 ${fmt(hm.freeBubbleWeightKg)} kg 泡重余量）而不增加主单计费重。`
+      ].join('\n');
+    } else {
+      $('calc-output').value = [
+        '分泡测算（不替代渠道正式报价）',
+        `实重 ${fmt(result.gross)} kg｜体积 ${result.cbm} CBM｜体积重 ${fmt(result.volume)} kg（${result.volStandardLabel}）`,
+        `参与分泡单价 ${fmt(result.rate)}/kg｜附加单价 ${fmt(result.addon)}/kg（附加费基数：${result.addonBasisLabel}）`,
+        ...result.rows.map((r, idx) => {
+          const saveDesc = r.isBaseline
+            ? '基准对照'
+            : (r.savedCost > 0.004 ? `较不分泡省 ${fmtMoney(r.savedCost)}` : '无分泡差额');
+          return `${idx + 1}. ${r.name}（收泡 ${(r.ratio * 100).toFixed(2)}%）：计费重 ${fmt(r.weight)} kg｜等效单价 ${fmt(r.converted)}/kg｜含附加折算 ${fmt(r.total)}/kg（按${basis}）｜预计总运费 ${fmtMoney(r.totalCost)}（${saveDesc}）`;
+        }),
+        '注：预计总运费 = 参与分泡单价 × 分泡计费重 + 附加单价 × 所选附加费基数重（请勿用分泡计费重重复乘折算单价）；未含最低收费及其他单票固定杂费，实际计费口径以承运渠道确认为准。'
+      ].join('\n');
+    }
     $('calc-copy').disabled = false;
+
+    updateTierSection();
+    updateAbSection();
+    updateCrossPageLinks();
   }
 
-  function runSubmit() {
-    try {
-      if (!$('confirm').checked) {
-        throw new Error('请先勾选确认「输入单价可按分泡后的计费重收费」。');
+  function tryLiveCalculate(showValidationError) {
+    const gStr = String($('gross').value || '').trim();
+    const cStr = String($('cbm').value || '').trim();
+    const rStr = String($('rate').value || '').trim();
+    const aStr = String($('addon').value || '').trim();
+
+    if (!gStr || !cStr || !rStr) {
+      if (showValidationError) {
+        resetResults('请填齐大于 0 的实重、体积与参与分泡单价。', true);
+      } else {
+        resetResults('填写货物实重、体积与单价即可实时显示分泡总价、靠级与配泡结果。', false);
       }
-      const parsed = parseInputs(['gross', 'cbm', 'rate', 'addon'].map(id => $(id).value));
+      return;
+    }
+
+    try {
+      const parsed = parseInputs([gStr, cStr, rStr, aStr === '' ? '0' : aStr], {
+        addonBasis: getSelectedAddonBasis(),
+        volStandard: getSelectedVolStandard()
+      });
       renderCalculation(parsed);
     } catch (error) {
-      resetResults(error.message, true);
+      resetResults(error.message, Boolean(showValidationError));
     }
   }
 
+  /* ===================== TIER BREAK-POINT UI ===================== */
+  function getEffectiveTierCw() {
+    const src = $('tier-cw-source')?.value || '0.3333';
+    const customWrap = $('tier-custom-cw-wrap');
+    if (customWrap) customWrap.style.display = src === 'custom' ? 'inline-flex' : 'none';
+    if (src === 'custom') {
+      return Number($('tier-custom-cw')?.value || 0);
+    }
+    const g = Number($('gross')?.value || 0);
+    const c = Number($('cbm')?.value || 0);
+    if (!(g > 0 && c > 0)) return 0;
+    const std = getSelectedVolStandard();
+    const div = std === '6000' ? (1000 / 6) : 167;
+    const vol = std === '6000' ? roundHalfKg(c * div) : c * div;
+    if (vol <= g || src === 'full') return Math.max(g, vol);
+    const ratio = src === '0.3333' ? (1 / 3) : Number(src);
+    const rawCw = g + (vol - g) * ratio;
+    return std === '6000' ? roundHalfKg(rawCw) : rawCw;
+  }
+
+  function updateTierSection() {
+    const verdictEl = $('tier-verdict');
+    const copyBtn = $('btn-tier-copy');
+    if (!verdictEl) return;
+
+    const cw = getEffectiveTierCw();
+    const tierRates = {
+      m: Number($('tier-m')?.value || 0),
+      n: Number($('tier-n')?.value || 0),
+      '45': Number($('tier-45')?.value || 0),
+      '100': Number($('tier-100')?.value || 0),
+      '300': Number($('tier-300')?.value || 0),
+      '500': Number($('tier-500')?.value || 0),
+      '1000': Number($('tier-1000')?.value || 0)
+    };
+    const filledCount = TIER_BRACKETS.filter(t => tierRates[t.key] > 0).length;
+    if (!(cw > 0) || filledCount === 0) {
+      verdictEl.className = 'verdict-banner';
+      verdictEl.textContent = '填写上方货物重量体积（或切为手动指定计费重）并输入至少两档阶梯单价，即可自动算出靠级临界点与立省金额。';
+      if (copyBtn) copyBtn.disabled = true;
+      latestTierCopyText = '';
+      return;
+    }
+
+    const res = evaluateTierBreakpoint(cw, tierRates);
+    if (!res) return;
+
+    if (res.bestOption.type === 'bump') {
+      verdictEl.className = 'verdict-banner is-win';
+      verdictEl.innerHTML = `<strong>触发自动靠级优惠（立省 ${fmtMoney(res.bestOption.saved)}）：</strong>当前计费重 <strong>${fmt(res.inputCw)} kg</strong> 已越过 <strong>${res.bestOption.tier.label}</strong> 靠级临界点（<strong>${fmt(res.bestOption.breakPointKg)} kg</strong>）——按本档 ${res.naturalTier.label} 实算需 ${fmt(res.inputCw)} × ${fmt(res.naturalTier.rate)} = ${fmtMoney(res.naturalCost)}；<strong>靠 ${res.bestOption.billedCw} kg 等级按 ${fmt(res.bestOption.rate)}/kg 计收仅需 ${fmtMoney(res.bestOption.cost)}</strong>！`;
+      latestTierCopyText = `【阶梯运价靠级测算】当前计费重 ${fmt(res.inputCw)} kg（超靠级临界点 ${fmt(res.bestOption.breakPointKg)} kg）：按 ${res.naturalTier.label} 实算为 ${fmtMoney(res.naturalCost)}，靠 ${res.bestOption.tier.label}（${res.bestOption.billedCw} kg × ${fmt(res.bestOption.rate)}/kg）计收仅 ${fmtMoney(res.bestOption.cost)}，立省 ${fmtMoney(res.bestOption.saved)}。`;
+    } else {
+      verdictEl.className = 'verdict-banner is-info';
+      const minTag = res.minTriggered ? `（触发最低收费 M = ${fmtMoney(res.minCharge)}）` : '';
+      const nextHint = res.nextCandidate
+        ? `；下一档 ${res.nextCandidate.tier.label}（${fmt(res.nextCandidate.rate)}/kg）靠级临界点为 <strong>${fmt(res.nextCandidate.breakPointKg)} kg</strong>（还差 ${fmt(Math.max(0, res.nextCandidate.breakPointKg - res.inputCw))} kg 触发靠级，硬靠需 ${fmtMoney(res.nextCandidate.cost)} 不划算）`
+        : '（已处最高填报重量档）';
+      verdictEl.innerHTML = `<strong>按本档 ${res.naturalTier.label} 实算最优：</strong>当前计费重 <strong>${fmt(res.inputCw)} kg</strong> × ${fmt(res.naturalTier.rate)}/kg = <strong>${fmtMoney(res.naturalCost)}</strong>${minTag}${nextHint}。`;
+      latestTierCopyText = `【阶梯运价靠级测算】当前计费重 ${fmt(res.inputCw)} kg，按本档 ${res.naturalTier.label}（${fmt(res.naturalTier.rate)}/kg）实算最优，主运费 ${fmtMoney(res.naturalCost)}${res.nextCandidate ? `（下一档 ${res.nextCandidate.tier.label} 靠级临界点为 ${fmt(res.nextCandidate.breakPointKg)} kg）` : ''}。`;
+    }
+    if (copyBtn) copyBtn.disabled = false;
+  }
+
+  /* ===================== DUAL-CHANNEL A vs B PK UI ===================== */
+  function updateAbSection() {
+    const verdictEl = $('ab-verdict');
+    const copyBtn = $('btn-ab-copy');
+    const cardA = $('ab-card-a');
+    const cardB = $('ab-card-b');
+    if (!verdictEl) return;
+
+    const gross = Number($('gross')?.value || 0);
+    const cbm = Number($('cbm')?.value || 0);
+    const chA = {
+      rate: Number($('ab-a-rate')?.value || 0),
+      ratio: Number($('ab-a-ratio')?.value || 1),
+      addon: Number($('ab-a-addon')?.value || 0),
+      flat: Number($('ab-a-flat')?.value || 0),
+      policyText: $('ab-a-ratio')?.selectedOptions?.[0]?.textContent || ''
+    };
+    const chB = {
+      rate: Number($('ab-b-rate')?.value || 0),
+      ratio: Number($('ab-b-ratio')?.value || 1),
+      addon: Number($('ab-b-addon')?.value || 0),
+      flat: Number($('ab-b-flat')?.value || 0),
+      policyText: $('ab-b-ratio')?.selectedOptions?.[0]?.textContent || ''
+    };
+
+    const pk = evaluateChannelPk(gross, cbm, getSelectedVolStandard(), chA, chB);
+    if (!pk) {
+      cardA?.classList.remove('is-winner');
+      cardB?.classList.remove('is-winner');
+      $('ab-badge-a').textContent = '待测算';
+      $('ab-badge-b').textContent = '待测算';
+      $('ab-a-cw').textContent = '计费重：—';
+      $('ab-a-total').textContent = '总价：—';
+      $('ab-b-cw').textContent = '计费重：—';
+      $('ab-b-total').textContent = '总价：—';
+      verdictEl.className = 'verdict-banner';
+      verdictEl.textContent = '在上方填写货物实重与体积后，输入 A / B 两家渠道报价即可实时比出总运费胜负。';
+      if (copyBtn) copyBtn.disabled = true;
+      latestAbCopyText = '';
+      return;
+    }
+
+    $('ab-a-cw').textContent = `计费重：${fmt(pk.resA.cw)} kg（全包折合 ${fmt(pk.resA.eqAllInPerFullKg)}/kg）`;
+    $('ab-a-total').textContent = `总价：${fmtMoney(pk.resA.totalCost)}`;
+    $('ab-b-cw').textContent = `计费重：${fmt(pk.resB.cw)} kg（全包折合 ${fmt(pk.resB.eqAllInPerFullKg)}/kg）`;
+    $('ab-b-total').textContent = `总价：${fmtMoney(pk.resB.totalCost)}`;
+
+    cardA.classList.toggle('is-winner', pk.winner === 'A');
+    cardB.classList.toggle('is-winner', pk.winner === 'B');
+    $('ab-badge-a').textContent = pk.winner === 'A' ? '总价更省 ✓' : (pk.winner === 'tie' ? '总价持平' : `贵 +${fmtMoney(pk.diff)}`);
+    $('ab-badge-b').textContent = pk.winner === 'B' ? '总价更省 ✓' : (pk.winner === 'tie' ? '总价持平' : `贵 +${fmtMoney(pk.diff)}`);
+
+    verdictEl.className = 'verdict-banner is-win';
+    if (pk.winner === 'tie') {
+      verdictEl.innerHTML = `<strong>两方案总运费完全持平（${fmtMoney(pk.resA.totalCost)}）：</strong>可优先选择直飞班期更稳或 CCO 截单更充裕的渠道。`;
+    } else {
+      const winName = pk.winner === 'A' ? '方案 A' : '方案 B';
+      const loseName = pk.winner === 'A' ? '方案 B' : '方案 A';
+      const winRes = pk.winner === 'A' ? pk.resA : pk.resB;
+      const perKgSave = pk.diff / pk.fullWt;
+      verdictEl.innerHTML = `<strong>${winName} 总价胜出（比 ${loseName} 立省 ${fmtMoney(pk.diff)}）：</strong>${winName} 落地总费用 <strong>${fmtMoney(winRes.totalCost)}</strong>（按全泡 ${fmt(pk.fullWt)} kg 折算全包单价 <strong>${fmt(winRes.eqAllInPerFullKg)}/kg</strong>，每 kg 省 ${fmt(perKgSave)}）。`;
+    }
+    latestAbCopyText = [
+      `【空运双渠道总价对比】实重 ${fmt(pk.gross)} kg｜体积 ${pk.cbm} CBM｜全泡重 ${fmt(pk.volWt)} kg`,
+      `1. 方案 A（${chA.policyText}，单价 ${fmt(chA.rate)}/kg + 附加 ${fmt(chA.addon)}/kg + 杂费 ${fmt(chA.flat)}）：计费重 ${fmt(pk.resA.cw)} kg，总费用 ${fmtMoney(pk.resA.totalCost)}（折全泡 ${fmt(pk.resA.eqAllInPerFullKg)}/kg）`,
+      `2. 方案 B（${chB.policyText}，单价 ${fmt(chB.rate)}/kg + 附加 ${fmt(chB.addon)}/kg + 杂费 ${fmt(chB.flat)}）：计费重 ${fmt(pk.resB.cw)} kg，总费用 ${fmtMoney(pk.resB.totalCost)}（折全泡 ${fmt(pk.resB.eqAllInPerFullKg)}/kg）`,
+      pk.winner === 'tie' ? '结论：两渠道总价持平。' : `结论：方案 ${pk.winner} 总价更优，立省 ${fmtMoney(pk.diff)}。`
+    ].join('\n');
+    if (copyBtn) copyBtn.disabled = false;
+  }
+
+  /* ===================== EVENT BINDINGS ===================== */
   form.addEventListener('input', event => {
-    if (event.target && event.target.name === 'preset') return;
+    const t = event.target;
+    if (t && (t.name === 'preset' || t.name === 'addon-basis' || t.name === 'vol-standard' || t.name === 'pack-unit')) return;
+    if (t && t.closest('#packing-panel')) return;
     const manualRadio = document.querySelector('input[name="preset"][value="custom"]');
     if (manualRadio && !manualRadio.checked) manualRadio.checked = true;
-    resetResults('参数已修改，点击「计算五种方案」更新结果。', false);
+    tryLiveCalculate(false);
   });
 
   form.addEventListener('submit', event => {
     event.preventDefault();
-    runSubmit();
+    tryLiveCalculate(true);
+  });
+
+  $('calc-reset-btn')?.addEventListener('click', () => {
+    ['gross', 'cbm', 'rate'].forEach(id => { $(id).value = ''; });
+    $('addon').value = '0';
+    const manualRadio = document.querySelector('input[name="preset"][value="custom"]');
+    if (manualRadio) manualRadio.checked = true;
+    resetResults('已清空参数，请重新填写货物实重、体积与单价。', false);
+    $('gross').focus();
+  });
+
+  document.querySelectorAll('input[name="addon-basis"], input[name="vol-standard"]').forEach(radio => {
+    radio.addEventListener('change', () => tryLiveCalculate(false));
   });
 
   document.querySelectorAll('input[name="preset"]').forEach(radio => {
@@ -169,26 +859,117 @@
       $('cbm').value = preset.cbm;
       $('rate').value = preset.rate;
       $('addon').value = preset.addon;
-      $('confirm').checked = true;
-      runSubmit();
+      tryLiveCalculate(true);
     });
+  });
+
+  // Packing panel events
+  $('packing-panel')?.addEventListener('toggle', () => syncPackingSummary(false));
+  document.querySelectorAll('input[name="pack-unit"]').forEach(r => {
+    r.addEventListener('change', () => renderPackRows());
+  });
+  $('btn-add-pack-row')?.addEventListener('click', () => {
+    packRowsCm.push({ L: 60, W: 40, H: 50, pcs: 10 });
+    renderPackRows();
+    syncPackingSummary(true);
+  });
+  $('btn-parse-pack')?.addEventListener('click', () => {
+    const raw = $('pack-paste-input')?.value || '';
+    const rows = parsePackingListText(raw, getSelectedPackUnit());
+    if (!rows.length) {
+      $('pack-total-readout').textContent = '未识别到有效长×宽×高格式，请按「60*40*50 25ctns」格式输入。';
+      return;
+    }
+    packRowsCm = rows;
+    renderPackRows();
+    syncPackingSummary(true);
+  });
+  $('btn-apply-pack')?.addEventListener('click', () => syncPackingSummary(true));
+  $('btn-clear-pack')?.addEventListener('click', () => {
+    packRowsCm = [];
+    if ($('pack-paste-input')) $('pack-paste-input').value = '';
+    renderPackRows();
+    syncPackingSummary(false);
+  });
+
+  // Tier Break-point events
+  ['tier-cw-source', 'tier-custom-cw', 'tier-m', 'tier-n', 'tier-45', 'tier-100', 'tier-300', 'tier-500', 'tier-1000'].forEach(id => {
+    $(id)?.addEventListener('input', updateTierSection);
+    $(id)?.addEventListener('change', updateTierSection);
+  });
+  $('btn-tier-preset')?.addEventListener('click', () => {
+    if (!String($('gross').value).trim() || !String($('cbm').value).trim()) {
+      $('gross').value = '180';
+      $('cbm').value = '2.4';
+      $('rate').value = '28';
+      $('addon').value = '0';
+    }
+    const tierDefaults = { 'tier-m': '350', 'tier-n': '42', 'tier-45': '34', 'tier-100': '28', 'tier-300': '24.5', 'tier-500': '22', 'tier-1000': '20.5' };
+    Object.entries(tierDefaults).forEach(([id, v]) => { if ($(id)) $(id).value = v; });
+    tryLiveCalculate(false);
+    updateTierSection();
+  });
+  $('btn-tier-copy')?.addEventListener('click', () => {
+    if (!latestTierCopyText) return;
+    copyTextToClipboard(latestTierCopyText, () => flashBtnText($('btn-tier-copy'), '✓ 已复制'));
+  });
+
+  // Dual-Channel A/B PK events
+  ['ab-a-rate', 'ab-a-ratio', 'ab-a-addon', 'ab-a-flat', 'ab-b-rate', 'ab-b-ratio', 'ab-b-addon', 'ab-b-flat'].forEach(id => {
+    $(id)?.addEventListener('input', updateAbSection);
+    $(id)?.addEventListener('change', updateAbSection);
+  });
+  $('btn-ab-preset')?.addEventListener('click', () => {
+    if (!String($('gross').value).trim() || !String($('cbm').value).trim()) {
+      $('gross').value = '320';
+      $('cbm').value = '4.5';
+      $('rate').value = '31';
+      $('addon').value = '0';
+    }
+    $('ab-a-rate').value = '31';
+    $('ab-a-ratio').value = String(1 / 3);
+    $('ab-a-addon').value = '0';
+    $('ab-a-flat').value = '300';
+    $('ab-b-rate').value = '20.5';
+    $('ab-b-ratio').value = '1';
+    $('ab-b-addon').value = '2.0';
+    $('ab-b-flat').value = '200';
+    tryLiveCalculate(false);
+    updateAbSection();
+  });
+  $('btn-ab-copy')?.addEventListener('click', () => {
+    if (!latestAbCopyText) return;
+    copyTextToClipboard(latestAbCopyText, () => flashBtnText($('btn-ab-copy'), '✓ 已复制'));
   });
 
   $('calc-copy').addEventListener('click', async () => {
     if (!currentResult) return;
     const token = ++copyToken;
     const text = $('calc-output').value;
-    try {
-      await navigator.clipboard.writeText(text);
-      if (token === copyToken) {
+    await copyTextToClipboard(text, ok => {
+      if (token !== copyToken) return;
+      if (ok) {
         $('calc-status').textContent = '测算说明已复制到剪贴板，可直接粘贴发送。';
         $('calc-status').className = 'status-line';
+      } else {
+        $('calc-output').focus();
+        $('calc-output').select();
+        $('calc-status').textContent = '已全选测算文本，请按 ⌘C（Windows 按 Ctrl+C）复制。';
       }
-    } catch {
-      if (token !== copyToken) return;
-      $('calc-output').focus();
-      $('calc-output').select();
-      $('calc-status').textContent = '已全选测算文本，请按 ⌘C（Windows 按 Ctrl+C）复制。';
-    }
+    });
   });
+
+  (function syncSiteNavCenter() {
+    const nav = document.querySelector('.site-nav');
+    if (!nav) return;
+    const active = nav.querySelector('[aria-current="page"]');
+    if (active && nav.scrollWidth > nav.clientWidth + 4) {
+      nav.scrollLeft = Math.max(0, active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2);
+    }
+    const updateEnd = () => nav.classList.toggle('is-scrolled-end', nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 6);
+    nav.addEventListener('scroll', updateEnd, { passive: true });
+    updateEnd();
+  })();
+
+  updateCrossPageLinks();
 })(typeof globalThis !== 'undefined' ? globalThis : this);

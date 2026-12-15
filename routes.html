@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>航线库｜全球航司运力与航点检索引擎｜冯瑞智</title>
-  <meta name="description" content="融合 CA、MU/CK、CZ、HU/Y8、3U、O3、CX、CV、LH、TK、EK、QR、EY、SV、ET、SQ、KE、KJ、NH/KZ、CI、BR、5Y、D0 等 23 大主力航司集团全球货运航线与时刻表：支持航点反查、五大中国货带 O-D 路径比选、main-deck 舱门筛线与第六航权头二程机型匹配。">
+  <meta name="description" content="融合 CA、MU/CK、CZ、HU/Y8、3U、O3、CX、CV、LH、TK、EK、QR、EY、SV、ET、SQ、KE、KJ、NH/KZ、CI、BR、5Y、D0 等 23 大主力航司集团全球货运航线与时刻表：支持航点反查、六大中国货带 O-D 路径比选、main-deck 舱门筛线与第六航权头二程机型匹配。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://fengruizhi.cc/routes.html">
   <meta name="robots" content="index,follow">
@@ -545,7 +545,7 @@
       aspect-ratio: 3600 / 1360;
       --arc-flow-dur: 22s;
       cursor: grab;
-      touch-action: none;
+      touch-action: pan-y;
       user-select: none;
     }
     #routeMap.is-dragging {
@@ -996,6 +996,237 @@
       font-weight: 600;
       white-space: nowrap;
     }
+    .day-hop-pill {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 3px;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .day-hop-pill.is-tbd {
+      background: var(--caution-bg);
+      color: var(--caution);
+      border: 1px solid var(--caution-border);
+    }
+    .tbd-toggle-row td {
+      padding: 10px 14px !important;
+      background: var(--surface-alt);
+    }
+    .tbd-fold-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1px dashed var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-sec);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .tbd-fold-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .is-tbd-row {
+      opacity: 0.9;
+      background: var(--surface-alt);
+    }
+    .cco-d1-pill {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 3px;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: var(--freighter-bg);
+      color: var(--freighter);
+      border: 1px solid var(--freighter-line);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .cco-mini-tag {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 0 4px;
+      border-radius: 3px;
+      background: var(--freighter-bg);
+      color: var(--freighter);
+      border: 1px solid var(--freighter-line);
+      font-style: normal;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .verified-filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-sec);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .verified-filter-pill:hover {
+      border-color: var(--good);
+      color: var(--good);
+    }
+    .verified-filter-pill.is-active {
+      background: var(--good-bg);
+      border-color: var(--good);
+      color: var(--good);
+    }
+    .verified-filter-pill input {
+      margin: 0;
+      accent-color: var(--good);
+      cursor: pointer;
+    }
+    .plan-check-wrap {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .plan-check {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .route-table tr.is-plan-picked {
+      background: var(--surface-tint);
+    }
+    .compare-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 85;
+      background: var(--surface);
+      border-top: 2px solid var(--accent);
+      box-shadow: 0 -6px 24px rgba(15, 28, 46, 0.16);
+      padding: 10px 20px;
+    }
+    .compare-dock-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .compare-dock-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 240px;
+    }
+    .compare-count-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .compare-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cmp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .cmp-pill button {
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 0 2px;
+      cursor: pointer;
+    }
+    .cmp-pill button:hover { color: var(--ink); }
+    .compare-dock-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-cmp-clear {
+      padding: 7px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-cmp-copy {
+      padding: 7px 13px;
+      border-radius: 7px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-cmp-copy:hover { background: var(--accent-hover); }
+    .btn-cmp-ask {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 13px;
+      border-radius: 7px;
+      border: 1px solid var(--good);
+      background: var(--good);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .mobile-console-bar {
+      display: none;
+    }
+    .adv-filters-drawer {
+      display: block;
+    }
     .action-links a.is-ask-link {
       color: var(--good);
       font-weight: 700;
@@ -1279,6 +1510,13 @@
         scrollbar-width: none;
         gap: 15px !important;
         padding-bottom: 2px;
+        padding-right: 18px;
+        -webkit-mask-image: linear-gradient(to right, #000 84%, transparent 100%);
+        mask-image: linear-gradient(to right, #000 84%, transparent 100%);
+      }
+      .site-nav.is-at-end {
+        -webkit-mask-image: none;
+        mask-image: none;
       }
       .site-nav::-webkit-scrollbar { display: none; }
       .site-nav a { padding: 4px 0; }
@@ -1289,13 +1527,128 @@
         padding: 4px 9px;
         font-size: 12px;
       }
-      .hub-shell { padding-left: 14px; padding-right: 14px; }
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .console-card { padding: 14px; }
-      .panel-head { padding: 14px; }
-      .gw-grid, .carrier-gallery { padding: 14px; }
+      .hub-shell { padding-left: 12px; padding-right: 12px; padding-top: 12px; }
+      .hero-head { margin-bottom: 10px; gap: 8px; }
+      .hero-head h1 { font-size: 21px; }
+      .hero-desc { font-size: 12.5px; line-height: 1.45; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 10px; }
+      .kpi-card { padding: 9px 11px; }
+      .kpi-val { font-size: 18px; }
+      .console-card { padding: 12px; margin-bottom: 12px; }
+      .mobile-console-bar {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 10px;
+      }
+      .btn-adv-drawer {
+        flex: 1 1 150px;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        padding: 8px 9px;
+        border-radius: 8px;
+        border: 1px solid var(--line-strong);
+        background: var(--surface-alt);
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .btn-adv-drawer.has-active {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      .btn-jump-results {
+        flex: 1 1 155px;
+        min-width: 0;
+        padding: 8px 9px;
+        border-radius: 8px;
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: #FFFFFF;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .verified-filter-pill {
+        white-space: normal;
+        line-height: 1.35;
+      }
+      .compare-dock-left {
+        min-width: 0;
+        width: 100%;
+      }
+      .cmp-pill {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .adv-filters-drawer {
+        display: none;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px dashed var(--line);
+      }
+      .adv-filters-drawer.is-open {
+        display: block;
+      }
+      #routeMap {
+        aspect-ratio: auto;
+        height: 230px;
+        touch-action: pan-y;
+      }
+      .map-zoom-float {
+        right: 8px;
+        bottom: 8px;
+        padding: 3px 5px;
+        gap: 3px;
+        border-radius: 7px;
+      }
+      .zoom-btn {
+        min-width: 25px;
+        height: 25px;
+        padding: 0 6px;
+        font-size: 13px;
+      }
+      .zoom-btn.is-text { font-size: 11.5px; }
+      .zoom-readout { min-width: 36px; font-size: 11.5px; }
+      .route-table th:first-child,
+      .route-table td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background: var(--surface);
+        box-shadow: 2px 0 6px rgba(15, 23, 42, 0.09);
+      }
+      .route-table thead th:first-child {
+        z-index: 4;
+        background: var(--surface-subtle);
+      }
+      .route-table tr.is-tbd-row td:first-child {
+        background: var(--surface-alt);
+      }
+      .route-table tr.is-plan-picked td:first-child {
+        background: var(--surface-tint);
+      }
+      .route-table tr.tbd-toggle-row td:first-child,
+      .route-table td.empty-cell {
+        position: static;
+        box-shadow: none;
+      }
+      .panel-head { padding: 12px 14px; }
+      .gw-grid, .carrier-gallery { padding: 12px; }
       .search-actions-pair { width: 100%; }
       .search-actions-pair > button { flex: 1; }
+      .compare-dock { padding: 8px 12px; }
+      .compare-dock-actions { width: 100%; }
+      .compare-dock-actions > * { flex: 1; text-align: center; justify-content: center; }
     }
   </style>
 </head>
@@ -1361,7 +1714,7 @@
     <section class="console-card" aria-label="多维航线检索控制台">
       <div class="search-row">
         <div class="search-box">
-          <input type="search" id="searchInput" placeholder="输入三字码 / 城市中文 / O-D / 国家 / 大区（例：FRA、法兰克福、SZX-FRA、德国、拉美、B747）" autocomplete="off">
+          <input type="search" id="searchInput" placeholder="输入三字码 / 中文城市 / 3位主单号 / O-D / 国家 / 专线（例：FRA、马累、020、SZX-FRA、美西、拉美）" autocomplete="off">
           <button type="button" class="clear-btn" id="btnClearSearch">清空</button>
         </div>
         <div class="origin-select-wrap">
@@ -1390,6 +1743,12 @@
         <button type="button" class="chip" data-quick-dest="SIN">SIN</button>
       </div>
 
+      <div class="mobile-console-bar" aria-label="移动端高级筛选与结果直达">
+        <button type="button" class="btn-adv-drawer" id="btnToggleAdvFilters" aria-expanded="false" aria-controls="advFiltersDrawer">展开高级筛选（默认全网）</button>
+        <button type="button" class="btn-jump-results" id="btnJumpToResults">查看 -- 直飞 / -- 中转 ↓</button>
+      </div>
+
+      <div class="adv-filters-drawer" id="advFiltersDrawer">
       <div class="filter-group" aria-label="中国出港货带筛选">
         <span class="filter-title">出港货带：</span>
         <button type="button" class="chip is-active" data-belt="ALL_CN">全部中国大陆+港澳</button>
@@ -1406,13 +1765,18 @@
         <span class="filter-title">货型筛线：</span>
         <button type="button" class="chip is-active" data-fit="ALL">全部舱位</button>
         <button type="button" class="chip" data-fit="MAIN_DECK">仅看 Freighter（全段 main-deck &gt;163cm）</button>
+        <button type="button" class="chip" data-fit="HIGH_DECK">超高主舱（&gt;240–300cm · B777F/B747F/A330F）</button>
         <button type="button" class="chip" data-fit="NOSE_DOOR">仅看 B747F 掀头鼻门（超长件）</button>
         <button type="button" class="chip" data-fit="WIDE_ULD">宽体及以上（可装大板，剔除窄体散舱）</button>
+        <label class="verified-filter-pill" id="lblVerifiedOnly">
+          <input type="checkbox" id="chkVerifiedOnly">
+          <span>仅看有实飞记录（隐藏 0 实飞计划线）</span>
+        </label>
       </div>
 
       <div class="filter-group" aria-label="航司与班期筛选">
         <span class="filter-title">执飞航司：</span>
-        <button type="button" class="chip" id="btnAllCarriers">全选航司</button>
+        <button type="button" class="chip is-active" id="btnAllCarriers">全部 23 家航司</button>
         <button type="button" class="chip is-active" data-carrier="CA"><span class="chip-dot" style="background:#0052CC"></span>CA · 999</button>
         <button type="button" class="chip is-active" data-carrier="MU_CK"><span class="chip-dot" style="background:#0F766E"></span>MU/CK · 781/112</button>
         <button type="button" class="chip is-active" data-carrier="CZ"><span class="chip-dot" style="background:#0284C7"></span>CZ · 784</button>
@@ -1440,7 +1804,7 @@
 
       <div class="filter-group" aria-label="每周班期筛选">
         <span class="filter-title">出港班期：</span>
-        <button type="button" class="chip is-active" data-day="0">不限班期</button>
+        <button type="button" class="chip is-active" data-day="0">全周</button>
         <button type="button" class="chip" data-day="1">D1</button>
         <button type="button" class="chip" data-day="2">D2</button>
         <button type="button" class="chip" data-day="3">D3</button>
@@ -1448,6 +1812,8 @@
         <button type="button" class="chip" data-day="5">D5</button>
         <button type="button" class="chip" data-day="6">D6</button>
         <button type="button" class="chip" data-day="7">D7</button>
+        <span class="cell-sub" style="margin-left:4px">（支持多日并选，如 D3+D4）</span>
+      </div>
       </div>
 
       <div class="metro-banner" id="metroBanner" hidden></div>
@@ -1515,7 +1881,7 @@
         <table class="route-table">
           <thead>
             <tr>
-              <th>执飞航司</th>
+              <th>对比 / 执飞航司</th>
               <th>出港口岸</th>
               <th>目的站与走廊</th>
               <th>舱位属性与机型</th>
@@ -1544,7 +1910,7 @@
         <table class="route-table">
           <thead>
             <tr>
-              <th>中转航司与枢纽</th>
+              <th>对比 / 中转航司与枢纽</th>
               <th>可用中国喂给口岸池</th>
               <th>枢纽二程运力与机型</th>
               <th>全航程机型与舱门匹配</th>
@@ -1582,6 +1948,20 @@
     </section>
   </main>
 
+  <div class="compare-dock" id="compareDock" hidden role="region" aria-label="多航司排舱对比操作栏">
+    <div class="compare-dock-inner">
+      <div class="compare-dock-left">
+        <span class="compare-count-badge" id="compareCountBadge">已选 0 条</span>
+        <div class="compare-pills" id="comparePills"></div>
+      </div>
+      <div class="compare-dock-actions">
+        <button type="button" class="btn-cmp-clear" id="btnClearCompare">清空勾选</button>
+        <button type="button" class="btn-cmp-copy" id="btnCopyWechatCompare">一键复制微信排舱对比文本</button>
+        <a class="btn-cmp-ask" id="btnCompareInquiry" href="inquiry.html?from=routes">带选中方案去询价 →</a>
+      </div>
+    </div>
+  </div>
+
   <footer class="site-footer">
     <div class="footer-inner">
       <span>免责声明：本引擎数据整理自各航司公开时刻表与航班实飞轨迹，仅供国际空运航线研究参考；示意及统计数字以航司当日舱位、机型与截单确认为准。 © 2026 冯瑞智</span>
@@ -1596,8 +1976,8 @@
     </div>
   </footer>
 
-  <script src="world-map-geo.js?v=20261215-6"></script>
-  <script src="routes-data.js?v=20261215-6"></script>
-  <script src="routes-app.js?v=20261215-6"></script>
+  <script src="world-map-geo.js?v=20261215-8"></script>
+  <script src="routes-data.js?v=20261215-8"></script>
+  <script src="routes-app.js?v=20261215-8"></script>
 </body>
 </html>

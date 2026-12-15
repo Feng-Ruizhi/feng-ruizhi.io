@@ -3,7 +3,6 @@
 
   var root = document.getElementById("bulletin-root");
   var issueDateEl = document.getElementById("bulletin-issue-date");
-  if (!root) return;
 
   function esc(str) {
     return String(str || "")
@@ -13,14 +12,152 @@
       .replace(/"/g, "&quot;");
   }
 
-  function buildInquiryHref(notice) {
+  /* 移动端顶导自动将当前激活项 [aria-current="page"] 滚入视口中央并更新渐隐遮罩 */
+  function initTopNavAutoCenter() {
+    var nav = document.querySelector(".site-nav");
+    if (!nav) return;
+
+    function updateFadeState() {
+      var maxScroll = nav.scrollWidth - nav.clientWidth;
+      if (maxScroll <= 2) {
+        nav.setAttribute("data-nav-fade", "none");
+        return;
+      }
+      var atStart = nav.scrollLeft <= 3;
+      var atEnd = nav.scrollLeft >= maxScroll - 3;
+      var mode = (!atStart && !atEnd) ? "both" : (!atEnd ? "right" : (!atStart ? "left" : "none"));
+      nav.setAttribute("data-nav-fade", mode);
+    }
+
+    function centerActive() {
+      var active = nav.querySelector('[aria-current="page"]');
+      var maxScroll = nav.scrollWidth - nav.clientWidth;
+      if (active && maxScroll > 1) {
+        var navRect = nav.getBoundingClientRect();
+        var actRect = active.getBoundingClientRect();
+        var offsetInNav = (actRect.left - navRect.left) + nav.scrollLeft;
+        var target = offsetInNav - (nav.clientWidth - actRect.width) / 2;
+        nav.scrollLeft = Math.max(0, Math.min(maxScroll, Math.round(target)));
+      }
+      updateFadeState();
+    }
+
+    centerActive();
+    requestAnimationFrame(centerActive);
+    window.addEventListener("load", centerActive, { once: true });
+    nav.addEventListener("scroll", updateFadeState, { passive: true });
+    window.addEventListener("resize", updateFadeState, { passive: true });
+  }
+
+  initTopNavAutoCenter();
+  if (!root) return;
+
+  function getTodayIsoLocal() {
+    if (typeof window.__NOTICES_TODAY_ISO === "string" && /^\d{4}-\d{2}-\d{2}$/.test(window.__NOTICES_TODAY_ISO)) {
+      return window.__NOTICES_TODAY_ISO;
+    }
+    var d = new Date();
+    var y = d.getFullYear();
+    var m = d.getMonth() + 1;
+    var day = d.getDate();
+    return y + "-" + (m < 10 ? "0" + m : m) + "-" + (day < 10 ? "0" + day : day);
+  }
+
+  function normalizeNoticeDests(notice) {
+    var list = [];
+    if (Array.isArray(notice.dests)) {
+      notice.dests.forEach(function (d) {
+        var clean = String(d || "").trim().toUpperCase();
+        if (/^[A-Z]{3}$/.test(clean) && list.indexOf(clean) === -1) list.push(clean);
+      });
+    }
+    if (!list.length && notice.dest) {
+      var single = String(notice.dest || "").trim().toUpperCase();
+      if (/^[A-Z]{3}$/.test(single)) list.push(single);
+    }
+    if (!list.length && notice.route && !notice.origin) {
+      var matches = String(notice.route).toUpperCase().match(/\b[A-Z]{3}\b/g) || [];
+      matches.forEach(function (m) {
+        if (list.indexOf(m) === -1) list.push(m);
+      });
+    }
+    return list;
+  }
+
+  /* 全站统一跳 inquiry.html 带参协议：未锁起运口岸时绝不传 origin */
+  function buildInquiryHref(notice, overrideDest) {
     var params = new URLSearchParams();
-    if (notice.origin) params.set("origin", notice.origin);
-    if (notice.dest) params.set("dest", notice.dest);
-    var ref = [notice.carrier, notice.route].filter(Boolean).join(" ");
-    if (ref) params.set("ref", ref);
-    var qs = params.toString();
-    return qs ? "inquiry.html?" + qs : "inquiry.html";
+    var origin = String(notice.origin || "").trim().toUpperCase();
+    if (/^[A-Z]{3}$/.test(origin)) {
+      params.set("origin", origin);
+    }
+    var dest = String(overrideDest || notice.dest || "").trim().toUpperCase();
+    if (/^[A-Z]{3}$/.test(dest)) {
+      params.set("dest", dest);
+    }
+    var carrier = String(notice.carrier || "").trim().toUpperCase();
+    if (carrier) {
+      params.set("carrier", carrier);
+    }
+    var summaryLabel = [carrier, dest ? (origin ? origin + "-" + dest : dest) : notice.route].filter(Boolean).join(" ");
+    var noteText = [summaryLabel ? ("【市场公告 " + summaryLabel + "】") : "", String(notice.text || "").trim()].filter(Boolean).join("");
+    if (noteText) {
+      params.set("note", noteText);
+    }
+    params.set("from", "notices");
+    return "inquiry.html?" + params.toString();
+  }
+
+  /* 全站统一跳 routes.html Hash 协议：#q=LAX 或 #q=SZX-FRA + 可选 #carriers= */
+  var KNOWN_ROUTE_CARRIERS = {
+    CA: "CA", MU: "MU_CK", CK: "MU_CK", MU_CK: "MU_CK",
+    CZ: "CZ", HU: "HU_Y8", Y8: "HU_Y8", HU_Y8: "HU_Y8",
+    "3U": "3U", O3: "O3", CX: "CX", TK: "TK", EK: "EK",
+    QR: "QR", EY: "EY", SV: "SV", SQ: "SQ", KE: "KE",
+    KJ: "KJ", NH: "NH_KZ", KZ: "NH_KZ", NH_KZ: "NH_KZ",
+    CI: "CI", BR: "BR", D0: "D0", CV: "CV",
+    "5Y": "5Y", LH: "LH", ET: "ET"
+  };
+
+  function buildRoutesHref(notice, overrideDest) {
+    var hashParams = new URLSearchParams();
+    var origin = String(notice.origin || "").trim().toUpperCase();
+    var dests = normalizeNoticeDests(notice);
+    var primaryDest = String(overrideDest || notice.dest || (dests.length ? dests[0] : "")).trim().toUpperCase();
+
+    var q = "";
+    if (/^[A-Z]{3}$/.test(origin) && /^[A-Z]{3}$/.test(primaryDest)) {
+      q = origin + "-" + primaryDest;
+    } else if (/^[A-Z]{3}$/.test(primaryDest)) {
+      q = primaryDest;
+    } else if (/^[A-Z]{3}$/.test(origin)) {
+      q = origin;
+    }
+    if (q) hashParams.set("q", q);
+
+    var rawCarrier = String(notice.carrier || "").trim().toUpperCase().replace("-", "_");
+    if (rawCarrier && KNOWN_ROUTE_CARRIERS[rawCarrier]) {
+      hashParams.set("carriers", KNOWN_ROUTE_CARRIERS[rawCarrier]);
+    }
+
+    var hs = hashParams.toString();
+    return hs ? ("routes.html#" + hs) : "routes.html";
+  }
+
+  function evaluateValidity(validUntil) {
+    var v = String(validUntil || "").trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return { state: "none", html: "" };
+    var today = getTodayIsoLocal();
+    if (v < today) {
+      return {
+        state: "expired",
+        html: '<span class="bulletin-validity is-expired">本批收货窗已过 · 最新舱位请单询</span>'
+      };
+    }
+    return {
+      state: "valid",
+      html: '<span class="bulletin-validity is-valid">在收有效 · 截至 ' + esc(v) + "</span>"
+    };
   }
 
   function renderPinned(pinned) {
@@ -54,11 +191,15 @@
         "</details>";
     }
 
+    var valInfo = evaluateValidity(pinned.validUntil);
+
     return (
       '<section class="bulletin-card is-pinned">' +
         (pinned.label ? '<p class="bulletin-tag">' + esc(pinned.label) + "</p>" : "") +
         "<h2>" + esc(pinned.title) + "</h2>" +
-        (pinned.meta ? '<p class="bulletin-meta">' + esc(pinned.meta) + "</p>" : "") +
+        ((pinned.meta || valInfo.html)
+          ? '<p class="bulletin-meta">' + esc(pinned.meta || "") + (pinned.meta && valInfo.html ? " · " : "") + valInfo.html + "</p>"
+          : "") +
         kpHtml +
         bodyHtml +
         imgHtml +
@@ -76,11 +217,15 @@
       );
     }).join("");
 
+    var valInfo = evaluateValidity(alertItem.validUntil);
+
     return (
       '<section class="bulletin-card is-alert">' +
         (alertItem.label ? '<p class="bulletin-tag is-ink">' + esc(alertItem.label) + "</p>" : "") +
         "<h2>" + esc(alertItem.title) + "</h2>" +
-        (alertItem.date ? '<p class="bulletin-meta">通告日期：' + esc(alertItem.date) + "</p>" : "") +
+        ((alertItem.date || valInfo.html)
+          ? '<p class="bulletin-meta">' + (alertItem.date ? ("通告日期：" + esc(alertItem.date)) : "") + (alertItem.date && valInfo.html ? " " : "") + valInfo.html + "</p>"
+          : "") +
         '<div class="bulletin-alert-grid">' + itemsHtml + "</div>" +
       "</section>"
     );
@@ -89,15 +234,41 @@
   function renderSection(sec) {
     var notices = sec.notices || [];
     var rowsHtml = notices.map(function (n) {
+      var valInfo = evaluateValidity(n.validUntil);
+      var dests = normalizeNoticeDests(n);
+      var pillsHtml = "";
+      if (dests.length > 1) {
+        pillsHtml =
+          '<div class="bulletin-dest-pills" aria-label="单目的港快捷询价">' +
+            '<span class="bulletin-dest-hint">选目的港直询：</span>' +
+            dests.map(function (code) {
+              return (
+                '<a class="bulletin-dest-pill" data-dest-pill="' + esc(code) + '" href="' + esc(buildInquiryHref(n, code)) + '">' +
+                  esc(code) + "<span>询价 →</span>" +
+                "</a>"
+              );
+            }).join("") +
+          "</div>";
+      }
+
       return (
-        '<article class="bulletin-row">' +
-          '<h3 class="bulletin-route">' +
-            (n.carrier ? '<span class="bulletin-carrier">' + esc(n.carrier) + "</span> " : "") +
-            "<span>" + esc(n.route) + "</span>" +
-          "</h3>" +
-          '<div class="bulletin-body">' +
-            "<p>" + esc(n.text) + "</p>" +
-            '<a class="bulletin-ask" href="' + esc(buildInquiryHref(n)) + '">询价 →</a>' +
+        '<article class="bulletin-row' + (valInfo.state === "expired" ? " is-expired-row" : "") + '">' +
+          '<div class="bulletin-route-wrap">' +
+            '<h3 class="bulletin-route">' +
+              (n.carrier ? '<span class="bulletin-carrier">' + esc(n.carrier) + "</span> " : "") +
+              "<span>" + esc(n.route) + "</span>" +
+            "</h3>" +
+            valInfo.html +
+          "</div>" +
+          '<div class="bulletin-content-col">' +
+            '<div class="bulletin-body">' +
+              "<p>" + esc(n.text) + "</p>" +
+              '<div class="bulletin-actions">' +
+                '<a class="bulletin-routes-link" href="' + esc(buildRoutesHref(n)) + '">查时刻 →</a>' +
+                '<a class="bulletin-ask" href="' + esc(buildInquiryHref(n)) + '">询价 →</a>' +
+              "</div>" +
+            "</div>" +
+            pillsHtml +
           "</div>" +
         "</article>"
       );
@@ -114,6 +285,93 @@
     );
   }
 
+  /* 未来 window.CARGO_NEWS_DATA 外部情报流三重安全闸门：
+   * 1. runStatus 存在且 !== "failed"（仅接受 success / partial）
+   * 2. pageUpdated 距当前时间 <= 72 小时
+   * 3. 单条事件发生/取证日期在近 14 天内（过滤旧闻）
+   * 未挂载或任一条件不满足时 100% 零痕迹静默返回 ""
+   */
+  function renderVerifiedCargoNews(newsData) {
+    if (!newsData || typeof newsData !== "object") return "";
+    var status = String(newsData.runStatus || "").trim().toLowerCase();
+    if (!status || status === "failed") return "";
+
+    var nowMs = Date.now();
+    if (typeof window.__NOTICES_NOW_MS === "number" && isFinite(window.__NOTICES_NOW_MS)) {
+      nowMs = window.__NOTICES_NOW_MS;
+    }
+
+    var updatedMs = Date.parse(String(newsData.pageUpdated || ""));
+    if (!isFinite(updatedMs)) return "";
+    var ageHours = (nowMs - updatedMs) / (3600 * 1000);
+    if (ageHours > 72 || ageHours < -2) return "";
+
+    var rawItems = Array.isArray(newsData.items) ? newsData.items : [];
+    var maxEventAgeMs = 14 * 24 * 3600 * 1000;
+    var freshItems = rawItems.filter(function (it) {
+      if (!it || !it.title) return false;
+      var dateCandidate = String(it.evidenceThrough || it.occurred || it.date || "");
+      var m = dateCandidate.match(/\d{4}-\d{2}-\d{2}/);
+      if (!m) return false;
+      var evMs = Date.parse(m[0] + "T00:00:00+08:00");
+      if (!isFinite(evMs)) return false;
+      var diff = nowMs - evMs;
+      return diff >= -86400000 && diff <= maxEventAgeMs;
+    }).slice(0, 6);
+
+    if (!freshItems.length) return "";
+
+    var cardsHtml = freshItems.map(function (it) {
+      var iataMatch = String(it.airports || "").toUpperCase().match(/\b[A-Z]{3}\b/);
+      var firstIata = iataMatch ? iataMatch[0] : "";
+      var dateMatch = String(it.evidenceThrough || it.occurred || "").match(/\d{4}-\d{2}-\d{2}/);
+      var dateStr = dateMatch ? dateMatch[0] : "";
+
+      var srcLinks = "";
+      if (Array.isArray(it.sources) && it.sources.length) {
+        srcLinks =
+          '<span class="cargo-news-sources">' +
+          it.sources.slice(0, 2).map(function (pair) {
+            if (!Array.isArray(pair) || pair.length < 2) return "";
+            var u = String(pair[1] || "");
+            if (!/^https?:\/\//i.test(u)) return "";
+            return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(pair[0] || "官方信源") + " ↗</a>";
+          }).filter(Boolean).join("") +
+          "</span>";
+      }
+
+      var actionLinks = firstIata
+        ? (
+            '<span class="bulletin-actions">' +
+              '<a class="bulletin-routes-link" href="routes.html#q=' + esc(firstIata) + '">查替代航线 →</a>' +
+              '<a class="bulletin-ask" href="inquiry.html?dest=' + esc(firstIata) + '&from=notices">询舱位 →</a>' +
+            "</span>"
+          )
+        : '<a class="bulletin-ask" href="inquiry.html?from=notices">询舱位 →</a>';
+
+      return (
+        '<article class="cargo-news-item">' +
+          '<div class="cargo-news-meta">' +
+            "<span>" + esc([it.region, it.type, firstIata].filter(Boolean).join(" · ")) + "</span>" +
+            (dateStr ? "<span>" + esc(dateStr) + "</span>" : "") +
+          "</div>" +
+          "<h3>" + esc(it.title) + "</h3>" +
+          "<p>" + esc(it.fact || it.impact || "") + "</p>" +
+          '<div class="cargo-news-foot">' + srcLinks + actionLinks + "</div>" +
+        "</article>"
+      );
+    }).join("");
+
+    return (
+      '<section class="bulletin-card is-cargo-news" id="verified-cargo-news">' +
+        '<p class="bulletin-tag">行业口岸运行动态 · 公开信源核验</p>' +
+        "<h2>近期全球空运口岸与航司运行异动</h2>" +
+        '<p class="bulletin-meta">最近巡检更新：' + esc(String(newsData.pageUpdated).slice(0, 16).replace("T", " ")) + " · 仅展示近 14 天内经公开信源核实的运行动态</p>" +
+        '<div class="cargo-news-list">' + cardsHtml + "</div>" +
+      "</section>"
+    );
+  }
+
   function render() {
     var data = window.NOTICES_DATA || {};
     var hasPinned = !!(data.pinned && data.pinned.title);
@@ -121,6 +379,7 @@
     var sections = Array.isArray(data.sections) ? data.sections.filter(function (s) {
       return s && Array.isArray(s.notices) && s.notices.length > 0;
     }) : [];
+    var newsHtml = renderVerifiedCargoNews(window.CARGO_NEWS_DATA);
 
     if (issueDateEl) {
       if (data.issueDate && (hasPinned || alerts.length || sections.length)) {
@@ -131,7 +390,7 @@
       }
     }
 
-    if (!hasPinned && !alerts.length && !sections.length) {
+    if (!hasPinned && !alerts.length && !sections.length && !newsHtml) {
       root.innerHTML =
         '<section class="bulletin-standby" aria-label="公告板当前状态">' +
           '<div class="bulletin-standby-head">' +
@@ -160,8 +419,10 @@
       );
     }
 
+    if (newsHtml) html.push(newsHtml);
     root.innerHTML = html.join("");
   }
 
+  window.renderNoticesBoard = render;
   render();
 })();

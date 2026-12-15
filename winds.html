@@ -44,11 +44,14 @@
     --cyan: #0284c7;
     --cyan-soft: #f0f9ff;
     --cyan-border: #bae6fd;
-    --map-ocean: #eaf2fb;
-    --map-ocean-grad: #dfeaf8;
-    --map-land: #fdfefe;
-    --map-land-stroke: #bdcde2;
-    --map-grid: rgba(100, 116, 139, 0.16);
+    --map-ocean: #dce8f5;
+    --map-ocean-grad: #d1e1f2;
+    --map-land: #f8fafd;
+    --map-land-stroke: #9bb0c7;
+    --map-china: #edf3fc;
+    --map-china-stroke: #4e6c8e;
+    --map-jd: #2c4a6e;
+    --map-grid: rgba(71, 85, 105, 0.18);
     --table-head: #f1f5f9;
     --table-stripe: #fafcff;
     --shadow: 0 2px 6px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.04);
@@ -84,11 +87,14 @@
     --cyan: #38bdf8;
     --cyan-soft: rgba(14, 165, 233, 0.14);
     --cyan-border: rgba(56, 189, 248, 0.35);
-    --map-ocean: #0c172b;
-    --map-ocean-grad: #091224;
-    --map-land: #182744;
-    --map-land-stroke: #2e446b;
-    --map-grid: rgba(148, 163, 184, 0.14);
+    --map-ocean: #071426;
+    --map-ocean-grad: #050e1c;
+    --map-land: #11243b;
+    --map-land-stroke: #29466a;
+    --map-china: #173252;
+    --map-china-stroke: #5683b8;
+    --map-jd: #8cb4e2;
+    --map-grid: rgba(148, 163, 184, 0.16);
     --table-head: #1b2a47;
     --table-stripe: #121d33;
     --shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
@@ -291,6 +297,7 @@
     border-radius: 14px;
     padding: 18px 20px;
     box-shadow: var(--shadow);
+    scroll-margin-top: 148px;
   }
 
   .section-head {
@@ -366,7 +373,7 @@
 
   .wind-ctl { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: var(--text-sec); }
   .wind-ctl input { width: 90px; }
-  .lat-label { paint-order: stroke; stroke: var(--map-ocean); stroke-width: 3px; stroke-linejoin: round; }
+  .lat-label { paint-order: stroke; stroke: var(--map-ocean); stroke-width: 9px; stroke-linejoin: round; }
   .legend-inline {
     display: flex;
     align-items: center;
@@ -381,7 +388,7 @@
   .map-viewport {
     position: relative;
     width: 100%;
-    aspect-ratio: 1000 / 510;
+    aspect-ratio: 3100 / 1225;
     border-radius: 12px;
     overflow: hidden;
     border: 1px solid var(--border-strong);
@@ -399,6 +406,37 @@
   #windCanvas { pointer-events: none; z-index: 2; }
   #routeSvg { z-index: 3; }
   #baseMapSvg { z-index: 1; }
+  #land-world {
+    fill: var(--map-land);
+    stroke: var(--map-land-stroke);
+    stroke-width: 1.05;
+    stroke-linejoin: round;
+  }
+  #land-borders {
+    fill: none;
+    stroke: var(--map-land-stroke);
+    stroke-width: 0.85;
+    opacity: 0.78;
+  }
+  #land-china {
+    fill: var(--map-china);
+    fill-opacity: 1;
+    stroke: var(--map-china-stroke);
+    stroke-width: 1.85;
+    stroke-linejoin: round;
+  }
+  #jd {
+    fill: none;
+    stroke: var(--map-jd);
+    stroke-width: 2.85;
+    stroke-linecap: round;
+    stroke-dasharray: none;
+  }
+  .geo-isl {
+    fill: var(--map-china-stroke);
+    stroke: var(--map-china-stroke);
+    stroke-width: 1.2;
+  }
 
   .corridor-pills {
     display: flex;
@@ -428,28 +466,35 @@
   .route-hit {
     fill: none;
     stroke: transparent;
-    stroke-width: 16;
+    stroke-width: 46;
     cursor: pointer;
   }
   .route-path {
     fill: none;
-    stroke-width: 2.6;
+    stroke-width: 7.6;
     stroke-linecap: round;
+    stroke-linejoin: round;
     transition: stroke-width 0.2s, opacity 0.2s;
     pointer-events: none;
   }
   .route-group.dimmed .route-path { opacity: 0.28; }
-  .route-group.selected .route-path { stroke-width: 4.4; filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.45)); }
+  .route-group.selected .route-path { stroke-width: 12.6; filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.48)); }
 
   .airport-node { cursor: pointer; }
+  .airport-leader {
+    stroke: var(--muted);
+    stroke-width: 2.2;
+    stroke-opacity: 0.72;
+    pointer-events: none;
+  }
   .airport-label {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 10.5px;
+    font-size: 34px;
     font-weight: 700;
     fill: var(--text);
     paint-order: stroke;
     stroke: var(--card);
-    stroke-width: 3px;
+    stroke-width: 8.5px;
     stroke-linejoin: round;
     pointer-events: none;
   }
@@ -494,10 +539,11 @@
 
   .detail-list {
     margin: 0;
-    padding-left: 17px;
+    padding-left: 0;
+    list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
     font-size: 12.5px;
     color: var(--text-sec);
   }
@@ -833,6 +879,18 @@
       padding-bottom: 2px;
     }
     .site-nav-links::-webkit-scrollbar { display: none; }
+    .site-nav-links[data-nav-fade="right"] {
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+      mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+    }
+    .site-nav-links[data-nav-fade="left"] {
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 100%);
+      mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 100%);
+    }
+    .site-nav-links[data-nav-fade="both"] {
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 28px), transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 28px), transparent 100%);
+    }
     .site-nav-links a { padding: 5px 0; }
     .top-header { position: static; }
     .site-bottom-links { flex-wrap: wrap; gap: 12px 18px; }
@@ -850,7 +908,7 @@
       <a href="routes.html">航线库</a>
       <a href="calculator.html">学习工具</a>
       <span aria-hidden="true" style="width:1px;height:14px;background:#9baec3;flex-shrink:0;"></span>
-      <a href="inquiry.html" style="color:#004cc4;font-weight:600;">询价</a>
+      <a href="inquiry.html" style="color:var(--primary);font-weight:600;">询价</a>
       <a href="wechat.html">联系</a>
       <a href="notices.html">市场公告</a>
     </nav>
@@ -960,231 +1018,100 @@
         </div>
 
         <div class="map-viewport" id="mapViewport">
-          <!-- Layer 1: Simplified Continents & Lat/Lon Grid -->
-          <svg id="baseMapSvg" viewBox="0 0 1000 510" preserveAspectRatio="none">
+          <!-- Layer 1: Real 1:50m Global Vector Base Map (Miller Projection, Standard China Territory & 30-Vertex Solid Ten-Dash Line) -->
+          <svg id="baseMapSvg" viewBox="230 115 3100 1225" preserveAspectRatio="xMidYMid meet" role="img" aria-label="全球真实矢量海岸线、标准中国国界与南海十段线底图">
             <defs>
               <radialGradient id="cnHubGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.34"/>
+                <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.30"/>
                 <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
               </radialGradient>
             </defs>
 
-            <!-- Latitude Grid Lines -->
-            <g stroke="var(--map-grid)" stroke-width="1" stroke-dasharray="4 4">
-              <line x1="0" y1="95" x2="1000" y2="95"/>
-              <line x1="0" y1="158" x2="1000" y2="158"/>
-              <line x1="0" y1="215" x2="1000" y2="215"/>
-              <line x1="0" y1="322" x2="1000" y2="322" stroke-dasharray="none" stroke-width="1.2"/>
-              <line x1="0" y1="425" x2="1000" y2="425"/>
+            <!-- Real Miller-Projected Latitude Grid Lines (60°N, 45°N, 30°N, 0°, 30°S) -->
+            <g stroke="var(--map-grid)" stroke-width="2.6" stroke-dasharray="12 12">
+              <line x1="230" y1="315.3" x2="3330" y2="315.3"/>
+              <line x1="230" y1="491.0" x2="3330" y2="491.0"/>
+              <line x1="230" y1="641.4" x2="3330" y2="641.4"/>
+              <line x1="230" y1="909.2" x2="3330" y2="909.2" stroke-dasharray="none" stroke-width="3.2"/>
+              <line x1="230" y1="1176.9" x2="3330" y2="1176.9"/>
             </g>
 
-            <!-- Simplified Stylized Continents (East-Asia Centered: Europe Left -> China Center -> Americas Right) -->
-            <g fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width="1.2" stroke-linejoin="round">
-              <!-- Europe + Russia + Asia Main Mass -->
-              <path d="M 48,138 L 65,118 L 95,105 L 135,88 L 195,72 L 290,66 L 415,68 L 535,76 L 635,92 L 658,108 L 615,125 L 555,136 L 505,155 L 472,188 L 452,216 L 435,246 L 408,256 L 396,288 L 382,316 L 368,292 L 355,264 L 325,256 L 304,288 L 286,252 L 258,236 L 238,258 L 206,246 L 196,214 L 165,196 L 135,182 L 96,178 L 62,168 Z"/>
-              <!-- UK & Ireland -->
-              <path d="M 56,120 L 73,118 L 76,136 L 60,137 Z"/>
-              <!-- Africa Horn / NE Africa -->
-              <path d="M 55,192 L 138,195 L 192,226 L 214,278 L 185,355 L 118,385 L 68,330 Z" opacity="0.72"/>
-              <!-- Japan Archipelago -->
-              <path d="M 484,172 L 502,178 L 506,198 L 486,208 L 478,194 Z"/>
-              <!-- Maritime SE Asia (Indonesia / Philippines / Borneo) -->
-              <path d="M 442,272 L 456,276 L 454,298 L 439,294 Z"/>
-              <path d="M 380,328 L 422,334 L 458,342 L 486,352 L 452,360 L 395,352 L 368,338 Z"/>
-              <path d="M 418,314 L 440,314 L 442,332 L 418,330 Z"/>
-              <!-- Australia & New Zealand -->
-              <path d="M 438,382 L 502,374 L 542,396 L 546,438 L 506,456 L 444,442 L 430,412 Z"/>
-              <path d="M 588,434 L 606,428 L 610,452 L 590,458 Z"/>
-              <!-- Alaska + North America -->
-              <path d="M 678,86 L 735,78 L 818,86 L 912,102 L 968,128 L 955,168 L 928,196 L 896,228 L 864,242 L 842,265 L 812,248 L 792,212 L 776,176 L 752,135 L 712,118 L 682,112 Z"/>
+            <!-- Authoritative Global Vector Land, Borders, China Territory, Solid Ten-Dash Line (#jd), and Diaoyu/SCS Islands -->
+            <g id="baseGeo">
+              <path id="land-world" d=""/>
+              <path id="land-borders" d=""/>
+              <path id="land-china" d=""/>
+              <path id="jd" d=""/>
+              <g id="china-islands"></g>
             </g>
 
             <!-- China Core Hub Halo -->
-            <circle cx="422" cy="216" r="56" fill="url(#cnHubGlow)"/>
+            <circle cx="1512" cy="632" r="155" fill="url(#cnHubGlow)"/>
           </svg>
 
-          <!-- Layer 2: Animated Jet Stream Particles Canvas -->
-          <canvas id="windCanvas" width="1000" height="510"></canvas>
+          <!-- Layer 2: Animated Jet Stream Particles Canvas (Exact 124:49 Aspect Match to 3100x1225 ViewBox) -->
+          <canvas id="windCanvas" width="1240" height="490"></canvas>
 
-          <!-- Layer 3: Interactive Corridors & IATA Airport Nodes -->
-          <svg id="routeSvg" viewBox="0 0 1000 510" preserveAspectRatio="none">
-            <g fill="var(--muted)" font-size="10" font-family="ui-monospace, monospace" pointer-events="none">
-              <text class="lat-label" x="990" y="91" text-anchor="end">60°N 高纬</text>
-              <text class="lat-label" x="990" y="154" text-anchor="end">45°N 中纬西风带</text>
-              <text class="lat-label" x="990" y="230" text-anchor="end">30°N 冬季急流核心带</text>
-              <text class="lat-label" x="10" y="317">0° 赤道 (ITCZ 热带辐合带)</text>
-              <text class="lat-label" x="10" y="421">30°S 南半球副热带</text>
+          <!-- Layer 3: Spherical Great-Circle Corridors & Real (lon, lat) IATA Airport Nodes -->
+          <svg id="routeSvg" viewBox="230 115 3100 1225" preserveAspectRatio="xMidYMid meet">
+            <g fill="var(--muted)" font-size="31" font-weight="600" font-family="ui-monospace, monospace" pointer-events="none">
+              <text class="lat-label" x="3302" y="303" text-anchor="end">60°N 高纬</text>
+              <text class="lat-label" x="3302" y="479" text-anchor="end">45°N 中纬西风带</text>
+              <text class="lat-label" x="3302" y="675" text-anchor="end">30°N 冬季急流核心带</text>
+              <text class="lat-label" x="258" y="896">0° 赤道 (ITCZ 热带辐合带)</text>
+              <text class="lat-label" x="258" y="1164">30°S 南半球副热带</text>
             </g>
+
             <!-- Jet Stream Banner Tag inside Map -->
-            <g id="jetMapBanner" transform="translate(620, 292)">
-              <rect x="0" y="0" width="272" height="24" rx="12" fill="var(--card)" stroke="var(--primary-border)" stroke-width="1.2" opacity="0.92"/>
-              <text id="jetBannerText" x="136" y="15.5" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">西风急流 自西→东 · 核心 120–200 kt</text>
+            <g id="jetMapBanner" transform="translate(1950, 742)">
+              <rect x="0" y="0" width="840" height="72" rx="36" fill="var(--card)" stroke="var(--primary-border)" stroke-width="3.4" opacity="0.93"/>
+              <text id="jetBannerText" x="420" y="46.5" text-anchor="middle" font-size="33" font-weight="700" fill="var(--primary)">西风急流 自西→东 · 核心 120–200 kt</text>
             </g>
 
             <!-- Summer Tropical Easterly Hint (Hidden unless summer) -->
-            <g id="tropicalEastBanner" transform="translate(225, 290)" opacity="0" style="transition: opacity 0.3s;">
-              <rect x="0" y="0" width="228" height="21" rx="10" fill="var(--card)" stroke="var(--cyan-border)" stroke-width="1" opacity="0.9"/>
-              <text x="114" y="14" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--cyan)">夏季低纬热带高空偏东风（不覆盖欧美干线）</text>
+            <g id="tropicalEastBanner" transform="translate(650, 825)" opacity="0" style="transition: opacity 0.3s;">
+              <rect x="0" y="0" width="710" height="64" rx="32" fill="var(--card)" stroke="var(--cyan-border)" stroke-width="3" opacity="0.91"/>
+              <text x="355" y="41.5" text-anchor="middle" font-size="30.5" font-weight="700" fill="var(--cyan)">夏季低纬热带高空偏东风（不覆盖欧美干线）</text>
             </g>
 
-            <!-- Route Groups -->
+            <!-- Route Groups (Hydrated with Real Spherical Great-Circle Paths on Init) -->
             <!-- 1. EU North -->
             <g class="route-group" id="rg-eu_north" onclick="selectCorridor('eu_north')">
-              <path class="route-hit" d="M 420,196 Q 268,95 98,138"/>
-              <path class="route-path" id="rp-eu_north" d="M 420,196 Q 268,95 98,138" stroke="#ef4444"/>
+              <path class="route-hit" id="rh-eu_north" d=""/>
+              <path class="route-path" id="rp-eu_north" d="" stroke="#ef4444"/>
             </g>
 
             <!-- 2. EU South + Mid-East / Central Asia -->
             <g class="route-group selected" id="rg-eu_south" onclick="selectCorridor('eu_south')">
-              <path class="route-hit" d="M 414,236 Q 302,192 224,186 Q 158,176 98,144"/>
-              <path class="route-path" id="rp-eu_south" d="M 414,236 Q 302,192 224,186 Q 158,176 98,144" stroke="#ef4444"/>
-              <!-- Sub-branch via DXB/DOH -->
-              <path class="route-path" id="rp-eu_south_me" d="M 414,242 Q 318,256 238,242 Q 168,205 98,144" stroke="#ef4444" stroke-dasharray="5 4" opacity="0.75"/>
+              <path class="route-hit" id="rh-eu_south" d=""/>
+              <path class="route-path" id="rp-eu_south" d="" stroke="#ef4444"/>
+              <path class="route-hit" id="rh-eu_south_me" d=""/>
+              <path class="route-path" id="rp-eu_south_me" d="" stroke="#ef4444" stroke-dasharray="16 12" opacity="0.78"/>
             </g>
 
             <!-- 3. US West Direct -->
             <g class="route-group" id="rg-us_west" onclick="selectCorridor('us_west')">
-              <path class="route-hit" d="M 438,208 Q 618,166 800,198"/>
-              <path class="route-path" id="rp-us_west" d="M 438,208 Q 618,166 800,198" stroke="#10b981"/>
+              <path class="route-hit" id="rh-us_west" d=""/>
+              <path class="route-path" id="rp-us_west" d="" stroke="#10b981"/>
             </g>
 
             <!-- 4. US Mid/East via ANC -->
             <g class="route-group" id="rg-us_east" onclick="selectCorridor('us_east')">
-              <path class="route-hit" d="M 438,208 Q 565,112 705,98 Q 815,126 926,174"/>
-              <path class="route-path" id="rp-us_east" d="M 438,208 Q 565,112 705,98 Q 815,126 926,174" stroke="#10b981"/>
+              <path class="route-hit" id="rh-us_east" d=""/>
+              <path class="route-path" id="rp-us_east" d="" stroke="#10b981"/>
             </g>
 
             <!-- 5. SEA & ANZ Southbound -->
             <g class="route-group" id="rg-sea_anz" onclick="selectCorridor('sea_anz')">
-              <path class="route-hit" d="M 410,238 Q 388,285 382,322 Q 452,385 528,432"/>
-              <path class="route-path" id="rp-sea_anz" d="M 410,238 Q 388,285 382,322 Q 452,385 528,432" stroke="#f59e0b"/>
+              <path class="route-hit" id="rh-sea_anz" d=""/>
+              <path class="route-path" id="rp-sea_anz" d="" stroke="#f59e0b"/>
             </g>
 
             <!-- Animated Aircraft Layer -->
             <g id="planesLayer"></g>
 
-            <!-- Airport Nodes (STRICTLY 3-LETTER IATA CODES ONLY, NO CHINESE BRACKETS) -->
-            <g id="airportNodes">
-              <!-- Europe -->
-              <g class="airport-node" onclick="selectCorridor('eu_south')">
-                <circle cx="70" cy="130" r="4" fill="#ef4444" stroke="#fff" stroke-width="1.3"/>
-                <text class="airport-label" x="64" y="122" text-anchor="end">LHR</text>
-              </g>
-              <g class="airport-node" onclick="selectCorridor('eu_north')">
-                <circle cx="86" cy="128" r="4" fill="#ef4444" stroke="#fff" stroke-width="1.3"/>
-                <text class="airport-label" x="88" y="119">AMS</text>
-              </g>
-              <g class="airport-node" onclick="selectCorridor('eu_north')">
-                <circle cx="89" cy="138" r="3.6" fill="#ef4444" stroke="#fff" stroke-width="1.2"/>
-                <text class="airport-label" x="62" y="147">LGG</text>
-              </g>
-              <g class="airport-node" onclick="selectCorridor('eu_south')">
-                <circle cx="98" cy="144" r="4.8" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>
-                <text class="airport-label" x="104" y="143">FRA</text>
-              </g>
-              <g class="airport-node" onclick="selectCorridor('eu_south')">
-                <circle cx="130" cy="154" r="3.8" fill="#ef4444" stroke="#fff" stroke-width="1.2"/>
-                <text class="airport-label" x="135" y="165">BUD</text>
-              </g>
-
-              <!-- Tech Stop / Mid-East / Central Asia -->
-              <g class="airport-node" onclick="selectCorridor('eu_south')">
-                <circle cx="302" cy="172" r="4" fill="#f59e0b" stroke="#fff" stroke-width="1.3"/>
-                <text class="airport-label" x="302" y="163" text-anchor="middle">ALA</text>
-              </g>
-              <g class="airport-node" onclick="selectCorridor('eu_south')">
-                <circle cx="276" cy="180" r="3.5" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>
-                <text class="airport-label" x="272" y="194" text-anchor="middle">TAS</text>
-              </g>
-              <g class="airport-node" onclick="selectCorridor('eu_south')">
-                <circle cx="222" cy="186" r="3.8" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>
-                <text class="airport-label" x="218" y="177" text-anchor="middle">GYD</text>
-              </g>
-              <g class="airport-node" onclick="selectCorridor('eu_south')">
-                <circle cx="238" cy="242" r="4.4" fill="#f59e0b" stroke="#fff" stroke-width="1.4"/>
-                <text class="airport-label" x="245" y="254">DXB / DWC</text>
-              </g>
-              <g class="airport-node" onclick="selectCorridor('eu_south')">
-                <circle cx="224" cy="240" r="3.6" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>
-                <text class="airport-label" x="217" y="253" text-anchor="end">DOH</text>
-              </g>
-
-              <!-- China Core Origin Hubs -->
-              <g class="airport-node">
-                <circle cx="420" cy="176" r="4.5" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>
-                <text class="airport-label" x="414" y="168" text-anchor="end">PEK</text>
-              </g>
-              <g class="airport-node">
-                <circle cx="412" cy="196" r="4.5" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>
-                <text class="airport-label" x="404" y="199" text-anchor="end">CGO</text>
-              </g>
-              <g class="airport-node">
-                <circle cx="438" cy="208" r="5.5" fill="#0284c7" stroke="#fff" stroke-width="1.8"/>
-                <text class="airport-label" x="446" y="212">PVG</text>
-              </g>
-              <g class="airport-node">
-                <circle cx="410" cy="236" r="5" fill="#0284c7" stroke="#fff" stroke-width="1.6"/>
-                <text class="airport-label" x="402" y="238" text-anchor="end">CAN</text>
-              </g>
-              <g class="airport-node">
-                <circle cx="416" cy="246" r="5" fill="#0284c7" stroke="#fff" stroke-width="1.6"/>
-                <text class="airport-label" x="424" y="254">SZX / HKG</text>
-              </g>
-
-              <!-- Japan -->
-              <g class="airport-node" onclick="selectCorridor('us_west')">
-                <circle cx="495" cy="192" r="3.8" fill="#10b981" stroke="#fff" stroke-width="1.2"/>
-                <text class="airport-label" x="503" y="196">NRT</text>
-              </g>
-
-              <!-- North America -->
-              <g class="airport-node" onclick="selectCorridor('us_east')">
-                <circle cx="705" cy="98" r="4.8" fill="#0ea5e9" stroke="#fff" stroke-width="1.5"/>
-                <text class="airport-label" x="705" y="88" text-anchor="middle">ANC</text>
-              </g>
-              <g class="airport-node" onclick="selectCorridor('us_west')">
-                <circle cx="788" cy="184" r="4.2" fill="#10b981" stroke="#fff" stroke-width="1.3"/>
-                <text class="airport-label" x="780" y="179" text-anchor="end">SFO</text>
-              </g>
-              <g class="airport-node" onclick="selectCorridor('us_west')">
-                <circle cx="800" cy="198" r="5" fill="#10b981" stroke="#fff" stroke-width="1.5"/>
-                <text class="airport-label" x="808" y="203">LAX</text>
-              </g>
-              <g class="airport-node" onclick="selectCorridor('us_east')">
-                <circle cx="890" cy="166" r="4.6" fill="#10b981" stroke="#fff" stroke-width="1.4"/>
-                <text class="airport-label" x="886" y="156" text-anchor="middle">ORD</text>
-              </g>
-              <g class="airport-node" onclick="selectCorridor('us_east')">
-                <circle cx="928" cy="174" r="4.8" fill="#10b981" stroke="#fff" stroke-width="1.5"/>
-                <text class="airport-label" x="935" y="178">JFK</text>
-              </g>
-
-              <!-- SEA & ANZ -->
-              <g class="airport-node" onclick="selectCorridor('sea_anz')">
-                <circle cx="372" cy="276" r="3.6" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>
-                <text class="airport-label" x="364" y="279" text-anchor="end">BKK</text>
-              </g>
-              <g class="airport-node" onclick="selectCorridor('sea_anz')">
-                <circle cx="390" cy="288" r="3.6" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>
-                <text class="airport-label" x="398" y="291">SGN</text>
-              </g>
-              <g class="airport-node" onclick="selectCorridor('sea_anz')">
-                <circle cx="382" cy="322" r="4.3" fill="#f59e0b" stroke="#fff" stroke-width="1.3"/>
-                <text class="airport-label" x="374" y="326" text-anchor="end">SIN</text>
-              </g>
-              <g class="airport-node" onclick="selectCorridor('sea_anz')">
-                <circle cx="528" cy="432" r="4.5" fill="#f59e0b" stroke="#fff" stroke-width="1.4"/>
-                <text class="airport-label" x="536" y="435">SYD</text>
-              </g>
-              <g class="airport-node" onclick="selectCorridor('sea_anz')">
-                <circle cx="506" cy="445" r="3.8" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>
-                <text class="airport-label" x="498" y="451" text-anchor="end">MEL</text>
-              </g>
-              <g class="airport-node" onclick="selectCorridor('sea_anz')">
-                <circle cx="598" cy="442" r="3.8" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>
-                <text class="airport-label" x="606" y="446">AKL</text>
-              </g>
-            </g>
+            <!-- Airport Nodes (Hydrated from Real (lat, lon) Coordinates, Strictly 3-Letter IATA Codes) -->
+            <g id="airportNodes"></g>
           </svg>
         </div>
       </div>
@@ -1518,11 +1445,172 @@
   </div>
 </footer>
 
+<script src="world-map-geo.js?v=20261215-8"></script>
 <script>
+  // ==================== REAL GEO PROJECTION & GREAT-CIRCLE ENGINE ====================
+  const LON_MIN = -34, LON_SPAN = 360, LAT_MAX = 80, LAT_MIN = -48, MAP_W = 3600, MAP_H = 1360;
+  const VIEW_X = 230, VIEW_Y = 115, VIEW_W = 3100, VIEW_H = 1225;
+  const CANVAS_W = 1240, CANVAS_H = 490; // Exact 0.4x scale of 3100x1225
+
+  function millerY(lat) {
+    const c = Math.max(LAT_MIN, Math.min(LAT_MAX, lat));
+    return 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * c * Math.PI / 180));
+  }
+  const Y_TOP = millerY(LAT_MAX), Y_BOT = millerY(LAT_MIN);
+
+  function projLonLat(lon, lat) {
+    const sLon = lon < LON_MIN ? lon + 360 : lon;
+    return [
+      ((sLon - LON_MIN) / LON_SPAN) * MAP_W,
+      ((Y_TOP - millerY(lat)) / (Y_TOP - Y_BOT)) * MAP_H
+    ];
+  }
+
+  // Exact WGS-84 airport coordinates (lat, lon) aligned with routes-data.js
+  const AIRPORT_GEO = {
+    LHR: { lat: 51.47163, lon: -0.46708,  corridor: 'eu_south', fill: '#ef4444', r: 12.5, dx: -16, dy:  -8, anchor: 'end',    leader: false },
+    AMS: { lat: 52.30861, lon:  4.76389,  corridor: 'eu_north', fill: '#ef4444', r: 12.5, dx:   0, dy: -18, anchor: 'middle', leader: false },
+    LGG: { lat: 50.63638, lon:  5.44278,  corridor: 'eu_north', fill: '#ef4444', r: 11.5, dx: -24, dy:  30, anchor: 'end',    leader: true  },
+    FRA: { lat: 50.03780, lon:  8.55578,  corridor: 'eu_south', fill: '#ef4444', r: 14.5, dx:  18, dy:  -4, anchor: 'start',  leader: false },
+    BUD: { lat: 47.43693, lon: 19.25559,  corridor: 'eu_south', fill: '#ef4444', r: 12.0, dx:  16, dy:  15, anchor: 'start',  leader: false },
+    GYD: { lat: 40.47278, lon: 50.05093,  corridor: 'eu_south', fill: '#f59e0b', r: 12.0, dx:  -8, dy: -18, anchor: 'middle', leader: false },
+    TAS: { lat: 41.25850, lon: 69.28230,  corridor: 'eu_south', fill: '#f59e0b', r: 11.5, dx: -14, dy:  30, anchor: 'end',    leader: false },
+    ALA: { lat: 43.35475, lon: 77.04479,  corridor: 'eu_south', fill: '#f59e0b', r: 12.5, dx:   6, dy: -18, anchor: 'middle', leader: false },
+    DOH: { lat: 25.27306, lon: 51.60806,  corridor: 'eu_south', fill: '#f59e0b', r: 11.5, dx: -16, dy:  12, anchor: 'end',    leader: false },
+    DXB: { lat: 25.25280, lon: 55.36440,  corridor: 'eu_south', fill: '#f59e0b', r: 13.5, dx:  18, dy:  -6, anchor: 'start',  leader: false },
+    DWC: { lat: 24.89617, lon: 55.16235,  corridor: 'eu_south', fill: '#f59e0b', r: 11.0, dx:  18, dy:  30, anchor: 'start',  leader: true  },
+    PEK: { lat: 40.08415, lon: 116.59274, corridor: '',         fill: '#0284c7', r: 14.0, dx: -16, dy: -12, anchor: 'end',    leader: false },
+    CGO: { lat: 34.51967, lon: 113.84080, corridor: '',         fill: '#0284c7', r: 13.5, dx: -18, dy:   8, anchor: 'end',    leader: false },
+    PVG: { lat: 31.14337, lon: 121.80520, corridor: '',         fill: '#0284c7', r: 16.0, dx:  20, dy:   8, anchor: 'start',  leader: false },
+    CAN: { lat: 23.39243, lon: 113.29870, corridor: '',         fill: '#0284c7', r: 14.5, dx: -18, dy:  -8, anchor: 'end',    leader: false },
+    SZX: { lat: 22.63877, lon: 113.80399, corridor: '',         fill: '#0284c7', r: 13.5, dx: -24, dy:  26, anchor: 'end',    leader: true  },
+    HKG: { lat: 22.30962, lon: 113.91624, corridor: '',         fill: '#0284c7', r: 15.0, dx:  20, dy:  18, anchor: 'start',  leader: false },
+    NRT: { lat: 35.76472, lon: 140.38631, corridor: 'us_west',  fill: '#10b981', r: 12.0, dx:  18, dy:  10, anchor: 'start',  leader: false },
+    ANC: { lat: 61.17436, lon: -149.9960, corridor: 'us_east',  fill: '#0ea5e9', r: 15.0, dx:   0, dy: -22, anchor: 'middle', leader: false },
+    SFO: { lat: 37.61897, lon: -122.3740, corridor: 'us_west',  fill: '#10b981', r: 13.0, dx: -18, dy:  -8, anchor: 'end',    leader: false },
+    LAX: { lat: 33.94252, lon: -118.4070, corridor: 'us_west',  fill: '#10b981', r: 15.0, dx:  18, dy:  16, anchor: 'start',  leader: false },
+    ORD: { lat: 41.97814, lon: -87.90580, corridor: 'us_east',  fill: '#10b981', r: 14.0, dx: -10, dy: -20, anchor: 'end',    leader: false },
+    JFK: { lat: 40.63975, lon: -73.77890, corridor: 'us_east',  fill: '#10b981', r: 14.5, dx:  18, dy:  12, anchor: 'start',  leader: false },
+    BKK: { lat: 13.68110, lon: 100.74720, corridor: 'sea_anz',  fill: '#f59e0b', r: 11.5, dx: -18, dy:   8, anchor: 'end',    leader: false },
+    SGN: { lat: 10.81879, lon: 106.65180, corridor: 'sea_anz',  fill: '#f59e0b', r: 11.5, dx:  18, dy:  12, anchor: 'start',  leader: false },
+    SIN: { lat:  1.35019, lon: 103.99440, corridor: 'sea_anz',  fill: '#f59e0b', r: 13.5, dx: -18, dy:  12, anchor: 'end',    leader: false },
+    SYD: { lat: -33.9461, lon: 151.17720, corridor: 'sea_anz',  fill: '#f59e0b', r: 14.0, dx:  18, dy:   6, anchor: 'start',  leader: false },
+    MEL: { lat: -37.6658, lon: 144.83730, corridor: 'sea_anz',  fill: '#f59e0b', r: 12.0, dx: -18, dy:  14, anchor: 'end',    leader: false },
+    AKL: { lat: -37.0109, lon: 174.79018, corridor: 'sea_anz',  fill: '#f59e0b', r: 12.0, dx:  18, dy:  10, anchor: 'start',  leader: false }
+  };
+
+  function greatCirclePoints(codeA, codeB, steps) {
+    const a = AIRPORT_GEO[codeA], b = AIRPORT_GEO[codeB];
+    if (!a || !b) return [];
+    const deg = Math.PI / 180;
+    const p1 = a.lat * deg, l1 = a.lon * deg;
+    const p2 = b.lat * deg, l2 = b.lon * deg;
+    const x1 = Math.cos(p1) * Math.cos(l1), y1 = Math.cos(p1) * Math.sin(l1), z1 = Math.sin(p1);
+    const x2 = Math.cos(p2) * Math.cos(l2), y2 = Math.cos(p2) * Math.sin(l2), z2 = Math.sin(p2);
+    const dot = Math.max(-1, Math.min(1, x1 * x2 + y1 * y2 + z1 * z2));
+    const om = Math.acos(dot), sinO = Math.sin(om);
+    const n = steps || 44;
+    const pts = [];
+    for (let i = 0; i <= n; i++) {
+      const t = i / n;
+      let x, y, z;
+      if (sinO < 1e-6) {
+        x = x1; y = y1; z = z1;
+      } else {
+        const k1 = Math.sin((1 - t) * om) / sinO;
+        const k2 = Math.sin(t * om) / sinO;
+        x = k1 * x1 + k2 * x2;
+        y = k1 * y1 + k2 * y2;
+        z = k1 * z1 + k2 * z2;
+      }
+      const lat = Math.atan2(z, Math.hypot(x, y)) / deg;
+      const lon = Math.atan2(y, x) / deg;
+      pts.push(projLonLat(lon, lat));
+    }
+    return pts;
+  }
+
+  function greatCircleChainD(codes, stepsPerLeg) {
+    const allPts = [];
+    for (let i = 0; i < codes.length - 1; i++) {
+      const seg = greatCirclePoints(codes[i], codes[i + 1], stepsPerLeg || 44);
+      for (let j = (i === 0 ? 0 : 1); j < seg.length; j++) {
+        allPts.push(seg[j]);
+      }
+    }
+    let d = '';
+    for (let i = 0; i < allPts.length; i++) {
+      const pt = allPts[i];
+      d += (i === 0 ? 'M' : 'L') + pt[0].toFixed(1) + ',' + pt[1].toFixed(1);
+    }
+    return d;
+  }
+
+  function hydrateWorldMapAndRoutes() {
+    const geo = window.WORLD_MAP_GEO;
+    if (geo) {
+      const lw = document.getElementById('land-world');
+      const lb = document.getElementById('land-borders');
+      const lc = document.getElementById('land-china');
+      const jd = document.getElementById('jd');
+      const isl = document.getElementById('china-islands');
+      if (lw && geo.landWorld) lw.setAttribute('d', geo.landWorld);
+      if (lb && geo.landBorders) lb.setAttribute('d', geo.landBorders);
+      if (lc && geo.landChina) lc.setAttribute('d', geo.landChina);
+      if (jd && geo.jd) jd.setAttribute('d', geo.jd);
+      if (isl && geo.islandsHtml) isl.innerHTML = geo.islandsHtml;
+    }
+
+    const CORRIDOR_CHAINS = {
+      eu_north:    { codes: ['PVG', 'FRA'], steps: 64 },
+      eu_south:    { codes: ['PVG', 'ALA', 'GYD', 'BUD', 'FRA'], steps: 28 },
+      eu_south_me: { codes: ['HKG', 'DXB', 'FRA'], steps: 40 },
+      us_west:     { codes: ['PVG', 'LAX'], steps: 64 },
+      us_east:     { codes: ['PVG', 'ANC', 'ORD', 'JFK'], steps: 38 },
+      sea_anz:     { codes: ['CAN', 'SIN', 'SYD'], steps: 40 }
+    };
+
+    Object.keys(CORRIDOR_CHAINS).forEach(key => {
+      const cfg = CORRIDOR_CHAINS[key];
+      const d = greatCircleChainD(cfg.codes, cfg.steps);
+      const rp = document.getElementById('rp-' + key);
+      const rh = document.getElementById('rh-' + key);
+      if (rp) rp.setAttribute('d', d);
+      if (rh) rh.setAttribute('d', d);
+    });
+
+    const nodesLayer = document.getElementById('airportNodes');
+    if (nodesLayer) {
+      const parts = [];
+      Object.keys(AIRPORT_GEO).forEach(code => {
+        const ap = AIRPORT_GEO[code];
+        const xy = projLonLat(ap.lon, ap.lat);
+        const cx = xy[0].toFixed(1), cy = xy[1].toFixed(1);
+        const tx = (xy[0] + ap.dx).toFixed(1), ty = (xy[1] + ap.dy).toFixed(1);
+        const clickAttr = ap.corridor ? ` onclick="selectCorridor('${ap.corridor}')"` : '';
+        const leaderLine = ap.leader
+          ? `<line class="airport-leader" x1="${cx}" y1="${cy}" x2="${(xy[0] + ap.dx * 0.78).toFixed(1)}" y2="${(xy[1] + ap.dy * 0.78).toFixed(1)}"/>`
+          : '';
+        parts.push(
+          `<g class="airport-node" data-iata="${code}"${clickAttr}>` +
+            leaderLine +
+            `<circle cx="${cx}" cy="${cy}" r="${ap.r}" fill="${ap.fill}" stroke="#ffffff" stroke-width="3.8"/>` +
+            `<text class="airport-label" x="${tx}" y="${ty}" text-anchor="${ap.anchor}">${code}</text>` +
+          `</g>`
+        );
+      });
+      nodesLayer.innerHTML = parts.join('');
+    }
+  }
+
   // ==================== STATE & DATA ====================
   let currentSeason = 'winter';
   let currentDirection = 'outbound'; // 'outbound' | 'inbound'
   let currentCorridor = 'eu_south';
+
+  function latToCanvasY(lat) {
+    return (projLonLat(120, lat)[1] - VIEW_Y) * (CANVAS_H / VIEW_H);
+  }
 
   const SEASON_DATA = {
     winter: {
@@ -1540,11 +1628,11 @@
       groundVal: '偏北季风 + 北方除冰耗油',
       groundDesc: 'PEK / CGO / TAO 等北方枢纽遇冰雪排队除冰（PVG 偶发）；地面耗油叠加空中顶风，放大欧线控载压力。',
       jetBanner: '西风急流 自西→东 · 核心 120–200 kt (南压强劲)',
-      jetBaseY: 200,
+      jetBaseY: latToCanvasY(32.5),
       jetAmp: 14,
-      jetSpread: 34,
-      jetSpeed: 1.2,
-      jetParticleCount: 165,
+      jetSpread: 33,
+      jetSpeed: 1.45,
+      jetParticleCount: 175,
       jetColorLight: 'rgba(79, 70, 229, 0.55)',
       jetColorDark: 'rgba(129, 140, 248, 0.68)',
       showTropicalEast: false,
@@ -1573,11 +1661,11 @@
       groundVal: '华南大雾前汛期 + 北方阵风',
       groundDesc: 'CAN / SZX / HKG 低云回南天与雷雨流控频发；北方春季大风与强侧风干扰起降。',
       jetBanner: '西风急流 自西→东 · 核心 70–130 kt (减弱摆动)',
-      jetBaseY: 180,
-      jetAmp: 26,
-      jetSpread: 28,
-      jetSpeed: 0.8,
-      jetParticleCount: 115,
+      jetBaseY: latToCanvasY(38.0),
+      jetAmp: 25,
+      jetSpread: 27,
+      jetSpeed: 0.98,
+      jetParticleCount: 125,
       jetColorLight: 'rgba(14, 116, 144, 0.48)',
       jetColorDark: 'rgba(56, 189, 248, 0.58)',
       showTropicalEast: false,
@@ -1606,11 +1694,11 @@
       groundVal: '台风强雷暴 + 高温性能限载',
       groundDesc: '华南/华东台风与午后雷雨导致流控和额外绕飞备份油；地面高温考验满载货机起飞推力。',
       jetBanner: '弱西风带 自西→东 · 核心 40–80 kt (北退至高纬)',
-      jetBaseY: 145,
+      jetBaseY: latToCanvasY(46.0),
       jetAmp: 10,
-      jetSpread: 20,
-      jetSpeed: 0.45,
-      jetParticleCount: 75,
+      jetSpread: 19,
+      jetSpeed: 0.56,
+      jetParticleCount: 82,
       jetColorLight: 'rgba(59, 130, 246, 0.36)',
       jetColorDark: 'rgba(96, 165, 250, 0.44)',
       showTropicalEast: true,
@@ -1639,11 +1727,11 @@
       groundVal: '雷雨消退 · 11月北方备除冰',
       groundDesc: '9–10月国内主要口岸天气晴好、流控少；11月起北方枢纽进入初雪寒潮模式。',
       jetBanner: '西风急流 自西→东 · 核心 80–150 kt (重新增强南压)',
-      jetBaseY: 188,
+      jetBaseY: latToCanvasY(36.0),
       jetAmp: 16,
-      jetSpread: 30,
-      jetSpeed: 0.95,
-      jetParticleCount: 135,
+      jetSpread: 29,
+      jetSpeed: 1.18,
+      jetParticleCount: 145,
       jetColorLight: 'rgba(99, 102, 241, 0.5)',
       jetColorDark: 'rgba(129, 140, 248, 0.6)',
       showTropicalEast: false,
@@ -2266,20 +2354,22 @@
   function makeParticle(randomX = true) {
     const s = SEASON_DATA[currentSeason];
     return {
-      x: randomX ? Math.random() * 1000 : -20,
+      x: randomX ? Math.random() * CANVAS_W : -25,
       offsetY: (Math.random() - 0.5) * 2 * s.jetSpread,
       speedMul: 0.7 + Math.random() * 0.65,
-      len: 16 + Math.random() * 24,
+      len: 18 + Math.random() * 28,
       alpha: 0.25 + Math.random() * 0.55
     };
   }
 
   function makeTropicalParticle() {
+    // Southern South China Sea -> Bay of Bengal -> Arabian Sea (48°E..120°E, 5°N..17°N)
+    const yMin = latToCanvasY(17.0), yMax = latToCanvasY(5.0);
     return {
-      x: 190 + Math.random() * 270,
-      y: 272 + Math.random() * 44,
-      speed: 0.25 + Math.random() * 0.25,
-      len: 12 + Math.random() * 14
+      x: 236 + Math.random() * 290,
+      y: yMin + Math.random() * Math.max(18, yMax - yMin),
+      speed: 0.28 + Math.random() * 0.28,
+      len: 14 + Math.random() * 16
     };
   }
 
@@ -2289,12 +2379,12 @@
     if (particles.length > targetCount) particles.length = targetCount;
 
     if (tropicalParticles.length === 0) {
-      for (let i = 0; i < 36; i++) tropicalParticles.push(makeTropicalParticle());
+      for (let i = 0; i < 40; i++) tropicalParticles.push(makeTropicalParticle());
     }
   }
 
   function jetCenterY(x, s, tick) {
-    return s.jetBaseY + Math.sin((x * 0.011) - tick * 0.005) * s.jetAmp;
+    return s.jetBaseY + Math.sin((x * 0.009) - tick * 0.005) * s.jetAmp;
   }
 
   // Animated Planes along SVG paths
@@ -2340,7 +2430,7 @@
     const s = SEASON_DATA[currentSeason];
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
 
-    ctx.clearRect(0, 0, 1000, 510);
+    ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
 
     // Subtle Jet Stream Band Ribbon
     const grad = ctx.createLinearGradient(0, s.jetBaseY - s.jetSpread * 1.4, 0, s.jetBaseY + s.jetSpread * 1.4);
@@ -2349,11 +2439,11 @@
     grad.addColorStop(1, 'rgba(99, 102, 241, 0)');
     ctx.fillStyle = grad;
     ctx.beginPath();
-    for (let x = 0; x <= 1000; x += 25) {
+    for (let x = 0; x <= CANVAS_W; x += 25) {
       const y = jetCenterY(x, s, animTick) - s.jetSpread * 1.2;
       if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
-    for (let x = 1000; x >= 0; x -= 25) {
+    for (let x = CANVAS_W; x >= 0; x -= 25) {
       const y = jetCenterY(x, s, animTick) + s.jetSpread * 1.2;
       ctx.lineTo(x, y);
     }
@@ -2368,13 +2458,13 @@
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
       p.x += s.jetSpeed * p.speedMul * windSpeedMul;
-      if (p.x > 1015) {
+      if (p.x > CANVAS_W + 20) {
         p.x = -25;
         p.offsetY = (Math.random() - 0.5) * 2 * s.jetSpread;
       }
       const y1 = jetCenterY(p.x - p.len, s, animTick) + p.offsetY;
       const y2 = jetCenterY(p.x, s, animTick) + p.offsetY;
-      ctx.lineWidth = (currentSeason === 'winter') ? 2.2 : 1.7;
+      ctx.lineWidth = (currentSeason === 'winter') ? 2.3 : 1.75;
       ctx.beginPath();
       ctx.moveTo(p.x - p.len, y1);
       ctx.lineTo(p.x, y2);
@@ -2384,9 +2474,9 @@
       if (i % 9 === 0) {
         ctx.beginPath();
         ctx.moveTo(p.x, y2);
-        ctx.lineTo(p.x - 4.5, y2 - 2.6);
+        ctx.lineTo(p.x - 4.8, y2 - 2.7);
         ctx.moveTo(p.x, y2);
-        ctx.lineTo(p.x - 4.5, y2 + 2.6);
+        ctx.lineTo(p.x - 4.8, y2 + 2.7);
         ctx.stroke();
       }
     }
@@ -2394,11 +2484,11 @@
     // Summer low-latitude Tropical Easterly Jet (East -> West: right to left)
     if (s.showTropicalEast) {
       ctx.strokeStyle = isDark ? 'rgba(56, 189, 248, 0.45)' : 'rgba(2, 132, 199, 0.38)';
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.6;
       for (let i = 0; i < tropicalParticles.length; i++) {
         const tp = tropicalParticles[i];
         tp.x -= tp.speed * windSpeedMul;
-        if (tp.x < 185) tp.x = 460;
+        if (tp.x < 230) tp.x = 528;
         ctx.beginPath();
         ctx.moveTo(tp.x + tp.len, tp.y);
         ctx.lineTo(tp.x, tp.y);
@@ -2406,24 +2496,25 @@
       }
     }
 
-    // Move SVG Aircraft Icons along paths
+    // Move SVG Aircraft Icons along Real Great-Circle SVG Paths (3.0x base scale for 3100x1225 viewBox)
     planeStates.forEach(ps => {
       const pathEl = document.getElementById(ps.pathId);
       if (!pathEl || !ps.el) return;
       const totalLen = pathEl.getTotalLength();
+      if (totalLen <= 0) return;
       ps.progress = (ps.progress + getPlaneSpeed(ps.corridor)) % 1;
 
       const t = (currentDirection === 'outbound') ? ps.progress : (1 - ps.progress);
       const pt = pathEl.getPointAtLength(t * totalLen);
-      const delta = (currentDirection === 'outbound') ? 2 : -2;
+      const delta = (currentDirection === 'outbound') ? 6 : -6;
       const tNext = Math.max(0, Math.min(totalLen, t * totalLen + delta));
       const pt2 = pathEl.getPointAtLength(tNext);
       const angle = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * (180 / Math.PI);
 
-      const scale = (ps.corridor === currentCorridor) ? 1.22 : 0.92;
-      const opacity = (ps.corridor === currentCorridor) ? '1' : '0.45';
+      const scale = ((ps.corridor === currentCorridor) ? 1.24 : 0.92) * 3.0;
+      const opacity = (ps.corridor === currentCorridor) ? '1' : '0.48';
       ps.el.setAttribute('opacity', opacity);
-      ps.el.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${angle.toFixed(1)}) scale(${scale})`);
+      ps.el.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${angle.toFixed(1)}) scale(${scale.toFixed(2)})`);
     });
 
     requestAnimationFrame(animateLoop);
@@ -2437,7 +2528,41 @@
     document.getElementById('themeBtn').textContent = next === 'dark' ? '☀️ 浅色模式' : '🌙 深色模式';
   }
 
+  // ==================== TOP NAV MOBILE AUTO-CENTER & FADE MASK ====================
+  (function initWindsTopNav() {
+    const nav = document.querySelector('.site-nav-links');
+    if (!nav) return;
+    function updateFade() {
+      const maxScroll = nav.scrollWidth - nav.clientWidth;
+      if (maxScroll <= 2) {
+        nav.removeAttribute('data-nav-fade');
+        return;
+      }
+      const atStart = nav.scrollLeft <= 3;
+      const atEnd = nav.scrollLeft >= maxScroll - 3;
+      nav.setAttribute('data-nav-fade', (!atStart && !atEnd) ? 'both' : (!atEnd ? 'right' : (!atStart ? 'left' : 'none')));
+    }
+    function centerActive() {
+      const active = nav.querySelector('[aria-current="page"]');
+      const maxScroll = nav.scrollWidth - nav.clientWidth;
+      if (active && maxScroll > 1) {
+        const nr = nav.getBoundingClientRect();
+        const ar = active.getBoundingClientRect();
+        const offsetInNav = (ar.left - nr.left) + nav.scrollLeft;
+        const target = offsetInNav - (nav.clientWidth - ar.width) / 2;
+        nav.scrollLeft = Math.max(0, Math.min(maxScroll, Math.round(target)));
+      }
+      updateFade();
+    }
+    centerActive();
+    requestAnimationFrame(centerActive);
+    window.addEventListener('load', centerActive, { once: true });
+    nav.addEventListener('scroll', updateFade, { passive: true });
+    window.addEventListener('resize', updateFade, { passive: true });
+  })();
+
   // ==================== INIT ====================
+  hydrateWorldMapAndRoutes();
   initPlanes();
   syncParticlesToSeason();
   setSeason('winter');

@@ -562,6 +562,73 @@ tr:hover td { background: var(--table-hover); }
     border-color: #38BDF8;
     color: #FFFFFF;
   }
+  .frz-carrier-cta {
+    background: linear-gradient(90deg, #0A2540 0%, #0F345B 100%);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: #F1F5F9;
+  }
+  .frz-carrier-cta-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 9px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .frz-cta-lead {
+    font-size: 13.5px;
+    color: #E2E8F0;
+  }
+  .frz-cta-lead strong {
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+  .frz-cta-lead code {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(15, 23, 42, 0.55);
+    color: #7DD3FC;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+  }
+  .frz-cta-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .frz-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 13px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .frz-cta-btn.is-primary {
+    background: #0284C7;
+    border: 1px solid #38BDF8;
+    color: #FFFFFF;
+  }
+  .frz-cta-btn.is-primary:hover {
+    background: #0369A1;
+  }
+  .frz-cta-btn.is-secondary {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    color: #E2E8F0;
+  }
+  .frz-cta-btn.is-secondary:hover {
+    border-color: #38BDF8;
+    color: #FFFFFF;
+  }
   .frz-site-footer {
     background: #071220;
     border-top: 1px solid rgba(148, 163, 184, 0.2);
@@ -592,29 +659,114 @@ tr:hover td { background: var(--table-hover); }
   }
   .frz-site-footer-links a:hover { color: #38BDF8; }
   @media (max-width: 720px) {
+    /* P1-9(3) 收敛专馆移动端常驻吸顶至单行 <=52px，内部 .nav 及次级胶囊条随页面自然滚走 */
+    .frz-site-top {
+      position: sticky;
+      top: 0;
+      z-index: 75;
+    }
+    body .nav {
+      position: static !important;
+      top: auto !important;
+    }
     .frz-site-inner {
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 8px 14px;
-      gap: 4px;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      padding: 7px 12px;
+      gap: 10px;
+      min-height: 44px;
+    }
+    .frz-site-brand {
+      font-size: 15px;
+      flex-shrink: 0;
     }
     .frz-site-nav {
+      flex: 1;
+      min-width: 0;
+      width: auto;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 13px !important;
+      padding-right: 18px;
+      -webkit-mask-image: linear-gradient(to right, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 84%, transparent 100%);
+    }
+    .frz-site-nav.is-at-end {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .frz-site-nav::-webkit-scrollbar { display: none; }
+    .frz-carrier-bar-inner { padding: 8px 12px; gap: 8px; }
+    .frz-carrier-pills {
       width: 100%;
       flex-wrap: nowrap;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      gap: 14px !important;
+      padding-right: 22px;
+      -webkit-mask-image: linear-gradient(to right, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 84%, transparent 100%);
     }
-    .frz-site-nav::-webkit-scrollbar { display: none; }
-    .frz-carrier-bar-inner { padding: 8px 14px; }
-    .frz-carrier-pills {
-      width: 100%;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
+    .frz-carrier-pills.is-at-end {
+      -webkit-mask-image: none;
+      mask-image: none;
     }
     .frz-carrier-pills::-webkit-scrollbar { display: none; }
+    .frz-carrier-cta-inner {
+      padding: 8px 12px;
+      gap: 8px;
+    }
+    .frz-cta-actions {
+      width: 100%;
+    }
+    .frz-cta-btn {
+      flex: 1;
+      padding: 7px 10px;
+      font-size: 12.5px;
+    }
+    /* P1-9(2) 专馆地图默认释放单指纵向滚屏 */
+    .mapscroll,
+    .mapscroll svg,
+    .mapbox svg,
+    .svg-scroll {
+      touch-action: pan-y;
+    }
+    /* P1-9(4) 窄屏宽表首列冻结，不透明底色 + 右侧微阴影防看串行 */
+    .tscroll table th:first-child,
+    .tscroll table td:first-child,
+    .tbl-wrap table th:first-child,
+    .tbl-wrap table td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background-color: var(--surface, var(--panel, var(--card, var(--paper, var(--bg, #FFFFFF)))));
+      box-shadow: 2px 0 6px rgba(15, 23, 42, 0.10);
+    }
+    .tscroll table thead th:first-child,
+    .tbl-wrap table thead th:first-child {
+      z-index: 4;
+      background-color: var(--panel-2, var(--surface, var(--panel, var(--card, #F1F5F9))));
+    }
+    .tscroll table td[colspan]:first-child,
+    .tbl-wrap table td[colspan]:first-child {
+      position: static;
+      box-shadow: none;
+    }
+  }
+  /* P0-3 移动端宽表与矩阵横向滚动保护：消除 .panel/.card { overflow: hidden } 同权重后序覆盖 */
+  .panel.tscroll,
+  .card.tscroll,
+  .action.tscroll,
+  .info.tscroll,
+  .tscroll,
+  .tbl-wrap,
+  .svg-scroll {
+    overflow-x: auto !important;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
   }
 </style>
 
@@ -642,6 +794,15 @@ tr:hover td { background: var(--table-hover); }
     <div class="frz-carrier-pills">
       <span class="frz-pill-label">专馆快切：</span>
       <a class="frz-carrier-pill" href="ca.html">CA · 999</a><a class="frz-carrier-pill" href="mu-ck.html">MU/CK · 781/112</a><a class="frz-carrier-pill" href="cz.html">CZ · 784</a><a class="frz-carrier-pill" href="hu-y8.html">HU/Y8 · 880/871</a><a class="frz-carrier-pill" href="3u.html">3U · 876</a><a class="frz-carrier-pill" href="o3.html">O3 · 921</a><a class="frz-carrier-pill" href="tk.html">TK · 235</a><a class="frz-carrier-pill" href="ek.html">EK · 176</a><a class="frz-carrier-pill" href="qr.html">QR · 157</a><a class="frz-carrier-pill" href="ey.html">EY · 607</a><a class="frz-carrier-pill" href="sq.html">SQ · 618</a><a class="frz-carrier-pill" href="ke.html">KE · 180</a><a class="frz-carrier-pill" href="ci.html">CI · 297</a><a class="frz-carrier-pill" href="d0.html">D0 · 936</a><a class="frz-carrier-pill" href="cv.html">CV · 172</a><a class="frz-carrier-pill" href="br.html">BR · 695</a><a class="frz-carrier-pill" href="sv.html">SV · 065</a><a class="frz-carrier-pill" href="cx.html">CX · 160</a><a class="frz-carrier-pill" href="kj.html">KJ · 994</a><a class="frz-carrier-pill is-active" href="nh-kz.html">NH/KZ · 205/933</a><a class="frz-carrier-pill" href="5y.html">5Y · 369</a><a class="frz-carrier-pill" href="lh.html">LH · 020</a><a class="frz-carrier-pill" href="et.html">ET · 071</a>
+    </div>
+  </div>
+</div>
+<div class="frz-carrier-cta" role="region" aria-label="本航司实单询价与跨航司比选导流">
+  <div class="frz-carrier-cta-inner">
+    <span class="frz-cta-lead"><strong>NH/KZ · 全日空货运 / 日本货航</strong>（主单 <code>205 / 933</code>）排舱与跨航司联动：</span>
+    <div class="frz-cta-actions">
+      <a class="frz-cta-btn is-primary" href="../inquiry.html?carrier=NH%2FKZ+%28205+%2F+933%29&from=carrier">询本航司实单舱位 →</a>
+      <a class="frz-cta-btn is-secondary" href="../routes.html#carriers=NH_KZ">在航线库总台横向比对 →</a>
     </div>
   </div>
 </div>
@@ -2211,6 +2372,8 @@ renderOpsTables();
   <div class="frz-site-footer-inner">
     <span>免责声明：基于公开时刻表与航班实飞轨迹整理，仅供国际空运航线研究参考；示意数字以航司确认为准，具体舱位、执飞机型及截单时刻以航司当日确认为准。 © 2026 冯瑞智</span>
     <div class="frz-site-footer-links">
+      <a href="../notices.html">日常市场公告</a>
+      <a href="../inquiry.html?carrier=NH%2FKZ+%28205+%2F+933%29&from=carrier">在线询价</a>
       <a href="../routes.html">全球航线库总台</a>
       <a href="../uld.html">ULD 舱门速查</a>
       <a href="../calculator.html">分泡测算工具</a>
@@ -2218,6 +2381,71 @@ renderOpsTables();
     </div>
   </div>
 </footer>
+<script id="frz-site-chrome-js">
+(function(){
+  function bindHorizontalCenterAndFade(scroller, activeSel) {
+    if (!scroller) return;
+    function updateEndState() {
+      var atEnd = scroller.scrollWidth - scroller.clientWidth - scroller.scrollLeft <= 6;
+      scroller.classList.toggle('is-at-end', atEnd);
+    }
+    var active = scroller.querySelector(activeSel);
+    if (active && scroller.scrollWidth > scroller.clientWidth) {
+      var target = active.offsetLeft - (scroller.clientWidth - active.offsetWidth) / 2;
+      scroller.scrollLeft = Math.max(0, target);
+    }
+    updateEndState();
+    scroller.addEventListener('scroll', updateEndState, { passive: true });
+    window.addEventListener('resize', updateEndState);
+  }
+  function initChromeEnhancements() {
+    bindHorizontalCenterAndFade(document.querySelector('.frz-site-nav'), '[aria-current="page"]');
+    bindHorizontalCenterAndFade(document.querySelector('.frz-carrier-pills'), '.frz-carrier-pill.is-active');
+    /* 专馆地图双指 Pointer 捏合缩放 + 1.0x 单指纵向滚屏释放 */
+    document.querySelectorAll('.mapscroll').forEach(function(wrap) {
+      var svg = wrap.querySelector('svg');
+      if (!svg) return;
+      var pts = new Map();
+      var pinch0 = null;
+      var scale = 1;
+      svg.style.touchAction = 'pan-y';
+      svg.addEventListener('pointerdown', function(e) {
+        if (e.pointerType !== 'touch') return;
+        pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pts.size === 2) {
+          var arr = Array.from(pts.values());
+          pinch0 = { d: Math.hypot(arr[1].x - arr[0].x, arr[1].y - arr[0].y) || 1, s: scale };
+          svg.style.touchAction = 'none';
+        }
+      });
+      svg.addEventListener('pointermove', function(e) {
+        if (!pts.has(e.pointerId)) return;
+        pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pts.size === 2 && pinch0) {
+          var arr = Array.from(pts.values());
+          var d = Math.hypot(arr[1].x - arr[0].x, arr[1].y - arr[0].y) || 1;
+          scale = Math.max(1, Math.min(3.5, pinch0.s * (d / pinch0.d)));
+          svg.style.width = (scale * 100).toFixed(1) + '%';
+          wrap.style.overflow = scale > 1.02 ? 'auto' : '';
+          svg.style.touchAction = scale > 1.02 ? 'pan-x pan-y' : 'pan-y';
+        }
+      });
+      function clearPt(e) {
+        pts.delete(e.pointerId);
+        if (pts.size < 2) pinch0 = null;
+        if (scale <= 1.02) svg.style.touchAction = 'pan-y';
+      }
+      svg.addEventListener('pointerup', clearPt);
+      svg.addEventListener('pointercancel', clearPt);
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initChromeEnhancements);
+  } else {
+    initChromeEnhancements();
+  }
+})();
+</script>
 
 </body>
 </html>
