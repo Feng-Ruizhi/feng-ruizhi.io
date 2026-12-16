@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>南航广分 CAN 始发客机腹舱整板销售（BSA）竞价与履约看板｜笔记｜冯瑞智</title>
+<meta name="description" content="系统拆解南航物流广分 CAN 始发客机宽体腹舱整板（BSA）全年与4-12月双标段24站运力池、13方PMC保本比重、SIN航煤15档双向联动、HAN/BKK头程联运、每月4段EQ考核与30%空舱费断崖。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://fengruizhi.cc/cz-can-bsa.html">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="南航广分 CAN 始发客机腹舱整板销售（BSA）竞价与履约看板｜冯瑞智">
+<meta property="og:description" content="24站双周期整板运力图 + SIN航煤15档双向联动 + HAN/BKK头程准入 + EQ空舱断崖与担保违约金测算器。">
+<meta property="og:image" content="https://fengruizhi.cc/og-cover.png">
+<meta property="og:url" content="https://fengruizhi.cc/cz-can-bsa.html">
+<meta property="og:type" content="article">
+<style>
+:root {
+  --bg-hero-0: #071527;
+  --bg-hero-1: #0C223F;
+  --bg-hero-2: #102A4C;
+  --paper: #F3F6F9;
+  --surface: #FFFFFF;
+  --surface-alt: #F8FAFC;
+  --ink: #0F1C2E;
+  --ink-2: #334155;
+  --ink-muted: #516275;
+  --line: #CBD5E1;
+  --line-soft: #E2E8F0;
+  --brand: #0052CC;
+  --brand-soft: #EFF6FF;
+  --green: #0A755C;
+  --amber: #9A5806;
+  --red: #BE2E24;
+  --purple: #6D28D9;
+  --sz-h1: 1.68rem;
+  --sz-h2: 1.32rem;
+  --sz-body: 0.95rem;
+  --sz-sm: 0.84375rem;
+  --radius: 8px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-size: var(--sz-body);
+  line-height: 1.56;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-x: hidden;
+}
+
+/* ===== 站点统一外壳（与 winds.html / notes.html 对齐） ===== */
+.site-skip { position: absolute; left: 12px; top: -48px; z-index: 100; padding: 8px 14px; border-radius: 8px; background: var(--brand); color: #fff; text-decoration: none; }
+.site-skip:focus { top: 12px; }
+.site-top-header { background-color: var(--paper); border-bottom: 1px solid var(--line); }
+.site-top-inner, .site-bottom-inner { width: 100%; max-width: 1040px; margin: 0 auto; padding-left: 36px; padding-right: 36px; }
+.site-top-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.site-brand { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.site-nav-links { display: flex; align-items: center; gap: 28px; font-size: 0.875rem; font-weight: 500; color: var(--ink-muted); }
+.site-nav-links a { position: relative; padding: 8px 0; color: inherit; text-decoration: none; white-space: nowrap; transition: color 0.16s ease; }
+.site-nav-links a:hover, .site-nav-links a[aria-current="page"] { color: var(--ink); }
+.site-nav-links a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background-color: var(--brand); }
+
+.tool-breadcrumb-bar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 10px 16px; padding: 12px 20px; max-width: 1360px; margin: 0 auto;
+  font-size: var(--sz-sm); color: var(--ink-muted);
+}
+.tool-breadcrumb-trail { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tool-breadcrumb-trail a { color: var(--brand); text-decoration: none; font-weight: 600; }
+.tool-breadcrumb-trail a:hover { text-decoration: underline; }
+.tool-breadcrumb-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tool-switch-link {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+  border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
+  color: var(--ink); font-size: var(--sz-sm); font-weight: 600; text-decoration: none;
+}
+.tool-switch-link:hover { border-color: var(--brand); color: var(--brand); }
+
+.wrap { max-width: 1360px; margin: 0 auto; padding: 0 20px; }
+
+/* Section Quick Jump Subnav */
+.subnav {
+  position: sticky; top: 0; z-index: 80;
+  background: rgba(7, 21, 39, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+}
+.subnav .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding-top: 9px; padding-bottom: 9px;
+}
+.brand-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: #F8FAFC; font-weight: 700; font-size: 0.92rem; white-space: nowrap;
+}
+.brand-badge {
+  background: #1D4ED8; color: #FFFFFF; padding: 2px 8px;
+  border-radius: 5px; font-size: var(--sz-sm);
+}
+.links {
+  display: flex; align-items: center; gap: 6px;
+  overflow-x: auto; max-width: 100%; scrollbar-width: none;
+}
+.links::-webkit-scrollbar { display: none; }
+.links a {
+  flex: 0 0 auto; color: #E2E8F0; text-decoration: none;
+  font-size: var(--sz-sm); padding: 4px 10px; border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+}
+.links a:hover { background: rgba(59, 130, 246, 0.28); color: #FFFFFF; }
+
+.hero {
+  background: linear-gradient(180deg, var(--bg-hero-0) 0%, var(--bg-hero-1) 62%, var(--bg-hero-2) 100%);
+  color: #F8FAFC; padding: 22px 0 24px; border-bottom: 1px solid #1E3A5F;
+}
+.hero-top {
+  display: flex; flex-wrap: wrap; align-items: flex-end;
+  justify-content: space-between; gap: 16px; margin-bottom: 15px;
+}
+.hero h1 {
+  margin: 4px 0 6px; font-size: var(--sz-h1); line-height: 1.28;
+  text-wrap: balance; color: #FFFFFF;
+}
+.eyebrow { font-size: var(--sz-sm); color: #93C5FD; font-weight: 600; }
+.hero-sub { margin: 0; color: #CBD5E1; font-size: var(--sz-body); max-width: 880px; }
+.scope-bar {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  background: rgba(15, 23, 42, 0.55); padding: 5px;
+  border-radius: var(--radius); border: 1px solid rgba(148, 163, 184, 0.28);
+}
+.scope-btn {
+  background: transparent; color: #E2E8F0; border: 1px solid transparent;
+  padding: 6px 12px; border-radius: 6px; font-size: var(--sz-sm); font-weight: 600; cursor: pointer;
+}
+.scope-btn.active { background: #2563EB; color: #FFFFFF; border-color: #60A5FA; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px; margin-bottom: 14px;
+}
+.kpi-card {
+  background: rgba(15, 31, 56, 0.78); border: 1px solid rgba(148, 163, 184, 0.26);
+  border-radius: var(--radius); padding: 12px 13px; min-width: 0;
+}
+.kpi-lbl { font-size: var(--sz-sm); color: #CBD5E1; margin-bottom: 4px; }
+.kpi-val { font-size: 1.4rem; font-weight: 800; color: #FFFFFF; line-height: 1.2; }
+.kpi-sub { font-size: var(--sz-sm); color: #93C5FD; margin-top: 4px; }
+.notice-strip {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; background: rgba(30, 58, 95, 0.65); border: 1px solid rgba(96, 165, 250, 0.38);
+  border-radius: var(--radius); padding: 9px 14px; font-size: var(--sz-sm); color: #F1F5F9;
+}
+.badge-tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-weight: 700; font-size: var(--sz-sm); }
+.badge-warn { background: #FEF3C7; color: #92400E; }
+.badge-ok { background: #D1FAE5; color: #065F46; }
+.badge-blue { background: #DBEAFE; color: #1E40AF; }
+.badge-red { background: #FEE2E2; color: #991B1B; }
+.badge-purple { background: #EDE9FE; color: #5B21B6; }
+
+.sec, header[id] { scroll-margin-top: 58px; }
+.sec { padding: 24px 0 8px; }
+.sec-head {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  justify-content: space-between; gap: 10px; margin-bottom: 14px;
+}
+.sec-head h2 { margin: 0; font-size: var(--sz-h2); color: var(--ink); }
+.sec-desc { margin: 0; font-size: var(--sz-sm); color: var(--ink-muted); }
+.panel {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 16px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+/* Map */
+.mapbox { background: #071629; border: 1px solid #1E3A5F; border-radius: var(--radius); color: #F8FAFC; overflow: hidden; }
+.map-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 10px 12px; background: #0B1E38; border-bottom: 1px solid #1E3A5F;
+}
+.tb-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.tb-label { font-size: var(--sz-sm); color: #93C5FD; font-weight: 600; margin-right: 2px; }
+.mbtn {
+  background: #102A4C; color: #E2E8F0; border: 1px solid #294B78;
+  border-radius: 5px; padding: 5px 10px; font-size: var(--sz-sm); cursor: pointer; white-space: nowrap;
+}
+.mbtn:hover:not(:disabled) { background: #1B3D6E; color: #FFFFFF; }
+.mbtn.active { background: #2563EB; color: #FFFFFF; border-color: #60A5FA; font-weight: 700; }
+.mbtn:disabled { opacity: 0.38; cursor: not-allowed; }
+.msel {
+  background: #102A4C; color: #F8FAFC; border: 1px solid #294B78;
+  border-radius: 5px; padding: 5px 9px; font-size: var(--sz-sm);
+}
+.speed-wrap {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: var(--sz-sm); color: #CBD5E1; margin-left: auto;
+}
+.speed-wrap input[type="range"] { width: 78px; accent-color: #38BDF8; }
+.map-subbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; padding: 8px 12px; background: #09192F; border-bottom: 1px solid #173154;
+}
+.legend-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: var(--sz-sm); color: #CBD5E1; }
+.lg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+.mapscroll { position: relative; width: 100%; background: #061325; }
+#worldSvg { display: block; width: 100%; height: auto; max-height: 510px; user-select: none; cursor: grab; }
+#worldSvg:active { cursor: grabbing; }
+.geo-pin, .lbl-hit { cursor: pointer; }
+#islands .geo-isl { fill: #60A5FA; }
+.map-detail { padding: 12px 14px; background: #0B1E38; border-top: 1px solid #1E3A5F; font-size: var(--sz-sm); color: #E2E8F0; }
+.detail-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.unlock-btn { background: #DC2626; color: #FFFFFF; border: none; border-radius: 5px; padding: 4px 10px; font-size: var(--sz-sm); font-weight: 700; cursor: pointer; }
+.detail-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; margin-top: 8px; }
+.dcard { background: rgba(7, 21, 39, 0.72); border: 1px solid #254670; border-radius: 6px; padding: 9px 11px; }
+
+/* Grids & Cards */
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.cat-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 15px; min-width: 0; display: flex; flex-direction: column; gap: 8px;
+}
+.cat-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.cat-title { font-weight: 800; font-size: 1.03rem; color: var(--ink); }
+.code-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.cchip {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--surface-alt); border: 1px solid var(--line); border-radius: 5px;
+  padding: 3px 8px; font-size: var(--sz-sm); font-weight: 700; color: var(--ink); cursor: pointer;
+}
+.cchip:hover { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
+.illus-box {
+  height: 88px; background: var(--surface-alt); border: 1px solid var(--line-soft);
+  border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 6px;
+}
+.pitfall-tip {
+  margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line);
+  font-size: var(--sz-sm); color: var(--red); font-weight: 600;
+}
+.svg-scroll { overflow-x: auto; max-width: 100%; }
+
+/* Full-Lifecycle Simulator */
+.calc-grid { display: grid; grid-template-columns: 1.12fr 1.18fr; gap: 16px; }
+.form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+.form-row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+.field label { display: block; font-size: var(--sz-sm); font-weight: 700; color: var(--ink-2); margin-bottom: 4px; }
+.field input, .field select {
+  width: 100%; padding: 7px 9px; border: 1px solid var(--line);
+  border-radius: 6px; font-size: var(--sz-sm); color: var(--ink); background: #FFFFFF;
+}
+.calc-res-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.res-box { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+.res-lbl { font-size: var(--sz-sm); color: var(--ink-muted); }
+.res-val { font-size: 1.25rem; font-weight: 800; color: var(--ink); margin-top: 2px; }
+.calc-alert { margin-top: 8px; padding: 9px 12px; border-radius: 6px; font-size: var(--sz-sm); font-weight: 600; }
+
+.rule-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 5px;
+  background: var(--brand); color: #FFFFFF; font-weight: 800; font-size: var(--sz-sm); margin-right: 6px;
+}
+
+/* Tables */
+.table-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.search-in { flex: 1 1 250px; min-width: 220px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 6px; font-size: var(--sz-sm); }
+.fbtn { background: var(--surface-alt); color: var(--ink-2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 11px; font-size: var(--sz-sm); font-weight: 600; cursor: pointer; }
+.fbtn.active { background: var(--brand); color: #FFFFFF; border-color: var(--brand); }
+.tscroll { overflow-x: auto; max-width: 100%; border: 1px solid var(--line); border-radius: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: var(--sz-sm); background: #FFFFFF; }
+th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line-soft); white-space: nowrap; }
+.compact-tbl th, .compact-tbl td { padding: 7px 6px; }
+th { background: #F1F5F9; color: var(--ink); font-weight: 700; cursor: pointer; user-select: none; }
+tr:hover td { background: #F8FAFC; }
+td.note-col { white-space: normal; min-width: 240px; max-width: 380px; color: var(--ink-2); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.site-disclaimer { max-width: 1360px; margin: 22px auto 0; padding: 0 20px 18px; font-size: var(--sz-sm); color: var(--ink-muted); }
+.site-bottom-footer { border-top: 1px solid var(--line); background-color: var(--paper); }
+.site-bottom-inner { min-height: 76px; padding-top: 20px; padding-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; font-size: 0.875rem; color: var(--ink-muted); }
+.site-bottom-links { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.site-bottom-links a { color: inherit; text-decoration: none; }
+.site-bottom-links a:hover { color: var(--brand); }
+
+@media (max-width: 1024px) {
+  .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-3, .calc-grid, .grid-2 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .site-top-inner, .site-bottom-inner { padding-left: 16px; padding-right: 16px; }
+  .site-top-inner {
+    min-height: auto; flex-direction: column; align-items: flex-start;
+    padding-top: 10px; padding-bottom: 8px; gap: 4px;
+  }
+  .site-brand { font-size: 1.1875rem; }
+  .site-nav-links {
+    width: 100%; max-width: 100%; flex-wrap: nowrap; overflow-x: auto;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 16px !important; padding-bottom: 2px;
+  }
+  .site-nav-links::-webkit-scrollbar { display: none; }
+  .site-nav-links a { padding: 5px 0; }
+  .subnav { position: static; }
+  .site-bottom-links { gap: 12px 18px; }
+}
+@media (max-width: 640px) {
+  .wrap, .tool-breadcrumb-bar, .site-disclaimer { padding-left: 12px; padding-right: 12px; }
+  .subnav .wrap { padding: 8px 12px; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form-row, .form-row-3, .calc-res-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { font-size: 1.34rem; }
+  .speed-wrap { margin-left: 0; }
+}
+@media print {
+  .site-top-header, .tool-breadcrumb-bar, .subnav, .map-toolbar, .table-controls { display: none !important; }
+  .panel, .cat-card { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="site-skip" href="#main">跳至正文</a>
+
+<div class="site-top-header">
+  <div class="site-top-inner">
+    <a class="site-brand" href="index.html">冯瑞智</a>
+    <nav class="site-nav-links" aria-label="主导航" style="gap:20px;">
+      <a href="index.html">首页</a>
+      <a href="notes.html" aria-current="page">笔记</a>
+      <a href="routes.html">航线库</a>
+      <a href="calculator.html">学习工具</a>
+      <a href="wechat.html">关于联系</a>
+    </nav>
+  </div>
+</div>
+
+<div class="tool-breadcrumb-bar">
+  <div class="tool-breadcrumb-trail">
+    <a href="notes.html">笔记</a>
+    <span aria-hidden="true">/</span>
+    <a href="notes.html#cat=%E8%88%AA%E7%BA%BF%E4%B8%8E%E8%BF%90%E5%8A%9B">航线与运力</a>
+    <span aria-hidden="true">/</span>
+    <span>南航广分 CAN 整板销售（BSA）竞价与履约看板</span>
+  </div>
+  <div class="tool-breadcrumb-actions">
+    <a class="tool-switch-link" href="notes.html#note=2026-12-cz-can-belly-bsa-mechanism">← 返回文字版笔记</a>
+    <a class="tool-switch-link" href="carriers/cz.html">查看 CZ 南航货运网络专馆 →</a>
+  </div>
+</div>
+
+<nav class="subnav" aria-label="看板章节导航">
+  <div class="wrap">
+    <div class="brand-pill">
+      <span class="brand-badge">CZ · CAN</span>
+      <span>整板竞价与履约拆解看板</span>
+    </div>
+    <div class="links">
+      <a href="#overview">总览指标</a>
+      <a href="#mapSec">航线地图</a>
+      <a href="#taxonomySec">航线分类</a>
+      <a href="#fuelFeederSec">燃油与头程</a>
+      <a href="#eqExitSec">EQ空舱与担保退出</a>
+      <a href="#calcSec">全链路测算器</a>
+      <a href="#tableSec">全量明细表</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="overview">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">南航物流广东分公司 · CAN 始发客机 Belly 整板（BSA / PMC 13方基准）全案拆解</div>
+        <h1>CAN 整板销售航线池、双向燃油联动、头程联运与 EQ 履约风控全景看板</h1>
+        <p class="hero-sub">涵盖双周期 24 站 / 30 班运力池、SIN 航煤 15 档负向/正向联动、国内及东南亚（HAN/BKK）头程、每月 4 段 EQ 期与 30% 空舱断崖、担保金/4周违约金与容器置换条款。</p>
+      </div>
+      <div class="scope-bar" id="heroScope">
+        <button class="scope-btn active" data-scope="ALL">4–12月双池满负荷</button>
+        <button class="scope-btn" data-scope="FY">全年池 (1–3月基准)</button>
+        <button class="scope-btn" data-scope="S412">4–12月新增池</button>
+        <button class="scope-btn" data-scope="OVERLAP">双池重叠4站</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="notice-strip">
+      <div>
+        <span class="badge-tag badge-warn">核心机制</span>
+        <span>燃油免征基准定在 <strong>150–180 USD/BBL</strong> 高位，在 <strong>80–110 USD/BBL</strong> 常态油价下长航线每月自动扣减 <strong>−2.1 ~ −2.5 元/kg</strong>（中线 <strong>−1.2 ~ −1.4</strong>，短线 <strong>−0.6 ~ −0.7</strong>）；但<strong>担保金、空舱费与 4 周退出违约金一律按签约固定价核算</strong>。</span>
+      </div>
+      <div>
+        <span class="badge-tag badge-red">履约红线</span>
+        <span>每月硬切 <strong>4 个 EQ 期</strong> · 空舱率越过 <strong>30%</strong> 罚金从 <strong>50% 跳至 100%</strong></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <!-- Section 1: Real-World Vector Route Network Map -->
+  <section class="sec" id="mapSec">
+    <div class="sec-head">
+      <h2>一、CAN 始发全球整板销售航线网络与头程准入态势图</h2>
+      <p class="sec-desc">点击任意机场圆点或三字码标签可聚光查看该站双池底价、PMC 13方保本比重、燃油航程分档及 HAN/BKK 头程准入状态</p>
+    </div>
+    <div class="mapbox">
+      <div class="map-toolbar">
+        <div class="tb-group">
+          <span class="tb-label">协议池</span>
+          <select id="modePick" class="msel" aria-label="协议池视角">
+            <option value="ALL">双池并集 · 4-12月满负荷 (24站)</option>
+            <option value="FY">仅全年协议池 (15站)</option>
+            <option value="S412">仅4-12月协议池 (13站)</option>
+            <option value="OVERLAP">双池重叠澳新航点 (4站)</option>
+          </select>
+        </div>
+        <div class="tb-group" id="mapTabs">
+          <button class="mbtn active" data-tab="GLOBAL">全球全景</button>
+          <button class="mbtn" data-tab="OCE">澳新走廊</button>
+          <button class="mbtn" data-tab="EMEA">欧非·独联体·中亚</button>
+          <button class="mbtn" data-tab="SAS">南亚走廊</button>
+          <button class="mbtn" data-tab="ASIA">东亚及东南亚</button>
+          <button class="mbtn" data-tab="NAM">北美跨太</button>
+        </div>
+        <div class="tb-group">
+          <select id="stationPick" class="msel" aria-label="航点快速定位">
+            <option value="__VIEW__">视图全览 (未锁定单站)</option>
+          </select>
+          <button class="mbtn" id="zoomInBtn" title="放大">+</button>
+          <button class="mbtn" id="zoomOutBtn" title="缩小">−</button>
+          <button class="mbtn" id="resetMapBtn">重置视图</button>
+        </div>
+        <div class="speed-wrap">
+          <label for="speedRange">航线流速</label>
+          <input type="range" id="speedRange" min="0" max="100" value="28">
+          <span id="speedVal">慢速</span>
+        </div>
+      </div>
+
+      <div class="map-subbar">
+        <div class="tb-group" id="layers">
+          <span class="tb-label">PMC板重档位</span>
+          <button class="mbtn active" data-layer="all">全部板重</button>
+          <button class="mbtn" data-layer="2000">2000kg 轻基重档</button>
+          <button class="mbtn" data-layer="2500">2500kg 标准档</button>
+          <button class="mbtn" data-layer="3000">3000kg 重板档</button>
+        </div>
+        <div class="legend-row">
+          <span><i class="lg-dot" style="background:#F43F5E;border:2px solid #FFF"></i>CAN 始发枢纽</span>
+          <span><i class="lg-dot" style="background:#34D399"></i>2000kg (1:154)</span>
+          <span><i class="lg-dot" style="background:#38BDF8"></i>2500kg (1:192)</span>
+          <span><i class="lg-dot" style="background:#FB923C"></i>3000kg (1:231)</span>
+          <span><i class="lg-dot" style="background:#A78BFA;border:1.5px solid #FFF"></i>紫环 = 全年+4-12月双池重叠站</span>
+        </div>
+      </div>
+
+      <div class="mapscroll">
+        <svg id="worldSvg" viewBox="0 0 3600 1360" preserveAspectRatio="xMidYMid meet" role="img" aria-label="CAN始发全球整板航线地图">
+          <rect x="0" y="0" width="3600" height="1360" fill="#061325"/>
+          <g id="basemap">
+            <path id="land" d="" fill="#112744" stroke="#112744" stroke-width="0.8"/>
+            <path id="borders" d="" fill="none" stroke="#1F3E66" stroke-width="1.2"/>
+            <path id="china" d="" fill="#16345B" stroke="#3B82F6" stroke-width="2.2"/>
+            <path id="jd" d="" fill="none" stroke="#60A5FA" stroke-width="2.8" stroke-linecap="round"/>
+            <g id="islands"></g>
+          </g>
+          <g id="arcs"></g>
+          <g id="particles"></g>
+          <g id="labels"></g>
+          <g id="pins"></g>
+        </svg>
+      </div>
+
+      <div class="map-detail" id="detail"></div>
+    </div>
+  </section>
+
+  <!-- Section 2: Route & Capacity Taxonomy -->
+  <section class="sec" id="taxonomySec">
+    <div class="sec-head">
+      <h2>二、航线运力池分门别类（周期重叠 · 五大走廊 · 13方容器保本密度）</h2>
+      <p class="sec-desc">结合第 10 页官方“QM/QL 板装载方数 13 方”条款精准折算三档基重保本密度，点击三字码胶囊可联动地图聚光</p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:16px">
+      <div class="cat-card">
+        <div class="cat-head">
+          <span class="cat-title">A类 · 全年协议独占航点</span>
+          <span class="badge-tag badge-blue">11站 · 94板/周 · 242.0 t/W</span>
+        </div>
+        <div>必须签全年并扛过 <strong>Q1 春节每月 4 段 EQ 考核</strong>，才能拿到的洲际长线（YVR/BUD/NBO/ADD）、南亚刚需（DAC/ISB）、西澳南澳及 KIX/BKK/HAN。</div>
+        <div class="code-chips" id="chipsFyOnly"></div>
+        <div class="pitfall-tip">Q1 补板抓手：欧美非澳航点在珠三角缺货时，可调配 HAN/BKK (+0.2 USD/kg) 或国内 (+1.0/1.5元) 头程货及特货补差填仓。</div>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-head">
+          <span class="cat-title">B类 · 4–12月新增独占航点</span>
+          <span class="badge-tag badge-ok">9站 · 102板/周 · 240.0 t/W</span>
+        </div>
+        <div>直接<strong>跳过 Q1 淡季</strong>，覆盖俄线双班（SVO 19板）、欧亚分档线（IST 8板）、中亚（TAS 6板）、巴基斯坦大盘（LHE 23板）及高频亚洲线。</div>
+        <div class="code-chips" id="chipsS4Only"></div>
+        <div class="pitfall-tip">竞价要点：价高者不仅优先中标，还享有优先挑选黄金班期权（如 SVO 挑班）及冬季减载免于末位先砍的保护。</div>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-head">
+          <span class="cat-title">C类 · 双池重叠澳新主力航点</span>
+          <span class="badge-tag badge-purple">4站 · 全年40板 + 4-12月38板</span>
+        </div>
+        <div>澳新四大核心站两池并存，4–12月池起拍底价统一高出 <strong>1.5–2.0 元/kg</strong>；叠加中航线负燃油联动（常态约 −1.3 元/kg）后真实落地成本更具韧性。</div>
+        <div class="code-chips" id="chipsOverlap"></div>
+        <div class="pitfall-tip">同线高价风控：跨池同投前务必书面确认两池是否独立评标，严防“同一航线多报价默认取最高值”拉高全年池单价。</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px">
+      <div class="panel">
+        <div class="cat-head" style="margin-bottom:10px">
+          <span class="cat-title">澳新重叠四站「全年池 vs 4–12月池」底价与板位对照</span>
+          <span class="badge-tag badge-purple">周期溢价 +1.5 ~ +2.0 元/kg</span>
+        </div>
+        <div class="svg-scroll">
+          <svg viewBox="0 0 580 250" width="580" height="250" style="display:block;max-width:100%;height:auto;min-width:550px" role="img" aria-label="澳新双池底价对比图">
+            <rect x="0" y="0" width="580" height="250" fill="#F8FAFC" rx="6"/>
+            <text x="16" y="26" fill="#0F172A" font-size="14.5" font-weight="700">航线 / 协议池航班对比</text>
+            <text x="362" y="26" fill="#1D4ED8" font-size="14" font-weight="700">■ 全年底价</text>
+            <text x="456" y="26" fill="#7C3AED" font-size="14" font-weight="700">■ 4-12月底价</text>
+            <line x1="16" y1="36" x2="564" y2="36" stroke="#CBD5E1" stroke-width="1"/>
+
+            <text x="16" y="64" fill="#0F172A" font-size="14.5" font-weight="800">CAN-AKL</text>
+            <text x="16" y="83" fill="#475569" font-size="14">全年 CZ335(10板) / 4-12月 CZ305(13板)</text>
+            <rect x="292" y="48" width="144" height="16" rx="3" fill="#2563EB"/>
+            <text x="442" y="61" fill="#1E3A8A" font-size="14" font-weight="700">18.0 元/kg</text>
+            <rect x="292" y="68" width="156" height="16" rx="3" fill="#7C3AED"/>
+            <text x="454" y="81" fill="#5B21B6" font-size="14" font-weight="700">19.5 (+1.5)</text>
+
+            <text x="16" y="114" fill="#0F172A" font-size="14.5" font-weight="800">CAN-BNE</text>
+            <text x="16" y="133" fill="#475569" font-size="14">全年 CZ635(4板) / 4-12月 CZ381(6板)</text>
+            <rect x="292" y="98" width="144" height="16" rx="3" fill="#2563EB"/>
+            <text x="442" y="111" fill="#1E3A8A" font-size="14" font-weight="700">18.0 元/kg</text>
+            <rect x="292" y="118" width="160" height="16" rx="3" fill="#7C3AED"/>
+            <text x="458" y="131" fill="#5B21B6" font-size="14" font-weight="700">20.0 (+2.0)</text>
+
+            <text x="16" y="164" fill="#0F172A" font-size="14.5" font-weight="800">CAN-MEL</text>
+            <text x="16" y="183" fill="#475569" font-size="14">全年 CZ343(8板) / 4-12月 CZ321(6板)</text>
+            <rect x="292" y="148" width="136" height="16" rx="3" fill="#2563EB"/>
+            <text x="434" y="161" fill="#1E3A8A" font-size="14" font-weight="700">17.0 元/kg</text>
+            <rect x="292" y="168" width="152" height="16" rx="3" fill="#7C3AED"/>
+            <text x="450" y="181" fill="#5B21B6" font-size="14" font-weight="700">19.0 (+2.0)</text>
+
+            <text x="16" y="214" fill="#0F172A" font-size="14.5" font-weight="800">CAN-SYD</text>
+            <text x="16" y="233" fill="#475569" font-size="14">全年 CZ8091(8板) / 4-12月 双班(13板)</text>
+            <rect x="292" y="198" width="144" height="16" rx="3" fill="#2563EB"/>
+            <text x="442" y="211" fill="#1E3A8A" font-size="14" font-weight="700">18.0 元/kg</text>
+            <rect x="292" y="218" width="160" height="16" rx="3" fill="#7C3AED"/>
+            <text x="458" y="231" fill="#5B21B6" font-size="14" font-weight="700">20.0 (+2.0)</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="cat-head" style="margin-bottom:10px">
+          <span class="cat-title">五大航区走廊板位规模与加权底价总表（4–12月满负荷口径）</span>
+          <span class="badge-tag badge-blue">合计 24站 · 274板 · 677.0 t/W</span>
+        </div>
+        <div class="tscroll">
+          <table class="compact-tbl">
+            <thead>
+              <tr>
+                <th>航区走廊</th>
+                <th class="num">站数</th>
+                <th class="num">全年</th>
+                <th class="num">4-12月</th>
+                <th class="num">总板</th>
+                <th class="num">周基重(t)</th>
+                <th class="num">底价(元)</th>
+                <th class="num">加权均价</th>
+              </tr>
+            </thead>
+            <tbody id="macroTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="cat-card">
+        <div class="cat-head">
+          <span class="cat-title">1. 2000 kg/PMC 低基重档 (1:154)</span>
+          <span class="badge-tag badge-ok">6班 · 59板/周 · 118.0 t/W</span>
+        </div>
+        <div class="illus-box">
+          <svg viewBox="0 0 316 72" width="316" height="72" style="max-width:100%;height:auto">
+            <rect x="8" y="12" width="106" height="48" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="1.8" stroke-dasharray="5 3"/>
+            <text x="61" y="33" text-anchor="middle" fill="#065F46" font-size="13.5" font-weight="800">2000kg / 13方</text>
+            <text x="61" y="51" text-anchor="middle" fill="#047857" font-size="13.5">保本 154kg/方</text>
+            <text x="124" y="33" fill="#0F172A" font-size="13.5" font-weight="700">低于 1:167 泡重线零亏舱</text>
+            <text x="124" y="53" fill="#0A755C" font-size="13.5" font-weight="700">超基重部分按广分发文计收</text>
+          </svg>
+        </div>
+        <div>按官方 <strong>QM/QL 板 13 方</strong>折算，保本密度仅 <strong>153.8 kg/CBM</strong>，普通电商泡货与带电轻货极易达标完成 EQ 基重；涵盖 <strong>SVO</strong>(19板)、<strong>SIN</strong>(16板)、<strong>TPE</strong>(10板)、<strong>ICN</strong>(8板)、<strong>ADD</strong>(6板)。</div>
+        <div class="code-chips" id="chips2000"></div>
+        <div class="pitfall-tip">核价必问：第 8 页明确“超基重重量×超基重价格”，并非板内无限免费吃泡，投标前须索取广分《板内超基重发文单价》。</div>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-head">
+          <span class="cat-title">2. 2500 kg/PMC 标准档 (1:192)</span>
+          <span class="badge-tag badge-blue">21班 · 172板/周 · 430.0 t/W</span>
+        </div>
+        <div class="illus-box">
+          <svg viewBox="0 0 316 72" width="316" height="72" style="max-width:100%;height:auto">
+            <rect x="8" y="12" width="106" height="48" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+            <text x="61" y="33" text-anchor="middle" fill="#1E40AF" font-size="13.5" font-weight="800">2500kg / 13方</text>
+            <text x="61" y="51" text-anchor="middle" fill="#1D4ED8" font-size="13.5">保本 192kg/方</text>
+            <text x="124" y="33" fill="#0F172A" font-size="13.5" font-weight="700">占全网 62.8% 板位主力</text>
+            <text x="124" y="53" fill="#1D4ED8" font-size="13.5" font-weight="700">注意 PMC→PLA/AKE 置换</text>
+          </svg>
+        </div>
+        <div>13 方保本密度为 <strong>192.3 kg/CBM</strong>，轻泡货需配少量五金/3C重货即可打满；覆盖全部澳新 6 站、<strong>DAC</strong>、<strong>BUD</strong>、<strong>IST</strong>、<strong>NBO</strong>、<strong>TAS</strong> 及日本/泰越马航线。</div>
+        <div class="code-chips" id="chips2500"></div>
+        <div class="pitfall-tip">容器置换风控：若遇装载受限按 13方 PMC 同等置换为 7.5方 PLA/ALF 或 3.5方 AKE 箱，超 150cm 托盘大件将无法入 AKE 箱！</div>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-head">
+          <span class="cat-title">3. 3000 kg/PMC 重板档 (1:231)</span>
+          <span class="badge-tag badge-red">3班 · 43板/周 · 129.0 t/W</span>
+        </div>
+        <div class="illus-box">
+          <svg viewBox="0 0 316 72" width="316" height="72" style="max-width:100%;height:auto">
+            <rect x="8" y="12" width="106" height="48" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+            <text x="61" y="33" text-anchor="middle" fill="#991B1B" font-size="13.5" font-weight="800">3000kg / 13方</text>
+            <text x="61" y="51" text-anchor="middle" fill="#B91C1C" font-size="13.5">保本 231kg/方</text>
+            <text x="124" y="33" fill="#0F172A" font-size="13.5" font-weight="700">适配：机电纺织密重底盘</text>
+            <text x="124" y="53" fill="#BE2E24" font-size="13.5" font-weight="700">防 EQ 期跌破 70% 罚全价</text>
+          </svg>
+        </div>
+        <div>13 方保本密度达 <strong>230.8 kg/CBM</strong>（扣除板边损耗实际货物需 1:260+），仅限 <strong>CAN-YVR</strong>（10板）、<strong>CAN-LHE</strong>（23板）、<strong>CAN-ISB</strong>（10板）。</div>
+        <div class="code-chips" id="chips3000"></div>
+        <div class="pitfall-tip">空舱断崖预警：纯泡货装不满 2100kg（70%基重）将直接触发 100% 签约固定价空舱重罚，必须锁定重货直客或同行拼重。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Fuel Linkage Matrix & First-Leg Feeder Rules -->
+  <section class="sec" id="fuelFeederSec">
+    <div class="sec-head">
+      <h2>三、双向燃油联动机制（15档速查）与国内/东南亚头程联运规则</h2>
+      <p class="sec-desc">挂钩标普 Platts Regional Indices - Asia Oceania (SIN Jet Fuel, USD/BBL) · 上月26日至当月25日均价核定次月1日生效</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="cat-head" style="margin-bottom:10px">
+          <span class="cat-title">SIN 航煤价格 15 档双向燃油联动附加费标准（元/kg）</span>
+          <span class="badge-tag badge-ok">150–180 USD/BBL 免征为 0</span>
+        </div>
+        <div class="tscroll" style="max-height:370px;overflow-y:auto">
+          <table class="compact-tbl">
+            <thead>
+              <tr>
+                <th>SIN 航煤均价 (USD/桶)</th>
+                <th class="num">长航线 (美加墨欧非)</th>
+                <th class="num">中航线 (澳新/中东)</th>
+                <th class="num">短航线</th>
+              </tr>
+            </thead>
+            <tbody id="fuelTbody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:10px;font-size:var(--sz-sm);color:var(--ink-2)">
+          <strong>极端油价协商机制</strong>：当月度均价高于 <strong>220 USD/桶</strong> 时触发，任一方可发书面协商通知，双方须于收到通知后 <strong>15 个工作日内</strong>就协议运价与合作模式完成协商并出具书面意见。
+        </div>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-head">
+          <span class="cat-title">头程联运定价与东南亚第六航权配额表</span>
+          <span class="badge-tag badge-red">头程不构成后段履约免责条件</span>
+        </div>
+        <div><strong>1. 价格裸价边界</strong>：竞价单价仅为 CAN 始发该航段纯空运费，不含头程/续程转运；交付与报关由客户自理。</div>
+        <div><strong>2. 国内头程一口价</strong>：使用南航国内头程运力，<strong>涉疆航线按 1.5 元/kg</strong> 结算，<strong>其余国内头段按 1.0 元/kg</strong> 结算。</div>
+        <div><strong>3. 东南亚宽体头程（+0.2 USD/kg）</strong>：按中国银行公布牌价折算人民币，<strong>向上取整并保留小数点后一位</strong>（如汇率 7.15 折算 1.43 → 按 1.5 元/kg 计）：</div>
+        <div class="tscroll" style="margin:4px 0">
+          <table class="compact-tbl">
+            <thead>
+              <tr>
+                <th>头程航线</th>
+                <th>机型与周配额</th>
+                <th>适用后段目的站 (11站)</th>
+                <th>禁走目的站 (13站)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>HAN-CAN</strong></td>
+                <td>33C belly · 4/W · <strong>8板/周</strong></td>
+                <td rowspan="2" style="white-space:normal;color:#065F46;font-weight:700">欧美、非洲、俄罗斯、澳新 (YVR/BUD/SVO/ADD/NBO + 澳新6站)</td>
+                <td rowspan="2" style="white-space:normal;color:#991B1B;font-weight:700">中东(含 IST)、日韩、中西亚、南亚、东南亚全部航线</td>
+              </tr>
+              <tr>
+                <td><strong>BKK-CAN</strong></td>
+                <td>33C belly · 3/W · <strong>6板/周</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pitfall-tip">铁律警示：“头程运力不构成后段整板销售履约的必要因素”——若头程延误或拉货没赶上 CAN 后段航班，后段 EQ 空舱费照罚不误，中转衔接务必留足余量！</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: EQ Period, 30% Deadfreight Cliff, Deposit, Evaluation, Exit & ULD Substitution -->
+  <section class="sec" id="eqExitSec">
+    <div class="sec-head">
+      <h2>四、评定决胜、每月 4 段 EQ 考核、30% 空舱费断崖、担保退出与履约置换</h2>
+      <p class="sec-desc">完整覆盖评标—签约担保—周度 EQ 结算—异常减载置换—提前退出全流程刚性条款</p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:14px">
+      <div class="panel">
+        <div class="cat-head" style="margin-bottom:10px">
+          <span class="cat-title">EQ 期空舱费「30% 断崖跳变」机制图解（70% 到货生死线）</span>
+          <span class="badge-tag badge-red">每月4期独立核算 · 禁并其他运价货</span>
+        </div>
+        <div class="svg-scroll">
+          <svg viewBox="0 0 600 216" width="600" height="216" style="display:block;max-width:100%;height:auto;min-width:560px" role="img" aria-label="EQ期30%空舱费断崖机制">
+            <rect x="0" y="0" width="600" height="216" fill="#F8FAFC" rx="6"/>
+            <text x="16" y="26" fill="#0F172A" font-size="14.5" font-weight="800">每月 4 个独立 EQ 考核期：1–7日 ｜ 8–14日 ｜ 15–21日 ｜ 22日–月末</text>
+            <line x1="16" y1="36" x2="584" y2="36" stroke="#CBD5E1" stroke-width="1"/>
+
+            <!-- Zone 1: Empty <= 30% -->
+            <rect x="16" y="48" width="272" height="96" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+            <text x="28" y="72" fill="#065F46" font-size="14.5" font-weight="800">安全缓冲带：空舱比例 ≤ 30%</text>
+            <text x="28" y="94" fill="#047857" font-size="14" font-weight="700">（即当期实际到货率 ≥ 70%）</text>
+            <text x="28" y="116" fill="#0F172A" font-size="14" font-weight="700">空舱费率 = 签约固定价 × 50%</text>
+            <text x="28" y="135" fill="#475569" font-size="14">亏舱部分半价赔付，淡季容错缓冲带</text>
+
+            <!-- Zone 2: Empty > 30% -->
+            <rect x="308" y="48" width="276" height="96" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
+            <text x="320" y="72" fill="#991B1B" font-size="14.5" font-weight="800">重罚断崖带：空舱比例 &gt; 30%</text>
+            <text x="320" y="94" fill="#B91C1C" font-size="14" font-weight="700">（即当期实际到货率 &lt; 70%）</text>
+            <text x="320" y="116" fill="#991B1B" font-size="14" font-weight="800">空舱费率 = 签约固定价 × 100%</text>
+            <text x="320" y="135" fill="#7F1D1D" font-size="14">整档跳全价！差1%多赔15%全期运费</text>
+
+            <!-- Operational Rule Box -->
+            <rect x="16" y="156" width="568" height="48" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
+            <text x="28" y="177" fill="#92400E" font-size="14" font-weight="800">止损铁律：收货落在 55%–69% 时，宁可贴钱收同行货顶上 70%！</text>
+            <text x="28" y="196" fill="#334155" font-size="14">禁并其他运价政策货冲量；CAN-IST 允许 D3/D7 落选高价标入 D5 评标。</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="grid-2" style="gap:10px">
+        <div class="cat-card">
+          <div><span class="rule-num">1</span><strong>评定决胜与悔标封杀</strong></div>
+          <div>按意向价由高到低录取，<strong>价高者享优先挑班期权</strong>；同价且板位不足时以首轮同价作底价<strong>二次竞价</strong>，再同价按<strong>出价时间先后</strong>录取。书面确认后若拒不推进，南航有权在有效期内<strong>限制该客户始发航线客/货机合作</strong>。</div>
+        </div>
+        <div class="cat-card">
+          <div><span class="rule-num">2</span><strong>新老客户担保金双轨制</strong></div>
+          <div>支持现金/中航鑫港/银行保函（办妥前交等额现金预付款）。<strong>合作≥1年老客户</strong>：<code>结算周期签约量(半月/月)×固定价×2</code>；<strong>合作&lt;1年新客户</strong>：<code>老客户标准 + 4周违约金</code>（资金占用多出整整 4 周全额运费）。</div>
+        </div>
+        <div class="cat-card">
+          <div><span class="rule-num">3</span><strong>提前30天退出与4周违约金</strong></div>
+          <div>须提前 <strong>30 天</strong>邮件申请，30 天预告期内<strong>仍须正常履约并计空舱费</strong>（终止前15天可书面申请恢复）；<strong>违约金 = 4周签约基重×签约固定价</strong>（多线累加，<strong>1000万元封顶</strong>）。</div>
+        </div>
+        <div class="cat-card">
+          <div><span class="rule-num">4</span><strong>拉货、减载末位淘汰与容器置换</strong></div>
+          <div>偶发拉货用后续自销舱优先清运或协商消减基重；航司/不可抗力取消则<strong>基重取消不补互免责</strong>；持续减载提前 2 周<strong>从签约板价最低者依次调减</strong>；装载受限按 <strong>PMC(13方) → PLA/FLA/ALF(7.5方) / AKE(3.5方)</strong> 同等方数置换。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Full-Lifecycle Bid, Fuel, Deadfreight & Deposit Simulator -->
+  <section class="sec" id="calcSec">
+    <div class="sec-head">
+      <h2>五、全链路竞价净价 · EQ 空舱断崖 · 担保金与退出违约金综合测算器（示意）</h2>
+      <p class="sec-desc">联动阶梯向上取整、单户50%上限、SIN航煤15档浮动、头程准入校验、30%空舱断崖及新老客户押金 · 仅供内部测算示意，以航司最终协议为准</p>
+    </div>
+    <div class="panel calc-grid">
+      <div>
+        <div class="form-row">
+          <div class="field" style="grid-column: 1 / -1">
+            <label for="simRowSelect">1. 选择拟竞投航班条目（共 31 条报价档位）</label>
+            <select id="simRowSelect"></select>
+          </div>
+        </div>
+        <div class="form-row-3">
+          <div class="field">
+            <label for="simAddPrice">2. 拟加价额 (元/kg)</label>
+            <input type="number" id="simAddPrice" min="0" max="50" step="0.05" value="0.40">
+          </div>
+          <div class="field">
+            <label for="simBoards">3. 拟报每周板数</label>
+            <input type="number" id="simBoards" min="1" max="30" step="1" value="3">
+          </div>
+          <div class="field">
+            <label for="simHaul">4. 燃油航程分档</label>
+            <select id="simHaul">
+              <option value="LONG">长航线 (美加墨欧非)</option>
+              <option value="MED">中航线 (澳新/中东)</option>
+              <option value="SHORT">短航线</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="simFuelBand">5. SIN 航煤月均价档位 (USD/BBL)</label>
+            <select id="simFuelBand"></select>
+          </div>
+          <div class="field">
+            <label for="simFeeder">6. 叠加南航头程联运</label>
+            <select id="simFeeder">
+              <option value="NONE">无头程 (CAN 本地交货 +0.0)</option>
+              <option value="DOM_REG">国内普通头程 (+1.0 元/kg)</option>
+              <option value="DOM_XJ">国内涉疆头程 (+1.5 元/kg)</option>
+              <option value="SEA">东南亚 HAN/BKK-CAN (+0.2 USD ≈ +1.5 元/kg)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-3">
+          <div class="field">
+            <label for="simEqFillPct">7. 单EQ期到货完成率 (%)</label>
+            <input type="number" id="simEqFillPct" min="0" max="140" step="5" value="100">
+          </div>
+          <div class="field">
+            <label for="simOverRate">8. 超基重发文价 (元/kg,示意)</label>
+            <input type="number" id="simOverRate" min="0" max="60" step="0.5" value="20.0">
+          </div>
+          <div class="field">
+            <label for="simClientType">9. 客户资历 &amp; 结算期</label>
+            <select id="simClientType">
+              <option value="OLD_HALF">老客户(≥1年) · 半月结</option>
+              <option value="OLD_MONTH">老客户(≥1年) · 月结</option>
+              <option value="NEW_HALF">新客户(&lt;1年) · 半月结</option>
+              <option value="NEW_MONTH">新客户(&lt;1年) · 月结</option>
+            </select>
+          </div>
+        </div>
+        <div id="simAlert" class="calc-alert badge-ok"></div>
+      </div>
+
+      <div>
+        <div class="calc-res-grid">
+          <div class="res-box">
+            <div class="res-lbl">签约固定单价 (担保/罚金基数)</div>
+            <div class="res-val" id="resFixedPrice">—</div>
+            <div class="res-lbl" id="resStepHint">—</div>
+          </div>
+          <div class="res-box">
+            <div class="res-lbl">叠加燃油联动+头程后实付净单价</div>
+            <div class="res-val" id="resNetPrice">—</div>
+            <div class="res-lbl" id="resFuelHint">—</div>
+          </div>
+          <div class="res-box">
+            <div class="res-lbl">单 EQ 期(按1周计) 预计总账单</div>
+            <div class="res-val" id="resEqBill">—</div>
+            <div class="res-lbl" id="resEqUnitCost">—</div>
+          </div>
+          <div class="res-box">
+            <div class="res-lbl">空舱状态 &amp; 距 70% 生死线余量</div>
+            <div class="res-val" id="resDeadStatus">—</div>
+            <div class="res-lbl" id="resDeadHint">—</div>
+          </div>
+          <div class="res-box">
+            <div class="res-lbl">需缴担保金 / 过渡现金预付款</div>
+            <div class="res-val" id="resDeposit">—</div>
+            <div class="res-lbl" id="resDepositHint">—</div>
+          </div>
+          <div class="res-box">
+            <div class="res-lbl">中途提前退出违约金 (4周固定费)</div>
+            <div class="res-val" id="resExitPenalty">—</div>
+            <div class="res-lbl" id="resExitHint">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Master Searchable & Filterable Data Table -->
+  <section class="sec" id="tableSec">
+    <div class="sec-head">
+      <h2>六、全量整板销售航线、保本密度与头程准入明细速查表</h2>
+      <p class="sec-desc">支持「逐航班报价明细（31行）」与「按目的港合并对照（24站）」双视图切换，点击表头可排序，点击任意行可联动地图聚光</p>
+    </div>
+    <div class="panel">
+      <div class="table-controls">
+        <input type="search" id="searchInput" class="search-in" placeholder="搜索三字码 / 航班号 / 航区或国家（如 SVO、CZ329、澳洲、巴基斯坦）">
+        <div class="tb-group" id="viewSwitch">
+          <button class="fbtn active" data-view="rows">逐航班明细 (31)</button>
+          <button class="fbtn" data-view="stations">按目的港汇总 (24)</button>
+        </div>
+        <div class="tb-group" id="poolFilter">
+          <button class="fbtn active" data-pool="ALL">全部协议池</button>
+          <button class="fbtn" data-pool="FY">全年池</button>
+          <button class="fbtn" data-pool="S412">4-12月池</button>
+          <button class="fbtn" data-pool="OVERLAP">双池重叠站</button>
+        </div>
+        <div class="tb-group" id="pmcFilter">
+          <button class="fbtn active" data-pmc="ALL">全部板重</button>
+          <button class="fbtn" data-pmc="2000">2000kg</button>
+          <button class="fbtn" data-pmc="2500">2500kg</button>
+          <button class="fbtn" data-pmc="3000">3000kg</button>
+        </div>
+      </div>
+
+      <div class="tscroll">
+        <table id="dataTable">
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<p class="site-disclaimer">注：本看板基于公开推介方案整理拆解，测算器中的超基重发文单价、汇率折算与盈亏数字为实务学习示意数字以航司确认为准，不作为实时订舱承诺。</p>
+<footer class="site-bottom-footer">
+  <div class="site-bottom-inner">
+    <span>© 2026 冯瑞智 · 深圳大运国际航空货运</span>
+    <div class="site-bottom-links">
+      <a href="index.html">返回首页</a>
+      <a href="notes.html">全部笔记</a>
+      <a href="routes.html">全球航线库</a>
+      <a href="calculator.html">学习工具</a>
+      <a href="wechat.html">关于与联系</a>
+      <a href="https://www.linkedin.com/in/%E7%91%9E%E6%99%BA-%E5%86%AF-088648386/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script src="world-map-geo.js?v=20261216-1"></script>
+<script id="bsaData" type="application/json">{"proj":{"lon_min":-34.0,"lat_max":80.0,"lat_min":-48.0,"w":3600.0,"h":1360.0},"stations":{"CAN":{"code":"CAN","coord":[23.3924,113.2988],"macro":"HUB","region":"始发枢纽","kw":"中国 华南 珠三角","isHub":true,"haul":"SHORT","seaFeeder":false},"YVR":{"code":"YVR","coord":[49.1967,-123.1815],"macro":"NAM","region":"北美","haul":"LONG","seaFeeder":true,"kw":"加拿大 美加 北美","isHub":false,"hasFY":true,"hasS412":false,"overlap":false,"pmcs":[3000],"fyBoards":10,"s4Boards":0,"allBoards":10,"fyTons":30.0,"s4Tons":0,"allTons":30.0,"minPrice":32.0,"maxPrice":32.0,"step":1.0},"BUD":{"code":"BUD","coord":[47.4369,19.2556],"macro":"EMEA","region":"欧洲","haul":"LONG","seaFeeder":true,"kw":"匈牙利 东欧 中东欧 欧洲","isHub":false,"hasFY":true,"hasS412":false,"overlap":false,"pmcs":[2500],"fyBoards":6,"s4Boards":0,"allBoards":6,"fyTons":15.0,"s4Tons":0,"allTons":15.0,"minPrice":29.5,"maxPrice":29.5,"step":1.0},"SVO":{"code":"SVO","coord":[55.9726,37.4146],"macro":"EMEA","region":"独联体","haul":"LONG","seaFeeder":true,"kw":"俄罗斯 俄线 独联体","isHub":false,"hasFY":false,"hasS412":true,"overlap":false,"pmcs":[2000],"fyBoards":0,"s4Boards":19,"allBoards":19,"fyTons":0,"s4Tons":38.0,"allTons":38.0,"minPrice":31.0,"maxPrice":31.0,"step":0.2},"IST":{"code":"IST","coord":[41.2753,28.7519],"macro":"EMEA","region":"欧亚/中东","haul":"MED","seaFeeder":false,"kw":"土耳其 欧亚 中东","isHub":false,"hasFY":false,"hasS412":true,"overlap":false,"pmcs":[2500],"fyBoards":0,"s4Boards":8,"allBoards":8,"fyTons":0,"s4Tons":20.0,"allTons":20.0,"minPrice":24.0,"maxPrice":27.0,"step":0.2},"ADD":{"code":"ADD","coord":[8.9779,38.7993],"macro":"EMEA","region":"非洲","haul":"LONG","seaFeeder":true,"kw":"埃塞俄比亚 东非 非洲","isHub":false,"hasFY":true,"hasS412":false,"overlap":false,"pmcs":[2000],"fyBoards":6,"s4Boards":0,"allBoards":6,"fyTons":12.0,"s4Tons":0,"allTons":12.0,"minPrice":27.0,"maxPrice":27.0,"step":0.2},"NBO":{"code":"NBO","coord":[-1.3192,36.9278],"macro":"EMEA","region":"非洲","haul":"LONG","seaFeeder":true,"kw":"肯尼亚 东非 非洲","isHub":false,"hasFY":true,"hasS412":false,"overlap":false,"pmcs":[2500],"fyBoards":8,"s4Boards":0,"allBoards":8,"fyTons":20.0,"s4Tons":0,"allTons":20.0,"minPrice":29.0,"maxPrice":29.0,"step":0.2},"TAS":{"code":"TAS","coord":[41.2579,69.2812],"macro":"EMEA","region":"中亚","haul":"SHORT","seaFeeder":false,"kw":"乌兹别克斯坦 中亚","isHub":false,"hasFY":false,"hasS412":true,"overlap":false,"pmcs":[2500],"fyBoards":0,"s4Boards":6,"allBoards":6,"fyTons":0,"s4Tons":15.0,"allTons":15.0,"minPrice":15.5,"maxPrice":15.5,"step":0.2},"ISB":{"code":"ISB","coord":[33.549,72.8256],"macro":"SAS","region":"南亚","haul":"SHORT","seaFeeder":false,"kw":"巴基斯坦 南亚","isHub":false,"hasFY":true,"hasS412":false,"overlap":false,"pmcs":[3000],"fyBoards":10,"s4Boards":0,"allBoards":10,"fyTons":30.0,"s4Tons":0,"allTons":30.0,"minPrice":14.0,"maxPrice":14.0,"step":0.2},"LHE":{"code":"LHE","coord":[31.5216,74.4036],"macro":"SAS","region":"南亚","haul":"SHORT","seaFeeder":false,"kw":"巴基斯坦 南亚","isHub":false,"hasFY":false,"hasS412":true,"overlap":false,"pmcs":[3000],"fyBoards":0,"s4Boards":23,"allBoards":23,"fyTons":0,"s4Tons":69.0,"allTons":69.0,"minPrice":11.2,"maxPrice":11.2,"step":0.2},"DAC":{"code":"DAC","coord":[23.8433,90.3978],"macro":"SAS","region":"南亚","haul":"SHORT","seaFeeder":false,"kw":"孟加拉 孟加拉国 南亚","isHub":false,"hasFY":true,"hasS412":false,"overlap":false,"pmcs":[2500],"fyBoards":28,"s4Boards":0,"allBoards":28,"fyTons":70.0,"s4Tons":0,"allTons":70.0,"minPrice":11.5,"maxPrice":11.5,"step":0.2},"HND":{"code":"HND","coord":[35.5494,139.7798],"macro":"ASIA","region":"东亚","haul":"SHORT","seaFeeder":false,"kw":"日本 日韩 东亚","isHub":false,"hasFY":false,"hasS412":true,"overlap":false,"pmcs":[2500],"fyBoards":0,"s4Boards":7,"allBoards":7,"fyTons":0,"s4Tons":17.5,"allTons":17.5,"minPrice":9.5,"maxPrice":9.5,"step":0.2},"KIX":{"code":"KIX","coord":[34.4347,135.2442],"macro":"ASIA","region":"东亚","haul":"SHORT","seaFeeder":false,"kw":"日本 日韩 东亚","isHub":false,"hasFY":true,"hasS412":false,"overlap":false,"pmcs":[2500],"fyBoards":10,"s4Boards":0,"allBoards":10,"fyTons":25.0,"s4Tons":0,"allTons":25.0,"minPrice":9.0,"maxPrice":9.0,"step":0.2},"ICN":{"code":"ICN","coord":[37.4602,126.4407],"macro":"ASIA","region":"东亚","haul":"SHORT","seaFeeder":false,"kw":"韩国 日韩 东亚","isHub":false,"hasFY":false,"hasS412":true,"overlap":false,"pmcs":[2000],"fyBoards":0,"s4Boards":8,"allBoards":8,"fyTons":0,"s4Tons":16.0,"allTons":16.0,"minPrice":7.0,"maxPrice":7.0,"step":0.2},"TPE":{"code":"TPE","coord":[25.0797,121.2342],"macro":"ASIA","region":"东亚","haul":"SHORT","seaFeeder":false,"kw":"台湾 东亚","isHub":false,"hasFY":false,"hasS412":true,"overlap":false,"pmcs":[2000],"fyBoards":0,"s4Boards":10,"allBoards":10,"fyTons":0,"s4Tons":20.0,"allTons":20.0,"minPrice":9.0,"maxPrice":9.0,"step":0.2},"SIN":{"code":"SIN","coord":[1.3644,103.9915],"macro":"ASIA","region":"东南亚","haul":"SHORT","seaFeeder":false,"kw":"新加坡 星马 东南亚","isHub":false,"hasFY":false,"hasS412":true,"overlap":false,"pmcs":[2000],"fyBoards":0,"s4Boards":16,"allBoards":16,"fyTons":0,"s4Tons":32.0,"allTons":32.0,"minPrice":9.5,"maxPrice":9.5,"step":0.2},"KUL":{"code":"KUL","coord":[2.7456,101.7099],"macro":"ASIA","region":"东南亚","haul":"SHORT","seaFeeder":false,"kw":"马来西亚 星马 东南亚","isHub":false,"hasFY":false,"hasS412":true,"overlap":false,"pmcs":[2500],"fyBoards":0,"s4Boards":5,"allBoards":5,"fyTons":0,"s4Tons":12.5,"allTons":12.5,"minPrice":8.5,"maxPrice":8.5,"step":0.2},"BKK":{"code":"BKK","coord":[13.69,100.7501],"macro":"ASIA","region":"东南亚","haul":"SHORT","seaFeeder":false,"kw":"泰国 东南亚","isHub":false,"hasFY":true,"hasS412":false,"overlap":false,"pmcs":[2500],"fyBoards":6,"s4Boards":0,"allBoards":6,"fyTons":15.0,"s4Tons":0,"allTons":15.0,"minPrice":6.0,"maxPrice":6.0,"step":0.2},"HAN":{"code":"HAN","coord":[21.2212,105.8072],"macro":"ASIA","region":"东南亚","haul":"SHORT","seaFeeder":false,"kw":"越南 东南亚","isHub":false,"hasFY":true,"hasS412":false,"overlap":false,"pmcs":[2500],"fyBoards":8,"s4Boards":0,"allBoards":8,"fyTons":20.0,"s4Tons":0,"allTons":20.0,"minPrice":5.0,"maxPrice":5.0,"step":0.2},"SYD":{"code":"SYD","coord":[-33.9399,151.1753],"macro":"OCE","region":"澳新","haul":"MED","seaFeeder":true,"kw":"澳大利亚 澳洲 澳新","isHub":false,"hasFY":true,"hasS412":true,"overlap":true,"pmcs":[2500],"fyBoards":8,"s4Boards":13,"allBoards":21,"fyTons":20.0,"s4Tons":32.5,"allTons":52.5,"minPrice":18.0,"maxPrice":20.0,"step":0.2},"MEL":{"code":"MEL","coord":[-37.669,144.841],"macro":"OCE","region":"澳新","haul":"MED","seaFeeder":true,"kw":"澳大利亚 澳洲 澳新","isHub":false,"hasFY":true,"hasS412":true,"overlap":true,"pmcs":[2500],"fyBoards":8,"s4Boards":6,"allBoards":14,"fyTons":20.0,"s4Tons":15.0,"allTons":35.0,"minPrice":17.0,"maxPrice":19.0,"step":0.2},"BNE":{"code":"BNE","coord":[-27.3842,153.1175],"macro":"OCE","region":"澳新","haul":"MED","seaFeeder":true,"kw":"澳大利亚 澳洲 澳新","isHub":false,"hasFY":true,"hasS412":true,"overlap":true,"pmcs":[2500],"fyBoards":4,"s4Boards":6,"allBoards":10,"fyTons":10.0,"s4Tons":15.0,"allTons":25.0,"minPrice":18.0,"maxPrice":20.0,"step":0.2},"PER":{"code":"PER","coord":[-31.9403,115.9672],"macro":"OCE","region":"澳新","haul":"MED","seaFeeder":true,"kw":"澳大利亚 澳洲 西澳 澳新","isHub":false,"hasFY":true,"hasS412":false,"overlap":false,"pmcs":[2500],"fyBoards":6,"s4Boards":0,"allBoards":6,"fyTons":15.0,"s4Tons":0,"allTons":15.0,"minPrice":18.0,"maxPrice":18.0,"step":0.2},"ADL":{"code":"ADL","coord":[-34.945,138.5306],"macro":"OCE","region":"澳新","haul":"MED","seaFeeder":true,"kw":"澳大利亚 澳洲 南澳 澳新","isHub":false,"hasFY":true,"hasS412":false,"overlap":false,"pmcs":[2500],"fyBoards":6,"s4Boards":0,"allBoards":6,"fyTons":15.0,"s4Tons":0,"allTons":15.0,"minPrice":15.0,"maxPrice":15.0,"step":0.2},"AKL":{"code":"AKL","coord":[-37.0082,174.785],"macro":"OCE","region":"澳新","haul":"MED","seaFeeder":true,"kw":"新西兰 澳新","isHub":false,"hasFY":true,"hasS412":true,"overlap":true,"pmcs":[2500],"fyBoards":10,"s4Boards":13,"allBoards":23,"fyTons":25.0,"s4Tons":32.5,"allTons":57.5,"minPrice":18.0,"maxPrice":19.5,"step":0.2}},"rows":[{"id":"FY-01","seq":1,"pool":"FY","poolLabel":"全年","dest":"ADD","flight":"CZ5039","freq":2,"days":"2/W","boards":6,"pmc":2000,"price":27.0,"step":0.2,"note":"2000kg低基重(13方保本比重1:154)+长线负燃油弹性+支持HAN/BKK头程","macro":"EMEA","region":"非洲","haul":"LONG","seaFeeder":true,"kw":"埃塞俄比亚 东非 非洲","capSingle":3,"tonsWeek":12.0,"boardMinCNY":54000,"weekMinCNY":324000,"density":154,"overlap":false},{"id":"FY-02","seq":2,"pool":"FY","poolLabel":"全年","dest":"ADL","flight":"CZ663","freq":3,"days":"3/W","boards":6,"pmc":2500,"price":15.0,"step":0.2,"note":"澳新最低底价航点（15.0元/kg），全年池独占，支持HAN/BKK头程","macro":"OCE","region":"澳新","haul":"MED","seaFeeder":true,"kw":"澳大利亚 澳洲 南澳 澳新","capSingle":3,"tonsWeek":15.0,"boardMinCNY":37500,"weekMinCNY":225000,"density":192,"overlap":false},{"id":"FY-03","seq":3,"pool":"FY","poolLabel":"全年","dest":"AKL","flight":"CZ335","freq":5,"days":"5/W","boards":10,"pmc":2500,"price":18.0,"step":0.2,"note":"较4-12月池CZ305底价低1.5元/kg，需扛Q1每月4段EQ考核","macro":"OCE","region":"澳新","haul":"MED","seaFeeder":true,"kw":"新西兰 澳新","capSingle":5,"tonsWeek":25.0,"boardMinCNY":45000,"weekMinCNY":450000,"density":192,"overlap":true},{"id":"FY-04","seq":4,"pool":"FY","poolLabel":"全年","dest":"BKK","flight":"CZ3081","freq":3,"days":"3/W","boards":6,"pmc":2500,"price":6.0,"step":0.2,"note":"短途低门槛线；回程BKK-CAN同步放出3/W共6板作洲际头程","macro":"ASIA","region":"东南亚","haul":"SHORT","seaFeeder":false,"kw":"泰国 东南亚","capSingle":3,"tonsWeek":15.0,"boardMinCNY":15000,"weekMinCNY":90000,"density":192,"overlap":false},{"id":"FY-05","seq":5,"pool":"FY","poolLabel":"全年","dest":"BNE","flight":"CZ635/CZ8161","freq":3,"days":"3/W","boards":4,"pmc":2500,"price":18.0,"step":0.2,"note":"全表最小周板量（4板/周，单户上限2板），较4-12月池低2.0元/kg","macro":"OCE","region":"澳新","haul":"MED","seaFeeder":true,"kw":"澳大利亚 澳洲 澳新","capSingle":2,"tonsWeek":10.0,"boardMinCNY":45000,"weekMinCNY":180000,"density":192,"overlap":true},{"id":"FY-06","seq":6,"pool":"FY","poolLabel":"全年","dest":"BUD","flight":"CZ649","freq":3,"days":"3/W","boards":6,"pmc":2500,"price":29.5,"step":1.0,"note":"1.0元加价阶梯；长线负燃油扣减空间大，支持HAN/BKK及国内头程","macro":"EMEA","region":"欧洲","haul":"LONG","seaFeeder":true,"kw":"匈牙利 东欧 中东欧 欧洲","capSingle":3,"tonsWeek":15.0,"boardMinCNY":73750,"weekMinCNY":442500,"density":192,"overlap":false},{"id":"FY-07","seq":7,"pool":"FY","poolLabel":"全年","dest":"DAC","flight":"CZ391","freq":7,"days":"7/W","boards":28,"pmc":2500,"price":11.5,"step":0.2,"note":"全网单班最大板量（28板/周）；不适用HAN/BKK东南亚头程","macro":"SAS","region":"南亚","haul":"SHORT","seaFeeder":false,"kw":"孟加拉 孟加拉国 南亚","capSingle":14,"tonsWeek":70.0,"boardMinCNY":28750,"weekMinCNY":805000,"density":192,"overlap":false},{"id":"FY-08","seq":8,"pool":"FY","poolLabel":"全年","dest":"HAN","flight":"CZ3049","freq":4,"days":"4/W","boards":8,"pmc":2500,"price":5.0,"step":0.2,"note":"全网最低底价（5.0元/kg）；回程HAN-CAN同步放出4/W共8板作洲际头程","macro":"ASIA","region":"东南亚","haul":"SHORT","seaFeeder":false,"kw":"越南 东南亚","capSingle":4,"tonsWeek":20.0,"boardMinCNY":12500,"weekMinCNY":100000,"density":192,"overlap":false},{"id":"FY-09","seq":9,"pool":"FY","poolLabel":"全年","dest":"ISB","flight":"CZ8069","freq":5,"days":"5/W","boards":10,"pmc":3000,"price":14.0,"step":0.2,"note":"3000kg重板(13方保本比重1:231)，需重货底盘严防EQ期跌破70%","macro":"SAS","region":"南亚","haul":"SHORT","seaFeeder":false,"kw":"巴基斯坦 南亚","capSingle":5,"tonsWeek":30.0,"boardMinCNY":42000,"weekMinCNY":420000,"density":231,"overlap":false},{"id":"FY-10","seq":10,"pool":"FY","poolLabel":"全年","dest":"KIX","flight":"CZ389","freq":7,"days":"7/W","boards":10,"pmc":2500,"price":9.0,"step":0.2,"note":"日本主力天天班腹舱，全年池独占；不适用东南亚头程","macro":"ASIA","region":"东亚","haul":"SHORT","seaFeeder":false,"kw":"日本 日韩 东亚","capSingle":5,"tonsWeek":25.0,"boardMinCNY":22500,"weekMinCNY":225000,"density":192,"overlap":false},{"id":"FY-11","seq":11,"pool":"FY","poolLabel":"全年","dest":"MEL","flight":"CZ343","freq":7,"days":"7/W","boards":8,"pmc":2500,"price":17.0,"step":0.2,"note":"澳东最低底价（17.0元/kg），Q1缺货时可借HAN/BKK或国内头程补板","macro":"OCE","region":"澳新","haul":"MED","seaFeeder":true,"kw":"澳大利亚 澳洲 澳新","capSingle":4,"tonsWeek":20.0,"boardMinCNY":42500,"weekMinCNY":340000,"density":192,"overlap":true},{"id":"FY-12","seq":12,"pool":"FY","poolLabel":"全年","dest":"NBO","flight":"CZ633","freq":2,"days":"2/W","boards":8,"pmc":2500,"price":29.0,"step":0.2,"note":"东非高价线（单班4板），享长线负燃油扣减及东南亚头程准入","macro":"EMEA","region":"非洲","haul":"LONG","seaFeeder":true,"kw":"肯尼亚 东非 非洲","capSingle":4,"tonsWeek":20.0,"boardMinCNY":72500,"weekMinCNY":580000,"density":192,"overlap":false},{"id":"FY-13","seq":13,"pool":"FY","poolLabel":"全年","dest":"PER","flight":"CZ319","freq":4,"days":"4/W","boards":6,"pmc":2500,"price":18.0,"step":0.2,"note":"西澳直飞唯一整板池，全年池独占，支持HAN/BKK头程","macro":"OCE","region":"澳新","haul":"MED","seaFeeder":true,"kw":"澳大利亚 澳洲 西澳 澳新","capSingle":3,"tonsWeek":15.0,"boardMinCNY":45000,"weekMinCNY":270000,"density":192,"overlap":false},{"id":"FY-14","seq":14,"pool":"FY","poolLabel":"全年","dest":"SYD","flight":"CZ8091","freq":7,"days":"7/W","boards":8,"pmc":2500,"price":18.0,"step":0.2,"note":"较4-12月池低2.0元/kg；跨池同投须确认分池独立计价","macro":"OCE","region":"澳新","haul":"MED","seaFeeder":true,"kw":"澳大利亚 澳洲 澳新","capSingle":4,"tonsWeek":20.0,"boardMinCNY":45000,"weekMinCNY":360000,"density":192,"overlap":true},{"id":"FY-15","seq":15,"pool":"FY","poolLabel":"全年","dest":"YVR","flight":"CZ329","freq":5,"days":"5/W","boards":10,"pmc":3000,"price":32.0,"step":1.0,"note":"最高底价32.0+1.0阶梯+3000kg重板；加价领先可防冬季逆风减载先砍","macro":"NAM","region":"北美","haul":"LONG","seaFeeder":true,"kw":"加拿大 美加 北美","capSingle":5,"tonsWeek":30.0,"boardMinCNY":96000,"weekMinCNY":960000,"density":231,"overlap":false},{"id":"S4-01","seq":1,"pool":"S412","poolLabel":"4-12月","dest":"AKL","flight":"CZ305","freq":7,"days":"7/W","boards":13,"pmc":2500,"price":19.5,"step":0.2,"note":"跳过Q1淡季天天班主力，单户上限7板，支持HAN/BKK头程","macro":"OCE","region":"澳新","haul":"MED","seaFeeder":true,"kw":"新西兰 澳新","capSingle":7,"tonsWeek":32.5,"boardMinCNY":48750,"weekMinCNY":633750,"density":192,"overlap":true},{"id":"S4-02","seq":2,"pool":"S412","poolLabel":"4-12月","dest":"BNE","flight":"CZ381","freq":7,"days":"7/W","boards":6,"pmc":2500,"price":20.0,"step":0.2,"note":"4-12月加密至7/W，底价较全年池高2.0元/kg","macro":"OCE","region":"澳新","haul":"MED","seaFeeder":true,"kw":"澳大利亚 澳洲 澳新","capSingle":3,"tonsWeek":15.0,"boardMinCNY":50000,"weekMinCNY":300000,"density":192,"overlap":true},{"id":"S4-03","seq":3,"pool":"S412","poolLabel":"4-12月","dest":"HND","flight":"CZ385","freq":7,"days":"7/W","boards":7,"pmc":2500,"price":9.5,"step":0.2,"note":"7/W平均每班1板，单户上限4板；不适用东南亚头程","macro":"ASIA","region":"东亚","haul":"SHORT","seaFeeder":false,"kw":"日本 日韩 东亚","capSingle":4,"tonsWeek":17.5,"boardMinCNY":23750,"weekMinCNY":166250,"density":192,"overlap":false},{"id":"S4-04","seq":4,"pool":"S412","poolLabel":"4-12月","dest":"ICN","flight":"CZ337","freq":7,"days":"7/W","boards":8,"pmc":2000,"price":7.0,"step":0.2,"note":"2000kg轻基重(1:154保本密度)，核清板内超基重发文价","macro":"ASIA","region":"东亚","haul":"SHORT","seaFeeder":false,"kw":"韩国 日韩 东亚","capSingle":4,"tonsWeek":16.0,"boardMinCNY":14000,"weekMinCNY":112000,"density":154,"overlap":false},{"id":"S4-05A","seq":5,"pool":"S412","poolLabel":"4-12月","dest":"IST","flight":"CZ8065","freq":2,"days":"2/W (D3/D7)","boards":4,"pmc":2500,"price":27.0,"step":0.2,"note":"D3/D7底价27.0；落选高价标可顺延入D5池；明确不适用HAN/BKK头程","macro":"EMEA","region":"欧亚/中东","haul":"MED","seaFeeder":false,"kw":"土耳其 欧亚 中东","capSingle":2,"tonsWeek":10.0,"boardMinCNY":67500,"weekMinCNY":270000,"density":192,"overlap":false},{"id":"S4-05B","seq":5,"pool":"S412","poolLabel":"4-12月","dest":"IST","flight":"CZ8065","freq":1,"days":"1/W (D5)","boards":4,"pmc":2500,"price":24.0,"step":0.2,"note":"D5单班4板底价24.0，防范D3/D7溢出标截胡；不适用HAN/BKK头程","macro":"EMEA","region":"欧亚/中东","haul":"MED","seaFeeder":false,"kw":"土耳其 欧亚 中东","capSingle":2,"tonsWeek":10.0,"boardMinCNY":60000,"weekMinCNY":240000,"density":192,"overlap":false},{"id":"S4-06","seq":6,"pool":"S412","poolLabel":"4-12月","dest":"KUL","flight":"CZ349","freq":7,"days":"7/W","boards":5,"pmc":2500,"price":8.5,"step":0.2,"note":"每周5板窄口释放，单户上限3板","macro":"ASIA","region":"东南亚","haul":"SHORT","seaFeeder":false,"kw":"马来西亚 星马 东南亚","capSingle":3,"tonsWeek":12.5,"boardMinCNY":21250,"weekMinCNY":106250,"density":192,"overlap":false},{"id":"S4-07","seq":7,"pool":"S412","poolLabel":"4-12月","dest":"LHE","flight":"CZ6037","freq":7,"days":"7/W","boards":23,"pmc":3000,"price":11.2,"step":0.2,"note":"4-12月最大板量(23板/周)+3000kg重板，周基重高达69.0t","macro":"SAS","region":"南亚","haul":"SHORT","seaFeeder":false,"kw":"巴基斯坦 南亚","capSingle":12,"tonsWeek":69.0,"boardMinCNY":33600,"weekMinCNY":772800,"density":231,"overlap":false},{"id":"S4-08","seq":8,"pool":"S412","poolLabel":"4-12月","dest":"MEL","flight":"CZ321","freq":7,"days":"7/W","boards":6,"pmc":2500,"price":19.0,"step":0.2,"note":"避开Q1淡季天天班，较全年池CZ343高2.0元/kg","macro":"OCE","region":"澳新","haul":"MED","seaFeeder":true,"kw":"澳大利亚 澳洲 澳新","capSingle":3,"tonsWeek":15.0,"boardMinCNY":47500,"weekMinCNY":285000,"density":192,"overlap":true},{"id":"S4-09","seq":9,"pool":"S412","poolLabel":"4-12月","dest":"SIN","flight":"CZ353","freq":7,"days":"7/W","boards":16,"pmc":2000,"price":9.5,"step":0.2,"note":"东南亚最大板量(16板/周)+2000kg轻基重；核实板内超基重发文价","macro":"ASIA","region":"东南亚","haul":"SHORT","seaFeeder":false,"kw":"新加坡 星马 东南亚","capSingle":8,"tonsWeek":32.0,"boardMinCNY":19000,"weekMinCNY":304000,"density":154,"overlap":false},{"id":"S4-10","seq":10,"pool":"S412","poolLabel":"4-12月","dest":"SVO","flight":"CZ655","freq":5,"days":"5/W","boards":8,"pmc":2000,"price":31.0,"step":0.2,"note":"俄线2000kg轻基重+支持HAN/BKK头程；价高者享优先挑班期权","macro":"EMEA","region":"独联体","haul":"LONG","seaFeeder":true,"kw":"俄罗斯 俄线 独联体","capSingle":4,"tonsWeek":16.0,"boardMinCNY":62000,"weekMinCNY":496000,"density":154,"overlap":false},{"id":"S4-11","seq":11,"pool":"S412","poolLabel":"4-12月","dest":"SVO","flight":"CZ8027","freq":7,"days":"7/W","boards":11,"pmc":2000,"price":31.0,"step":0.2,"note":"俄线7/W主力班(11板/周)；4周退出违约金与担保金按31.0固定价起算","macro":"EMEA","region":"独联体","haul":"LONG","seaFeeder":true,"kw":"俄罗斯 俄线 独联体","capSingle":6,"tonsWeek":22.0,"boardMinCNY":62000,"weekMinCNY":682000,"density":154,"overlap":false},{"id":"S4-12","seq":12,"pool":"S412","poolLabel":"4-12月","dest":"SYD","flight":"CZ301","freq":7,"days":"7/W","boards":7,"pmc":2500,"price":20.0,"step":0.2,"note":"与CZ325同线双班，价高者优先挑班期，广分保留跨班调配权","macro":"OCE","region":"澳新","haul":"MED","seaFeeder":true,"kw":"澳大利亚 澳洲 澳新","capSingle":4,"tonsWeek":17.5,"boardMinCNY":50000,"weekMinCNY":350000,"density":192,"overlap":true},{"id":"S4-13","seq":13,"pool":"S412","poolLabel":"4-12月","dest":"SYD","flight":"CZ325","freq":7,"days":"7/W","boards":6,"pmc":2500,"price":20.0,"step":0.2,"note":"支持HAN/BKK(+0.2USD/kg)及国内(+1.0/1.5元)头程集货","macro":"OCE","region":"澳新","haul":"MED","seaFeeder":true,"kw":"澳大利亚 澳洲 澳新","capSingle":3,"tonsWeek":15.0,"boardMinCNY":50000,"weekMinCNY":300000,"density":192,"overlap":true},{"id":"S4-14","seq":14,"pool":"S412","poolLabel":"4-12月","dest":"TAS","flight":"CZ3053","freq":3,"days":"3/W","boards":6,"pmc":2500,"price":15.5,"step":0.2,"note":"中亚直飞整板通道，4-12月池独占；不适用HAN/BKK头程","macro":"EMEA","region":"中亚","haul":"SHORT","seaFeeder":false,"kw":"乌兹别克斯坦 中亚","capSingle":3,"tonsWeek":15.0,"boardMinCNY":38750,"weekMinCNY":232500,"density":192,"overlap":false},{"id":"S4-15","seq":15,"pool":"S412","poolLabel":"4-12月","dest":"TPE","flight":"CZ3097","freq":7,"days":"7/W","boards":10,"pmc":2000,"price":9.0,"step":0.2,"note":"2000kg轻基重高频线(10板/周)，适配免危包普货锂电池","macro":"ASIA","region":"东亚","haul":"SHORT","seaFeeder":false,"kw":"台湾 东亚","capSingle":5,"tonsWeek":20.0,"boardMinCNY":18000,"weekMinCNY":180000,"density":154,"overlap":false}],"macroSummary":[{"macro":"OCE","name":"澳新走廊","destCount":6,"rowCount":11,"fyBoards":42,"s4Boards":38,"totalBoards":80,"totalTons":200.0,"priceRange":"15.0–20.0","weightedPrice":18.47,"codes":"ADL · AKL · BNE · MEL · PER · SYD"},{"macro":"ASIA","name":"东亚及东南亚","destCount":8,"rowCount":8,"fyBoards":24,"s4Boards":46,"totalBoards":70,"totalTons":158.0,"priceRange":"5.0–9.5","weightedPrice":8.12,"codes":"BKK · HAN · HND · ICN · KIX · KUL · SIN · TPE"},{"macro":"SAS","name":"南亚走廊","destCount":3,"rowCount":3,"fyBoards":38,"s4Boards":23,"totalBoards":61,"totalTons":169.0,"priceRange":"11.2–14.0","weightedPrice":11.82,"codes":"DAC · ISB · LHE"},{"macro":"EMEA","name":"欧非 · 独联体 · 中亚","destCount":6,"rowCount":8,"fyBoards":20,"s4Boards":33,"totalBoards":53,"totalTons":120.0,"priceRange":"15.5–31.0","weightedPrice":27.23,"codes":"ADD · BUD · IST · NBO · SVO · TAS"},{"macro":"NAM","name":"北美跨太","destCount":1,"rowCount":1,"fyBoards":10,"s4Boards":0,"totalBoards":10,"totalTons":30.0,"priceRange":"32.0","weightedPrice":32.0,"codes":"YVR"}],"fuelTiers":[{"id":"F01","band":"低于 60","LONG":-3.2,"MED":-1.8,"SHORT":-0.9},{"id":"F02","band":"60–70","LONG":-2.9,"MED":-1.7,"SHORT":-0.8},{"id":"F03","band":"70–80","LONG":-2.7,"MED":-1.6,"SHORT":-0.8},{"id":"F04","band":"80–90","LONG":-2.5,"MED":-1.4,"SHORT":-0.7},{"id":"F05","band":"90–100 (常态参考)","LONG":-2.3,"MED":-1.3,"SHORT":-0.7},{"id":"F06","band":"100–110","LONG":-2.1,"MED":-1.2,"SHORT":-0.6},{"id":"F07","band":"110–120","LONG":-1.8,"MED":-1.0,"SHORT":-0.5},{"id":"F08","band":"120–130","LONG":-1.5,"MED":-0.8,"SHORT":-0.4},{"id":"F09","band":"130–140","LONG":-1.1,"MED":-0.6,"SHORT":-0.3},{"id":"F10","band":"140–150","LONG":-0.6,"MED":-0.3,"SHORT":-0.2},{"id":"F11","band":"150–180 (免征基准区间)","LONG":0.0,"MED":0.0,"SHORT":0.0},{"id":"F12","band":"180–190","LONG":0.7,"MED":0.4,"SHORT":0.2},{"id":"F13","band":"190–200","LONG":1.4,"MED":0.8,"SHORT":0.4},{"id":"F14","band":"200–210","LONG":2.1,"MED":1.2,"SHORT":0.6},{"id":"F15","band":"210–220","LONG":2.8,"MED":1.6,"SHORT":0.8}]}</script>
+<script>
+(function() {
+  const RAW = JSON.parse(document.getElementById('bsaData').textContent);
+  const P = RAW.proj;
+  const STATIONS = RAW.stations;
+  const ROWS = RAW.rows;
+  const MACRO_SUMMARY = RAW.macroSummary;
+  const GEO = window.WORLD_MAP_GEO || {};
+  if (GEO.landWorld) document.getElementById('land').setAttribute('d', GEO.landWorld);
+  if (GEO.landBorders) document.getElementById('borders').setAttribute('d', GEO.landBorders);
+  if (GEO.landChina) document.getElementById('china').setAttribute('d', GEO.landChina);
+  if (GEO.jd) document.getElementById('jd').setAttribute('d', GEO.jd);
+  if (GEO.islandsHtml) document.getElementById('islands').innerHTML = GEO.islandsHtml;
+  const FUEL_TIERS = RAW.fuelTiers;
+
+  const LON_MIN = P.lon_min, LON_SPAN = 360, LAT_MAX = P.lat_max, LAT_MIN = P.lat_min, MAP_W = P.w, MAP_H = P.h;
+  const millerY = lat => {
+    const c = Math.max(LAT_MIN, Math.min(LAT_MAX, lat));
+    return 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * c * Math.PI / 180));
+  };
+  const Y_TOP = millerY(LAT_MAX), Y_BOT = millerY(LAT_MIN);
+  function normLon(lon) {
+    let x = lon;
+    while (x < LON_MIN) x += 360;
+    while (x >= LON_MIN + 360) x -= 360;
+    return x;
+  }
+  function projLonLat(lon, lat) {
+    return [((normLon(lon) - LON_MIN) / LON_SPAN) * MAP_W, ((Y_TOP - millerY(lat)) / (Y_TOP - Y_BOT)) * MAP_H];
+  }
+  function point(code) {
+    const [lat, lon] = STATIONS[code].coord;
+    return projLonLat(lon, lat);
+  }
+  function halfUp(v) { return Math.floor(v + 0.5); }
+  const HAUL_LABEL = { LONG: '长航线', MED: '中航线', SHORT: '短航线' };
+
+  function gcPoints(a, b, steps) {
+    const [lat1, lon1] = STATIONS[a].coord, [lat2, lon2] = STATIONS[b].coord;
+    const r = Math.PI / 180, p1 = lat1 * r, l1 = lon1 * r, p2 = lat2 * r, l2 = lon2 * r;
+    const x1 = Math.cos(p1) * Math.cos(l1), y1 = Math.cos(p1) * Math.sin(l1), z1 = Math.sin(p1);
+    const x2 = Math.cos(p2) * Math.cos(l2), y2 = Math.cos(p2) * Math.sin(l2), z2 = Math.sin(p2);
+    const dot = Math.max(-1, Math.min(1, x1 * x2 + y1 * y2 + z1 * z2));
+    const omega = Math.acos(dot);
+    const pts = [];
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      let x, y, z;
+      if (omega < 1e-6) { x = x1; y = y1; z = z1; }
+      else {
+        const s1 = Math.sin((1 - t) * omega) / Math.sin(omega);
+        const s2 = Math.sin(t * omega) / Math.sin(omega);
+        x = s1 * x1 + s2 * x2; y = s1 * y1 + s2 * y2; z = s1 * z1 + s2 * z2;
+      }
+      pts.push(projLonLat(Math.atan2(y, x) / r, Math.atan2(z, Math.hypot(x, y)) / r));
+    }
+    return pts;
+  }
+
+  function ptsToPath(pts) {
+    let d = '';
+    for (let i = 0; i < pts.length; i++) {
+      const [x, y] = pts[i];
+      d += (i === 0 || Math.abs(x - pts[i - 1][0]) > MAP_W * 0.45 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1);
+    }
+    return d;
+  }
+
+  // Hero KPIs
+  let heroScope = 'ALL';
+  function rowsByScope(scope) {
+    if (scope === 'FY') return ROWS.filter(r => r.pool === 'FY');
+    if (scope === 'S412') return ROWS.filter(r => r.pool === 'S412');
+    if (scope === 'OVERLAP') return ROWS.filter(r => r.overlap);
+    return ROWS;
+  }
+
+  function renderHeroKpis() {
+    const sub = rowsByScope(heroScope);
+    const dests = Array.from(new Set(sub.map(r => r.dest)));
+    const seqCount = sub.filter(r => r.id !== 'S4-05B').length;
+    const totalBoards = sub.reduce((s, r) => s + r.boards, 0);
+    const totalTons = sub.reduce((s, r) => s + r.tonsWeek, 0);
+    let singleCapSum = 0;
+    dests.forEach(d => {
+      const routeBoards = sub.filter(r => r.dest === d).reduce((s, r) => s + r.boards, 0);
+      singleCapSum += halfUp(routeBoards / 2);
+    });
+    const minP = Math.min(...sub.map(r => r.price));
+    const maxP = Math.max(...sub.map(r => r.price));
+    const wAvg = sub.reduce((s, r) => s + r.tonsWeek * r.price, 0) / (totalTons || 1);
+    const seaCnt = dests.filter(d => STATIONS[d].seaFeeder).length;
+
+    const cards = [
+      { lbl: '覆盖目的港 (CAN直发)', val: dests.length + ' 站', sub: '其中 ' + seaCnt + ' 站准入东南亚头程' },
+      { lbl: '竞价航班序号', val: seqCount + ' 班', sub: '含 ' + sub.length + ' 条班期报价档' },
+      { lbl: '每周可供 PMC 总板数', val: totalBoards + ' 板/周', sub: 'QM/QL 13方标准容器' },
+      { lbl: '每周协议总基重 payload', val: totalTons.toFixed(1) + ' t/W', sub: '单户理论上限合算 ' + singleCapSum + ' 板/周' },
+      { lbl: '竞价底价区间 & 加权均价', val: minP.toFixed(1) + '–' + maxP.toFixed(1), sub: '固定底价加权 ' + wAvg.toFixed(2) + ' 元/kg' },
+      { lbl: '常态油价(90-100)净联动', val: '−0.7 ~ −2.3', sub: '长−2.3 / 中−1.3 / 短−0.7 元/kg' }
+    ];
+    document.getElementById('kpiGrid').innerHTML = cards.map(c => (
+      '<div class="kpi-card"><div class="kpi-lbl">' + c.lbl + '</div>' +
+      '<div class="kpi-val">' + c.val + '</div><div class="kpi-sub">' + c.sub + '</div></div>'
+    )).join('');
+  }
+
+  document.getElementById('heroScope').addEventListener('click', e => {
+    const btn = e.target.closest('.scope-btn');
+    if (!btn) return;
+    heroScope = btn.dataset.scope;
+    document.querySelectorAll('#heroScope .scope-btn').forEach(b => b.classList.toggle('active', b === btn));
+    renderHeroKpis();
+    const mp = document.getElementById('modePick');
+    if (mp.value !== heroScope) { mp.value = heroScope; mode = heroScope; onModeOrTabChange(true); }
+  });
+
+  // Map
+  const svg = document.getElementById('worldSvg');
+  const gIslands = document.getElementById('islands');
+  const gArcs = document.getElementById('arcs');
+  const gParticles = document.getElementById('particles');
+  const gLabels = document.getElementById('labels');
+  const gPins = document.getElementById('pins');
+
+  let mode = 'ALL', tab = 'GLOBAL', layer = 'all', spotlight = null, speedFactor = 0.28;
+  let camera = [0, 0, MAP_W, MAP_H];
+
+  function presetBox(tabKey) {
+    if (tabKey === 'OCE')  return [96, 186, -44, 30];
+    if (tabKey === 'EMEA') return [10, 128, -9, 63];
+    if (tabKey === 'SAS')  return [65, 128, 0.5, 41];
+    if (tabKey === 'ASIA') return [92, 148, -2.5, 44];
+    if (tabKey === 'NAM')  return [98, 250, 0.5, 65];
+    return [6, 252, -45, 66];
+  }
+
+  function boxToCamera(lon0, lon1, latMin, latMax) {
+    const [x0, y1] = projLonLat(lon0, latMin);
+    const [x1, y0] = projLonLat(lon1, latMax);
+    let w = Math.max(220, (x1 - x0) * 1.08), h = Math.max(120, (y1 - y0) * 1.12);
+    const aspect = MAP_W / MAP_H;
+    if (w / h < aspect) w = h * aspect; else h = w / aspect;
+    if (w > MAP_W) { w = MAP_W; h = MAP_H; }
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    return [Math.max(0, Math.min(MAP_W - w, cx - w / 2)), Math.max(0, Math.min(MAP_H - h, cy - h / 2)), w, h];
+  }
+
+  function clampCamera() {
+    camera[2] = Math.max(210, Math.min(MAP_W, camera[2]));
+    camera[3] = camera[2] * (MAP_H / MAP_W);
+    const [jdX0, jdY1] = projLonLat(104.0, 1.1);
+    const [jdX1, jdY0] = projLonLat(124.8, 26.5);
+    const [canX, canY] = point('CAN');
+    const touchesChina = (canX >= camera[0] - 40 && canX <= camera[0] + camera[2] + 40 &&
+                          canY >= camera[1] - 40 && canY <= camera[1] + camera[3] + 40);
+    if (touchesChina && camera[2] >= (jdX1 - jdX0) * 1.04 && camera[3] >= (jdY1 - jdY0) * 1.06) {
+      if (camera[1] + camera[3] < jdY1 + 6) camera[1] = jdY1 + 6 - camera[3];
+      if (camera[1] > jdY0 - 6) camera[1] = jdY0 - 6;
+    }
+    camera[0] = Math.max(0, Math.min(MAP_W - camera[2], camera[0]));
+    camera[1] = Math.max(0, Math.min(MAP_H - camera[3], camera[1]));
+  }
+
+  function applyCamera() {
+    clampCamera();
+    svg.setAttribute('viewBox', camera.map(v => v.toFixed(2)).join(' '));
+    const k = MAP_W / camera[2];
+    const r = Math.max(2.2, 5.2 / Math.pow(k, 0.65));
+    gIslands.querySelectorAll('circle').forEach(c => c.setAttribute('r', r.toFixed(2)));
+  }
+
+  function rowsForDestInMode(code, m) {
+    return ROWS.filter(r => {
+      if (r.dest !== code) return false;
+      if (m === 'FY') return r.pool === 'FY';
+      if (m === 'S412') return r.pool === 'S412';
+      if (m === 'OVERLAP') return r.overlap;
+      return true;
+    });
+  }
+
+  function inTabRegion(t, code) {
+    if (code === 'CAN') return false;
+    return t === 'GLOBAL' ? true : STATIONS[code].macro === t;
+  }
+
+  function stationMatchesLayer(code, m, lyr) {
+    const rs = rowsForDestInMode(code, m);
+    if (!rs.length) return false;
+    return lyr === 'all' ? true : rs.some(r => r.pmc === Number(lyr));
+  }
+
+  function activeOutstations(m, t, lyr) {
+    return Object.keys(STATIONS).filter(c => c !== 'CAN' && inTabRegion(t, c) && stationMatchesLayer(c, m, lyr));
+  }
+
+  function syncTabsAndLayers() {
+    const tabBtns = document.querySelectorAll('#mapTabs .mbtn');
+    tabBtns.forEach(btn => {
+      const t = btn.dataset.tab;
+      const cnt = activeOutstations(mode, t, 'all').length;
+      const baseName = { GLOBAL: '全球全景', OCE: '澳新走廊', EMEA: '欧非·独联体·中亚', SAS: '南亚走廊', ASIA: '东亚及东南亚', NAM: '北美跨太' }[t];
+      btn.textContent = baseName + ' (' + cnt + ')';
+      btn.disabled = (cnt === 0);
+      btn.classList.toggle('active', t === tab);
+    });
+    if (activeOutstations(mode, tab, 'all').length === 0) {
+      tab = 'GLOBAL';
+      tabBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+    }
+
+    const layerBtns = document.querySelectorAll('#layers .mbtn');
+    layerBtns.forEach(btn => {
+      const l = btn.dataset.layer;
+      const cnt = activeOutstations(mode, tab, l).length;
+      const baseName = { all: '全部板重', '2000': '2000kg 轻基重', '2500': '2500kg 标准', '3000': '3000kg 重板' }[l];
+      btn.textContent = baseName + ' (' + cnt + ')';
+      btn.disabled = (cnt === 0);
+      btn.classList.toggle('active', l === layer);
+    });
+    if (activeOutstations(mode, tab, layer).length === 0) {
+      layer = 'all';
+      layerBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.layer === layer));
+    }
+
+    const outs = activeOutstations(mode, tab, layer).sort();
+    if (spotlight && !outs.includes(spotlight)) spotlight = null;
+    const sel = document.getElementById('stationPick');
+    sel.innerHTML = '<option value="__VIEW__">视图全览 (' + outs.length + ' 站)</option>' +
+      outs.map(c => '<option value="' + c + '">' + c + ' · ' + rowsForDestInMode(c, mode).reduce((s, r) => s + r.boards, 0) + '板/周</option>').join('');
+    sel.value = spotlight ? spotlight : '__VIEW__';
+  }
+
+  function pmcColor(code, m, lyr) {
+    let rs = rowsForDestInMode(code, m);
+    if (lyr !== 'all') rs = rs.filter(r => r.pmc === Number(lyr));
+    const pmc = rs.length ? rs[0].pmc : STATIONS[code].pmcs[0];
+    return pmc === 2000 ? '#34D399' : (pmc === 3000 ? '#FB923C' : '#38BDF8');
+  }
+
+  function segmentsCross(ax, ay, bx, by, cx, cy, dx, dy) {
+    function ccw(p1x, p1y, p2x, p2y, p3x, p3y) {
+      return (p3y - p1y) * (p2x - p1x) > (p2y - p1y) * (p3x - p1x);
+    }
+    return (ccw(ax, ay, cx, cy, dx, dy) !== ccw(bx, by, cx, cy, dx, dy)) &&
+           (ccw(ax, ay, bx, by, cx, cy) !== ccw(ax, ay, bx, by, dx, dy));
+  }
+
+  let activeArcRecords = [];
+
+  function renderMapElements() {
+    const outs = activeOutstations(mode, tab, layer);
+    const k = MAP_W / camera[2];
+    const inv = (MAP_W / 1280) / Math.pow(k, 0.78);
+    const isMobile = window.innerWidth < 640;
+
+    activeArcRecords = [];
+    const arcHtml = [];
+    outs.forEach(code => {
+      let rs = rowsForDestInMode(code, mode);
+      if (layer !== 'all') rs = rs.filter(r => r.pmc === Number(layer));
+      const boards = rs.reduce((s, r) => s + r.boards, 0);
+      const pts = gcPoints('CAN', code, 44);
+      const col = pmcColor(code, mode, layer);
+      const isDim = (spotlight && spotlight !== code), isHi = (spotlight === code);
+      const sw = (isHi ? 2.9 : Math.min(2.5, 1.05 + boards * 0.045)) * inv;
+      const op = isDim ? 0.11 : (isHi ? 0.98 : 0.72);
+      const hasFy = rs.some(r => r.pool === 'FY');
+      const dash = (!hasFy && mode === 'ALL') ? (' stroke-dasharray="' + (5 * inv).toFixed(1) + ' ' + (3.2 * inv).toFixed(1) + '"') : '';
+      arcHtml.push('<path class="route-arc" data-dest="' + code + '" d="' + ptsToPath(pts) + '" fill="none" stroke="' + col + '" stroke-width="' + sw.toFixed(2) + '" stroke-opacity="' + op + '"' + dash + '/>');
+      if (!isDim) activeArcRecords.push({ code, pts, col });
+    });
+    gArcs.innerHTML = arcHtml.join('');
+
+    const pinNodes = outs.concat(['CAN']);
+    const pinCoords = {}, pinRadii = {}, pinHtml = [];
+    pinNodes.forEach(code => {
+      const [x, y] = point(code);
+      pinCoords[code] = [x, y];
+      const isHub = (code === 'CAN');
+      const r = (isHub ? 5.6 : (spotlight === code ? 5.2 : 4.1)) * inv;
+      pinRadii[code] = r;
+      const op = (!isHub && spotlight && spotlight !== code) ? 0.28 : 1.0;
+      if (isHub) {
+        pinHtml.push('<g class="geo-pin" data-code="CAN" opacity="1"><circle cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="' + (r * 1.45).toFixed(2) + '" fill="rgba(244,63,94,0.25)"/><circle cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="' + r.toFixed(2) + '" fill="#F43F5E" stroke="#FFFFFF" stroke-width="' + (1.5 * inv).toFixed(2) + '"/></g>');
+      } else {
+        const col = pmcColor(code, mode, layer);
+        const ring = STATIONS[code].overlap ? '<circle cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="' + (r * 1.48).toFixed(2) + '" fill="none" stroke="#C4B5FD" stroke-width="' + (1.25 * inv).toFixed(2) + '"/>' : '';
+        pinHtml.push('<g class="geo-pin" data-code="' + code + '" opacity="' + op + '">' + ring + '<circle cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="' + r.toFixed(2) + '" fill="' + col + '" stroke="#071527" stroke-width="' + (1.2 * inv).toFixed(2) + '"/></g>');
+      }
+    });
+    gPins.innerHTML = pinHtml.join('');
+
+    let labelTargets = pinNodes.slice();
+    if (isMobile && tab === 'GLOBAL' && outs.length > 12) {
+      const topMobile = new Set(['CAN', 'YVR', 'SVO', 'BUD', 'IST', 'ADD', 'NBO', 'DAC', 'LHE', 'SIN', 'SYD', 'AKL']);
+      if (spotlight) topMobile.add(spotlight);
+      labelTargets = pinNodes.filter(c => topMobile.has(c));
+    }
+
+    const svgRectW = svg.clientWidth || (isMobile ? 366 : 1280);
+    const unitPerScreenPx = camera[2] / svgRectW;
+    const fontSvg = (isMobile ? 13.2 : 13.5) * unitPerScreenPx;
+    const padX = 4.5 * unitPerScreenPx, padY = 2.5 * unitPerScreenPx;
+
+    const placedBoxes = pinNodes.map(c => {
+      const [px, py] = pinCoords[c], pr = pinRadii[c] + 3.5 * unitPerScreenPx;
+      return { x0: px - pr, y0: py - pr, x1: px + pr, y1: py + pr };
+    });
+    const placedLines = [];
+
+    const PREF_DIR = {
+      CAN: [-0.9, -1.0],
+      HAN: [-1.15, 0.25], BKK: [-1.15, 0.65], KUL: [-1.15, 0.75], SIN: [0.35, 1.15],
+      TPE: [1.15, -0.35], ICN: [-0.95, -0.85], KIX: [1.1, 0.55], HND: [1.15, -0.45],
+      DAC: [-0.35, 1.15], LHE: [0.85, -1.05], ISB: [-1.05, -0.85], TAS: [-0.2, -1.1],
+      SVO: [0.2, -1.1], BUD: [-1.15, -0.5], IST: [-1.15, 0.55], ADD: [1.1, -0.4], NBO: [1.1, 0.6],
+      PER: [-1.15, 0.35], ADL: [-1.05, 0.85], MEL: [-0.95, 1.05], SYD: [1.15, 0.15], BNE: [1.05, -0.75], AKL: [1.1, 0.55],
+      YVR: [1.05, -0.55]
+    };
+    const DIRS_8 = [[1, -0.55], [1, 0.25], [-1, -0.55], [-1, 0.55], [0.2, -1.1], [0.2, 1.1], [-0.85, -1.0], [0.95, 0.95]];
+
+    labelTargets.sort((a, b) => pinCoords[a][1] - pinCoords[b][1]);
+    const lblHtml = [];
+    labelTargets.forEach(code => {
+      const [px, py] = pinCoords[code];
+      const isHub = (code === 'CAN');
+      let text = code;
+      if (!isHub && tab !== 'GLOBAL' && !isMobile) {
+        text = code + ' ' + rowsForDestInMode(code, mode).reduce((s, r) => s + r.boards, 0) + '板';
+      }
+      const tw = (text.length * 0.64 + (text.length > 3 ? 0.7 : 0)) * fontSvg + padX * 2;
+      const th = fontSvg * 1.24 + padY * 2;
+      const cands = [];
+      if (PREF_DIR[code]) cands.push(PREF_DIR[code]);
+      DIRS_8.forEach(d => cands.push(d));
+
+      const baseGap = (isMobile ? 9.5 : 13) * unitPerScreenPx;
+      let chosen = null;
+      for (let s = 1; s <= 3 && !chosen; s++) {
+        const dist = baseGap * (0.85 + s * 0.42);
+        for (let ci = 0; ci < cands.length; ci++) {
+          const [dx, dy] = cands[ci];
+          const cx = px + dx * dist + (dx >= 0 ? tw / 2 : -tw / 2), cy = py + dy * dist;
+          const bx0 = cx - tw / 2, by0 = cy - th / 2, bx1 = cx + tw / 2, by1 = cy + th / 2;
+          if (bx0 < camera[0] + 3 * unitPerScreenPx || bx1 > camera[0] + camera[2] - 3 * unitPerScreenPx ||
+              by0 < camera[1] + 3 * unitPerScreenPx || by1 > camera[1] + camera[3] - 3 * unitPerScreenPx) continue;
+          let hit = false;
+          for (let bi = 0; bi < placedBoxes.length; bi++) {
+            const b = placedBoxes[bi];
+            if (!(bx1 < b.x0 || bx0 > b.x1 || by1 < b.y0 || by0 > b.y1)) { hit = true; break; }
+          }
+          if (hit) continue;
+          const lx = dx >= 0 ? bx0 : bx1, ly = cy;
+          let cross = false;
+          for (let li = 0; li < placedLines.length; li++) {
+            const L = placedLines[li];
+            if (segmentsCross(px, py, lx, ly, L.x1, L.y1, L.x2, L.y2)) { cross = true; break; }
+          }
+          if (cross) continue;
+          chosen = { cx, cy, bx0, by0, bx1, by1, lx, ly };
+          break;
+        }
+      }
+      if (!chosen) {
+        const cx = Math.min(camera[0] + camera[2] - tw / 2 - 2 * unitPerScreenPx, px + 10 * unitPerScreenPx + tw / 2);
+        const cy = Math.max(camera[1] + th / 2 + 2 * unitPerScreenPx, py - 8 * unitPerScreenPx);
+        chosen = { cx, cy, bx0: cx - tw / 2, by0: cy - th / 2, bx1: cx + tw / 2, by1: cy + th / 2, lx: cx - tw / 2, ly: cy };
+      }
+      placedBoxes.push({ x0: chosen.bx0, y0: chosen.by0, x1: chosen.bx1, y1: chosen.by1 });
+      const needLine = Math.hypot(chosen.lx - px, chosen.ly - py) > (pinRadii[code] + 4 * unitPerScreenPx);
+      if (needLine) placedLines.push({ x1: px, y1: py, x2: chosen.lx, y2: chosen.ly });
+
+      const op = (!isHub && spotlight && spotlight !== code) ? 0.25 : 1.0;
+      const bgFill = isHub ? '#881337' : (spotlight === code ? '#1D4ED8' : 'rgba(7, 21, 39, 0.88)');
+      const strokeCol = isHub ? '#FDA4AF' : (spotlight === code ? '#93C5FD' : '#334E73');
+      lblHtml.push(
+        '<g class="lbl-hit" data-code="' + code + '" opacity="' + op + '">' +
+        (needLine ? '<line x1="' + px.toFixed(2) + '" y1="' + py.toFixed(2) + '" x2="' + chosen.lx.toFixed(2) + '" y2="' + chosen.ly.toFixed(2) + '" stroke="#64748B" stroke-width="' + (0.9 * unitPerScreenPx).toFixed(2) + '"/>' : '') +
+        '<rect x="' + chosen.bx0.toFixed(2) + '" y="' + chosen.by0.toFixed(2) + '" width="' + (chosen.bx1 - chosen.bx0).toFixed(2) + '" height="' + (chosen.by1 - chosen.by0).toFixed(2) + '" rx="' + (3 * unitPerScreenPx).toFixed(2) + '" fill="' + bgFill + '" stroke="' + strokeCol + '" stroke-width="' + (0.9 * unitPerScreenPx).toFixed(2) + '"/>' +
+        '<text x="' + chosen.cx.toFixed(2) + '" y="' + (chosen.cy + fontSvg * 0.35).toFixed(2) + '" text-anchor="middle" fill="#F8FAFC" font-size="' + fontSvg.toFixed(2) + '" font-weight="700">' + text + '</text></g>'
+      );
+    });
+    gLabels.innerHTML = lblHtml.join('');
+    renderDetailStrip();
+  }
+
+  function renderDetailStrip() {
+    const box = document.getElementById('detail');
+    const outs = activeOutstations(mode, tab, layer);
+    if (!spotlight) {
+      let subRows = ROWS.filter(r => outs.includes(r.dest));
+      if (mode === 'FY') subRows = subRows.filter(r => r.pool === 'FY');
+      if (mode === 'S412') subRows = subRows.filter(r => r.pool === 'S412');
+      if (mode === 'OVERLAP') subRows = subRows.filter(r => r.overlap);
+      if (layer !== 'all') subRows = subRows.filter(r => r.pmc === Number(layer));
+      const bds = subRows.reduce((s, r) => s + r.boards, 0);
+      const tns = subRows.reduce((s, r) => s + r.tonsWeek, 0);
+      box.innerHTML =
+        '<div class="detail-head">' +
+        '<div><strong>当前视野概览</strong>：共显示 <strong>' + outs.length + '</strong> 个目的港、<strong>' + subRows.length + '</strong> 条班期报价档，每周可供 <strong>' + bds + ' PMC</strong>（协议基重 <strong>' + tns.toFixed(1) + ' t/W</strong>）。</div>' +
+        '<div style="color:#93C5FD">点击任意机场圆点或三字码可锁定查看单站燃油分档、头程准入及4周退出违约金</div></div>';
+      return;
+    }
+
+    const st = STATIONS[spotlight];
+    const allDestRows = ROWS.filter(r => r.dest === spotlight);
+    const totalDestBoards = allDestRows.reduce((s, r) => s + r.boards, 0);
+    const routeCap = halfUp(totalDestBoards / 2);
+    const f90 = FUEL_TIERS.find(x => x.id === 'F05')[st.haul];
+    const seaBadge = st.seaFeeder
+      ? '<span class="badge-tag badge-ok">准入 HAN/BKK 头程 (+0.2 USD/kg)</span>'
+      : '<span class="badge-tag badge-red">禁走 HAN/BKK 头程 (仅限国内+1.0/1.5元或本地货)</span>';
+
+    box.innerHTML =
+      '<div class="detail-head">' +
+      '<div>' +
+      '<span class="badge-tag badge-blue" style="margin-right:6px">已聚光锁定</span>' +
+      '<strong>CAN → ' + spotlight + '</strong>（' + st.region + ' · ' + HAUL_LABEL[st.haul] + ' 90-100油价联动 <strong>' + (f90 >= 0 ? '+' : '') + f90.toFixed(1) + ' 元/kg</strong>） · ' + seaBadge +
+      ' · 满负荷 <strong>' + totalDestBoards + ' 板/周</strong>（单户上限 <strong>' + routeCap + ' 板</strong>）' +
+      '</div>' +
+      '<button class="unlock-btn" id="unlockBtn">× 恢复全区航线</button>' +
+      '</div>' +
+      '<div class="detail-cards">' +
+      allDestRows.map(r => (
+        '<div class="dcard">' +
+        '<div><strong>[' + r.poolLabel + '池] ' + r.flight + '</strong> · 班频 <strong>' + r.days + '</strong> · 加价阶梯 <strong>' + r.step.toFixed(1) + ' 元/kg</strong></div>' +
+        '<div style="margin-top:4px;color:#93C5FD">可供 <strong>' + r.boards + ' 板/周</strong>（50%上限 <strong>' + r.capSingle + ' 板</strong>） · <strong>' + r.pmc + ' kg/13方 (1:' + r.density + ')</strong> · 固定底价 <strong>' + r.price.toFixed(1) + ' 元/kg</strong>（扣90-100油价后净价约 <strong>' + (r.price + f90).toFixed(1) + '</strong> 元）</div>' +
+        '<div style="margin-top:4px;color:#CBD5E1">' + r.note + '</div>' +
+        '</div>'
+      )).join('') +
+      '</div>';
+
+    const ub = document.getElementById('unlockBtn');
+    if (ub) ub.addEventListener('click', () => {
+      spotlight = null;
+      document.getElementById('stationPick').value = '__VIEW__';
+      renderMapElements();
+    });
+  }
+
+  let animT = 0;
+  function stepParticles() {
+    if (speedFactor > 0 && activeArcRecords.length > 0) {
+      animT = (animT + 0.0022 * speedFactor) % 1;
+      const k = MAP_W / camera[2];
+      const pr = (MAP_W / 1280) * Math.max(1.1, 2.5 / Math.pow(k, 0.72));
+      const pHtml = [];
+      const vx0 = camera[0], vy0 = camera[1], vx1 = vx0 + camera[2], vy1 = vy0 + camera[3];
+      activeArcRecords.forEach((rec, idx) => {
+        const pts = rec.pts;
+        let i0 = -1, i1 = -1;
+        for (let i = 0; i < pts.length; i++) {
+          const [x, y] = pts[i];
+          if (x >= vx0 && x <= vx1 && y >= vy0 && y <= vy1) { if (i0 === -1) i0 = i; i1 = i; }
+        }
+        if (i0 === -1 || i1 <= i0) return;
+        const fIdx = i0 + ((animT + idx * 0.137) % 1) * (i1 - i0);
+        const lo = Math.floor(fIdx), hi = Math.min(pts.length - 1, lo + 1), frac = fIdx - lo;
+        if (Math.abs(pts[hi][0] - pts[lo][0]) < MAP_W * 0.3) {
+          const x = pts[lo][0] + (pts[hi][0] - pts[lo][0]) * frac;
+          const y = pts[lo][1] + (pts[hi][1] - pts[lo][1]) * frac;
+          pHtml.push('<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + pr.toFixed(2) + '" fill="' + rec.col + '" opacity="0.9"/>');
+        }
+      });
+      gParticles.innerHTML = pHtml.join('');
+    } else if (speedFactor === 0) {
+      gParticles.innerHTML = '';
+    }
+    requestAnimationFrame(stepParticles);
+  }
+
+  function onModeOrTabChange(reframe) {
+    syncTabsAndLayers();
+    if (reframe) {
+      const [lon0, lon1, latMin, latMax] = presetBox(tab);
+      camera = boxToCamera(lon0, lon1, latMin, latMax);
+      applyCamera();
+    }
+    renderMapElements();
+  }
+
+  document.getElementById('modePick').addEventListener('change', e => {
+    mode = e.target.value; heroScope = mode;
+    document.querySelectorAll('#heroScope .scope-btn').forEach(b => b.classList.toggle('active', b.dataset.scope === heroScope));
+    renderHeroKpis(); onModeOrTabChange(true);
+  });
+  document.getElementById('mapTabs').addEventListener('click', e => {
+    const btn = e.target.closest('.mbtn');
+    if (!btn || btn.disabled) return;
+    tab = btn.dataset.tab; spotlight = null; onModeOrTabChange(true);
+  });
+  document.getElementById('layers').addEventListener('click', e => {
+    const btn = e.target.closest('.mbtn');
+    if (!btn || btn.disabled) return;
+    layer = btn.dataset.layer; onModeOrTabChange(false);
+  });
+  document.getElementById('stationPick').addEventListener('change', e => {
+    spotlight = (e.target.value === '__VIEW__') ? null : e.target.value;
+    renderMapElements();
+  });
+  document.getElementById('zoomInBtn').addEventListener('click', () => {
+    const cx = camera[0] + camera[2] / 2, cy = camera[1] + camera[3] / 2;
+    camera[2] *= 0.76; camera[3] = camera[2] * (MAP_H / MAP_W);
+    camera[0] = cx - camera[2] / 2; camera[1] = cy - camera[3] / 2;
+    applyCamera(); renderMapElements();
+  });
+  document.getElementById('zoomOutBtn').addEventListener('click', () => {
+    const cx = camera[0] + camera[2] / 2, cy = camera[1] + camera[3] / 2;
+    camera[2] = Math.min(MAP_W, camera[2] * 1.28); camera[3] = camera[2] * (MAP_H / MAP_W);
+    camera[0] = cx - camera[2] / 2; camera[1] = cy - camera[3] / 2;
+    applyCamera(); renderMapElements();
+  });
+  document.getElementById('resetMapBtn').addEventListener('click', () => {
+    mode = 'ALL'; tab = 'GLOBAL'; layer = 'all'; spotlight = null;
+    document.getElementById('modePick').value = 'ALL';
+    heroScope = 'ALL';
+    document.querySelectorAll('#heroScope .scope-btn').forEach(b => b.classList.toggle('active', b.dataset.scope === 'ALL'));
+    renderHeroKpis(); onModeOrTabChange(true);
+  });
+  document.getElementById('speedRange').addEventListener('input', e => {
+    const v = Number(e.target.value);
+    speedFactor = v / 100;
+    document.getElementById('speedVal').textContent = v === 0 ? '暂停' : (v <= 38 ? '慢速' : '常速');
+  });
+
+  function toggleStationClick(code) {
+    spotlight = (!code || code === 'CAN' || spotlight === code) ? null : code;
+    document.getElementById('stationPick').value = spotlight ? spotlight : '__VIEW__';
+    renderMapElements();
+  }
+  svg.addEventListener('click', e => {
+    const hit = e.target.closest('[data-code]');
+    if (hit) { toggleStationClick(hit.dataset.code); return; }
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const ctm = svg.getScreenCTM(); if (!ctm) return;
+    const sp = pt.matrixTransform(ctm.inverse());
+    const pxTol = 18 * (camera[2] / (svg.clientWidth || 390));
+    let best = null, bestD = pxTol;
+    activeOutstations(mode, tab, layer).forEach(c => {
+      const [x, y] = point(c), d = Math.hypot(x - sp.x, y - sp.y);
+      if (d < bestD) { bestD = d; best = c; }
+    });
+    if (best) toggleStationClick(best);
+  });
+  window.addEventListener('resize', renderMapElements);
+
+  // Taxonomy & Fuel Table
+  function jumpToStation(code) {
+    mode = 'ALL'; tab = 'GLOBAL'; layer = 'all'; spotlight = code;
+    document.getElementById('modePick').value = 'ALL';
+    onModeOrTabChange(true);
+    document.getElementById('mapSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function buildChips(containerId, codes, subFn) {
+    const el = document.getElementById(containerId);
+    el.innerHTML = codes.map(c =>
+      '<button type="button" class="cchip" data-jump="' + c + '">' + c + (subFn ? ' <span style="font-weight:500;color:#475569">' + subFn(c) + '</span>' : '') + '</button>'
+    ).join('');
+    el.addEventListener('click', e => {
+      const b = e.target.closest('[data-jump]');
+      if (b) jumpToStation(b.dataset.jump);
+    });
+  }
+
+  const allCodes = Object.keys(STATIONS).filter(c => c !== 'CAN').sort();
+  buildChips('chipsFyOnly', allCodes.filter(c => STATIONS[c].hasFY && !STATIONS[c].hasS412), c => STATIONS[c].fyBoards + '板·' + STATIONS[c].minPrice.toFixed(1));
+  buildChips('chipsS4Only', allCodes.filter(c => STATIONS[c].hasS412 && !STATIONS[c].hasFY), c => STATIONS[c].s4Boards + '板·' + STATIONS[c].minPrice.toFixed(1));
+  buildChips('chipsOverlap', allCodes.filter(c => STATIONS[c].overlap), c => STATIONS[c].minPrice.toFixed(1) + '→' + STATIONS[c].maxPrice.toFixed(1));
+  buildChips('chips2000', allCodes.filter(c => STATIONS[c].pmcs.includes(2000)), c => STATIONS[c].allBoards + '板');
+  buildChips('chips2500', allCodes.filter(c => STATIONS[c].pmcs.includes(2500)), c => STATIONS[c].allBoards + '板');
+  buildChips('chips3000', allCodes.filter(c => STATIONS[c].pmcs.includes(3000)), c => STATIONS[c].allBoards + '板');
+
+  function renderMacroTable() {
+    const sumDests = MACRO_SUMMARY.reduce((s, x) => s + x.destCount, 0);
+    const sumFy = MACRO_SUMMARY.reduce((s, x) => s + x.fyBoards, 0);
+    const sumS4 = MACRO_SUMMARY.reduce((s, x) => s + x.s4Boards, 0);
+    const sumAll = MACRO_SUMMARY.reduce((s, x) => s + x.totalBoards, 0);
+    const sumTons = MACRO_SUMMARY.reduce((s, x) => s + x.totalTons, 0);
+    const totalWeighted = ROWS.reduce((s, r) => s + r.tonsWeek * r.price, 0) / ROWS.reduce((s, r) => s + r.tonsWeek, 0);
+    document.getElementById('macroTbody').innerHTML = MACRO_SUMMARY.map(m => (
+      '<tr><td><strong>' + m.name + '</strong><div style="font-size:13px;color:#475569">' + m.codes + '</div></td>' +
+      '<td class="num">' + m.destCount + '</td><td class="num">' + m.fyBoards + '</td><td class="num">' + m.s4Boards + '</td>' +
+      '<td class="num"><strong>' + m.totalBoards + '</strong></td><td class="num">' + m.totalTons.toFixed(1) + '</td>' +
+      '<td class="num">' + m.priceRange + '</td><td class="num"><strong>' + m.weightedPrice.toFixed(2) + '</strong></td></tr>'
+    )).join('') + (
+      '<tr style="background:#EFF6FF;font-weight:800"><td>全网动态求和总计</td>' +
+      '<td class="num">' + sumDests + '</td><td class="num">' + sumFy + '</td><td class="num">' + sumS4 + '</td>' +
+      '<td class="num">' + sumAll + '</td><td class="num">' + sumTons.toFixed(1) + '</td>' +
+      '<td class="num">5.0–32.0</td><td class="num">' + totalWeighted.toFixed(2) + '</td></tr>'
+    );
+  }
+
+  function renderFuelTable() {
+    const fmt = v => (v > 0 ? '+' + v.toFixed(1) : v.toFixed(1));
+    document.getElementById('fuelTbody').innerHTML = FUEL_TIERS.map(f => {
+      const bg = f.id === 'F11' ? ' style="background:#ECFDF5;font-weight:800"' : (f.id === 'F05' ? ' style="background:#EFF6FF;font-weight:700"' : '');
+      return '<tr' + bg + '><td>' + f.band + '</td><td class="num">' + fmt(f.LONG) + '</td><td class="num">' + fmt(f.MED) + '</td><td class="num">' + fmt(f.SHORT) + '</td></tr>';
+    }).join('');
+  }
+
+  // Full-Lifecycle Simulator
+  const simSel = document.getElementById('simRowSelect');
+  simSel.innerHTML = ROWS.map(r => (
+    '<option value="' + r.id + '">[' + r.poolLabel + '] CAN-' + r.dest + ' · ' + r.flight + ' (' + r.days + ') — 底价 ' + r.price.toFixed(1) + '元 | ' + r.pmc + 'kg(1:' + r.density + ') | 可供' + r.boards + '板/周</option>'
+  )).join('');
+  simSel.value = 'S4-11';
+
+  const fuelSel = document.getElementById('simFuelBand');
+  fuelSel.innerHTML = FUEL_TIERS.map(f => '<option value="' + f.id + '">' + f.band + ' (长' + f.LONG + ' / 中' + f.MED + ' / 短' + f.SHORT + ')</option>').join('');
+  fuelSel.value = 'F05'; // 90-100 normal reference
+
+  function onSimRouteSelect() {
+    const r = ROWS.find(x => x.id === simSel.value) || ROWS[0];
+    document.getElementById('simAddPrice').value = r.step.toFixed(2);
+    document.getElementById('simBoards').value = Math.min(r.capSingle, Math.max(1, halfUp(r.capSingle / 2)));
+    document.getElementById('simHaul').value = r.haul;
+    document.getElementById('simOverRate').value = Math.max(1.0, (r.price * 0.75)).toFixed(1);
+    updateSimulator();
+  }
+
+  function updateSimulator() {
+    const r = ROWS.find(x => x.id === simSel.value) || ROWS[0];
+    const rawAdd = Math.max(0, Number(document.getElementById('simAddPrice').value) || 0);
+    const reqBoards = Math.max(1, Math.round(Number(document.getElementById('simBoards').value) || 1));
+    const haul = document.getElementById('simHaul').value;
+    const fuelTier = FUEL_TIERS.find(f => f.id === fuelSel.value) || FUEL_TIERS[10];
+    const feeder = document.getElementById('simFeeder').value;
+    const fillPct = Math.max(0, Number(document.getElementById('simEqFillPct').value) || 0);
+    const overRate = Math.max(0, Number(document.getElementById('simOverRate').value) || 0);
+    const clientType = document.getElementById('simClientType').value;
+
+    const steps = rawAdd === 0 ? 0 : Math.ceil((rawAdd - 1e-9) / r.step);
+    const effAdd = Number((steps * r.step).toFixed(2));
+    const fixedPrice = Number((r.price + effAdd).toFixed(2));
+    const roundedUp = Math.abs(effAdd - rawAdd) > 1e-4;
+
+    const fuelAdj = fuelTier[haul];
+    let feederAdd = 0, feederForbidden = false;
+    if (feeder === 'DOM_REG') feederAdd = 1.0;
+    else if (feeder === 'DOM_XJ') feederAdd = 1.5;
+    else if (feeder === 'SEA') {
+      if (!r.seaFeeder) feederForbidden = true;
+      else feederAdd = 1.5; // 0.2 USD * ~7.15 -> ceil to 0.1 = 1.5 CNY/kg
+    }
+    const netUnitPrice = Math.max(0, fixedPrice + fuelAdj + feederAdd);
+
+    // 1-week EQ baseline weight
+    const eqBaseKg = reqBoards * r.pmc;
+    const actualKg = eqBaseKg * (fillPct / 100);
+    const emptyRatio = Math.max(0, (eqBaseKg - actualKg) / (eqBaseKg || 1));
+    let eqBill = 0, deadRatePct = 0;
+
+    if (actualKg >= eqBaseKg) {
+      const overKg = actualKg - eqBaseKg;
+      eqBill = eqBaseKg * netUnitPrice + overKg * (overRate + fuelAdj + feederAdd);
+    } else {
+      deadRatePct = (emptyRatio <= 0.300001) ? 50 : 100;
+      const deadFeePerKg = fixedPrice * (deadRatePct / 100);
+      eqBill = actualKg * netUnitPrice + (eqBaseKg - actualKg) * deadFeePerKg;
+    }
+    const effRealUnit = actualKg > 0 ? (eqBill / actualKg) : 0;
+
+    // Exit Penalty = 4 weeks * weekly signed baseline * fixedPrice (capped at 10,000,000)
+    const rawPenalty = 4 * eqBaseKg * fixedPrice;
+    const exitPenalty = Math.min(10000000, rawPenalty);
+
+    // Deposit: cycle weeks (half-month ~2.17w, month ~4.33w) * fixedPrice * 2 [+ 4w penalty for NEW]
+    const cycleWeeks = clientType.endsWith('HALF') ? 2.165 : 4.33;
+    const isNew = clientType.startsWith('NEW');
+    const baseDeposit = (cycleWeeks * eqBaseKg * fixedPrice) * 2;
+    const totalDeposit = baseDeposit + (isNew ? exitPenalty : 0);
+
+    document.getElementById('resFixedPrice').textContent = fixedPrice.toFixed(2) + ' 元/kg';
+    document.getElementById('resStepHint').textContent = '底价 ' + r.price.toFixed(1) + ' + 阶梯加价 ' + effAdd.toFixed(2);
+
+    document.getElementById('resNetPrice').textContent = netUnitPrice.toFixed(2) + ' 元/kg';
+    document.getElementById('resFuelHint').textContent = '燃油 ' + (fuelAdj >= 0 ? '+' : '') + fuelAdj.toFixed(1) + ' 元 + 头程 +' + feederAdd.toFixed(1) + ' 元';
+
+    document.getElementById('resEqBill').textContent = (eqBill / 10000).toFixed(2) + ' 万元/期';
+    document.getElementById('resEqUnitCost').textContent = actualKg > 0 ? ('折合实装货 ' + effRealUnit.toFixed(2) + ' 元/kg (' + Math.round(actualKg) + 'kg)') : '0 到货全额死板';
+
+    const deadEl = document.getElementById('resDeadStatus');
+    if (fillPct >= 100) {
+      deadEl.textContent = '满基重 (0% 空舱)';
+      deadEl.style.color = '#0A755C';
+      document.getElementById('resDeadHint').textContent = fillPct > 100 ? ('超基重 +' + Math.round(actualKg - eqBaseKg) + 'kg 按发文价计') : '100% 达标无空舱罚金';
+    } else if (emptyRatio <= 0.300001) {
+      deadEl.textContent = '空舱 ' + (emptyRatio * 100).toFixed(1) + '% (罚50%固定价)';
+      deadEl.style.color = '#9A5806';
+      document.getElementById('resDeadHint').textContent = '距 30% 全额重罚断崖仅剩 ' + Math.max(0, Math.round(actualKg - 0.7 * eqBaseKg)) + ' kg 余量';
+    } else {
+      deadEl.textContent = '空舱 ' + (emptyRatio * 100).toFixed(1) + '% (罚100%全价!)';
+      deadEl.style.color = '#BE2E24';
+      const needTopUp = Math.ceil(0.7 * eqBaseKg - actualKg);
+      const cliffSave = 0.30 * eqBaseKg * (0.5 * fixedPrice);
+      document.getElementById('resDeadHint').textContent = '跌破70%红线！若补收 ' + needTopUp + 'kg 顶回70%可立省空舱跳档费 ' + Math.round(cliffSave).toLocaleString() + ' 元';
+    }
+
+    document.getElementById('resDeposit').textContent = (totalDeposit / 10000).toFixed(2) + ' 万元';
+    document.getElementById('resDepositHint').textContent = isNew ? '新客户(结算期×2 + 4周违约金)' : '老客户(结算期×2，保函前交等额现金)';
+
+    document.getElementById('resExitPenalty').textContent = (exitPenalty / 10000).toFixed(2) + ' 万元';
+    document.getElementById('resExitHint').textContent = '须提前30天邮件申请(期间照常考核EQ)';
+
+    const alertEl = document.getElementById('simAlert');
+    const msgs = [];
+    let isErr = false;
+    if (reqBoards > r.capSingle) {
+      isErr = true;
+      msgs.push('板位超限：单户每周最大意向板位 ≤50% 四舍五入（上限 ' + r.capSingle + ' 板），当前 ' + reqBoards + ' 板违规！');
+    }
+    if (feederForbidden) {
+      isErr = true;
+      msgs.push('头程禁走：CAN-' + r.dest + ' 属于东南亚 HAN/BKK 头程不适用目的站（仅欧美/非洲/俄罗斯/澳新11站可用）！');
+    }
+    if (roundedUp) {
+      msgs.push('加价取整：输入 +' + rawAdd.toFixed(2) + ' 不足 ' + r.step.toFixed(1) + ' 整数倍，已自动向上取整为 +' + effAdd.toFixed(2) + ' 元/kg。');
+    }
+    if (!msgs.length) {
+      alertEl.className = 'calc-alert badge-ok';
+      alertEl.textContent = '规则核验通过：板数 ≤50% 上限、加价阶梯合规、头程准入匹配（13方容器保本密度 1:' + r.density + '）。';
+    } else {
+      alertEl.className = 'calc-alert ' + (isErr ? 'badge-red' : 'badge-warn');
+      alertEl.textContent = msgs.join(' ');
+    }
+  }
+
+  simSel.addEventListener('change', onSimRouteSelect);
+  ['simAddPrice', 'simBoards', 'simHaul', 'simFuelBand', 'simFeeder', 'simEqFillPct', 'simOverRate', 'simClientType'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateSimulator);
+    document.getElementById(id).addEventListener('change', updateSimulator);
+  });
+
+  // Master Table
+  let tblView = 'rows', tblPool = 'ALL', tblPmc = 'ALL', tblQuery = '', sortCol = 'price', sortAsc = false;
+
+  function renderTable() {
+    const thead = document.getElementById('tableHead');
+    const tbody = document.getElementById('tableBody');
+    const q = tblQuery.trim().toLowerCase();
+    function matchSearch(code, region, flightStr, kwStr, noteStr) {
+      if (!q) return true;
+      return (code + ' CAN-' + code + ' ' + region + ' ' + flightStr + ' ' + kwStr + ' ' + noteStr).toLowerCase().includes(q);
+    }
+
+    if (tblView === 'rows') {
+      thead.innerHTML =
+        '<tr><th data-col="pool">协议池</th><th data-col="region">航区</th><th data-col="dest">航线</th>' +
+        '<th data-col="flight">航班号</th><th data-col="freq" class="num">班频</th><th data-col="boards" class="num">板/周</th>' +
+        '<th data-col="capSingle" class="num">单户上限</th><th data-col="pmc" class="num">基重/13方</th>' +
+        '<th data-col="price" class="num">固定底价</th><th class="num">90-100油价净底价</th>' +
+        '<th>HAN/BKK头程</th><th>竞标与履约要点</th></tr>';
+
+      let list = ROWS.filter(r => {
+        if (tblPool === 'FY' && r.pool !== 'FY') return false;
+        if (tblPool === 'S412' && r.pool !== 'S412') return false;
+        if (tblPool === 'OVERLAP' && !r.overlap) return false;
+        if (tblPmc !== 'ALL' && r.pmc !== Number(tblPmc)) return false;
+        return matchSearch(r.dest, r.region, r.flight + ' ' + r.days, r.kw, r.note);
+      });
+      list.sort((a, b) => {
+        const va = a[sortCol], vb = b[sortCol];
+        if (typeof va === 'number' && typeof vb === 'number') return sortAsc ? va - vb : vb - va;
+        return sortAsc ? String(va).localeCompare(String(vb)) : String(vb).localeCompare(String(va));
+      });
+      const f90Obj = FUEL_TIERS.find(f => f.id === 'F05');
+      tbody.innerHTML = list.map(r => {
+        const net90 = r.price + f90Obj[r.haul];
+        return (
+          '<tr data-jump="' + r.dest + '" style="cursor:pointer">' +
+          '<td><span class="badge-tag ' + (r.pool === 'FY' ? 'badge-blue' : 'badge-ok') + '">' + r.poolLabel + '</span></td>' +
+          '<td>' + r.region + '</td>' +
+          '<td><strong>CAN-' + r.dest + '</strong>' + (r.overlap ? ' <span class="badge-tag badge-purple">双池</span>' : '') + '</td>' +
+          '<td><strong>' + r.flight + '</strong></td>' +
+          '<td class="num">' + r.days + '</td><td class="num"><strong>' + r.boards + '</strong></td>' +
+          '<td class="num">' + r.capSingle + '</td><td class="num">' + r.pmc + 'kg (1:' + r.density + ')</td>' +
+          '<td class="num"><strong>' + r.price.toFixed(1) + '</strong></td>' +
+          '<td class="num" style="color:#0A755C;font-weight:700">' + net90.toFixed(1) + '</td>' +
+          '<td>' + (r.seaFeeder ? '<span class="badge-tag badge-ok">准入</span>' : '<span class="badge-tag badge-red">禁走</span>') + '</td>' +
+          '<td class="note-col">' + r.note + '</td></tr>'
+        );
+      }).join('');
+    } else {
+      thead.innerHTML =
+        '<tr><th data-col="region">航区</th><th data-col="code">航线</th><th>协议池覆盖</th>' +
+        '<th data-col="fyBoards" class="num">全年板</th><th data-col="s4Boards" class="num">4-12月板</th>' +
+        '<th data-col="allBoards" class="num">总板/周</th><th class="num">单户上限</th>' +
+        '<th>PMC档位</th><th data-col="minPrice" class="num">固定底价</th><th>HAN/BKK头程</th><th>涉及航班号</th></tr>';
+
+      let stList = allCodes.map(c => STATIONS[c]).filter(st => {
+        if (tblPool === 'FY' && !st.hasFY) return false;
+        if (tblPool === 'S412' && !st.hasS412) return false;
+        if (tblPool === 'OVERLAP' && !st.overlap) return false;
+        if (tblPmc !== 'ALL' && !st.pmcs.includes(Number(tblPmc))) return false;
+        const flts = ROWS.filter(r => r.dest === st.code).map(r => r.flight).join(' ');
+        return matchSearch(st.code, st.region, flts, st.kw, '');
+      });
+      const colKey = (sortCol in (stList[0] || {})) ? sortCol : 'allBoards';
+      stList.sort((a, b) => {
+        const va = a[colKey], vb = b[colKey];
+        if (typeof va === 'number' && typeof vb === 'number') return sortAsc ? va - vb : vb - va;
+        return sortAsc ? String(va).localeCompare(String(vb)) : String(vb).localeCompare(String(va));
+      });
+      tbody.innerHTML = stList.map(st => {
+        const rs = ROWS.filter(r => r.dest === st.code);
+        const fltDesc = Array.from(new Set(rs.map(r => r.flight + '(' + r.poolLabel + ')'))).join(' / ');
+        const priceStr = st.minPrice === st.maxPrice ? st.minPrice.toFixed(1) : (st.minPrice.toFixed(1) + ' → ' + st.maxPrice.toFixed(1));
+        const typeBadge = st.overlap ? '<span class="badge-tag badge-purple">全年+4-12月双池</span>' : (st.hasFY ? '<span class="badge-tag badge-blue">全年独占</span>' : '<span class="badge-tag badge-ok">4-12月独占</span>');
+        return (
+          '<tr data-jump="' + st.code + '" style="cursor:pointer"><td>' + st.region + '</td><td><strong>CAN-' + st.code + '</strong></td>' +
+          '<td>' + typeBadge + '</td><td class="num">' + (st.fyBoards || '—') + '</td><td class="num">' + (st.s4Boards || '—') + '</td>' +
+          '<td class="num"><strong>' + st.allBoards + '</strong></td><td class="num">' + halfUp(st.allBoards / 2) + '</td>' +
+          '<td>' + st.pmcs.join('/') + '</td><td class="num"><strong>' + priceStr + '</strong></td>' +
+          '<td>' + (st.seaFeeder ? '<span class="badge-tag badge-ok">准入</span>' : '<span class="badge-tag badge-red">禁走</span>') + '</td>' +
+          '<td class="note-col">' + fltDesc + '</td></tr>'
+        );
+      }).join('');
+    }
+  }
+
+  document.getElementById('searchInput').addEventListener('input', e => { tblQuery = e.target.value; renderTable(); });
+  document.getElementById('viewSwitch').addEventListener('click', e => {
+    const b = e.target.closest('.fbtn'); if (!b) return;
+    tblView = b.dataset.view;
+    document.querySelectorAll('#viewSwitch .fbtn').forEach(x => x.classList.toggle('active', x === b));
+    renderTable();
+  });
+  document.getElementById('poolFilter').addEventListener('click', e => {
+    const b = e.target.closest('.fbtn'); if (!b) return;
+    tblPool = b.dataset.pool;
+    document.querySelectorAll('#poolFilter .fbtn').forEach(x => x.classList.toggle('active', x === b));
+    renderTable();
+  });
+  document.getElementById('pmcFilter').addEventListener('click', e => {
+    const b = e.target.closest('.fbtn'); if (!b) return;
+    tblPmc = b.dataset.pmc;
+    document.querySelectorAll('#pmcFilter .fbtn').forEach(x => x.classList.toggle('active', x === b));
+    renderTable();
+  });
+  document.getElementById('tableHead').addEventListener('click', e => {
+    const th = e.target.closest('th[data-col]'); if (!th) return;
+    const c = th.dataset.col;
+    if (sortCol === c) sortAsc = !sortAsc; else { sortCol = c; sortAsc = false; }
+    renderTable();
+  });
+  document.getElementById('tableBody').addEventListener('click', e => {
+    const tr = e.target.closest('tr[data-jump]'); if (tr) jumpToStation(tr.dataset.jump);
+  });
+
+  renderHeroKpis();
+  renderMacroTable();
+  renderFuelTable();
+  onSimRouteSelect();
+  renderTable();
+  onModeOrTabChange(true);
+  requestAnimationFrame(stepParticles);
+})();
+
+</script>
+</body>
+</html>
