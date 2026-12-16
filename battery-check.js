@@ -695,6 +695,12 @@
       pIn.innerHTML = "内置电池（已安装在设备内）<small>" + m.unEquip + " · " + m.piIn + "（≤5kg 客机 / &gt;5kg CAO）</small>";
     }
 
+    // Mute steps 2 & 3 when special excluded category is active
+    var stepPackCard = $("step-pack-card");
+    var stepRatingCard = $("step-rating-card");
+    if (stepPackCard) stepPackCard.classList.toggle("is-muted-block", isExclude);
+    if (stepRatingCard) stepRatingCard.classList.toggle("is-muted-block", isExclude);
+
     // SoC box state for Li-metal
     var socCard = $("soc-block");
     var socMetalNote = $("soc-metal-note");
@@ -735,25 +741,30 @@
     $("out-box-net").textContent = valid ? (fmtNum(boxNetKg, 3) + " kg") : "—";
     $("out-total-net").textContent = (valid && Number.isFinite(totalNetKg)) ? (fmtNum(totalNetKg, 2) + " kg") : "—";
 
+    var isExclude = state.chem === "exclude";
     var maxPax = valid && perUnitKg > 0 ? Math.floor(5 / perUnitKg) : 0;
     var ibLim = state.chem === "li_metal" ? 2.5 : (state.chem === "li_ion" ? 10 : null);
     var maxIB = (valid && perUnitKg > 0 && ibLim) ? Math.floor(ibLim / perUnitKg) : null;
     var maxCao = valid && perUnitKg > 0 ? Math.floor(35 / perUnitKg) : 0;
 
-    $("out-max-pax").textContent = valid ? (maxPax > 0 ? (maxPax + " 台/盒（" + fmtNum(maxPax * perUnitKg, 2) + " kg）") : "单台已超 5 kg") : "—";
-    $("out-max-ib-label").textContent = state.chem === "li_metal"
-      ? "PI968 IB 单箱上限 (≤2.5kg)"
-      : (state.chem === "na_ion" ? "PI976 钠电纯电无 IB 分档" : "PI965 IB 单箱上限 (≤10kg)");
+    $("out-max-pax").textContent = !valid ? "—" : (isExclude ? "不适用（需另行归类）" : (maxPax > 0 ? (maxPax + " 台/盒（" + fmtNum(maxPax * perUnitKg, 2) + " kg）") : "单台已超 5 kg"));
+    $("out-max-ib-label").textContent = isExclude
+      ? "非标准锂/钠电池 PI"
+      : (state.chem === "li_metal"
+        ? "PI968 IB 单箱上限 (≤2.5kg)"
+        : (state.chem === "na_ion" ? "PI976 钠电纯电无 IB 分档" : "PI965 IB 单箱上限 (≤10kg)"));
     $("out-max-ib").textContent = !valid
       ? "—"
-      : (ibLim === null
-          ? "无 IB（直走 UN 箱 35kg）"
-          : (maxIB > 0 ? (maxIB + " 盒（" + fmtNum(maxIB * perUnitKg, 2) + " kg）") : "单盒已超 " + ibLim + " kg"));
-    $("out-max-cao").textContent = valid ? (maxCao > 0 ? (maxCao + " 台/盒（" + fmtNum(maxCao * perUnitKg, 2) + " kg）") : "单台已超 35 kg") : "—";
+      : (isExclude
+          ? "不适用（需另行归类）"
+          : (ibLim === null
+            ? "无 IB（直走 UN 箱 35kg）"
+            : (maxIB > 0 ? (maxIB + " 盒（" + fmtNum(maxIB * perUnitKg, 2) + " kg）") : "单盒已超 " + ibLim + " kg")));
+    $("out-max-cao").textContent = !valid ? "—" : (isExclude ? "不适用（需另行归类）" : (maxCao > 0 ? (maxCao + " 台/盒（" + fmtNum(maxCao * perUnitKg, 2) + " kg）") : "单台已超 35 kg"));
 
     // Smart split box advice
     var adviceEl = $("calc-split-advice");
-    if (!valid) {
+    if (!valid || isExclude) {
       adviceEl.hidden = true;
     } else {
       var msgs = [];
@@ -879,10 +890,13 @@
     }
 
     // Prepare copyable text
+    var netLine = (state.chem === "exclude" || state.un383 === "no" || !(Number.isFinite(state.netKg) && state.netKg > 0))
+      ? ("2026 SoC 口径：" + r.socSummary)
+      : ("单件电池净重：" + fmtNum(state.netKg, 3) + " kg｜2026 SoC 口径：" + r.socSummary);
     var copyText = [
       "【带电空运 PAX / CAO 自检结论】" + r.verdict,
       "归类与代码：" + r.code,
-      "单件电池净重：" + fmtNum(state.netKg, 3) + " kg｜2026 SoC 口径：" + r.socSummary,
+      netLine,
       "客机 PAX：" + r.pax,
       "全货机 CAO：" + r.cao,
       "文件核查：" + r.docs.join("；"),
@@ -943,12 +957,14 @@
 
     bindGroup("q-chem", function (v) {
       state.chem = v;
+      updateDynamicLabels();
       updateCalculator();
       updateWhHelper();
       renderResult();
     });
     bindGroup("q-pack", function (v) {
       state.pack = v;
+      updateDynamicLabels();
       updateCalculator();
       renderResult();
     });
@@ -1085,6 +1101,23 @@
 
     // Default initial load
     applyPreset("powerbank");
+
+    // Mobile site-nav right fade mask sync
+    var nav = document.querySelector(".site-nav");
+    if (nav && !nav.dataset.navReady) {
+      nav.dataset.navReady = "1";
+      var syncMask = function () {
+        var atEnd = nav.scrollWidth <= nav.clientWidth + 3 || (nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 4);
+        nav.classList.toggle("is-at-end", atEnd);
+      };
+      nav.addEventListener("scroll", syncMask, { passive: true });
+      window.addEventListener("resize", syncMask);
+      var active = nav.querySelector('[aria-current="page"]');
+      if (active && nav.scrollWidth > nav.clientWidth + 3) {
+        nav.scrollLeft = Math.max(0, active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2);
+      }
+      syncMask();
+    }
   }
 
   if (document.readyState === "loading") {

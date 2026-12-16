@@ -418,10 +418,18 @@
       setSlideZoom(!isZoomed);
     });
     document.getElementById("pm-toggle-contact-btn").addEventListener("click", function () {
+      var drawer = document.getElementById("pm-contact-drawer");
+      var toggleBtn = document.getElementById("pm-toggle-contact-btn");
       if (currentPage === TOTAL_PAGES) {
         manualContactOpen = false;
-        var drawer = document.getElementById("pm-contact-drawer");
-        if (drawer) drawer.hidden = !drawer.hidden;
+        if (drawer) {
+          drawer.hidden = !drawer.hidden;
+          var isOpen = !drawer.hidden;
+          if (toggleBtn) {
+            toggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+            toggleBtn.classList.toggle("is-active", isOpen);
+          }
+        }
       } else {
         manualContactOpen = !manualContactOpen;
         syncContactDrawerVisibility(currentPage);

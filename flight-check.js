@@ -64,12 +64,10 @@
   };
 
   function getBeijingDateString(offsetDays) {
-    var now = new Date();
-    var utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
-    var bj = new Date(utcMs + 8 * 3600 * 1000 + (offsetDays || 0) * 86400 * 1000);
-    var y = bj.getFullYear();
-    var m = String(bj.getMonth() + 1).padStart(2, '0');
-    var d = String(bj.getDate()).padStart(2, '0');
+    var bj = new Date(Date.now() + 8 * 3600 * 1000 + (offsetDays || 0) * 86400 * 1000);
+    var y = bj.getUTCFullYear();
+    var m = String(bj.getUTCMonth() + 1).padStart(2, '0');
+    var d = String(bj.getUTCDate()).padStart(2, '0');
     return y + '-' + m + '-' + d;
   }
 
@@ -89,11 +87,21 @@
       .replace(/（[^）]*）/g, '')
       .replace(/[\s\-_]+/g, '');
     if (!clean) return null;
-    var m3 = clean.match(/^([A-Z]{3})(\d{1,4})$/);
+    var m3 = clean.match(/^([A-Z]{3})(\d{1,4})([A-Z])?$/);
     if (m3 && ICAO_TO_IATA[m3[1]]) {
-      return { raw: raw.trim(), fnum: ICAO_TO_IATA[m3[1]] + m3[2], convertedFrom: clean };
+      var converted = ICAO_TO_IATA[m3[1]] + m3[2] + (m3[3] || '');
+      if (/^([A-Z]{2}|[A-Z]\d|\d[A-Z])0*[1-9]\d{0,3}[A-Z]?$/.test(converted)) {
+        return { raw: raw.trim(), fnum: converted, convertedFrom: clean };
+      }
+      return null;
     }
-    if (!/^[A-Z0-9]{2,3}\d{1,4}$/.test(clean) || /^\d+$/.test(clean)) {
+    var validIata = /^(?:[A-Z]{2}|[A-Z]\d|\d[A-Z])0*[1-9]\d{0,3}[A-Z]?$/;
+    var validIcao = /^[A-Z]{3}0*[1-9]\d{0,3}[A-Z]?$/;
+    if (!validIata.test(clean) && !validIcao.test(clean)) {
+      return null;
+    }
+    var digitTail = clean.replace(/^(?:[A-Z]{3}|[A-Z]{2}|[A-Z]\d|\d[A-Z])/, '').replace(/[A-Z]$/, '');
+    if (digitTail.length < 1 || digitTail.length > 4) {
       return null;
     }
     return { raw: raw.trim(), fnum: clean, convertedFrom: '' };
@@ -487,8 +495,12 @@
         var arrPart = leg.ata
           ? ('ATA ' + formatShortTime(leg.ata, item.matchedDate))
           : (leg.eta ? ('ETA ' + formatShortTime(leg.eta, item.matchedDate)) : ('STA ' + formatShortTime(leg.sta, item.matchedDate)));
-        var dInfo = formatDelayText(leg.depDelayMin);
-        var delayNote = dInfo && dInfo.cls !== 'is-ontime' ? ('（' + dInfo.text + '）') : '';
+        var depDInfo = formatDelayText(leg.depDelayMin);
+        var arrDInfo = formatDelayText(leg.arrDelayMin);
+        var delayParts = [];
+        if (depDInfo && depDInfo.cls !== 'is-ontime') delayParts.push('起飞' + depDInfo.text);
+        if (arrDInfo && arrDInfo.cls !== 'is-ontime') delayParts.push('落地' + arrDInfo.text);
+        var delayNote = delayParts.length ? ('（' + delayParts.join('，') + '）') : '';
         var prevNote = item.isPrevDayFallback ? (' [跨夜 ' + item.matchedDate.slice(5) + ']') : '';
         lines.push(
           idx + '. ' + (leg.flightNo || item.resolvedFnum) + prevNote + ' ' +
@@ -847,6 +859,22 @@
     els.form.addEventListener('submit', submitFlightCheck);
 
     hydrateFromUrl();
+
+    var nav = document.querySelector('.site-nav');
+    if (nav && !nav.dataset.navReady) {
+      nav.dataset.navReady = '1';
+      var syncMask = function () {
+        var atEnd = nav.scrollWidth <= nav.clientWidth + 3 || (nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 4);
+        nav.classList.toggle('is-at-end', atEnd);
+      };
+      nav.addEventListener('scroll', syncMask, { passive: true });
+      window.addEventListener('resize', syncMask);
+      var active = nav.querySelector('[aria-current="page"]');
+      if (active && nav.scrollWidth > nav.clientWidth + 3) {
+        nav.scrollLeft = Math.max(0, active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2);
+      }
+      syncMask();
+    }
   }
 
   init();

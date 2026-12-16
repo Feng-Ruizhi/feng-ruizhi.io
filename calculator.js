@@ -79,7 +79,7 @@
     const bubble = rawVolume > gross + 1e-9;
     const roundedGross = volStandard === '6000' ? roundHalfKg(gross) : gross;
     const fullWeight = bubble ? Math.max(volume, roundedGross) : roundedGross;
-    const baselineAddonWeight = basisKey === 'gross' ? gross : fullWeight;
+    const baselineAddonWeight = basisKey === 'gross' ? roundedGross : fullWeight;
     const baselineCost = rate * fullWeight + addon * baselineAddonWeight;
 
     const methodList = customRatio === null
@@ -92,7 +92,7 @@
       const weight = volStandard === '6000' ? roundHalfKg(rawShared) : rawShared;
       const addonWeight = basisKey === 'shared'
         ? weight
-        : (basisKey === 'gross' ? gross : fullWeight);
+        : (basisKey === 'gross' ? roundedGross : fullWeight);
       const baseCost = rate * weight;
       const addonCost = addon * addonWeight;
       const totalCost = baseCost + addonCost;
@@ -342,13 +342,13 @@
     const expectedBracket = TIER_BRACKETS.find(b => cw >= b.minKg && cw < b.maxKg) || TIER_BRACKETS[TIER_BRACKETS.length - 1];
     const directFilledTier = activeTiers.find(t => t.key === expectedBracket.key) || null;
     const higherFilledTiers = activeTiers.filter(t => t.minKg > cw);
-    const highestFilledTier = activeTiers[activeTiers.length - 1];
+    const lowerCommercialTiers = activeTiers.filter(t => t.minKg >= 45 && t.minKg <= cw);
 
-    // Never borrow N (<45kg) for cw >= 45kg, and never borrow a lower tier across an empty intermediate bracket!
-    // Only allow open-ended top-tier inheritance when the tariff ends at a +45/+100/+300/+500 tier (no higher tier filled above it) and cw >= that top tier.
+    // Never borrow N (<45kg) for cw >= 45kg; for cw >= 45kg when an intermediate bracket (e.g. +100kg) is omitted in a tariff,
+    // inherit the nearest lower filled commercial bracket (>=45kg, e.g. +45kg) per standard IATA tariff rules, then compare bumping up.
     let naturalTier = directFilledTier;
-    if (!naturalTier && expectedBracket.key !== 'n' && higherFilledTiers.length === 0 && highestFilledTier.minKg >= 45 && cw >= highestFilledTier.minKg) {
-      naturalTier = highestFilledTier;
+    if (!naturalTier && expectedBracket.key !== 'n' && lowerCommercialTiers.length > 0) {
+      naturalTier = lowerCommercialTiers[lowerCommercialTiers.length - 1];
     }
 
     // Case 1: Applicable bracket for cw is missing — never multiply cw by N(<45kg) or by +100kg rate!
@@ -431,16 +431,17 @@
 
     const higherCandidates = [];
     for (const nextT of higherFilledTiers) {
-      const breakPointKg = nextT.rate < naturalTier.rate
-        ? (nextT.minKg * nextT.rate) / naturalTier.rate
-        : nextT.minKg;
       const bumpCost = Math.max(minCharge, nextT.minKg * nextT.rate);
+      const breakPointKg = nextT.rate < naturalTier.rate
+        ? (bumpCost / naturalTier.rate)
+        : nextT.minKg;
       higherCandidates.push({
         tier: nextT,
         billedCw: nextT.minKg,
         rate: nextT.rate,
         cost: bumpCost,
-        breakPointKg
+        breakPointKg,
+        minConstrained: minCharge > 0 && nextT.minKg * nextT.rate <= minCharge
       });
       if (bumpCost + 1e-6 < bestOption.cost) {
         bestOption = {
@@ -471,10 +472,11 @@
   }
 
   // Evaluate Dual-Channel A vs B Total Cost PK
-  function evaluateChannelPk(gross, cbm, volStandard, chA, chB) {
+  function evaluateChannelPk(gross, cbm, volStandard, chA, chB, addonBasis) {
     if (!Number.isFinite(gross) || gross <= 0 || !Number.isFinite(cbm) || cbm <= 0) return null;
     if (!Number.isFinite(chA.rate) || chA.rate <= 0 || !Number.isFinite(chB.rate) || chB.rate <= 0) return null;
     const std = normalizeVolStandard(volStandard);
+    const basisKey = normalizeAddonBasis(addonBasis);
     const div = std === '6000' ? (1000 / 6) : 167;
     const rawVol = cbm * div;
     const volWt = std === '6000' ? roundHalfKg(rawVol) : rawVol;
@@ -488,16 +490,17 @@
       const cw = std === '6000' ? roundHalfKg(rawCw) : rawCw;
       const addon = Number.isFinite(ch.addon) && ch.addon >= 0 ? ch.addon : 0;
       const flat = Number.isFinite(ch.flat) && ch.flat >= 0 ? ch.flat : 0;
-      const totalCost = cw * ch.rate + fullWt * addon + flat;
+      const addonWt = basisKey === 'shared' ? cw : (basisKey === 'gross' ? roundedGross : fullWt);
+      const totalCost = cw * ch.rate + addonWt * addon + flat;
       const eqAllInPerFullKg = totalCost / fullWt;
-      return { cw, ratio, rate: ch.rate, addon, flat, totalCost, eqAllInPerFullKg };
+      return { cw, addonWt, ratio, rate: ch.rate, addon, flat, totalCost, eqAllInPerFullKg };
     }
 
     const resA = calcOne(chA);
     const resB = calcOne(chB);
     const diff = Math.abs(resA.totalCost - resB.totalCost);
     const winner = diff < 0.01 ? 'tie' : (resA.totalCost < resB.totalCost ? 'A' : 'B');
-    return { gross, cbm, volWt, fullWt, isBubble, resA, resB, diff, winner };
+    return { gross, cbm, volWt, fullWt, isBubble, addonBasis: basisKey, addonBasisLabel: ADDON_BASIS_LABELS[basisKey], resA, resB, diff, winner };
   }
 
   if (typeof module !== 'undefined' && module.exports) {
@@ -1163,9 +1166,14 @@
     } else {
       verdictEl.className = 'verdict-banner is-info';
       const minTag = res.minTriggered ? `（触发最低收费 M = ${fmtMoney(res.minCharge)}）` : '';
-      const nextHint = res.nextCandidate
-        ? `；下一档 ${res.nextCandidate.tier.label}（${fmt(res.nextCandidate.rate)}/kg）靠级临界点为 <strong>${fmt(res.nextCandidate.breakPointKg)} kg</strong>（还差 ${fmt(Math.max(0, res.nextCandidate.breakPointKg - res.inputCw))} kg 触发靠级，硬靠需 ${fmtMoney(res.nextCandidate.cost)} 不划算）`
-        : '（已处最高填报重量档）';
+      let nextHint = '（已处最高填报重量档）';
+      if (res.nextCandidate) {
+        if (res.minTriggered && res.nextCandidate.minConstrained) {
+          nextHint = `；下一档 ${res.nextCandidate.tier.label} 门槛费亦受最低收费 M = ${fmtMoney(res.minCharge)} 约束，无需靠级`;
+        } else {
+          nextHint = `；下一档 ${res.nextCandidate.tier.label}（${fmt(res.nextCandidate.rate)}/kg）靠级临界点为 <strong>${fmt(res.nextCandidate.breakPointKg)} kg</strong>（还差 ${fmt(Math.max(0, res.nextCandidate.breakPointKg - res.inputCw))} kg 触发靠级，硬靠需 ${fmtMoney(res.nextCandidate.cost)} 不划算）`;
+        }
+      }
       verdictEl.innerHTML = `<strong>按本档 ${res.naturalTier.label} 实算最优：</strong>当前计费重 <strong>${fmt(res.inputCw)} kg</strong> × ${fmt(res.naturalTier.rate)}/kg = <strong>${fmtMoney(res.naturalCost)}</strong>${minTag}${nextHint}。`;
       latestTierCopyText = `【阶梯运价靠级测算】当前计费重 ${fmt(res.inputCw)} kg，按本档 ${res.naturalTier.label}（${fmt(res.naturalTier.rate)}/kg）实算最优，主运费 ${fmtMoney(res.naturalCost)}${res.nextCandidate ? `（下一档 ${res.nextCandidate.tier.label} 靠级临界点为 ${fmt(res.nextCandidate.breakPointKg)} kg）` : ''}。`;
     }
@@ -1215,7 +1223,12 @@
       policyText: ratioB.policyText
     };
 
-    const pk = evaluateChannelPk(gross, cbm, getSelectedVolStandard(), chA, chB);
+    const curAddonBasis = getSelectedAddonBasis();
+    const curAddonLbl = ADDON_BASIS_LABELS[curAddonBasis] || '按 100% 体积重';
+    if ($('ab-a-addon-lbl')) $('ab-a-addon-lbl').textContent = `附加单价 (/kg, ${curAddonLbl})`;
+    if ($('ab-b-addon-lbl')) $('ab-b-addon-lbl').textContent = `附加单价 (/kg, ${curAddonLbl})`;
+
+    const pk = evaluateChannelPk(gross, cbm, getSelectedVolStandard(), chA, chB, curAddonBasis);
     if (!pk) {
       cardA?.classList.remove('is-winner');
       cardB?.classList.remove('is-winner');
@@ -1253,7 +1266,7 @@
       verdictEl.innerHTML = `<strong>${winName} 总价胜出（比 ${loseName} 立省 ${fmtMoney(pk.diff)}）：</strong>${winName} 落地总费用 <strong>${fmtMoney(winRes.totalCost)}</strong>（按全泡 ${fmt(pk.fullWt)} kg 折算全包单价 <strong>${fmt(winRes.eqAllInPerFullKg)}/kg</strong>，每 kg 省 ${fmt(perKgSave)}）。`;
     }
     latestAbCopyText = [
-      `【空运双渠道总价对比】实重 ${fmt(pk.gross)} kg｜体积 ${pk.cbm} CBM｜全泡重 ${fmt(pk.volWt)} kg`,
+      `【空运双渠道总价对比】实重 ${fmt(pk.gross)} kg｜体积 ${pk.cbm} CBM｜全泡重 ${fmt(pk.volWt)} kg（附加费口径：${pk.addonBasisLabel}）`,
       `1. 方案 A（${chA.policyText}，单价 ${fmt(chA.rate)}/kg + 附加 ${fmt(chA.addon)}/kg + 杂费 ${fmt(chA.flat)}）：计费重 ${fmt(pk.resA.cw)} kg，总费用 ${fmtMoney(pk.resA.totalCost)}（折全泡 ${fmt(pk.resA.eqAllInPerFullKg)}/kg）`,
       `2. 方案 B（${chB.policyText}，单价 ${fmt(chB.rate)}/kg + 附加 ${fmt(chB.addon)}/kg + 杂费 ${fmt(chB.flat)}）：计费重 ${fmt(pk.resB.cw)} kg，总费用 ${fmtMoney(pk.resB.totalCost)}（折全泡 ${fmt(pk.resB.eqAllInPerFullKg)}/kg）`,
       pk.winner === 'tie' ? '结论：两渠道总价持平。' : `结论：方案 ${pk.winner} 总价更优，立省 ${fmtMoney(pk.diff)}。`
@@ -1490,7 +1503,7 @@
     if (active && nav.scrollWidth > nav.clientWidth + 4) {
       nav.scrollLeft = Math.max(0, active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2);
     }
-    const updateEnd = () => nav.classList.toggle('is-scrolled-end', nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 6);
+    const updateEnd = () => nav.classList.toggle('is-at-end', nav.scrollWidth <= nav.clientWidth + 3 || nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 4);
     nav.addEventListener('scroll', updateEnd, { passive: true });
     updateEnd();
   })();

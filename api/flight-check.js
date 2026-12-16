@@ -86,16 +86,20 @@ function normalizeFlightToken(raw) {
   s = s.replace(/[\s\-_]+/g, '');
   if (!s) return null;
 
-  const m3 = s.match(/^([A-Z]{3})(\d{1,4})$/);
+  const m3 = s.match(/^([A-Z]{3})(\d{1,4})([A-Z])?$/);
   if (m3 && ICAO_TO_IATA[m3[1]]) {
-    s = ICAO_TO_IATA[m3[1]] + m3[2];
+    s = ICAO_TO_IATA[m3[1]] + m3[2] + (m3[3] || '');
   }
 
-  if (!/^[A-Z0-9]{2,3}\d{1,4}$/.test(s)) {
+  // 严格校验 IATA 2字码(两字母或字母数字组合) + 1~4位数字(不可全0) + 可选1位后缀字母，或未映射的 3字母 ICAO 码
+  const validIata = /^(?:[A-Z]{2}|[A-Z]\d|\d[A-Z])0*[1-9]\d{0,3}[A-Z]?$/;
+  const validIcao = /^[A-Z]{3}0*[1-9]\d{0,3}[A-Z]?$/;
+  if (!validIata.test(s) && !validIcao.test(s)) {
     return null;
   }
-  // 排除纯数字（例如误把主单号后 6 位粘进来的情况）
-  if (/^\d+$/.test(s)) {
+  // 排除总数字位超过 4 位（如 CA12345 误匹配 [A-Z]\d 开头后仍有 4 位）
+  const digitTail = s.replace(/^(?:[A-Z]{3}|[A-Z]{2}|[A-Z]\d|\d[A-Z])/, '').replace(/[A-Z]$/, '');
+  if (digitTail.length < 1 || digitTail.length > 4) {
     return null;
   }
   return s;
@@ -388,10 +392,17 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ ok: false, error: '查询日期格式须为 YYYY-MM-DD' });
   }
 
-  const expectedPasscode = (process.env.FLIGHT_CHECK_PASSCODE || 'luckyway').trim();
+  const expectedPasscode = (process.env.FLIGHT_CHECK_PASSCODE || '').trim();
   const inputPasscode = String(body.passcode || '').trim();
   let isUnlocked = false;
   if (inputPasscode) {
+    if (!expectedPasscode) {
+      return res.status(401).json({
+        ok: false,
+        code: 'BAD_PASSCODE',
+        error: '服务端未启用批量口令解锁，请清空口令后按公开访客模式（单次 5 班）查询'
+      });
+    }
     if (!safeComparePasscode(inputPasscode, expectedPasscode)) {
       return res.status(401).json({
         ok: false,

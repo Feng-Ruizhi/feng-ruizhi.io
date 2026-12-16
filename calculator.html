@@ -268,7 +268,7 @@
       font-size: var(--text-sm);
     }
     .custom-ratio-inline input {
-      width: 96px;
+      width: 120px;
       padding: 6px 9px;
       border: 1px solid var(--line-strong);
       border-radius: 6px;
@@ -1014,7 +1014,7 @@
                     <option value="1">不分泡（100% 体积重）</option>
                   </select>
                 </label>
-                <label class="field"><span>附加单价 (/kg, 按全泡)</span><input id="ab-a-addon" type="number" min="0" step="any" value="0"></label>
+                <label class="field"><span id="ab-a-addon-lbl">附加单价 (/kg, 按 100% 体积重)</span><input id="ab-a-addon" type="number" min="0" step="any" value="0"></label>
                 <label class="field"><span>单票杂费 (报关/提单等)</span><input id="ab-a-flat" type="number" min="0" step="any" value="300"></label>
               </div>
               <div class="ab-readout">
@@ -1044,7 +1044,7 @@
                     <option value="custom_ratio">按上方自定义收泡比例</option>
                   </select>
                 </label>
-                <label class="field"><span>附加单价 (/kg, 按全泡)</span><input id="ab-b-addon" type="number" min="0" step="any" value="2.0"></label>
+                <label class="field"><span id="ab-b-addon-lbl">附加单价 (/kg, 按 100% 体积重)</span><input id="ab-b-addon" type="number" min="0" step="any" value="2.0"></label>
                 <label class="field"><span>单票杂费 (报关/提单等)</span><input id="ab-b-flat" type="number" min="0" step="any" value="200"></label>
               </div>
               <div class="ab-readout">
@@ -1071,7 +1071,7 @@
             <span>自动携带当前已填的实重、总 CBM、件数与多规箱单参数，免重复手工录入。</span>
           </div>
           <div class="calc-conversion-btns">
-            <a id="calc-to-routes" class="mini-btn" href="routes.html">去航线库查 25 航司时刻 →</a>
+            <a id="calc-to-routes" class="mini-btn" href="routes.html">去航线库查 26 航司时刻 →</a>
             <a id="calc-to-uld" class="primary-btn" href="uld.html#wb=1">去 ULD 看板核舱门与装板 →</a>
           </div>
         </div>
@@ -1097,6 +1097,6 @@
     </div>
   </footer>
 
-  <script src="calculator.js?v=20261216-2" defer></script>
+  <script src="calculator.js?v=20261216-3" defer></script>
 </body>
 </html>

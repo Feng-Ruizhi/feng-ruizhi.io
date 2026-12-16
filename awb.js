@@ -384,13 +384,21 @@
     if (els.awbEmpty) {
       els.awbEmpty.hidden = shown > 0;
     }
+    return shown;
   }
 
   function runAwbLookup(updateHash) {
     var raw = els.awbInput ? els.awbInput.value : '';
     var parsed = parseAwbInput(raw);
 
-    filterAwbDirectory(raw);
+    if (parsed.mode !== 'empty' && state.awbFilter !== 'all') {
+      state.awbFilter = 'all';
+      els.awbFilterBtns.forEach(function (b) {
+        b.classList.toggle('is-active', (b.dataset.awbFilter || 'all') === 'all');
+      });
+    }
+
+    var shownCount = filterAwbDirectory(raw);
 
     if (parsed.mode === 'empty') {
       els.awbResult.hidden = true;
@@ -413,10 +421,10 @@
         hits.forEach(function (c) {
           blocks.push(renderCarrierCard(c));
         });
-      } else if (hits.length > 4) {
+      } else if (hits.length > 4 || shownCount > 0) {
         blocks.push(
           '<div class="mod7-banner is-info">' +
-            '<div class="mod7-title">匹配到 ' + hits.length + ' 家相关航司，下方目录已同步过滤</div>' +
+            '<div class="mod7-title">已在下方目录筛选出 ' + shownCount + ' 家相关航司</div>' +
             '<p class="mod7-formula">点击表格左侧任意 3 位前缀即可查看完整航司定位与专馆入口。</p>' +
           '</div>'
         );
@@ -681,6 +689,23 @@
       filterGlossary(true);
     });
   });
+
+  (function initMobileSiteNav() {
+    var nav = document.querySelector('.site-nav');
+    if (!nav || nav.dataset.navReady) return;
+    nav.dataset.navReady = '1';
+    function syncMask() {
+      var atEnd = nav.scrollWidth <= nav.clientWidth + 3 || (nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 4);
+      nav.classList.toggle('is-at-end', atEnd);
+    }
+    nav.addEventListener('scroll', syncMask, { passive: true });
+    window.addEventListener('resize', syncMask);
+    var active = nav.querySelector('[aria-current="page"]');
+    if (active && nav.scrollWidth > nav.clientWidth + 3) {
+      nav.scrollLeft = Math.max(0, active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2);
+    }
+    syncMask();
+  })();
 
   window.addEventListener('hashchange', applyHash);
   applyHash();

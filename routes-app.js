@@ -1167,7 +1167,8 @@
         return;
       }
       if (!directPassesCargoFit(leg)) return;
-      if (state.days.size > 0 && Array.isArray(leg.days) && leg.days.length > 0) {
+      if (state.days.size > 0) {
+        if (!Array.isArray(leg.days) || leg.days.length === 0) return;
         const hitAnyDay = leg.days.some(function (d) { return state.days.has(d); });
         if (!hitAnyDay) return;
       }
@@ -3115,6 +3116,8 @@
     updateAll();
   }
 
+  let pendingAnchorId = '';
+
   function syncUrlHashFromState() {
     const p = new URLSearchParams();
     if (state.query.trim()) p.set('q', state.query.trim());
@@ -3131,6 +3134,10 @@
     }
     if (state.mapView && state.mapView !== 'GLOBAL') p.set('view', state.mapView);
     const qs = p.toString();
+    if (!qs && pendingAnchorId) {
+      return;
+    }
+    if (qs) pendingAnchorId = '';
     const nextHash = qs ? ('#' + qs) : '';
     if (window.location.hash !== nextHash) {
       try {
@@ -3557,6 +3564,12 @@
   function applyInitialUrlHash() {
     const h = window.location.hash.replace(/^#/, '');
     if (!h) return;
+    // Preserve pure DOM anchor hashes (e.g. #galleryHeading) instead of wiping them on initial load
+    if (h.indexOf('=') === -1 && typeof document !== 'undefined' && document.getElementById(h)) {
+      pendingAnchorId = h;
+      return;
+    }
+    pendingAnchorId = '';
     const params = new URLSearchParams(h);
     if (params.get('q')) state.query = params.get('q');
     const rawFit = (params.get('cargo') || params.get('fit') || '').trim().toUpperCase();
@@ -3628,6 +3641,21 @@
   bindMapZoomAndPan();
   updateAll();
 
+  if (pendingAnchorId) {
+    const anchorTarget = document.getElementById(pendingAnchorId);
+    if (anchorTarget) {
+      const scrollToAnchor = function () {
+        const el = document.getElementById(pendingAnchorId);
+        if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' });
+      };
+      requestAnimationFrame(function () {
+        requestAnimationFrame(scrollToAnchor);
+      });
+      window.addEventListener('load', scrollToAnchor, { once: true });
+      setTimeout(scrollToAnchor, 120);
+    }
+  }
+
   window.addEventListener('hashchange', function () {
     state.query = '';
     state.includeMetro = true;
@@ -3643,5 +3671,13 @@
     applyInitialUrlHash();
     syncControlsFromState();
     updateAll();
+    if (pendingAnchorId) {
+      const anchorTarget = document.getElementById(pendingAnchorId);
+      if (anchorTarget) {
+        requestAnimationFrame(function () {
+          anchorTarget.scrollIntoView({ behavior: 'instant', block: 'start' });
+        });
+      }
+    }
   });
 })();

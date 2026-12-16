@@ -281,7 +281,7 @@
     if (active && nav.scrollWidth > nav.clientWidth + 4) {
       nav.scrollLeft = Math.max(0, active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2);
     }
-    const updateEnd = () => nav.classList.toggle('is-scrolled-end', nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 6);
+    const updateEnd = () => nav.classList.toggle('is-at-end', nav.scrollWidth <= nav.clientWidth + 3 || nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 4);
     nav.addEventListener('scroll', updateEnd, { passive: true });
     updateEnd();
   }
