@@ -258,7 +258,7 @@
     const t = String(rawTok || '').trim().toUpperCase().replace(/[\-\/]+/g, '_');
     if (!t) return '';
     if (ALL_CARRIERS.indexOf(t) !== -1) return t;
-    const subMap = { 'MU': 'MU_CK', 'CK': 'MU_CK', 'HU': 'HU_Y8', 'Y8': 'HU_Y8', 'NH': 'NH_KZ', 'KZ': 'NH_KZ' };
+    const subMap = { 'MU': 'MU_CK', 'CK': 'MU_CK', 'HU': 'HU_Y8', 'Y8': 'HU_Y8', 'NH': 'NH_KZ', 'KZ': 'NH_KZ', 'BA': 'IAG', 'IB': 'IAG', 'EI': 'IAG' };
     return subMap[t] || '';
   }
 
@@ -289,7 +289,11 @@
     'KZ': { carrier: 'NH_KZ', awb: '933' }, 'NCA': { carrier: 'NH_KZ', awb: '933' }, '日货航': { carrier: 'NH_KZ', awb: '933' }, '日本货物航空': { carrier: 'NH_KZ', awb: '933' },
     '5Y': { carrier: '5Y' }, 'GTI': { carrier: '5Y' }, '阿特拉斯': { carrier: '5Y' }, '阿特拉斯航空': { carrier: '5Y' }, 'ATLAS': { carrier: '5Y' }, 'ATLAS AIR': { carrier: '5Y' },
     'LH': { carrier: 'LH' }, 'GEC': { carrier: 'LH' }, 'DLH': { carrier: 'LH' }, '汉莎': { carrier: 'LH' }, '汉莎航空': { carrier: 'LH' }, '汉莎货运': { carrier: 'LH' }, 'LUFTHANSA': { carrier: 'LH' },
-    'ET': { carrier: 'ET' }, 'ETH': { carrier: 'ET' }, '埃塞航': { carrier: 'ET' }, '埃塞航空': { carrier: 'ET' }, '埃塞货运': { carrier: 'ET' }, '埃塞俄比亚航空': { carrier: 'ET' }, '埃塞俄比亚货运': { carrier: 'ET' }, 'ETHIOPIAN': { carrier: 'ET' }
+    'ET': { carrier: 'ET' }, 'ETH': { carrier: 'ET' }, '埃塞航': { carrier: 'ET' }, '埃塞航空': { carrier: 'ET' }, '埃塞货运': { carrier: 'ET' }, '埃塞俄比亚航空': { carrier: 'ET' }, '埃塞俄比亚货运': { carrier: 'ET' }, 'ETHIOPIAN': { carrier: 'ET' },
+    'IAG': { carrier: 'IAG' }, 'IAG CARGO': { carrier: 'IAG' }, 'IAG货运': { carrier: 'IAG' }, '国际航空集团': { carrier: 'IAG' },
+    'BA': { carrier: 'IAG', awb: '125' }, 'BAW': { carrier: 'IAG', awb: '125' }, '英航': { carrier: 'IAG', awb: '125' }, '英国航空': { carrier: 'IAG', awb: '125' }, '英国航空货运': { carrier: 'IAG', awb: '125' }, 'BRITISH AIRWAYS': { carrier: 'IAG', awb: '125' },
+    'IB': { carrier: 'IAG', awb: '075' }, 'IBE': { carrier: 'IAG', awb: '075' }, '伊比利亚': { carrier: 'IAG', awb: '075' }, '伊比利亚航空': { carrier: 'IAG', awb: '075' }, '西班牙国家航空': { carrier: 'IAG', awb: '075' }, 'IBERIA': { carrier: 'IAG', awb: '075' },
+    'EI': { carrier: 'IAG', awb: '053' }, 'EIN': { carrier: 'IAG', awb: '053' }, '爱尔兰航': { carrier: 'IAG', awb: '053' }, '爱尔兰航空': { carrier: 'IAG', awb: '053' }, 'AER LINGUS': { carrier: 'IAG', awb: '053' }
   };
 
   function parseCarrierAndRemainderQuery(rawQ) {
@@ -918,7 +922,8 @@
   // 同城双机场保税卡转白名单（除白名单外，全库现有及未来新增航司一律默认强制 f.dest === spoke.hub 同场锁定）
   const SAME_CITY_CROSS_HUB_WHITELIST = {
     'EK': { 'DXB': ['DWC'], 'DWC': ['DXB'] },
-    'NH_KZ': { 'NRT': ['HND'], 'HND': ['NRT'] }
+    'NH_KZ': { 'NRT': ['HND'], 'HND': ['NRT'] },
+    'IAG': { 'LGW': ['LHR'] }
   };
   const GULF_BACKTRACK_COUNTRIES = new Set(['UNITED ARAB EMIRATES', 'QATAR', 'SAUDI ARABIA', 'BAHRAIN', 'KUWAIT', 'OMAN']);
   const SOUTH_ASIA_SUBCONT_COUNTRIES = new Set(['INDIA', 'BANGLADESH', 'SRI LANKA', 'PAKISTAN', 'NEPAL', 'MALDIVES']);
@@ -1036,8 +1041,8 @@
       }
     }
 
-    // P0-7 双场枢纽（EK DWC/DXB、NH_KZ NRT/HND）同口岸同场优先
-    if (spoke.carrier === 'EK' || spoke.carrier === 'NH_KZ') {
+    // P0-7 双场枢纽（EK DWC/DXB、NH_KZ NRT/HND、IAG LHR/LGW）同口岸同场优先
+    if (spoke.carrier === 'EK' || spoke.carrier === 'NH_KZ' || spoke.carrier === 'IAG') {
       const sameHubOrigins = new Set();
       fitFeeds.forEach(function (f) {
         if (f.dest === spoke.hub) sameHubOrigins.add(f.origin);
@@ -1055,7 +1060,7 @@
     const e2eClass = overallE2E.e2eClass;
 
     let crossHubTransfer = false;
-    if (spoke.carrier === 'EK' || spoke.carrier === 'NH_KZ') {
+    if (spoke.carrier === 'EK' || spoke.carrier === 'NH_KZ' || spoke.carrier === 'IAG') {
       const sameHubFeed = fitFeeds.some(function (f) { return f.dest === spoke.hub; });
       const diffHubFeed = fitFeeds.some(function (f) { return f.dest !== spoke.hub; });
       if (!sameHubFeed && diffHubFeed) crossHubTransfer = true;
@@ -2165,6 +2170,28 @@
             transferWarn = '<div class="transfer-tag">ADD 高原主枢纽空侧同场中转（海拔 2,334m 远程重板留意限载；二程纯宽体客机下舱限高 ~160cm）</div>';
           }
         }
+      } else if (hg.carrier === 'IAG') {
+        const iagHasNb = hg.tracks.some(function (t) { return t.spokeGauge === 'NB' || t.spokeService === 'NB'; });
+        const iagHasWb = hg.tracks.some(function (t) { return t.spokeGauge === 'WB' || t.spokeService === 'WB'; });
+        if (hg.hub === 'LGW') {
+          transferWarn = '<div class="transfer-tag is-truck">LHR → LGW 同城双场保税卡车驳运衔接（BA·125 二程 LGW 宽体下舱限高 ~160cm，须预留地面换场 MCT）</div>';
+        } else if (hg.hub === 'LHR') {
+          transferWarn = iagHasNb
+            ? '<div class="transfer-tag">LHR 主母港同场中转（BA·125 二程为单通道窄体散货舱，禁装 PMC/PAG 宽体大板）</div>'
+            : '<div class="transfer-tag">LHR 主母港空侧同场直转（BA·125 二程 100% 双通道宽体下舱，限高 ~160cm，免跨场陆运）</div>';
+        } else if (hg.hub === 'MAD') {
+          if (iagHasWb && iagHasNb) {
+            transferWarn = '<div class="transfer-tag is-truck">LHR → MAD 跨枢纽宽体桥二转（IB·075 二程宽窄混飞，打 PMC/PAG 大板必锁宽体航班号并核货站 MCT）</div>';
+          } else if (iagHasNb) {
+            transferWarn = '<div class="transfer-tag is-truck">LHR → MAD 二段衔接（IB·075 二程全系 A321XLR/32Q 单通道窄体，严禁装 PMC/PAG 宽体大板）</div>';
+          } else {
+            transferWarn = '<div class="transfer-tag">LHR → MAD 跨枢纽宽体桥衔接（经 IB722 A330/A350 混排桥入 MAD 接 IB·075 宽体下舱；PVG 须次日转，必核货站 MCT）</div>';
+          }
+        } else {
+          transferWarn = iagHasNb
+            ? '<div class="transfer-tag is-truck">LHR → ' + esc(hg.hub) + ' 跨海保税 RFS 二转（EI·053 二程为 A321LR/XLR 单通道窄体，仅接 AKH/散货，需留足 24h+ 英爱转关 MCT）</div>'
+            : '<div class="transfer-tag is-truck">LHR → DUB 跨海保税 RFS 二转（EI·053 二程 A330 宽体下舱限高 ~160cm，需留足 24h+ 英爱转关 MCT）</div>';
+        }
       }
 
       const daysBlocks = hg.tracks.map(function (tr) {
@@ -2612,7 +2639,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'ADD', 'SIN', 'ICN', 'NRT', 'HND', 'TPE', 'KTI', 'LEJ', 'EMA', 'FRA', 'MUC', 'VIE', 'ALA', 'KGF', 'GYD', 'AMS', 'LGG', 'ZAZ', 'LHR', 'STN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'DFW', 'LAX', 'PDX', 'JFK', 'MIA', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'SCL', 'EZE', 'SYD', 'WSI'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'ADD', 'SIN', 'ICN', 'NRT', 'HND', 'TPE', 'KTI', 'LEJ', 'EMA', 'FRA', 'MUC', 'VIE', 'ALA', 'KGF', 'GYD', 'AMS', 'LGG', 'ZAZ', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'DFW', 'LAX', 'PDX', 'JFK', 'MIA', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'SCL', 'EZE', 'SYD', 'WSI'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;
