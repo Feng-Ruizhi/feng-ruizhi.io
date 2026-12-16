@@ -293,7 +293,8 @@
     'IAG': { carrier: 'IAG' }, 'IAG CARGO': { carrier: 'IAG' }, 'IAG货运': { carrier: 'IAG' }, '国际航空集团': { carrier: 'IAG' },
     'BA': { carrier: 'IAG', awb: '125' }, 'BAW': { carrier: 'IAG', awb: '125' }, '英航': { carrier: 'IAG', awb: '125' }, '英国航空': { carrier: 'IAG', awb: '125' }, '英国航空货运': { carrier: 'IAG', awb: '125' }, 'BRITISH AIRWAYS': { carrier: 'IAG', awb: '125' },
     'IB': { carrier: 'IAG', awb: '075' }, 'IBE': { carrier: 'IAG', awb: '075' }, '伊比利亚': { carrier: 'IAG', awb: '075' }, '伊比利亚航空': { carrier: 'IAG', awb: '075' }, '西班牙国家航空': { carrier: 'IAG', awb: '075' }, 'IBERIA': { carrier: 'IAG', awb: '075' },
-    'EI': { carrier: 'IAG', awb: '053' }, 'EIN': { carrier: 'IAG', awb: '053' }, '爱尔兰航': { carrier: 'IAG', awb: '053' }, '爱尔兰航空': { carrier: 'IAG', awb: '053' }, 'AER LINGUS': { carrier: 'IAG', awb: '053' }
+    'EI': { carrier: 'IAG', awb: '053' }, 'EIN': { carrier: 'IAG', awb: '053' }, '爱尔兰航': { carrier: 'IAG', awb: '053' }, '爱尔兰航空': { carrier: 'IAG', awb: '053' }, 'AER LINGUS': { carrier: 'IAG', awb: '053' },
+    'AA': { carrier: 'AA' }, 'AAL': { carrier: 'AA' }, '美航': { carrier: 'AA' }, '美国航空': { carrier: 'AA' }, '美国航空货运': { carrier: 'AA' }, 'AMERICAN': { carrier: 'AA' }, 'AMERICAN AIRLINES': { carrier: 'AA' }, 'AA CARGO': { carrier: 'AA' }
   };
 
   function parseCarrierAndRemainderQuery(rawQ) {
@@ -2192,6 +2193,27 @@
             ? '<div class="transfer-tag is-truck">LHR → ' + esc(hg.hub) + ' 跨海保税 RFS 二转（EI·053 二程为 A321LR/XLR 单通道窄体，仅接 AKH/散货，需留足 24h+ 英爱转关 MCT）</div>'
             : '<div class="transfer-tag is-truck">LHR → DUB 跨海保税 RFS 二转（EI·053 二程 A330 宽体下舱限高 ~160cm，需留足 24h+ 英爱转关 MCT）</div>';
         }
+      } else if (hg.carrier === 'AA') {
+        const aaHasNb = hg.tracks.some(function (t) { return t.spokeGauge === 'NB' || t.spokeService === 'NB'; });
+        if (hg.hub === 'DFW') {
+          if (hg.dest === 'MTY') {
+            transferWarn = '<div class="transfer-tag is-truck">DFW → MTY 跨境保税 RFS 宽体卡班直驳（0 货运客班纯陆运走廊，常规去5/返3、双节W52/53减为去3/返2，需预留美墨陆路转关 MCT）</div>';
+          } else if (aaHasNb) {
+            transferWarn = '<div class="transfer-tag is-truck">DFW 母港同场转运（AA·001 二程空运为单通道窄体纯散舱，禁装宽体大板；MEX/GDL 整板须单走 DFW 单向 RFS 保税宽体卡班）</div>';
+          } else if (hg.dest === 'GIG') {
+            transferWarn = '<div class="transfer-tag is-truck">DFW 同场宽体中转（≥240m MCT：常态次日晚转 24h50m；12/23抵等48h50m；1/23抵遇1/24–29连停6天长达168h50m，该窗必改走 MIA！）</div>';
+          } else if (hg.dest === 'EZE') {
+            transferWarn = '<div class="transfer-tag">DFW 同场宽体中转（≥240m MCT：常态次日晚转 ~25h；12/23抵等48h40m；1/17与1/24周日抵遇周一/二连停达72h40m）</div>';
+          } else if (hg.dest === 'SCL') {
+            transferWarn = '<div class="transfer-tag">DFW 同场宽体中转（≥240m MCT：常态次日晚转 ~25h；12/23抵遇平安夜停航等49h10m）</div>';
+          } else {
+            transferWarn = '<div class="transfer-tag">DFW 超级母港空侧同场中转（AA·001 二程双通道宽体下舱限高 ~160cm；南美晚波常态隔夜 ~25h 转运）</div>';
+          }
+        } else {
+          transferWarn = aaHasNb
+            ? '<div class="transfer-tag is-truck">DFW → ' + esc(hg.hub) + ' 美境二段转运（AA·001 终段空运为单通道窄体纯散舱，禁装 PMC/PAG 宽体大板）</div>'
+            : '<div class="transfer-tag is-truck">DFW → ' + esc(hg.hub) + ' 美境保税 RFS 宽体卡班 / 国内宽体二转（衔接 AA·001 双通道宽体下舱限高 ~160cm，规避 DFW 南美连停断档）</div>';
+        }
       }
 
       const daysBlocks = hg.tracks.map(function (tr) {
@@ -2639,7 +2661,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'ADD', 'SIN', 'ICN', 'NRT', 'HND', 'TPE', 'KTI', 'LEJ', 'EMA', 'FRA', 'MUC', 'VIE', 'ALA', 'KGF', 'GYD', 'AMS', 'LGG', 'ZAZ', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'DFW', 'LAX', 'PDX', 'JFK', 'MIA', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'SCL', 'EZE', 'SYD', 'WSI'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'ADD', 'SIN', 'ICN', 'NRT', 'HND', 'TPE', 'KTI', 'LEJ', 'EMA', 'FRA', 'MUC', 'VIE', 'ALA', 'KGF', 'GYD', 'AMS', 'LGG', 'ZAZ', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'DFW', 'LAX', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'SCL', 'EZE', 'SYD', 'WSI'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;
