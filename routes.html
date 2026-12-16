@@ -256,7 +256,7 @@
     }
     .hero-desc {
       margin: 0;
-      max-width: 74ch;
+      max-width: 63ch;
       color: var(--muted);
       font-size: 14.5px;
     }
@@ -275,11 +275,30 @@
       background: var(--surface);
       border: 1px solid var(--line);
       color: var(--ink-sec);
+      font-family: inherit;
       font-size: 13px;
       font-weight: 600;
+      line-height: 1.5;
       white-space: nowrap;
+      cursor: pointer;
     }
     .tool-jump-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .tool-jump-pill.is-calib-pill {
+      background: var(--surface-tint);
+      border-color: var(--line-strong);
+      color: var(--accent);
+    }
+    .tool-jump-pill.is-calib-pill:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .calib-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--good);
+      flex-shrink: 0;
+    }
 
     /* KPI 指标带 */
     .kpi-grid {
@@ -1559,6 +1578,7 @@
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
+      align-items: center;
       font-size: 13px;
       font-weight: 600;
     }
@@ -1567,6 +1587,19 @@
       white-space: nowrap;
     }
     .action-links a:hover { text-decoration: underline; }
+    .action-links .action-fb-btn {
+      border: none;
+      background: none;
+      padding: 0;
+      font: inherit;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .action-links .action-fb-btn:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
 
     .empty-cell, .empty-box {
       padding: 28px 18px;
@@ -1996,6 +2029,7 @@
         <a class="tool-jump-pill" href="uld.html">ULD 舱门限重速查 ↗</a>
         <a class="tool-jump-pill" href="winds.html">四季高空风载损 ↗</a>
         <a class="tool-jump-pill" href="calculator.html">分泡与靠级计算器 ↗</a>
+        <button type="button" class="tool-jump-pill is-calib-pill" data-open-feedback data-fb-tab="board"><span class="calib-dot" aria-hidden="true"></span>校准看板 · 纠错反馈</button>
       </div>
     </section>
 
@@ -2305,6 +2339,7 @@
 
   <script src="world-map-geo.js?v=20261216-4"></script>
   <script src="routes-data.js?v=20261216-4"></script>
-  <script src="routes-app.js?v=20261216-5"></script>
+  <script src="routes-app.js?v=20261216-6"></script>
+  <script src="feedback-board.js?v=20261216-2" defer></script>
 </body>
 </html>

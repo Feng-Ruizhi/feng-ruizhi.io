@@ -1922,6 +1922,7 @@
             '<a href="' + esc(cMeta.page) + '">航司专馆 ↗</a>' +
             '<a href="' + esc(directUldHref) + '">核舱门</a>' +
             '<a href="winds.html">风向载损</a>' +
+            '<button type="button" class="action-fb-btn" data-feedback-plan="' + esc(planKey) + '" title="该航线停航、换机型或排班有变？点击生成纠错单">纠错</button>' +
           '</div>' +
         '</td>' +
       '</tr>';
@@ -2269,6 +2270,7 @@
         shortLabel: shortOrigPrefix + ' · ' + dispCarrier + filterBadgeSuffix,
         origin: hubInquiryOrigin,
         rowOrigin: hubInquiryOrigin,
+        hub: hg.hub,
         dest: hg.dest,
         carrierLabel: carrierLabel,
         wechatLine: origSummary + '→' + hg.dest + '｜' + carrierLabel + '｜经 ' + hg.hub + '｜' + (leadTr.spokeAc || []).join('/') + '（' + effAskLabel + '）｜二程' + leadFreqTxt + '｜' + formatDaysCompact(leadTr.days)
@@ -2319,6 +2321,7 @@
             '<a href="' + esc(cMeta.page) + '">航司专馆 ↗</a>' +
             '<a href="' + esc(hubUldHref) + '">核舱门</a>' +
             '<a href="winds.html">风向载损</a>' +
+            '<button type="button" class="action-fb-btn" data-feedback-plan="' + esc(planKey) + '" title="该中转航线停航、换机型或卡转规则有变？点击生成纠错单">纠错</button>' +
           '</div>' +
         '</td>' +
       '</tr>';
@@ -3501,6 +3504,27 @@
           renderHubTable(currentMapRes);
         }
         renderCompareDock();
+        return;
+      }
+      const fbPlanBtn = e.target.closest('[data-feedback-plan]');
+      if (fbPlanBtn) {
+        const pKey = fbPlanBtn.getAttribute('data-feedback-plan');
+        const item = pKey ? renderedPlanCatalog[pKey] : null;
+        if (window.FRZFeedback && typeof window.FRZFeedback.open === 'function') {
+          if (item) {
+            const odLabel = item.hub
+              ? ((item.origin ? (item.origin + '→') : '中国口岸→') + item.dest + '（经 ' + item.hub + '）')
+              : ((item.origin || '') + '→' + (item.dest || ''));
+            window.FRZFeedback.open({
+              tab: 'report',
+              carrier: item.carrierLabel,
+              od: odLabel,
+              summary: item.wechatLine
+            });
+          } else {
+            window.FRZFeedback.open({ tab: 'report' });
+          }
+        }
         return;
       }
       const toggleFeedsBtn = e.target.closest('[data-toggle-feeds]');

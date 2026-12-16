@@ -189,10 +189,12 @@ table{width:100%;border-collapse:collapse;min-width:960px;font-variant-numeric:t
     gap: 5px;
     padding: 6px 13px;
     border-radius: 7px;
+    font-family: inherit;
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
+    cursor: pointer;
   }
   .frz-cta-btn.is-primary {
     background: #0284C7;
@@ -234,7 +236,8 @@ table{width:100%;border-collapse:collapse;min-width:960px;font-variant-numeric:t
     gap: 16px;
     flex-wrap: wrap;
   }
-  .frz-site-footer-links a {
+  .frz-site-footer-links a,
+  .frz-site-footer-links .frz-footer-fb-btn {
     color: #CBD5E1;
     text-decoration: none;
     font-size: 13px;
@@ -381,6 +384,7 @@ table{width:100%;border-collapse:collapse;min-width:960px;font-variant-numeric:t
     <div class="frz-cta-actions">
       <a class="frz-cta-btn is-primary" href="../routes.html#carriers=KE">在航线库总台横向比对 →</a>
       <a class="frz-cta-btn is-secondary" href="../uld.html">ULD 舱门与板型核查 →</a>
+      <button type="button" class="frz-cta-btn is-secondary" data-open-feedback data-fb-tab="report" data-fb-carrier="KE (180)" data-fb-scope="KE · 大韩航空货运 专馆">本馆纠错反馈</button>
     </div>
   </div>
 </div>
@@ -646,6 +650,7 @@ board();onward();
       <a href="../notes.html">实务笔记</a>
       <a href="../uld.html">ULD 舱门速查</a>
       <a href="../calculator.html">分泡测算工具</a>
+      <button type="button" class="frz-footer-fb-btn" data-open-feedback data-fb-tab="board" data-fb-carrier="KE (180)">校准看板 · 纠错反馈</button>
       <a href="../wechat.html">关于与联系</a>
     </div>
   </div>
@@ -715,5 +720,6 @@ board();onward();
   }
 })();
 </script>
+<script src="../feedback-board.js?v=20261216-2" defer></script>
 
 </body></html>

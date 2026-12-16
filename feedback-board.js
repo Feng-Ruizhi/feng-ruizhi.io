@@ -1,0 +1,913 @@
+(function () {
+  "use strict";
+
+  if (window.FRZFeedback) return;
+
+  var WORK_EMAIL = "bill.feng@lucky-way.com";
+
+  /* 近期已核实入库的真实数据校准记录（严禁编造虚构航班或虚构署名） */
+  var CALIBRATION_LOG = [
+    {
+      date: "2026-12-16",
+      scope: "K4 (272)",
+      tag: "机队与控舱校准",
+      tone: "amber",
+      title: "B747F 鼻门与 BCF 侧门分轨及包机层隔离",
+      detail: "拆分 16 架原生鼻门 B747-400F/ERF 与 6 架无鼻门 B747-400BCF 改装机，隔离本牌商业航线与 CVG / SDF 快递包机层，增加单票核实控舱方与尾号提示。"
+    },
+    {
+      date: "2026-12-16",
+      scope: "AA (001)",
+      tag: "换季排班校准",
+      tone: "blue",
+      title: "DFW 转 GIG 连停 168h 预警与双节美境 RFS 班次核减",
+      detail: "确认大中华区仅 PVG→DFW 自营 widebody belly（全机队 0 架 Freighter），新增 1/23 抵港遇 DFW→GIG 连停 6 天须改经 MIA 预警，同步 W52/W53 美境 RFS 班次核减。"
+    },
+    {
+      date: "2026-12-16",
+      scope: "IAG (125/075/053)",
+      tag: "停航与限高校准",
+      tone: "amber",
+      title: "中东停航航段剔除与 MAD 二程宽窄体混飞锁舱警示",
+      detail: "剔除 12 月停航的 IB DOH→MAD 及 BA RUH / JED / AUH 航段；对 MAD→JFK / SDQ / SJU 宽窄混飞线增补打 PMC / PAG 大板必锁宽体航班号提示。"
+    },
+    {
+      date: "2026-12-16",
+      scope: "AWB / 计算工具",
+      tag: "算法口径校准",
+      tone: "green",
+      title: "主单三字前缀库上线与靠级计算器 M 临界重口径修正",
+      detail: "新增主单前缀 Mod 7 校验与 SHC 特货速查；修正最低收费 M 高于下一档门槛总价时的靠级临界点折算逻辑，并解耦包板固定押金基数与单票附加费。"
+    },
+    {
+      date: "2026-12-15",
+      scope: "LH (020)",
+      tag: "舱门防误判校准",
+      tone: "blue",
+      title: "B747-8i / 747-400 纯客腹限高标注与 3S 参考层隔离",
+      detail: "明确标注 LH 旗下 B747 全系均为纯客机 belly（无鼻门、限高约 160cm），并将公开记录未证实 020 共挂分舱的 AeroLogic (3S) 独立移至专馆参考层。"
+    },
+    {
+      date: "2026-12-14",
+      scope: "NH/KZ (205/933)",
+      tag: "口岸收货校准",
+      tone: "green",
+      title: "剔除 HND→IST 货邮停收线与 HND↔NRT 跨场卡转时效补齐",
+      detail: "剔除全货邮停收的 HND→IST 航班，区分欧美干线 205/933 互挂与亚洲区内纯 933 主单，补齐双场保税 RFS 卡转 8–14h+ 及禁运 DG 类别限制。"
+    }
+  ];
+
+  var ERROR_TAGS = [
+    "已停航 / 季节性砍班",
+    "班期 D1–D7 / 周频变动",
+    "机型 / 舱门不符（无鼻门·改窄体）",
+    "实为 RFS 卡车 / 经停不落货",
+    "包机控舱 / 不对外散收",
+    "漏收新航线 / 工具建议反馈"
+  ];
+
+  function isSubdirCarrierPage() {
+    var p = (window.location && window.location.pathname) || "";
+    return /\/carriers\/[^/]+\.html$/i.test(p);
+  }
+
+  function resolveAssetPath(relFile) {
+    return (isSubdirCarrierPage() ? "../" : "") + relFile;
+  }
+
+  function buildPublicPageUrl() {
+    var loc = window.location || {};
+    var path = loc.pathname || "/";
+    var m = path.match(/\/((?:carriers\/)?[a-z0-9_-]+\.html)$/i);
+    var cleanPath = m ? ("/" + m[1]) : (path === "/" ? "/" : "/routes.html");
+    return "https://fengruizhi.cc" + cleanPath + (loc.search || "") + (loc.hash || "");
+  }
+
+  function inferCurrentPageScope() {
+    var path = ((window.location && window.location.pathname) || "").toLowerCase();
+    if (path.indexOf("/carriers/") !== -1) {
+      var h1 = document.querySelector("h1");
+      var rawTitle = (document.title || "").split("｜")[0].trim();
+      return rawTitle || (h1 && h1.textContent.trim()) || "单航司时刻表专馆";
+    }
+    if (path.indexOf("routes.html") !== -1) return "全球航线库总台";
+    if (path.indexOf("uld.html") !== -1) return "ULD 舱门限重速查";
+    if (path.indexOf("calculator.html") !== -1) return "分泡与阶梯靠级计算器";
+    if (path.indexOf("awb.html") !== -1) return "AWB 三字前缀与 SHC 速查";
+    if (path.indexOf("battery-check.html") !== -1) return "锂电池 PAX / CAO 合规自检";
+    if (path.indexOf("flight-check.html") !== -1) return "航班动态批量核查";
+    if (path.indexOf("winds.html") !== -1) return "四季高空风载损看板";
+    if (path.indexOf("notes.html") !== -1) return "空运实务笔记";
+    return "fengruizhi.cc 站点内容";
+  }
+
+  function escHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function fallbackCopyText(text) {
+    try {
+      if (document.queryCommandSupported && document.queryCommandSupported("copy") === false) {
+        return false;
+      }
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      if (typeof ta.setSelectionRange === "function") {
+        ta.setSelectionRange(0, ta.value.length);
+      }
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok === true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function copyToClipboard(text, onDone, onFail) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        onDone();
+      }).catch(function () {
+        if (fallbackCopyText(text)) onDone();
+        else onFail();
+      });
+    } else {
+      if (fallbackCopyText(text)) onDone();
+      else onFail();
+    }
+  }
+
+  function injectStyles() {
+    if (document.getElementById("frz-fb-styles")) return;
+    var st = document.createElement("style");
+    st.id = "frz-fb-styles";
+    st.textContent = [
+      ".frz-fb-backdrop {",
+      "  position: fixed; inset: 0; z-index: 1200;",
+      "  background: rgba(9, 20, 36, 0.62);",
+      "  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);",
+      "  display: flex; align-items: center; justify-content: center;",
+      "  padding: 18px;",
+      "  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;",
+      "}",
+      ".frz-fb-backdrop[hidden], .frz-fb-dialog [hidden] { display: none !important; }",
+      ".frz-fb-dialog {",
+      "  --fb-bg: #FFFFFF;",
+      "  --fb-alt: #F6F9FC;",
+      "  --fb-subtle: #EDF2F8;",
+      "  --fb-tint: #EBF3FE;",
+      "  --fb-ink: #0F1C2E;",
+      "  --fb-sec: #2C3E55;",
+      "  --fb-muted: #526478;",
+      "  --fb-line: #CFD9E3;",
+      "  --fb-line-strong: #B0C1D4;",
+      "  --fb-accent: #0052CC;",
+      "  --fb-accent-hover: #003E9C;",
+      "  --fb-good: #047857;",
+      "  --fb-good-bg: #ECFDF5;",
+      "  --fb-good-line: #6EE7B7;",
+      "  --fb-amber: #B45309;",
+      "  --fb-amber-bg: #FEF3C7;",
+      "  --fb-amber-line: #F59E0B;",
+      "  width: 100%; max-width: 720px; max-height: min(88dvh, 840px);",
+      "  background: var(--fb-bg); color: var(--fb-ink);",
+      "  border: 1px solid var(--fb-line);",
+      "  border-radius: 14px;",
+      "  box-shadow: 0 20px 52px rgba(9, 20, 36, 0.28);",
+      "  display: flex; flex-direction: column; overflow: hidden;",
+      "}",
+      "[data-theme='dark'] .frz-fb-dialog {",
+      "  --fb-bg: #0D1D31;",
+      "  --fb-alt: #12253E;",
+      "  --fb-subtle: #172E4B;",
+      "  --fb-tint: #153256;",
+      "  --fb-ink: #F1F5F9;",
+      "  --fb-sec: #CBD5E1;",
+      "  --fb-muted: #94A3B8;",
+      "  --fb-line: #233A59;",
+      "  --fb-line-strong: #35547D;",
+      "  --fb-accent: #38BDF8;",
+      "  --fb-accent-hover: #7DD3FC;",
+      "  --fb-good: #34D399;",
+      "  --fb-good-bg: rgba(16, 185, 129, 0.16);",
+      "  --fb-good-line: rgba(52, 211, 153, 0.42);",
+      "  --fb-amber: #FBBF24;",
+      "  --fb-amber-bg: rgba(245, 158, 11, 0.16);",
+      "  --fb-amber-line: rgba(245, 158, 11, 0.45);",
+      "}",
+      ".frz-fb-head {",
+      "  padding: 16px 20px 12px;",
+      "  border-bottom: 1px solid var(--fb-line);",
+      "  background: var(--fb-alt);",
+      "  display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;",
+      "}",
+      ".frz-fb-kicker {",
+      "  display: inline-flex; align-items: center; gap: 6px;",
+      "  font-size: 12px; font-weight: 700; color: var(--fb-accent);",
+      "  margin-bottom: 3px;",
+      "}",
+      ".frz-fb-kicker-dot {",
+      "  width: 7px; height: 7px; border-radius: 50%; background: var(--fb-good);",
+      "  box-shadow: 0 0 0 3px var(--fb-good-bg);",
+      "}",
+      ".frz-fb-title {",
+      "  margin: 0; font-size: 18px; font-weight: 800; line-height: 1.25; color: var(--fb-ink);",
+      "}",
+      ".frz-fb-sub {",
+      "  margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--fb-muted);",
+      "}",
+      ".frz-fb-close {",
+      "  flex-shrink: 0; width: 32px; height: 32px; border-radius: 8px;",
+      "  border: 1px solid var(--fb-line); background: var(--fb-bg); color: var(--fb-sec);",
+      "  font-size: 20px; line-height: 1; cursor: pointer;",
+      "  display: inline-flex; align-items: center; justify-content: center;",
+      "}",
+      ".frz-fb-close:hover { border-color: var(--fb-accent); color: var(--fb-accent); }",
+      ".frz-fb-tabs {",
+      "  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;",
+      "  padding: 8px 20px; background: var(--fb-alt); border-bottom: 1px solid var(--fb-line);",
+      "}",
+      ".frz-fb-tab {",
+      "  padding: 8px 12px; border-radius: 8px; border: 1px solid var(--fb-line);",
+      "  background: var(--fb-bg); color: var(--fb-sec); font-size: 13.5px; font-weight: 700;",
+      "  cursor: pointer; text-align: center; transition: all 0.14s ease;",
+      "}",
+      ".frz-fb-tab:hover { border-color: var(--fb-accent); color: var(--fb-accent); }",
+      ".frz-fb-tab.is-active {",
+      "  background: #0052CC; border-color: #0052CC; color: #FFFFFF;",
+      "}",
+      "[data-theme='dark'] .frz-fb-tab.is-active {",
+      "  background: #0284C7; border-color: #38BDF8; color: #FFFFFF;",
+      "}",
+      ".frz-fb-body {",
+      "  padding: 16px 20px 20px; overflow-y: auto; flex: 1;",
+      "}",
+      ".frz-fb-pane[hidden] { display: none !important; }",
+      ".frz-fb-strip {",
+      "  display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;",
+      "}",
+      ".frz-fb-stat-pill {",
+      "  display: inline-flex; align-items: center; padding: 3px 10px;",
+      "  border-radius: 999px; font-size: 12px; font-weight: 700;",
+      "  background: var(--fb-subtle); color: var(--fb-sec); border: 1px solid var(--fb-line);",
+      "}",
+      ".frz-fb-stat-pill.is-good {",
+      "  background: var(--fb-good-bg); color: var(--fb-good); border-color: var(--fb-good-line);",
+      "}",
+      ".frz-fb-invite {",
+      "  position: relative; padding: 12px 14px 12px 18px; border-radius: 10px;",
+      "  background: var(--fb-tint); border: 1px solid var(--fb-line-strong);",
+      "  display: flex; align-items: center; justify-content: space-between; gap: 12px;",
+      "  margin-bottom: 14px;",
+      "}",
+      ".frz-fb-invite::before {",
+      "  content: ''; position: absolute; left: 0; top: 10px; bottom: 10px; width: 4px;",
+      "  border-radius: 0 3px 3px 0; background: var(--fb-accent);",
+      "}",
+      ".frz-fb-invite-text { font-size: 13px; line-height: 1.5; color: var(--fb-sec); }",
+      ".frz-fb-invite-text strong { color: var(--fb-ink); }",
+      ".frz-fb-jump-btn {",
+      "  flex-shrink: 0; padding: 8px 13px; border-radius: 8px; border: none;",
+      "  background: #0052CC; color: #FFFFFF; font-size: 13px; font-weight: 700;",
+      "  cursor: pointer; white-space: nowrap;",
+      "}",
+      ".frz-fb-jump-btn:hover { background: #003E9C; }",
+      ".frz-fb-log-list { display: flex; flex-direction: column; gap: 10px; }",
+      ".frz-fb-log-card {",
+      "  position: relative; padding: 11px 14px 11px 18px; border-radius: 10px;",
+      "  background: var(--fb-alt); border: 1px solid var(--fb-line);",
+      "}",
+      ".frz-fb-log-card::before {",
+      "  content: ''; position: absolute; left: 0; top: 11px; bottom: 11px; width: 4px;",
+      "  border-radius: 0 3px 3px 0; background: var(--fb-accent);",
+      "}",
+      ".frz-fb-log-card.is-amber::before { background: var(--fb-amber-line); }",
+      ".frz-fb-log-card.is-green::before { background: var(--fb-good); }",
+      ".frz-fb-log-meta {",
+      "  display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 5px;",
+      "}",
+      ".frz-fb-date {",
+      "  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;",
+      "  font-size: 12px; font-weight: 700; color: var(--fb-muted);",
+      "}",
+      ".frz-fb-scope {",
+      "  padding: 1px 7px; border-radius: 5px; font-size: 12px; font-weight: 700;",
+      "  background: var(--fb-bg); border: 1px solid var(--fb-line-strong); color: var(--fb-ink);",
+      "}",
+      ".frz-fb-tag {",
+      "  padding: 1px 7px; border-radius: 5px; font-size: 11.5px; font-weight: 700;",
+      "  background: var(--fb-tint); color: var(--fb-accent);",
+      "}",
+      ".frz-fb-log-card.is-amber .frz-fb-tag { background: var(--fb-amber-bg); color: var(--fb-amber); }",
+      ".frz-fb-log-card.is-green .frz-fb-tag { background: var(--fb-good-bg); color: var(--fb-good); }",
+      ".frz-fb-log-title { font-size: 14px; font-weight: 700; color: var(--fb-ink); margin-bottom: 3px; }",
+      ".frz-fb-log-desc { font-size: 13px; line-height: 1.5; color: var(--fb-sec); }",
+      ".frz-fb-locked {",
+      "  position: relative; padding: 10px 12px 10px 16px; border-radius: 9px;",
+      "  background: var(--fb-tint); border: 1px solid var(--fb-line-strong);",
+      "  margin-bottom: 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;",
+      "}",
+      ".frz-fb-locked::before {",
+      "  content: ''; position: absolute; left: 0; top: 9px; bottom: 9px; width: 4px;",
+      "  border-radius: 0 3px 3px 0; background: var(--fb-accent);",
+      "}",
+      ".frz-fb-locked-label { font-size: 11.5px; font-weight: 700; color: var(--fb-accent); margin-bottom: 2px; }",
+      ".frz-fb-locked-val {",
+      "  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;",
+      "  font-size: 12.5px; font-weight: 700; color: var(--fb-ink); line-height: 1.42; word-break: break-word;",
+      "}",
+      ".frz-fb-unlock-btn {",
+      "  flex-shrink: 0; padding: 3px 8px; border-radius: 5px; border: 1px solid var(--fb-line-strong);",
+      "  background: var(--fb-bg); color: var(--fb-muted); font-size: 12px; font-weight: 600; cursor: pointer;",
+      "}",
+      ".frz-fb-unlock-btn:hover { color: var(--fb-ink); border-color: var(--fb-accent); }",
+      ".frz-fb-grid2 {",
+      "  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px;",
+      "}",
+      ".frz-fb-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }",
+      ".frz-fb-grid2 .frz-fb-field { margin-bottom: 0; }",
+      ".frz-fb-label { font-size: 12.5px; font-weight: 700; color: var(--fb-sec); }",
+      ".frz-fb-input, .frz-fb-textarea {",
+      "  width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--fb-line-strong);",
+      "  background: var(--fb-bg); color: var(--fb-ink); font-size: 13.5px; font-family: inherit;",
+      "}",
+      ".frz-fb-input:focus, .frz-fb-textarea:focus {",
+      "  outline: 2px solid var(--fb-accent); outline-offset: 1px; border-color: var(--fb-accent);",
+      "}",
+      ".frz-fb-textarea { resize: vertical; min-height: 48px; line-height: 1.45; }",
+      ".frz-fb-chips { display: flex; flex-wrap: wrap; gap: 6px; }",
+      ".frz-fb-chip {",
+      "  padding: 5px 10px; border-radius: 7px; border: 1px solid var(--fb-line-strong);",
+      "  background: var(--fb-alt); color: var(--fb-sec); font-size: 12.5px; font-weight: 600;",
+      "  cursor: pointer; transition: all 0.12s ease;",
+      "}",
+      ".frz-fb-chip:hover { border-color: var(--fb-accent); color: var(--fb-accent); }",
+      ".frz-fb-chip.is-on {",
+      "  background: #0052CC; border-color: #0052CC; color: #FFFFFF;",
+      "}",
+      "[data-theme='dark'] .frz-fb-chip.is-on {",
+      "  background: #0284C7; border-color: #38BDF8; color: #FFFFFF;",
+      "}",
+      ".frz-fb-credit-row {",
+      "  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center;",
+      "  margin-bottom: 12px;",
+      "}",
+      ".frz-fb-check {",
+      "  display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--fb-sec);",
+      "  cursor: pointer; user-select: none; white-space: nowrap;",
+      "}",
+      ".frz-fb-preview-box {",
+      "  border: 1px solid var(--fb-line-strong); border-radius: 9px; background: var(--fb-alt);",
+      "  padding: 10px 12px; margin-bottom: 12px;",
+      "}",
+      ".frz-fb-preview-head {",
+      "  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;",
+      "  font-size: 12px; font-weight: 700; color: var(--fb-muted);",
+      "}",
+      ".frz-fb-preview-ta {",
+      "  width: 100%; border: none; background: transparent; color: var(--fb-ink);",
+      "  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;",
+      "  font-size: 12.5px; line-height: 1.48; resize: none; height: 96px; padding: 0;",
+      "}",
+      ".frz-fb-preview-ta:focus { outline: none; }",
+      ".frz-fb-actions {",
+      "  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;",
+      "}",
+      ".frz-fb-btn-primary {",
+      "  flex: 1 1 220px; padding: 10px 16px; border-radius: 8px; border: none;",
+      "  background: #0052CC; color: #FFFFFF; font-size: 14px; font-weight: 700;",
+      "  cursor: pointer; text-align: center;",
+      "}",
+      ".frz-fb-btn-primary:hover { background: #003E9C; }",
+      ".frz-fb-btn-primary.is-copied { background: #047857; }",
+      ".frz-fb-btn-mail {",
+      "  flex: 0 1 auto; padding: 9px 14px; border-radius: 8px;",
+      "  border: 1px solid var(--fb-line-strong); background: var(--fb-bg); color: var(--fb-ink) !important;",
+      "  font-size: 13.5px; font-weight: 700; text-decoration: none !important; text-align: center;",
+      "  display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;",
+      "}",
+      ".frz-fb-btn-mail:hover { border-color: var(--fb-accent); color: var(--fb-accent) !important; }",
+      ".frz-fb-helper-row {",
+      "  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;",
+      "  gap: 8px; margin-top: 8px; font-size: 12px; color: var(--fb-muted);",
+      "}",
+      ".frz-fb-text-btn {",
+      "  border: none; background: none; padding: 0; color: var(--fb-accent); font-size: 12px;",
+      "  font-weight: 700; cursor: pointer; text-decoration: underline;",
+      "}",
+      ".frz-fb-qr-drawer {",
+      "  margin-top: 12px; padding: 12px 14px; border-radius: 10px;",
+      "  border: 1px solid var(--fb-good-line); background: var(--fb-good-bg);",
+      "  display: flex; align-items: center; gap: 14px;",
+      "}",
+      ".frz-fb-qr-drawer[hidden] { display: none !important; }",
+      ".frz-fb-qr-img {",
+      "  width: 112px; height: 112px; object-fit: contain; border-radius: 8px;",
+      "  background: #FFFFFF; padding: 4px; border: 1px solid var(--fb-line); flex-shrink: 0;",
+      "}",
+      ".frz-fb-qr-copy h4 { margin: 0 0 4px; font-size: 14px; color: var(--fb-ink); }",
+      ".frz-fb-qr-copy p { margin: 0 0 6px; font-size: 12.5px; line-height: 1.48; color: var(--fb-sec); }",
+      ".frz-fb-qr-dl {",
+      "  font-size: 12.5px; font-weight: 700; color: var(--fb-accent) !important; text-decoration: underline;",
+      "}",
+      ".frz-footer-fb-btn {",
+      "  border: none; background: none; padding: 0; font: inherit; color: inherit;",
+      "  cursor: pointer; text-decoration: none;",
+      "}",
+      ".frz-footer-fb-btn:hover { color: #0052CC; text-decoration: underline; }",
+      "@media (max-width: 640px) {",
+      "  .frz-fb-backdrop { padding: 8px; align-items: flex-end; }",
+      "  .frz-fb-dialog { max-height: 92dvh; border-radius: 14px 14px 10px 10px; }",
+      "  .frz-fb-head { padding: 13px 14px 10px; }",
+      "  .frz-fb-tabs { padding: 7px 14px; }",
+      "  .frz-fb-body { padding: 13px 14px 16px; }",
+      "  .frz-fb-invite { flex-direction: column; align-items: stretch; }",
+      "  .frz-fb-jump-btn { width: 100%; text-align: center; }",
+      "  .frz-fb-grid2 { grid-template-columns: minmax(0, 1fr); }",
+      "  .frz-fb-credit-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }",
+      "  .frz-fb-actions { flex-direction: column; align-items: stretch; }",
+      "  .frz-fb-btn-primary, .frz-fb-btn-mail { flex: none; width: 100%; }",
+      "  .frz-fb-qr-drawer { flex-direction: column; text-align: center; }",
+      "}"
+    ].join("\n");
+    document.head.appendChild(st);
+  }
+
+  var modalEl = null;
+  var lastTriggerEl = null;
+  var state = {
+    tab: "board",
+    lockedSummary: "",
+    scope: "",
+    od: "",
+    selectedTags: new Set(["班期 D1–D7 / 周频变动"]),
+    note: "",
+    author: "",
+    allowCredit: true,
+    qrVisible: false
+  };
+
+  function buildCardText() {
+    var scopeTxt = (state.scope || "").trim() || inferCurrentPageScope();
+    var odTxt = (state.od || "").trim();
+    var targetLine = odTxt ? (scopeTxt + " ｜ " + odTxt) : scopeTxt;
+    var tagsArr = Array.from(state.selectedTags);
+    var tagTxt = tagsArr.length ? tagsArr.join("；") : "数据细节指正";
+    var noteTxt = (state.note || "").trim() || "请核对上述航线/工具当期最新状态";
+    var authorRaw = (state.author || "").trim();
+    var creditTxt = authorRaw
+      ? (authorRaw + (state.allowCredit ? "（核实后可在校准看板署名致谢）" : "（仅私下提醒，不公开署名）"))
+      : (state.allowCredit ? "匿名同行（核实后可按口岸同行匿名致谢）" : "匿名同行（仅私下提醒）");
+
+    var lines = ["【fengruizhi.cc 数据纠错单】"];
+    var idx = 1;
+    lines.push((idx++) + ". 涉及对象：" + targetLine);
+    if (state.lockedSummary) {
+      lines.push((idx++) + ". 账面原值：" + state.lockedSummary);
+    }
+    lines.push((idx++) + ". 偏差类型：" + tagTxt);
+    lines.push((idx++) + ". 实操指正：" + noteTxt);
+    lines.push((idx++) + ". 署名偏好：" + creditTxt);
+    lines.push((idx++) + ". 来源页面：" + buildPublicPageUrl());
+    return lines.join("\n");
+  }
+
+  function buildMailtoHref(cardText) {
+    var scopeTxt = (state.scope || "").trim() || inferCurrentPageScope();
+    var odTxt = (state.od || "").trim();
+    var tagsArr = Array.from(state.selectedTags);
+    var firstTag = tagsArr.length ? tagsArr[0] : "数据校准";
+    var subj = "【航线库纠错】" + scopeTxt + (odTxt ? (" " + odTxt) : "") + " - " + firstTag;
+    return "mailto:" + WORK_EMAIL + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(cardText);
+  }
+
+  function ensureQrLoaded() {
+    if (!modalEl) return;
+    var qrImg = modalEl.querySelector("#frzFbQrImg");
+    var qrDl = modalEl.querySelector("#frzFbQrDl");
+    var qrPath = resolveAssetPath("wechat-qr.jpg");
+    if (qrImg && !qrImg.getAttribute("src")) {
+      qrImg.setAttribute("src", qrPath);
+      qrImg.hidden = false;
+    }
+    if (qrDl) {
+      qrDl.setAttribute("href", qrPath);
+    }
+  }
+
+  function syncReportPreview() {
+    if (!modalEl) return;
+    var text = buildCardText();
+    var ta = modalEl.querySelector("#frzFbPreviewTa");
+    if (ta) ta.value = text;
+    var mailBtn = modalEl.querySelector("#frzFbMailBtn");
+    if (mailBtn) mailBtn.setAttribute("href", buildMailtoHref(text));
+  }
+
+  function syncModalUi() {
+    if (!modalEl) return;
+    var tabBtns = modalEl.querySelectorAll("[data-fb-switch-tab]");
+    for (var i = 0; i < tabBtns.length; i++) {
+      var t = tabBtns[i].getAttribute("data-fb-switch-tab");
+      var active = t === state.tab;
+      tabBtns[i].classList.toggle("is-active", active);
+      tabBtns[i].setAttribute("aria-selected", active ? "true" : "false");
+    }
+    var paneBoard = modalEl.querySelector("#frzFbPaneBoard");
+    var paneReport = modalEl.querySelector("#frzFbPaneReport");
+    if (paneBoard) paneBoard.hidden = state.tab !== "board";
+    if (paneReport) paneReport.hidden = state.tab !== "report";
+
+    var lockedWrap = modalEl.querySelector("#frzFbLockedWrap");
+    var lockedVal = modalEl.querySelector("#frzFbLockedVal");
+    if (lockedWrap && lockedVal) {
+      if (state.lockedSummary) {
+        lockedVal.textContent = state.lockedSummary;
+        lockedWrap.hidden = false;
+      } else {
+        lockedWrap.hidden = true;
+      }
+    }
+
+    var inpScope = modalEl.querySelector("#frzFbInpScope");
+    var inpOd = modalEl.querySelector("#frzFbInpOd");
+    var inpNote = modalEl.querySelector("#frzFbInpNote");
+    var inpAuthor = modalEl.querySelector("#frzFbInpAuthor");
+    var chkCredit = modalEl.querySelector("#frzFbChkCredit");
+
+    if (inpScope && inpScope.value !== state.scope) inpScope.value = state.scope;
+    if (inpOd && inpOd.value !== state.od) inpOd.value = state.od;
+    if (inpNote && inpNote.value !== state.note) inpNote.value = state.note;
+    if (inpAuthor && inpAuthor.value !== state.author) inpAuthor.value = state.author;
+    if (chkCredit) chkCredit.checked = state.allowCredit;
+
+    var chips = modalEl.querySelectorAll("[data-fb-tag]");
+    for (var j = 0; j < chips.length; j++) {
+      var tg = chips[j].getAttribute("data-fb-tag");
+      var isOn = state.selectedTags.has(tg);
+      chips[j].classList.toggle("is-on", isOn);
+      chips[j].setAttribute("aria-pressed", isOn ? "true" : "false");
+    }
+
+    var qrDrawer = modalEl.querySelector("#frzFbQrDrawer");
+    if (qrDrawer) {
+      if (state.qrVisible) {
+        ensureQrLoaded();
+        qrDrawer.hidden = false;
+      } else {
+        qrDrawer.hidden = true;
+      }
+    }
+
+    syncReportPreview();
+  }
+
+  function buildModalDom() {
+    if (modalEl) return modalEl;
+    injectStyles();
+
+    var logCardsHtml = CALIBRATION_LOG.map(function (item) {
+      var toneCls = item.tone === "amber" ? " is-amber" : (item.tone === "green" ? " is-green" : "");
+      return (
+        '<article class="frz-fb-log-card' + toneCls + '">' +
+          '<div class="frz-fb-log-meta">' +
+            '<span class="frz-fb-date">' + escHtml(item.date) + '</span>' +
+            '<span class="frz-fb-scope">' + escHtml(item.scope) + '</span>' +
+            '<span class="frz-fb-tag">' + escHtml(item.tag) + '</span>' +
+          '</div>' +
+          '<div class="frz-fb-log-title">' + escHtml(item.title) + '</div>' +
+          '<div class="frz-fb-log-desc">' + escHtml(item.detail) + '</div>' +
+        '</article>'
+      );
+    }).join("");
+
+    var chipsHtml = ERROR_TAGS.map(function (tg) {
+      return '<button type="button" class="frz-fb-chip" data-fb-tag="' + escHtml(tg) + '" aria-pressed="false">' + escHtml(tg) + '</button>';
+    }).join("");
+
+    var wrap = document.createElement("div");
+    wrap.className = "frz-fb-backdrop";
+    wrap.id = "frzFbBackdrop";
+    wrap.hidden = true;
+    wrap.setAttribute("role", "dialog");
+    wrap.setAttribute("aria-modal", "true");
+    wrap.setAttribute("aria-labelledby", "frzFbDialogTitle");
+
+    wrap.innerHTML =
+      '<div class="frz-fb-dialog">' +
+        '<div class="frz-fb-head">' +
+          '<div>' +
+            '<div class="frz-fb-kicker"><span class="frz-fb-kicker-dot" aria-hidden="true"></span>冬春航季动态维护 · 纯本地拼单零后台留存</div>' +
+            '<h2 class="frz-fb-title" id="frzFbDialogTitle">航线与工具数据校准看板</h2>' +
+            '<p class="frz-fb-sub">季中航司砍班、换机型或 RFS 调整频繁，欢迎同行随时挑刺指正；核实后第一时间更新入库。</p>' +
+          '</div>' +
+          '<button type="button" class="frz-fb-close" id="frzFbBtnClose" aria-label="关闭校准看板">×</button>' +
+        '</div>' +
+        '<div class="frz-fb-tabs" role="tablist" aria-label="校准看板视图切换">' +
+          '<button type="button" class="frz-fb-tab" role="tab" data-fb-switch-tab="board" aria-selected="true">近期校准记录 (' + CALIBRATION_LOG.length + ')</button>' +
+          '<button type="button" class="frz-fb-tab" role="tab" data-fb-switch-tab="report" aria-selected="false">提交纠错反馈</button>' +
+        '</div>' +
+        '<div class="frz-fb-body">' +
+          '<div class="frz-fb-pane" id="frzFbPaneBoard" role="tabpanel">' +
+            '<div class="frz-fb-strip">' +
+              '<span class="frz-fb-stat-pill is-good">在库 26 家航司集团持续核验</span>' +
+              '<span class="frz-fb-stat-pill">核实即更 · 支持署名或匿名致谢</span>' +
+              '<span class="frz-fb-stat-pill">免登录零门槛</span>' +
+            '</div>' +
+            '<div class="frz-fb-invite">' +
+              '<div class="frz-fb-invite-text"><strong>发现某条航线已停航、B747F 换无鼻门改装机，或二程实为 RFS 卡车？</strong><br>点击「提交纠错反馈」选一下错因即可自动生成标准纠错卡片，一键复制发我微信或拉起邮件直达。</div>' +
+              '<button type="button" class="frz-fb-jump-btn" id="frzFbJumpReport">＋ 提交纠错反馈 →</button>' +
+            '</div>' +
+            '<div class="frz-fb-log-list">' + logCardsHtml + '</div>' +
+          '</div>' +
+          '<div class="frz-fb-pane" id="frzFbPaneReport" role="tabpanel" hidden>' +
+            '<div class="frz-fb-locked" id="frzFbLockedWrap" hidden>' +
+              '<div>' +
+                '<div class="frz-fb-locked-label">已自动锁定当前航线条目</div>' +
+                '<div class="frz-fb-locked-val" id="frzFbLockedVal"></div>' +
+              '</div>' +
+              '<button type="button" class="frz-fb-unlock-btn" id="frzFbBtnUnlock">改为通用纠错</button>' +
+            '</div>' +
+            '<div class="frz-fb-grid2">' +
+              '<div class="frz-fb-field">' +
+                '<label class="frz-fb-label" for="frzFbInpScope">1. 涉及航司 / 工具模块</label>' +
+                '<input type="text" class="frz-fb-input" id="frzFbInpScope" placeholder="例：LH (020) / ULD 舱门速查">' +
+              '</div>' +
+              '<div class="frz-fb-field">' +
+                '<label class="frz-fb-label" for="frzFbInpOd">2. 涉及航段 O-D / 航班号（选填）</label>' +
+                '<input type="text" class="frz-fb-input" id="frzFbInpOd" placeholder="例：PVG→FRA / CK221">' +
+              '</div>' +
+            '</div>' +
+            '<div class="frz-fb-field">' +
+              '<span class="frz-fb-label">3. 偏差类型（点击选择，可多选）</span>' +
+              '<div class="frz-fb-chips">' + chipsHtml + '</div>' +
+            '</div>' +
+            '<div class="frz-fb-field">' +
+              '<label class="frz-fb-label" for="frzFbInpNote">4. 实际执飞情况或修正说明（一句话即可）</label>' +
+              '<textarea class="frz-fb-textarea" id="frzFbInpNote" placeholder="例：12月中旬起 D3 班已取消，现为 D2/D5/D7 3/W；或该线实飞已换无鼻门 B747-400BCF..."></textarea>' +
+            '</div>' +
+            '<div class="frz-fb-credit-row">' +
+              '<input type="text" class="frz-fb-input" id="frzFbInpAuthor" placeholder="您的称呼 / 口岸（选填，留空默认匿名）" aria-label="您的称呼或口岸">' +
+              '<label class="frz-fb-check"><input type="checkbox" id="frzFbChkCredit" checked><span>核实后允许在校准看板致谢</span></label>' +
+            '</div>' +
+            '<div class="frz-fb-preview-box">' +
+              '<div class="frz-fb-preview-head">' +
+                '<span>自动生成的标准纠错单</span>' +
+                '<span>纯本地生成 · 零后台留存</span>' +
+              '</div>' +
+              '<textarea class="frz-fb-preview-ta" id="frzFbPreviewTa" readonly aria-label="自动生成的纠错单文本"></textarea>' +
+            '</div>' +
+            '<div class="frz-fb-actions">' +
+              '<button type="button" class="frz-fb-btn-primary" id="frzFbBtnCopy">一键复制纠错单，扫码发微信</button>' +
+              '<a class="frz-fb-btn-mail" id="frzFbMailBtn" href="mailto:' + WORK_EMAIL + '">用邮件客户端一键发送</a>' +
+            '</div>' +
+            '<div class="frz-fb-helper-row">' +
+              '<span>办公电脑若用网页邮箱，可复制上方卡片发至 <strong>' + WORK_EMAIL + '</strong>（<button type="button" class="frz-fb-text-btn" id="frzFbBtnCopyEmail">复制邮箱</button>）</span>' +
+              '<button type="button" class="frz-fb-text-btn" id="frzFbBtnToggleQr">直接展开微信二维码</button>' +
+            '</div>' +
+            '<div class="frz-fb-qr-drawer" id="frzFbQrDrawer" hidden>' +
+              '<img class="frz-fb-qr-img" id="frzFbQrImg" alt="冯瑞智个人微信二维码" hidden>' +
+              '<div class="frz-fb-qr-copy">' +
+                '<h4 id="frzFbQrHeading">纠错单已准备就绪，扫码粘贴发给瑞智即可</h4>' +
+                '<p>微信内打开请长按二维码识别；电脑或手机浏览器打开可用微信扫一扫添加好友后直接粘贴发送，核实后立即更新航线库。</p>' +
+                '<a class="frz-fb-qr-dl" id="frzFbQrDl" href="wechat-qr.jpg" download="冯瑞智-微信二维码.jpg">保存微信二维码到本地 ↓</a>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(wrap);
+    modalEl = wrap;
+
+    /* 事件绑定 */
+    wrap.addEventListener("click", function (e) {
+      if (e.target === wrap) closeFeedbackModal();
+    });
+    wrap.querySelector("#frzFbBtnClose").addEventListener("click", closeFeedbackModal);
+    wrap.querySelector("#frzFbJumpReport").addEventListener("click", function () {
+      state.tab = "report";
+      syncModalUi();
+      var noteEl = wrap.querySelector("#frzFbInpNote");
+      if (noteEl) noteEl.focus();
+    });
+
+    var tabBtns = wrap.querySelectorAll("[data-fb-switch-tab]");
+    for (var i = 0; i < tabBtns.length; i++) {
+      tabBtns[i].addEventListener("click", function () {
+        state.tab = this.getAttribute("data-fb-switch-tab") || "board";
+        syncModalUi();
+      });
+    }
+
+    wrap.querySelector("#frzFbBtnUnlock").addEventListener("click", function () {
+      state.lockedSummary = "";
+      state.od = "";
+      state.scope = inferCurrentPageScope();
+      syncModalUi();
+    });
+
+    var chips = wrap.querySelectorAll("[data-fb-tag]");
+    for (var j = 0; j < chips.length; j++) {
+      chips[j].addEventListener("click", function () {
+        var tg = this.getAttribute("data-fb-tag");
+        if (!tg) return;
+        if (state.selectedTags.has(tg)) {
+          state.selectedTags.delete(tg);
+        } else {
+          state.selectedTags.add(tg);
+        }
+        syncModalUi();
+      });
+    }
+
+    wrap.querySelector("#frzFbInpScope").addEventListener("input", function () {
+      state.scope = this.value;
+      syncReportPreview();
+    });
+    wrap.querySelector("#frzFbInpOd").addEventListener("input", function () {
+      state.od = this.value;
+      syncReportPreview();
+    });
+    wrap.querySelector("#frzFbInpNote").addEventListener("input", function () {
+      state.note = this.value;
+      syncReportPreview();
+    });
+    wrap.querySelector("#frzFbInpAuthor").addEventListener("input", function () {
+      state.author = this.value;
+      syncReportPreview();
+    });
+    wrap.querySelector("#frzFbChkCredit").addEventListener("change", function () {
+      state.allowCredit = this.checked;
+      syncReportPreview();
+    });
+
+    wrap.querySelector("#frzFbBtnCopy").addEventListener("click", function () {
+      var btn = this;
+      var cardText = buildCardText();
+      var qrHeading = wrap.querySelector("#frzFbQrHeading");
+      copyToClipboard(
+        cardText,
+        function () {
+          state.qrVisible = true;
+          syncModalUi();
+          var qrEl = wrap.querySelector("#frzFbQrDrawer");
+          if (qrEl && typeof qrEl.scrollIntoView === "function") {
+            qrEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+          if (qrHeading) qrHeading.textContent = "✓ 纠错单已复制到剪贴板！微信扫码直接粘贴发送即可";
+          btn.classList.add("is-copied");
+          btn.textContent = "✓ 已复制纠错单！请扫码发微信粘贴";
+          setTimeout(function () {
+            btn.classList.remove("is-copied");
+            btn.textContent = "一键复制纠错单，扫码发微信";
+          }, 2600);
+        },
+        function () {
+          state.qrVisible = true;
+          syncModalUi();
+          var qrEl = wrap.querySelector("#frzFbQrDrawer");
+          if (qrEl && typeof qrEl.scrollIntoView === "function") {
+            qrEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+          if (qrHeading) qrHeading.textContent = "当前浏览器限制自动复制，已为您选中上方纠错单，请按 ⌘C / Ctrl+C 复制后扫码发送";
+          var ta = wrap.querySelector("#frzFbPreviewTa");
+          if (ta) {
+            ta.focus();
+            ta.select();
+          }
+        }
+      );
+    });
+
+    wrap.querySelector("#frzFbBtnCopyEmail").addEventListener("click", function () {
+      var btn = this;
+      copyToClipboard(
+        WORK_EMAIL,
+        function () {
+          var orig = btn.textContent;
+          btn.textContent = "已复制邮箱";
+          setTimeout(function () { btn.textContent = orig; }, 1800);
+        },
+        function () {
+          window.prompt("请复制工作邮箱：", WORK_EMAIL);
+        }
+      );
+    });
+
+    wrap.querySelector("#frzFbBtnToggleQr").addEventListener("click", function () {
+      state.qrVisible = !state.qrVisible;
+      this.textContent = state.qrVisible ? "收起微信二维码" : "直接展开微信二维码";
+      syncModalUi();
+      if (state.qrVisible) {
+        var qrEl = wrap.querySelector("#frzFbQrDrawer");
+        if (qrEl && typeof qrEl.scrollIntoView === "function") {
+          qrEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+    });
+
+    return modalEl;
+  }
+
+  function openFeedbackModal(opts) {
+    opts = opts || {};
+    buildModalDom();
+    lastTriggerEl = document.activeElement;
+
+    var hasLockedRow = Boolean(opts.summary);
+    state.tab = opts.tab || (hasLockedRow ? "report" : "board");
+    state.lockedSummary = opts.summary || "";
+    state.scope = opts.carrier || opts.scope || inferCurrentPageScope();
+    state.od = opts.od || "";
+    state.qrVisible = false;
+    var toggleQrBtn = modalEl.querySelector("#frzFbBtnToggleQr");
+    if (toggleQrBtn) toggleQrBtn.textContent = "直接展开微信二维码";
+
+    syncModalUi();
+    modalEl.hidden = false;
+    document.body.style.overflow = "hidden";
+
+    setTimeout(function () {
+      if (!modalEl || modalEl.hidden) return;
+      if (state.tab === "report") {
+        var noteInp = modalEl.querySelector("#frzFbInpNote");
+        if (noteInp) noteInp.focus();
+      } else {
+        var closeBtn = modalEl.querySelector("#frzFbBtnClose");
+        if (closeBtn) closeBtn.focus();
+      }
+    }, 30);
+  }
+
+  function closeFeedbackModal() {
+    if (!modalEl || modalEl.hidden) return;
+    modalEl.hidden = true;
+    document.body.style.overflow = "";
+    if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+      try { lastTriggerEl.focus(); } catch (e) {}
+    }
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && modalEl && !modalEl.hidden) {
+      e.preventDefault();
+      closeFeedbackModal();
+    }
+  });
+
+  document.addEventListener("click", function (e) {
+    var trigger = e.target && e.target.closest ? e.target.closest("[data-open-feedback]") : null;
+    if (!trigger) return;
+    e.preventDefault();
+    openFeedbackModal({
+      tab: trigger.getAttribute("data-fb-tab") || "",
+      carrier: trigger.getAttribute("data-fb-carrier") || "",
+      scope: trigger.getAttribute("data-fb-scope") || "",
+      od: trigger.getAttribute("data-fb-od") || "",
+      summary: trigger.getAttribute("data-fb-summary") || ""
+    });
+  });
+
+  /* 在未显式放置页脚纠错入口的页面自动向 .footer-links / .frz-site-footer-links / .site-bottom-links 追加一枚轻量按钮 */
+  function mountFooterEntry() {
+    var footerNav = document.querySelector(".footer-links, .frz-site-footer-links, .site-bottom-links");
+    if (!footerNav || footerNav.querySelector("[data-open-feedback]")) return;
+    injectStyles();
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "frz-footer-fb-btn";
+    btn.setAttribute("data-open-feedback", "");
+    btn.setAttribute("data-fb-tab", "board");
+    btn.textContent = "校准看板 · 纠错反馈";
+    var linkedIn = footerNav.querySelector('a[href*="linkedin.com"]');
+    if (linkedIn) {
+      footerNav.insertBefore(btn, linkedIn);
+    } else {
+      footerNav.appendChild(btn);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountFooterEntry);
+  } else {
+    mountFooterEntry();
+  }
+
+  window.FRZFeedback = {
+    open: openFeedbackModal,
+    close: closeFeedbackModal
+  };
+})();
