@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>机场地面实操档案｜货站拆板、RFS 卡转与仓储费避坑｜冯瑞智 · 深圳大运</title>
+  <meta name="description" content="全球核心货运机场地面实操框架：覆盖当地货站（GHA）拆板与提货节奏、RFS 卡转覆盖半径与替代分流港、旺季拉货特征、清关预申报红线及免费仓期与仓储费试算。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=20261216-3">
+  <link rel="canonical" href="https://fengruizhi.cc/airports.html">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="全球货运机场地面实操档案｜货站拆板、RFS 卡转与滞仓试算｜冯瑞智 · 深圳大运">
+  <meta property="og:description" content="覆盖核心货运目的港与枢纽的当地货站（GHA）拆板提货节奏、RFS 卡转覆盖半径与分流替代、旺季拉货拥堵特征、清关红线及滞仓费试算。">
+  <meta property="og:image" content="https://fengruizhi.cc/og-cover.png">
+  <meta property="og:url" content="https://fengruizhi.cc/airports.html">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"全球货运机场地面实操档案与滞仓试算台","url":"https://fengruizhi.cc/airports.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"zh-CN","description":"覆盖欧洲、北美、亚太与中东 12 座核心货运口岸的 6 维地面实操档案、多口岸同屏对比、滞仓费风险试算及逐口岸一手核验标准。","author":{"@type":"Person","name":"冯瑞智","url":"https://fengruizhi.cc/"}}</script>
+  <style>
+    :root {
+      --ag-ok: #046C4E;
+      --ag-ok-bg: #ECFDF5;
+      --ag-ok-bd: #A7F3D0;
+      --ag-warn: #9A3412;
+      --ag-warn-bg: #FFF7ED;
+      --ag-warn-bd: #FDBA74;
+      --ag-risk: #B42318;
+      --ag-risk-bg: #FEF2F2;
+      --ag-risk-bd: #FCA5A5;
+      --ag-pend: #475569;
+      --ag-pend-bg: #F1F5F9;
+      --ag-pend-bd: #CBD5E1;
+    }
+
+    .ag-kpi-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin-bottom: 18px;
+    }
+    .ag-kpi-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+    .ag-kpi-pill strong {
+      font-size: 0.92rem;
+      font-weight: 750;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .ag-kpi-pill.is-pending-kpi strong {
+      color: var(--ag-warn);
+    }
+
+    /* 4-Tab Switcher */
+    .ag-tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .ag-tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+    }
+    .ag-tab-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--surface-tint);
+    }
+    .ag-tab-btn.is-active {
+      border-color: var(--accent);
+      background-color: var(--surface-tint);
+      box-shadow: 0 0 0 1px var(--accent) inset;
+    }
+    .ag-tab-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 20px;
+      line-height: 1;
+    }
+    .ag-tab-btn.is-active .ag-tab-num {
+      color: var(--accent);
+    }
+    .ag-tab-count {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      border: 1px solid var(--line-strong);
+      font-size: 0.7rem;
+      color: var(--accent);
+    }
+    .ag-tab-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .ag-tab-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .ag-panel[hidden] {
+      display: none !important;
+    }
+
+    /* Filter Toolbar */
+    .ag-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px 22px;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+    .ag-toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+    }
+    .ag-search-input {
+      flex: 1 1 280px;
+      min-width: 220px;
+      padding: 9px 13px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.875rem;
+    }
+    .ag-select {
+      padding: 8px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+    .ag-tags-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8125rem;
+    }
+    .ag-tags-lbl {
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .ag-tag-chip {
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .ag-tag-chip:hover,
+    .ag-tag-chip.is-active {
+      border-color: var(--accent);
+      background-color: var(--surface-tint);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .ag-filter-count {
+      margin-left: auto;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Airport Cards Grid */
+    .ag-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .ag-airport-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px 17px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+    }
+    .ag-airport-card:hover {
+      border-color: var(--line-strong);
+      box-shadow: 0 4px 14px rgba(15, 28, 46, 0.05);
+    }
+    .ag-airport-card.is-selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent) inset, 0 6px 18px rgba(0, 82, 204, 0.08);
+    }
+    .ag-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ag-card-title-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+    .ag-iata-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 46px;
+      padding: 4px 7px;
+      border-radius: 7px;
+      background-color: var(--ink);
+      color: #FFFFFF;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      font-weight: 750;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .ag-iata-pill.is-lg {
+      min-width: 60px;
+      padding: 7px 11px;
+      font-size: 1.15rem;
+    }
+    .ag-card-head h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .ag-card-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .ag-card-hub {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .ag-card-desc {
+      margin: 0;
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    /* Badges & 5-dim lights */
+    .ag-audit-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .ag-audit-badge.is-verified {
+      background-color: var(--ag-ok-bg);
+      color: var(--ag-ok);
+      border-color: var(--ag-ok-bd);
+    }
+    .ag-audit-badge.is-review {
+      background-color: var(--ag-warn-bg);
+      color: var(--ag-warn);
+      border-color: var(--ag-warn-bd);
+    }
+    .ag-audit-badge.is-pending {
+      background-color: var(--ag-pend-bg);
+      color: var(--ag-pend);
+      border-color: var(--ag-pend-bd);
+    }
+
+    .ag-tier-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid var(--ag-pend-bd);
+      background-color: var(--ag-pend-bg);
+      color: var(--ag-pend);
+    }
+    .ag-tier-badge.is-tier-a { background-color: var(--ag-risk-bg); color: var(--ag-risk); border-color: var(--ag-risk-bd); }
+    .ag-tier-badge.is-tier-b { background-color: var(--ag-warn-bg); color: var(--ag-warn); border-color: var(--ag-warn-bd); }
+    .ag-tier-badge.is-tier-c { background-color: var(--surface-tint); color: var(--accent); border-color: #93C5FD; }
+    .ag-tier-badge.is-tier-d { background-color: var(--ag-ok-bg); color: var(--ag-ok); border-color: var(--ag-ok-bd); }
+
+    .ag-lights-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .ag-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      border: 1px solid var(--ag-pend-bd);
+      background-color: var(--ag-pend-bg);
+      color: var(--ag-pend);
+    }
+    .ag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #94A3B8;
+    }
+    .ag-light.is-good { background-color: var(--ag-ok-bg); border-color: var(--ag-ok-bd); color: var(--ag-ok); }
+    .ag-light.is-good .ag-dot { background-color: var(--ag-ok); }
+    .ag-light.is-caution { background-color: var(--ag-warn-bg); border-color: var(--ag-warn-bd); color: var(--ag-warn); }
+    .ag-light.is-caution .ag-dot { background-color: #D97706; }
+    .ag-light.is-risk { background-color: var(--ag-risk-bg); border-color: var(--ag-risk-bd); color: var(--ag-risk); }
+    .ag-light.is-risk .ag-dot { background-color: var(--ag-risk); }
+    .ag-light.is-pending { border-style: dashed; }
+
+    .ag-card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--line);
+    }
+    .ag-alts-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.74rem;
+    }
+    .ag-alts-lbl { color: var(--muted); }
+    .ag-alt-chip {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .ag-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .ag-action-primary,
+    .ag-action-ghost {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    .ag-action-primary {
+      border: 1px solid var(--accent);
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .ag-action-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #FFFFFF;
+    }
+    .ag-airport-card.is-selected .ag-action-primary {
+      background-color: var(--surface-tint);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .ag-action-ghost {
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--muted);
+    }
+    .ag-action-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--surface-tint);
+    }
+    .ag-action-ghost.is-picked {
+      border-color: var(--ag-ok-bd);
+      color: var(--ag-ok);
+      background-color: var(--ag-ok-bg);
+    }
+
+    /* Detail Panel */
+    .ag-detail-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px 26px;
+      box-shadow: 0 2px 10px rgba(15, 28, 46, 0.04);
+    }
+    .ag-detail-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .ag-detail-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .ag-detail-title-row h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      line-height: 1.3;
+    }
+    .ag-en-sub {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+    .ag-detail-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .ag-detail-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .ag-prio-badge,
+    .ag-date-badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+      color: var(--muted);
+    }
+    .ag-detail-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ag-pending-banner {
+      padding: 12px 15px;
+      border-radius: 9px;
+      border: 1px dashed var(--ag-warn-bd);
+      background-color: var(--ag-warn-bg);
+      color: var(--ag-warn);
+      font-size: 0.84rem;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .ag-detail-lights-bar,
+    .ag-detail-alts-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+    }
+    .ag-bar-lbl {
+      font-weight: 650;
+      color: var(--ink);
+    }
+    .ag-alts-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .ag-mini-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ag-mini-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--surface-tint);
+    }
+
+    /* 6-Module Grid */
+    .ag-modules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .ag-module-card {
+      padding: 16px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ag-module-card.is-pending-mod {
+      border-style: dashed;
+      background-color: #FAFBFD;
+    }
+    .ag-mod-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ag-mod-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ag-mod-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background-color: var(--surface-tint);
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      font-weight: 750;
+      flex-shrink: 0;
+    }
+    .ag-mod-head h4,
+    .ag-proto-card h3 {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .ag-mod-summary {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .ag-mod-dl {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+    .ag-mod-field {
+      display: grid;
+      grid-template-columns: 122px minmax(0, 1fr);
+      gap: 8px;
+      font-size: 0.81rem;
+      line-height: 1.5;
+    }
+    .ag-mod-field dt {
+      font-weight: 650;
+      color: var(--muted);
+    }
+    .ag-mod-field dd {
+      margin: 0;
+      color: var(--ink);
+    }
+    .ag-mod-field dd.is-pending-text {
+      color: var(--ag-pend);
+      font-style: italic;
+    }
+    .ag-mod-checklist {
+      margin-top: 2px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .ag-mod-check-title {
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .ag-mod-checklist ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+    .ag-mod-checklist li {
+      margin-bottom: 3px;
+    }
+
+    .ag-sources-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+      font-size: 0.82rem;
+    }
+    .ag-sources-head {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-bottom: 8px;
+    }
+    .ag-sources-head span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .ag-sources-empty {
+      margin: 0;
+      color: var(--muted);
+    }
+    .ag-sources-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .ag-sources-list a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Compare Tab */
+    .ag-sheet {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px 24px;
+    }
+    .ag-sheet-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .ag-sheet-head h2 {
+      margin: 0 0 4px;
+      font-size: 1.2rem;
+    }
+    .ag-sheet-head p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .ag-presets-row,
+    .ag-picker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .ag-preset-btn,
+    .ag-pick-chip {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ag-preset-btn.is-active,
+    .ag-pick-chip.is-picked {
+      border-color: var(--accent);
+      background-color: var(--surface-tint);
+      color: var(--accent);
+    }
+    .ag-cmp-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+    .ag-cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.83rem;
+    }
+    .ag-cmp-table th,
+    .ag-cmp-table td {
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+      vertical-align: top;
+      text-align: left;
+    }
+    .ag-cmp-table thead th {
+      background-color: var(--bg);
+    }
+    .ag-cmp-table tbody th {
+      width: 170px;
+      background-color: #F8FAFC;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .ag-th-note {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .ag-cmp-th {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .ag-cmp-sub {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .ag-cmp-th-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 0.78rem;
+    }
+    .ag-cmp-sum {
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .ag-cmp-list {
+      margin: 0;
+      padding-left: 16px;
+      color: var(--muted);
+    }
+    .ag-cmp-list li { margin-bottom: 3px; }
+    .is-pending-cell {
+      background-color: #FAFBFD;
+    }
+
+    /* Storage Calculator Tab */
+    .ag-storage-banner {
+      padding: 12px 15px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      margin-bottom: 18px;
+      border: 1px solid var(--line);
+    }
+    .ag-storage-banner.is-pending {
+      border-style: dashed;
+      border-color: var(--ag-warn-bd);
+      background-color: var(--ag-warn-bg);
+      color: var(--ag-warn);
+    }
+    .ag-storage-banner.is-verified {
+      border-color: var(--ag-ok-bd);
+      background-color: var(--ag-ok-bg);
+      color: var(--ag-ok);
+    }
+    .ag-storage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .ag-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .ag-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .ag-field.is-full {
+      grid-column: 1 / -1;
+    }
+    .ag-field label {
+      font-size: 0.8rem;
+      font-weight: 650;
+      color: var(--ink);
+    }
+    .ag-field input,
+    .ag-field select {
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.875rem;
+    }
+    .ag-result-card {
+      padding: 18px 20px;
+      border-radius: 12px;
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ag-res-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .ag-res-box {
+      padding: 11px 12px;
+      border-radius: 9px;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .ag-res-box span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .ag-res-box strong {
+      display: block;
+      margin-top: 3px;
+      font-size: 1.05rem;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .ag-res-box.is-accent strong {
+      color: var(--ag-risk);
+    }
+    .ag-res-breakdown {
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+    .ag-script-ta {
+      width: 100%;
+      min-height: 112px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    /* Protocol Tab */
+    .ag-proto-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .ag-proto-card {
+      padding: 16px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+    }
+    .ag-proto-card ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .ag-proto-card li { margin-bottom: 5px; }
+    .ag-queue-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    .ag-queue-table th,
+    .ag-queue-table td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    .ag-queue-table th {
+      background-color: var(--bg);
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+    .ag-text-link {
+      border: none;
+      background: none;
+      padding: 0;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .ag-text-link:hover { text-decoration: underline; }
+    .ag-empty-box {
+      grid-column: 1 / -1;
+      padding: 32px 20px;
+      text-align: center;
+      border-radius: 10px;
+      border: 1px dashed var(--line-strong);
+      background-color: var(--surface);
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .ag-tabs-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ag-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ag-modules-grid,
+      .ag-storage-grid,
+      .ag-proto-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .ag-tabs-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .ag-tab-btn { padding: 9px 11px; }
+      .ag-tab-sub { display: none; }
+      .ag-toolbar { padding: 14px; }
+      .ag-search-input { min-width: 0; width: 100%; }
+      .ag-select { width: 100%; }
+      .ag-kpi-pill { padding: 5px 10px; font-size: 0.78rem; }
+    }
+    @media (max-width: 600px) {
+      .page-head h1 { font-size: 1.52rem; text-wrap: balance; }
+      .ag-cards-grid { grid-template-columns: minmax(0, 1fr); }
+      .ag-form-grid,
+      .ag-res-metrics { grid-template-columns: minmax(0, 1fr); }
+      .ag-mod-field { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+      .ag-detail-panel,
+      .ag-sheet { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">冯瑞智</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="notes.html">笔记</a>
+        <a href="routes.html">航线库</a>
+        <a href="calculator.html" aria-current="page">学习工具</a>
+        <a href="wechat.html">关于联系</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <div class="page-head">
+      <h1>全球货运机场地面实操档案</h1>
+      <p>补齐空中运力之外的另一半实务：按统一 6 维骨架拆解核心目的港的 GHA 货站拆板、RFS 卡转分流、旺季拉货拥堵、清关红线与滞仓费避坑。</p>
+    </div>
+
+    <div class="ag-kpi-strip" aria-label="机场地面档案核验进度">
+      <div class="ag-kpi-pill"><strong id="ag-kpi-total">12 座</strong><span>首批规划口岸</span></div>
+      <div class="ag-kpi-pill"><strong id="ag-kpi-verified" style="color:var(--muted);">0 座</strong><span>已逐项官方核验</span></div>
+      <div class="ag-kpi-pill is-pending-kpi"><strong id="ag-kpi-pending">12 座</strong><span>待审核补全（不展示未核旧稿）</span></div>
+      <div class="ag-kpi-pill"><strong>6 维 × 18 项</strong><span>统一地面核查口径</span></div>
+    </div>
+
+    <div class="ag-tabs-bar" role="tablist" aria-label="机场地面模块切换">
+      <button type="button" class="ag-tab-btn is-active" role="tab" aria-selected="true" data-tab="directory">
+        <span class="ag-tab-num">MODULE 01</span>
+        <span class="ag-tab-title">口岸地面档案库</span>
+        <span class="ag-tab-sub">按三字码/区域查单机场 6 维档案</span>
+      </button>
+      <button type="button" class="ag-tab-btn" role="tab" aria-selected="false" data-tab="compare">
+        <span class="ag-tab-num">MODULE 02 <span class="ag-tab-count" id="ag-compare-count-badge">3/3</span></span>
+        <span class="ag-tab-title">多口岸同屏对比</span>
+        <span class="ag-tab-sub">2–3 个相邻口岸横向 PK 借港分流</span>
+      </button>
+      <button type="button" class="ag-tab-btn" role="tab" aria-selected="false" data-tab="storage">
+        <span class="ag-tab-num">MODULE 03</span>
+        <span class="ag-tab-title">滞仓费风险试算</span>
+        <span class="ag-tab-sub">按 GHA 阶梯/免仓期粗算滞仓成本</span>
+      </button>
+      <button type="button" class="ag-tab-btn" role="tab" aria-selected="false" data-tab="protocol">
+        <span class="ag-tab-num">MODULE 04</span>
+        <span class="ag-tab-title">核验标准与排期</span>
+        <span class="ag-tab-sub">6 维核查清单与逐口岸审核进度</span>
+      </button>
+    </div>
+
+    <!-- TAB 1: DIRECTORY + 6-DIM DETAIL -->
+    <section class="ag-panel" data-panel="directory" aria-label="口岸地面档案库">
+      <div class="ag-toolbar">
+        <div class="ag-toolbar-row">
+          <input id="ag-search" class="ag-search-input" type="search" placeholder="搜三字码、城市或国家（如 FRA / 德国）" aria-label="搜索机场地面档案">
+
+          <div class="segmented" role="radiogroup" aria-label="区域筛选">
+            <label><input type="radio" name="ag-region" value="" checked><span>全部区域</span></label>
+            <label><input type="radio" name="ag-region" value="欧洲"><span>欧洲</span></label>
+            <label><input type="radio" name="ag-region" value="北美"><span>北美</span></label>
+            <label><input type="radio" name="ag-region" value="亚太与中东"><span>亚太与中东</span></label>
+          </div>
+
+          <select id="ag-audit-filter" class="ag-select" aria-label="按核验状态筛选">
+            <option value="">全部核验状态</option>
+            <option value="verified">仅看已核验</option>
+            <option value="pending">仅看待核查</option>
+          </select>
+        </div>
+
+        <div class="ag-tags-row" aria-label="实务场景标签筛选">
+          <span class="ag-tags-lbl">场景快筛：</span>
+          <button type="button" class="ag-tag-chip is-active" data-tag="">全部</button>
+          <button type="button" class="ag-tag-chip" data-tag="门户 Gateway">门户 Gateway</button>
+          <button type="button" class="ag-tag-chip" data-tag="中转 HUB">中转 HUB</button>
+          <button type="button" class="ag-tag-chip" data-tag="RFS 核心枢纽">RFS 核心枢纽</button>
+          <button type="button" class="ag-tag-chip" data-tag="高关注仓储费">高关注仓储费</button>
+          <button type="button" class="ag-tag-chip" data-tag="全货机/电商港">全货机/电商港</button>
+          <span id="ag-filter-count" class="ag-filter-count">当前显示 12 / 12 座口岸</span>
+        </div>
+      </div>
+
+      <div id="ag-cards-grid" class="ag-cards-grid"></div>
+
+      <article id="ag-detail-panel" class="ag-detail-panel" aria-live="polite"></article>
+    </section>
+
+    <!-- TAB 2: COMPARE -->
+    <section class="ag-panel" data-panel="compare" hidden aria-label="多口岸同屏对比">
+      <div class="ag-sheet">
+        <div class="ag-sheet-head">
+          <div>
+            <h2>多口岸同屏横向对比台（最多 3 座）</h2>
+            <p>用于评估主门户与相邻替代港的地面差异（例如 FRA vs AMS vs LGG、LAX vs ORD vs JFK），确认是否值得借港卡转分流。</p>
+          </div>
+          <button type="button" id="ag-copy-compare" class="secondary-btn is-sm">复制对比摘要</button>
+        </div>
+
+        <div class="ag-tags-lbl" style="margin-bottom:6px;">高频组合预设：</div>
+        <div id="ag-compare-presets" class="ag-presets-row"></div>
+
+        <div class="ag-tags-lbl" style="margin-bottom:6px;">手动点选加入 / 移出对比（最多 3 座）：</div>
+        <div id="ag-compare-picker" class="ag-picker-row"></div>
+
+        <div id="ag-compare-table-wrap" class="ag-cmp-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: STORAGE FEE SIMULATOR -->
+    <section class="ag-panel" data-panel="storage" hidden aria-label="滞仓费风险试算">
+      <div class="ag-sheet">
+        <div class="ag-sheet-head">
+          <div>
+            <h2>目的港滞仓费风险试算台</h2>
+            <p>已核验口岸将自动带入官方参考阶梯；未核验口岸可直接录入当票 GHA 价目表参数，快速测算清关延误的滞仓成本并生成客户提醒话术。</p>
+          </div>
+        </div>
+
+        <div id="ag-storage-status-banner" class="ag-storage-banner is-pending"></div>
+
+        <div class="ag-storage-grid">
+          <div class="ag-form-grid">
+            <div class="ag-field is-full">
+              <label for="ag-storage-airport">目标口岸（选择已核验口岸可自动带入参考阶梯）</label>
+              <select id="ag-storage-airport"></select>
+            </div>
+            <div class="ag-field">
+              <label for="ag-st-cw">计费重量（kg）</label>
+              <input id="ag-st-cw" type="number" min="1" step="1" value="1000">
+            </div>
+            <div class="ag-field">
+              <label for="ag-st-currency">结算币种</label>
+              <select id="ag-st-currency">
+                <option value="USD" selected>USD（美元）</option>
+                <option value="EUR">EUR（欧元）</option>
+                <option value="GBP">GBP（英镑）</option>
+                <option value="HKD">HKD（港币）</option>
+                <option value="SGD">SGD（新币）</option>
+                <option value="AED">AED（迪拉姆）</option>
+              </select>
+            </div>
+            <div class="ag-field">
+              <label for="ag-st-free-days">免费仓期（天，如 24h=1、48h=2）</label>
+              <input id="ag-st-free-days" type="number" min="0" step="0.5" value="2">
+            </div>
+            <div class="ag-field">
+              <label for="ag-st-dwell">预计落地到提货停留天数（天）</label>
+              <input id="ag-st-dwell" type="number" min="0" step="0.5" value="5">
+            </div>
+            <div class="ag-field">
+              <label for="ag-st-rate1">基础逾期单价（每 kg·天）</label>
+              <input id="ag-st-rate1" type="number" min="0" step="0.01" value="0.50">
+            </div>
+            <div class="ag-field">
+              <label for="ag-st-min-fee">每票最低收费 Minimum（选填）</label>
+              <input id="ag-st-min-fee" type="number" min="0" step="1" value="150">
+            </div>
+            <div class="ag-field">
+              <label for="ag-st-step-day">阶梯跳涨门槛（计费满 N 天后，0=无）</label>
+              <input id="ag-st-step-day" type="number" min="0" step="1" value="0">
+            </div>
+            <div class="ag-field">
+              <label for="ag-st-rate2">跳涨后单价（每 kg·天，0=沿用基础）</label>
+              <input id="ag-st-rate2" type="number" min="0" step="0.01" value="0">
+            </div>
+          </div>
+
+          <div class="ag-result-card">
+            <div class="ag-res-metrics">
+              <div class="ag-res-box">
+                <span>预计计费天数</span>
+                <strong id="ag-out-days">3 天</strong>
+              </div>
+              <div class="ag-res-box is-accent">
+                <span>预计滞仓总额</span>
+                <strong id="ag-out-total">USD 1,500.00</strong>
+              </div>
+              <div class="ag-res-box">
+                <span>折合单公斤额外成本</span>
+                <strong id="ag-out-unit">USD 1.50 / kg</strong>
+              </div>
+            </div>
+
+            <div id="ag-out-breakdown" class="ag-res-breakdown"></div>
+
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+                <strong style="font-size:0.84rem;">一键发送客户的清关前置提醒话术</strong>
+                <button type="button" id="ag-copy-script" class="secondary-btn is-sm">复制提醒话术</button>
+              </div>
+              <textarea id="ag-out-script" class="ag-script-ta" readonly></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: AUDIT PROTOCOL & QUEUE -->
+    <section class="ag-panel" data-panel="protocol" hidden aria-label="核验标准与排期">
+      <div class="ag-sheet">
+        <div class="ag-sheet-head">
+          <div>
+            <h2>逐口岸一手审核标准（6 维 × 18 项）</h2>
+            <p>所有旧底稿内容均需按以下 6 个模块逐一对照机场官网、GHA 现行公示价目表与海关官方规定复核通过后，方可上线切换为「已核验」。</p>
+          </div>
+        </div>
+
+        <div id="ag-protocol-grid" class="ag-proto-grid"></div>
+
+        <h3 style="margin:0 0 10px;font-size:1.02rem;">首批 12 座核心口岸核验排期表</h3>
+        <div style="overflow-x:auto;">
+          <table class="ag-queue-table" aria-label="首批 12 座口岸审核排期">
+            <thead>
+              <tr>
+                <th>口岸</th>
+                <th>区域 / 国家</th>
+                <th>审核优先级</th>
+                <th>当前状态</th>
+                <th>核验日期</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="ag-audit-queue-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 冯瑞智 · 深圳大运国际航空货运（示意数字以航司及货站确认为准）</span>
+      <div class="footer-links">
+        <a href="index.html">返回首页</a>
+        <a href="notes.html">实务笔记</a>
+        <a href="routes.html">全球航线库</a>
+        <a href="calculator.html">分泡计算器</a>
+        <a href="uld.html">ULD 舱门看板</a>
+        <a href="winds.html">高空风场看板</a>
+        <a href="flight-check.html">航班动态核查</a>
+        <a href="battery-check.html">带电 PAX/CAO 自检</a>
+        <a href="awb.html">AWB 反查与词典</a>
+        <a href="wechat.html">关于与联系</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="airports-data.js?v=20261216-1" defer></script>
+  <script src="airports.js?v=20261216-1" defer></script>
+  <script src="feedback-board.js?v=20261216-2" defer></script>
+</body>
+</html>
