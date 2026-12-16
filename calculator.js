@@ -759,19 +759,9 @@
   function updateCrossPageLinks() {
     const grossVal = String($('gross')?.value || '').trim();
     const cbmVal = String($('cbm')?.value || '').trim();
-    const { valid, totalPcs, dimsStr } = getPackingStats();
+    const { valid } = getPackingStats();
     const totalGross = Number(grossVal) > 0 ? cleanNum(grossVal) : 0;
     const totalCbmNum = Number(cbmVal) > 0 ? cleanNum(cbmVal) : 0;
-
-    const inqParams = new URLSearchParams();
-    if (totalGross > 0) inqParams.set('gross', String(totalGross));
-    if (totalCbmNum > 0) inqParams.set('cbm', String(totalCbmNum));
-    if (totalPcs > 0) inqParams.set('pcs', String(totalPcs));
-    if (dimsStr) inqParams.set('dims', dimsStr);
-    inqParams.set('from', 'calculator');
-
-    const inqLink = $('calc-to-inquiry');
-    if (inqLink) inqLink.href = `inquiry.html?${inqParams.toString()}`;
 
     const uldLink = $('calc-to-uld');
     if (uldLink) {

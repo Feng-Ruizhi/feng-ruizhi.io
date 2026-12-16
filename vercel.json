@@ -9,6 +9,26 @@
       "source": "/wechat-official.html",
       "destination": "/wechat.html#qr-official",
       "statusCode": 301
+    },
+    {
+      "source": "/inquiry.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/inquiry",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/notices.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/notices",
+      "destination": "/",
+      "statusCode": 301
     }
   ],
   "headers": [
@@ -22,13 +42,7 @@
       ]
     },
     {
-      "source": "/notices-data.js",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
-      ]
-    },
-    {
-      "source": "/(world-map-geo|routes-data|routes-app|style|inquiry|calculator|notes|notes-data|notices|profile-modal)\\.(js|css)",
+      "source": "/(world-map-geo|routes-data|routes-app|style|calculator|notes|notes-data|profile-modal)\\.(js|css)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
       ]

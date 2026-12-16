@@ -804,10 +804,7 @@
       <a href="notes.html">笔记</a>
       <a href="routes.html">航线库</a>
       <a href="calculator.html" aria-current="page">学习工具</a>
-      <span aria-hidden="true" style="width:1px;height:14px;background:#9baec3;flex-shrink:0;"></span>
-      <a href="inquiry.html" style="color:var(--accent-primary);font-weight:600;">询价</a>
-      <a href="wechat.html">联系</a>
-      <a href="notices.html">市场公告</a>
+      <a href="wechat.html">关于联系</a>
     </nav>
   </div>
 </header>
@@ -915,14 +912,14 @@
     </div>
 
     <div class="calc-presets" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">
-      <span style="font-size:12px;font-weight:700;color:var(--text-muted);align-self:center;">一键载入典型询价场景：</span>
+      <span style="font-size:12px;font-weight:700;color:var(--text-muted);align-self:center;">一键载入典型实操场景：</span>
       <button class="pill" type="button" data-wbpreset="std">常规美标托盘 (120×100×145cm/650kg)</button>
       <button class="pill" type="button" data-wbpreset="nb_trap">联运杀手·卡窄体客机 (115×95×95cm/130kg)</button>
       <button class="pill" type="button" data-wbpreset="belly_edge">156cm 宽体腹舱临界高 (140×120×156cm/900kg)</button>
       <button class="pill" type="button" data-wbpreset="non_stack_10">10件不可叠放大箱·占10板 (200×150×145cm×10)</button>
       <button class="pill" type="button" data-wbpreset="heavy_shoring">3.2t 重型模具·算垫木 (110×100×130cm/3200kg)</button>
       <button class="pill" type="button" data-wbpreset="nose_only">5.6m 超长设备·B747F鼻门 (560×185×215cm/6800kg)</button>
-      <button class="pill" type="button" data-wbpreset="multi_lot">多行混合机械询价 (2行共5件)</button>
+      <button class="pill" type="button" data-wbpreset="multi_lot">多行混合机械设备 (2行共5件)</button>
       <button class="pill" type="button" data-wbpreset="lot_100t">整票100t爆舱核验 (100³cm/100kg×1000件)</button>
       <button class="pill" type="button" data-wbpreset="b777f_spec">777F特种长重件送审 (680×105×140cm/14.5t)</button>
     </div>
@@ -1016,8 +1013,10 @@
   <div class="site-bottom-inner">
     <span>© 2026 冯瑞智</span>
     <div class="site-bottom-links">
+      <a href="index.html">返回首页</a>
+      <a href="routes.html">全球航线库</a>
       <a href="calculator.html">全部学习工具</a>
-      <a href="wechat.html">微信与公众号</a>
+      <a href="wechat.html">关于与联系</a>
       <a href="https://www.linkedin.com/in/%E7%91%9E%E6%99%BA-%E5%86%AF-088648386/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
     </div>
   </div>
@@ -15585,7 +15584,7 @@ function evaluateAndRenderWorkbench() {
   const vCheck = validateWorkbenchRows(rows);
   syncRowInputErrorStyles();
 
-  // #02 & #37: Pause all green/yellow/red aircraft approvals and disable share/copy/inquiry when any row has missing or <=0 dimension/weight/pcs
+  // #02 & #37: Pause all green/yellow/red aircraft approvals and disable share/copy/cross-tool links when any row has missing or <=0 dimension/weight/pcs
   if (!vCheck.valid) {
     latestAuditCopyText = '';
     if (shareBtn) shareBtn.disabled = true;
@@ -15600,11 +15599,11 @@ function evaluateAndRenderWorkbench() {
       <div class="shoring-box">
         <strong>请补齐以下必填项（长、宽、净高、单件重须大于 0，件数须为 ≥1 整数）：</strong>
         ${errLinesHtml}
-        <div style="margin-top:6px;font-size:11.5px;color:var(--text-secondary);">为防止缺重或零件误判“可直收”，系统在每行三维尺寸、真实单件重与件数全部填齐前不输出放行绿灯，亦暂停分享、复制结论与一键转询价。</div>
+        <div style="margin-top:6px;font-size:11.5px;color:var(--text-secondary);">为防止缺重或零件误判“可直收”，系统在每行三维尺寸、真实单件重与件数全部填齐前不输出放行绿灯，亦暂停分享、复制结论与跨工具测算。</div>
       </div>
       <div class="wb-cta-strip">
         <a class="btn is-disabled" aria-disabled="true" tabindex="-1">待补齐参数后筛适配航线</a>
-        <a class="btn btn-primary is-disabled" id="wbToInquiryLink" aria-disabled="true" tabindex="-1">待补齐参数后一键实单询价</a>
+        <a class="btn btn-primary is-disabled" id="wbToCalcLink" aria-disabled="true" tabindex="-1">待补齐参数后测分泡与靠级</a>
       </div>
     `;
     document.getElementById('wbPassStats').textContent = `⏸ 待补齐参数（${vCheck.rowErrors.join(' ｜ ')}）`;
@@ -15771,7 +15770,7 @@ function evaluateAndRenderWorkbench() {
     </div>`;
   }
 
-  // Build standardized cross-page links to routes.html & inquiry.html (#38 & #39)
+  // Build standardized cross-page links to routes.html & calculator.html
   const b747Eval = results.find(x => x.ac.id === 'B747F')?.res;
   const b777fEval = results.find(x => x.ac.id === 'B777F')?.res;
   const wbBellyAnyGreen = results.some(x => x.ac.group === 'wb_belly' && x.res.status === 'green');
@@ -15794,25 +15793,11 @@ function evaluateAndRenderWorkbench() {
   }
   const routesHref = `routes.html#cargo=${routeCargoFilter}`;
 
-  const uldRowsSerialized = rows
-    .map(r => `${cleanUldNum(r.L)}*${cleanUldNum(r.W)}*${cleanUldNum(r.H)}*${cleanUldNum(r.kg)}*${r.pcs}*${r.stackable === false ? 0 : 1}`)
-    .join(';');
-  const perRowBriefForNote = rows
-    .map((r, i) => `#${i + 1} ${cleanUldNum(r.L)}×${cleanUldNum(r.W)}×${cleanUldNum(r.H)}cm 单重${cleanUldNum(r.kg)}kg×${r.pcs}件[${r.stackable === false ? '不可叠放' : '可叠放'}]`)
-    .join('；');
-  const stackSummaryTag = isMixedStack ? '混合叠放(含禁叠与可叠行)' : (hasNonStack ? '不可叠放禁压' : '可叠放');
-
-  const inqParams = new URLSearchParams();
-  inqParams.set('pcs', String(totalPcs));
-  inqParams.set('gross', String(cleanUldNum(totalKg)));
-  inqParams.set('cbm', String(cleanUldNum(totalCbm)));
-  inqParams.set('dims', rows.map(r => `${cleanUldNum(r.L)}x${cleanUldNum(r.W)}x${cleanUldNum(r.H)}cm*${r.pcs}pcs`).join('; '));
-  inqParams.set('uld_rows', uldRowsSerialized);
-  inqParams.set('stackable', hasNonStack ? '0' : '1');
-  if (routeCargoFilter !== 'ALL') inqParams.set('fit', routeCargoFilter);
-  inqParams.set('note', `ULD审单：预计占 ~${displayPmcCount} 块 PMC 板位｜推荐 ${recPalletJump}｜${stackSummaryTag}｜分行明细：${perRowBriefForNote}`);
-  inqParams.set('from', 'uld');
-  const inquiryHref = `inquiry.html?${inqParams.toString()}`;
+  const calcParams = new URLSearchParams();
+  calcParams.set('gross', String(cleanUldNum(totalKg)));
+  calcParams.set('cbm', String(cleanUldNum(totalCbm)));
+  calcParams.set('dims', rows.map(r => `${cleanUldNum(r.L)}x${cleanUldNum(r.W)}x${cleanUldNum(r.H)}cm*${r.pcs}pcs`).join('; '));
+  const calcHref = `calculator.html?${calcParams.toString()}`;
 
   document.getElementById('wbSummaryPanel').innerHTML = `
     <div style="font-size:14px;font-weight:800;margin-bottom:8px;">整票汇总与板位/垫木建议</div>
@@ -15837,7 +15822,7 @@ function evaluateAndRenderWorkbench() {
     ${pivotAlertHtml}
     <div class="wb-cta-strip">
       <a class="btn" id="wbToRoutesLink" href="${routesHref}">${routeFilterLabel} →</a>
-      <a class="btn btn-primary" id="wbToInquiryLink" href="${inquiryHref}">带此尺寸重量一键实单询价 →</a>
+      <a class="btn btn-primary" id="wbToCalcLink" href="${calcHref}">带此尺寸重量测算分泡与靠级 →</a>
     </div>
   `;
 

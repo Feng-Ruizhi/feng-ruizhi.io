@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>冯瑞智｜深圳大运 · 国际航空货运</title>
-  <meta name="description" content="冯瑞智，深圳大运国际航空货运（2004年成立，6000吨+/月自营货量，3000m²+自有前置仓，WCA/天虎全球代理网络），关注全球航线连接与空运实务。">
+  <title>冯瑞智｜国际航空货运实务笔记与学习工具箱</title>
+  <meta name="description" content="冯瑞智（深圳大运国际航空货运）个人学习与实务分享站：沉淀国际空运航线与运力笔记，提供23家主力航司运力检索引擎、空运分泡与阶梯靠级计算器、ULD 板型 3D 与舱门限重看板、四季高空风向与 Payload 模拟器。">
   <meta name="google-site-verification" content="57x6zQO3ju52dWBPM4M5QUCH7kzMkn6P5f5mj-TvhgM">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261215-5">
+  <link rel="stylesheet" href="style.css?v=20261216-1">
   <link rel="canonical" href="https://fengruizhi.cc/">
   <meta name="robots" content="index,follow">
-  <meta property="og:title" content="冯瑞智｜深圳大运 · 国际航空货运">
-  <meta property="og:description" content="深圳大运国际航空货运（6000吨+/月自营货量，23家主力航司运力查询），十年一线经验，快速核查直飞与第六航权中转方案。">
+  <meta property="og:title" content="冯瑞智｜国际航空货运实务笔记与学习工具箱">
+  <meta property="og:description" content="十年国际空运一线实务沉淀：收录航线运力与口岸实操笔记，内置23家航司航线库、分泡靠级计算器、ULD 3D 舱门审单台与四季高空风场看板。">
   <meta property="og:image" content="https://fengruizhi.cc/og-cover.png">
   <meta property="og:url" content="https://fengruizhi.cc/">
   <meta property="og:type" content="website">
@@ -27,93 +27,253 @@
         <a href="notes.html">笔记</a>
         <a href="routes.html">航线库</a>
         <a href="calculator.html">学习工具</a>
-        <span class="nav-sep" aria-hidden="true"></span>
-        <a href="inquiry.html" class="nav-inquiry">询价</a>
-        <a href="wechat.html">联系</a>
-        <a href="notices.html">市场公告</a>
+        <a href="wechat.html">关于联系</a>
       </nav>
     </div>
   </header>
 
-  <main id="main" class="page-shell home-shell">
-    <section class="home-canvas" aria-label="个人简介">
-      <div class="home-identity">
-        <h1>冯瑞智</h1>
-        <p class="home-role">
-          <a class="affil-link" href="lucky-way-profile.pdf" target="_blank" rel="noopener" data-open-profile aria-haspopup="dialog" title="点击查看深圳市大运国际货运有限公司企业画册（PDF）">深圳大运</a>
-          <span class="role-dot" aria-hidden="true">·</span>
-          <span>国际航空货运</span>
-          <a class="profile-cue" href="lucky-way-profile.pdf" target="_blank" rel="noopener" data-open-profile aria-haspopup="dialog">
-            <svg class="cue-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M4 1.75h5.38L13 5.37v8.88c0 .41-.34.75-.75.75H4a.75.75 0 0 1-.75-.75V2.5c0-.41.34-.75.75-.75Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
-              <path d="M9.25 1.75V5.5H13" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
-              <path d="M5.75 8.5h4.5M5.75 11h3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+  <main id="main" class="page-shell home-learning-shell">
+    <!-- 1. 首屏：个人实务定位 + 保留深圳大运实力锚点 + 全球航线快查 -->
+    <section class="home-hero-section" aria-label="个人简介与航线快查">
+      <div class="home-hero-grid">
+        <div class="home-identity">
+          <div class="home-kicker">AIR CARGO KNOWLEDGE &amp; WORKBENCH · 空运实务学习分享</div>
+          <h1>冯瑞智</h1>
+          <p class="home-role">
+            <a class="affil-link" href="lucky-way-profile.pdf" target="_blank" rel="noopener" data-open-profile aria-haspopup="dialog" title="点击查看深圳市大运国际货运有限公司企业画册（PDF）">深圳大运</a>
+            <span class="role-dot" aria-hidden="true">·</span>
+            <span>国际航空货运</span>
+            <a class="profile-cue" href="lucky-way-profile.pdf" target="_blank" rel="noopener" data-open-profile aria-haspopup="dialog">
+              <svg class="cue-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 1.75h5.38L13 5.37v8.88c0 .41-.34.75-.75.75H4a.75.75 0 0 1-.75-.75V2.5c0-.41.34-.75.75-.75Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+                <path d="M9.25 1.75V5.5H13" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+                <path d="M5.75 8.5h4.5M5.75 11h3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+              </svg>
+              <span>点击查看企业简介</span>
+            </a>
+          </p>
+          <p class="home-bio">十年一线经验，专注全球航司运力拆解、ULD 舱门配载规则与口岸实操经验分享，把复杂的国际空运知识整理成可检索、可验算的公开笔记与交互工具。</p>
+
+          <div class="home-trust-strip" aria-label="深圳大运核心实力">
+            <span class="trust-badge"><strong>2004 年</strong>成立 · 深圳大运平台</span>
+            <span class="trust-badge"><strong>6,000 吨+/月</strong>全流程自营货量</span>
+            <span class="trust-badge"><strong>3,000 m²+</strong>自有前置仓库</span>
+            <span class="trust-badge"><strong>WCA / 天虎</strong>全球代理网络</span>
+          </div>
+
+          <div class="home-cta-bar">
+            <form id="home-route-form" class="home-search-form" action="routes.html" role="search">
+              <input id="home-route-q" type="search" maxlength="36" placeholder="输入三字码、O-D 或航司代码查运力（如 FRA / PVG-ORD / LH / 020）" aria-label="输入目的港三字码、起讫对或航司查询航线">
+              <button type="submit" class="primary-btn">检索航线运力 →</button>
+            </form>
+          </div>
+
+          <div class="home-hot-chips" aria-label="高频航线与舱门速查示例">
+            <span class="hot-chips-label">速查示例：</span>
+            <a class="hot-chip" href="routes.html#q=FRA">FRA</a>
+            <a class="hot-chip" href="routes.html#q=AMS">AMS</a>
+            <a class="hot-chip" href="routes.html#q=ORD">ORD</a>
+            <a class="hot-chip" href="routes.html#q=LAX">LAX</a>
+            <a class="hot-chip" href="routes.html#q=GRU">GRU</a>
+            <a class="hot-chip is-accent" href="routes.html#cargo=NOSE_DOOR">B747F 鼻门航线</a>
+            <a class="hot-chip is-accent" href="routes.html#cargo=MAIN_DECK">全网 Freighter 主舱</a>
+          </div>
+        </div>
+
+        <aside class="home-radar-card" aria-label="知识库收录概览">
+          <div class="home-arc" aria-hidden="true">
+            <svg viewBox="0 0 680 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="28" y1="142" x2="652" y2="142" stroke="#CFD9E3" stroke-width="1.5"/>
+              <line x1="168" y1="134" x2="168" y2="150" stroke="#9FB0C2" stroke-width="1.5"/>
+              <line x1="340" y1="134" x2="340" y2="150" stroke="#9FB0C2" stroke-width="1.5"/>
+              <line x1="512" y1="134" x2="512" y2="150" stroke="#9FB0C2" stroke-width="1.5"/>
+              <path d="M64 142C198 34 438 14 612 74" stroke="#C5D3E2" stroke-width="1.5" stroke-dasharray="4 5" stroke-linecap="round"/>
+              <path id="home-flight-path" d="M64 142C198 34 438 14 612 74" stroke="#0052CC" stroke-width="2.5" stroke-linecap="round"/>
+              <circle class="arc-origin-pulse" cx="64" cy="142" r="5" fill="none" stroke="#0052CC" stroke-width="1.5"/>
+              <circle cx="64" cy="142" r="5" fill="#0F1C2E"/>
+              <g id="home-flight-plane" transform="translate(612, 74) rotate(19)">
+                <path d="M14.5 0C12.5 -1.45 9.5 -2.05 5.5 -2.05L2.2 -2.05L-4.2 -13.4L-6.8 -13.4L-3.2 -2.05L-9.2 -1.95L-12.6 -6.1L-14.2 -6.1L-12.2 -1.35L-13.8 0L-12.2 1.35L-14.2 6.1L-12.6 6.1L-9.2 1.95L-3.2 2.05L-6.8 13.4L-4.2 13.4L2.2 2.05L5.5 2.05C9.5 2.05 12.5 1.45 14.5 0Z" fill="#0052CC"/>
+              </g>
             </svg>
-            <span>点击查看企业简介</span>
-          </a>
-        </p>
-        <p class="home-bio">十年一线经验，关注全球航线连接与实务。</p>
+          </div>
+          <div class="home-stat-grid">
+            <a class="home-stat-box" href="routes.html">
+              <strong>23 家</strong>
+              <span>主力航司时刻专馆</span>
+            </a>
+            <a class="home-stat-box" href="routes.html">
+              <strong>448 站</strong>
+              <span>直飞与第六航权航点</span>
+            </a>
+            <a class="home-stat-box" href="uld.html">
+              <strong>8 × 15</strong>
+              <span>ULD 板型与机型舱门</span>
+            </a>
+            <a class="home-stat-box" href="calculator.html">
+              <strong>4 套</strong>
+              <span>纯本地交互实务沙盘</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
 
-        <div class="home-trust-strip" aria-label="深圳大运核心实力">
-          <span class="trust-badge"><strong>2004 年</strong>成立 · 深圳大运平台</span>
-          <span class="trust-badge"><strong>6,000 吨+/月</strong>全流程自营货量</span>
-          <span class="trust-badge"><strong>3,000 m²+</strong>自有前置仓库</span>
-          <span class="trust-badge"><strong>WCA / 天虎</strong>全球代理网络</span>
+    <!-- 2. 精选实务笔记专栏 -->
+    <section class="home-section" aria-labelledby="home-notes-heading">
+      <div class="home-section-head">
+        <div>
+          <h2 id="home-notes-heading">精选实务笔记</h2>
+          <p>围绕航线与运力结构、口岸交仓标准与跨航季市场规律持续归档。</p>
         </div>
-
-        <div class="home-cta-bar">
-          <form id="home-route-form" class="home-search-form" action="routes.html" role="search">
-            <input id="home-route-q" type="search" maxlength="36" placeholder="输入三字码、城市简称或航司（如 FRA / 深圳-法兰 / LH / 020）" aria-label="输入目的港三字码、城市或航司查询航线">
-            <button type="submit" class="secondary-btn">查航线运力 →</button>
-          </form>
-          <a class="primary-btn" href="inquiry.html?from=home">立即实单询价 →</a>
+        <div class="home-topic-links" aria-label="笔记分类直达">
+          <a class="topic-pill" href="notes.html#cat=%E8%88%AA%E7%BA%BF%E4%B8%8E%E8%BF%90%E5%8A%9B">航线与运力</a>
+          <a class="topic-pill" href="notes.html#cat=%E5%8F%A3%E5%B2%B8%E5%AE%9E%E6%93%8D">口岸实操</a>
+          <a class="topic-pill" href="notes.html#cat=%E5%B8%82%E5%9C%BA%E8%A7%82%E5%AF%9F">市场观察</a>
+          <a class="inline-link" href="notes.html">全部笔记 →</a>
         </div>
-        <a id="home-bulletin-ticker" class="home-bulletin-ticker" href="notices.html" hidden></a>
       </div>
 
-      <div class="home-arc" aria-hidden="true">
-        <svg viewBox="0 0 680 186" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Coordinate datum axis & ticks -->
-          <line x1="28" y1="148" x2="652" y2="148" stroke="#CFD9E3" stroke-width="1.5"/>
-          <line x1="168" y1="140" x2="168" y2="156" stroke="#9FB0C2" stroke-width="1.5"/>
-          <line x1="340" y1="140" x2="340" y2="156" stroke="#9FB0C2" stroke-width="1.5"/>
-          <line x1="512" y1="140" x2="512" y2="156" stroke="#9FB0C2" stroke-width="1.5"/>
+      <div id="home-notes-showcase" class="home-notes-showcase">
+        <article class="featured-note-card">
+          <div class="featured-note-meta">
+            <span class="note-cat-badge">航线与运力</span>
+            <time datetime="2026-11-30">2026-11-30</time>
+            <span class="note-interactive-tag">附交互图解看板</span>
+          </div>
+          <h3><a href="notes.html#note=2026-11-china-outbound-seasonal-winds">中国出港全球航线：四季高空风向如何影响航时与 payload</a></h3>
+          <p class="featured-note-summary">往东顺风、往西顶风、往南影响小；冬季差异最大，欧线最容易因顶风多带油而挤占 payload。系统拆解万米西风急流成因、欧美与东南亚三向航时差异及四季订舱控载盯防点。</p>
+          <div class="featured-note-tags">
+            <span>西风急流</span>
+            <span>顶风减载</span>
+            <span>MTOW / payload</span>
+            <span>Freighter</span>
+            <span>widebody belly</span>
+          </div>
+          <div class="featured-note-actions">
+            <a class="secondary-btn is-sm" href="notes.html#note=2026-11-china-outbound-seasonal-winds">阅读全文笔记 →</a>
+            <a class="primary-btn is-sm" href="winds.html">打开动态风场与载量模拟器 →</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-          <!-- Planned flight corridor guide line -->
-          <path d="M64 148C198 38 438 18 612 78" stroke="#C5D3E2" stroke-width="1.5" stroke-dasharray="4 5" stroke-linecap="round"/>
-
-          <!-- Dynamic active trajectory curve -->
-          <path id="home-flight-path" d="M64 148C198 38 438 18 612 78" stroke="#0052CC" stroke-width="2.5" stroke-linecap="round"/>
-
-          <!-- Origin hub node with subtle departure pulse -->
-          <circle class="arc-origin-pulse" cx="64" cy="148" r="5" fill="none" stroke="#0052CC" stroke-width="1.5"/>
-          <circle cx="64" cy="148" r="5" fill="#0F1C2E"/>
-
-          <!-- Swept-wing widebody aircraft silhouette (oriented along trajectory tangent) -->
-          <g id="home-flight-plane" transform="translate(612, 78) rotate(19)">
-            <path d="M14.5 0C12.5 -1.45 9.5 -2.05 5.5 -2.05L2.2 -2.05L-4.2 -13.4L-6.8 -13.4L-3.2 -2.05L-9.2 -1.95L-12.6 -6.1L-14.2 -6.1L-12.2 -1.35L-13.8 0L-12.2 1.35L-14.2 6.1L-12.6 6.1L-9.2 1.95L-3.2 2.05L-6.8 13.4L-4.2 13.4L2.2 2.05L5.5 2.05C9.5 2.05 12.5 1.45 14.5 0Z" fill="#0052CC"/>
-          </g>
-        </svg>
+    <!-- 3. 四大交互学习与实务工具箱 -->
+    <section class="home-section" aria-labelledby="home-tools-heading">
+      <div class="home-section-head">
+        <div>
+          <h2 id="home-tools-heading">四大交互学习工具箱</h2>
+          <p>浏览器本地即时运算，覆盖航线排舱比选、计费靠级测算、集装板过门审单与气象载损原理。</p>
+        </div>
+        <a class="inline-link" href="calculator.html">进入学习工具总台 →</a>
       </div>
 
-      <nav class="home-quick-grid" aria-label="常用业务入口">
-        <a class="home-quick-card" href="routes.html">
-          <strong>全球航线库 →</strong>
-          <span>23 家航司时刻与 main-deck / belly 查询</span>
+      <div class="home-tools-bento">
+        <a class="bento-tool-card" href="routes.html">
+          <div class="bento-tool-top">
+            <span class="bento-tool-num">TOOL 01 · 航线网络检索</span>
+            <span class="bento-tool-spec">23 航司 × 448 站</span>
+          </div>
+          <h3>全球航司运力与航点检索引擎</h3>
+          <p>融合 23 家主力航司集团时刻表与实飞轨迹，同屏比选中国直飞通道与第六航权枢纽中转方案，支持出港货带锁定、<code>B747F</code> 鼻门 / <code>main-deck</code> 反向筛线与排舱对比复制。</p>
+          <div class="bento-tool-foot">
+            <span>支持三字码 / 主单号 / O-D 反查</span>
+            <span class="bento-tool-cta">打开全球航线库 →</span>
+          </div>
         </a>
-        <a class="home-quick-card" href="notices.html">
-          <strong>市场公告 →</strong>
-          <span id="home-notices-sub">深圳大运近期收货与口岸通告</span>
+
+        <a class="bento-tool-card" href="calculator.html">
+          <div class="bento-tool-top">
+            <span class="bento-tool-num">TOOL 02 · 计费与比价演练</span>
+            <span class="bento-tool-spec">1:167 / ÷6000</span>
+          </div>
+          <h3>空运分泡、阶梯靠级与双渠道比价计算器</h3>
+          <p>支持微信与 Excel 多规箱单秒贴解析、市场 <code>1:167</code> 与 IATA 主单 <code>÷6000</code>（<code>0.5kg</code> 进位）切换、分 8 成至全泡总运费推演、<code>+45～+1000kg</code> 自动靠级及重货配泡诊断。</p>
+          <div class="bento-tool-foot">
+            <span>输入即算 · 支持一键带参核舱门</span>
+            <span class="bento-tool-cta">打开分泡计算器 →</span>
+          </div>
         </a>
-        <a class="home-quick-card" href="inquiry.html?from=home">
-          <strong>在线实单询价 →</strong>
-          <span>多规箱单汇总、1:167 测算与直投核舱</span>
+
+        <a class="bento-tool-card" href="uld.html">
+          <div class="bento-tool-top">
+            <span class="bento-tool-num">TOOL 03 · 集装器与过门审单</span>
+            <span class="bento-tool-spec">8 板型 × 15 机型</span>
+          </div>
+          <h3>空运 ULD 板型 3D 与客/货机舱门限重看板</h3>
+          <p>内置 <code>PMC / PAG / PLA / PGA</code> 等 8 种集装板 360° 模型与实拍图鉴、15 款客货机 <code>1:1</code> 舱门净空模拟、三级地板承重扩压垫木（Shoring）核算及 20 题随堂速测。</p>
+          <div class="bento-tool-foot">
+            <span>含不可叠放整票占板位数核算</span>
+            <span class="bento-tool-cta">进入 ULD 3D 看板 →</span>
+          </div>
         </a>
-        <a class="home-quick-card" href="calculator.html">
-          <strong>学习与实务工具 →</strong>
-          <span>分泡靠级计算器、ULD 舱门与风向载损</span>
+
+        <a class="bento-tool-card" href="winds.html">
+          <div class="bento-tool-top">
+            <span class="bento-tool-num">TOOL 04 · 航空气象与签派原理</span>
+            <span class="bento-tool-spec">四季风场 × 载损模拟</span>
+          </div>
+          <h3>中国出港四季高空风向与 MTOW 载量看板</h3>
+          <p>基于真实全球矢量底图动态演示五大洲际货运走廊西风急流季节规律，直观量化欧线冬季顶风增油挤占商业可用 <code>payload</code> 与北美顺风返程晚点的底层逻辑。</p>
+          <div class="bento-tool-foot">
+            <span>配套《四季高空风向》专题笔记</span>
+            <span class="bento-tool-cta">进入高空风场看板 →</span>
+          </div>
         </a>
-      </nav>
+      </div>
+    </section>
+
+    <!-- 4. 23 家主力航司货运网络图鉴速查 -->
+    <section class="home-section" aria-labelledby="home-carriers-heading">
+      <div class="home-section-head">
+        <div>
+          <h2 id="home-carriers-heading">23 家主力航司货运网络图鉴</h2>
+          <p>按航司集团独立整理的机队结构、主单代码、中国出港口岸与全球干线排班深度画报。</p>
+        </div>
+        <a class="inline-link" href="routes.html#galleryHeading">在航线库总台横向比对 →</a>
+      </div>
+
+      <div class="home-carrier-directory">
+        <div class="carrier-cluster-row">
+          <span class="carrier-cluster-title">中资宽体与货运枢纽</span>
+          <div class="carrier-pill-list">
+            <a class="home-carrier-pill" href="carriers/ca.html"><strong>CA</strong><span>999</span></a>
+            <a class="home-carrier-pill" href="carriers/mu-ck.html"><strong>MU/CK</strong><span>781/112</span></a>
+            <a class="home-carrier-pill" href="carriers/cz.html"><strong>CZ</strong><span>784</span></a>
+            <a class="home-carrier-pill" href="carriers/o3.html"><strong>O3</strong><span>921</span></a>
+            <a class="home-carrier-pill" href="carriers/hu-y8.html"><strong>HU/Y8</strong><span>880/871</span></a>
+            <a class="home-carrier-pill" href="carriers/3u.html"><strong>3U</strong><span>876</span></a>
+          </div>
+        </div>
+
+        <div class="carrier-cluster-row">
+          <span class="carrier-cluster-title">港澳台与亚太枢纽</span>
+          <div class="carrier-pill-list">
+            <a class="home-carrier-pill" href="carriers/cx.html"><strong>CX</strong><span>160</span></a>
+            <a class="home-carrier-pill" href="carriers/ci.html"><strong>CI</strong><span>297</span></a>
+            <a class="home-carrier-pill" href="carriers/br.html"><strong>BR</strong><span>695</span></a>
+            <a class="home-carrier-pill" href="carriers/sq.html"><strong>SQ</strong><span>618</span></a>
+            <a class="home-carrier-pill" href="carriers/ke.html"><strong>KE</strong><span>180</span></a>
+            <a class="home-carrier-pill" href="carriers/kj.html"><strong>KJ</strong><span>994</span></a>
+            <a class="home-carrier-pill" href="carriers/nh-kz.html"><strong>NH/KZ</strong><span>205/933</span></a>
+          </div>
+        </div>
+
+        <div class="carrier-cluster-row">
+          <span class="carrier-cluster-title">欧中东非与跨洲全货机</span>
+          <div class="carrier-pill-list">
+            <a class="home-carrier-pill" href="carriers/cv.html"><strong>CV</strong><span>172</span></a>
+            <a class="home-carrier-pill" href="carriers/lh.html"><strong>LH</strong><span>020</span></a>
+            <a class="home-carrier-pill" href="carriers/tk.html"><strong>TK</strong><span>235</span></a>
+            <a class="home-carrier-pill" href="carriers/qr.html"><strong>QR</strong><span>157</span></a>
+            <a class="home-carrier-pill" href="carriers/ek.html"><strong>EK</strong><span>176</span></a>
+            <a class="home-carrier-pill" href="carriers/ey.html"><strong>EY</strong><span>607</span></a>
+            <a class="home-carrier-pill" href="carriers/sv.html"><strong>SV</strong><span>065</span></a>
+            <a class="home-carrier-pill" href="carriers/et.html"><strong>ET</strong><span>071</span></a>
+            <a class="home-carrier-pill" href="carriers/5y.html"><strong>5Y</strong><span>369</span></a>
+            <a class="home-carrier-pill" href="carriers/d0.html"><strong>D0</strong><span>936</span></a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -121,18 +281,19 @@
     <div class="footer-inner">
       <span>© 2026 冯瑞智 · 深圳大运国际航空货运</span>
       <div class="footer-links">
-        <a href="routes.html">航线库</a>
-        <a href="notices.html">市场公告</a>
-        <a href="inquiry.html">在线询价</a>
-        <a href="calculator.html">学习工具</a>
-        <a href="wechat.html">微信与公众号</a>
+        <a href="notes.html">实务笔记</a>
+        <a href="routes.html">全球航线库</a>
+        <a href="calculator.html">分泡计算器</a>
+        <a href="uld.html">ULD 舱门看板</a>
+        <a href="winds.html">高空风场看板</a>
+        <a href="wechat.html">关于与联系</a>
         <a href="https://www.linkedin.com/in/%E7%91%9E%E6%99%BA-%E5%86%AF-088648386/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </div>
     </div>
   </footer>
 
-  <script src="notices-data.js?v=20261215-5" defer></script>
-  <script src="profile-modal.js?v=20261215-5" defer></script>
+  <script src="notes-data.js?v=20261216-1" defer></script>
+  <script src="profile-modal.js?v=20261216-1" defer></script>
   <script>
     (function () {
       var routeForm = document.getElementById("home-route-form");
@@ -145,68 +306,89 @@
         });
       }
 
-      function hydrateHomeBulletin() {
-        var data = window.NOTICES_DATA;
-        if (!data || typeof data !== "object") return;
-        var ticker = document.getElementById("home-bulletin-ticker");
-        var cardSub = document.getElementById("home-notices-sub");
-        if (!ticker && !cardSub) return;
+      function hydrateFeaturedNotes() {
+        var list = Array.isArray(window.NOTES_DATA) ? window.NOTES_DATA : [];
+        var mount = document.getElementById("home-notes-showcase");
+        if (!mount || list.length <= 1) return;
 
-        var d = new Date();
-        var todayIso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-        function isFresh(vu) {
-          var v = String(vu || "").trim();
-          return !/^\d{4}-\d{2}-\d{2}$/.test(v) || v >= todayIso;
-        }
+        mount.textContent = "";
+        list.slice(0, 3).forEach(function (item) {
+          var card = document.createElement("article");
+          card.className = "featured-note-card";
 
-        var items = [];
-        if (data.pinned && data.pinned.title && isFresh(data.pinned.validUntil)) {
-          items.push(String(data.pinned.title).trim());
-        }
-        if (Array.isArray(data.alerts)) {
-          data.alerts.forEach(function (al) {
-            if (al && al.title && isFresh(al.validUntil)) items.push(String(al.title).trim());
-          });
-        }
-        var activeNoticeCount = 0;
-        if (Array.isArray(data.sections)) {
-          data.sections.forEach(function (sec) {
-            if (!sec || !Array.isArray(sec.notices)) return;
-            sec.notices.forEach(function (n) {
-              if (!n || !isFresh(n.validUntil)) return;
-              activeNoticeCount++;
-              var tag = [n.carrier, n.route].filter(Boolean).join(" ").trim();
-              if (tag && items.indexOf(tag) === -1) items.push(tag);
+          var meta = document.createElement("div");
+          meta.className = "featured-note-meta";
+
+          var cat = document.createElement("span");
+          cat.className = "note-cat-badge";
+          cat.textContent = item.category || "实务笔记";
+          meta.appendChild(cat);
+
+          if (item.date) {
+            var timeEl = document.createElement("time");
+            timeEl.setAttribute("datetime", item.date);
+            timeEl.textContent = item.date;
+            meta.appendChild(timeEl);
+          }
+
+          var linkBlock = Array.isArray(item.blocks)
+            ? item.blocks.find(function (b) { return b && b.type === "link" && b.href; })
+            : null;
+          if (linkBlock) {
+            var interTag = document.createElement("span");
+            interTag.className = "note-interactive-tag";
+            interTag.textContent = "附交互图解看板";
+            meta.appendChild(interTag);
+          }
+
+          var h3 = document.createElement("h3");
+          var titleLink = document.createElement("a");
+          var noteHref = "notes.html#note=" + encodeURIComponent(item.id);
+          titleLink.href = noteHref;
+          titleLink.textContent = item.title || "未命名笔记";
+          h3.appendChild(titleLink);
+
+          var summary = document.createElement("p");
+          summary.className = "featured-note-summary";
+          summary.textContent = item.summary || "";
+
+          card.append(meta, h3, summary);
+
+          if (Array.isArray(item.tags) && item.tags.length) {
+            var tagsWrap = document.createElement("div");
+            tagsWrap.className = "featured-note-tags";
+            item.tags.slice(0, 5).forEach(function (tg) {
+              var sp = document.createElement("span");
+              sp.textContent = tg;
+              tagsWrap.appendChild(sp);
             });
-          });
-        }
+            card.appendChild(tagsWrap);
+          }
 
-        if (!items.length) return;
-        var shortDate = data.issueDate ? String(data.issueDate).slice(5) : "";
-        var summaryText = items.slice(0, 4).join(" · ") + (items.length > 4 ? (" 等 " + items.length + " 项") : "");
+          var actions = document.createElement("div");
+          actions.className = "featured-note-actions";
+          var readBtn = document.createElement("a");
+          readBtn.className = "secondary-btn is-sm";
+          readBtn.href = noteHref;
+          readBtn.textContent = "阅读全文笔记 →";
+          actions.appendChild(readBtn);
 
-        if (ticker) {
-          ticker.hidden = false;
-          ticker.textContent = "";
-          var badge = document.createElement("span");
-          badge.className = "home-bulletin-tag";
-          badge.textContent = shortDate ? ("市场公告 · " + shortDate + " 在收") : "市场公告 · 当期在收";
-          var body = document.createElement("span");
-          body.textContent = summaryText;
-          var arrow = document.createElement("span");
-          arrow.className = "home-bulletin-arrow";
-          arrow.textContent = "查看收货板报 →";
-          ticker.append(badge, body, arrow);
-        }
-        if (cardSub) {
-          cardSub.textContent = (shortDate ? (shortDate + " 更新：") : "当期在收：") + items.slice(0, 3).join(" / ") + (activeNoticeCount > 3 ? " 等" : "");
-        }
+          if (linkBlock) {
+            var boardBtn = document.createElement("a");
+            boardBtn.className = "primary-btn is-sm";
+            boardBtn.href = linkBlock.href;
+            boardBtn.textContent = linkBlock.text || "打开配套看板 →";
+            actions.appendChild(boardBtn);
+          }
+          card.appendChild(actions);
+          mount.appendChild(card);
+        });
       }
 
       if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", hydrateHomeBulletin);
+        document.addEventListener("DOMContentLoaded", hydrateFeaturedNotes);
       } else {
-        hydrateHomeBulletin();
+        hydrateFeaturedNotes();
       }
 
       var path = document.getElementById("home-flight-path");

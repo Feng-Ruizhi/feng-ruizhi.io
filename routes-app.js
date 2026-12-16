@@ -169,7 +169,6 @@
   };
 
   const renderedPlanCatalog = {};
-  const hubPickerCatalog = {};
 
   let camera = REGION_VIEWS.GLOBAL.slice();
   let camAnimId = 0;
@@ -1453,27 +1452,6 @@
     return tags.length ? (' [' + tags.join('·') + ']') : '';
   }
 
-  function buildRouteInquiryHref(origin, dest, carrierLabel, routeNote, fitOverride) {
-    const p = new URLSearchParams();
-    if (origin) p.set('origin', origin);
-    if (dest) p.set('dest', dest);
-    if (carrierLabel) p.set('carrier', carrierLabel);
-    const effFit = fitOverride || state.cargoFit;
-    if (effFit && effFit !== 'ALL') {
-      p.set('fit', effFit);
-    }
-    let finalNote = routeNote || '';
-    if (effFit && effFit !== 'ALL' && CARGO_FIT_LABELS[effFit]) {
-      const fitTag = '［舱门筛线：' + CARGO_FIT_LABELS[effFit] + '］';
-      if (finalNote.indexOf('舱门筛线：') === -1) {
-        finalNote = finalNote ? (finalNote + ' ' + fitTag) : fitTag;
-      }
-    }
-    if (finalNote) p.set('note', finalNote);
-    p.set('from', 'routes');
-    return 'inquiry.html?' + p.toString();
-  }
-
   function countActiveAdvFilters() {
     let cnt = 0;
     if (state.belt && state.belt !== 'ALL_CN') cnt++;
@@ -1899,12 +1877,6 @@
         wechatLine: grp.origin + '→' + grp.dest + '｜' + carrierLabel + '｜' + (vias.length ? ('直达经停 ' + vias.join('/')) : '直飞') + '｜' + leadSvcTxt + '｜' + leadFreqTxt + '｜' + formatDaysCompact(leadTrack.days) + leadCcoTxt
       };
 
-      const askHref = buildRouteInquiryHref(
-        grp.origin,
-        grp.dest,
-        carrierLabel,
-        '意向直飞航线：' + grp.origin + '→' + grp.dest + ' ' + (grp.hasF ? (leadMixNose ? 'Freighter 主舱（含747F混飞·须核尾号）' : 'Freighter 主舱') : 'belly 腹舱') + '（' + formatDaysCompact(leadTrack.days) + '）'
-      );
       const directUldHref = buildRouteUldHref(mapRouteAcToUldId(leadTrack.service, leadTrack.nose, leadTrack.gauge, leadTrack.ac));
 
       return '<tr' + (isPicked ? ' class="is-plan-picked"' : '') + '>' +
@@ -1921,7 +1893,7 @@
           '</div>' +
           '<div class="mob-sticky-cta">' +
             '<span class="mob-od-tag" title="' + esc(grp.origin + '→' + grp.dest) + '">' + esc(grp.origin + '→' + grp.dest) + '</span>' +
-            '<a class="mob-ask-btn" href="' + esc(askHref) + '">询价 →</a>' +
+            '<a class="mob-tool-btn" href="' + esc(cMeta.page) + '">专馆 ↗</a>' +
           '</div>' +
         '</td>' +
         '<td>' +
@@ -1939,7 +1911,6 @@
         '<td>' +
           (notes.length ? '<div class="note-text' + (anyAlert ? ' is-alert' : '') + '">' + esc(notes.slice(0, 2).join('；')) + '</div>' : '') +
           '<div class="action-links">' +
-            '<a class="is-ask-link" href="' + esc(askHref) + '">询价 →</a>' +
             '<a href="' + esc(cMeta.page) + '">航司专馆 ↗</a>' +
             '<a href="' + esc(directUldHref) + '">核舱门</a>' +
             '<a href="winds.html">风向载损</a>' +
@@ -1965,59 +1936,6 @@
     } else {
       moreWrap.hidden = true;
     }
-  }
-
-  function openHubOriginPicker(pickerId) {
-    const info = hubPickerCatalog[pickerId];
-    const layer = $('#hubOriginPickerLayer');
-    const titleEl = $('#hubOriginPickerTitle');
-    const bodyEl = $('#hubOriginPickerBody');
-    if (!info || !layer || !bodyEl) return;
-    if (titleEl) {
-      titleEl.textContent = '选择起运口岸 · ' + info.carrierLabel + ' 经 ' + info.hub + ' → ' + info.dest;
-    }
-
-    function renderPickerLinks(list, isMdGroup) {
-      return '<div class="picker-port-grid">' + list.map(function (f) {
-        const parts = [];
-        if (f.fFreq > 0) parts.push('F ' + f.fFreq + '/W');
-        if (f.pFreq > 0) parts.push('belly ' + f.pFreq + '/W');
-        const href = buildRouteInquiryHref(
-          f.port,
-          info.dest,
-          info.carrierLabel,
-          '经 ' + info.hub + ' 中转至 ' + info.dest + '（' + f.port + ' 出港：' + (f.e2eLabel || info.bestLabel) + '）'
-        );
-        return '<a class="picker-port-link' + (isMdGroup ? ' is-md' : '') + '" href="' + esc(href) + '">' +
-          '<div>' +
-            '<strong>' + esc(f.port) + '</strong> <span style="font-size:12px;color:var(--ink-sec);">' + esc(parts.join(' + ')) + '</span>' +
-            '<span class="picker-port-meta">' + esc(f.shortCap || f.e2eLabel || '') + '</span>' +
-          '</div>' +
-          '<span class="picker-port-cta">询价 →</span>' +
-        '</a>';
-      }).join('') + '</div>';
-    }
-
-    const mdList = info.feeds.filter(function (f) { return f.e2eLevel === 'MAIN_DECK'; });
-    const subList = info.feeds.filter(function (f) { return f.e2eLevel !== 'MAIN_DECK'; });
-    let html = '';
-    if (mdList.length > 0) {
-      html += '<div><div class="picker-tier-title is-md">支持全段 main-deck 起运口岸（' + mdList.length + ' 站）</div>' + renderPickerLinks(mdList, true) + '</div>';
-    }
-    if (subList.length > 0) {
-      const subHeading = mdList.length > 0
-        ? ('头程限高 / 腹舱喂给口岸（' + subList.length + ' 站 · 受头程舱门约束）')
-        : ('可用起运口岸（' + subList.length + ' 站）');
-      html += '<div><div class="picker-tier-title' + (mdList.length > 0 ? ' is-sub' : '') + '">' + esc(subHeading) + '</div>' + renderPickerLinks(subList, false) + '</div>';
-    }
-    const undecidedNote = (mdList.length > 0 && subList.length > 0)
-      ? ('经 ' + info.hub + ' 中转至 ' + info.dest + '（起运口岸待定：' + mdList.map(function (x) { return x.port; }).slice(0, 4).join('/') + ' 享全段 main-deck；' + subList.map(function (x) { return x.port; }).slice(0, 4).join('/') + ' 受头程腹舱限高约束）')
-      : ('经 ' + info.hub + ' 中转至 ' + info.dest + '（起运口岸待定 · ' + info.bestLabel + '）');
-    const undecidedHref = buildRouteInquiryHref('', info.dest, info.carrierLabel, undecidedNote);
-    html += '<a class="picker-undecided-link" href="' + esc(undecidedHref) + '">暂不指定起运口岸（进入询价页再选） →</a>';
-
-    bodyEl.innerHTML = html;
-    layer.hidden = false;
   }
 
   function renderHubTable(res) {
@@ -2303,25 +2221,6 @@
         wechatLine: origSummary + '→' + hg.dest + '｜' + carrierLabel + '｜经 ' + hg.hub + '｜' + (leadTr.spokeAc || []).join('/') + '（' + effAskLabel + '）｜二程' + leadFreqTxt + '｜' + formatDaysCompact(leadTr.days)
       };
 
-      const askHref = buildRouteInquiryHref(
-        hubInquiryOrigin,
-        hg.dest,
-        carrierLabel,
-        '经 ' + hg.hub + ' 中转至 ' + hg.dest + (hubInquiryOrigin ? ('（' + hubInquiryOrigin + ' 出港：' + effAskLabel + '）') : ('（' + effAskLabel + '）'))
-      );
-
-      const useOriginPicker = !hubInquiryOrigin && hg.feeds.length > 1;
-      const pickerId = 'PICK|' + rowFeedKey;
-      if (useOriginPicker) {
-        hubPickerCatalog[pickerId] = {
-          hub: hg.hub,
-          dest: hg.dest,
-          carrierLabel: carrierLabel,
-          bestLabel: best.e2eLabel,
-          feeds: hg.feeds
-        };
-      }
-
       const hubBottleneckUldId = (best.e2eLevel === 'WB_TO_F')
         ? 'B777_PAX'
         : ((best.e2eLevel === 'NB') ? 'A320_PAX' : mapRouteAcToUldId(best.spokeService, best.spokeNose, best.spokeGauge, best.spokeAc));
@@ -2332,12 +2231,6 @@
       if (isPicked) trClasses.push('is-plan-picked');
 
       const mobOdLabel = hubInquiryOrigin ? (hubInquiryOrigin + '→' + hg.dest) : ('经' + hg.hub + '→' + hg.dest);
-      const mobAskControl = useOriginPicker
-        ? ('<button type="button" class="mob-ask-btn is-picker" data-hub-ask-pick="' + esc(pickerId) + '">选港询价 ▾</button>')
-        : ('<a class="mob-ask-btn" href="' + esc(askHref) + '">询价 →</a>');
-      const desktopAskControl = useOriginPicker
-        ? ('<button type="button" class="ask-pick-btn" data-hub-ask-pick="' + esc(pickerId) + '">询价(选口岸) →</button>')
-        : ('<a class="is-ask-link" href="' + esc(askHref) + '">询价 →</a>');
 
       return '<tr' + (trClasses.length ? (' class="' + trClasses.join(' ') + '"') : '') + '>' +
         '<td>' +
@@ -2353,7 +2246,7 @@
           '</div>' +
           '<div class="mob-sticky-cta">' +
             '<span class="mob-od-tag" title="' + esc(mobOdLabel) + '">' + esc(mobOdLabel) + '</span>' +
-            mobAskControl +
+            '<a class="mob-tool-btn" href="' + esc(cMeta.page) + '">专馆 ↗</a>' +
           '</div>' +
         '</td>' +
         '<td><div class="feed-pool">' + feedPoolInnerHtml + '</div></td>' +
@@ -2370,9 +2263,9 @@
         '<td>' +
           (notes.length ? '<div class="note-text">' + esc(notes[0]) + '</div>' : '') +
           '<div class="action-links">' +
-            desktopAskControl +
             '<a href="' + esc(cMeta.page) + '">航司专馆 ↗</a>' +
             '<a href="' + esc(hubUldHref) + '">核舱门</a>' +
+            '<a href="winds.html">风向载损</a>' +
           '</div>' +
         '</td>' +
       '</tr>';
@@ -3104,21 +2997,6 @@
       return '<span class="cmp-pill"><span>' + esc(it.shortLabel) + '</span>' +
         '<button type="button" data-remove-plan="' + esc(it.key) + '" aria-label="移除 ' + esc(it.shortLabel) + '">×</button></span>';
     }).join('');
-
-    const askLink = $('#btnCompareInquiry');
-    if (askLink) {
-      const allHaveOrig = items.every(function (x) { return !!x.origin; });
-      const uniqueOrigs = Array.from(new Set(items.map(function (x) { return x.origin; }).filter(Boolean)));
-      const dests = Array.from(new Set(items.map(function (x) { return x.dest; }).filter(Boolean)));
-      const carriers = Array.from(new Set(items.map(function (x) { return x.carrierLabel; }).filter(Boolean)));
-      const summaryLines = items.map(function (it, idx) { return (idx + 1) + '. ' + it.wechatLine; }).join('；');
-      askLink.setAttribute('href', buildRouteInquiryHref(
-        (allHaveOrig && uniqueOrigs.length === 1) ? uniqueOrigs[0] : '',
-        dests[0] || '',
-        carriers.join(' / '),
-        '多航司比选方案（' + items.length + '条）：' + summaryLines
-      ));
-    }
   }
 
   function syncControlsFromState() {
@@ -3533,15 +3411,6 @@
       });
     }
 
-    const pickerLayer = $('#hubOriginPickerLayer');
-    const btnClosePicker = $('#btnCloseHubPicker');
-    if (btnClosePicker && pickerLayer) {
-      btnClosePicker.addEventListener('click', function () { pickerLayer.hidden = true; });
-      pickerLayer.addEventListener('click', function (e) {
-        if (e.target === pickerLayer) pickerLayer.hidden = true;
-      });
-    }
-
     const copyLayer = $('#manualCopyLayer');
     const btnCloseCopy = $('#btnCloseManualCopy');
     if (btnCloseCopy && copyLayer) {
@@ -3553,7 +3422,6 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
-        if (pickerLayer && !pickerLayer.hidden) pickerLayer.hidden = true;
         if (copyLayer && !copyLayer.hidden) copyLayer.hidden = true;
       }
     });
@@ -3584,12 +3452,6 @@
           else state.expandedFeedRows.add(fKey);
           if (currentMapRes) renderHubTable(currentMapRes);
         }
-        return;
-      }
-      const askPickBtn = e.target.closest('[data-hub-ask-pick]');
-      if (askPickBtn) {
-        const pId = askPickBtn.getAttribute('data-hub-ask-pick');
-        if (pId) openHubOriginPicker(pId);
         return;
       }
       const lockBtn = e.target.closest('[data-lock-origin]');

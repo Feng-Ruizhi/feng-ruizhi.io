@@ -349,8 +349,7 @@
               '<button type="button" class="pm-mode-btn is-active" data-pm-mode="slide">翻页浏览</button>' +
               '<button type="button" class="pm-mode-btn" data-pm-mode="scroll">长卷通览</button>' +
             "</div>" +
-            '<a class="pm-cta-btn" href="inquiry.html?from=profile">立即实单询价 →</a>' +
-            '<a class="pm-link-btn" href="wechat.html">微信直联</a>' +
+            '<a class="pm-link-btn" href="wechat.html">微信交流</a>' +
             '<button type="button" class="pm-link-btn" id="pm-toggle-contact-btn" aria-expanded="false">联系信息</button>' +
             '<a class="pm-link-btn pm-pdf-open-link" href="' + PDF_URL + '" target="_blank" rel="noopener">新窗口打开 PDF ↗</a>' +
             '<a class="pm-link-btn" href="' + PDF_URL + '" download="深圳市大运国际货运-企业画册.pdf">下载 PDF ↓</a>' +
@@ -376,7 +375,7 @@
 
         '<section class="pm-contact-drawer" id="pm-contact-drawer" aria-label="企业画册第28页核实联系信息与地址" hidden>' +
           '<div class="pm-contact-top">' +
-            "<div><strong>仓位询价：</strong>" +
+            "<div><strong>业务联系：</strong>" +
               '<a href="tel:0755-29910682">0755-29910682</a>、<a href="tel:' + ["+86", "136", "8245", "9811"].join("") + '">' + ["+86 ", "136", "8245", "9811"].join("") + '</a>' +
               ' ｜ <a href="mailto:bill.feng@lucky-way.com">bill.feng@lucky-way.com</a> ' +
               '<button type="button" class="pm-copy-chip" data-pm-copy="bill.feng@lucky-way.com" data-pm-copy-done="已复制邮箱">复制邮箱</button>' +
@@ -391,8 +390,7 @@
         '<footer class="pm-footer" id="pm-footer">' +
           '<div class="pm-footer-left">' +
             '<span class="pm-kbd-hint">支持 ← / → 翻页，双击画面切换 2× 放大</span>' +
-            '<a class="inline-link" href="inquiry.html?from=profile">立即实单询价 →</a>' +
-            '<a class="inline-link" href="wechat.html">微信直联 →</a>' +
+            '<a class="inline-link" href="wechat.html">关于与联系 →</a>' +
           "</div>" +
           '<div class="pm-pager-controls">' +
             '<button type="button" class="pm-step-btn" id="pm-zoom-btn" aria-pressed="false">放大 2×</button>' +

@@ -150,17 +150,27 @@
   function syncRoute() {
     const rawHash = (window.location.hash || '').replace(/^#/, '');
     let noteId = '';
+    let catParam = '';
     if (rawHash) {
       try {
-        noteId = (new URLSearchParams(rawHash).get('note') || '').trim();
+        const hp = new URLSearchParams(rawHash);
+        noteId = (hp.get('note') || '').trim();
+        catParam = (hp.get('cat') || '').trim();
       } catch {
         const match = rawHash.match(/(?:^|&)note=([^&]+)/);
         noteId = match ? decodeURIComponent(match[1]).trim() : '';
+        const cMatch = rawHash.match(/(?:^|&)cat=([^&]+)/);
+        catParam = cMatch ? decodeURIComponent(cMatch[1]).trim() : '';
       }
     }
     if (noteId) {
       renderReader(noteId);
     } else {
+      if (catParam) {
+        document.querySelectorAll('input[name="note-category"]').forEach(r => {
+          if (r.value === catParam) r.checked = true;
+        });
+      }
       if (readerView) readerView.hidden = true;
       archiveView.hidden = false;
       document.title = defaultTitle;
