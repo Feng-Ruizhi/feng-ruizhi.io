@@ -299,7 +299,8 @@
     'AFKLMP': { carrier: 'AFKLMP' }, 'AF/KL/MP': { carrier: 'AFKLMP' }, 'AFKL': { carrier: 'AFKLMP' }, 'AF-KL': { carrier: 'AFKLMP' }, '法荷航': { carrier: 'AFKLMP' }, '法荷航货运': { carrier: 'AFKLMP' },
     'AF': { carrier: 'AFKLMP', awb: '057' }, 'AFR': { carrier: 'AFKLMP', awb: '057' }, '法航': { carrier: 'AFKLMP', awb: '057' }, '法国航空': { carrier: 'AFKLMP', awb: '057' }, '法国航空货运': { carrier: 'AFKLMP', awb: '057' }, 'AIR FRANCE': { carrier: 'AFKLMP', awb: '057' },
     'KL': { carrier: 'AFKLMP', awb: '074' }, 'KLM': { carrier: 'AFKLMP', awb: '074' }, '荷航': { carrier: 'AFKLMP', awb: '074' }, '荷兰皇家航空': { carrier: 'AFKLMP', awb: '074' }, '荷兰航空': { carrier: 'AFKLMP', awb: '074' },
-    'MP': { carrier: 'AFKLMP', awb: '074' }, 'MPH': { carrier: 'AFKLMP', awb: '074' }, '马丁航空': { carrier: 'AFKLMP', awb: '074' }, '马丁货运': { carrier: 'AFKLMP', awb: '074' }, 'MARTINAIR': { carrier: 'AFKLMP', awb: '074' }
+    'MP': { carrier: 'AFKLMP', awb: '074' }, 'MPH': { carrier: 'AFKLMP', awb: '074' }, '马丁航空': { carrier: 'AFKLMP', awb: '074' }, '马丁货运': { carrier: 'AFKLMP', awb: '074' }, 'MARTINAIR': { carrier: 'AFKLMP', awb: '074' },
+    '5X': { carrier: '5X' }, 'UPS': { carrier: '5X' }, '联合包裹': { carrier: '5X' }, '联合包裹航空': { carrier: '5X' }, '美国联合包裹': { carrier: '5X' }, 'UPS航空': { carrier: '5X' }, 'UPS AIRLINES': { carrier: '5X' }
   };
 
   function parseCarrierAndRemainderQuery(rawQ) {
@@ -2243,6 +2244,33 @@
             transferWarn = '<div class="transfer-tag">AMS (074·SPL) 超级枢纽同场宽体直转（KL 双通道宽体下舱限高 ~160cm；转 CDG 独有站须走 398km 保税 RFS 重卡预留 24–36h）</div>';
           }
         }
+      } else if (hg.carrier === '5X') {
+        const upsHasNbF = hg.tracks.some(function (t) { return t.spokeGauge === 'F_NARROW'; });
+        const upsHasWideF = hg.tracks.some(function (t) { return t.spokeGauge === 'F_WIDE' && (t.spokeAct || 0) > 0; });
+        const upsPureRfs = hg.tracks.every(function (t) { return (t.spokeAct || 0) === 0; });
+        if (hg.hub === 'CGN') {
+          if (upsPureRfs) {
+            transferWarn = '<div class="transfer-tag is-truck">CGN (406) 欧洲主枢纽转官方 * 保税 RFS 卡车（整板须锁滚轮卡车防拆板，英/瑞备齐 T1 单证，圣诞及周日留足 +24–48h 重卡禁行缓冲）</div>';
+          } else if (upsHasNbF && !upsHasWideF) {
+            transferWarn = '<div class="transfer-tag is-truck">CGN (406) 转 B757-200PF (限高 ≤208cm) 或 P8/FRF ATR72 涡桨支线（严禁收超高宽体 PMC 大板，406 普货散舱需逐票锁位）</div>';
+          } else {
+            transferWarn = '<div class="transfer-tag">CGN (406) 欧洲超级枢纽宽体主舱中转（含 5X 自营 B763/B748 与 Maersk DJ/MUK B767F 合作夜航；旺季自营快件优先，普货必锁 Priority/Reserved）</div>';
+          }
+        } else if (hg.hub === 'SDF') {
+          if (upsPureRfs) {
+            transferWarn = '<div class="transfer-tag is-truck">SDF (406) Worldport 经 YMX/YYC 转加拿大官方 * 保税 RFS 卡车（须核 406 跨境保税联运条款）</div>';
+          } else if (upsHasNbF && !upsHasWideF) {
+            transferWarn = '<div class="transfer-tag is-truck">SDF (406) Worldport 转纯窄体 B757-200PF 主舱（侧门限高 ≤208cm、仅装 88×125 PAG，禁收超高 PMC 大板）</div>';
+          } else {
+            transferWarn = '<div class="transfer-tag">SDF (406) Worldport 超级母港同场主舱中转（辐射全美及 MIA 拉美 B763 货机网；宽窄混飞站超高大板必锁 B763/A306 宽体班次）</div>';
+          }
+        } else if (hg.hub === 'CRK') {
+          transferWarn = upsPureRfs
+            ? '<div class="transfer-tag is-truck">CRK → SYD 空运主舱转澳洲州府官方 * 保税 RFS 卡车（须核 406 一单到底联运条款）</div>'
+            : '<div class="transfer-tag">CRK (406) 亚太分拨枢纽同场宽体主舱中转（无缝衔接 5X151 直飞 SYD 6/W 及东南亚 B767-300F 货机网）</div>';
+        } else if (hg.hub === 'ICN') {
+          transferWarn = '<div class="transfer-tag">ICN (406) 东北亚枢纽主舱分流（承接 CGO 5X173 抵港衔接 5X99 原生鼻门 B747F 经 ANC 赴 SDF 母港）</div>';
+        }
       }
 
       const daysBlocks = hg.tracks.map(function (tr) {
@@ -2692,7 +2720,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'ADD', 'SIN', 'ICN', 'NRT', 'HND', 'TPE', 'KTI', 'LEJ', 'EMA', 'FRA', 'MUC', 'VIE', 'ALA', 'KGF', 'GYD', 'CDG', 'AMS', 'LGG', 'ZAZ', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'DFW', 'LAX', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'SCL', 'EZE', 'SYD', 'WSI'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'ADD', 'SIN', 'CRK', 'ICN', 'NRT', 'HND', 'TPE', 'KTI', 'CGN', 'LEJ', 'EMA', 'FRA', 'MUC', 'VIE', 'ALA', 'KGF', 'GYD', 'CDG', 'AMS', 'LGG', 'ZAZ', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'RFD', 'DFW', 'LAX', 'ONT', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'SCL', 'EZE', 'SYD', 'WSI'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;

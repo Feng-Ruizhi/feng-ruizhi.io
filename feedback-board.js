@@ -8,6 +8,14 @@
   /* 近期已核实入库的真实数据校准记录（严禁编造虚构航班或虚构署名） */
   var CALIBRATION_LOG = [
     {
+      date: "2026-12-17",
+      scope: "5X (406)",
+      tag: "新专馆并网与实飞校准",
+      tone: "blue",
+      title: "UPS 联合包裹航空 (5X·406) 286 架机队实飞专馆并网：BCF 无鼻门、印欧走向与跨日延误校准",
+      detail: "新增 5X(406) 全球 Freighter 时刻专馆；校准 N578UP/N579UP 两架 B747-45E(BCF) 无鼻门混飞大中华、MD-11F 永久退役、当周西向经 BLR/DEL 进 CGN (DWC 0/W)、欧洲 DJ/MUK 13×B767F 合作层及 31* 保税 RFS 卡车点。"
+    },
+    {
       date: "2026-12-16",
       scope: "AFKLMP (057/074)",
       tag: "新专馆并网与停场校准",
@@ -630,7 +638,7 @@
         '<div class="frz-fb-body">' +
           '<div class="frz-fb-pane" id="frzFbPaneBoard" role="tabpanel">' +
             '<div class="frz-fb-strip">' +
-              '<span class="frz-fb-stat-pill is-good">在库 27 家航司集团持续核验</span>' +
+              '<span class="frz-fb-stat-pill is-good">在库 28 家航司集团持续核验</span>' +
               '<span class="frz-fb-stat-pill">核实即更 · 支持署名或匿名致谢</span>' +
               '<span class="frz-fb-stat-pill">免登录零门槛</span>' +
             '</div>' +
