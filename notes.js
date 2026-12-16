@@ -10,6 +10,29 @@
     return node;
   };
 
+  function extractBlockSearchText(block) {
+    if (!block) return '';
+    const parts = [];
+    if (block.text) parts.push(block.text);
+    if (block.title) parts.push(block.title);
+    if (Array.isArray(block.headers)) parts.push(block.headers.join(' '));
+    if (Array.isArray(block.rows)) {
+      block.rows.forEach(row => {
+        if (Array.isArray(row)) parts.push(row.join(' '));
+      });
+    }
+    if (Array.isArray(block.items)) {
+      block.items.forEach(it => {
+        if (typeof it === 'string') parts.push(it);
+        else if (it && typeof it === 'object') {
+          if (it.lead) parts.push(it.lead);
+          if (it.text) parts.push(it.text);
+        }
+      });
+    }
+    return parts.join(' ');
+  }
+
   function buildEmptyState(isFiltered) {
     const box = el('div', undefined, 'ledger-empty');
     if (isFiltered) {
@@ -79,7 +102,7 @@
     const filtered = notes.filter(item => {
       const matchCategory = !category || item.category === category;
       const bodyText = Array.isArray(item.blocks)
-        ? item.blocks.map(b => (b && b.text) ? b.text : '').join(' ')
+        ? item.blocks.map(extractBlockSearchText).join(' ')
         : '';
       const airportsText = Array.isArray(item.airports) ? item.airports.join(' ') : '';
       const tagsText = Array.isArray(item.tags) ? item.tags.join(' ') : '';
@@ -100,6 +123,86 @@
     const ledger = el('div', undefined, 'notes-ledger');
     filtered.forEach(item => ledger.append(renderNoteRow(item, 'notes.html')));
     listMount.append(ledger);
+  }
+
+  function appendBlock(body, block) {
+    if (!block) return;
+    if (block.type === 'h2' && block.text) {
+      body.append(el('h2', block.text));
+      return;
+    }
+    if (block.type === 'link' && block.text && block.href) {
+      const wrap = el('p', undefined, 'reader-cta-wrap');
+      const cta = el('a', block.text, 'reader-cta');
+      cta.href = block.href;
+      wrap.append(cta);
+      body.append(wrap);
+      return;
+    }
+    if (block.type === 'links' && Array.isArray(block.items) && block.items.length) {
+      const row = el('div', undefined, 'reader-cta-row');
+      block.items.forEach(item => {
+        if (!item || !item.text || !item.href) return;
+        const cls = item.variant === 'secondary' ? 'reader-cta is-secondary' : 'reader-cta';
+        const cta = el('a', item.text, cls);
+        cta.href = item.href;
+        row.append(cta);
+      });
+      if (row.childNodes.length) body.append(row);
+      return;
+    }
+    if (block.type === 'list' && Array.isArray(block.items) && block.items.length) {
+      const list = el(block.ordered ? 'ol' : 'ul', undefined, 'reader-list');
+      block.items.forEach(item => {
+        const li = document.createElement('li');
+        if (typeof item === 'string') {
+          li.textContent = item;
+        } else if (item && typeof item === 'object') {
+          if (item.lead) li.append(el('strong', item.lead));
+          if (item.text) li.append(document.createTextNode(item.text));
+        }
+        list.append(li);
+      });
+      body.append(list);
+      return;
+    }
+    if (block.type === 'table' && Array.isArray(block.headers) && Array.isArray(block.rows)) {
+      const wrap = el('div', undefined, 'reader-table-wrap');
+      const table = el('table', undefined, 'reader-table');
+      const thead = document.createElement('thead');
+      const headTr = document.createElement('tr');
+      block.headers.forEach(h => headTr.append(el('th', h)));
+      thead.append(headTr);
+      table.append(thead);
+
+      const tbody = document.createElement('tbody');
+      block.rows.forEach(r => {
+        if (!Array.isArray(r)) return;
+        const tr = document.createElement('tr');
+        r.forEach(cell => tr.append(el('td', cell)));
+        tbody.append(tr);
+      });
+      table.append(tbody);
+      wrap.append(table);
+      body.append(wrap);
+      return;
+    }
+    if (block.type === 'callout') {
+      const tone = block.tone === 'danger' ? 'is-danger' : (block.tone === 'warn' ? 'is-warn' : 'is-info');
+      const box = el('div', undefined, `reader-callout ${tone}`);
+      if (block.title) box.append(el('p', block.title, 'reader-callout-title'));
+      if (block.text) box.append(el('p', block.text, 'reader-callout-text'));
+      if (Array.isArray(block.items) && block.items.length) {
+        const ul = el('ul', undefined, 'reader-callout-list');
+        block.items.forEach(it => ul.append(el('li', typeof it === 'string' ? it : (it.text || ''))));
+        box.append(ul);
+      }
+      body.append(box);
+      return;
+    }
+    if (block.text) {
+      body.append(el('p', block.text));
+    }
   }
 
   function renderReader(noteId) {
@@ -128,20 +231,7 @@
     const title = el('h1', target.title || '');
     const body = el('div', undefined, 'reader-body');
 
-    (Array.isArray(target.blocks) ? target.blocks : []).forEach(block => {
-      if (!block || !block.text) return;
-      if (block.type === 'h2') {
-        body.append(el('h2', block.text));
-      } else if (block.type === 'link' && block.href) {
-        const wrap = el('p', undefined, 'reader-cta-wrap');
-        const cta = el('a', block.text, 'reader-cta');
-        cta.href = block.href;
-        wrap.append(cta);
-        body.append(wrap);
-      } else {
-        body.append(el('p', block.text));
-      }
-    });
+    (Array.isArray(target.blocks) ? target.blocks : []).forEach(block => appendBlock(body, block));
 
     readerView.append(back, meta, title, body);
     window.scrollTo({ top: 0, behavior: 'auto' });

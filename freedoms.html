@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第五 / 第六航权交互图解：看懂顺路捎货、枢纽中转与技术经停｜笔记｜冯瑞智</title>
+<meta name="description" content="一句话分清第五航权与第六航权：看货走的时候航司的“家”在航线头上还是中间。附动态飞机与货箱装卸演示、真实货运案例切换、第 1–7 航权图谱、外航经停中国订舱判断器与 4 题实务速测。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://fengruizhi.cc/freedoms.html">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="第五 / 第六航权交互图解：顺路捎货 vs 枢纽中转｜冯瑞智">
+<meta property="og:description" content="动态对比第五航权、第六航权与第二航权技术经停，结合真实航空货运案例与订舱判断器，一分钟看懂外航经停能不能装本地货。">
+<meta property="og:image" content="https://fengruizhi.cc/og-cover.png">
+<meta property="og:url" content="https://fengruizhi.cc/freedoms.html">
+<meta property="og:type" content="article">
+<style>
+  :root {
+    --bg: #f2f6fc;
+    --bg-alt: #e7eef9;
+    --card: #ffffff;
+    --card-alt: #f8fafd;
+    --header-bg: #ffffff;
+    --border: #d5e1f0;
+    --border-strong: #b2c5df;
+    --text: #0f172a;
+    --text-sec: #334155;
+    --muted: #64748b;
+    --primary: #0b5cab;
+    --primary-dark: #074380;
+    --primary-soft: #ecf4ff;
+    --primary-border: #b3d4ff;
+    --good: #059669;
+    --good-soft: #ecfdf5;
+    --good-border: #a7f3d0;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --warn-border: #fde68a;
+    --bad: #dc2626;
+    --bad-soft: #fef2f2;
+    --bad-border: #fecaca;
+    --purple: #6d28d9;
+    --purple-soft: #f5f3ff;
+    --purple-border: #ddd6fe;
+    --cargo: #ea580c;
+    --cargo-soft: #fff7ed;
+    --cargo-border: #fed7aa;
+    --own-box: #64748b;
+    --stage-bg: #f4f8fe;
+    --arc-base: #b8cae0;
+    --table-head: #f1f5f9;
+    --table-stripe: #fafcff;
+    --shadow: 0 2px 6px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.04);
+  }
+
+  [data-theme="dark"] {
+    --bg: #0a1120;
+    --bg-alt: #111b30;
+    --card: #142038;
+    --card-alt: #192845;
+    --header-bg: #0e1729;
+    --border: #243554;
+    --border-strong: #38507a;
+    --text: #f1f5f9;
+    --text-sec: #d4deec;
+    --muted: #a6b9cf;
+    --primary: #38bdf8;
+    --primary-dark: #0284c7;
+    --primary-soft: rgba(56, 189, 248, 0.14);
+    --primary-border: rgba(56, 189, 248, 0.36);
+    --good: #34d399;
+    --good-soft: rgba(16, 185, 129, 0.14);
+    --good-border: rgba(52, 211, 153, 0.35);
+    --warn: #fbbf24;
+    --warn-soft: rgba(245, 158, 11, 0.14);
+    --warn-border: rgba(251, 191, 36, 0.35);
+    --bad: #f87171;
+    --bad-soft: rgba(239, 68, 68, 0.15);
+    --bad-border: rgba(248, 113, 113, 0.36);
+    --purple: #a78bfa;
+    --purple-soft: rgba(139, 92, 246, 0.16);
+    --purple-border: rgba(167, 139, 250, 0.35);
+    --cargo: #fb923c;
+    --cargo-soft: rgba(251, 146, 60, 0.15);
+    --cargo-border: rgba(251, 146, 60, 0.38);
+    --own-box: #94a3b8;
+    --stage-bg: #0d182b;
+    --arc-base: #395173;
+    --table-head: #1b2a47;
+    --table-stripe: #121d33;
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.62 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+
+  code, .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.92em;
+  }
+
+  .container { max-width: 1360px; margin: 0 auto; padding: 0 20px; }
+
+  /* ===== 站点外壳（与 winds.html / uld.html 一致） ===== */
+  .site-skip { position: absolute; left: 12px; top: -48px; z-index: 100; padding: 8px 14px; border-radius: 8px; background: var(--primary); color: #fff; text-decoration: none; }
+  .site-skip:focus { top: 12px; }
+  .site-top-header { background-color: var(--bg); border-bottom: 1px solid var(--border); }
+  .site-top-inner, .site-bottom-inner { width: 100%; max-width: 1040px; margin: 0 auto; padding-left: 36px; padding-right: 36px; }
+  .site-top-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .site-brand { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.03em; color: var(--text); text-decoration: none; white-space: nowrap; }
+  .site-nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.875rem; font-weight: 500; color: var(--muted); }
+  .site-nav-links a { position: relative; padding: 8px 0; color: inherit; text-decoration: none; white-space: nowrap; transition: color 0.16s ease; }
+  .site-nav-links a:hover, .site-nav-links a[aria-current="page"] { color: var(--text); }
+  .site-nav-links a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background-color: var(--primary); }
+
+  .tool-breadcrumb-bar {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    gap: 10px 16px; padding: 14px 20px 0; max-width: 1360px; margin: 0 auto;
+    font-size: 13px; color: var(--muted);
+  }
+  .tool-breadcrumb-trail { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tool-breadcrumb-trail a { color: var(--primary); text-decoration: none; font-weight: 600; }
+  .tool-breadcrumb-trail a:hover { text-decoration: underline; }
+  .tool-switch-link {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--border); color: var(--text);
+    font-size: 12.5px; font-weight: 600; text-decoration: none; box-shadow: var(--shadow);
+    transition: border-color 0.16s ease, color 0.16s ease;
+  }
+  .tool-switch-link:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* Sticky Board Header */
+  .top-header {
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0 12px;
+    margin-top: 12px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 60;
+  }
+  .header-row {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap;
+  }
+  .brand-wrap { display: flex; flex-direction: column; gap: 5px; max-width: 840px; }
+  .brand-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .brand-tag {
+    background: var(--primary); color: #ffffff; font-weight: 700; font-size: 11px;
+    padding: 2px 8px; border-radius: 5px; letter-spacing: 0.04em;
+  }
+  [data-theme="dark"] .brand-tag { color: #081120; }
+  .page-title { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.015em; text-wrap: balance; }
+  .sub-note { color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+  .sub-note strong { color: var(--text); }
+
+  .controls-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ctrl-btn {
+    border: 1px solid var(--border-strong); background: var(--card-alt); color: var(--text);
+    font: 600 12.5px/1 inherit; min-height: 36px; padding: 0 13px; border-radius: 8px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.16s ease;
+  }
+  .ctrl-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+
+  .nav-pills {
+    display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap;
+  }
+  .nav-pill {
+    text-decoration: none; font-size: 12px; font-weight: 650; color: var(--text-sec);
+    background: var(--bg-alt); border: 1px solid var(--border); padding: 5px 11px;
+    border-radius: 999px; transition: all 0.15s ease;
+  }
+  .nav-pill:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+
+  main.container { padding: 20px 20px 36px; display: flex; flex-direction: column; gap: 20px; }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+  }
+  .kpi-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 16px; box-shadow: var(--shadow); border-top: 3px solid var(--primary);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .kpi-card.tone-cargo { border-top-color: var(--cargo); }
+  .kpi-card.tone-good { border-top-color: var(--good); }
+  .kpi-card.tone-bad { border-top-color: var(--bad); }
+  .kpi-label { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+  }
+  .badge-primary { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
+  .badge-cargo { background: var(--cargo-soft); color: var(--cargo); border: 1px solid var(--cargo-border); }
+  .badge-good { background: var(--good-soft); color: var(--good); border: 1px solid var(--good-border); }
+  .badge-bad { background: var(--bad-soft); color: var(--bad); border: 1px solid var(--bad-border); }
+  .badge-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-border); }
+  .kpi-val { font-size: 15.5px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
+  .kpi-desc { font-size: 12px; color: var(--text-sec); line-height: 1.5; }
+
+  /* Section Card */
+  .section-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px 22px; box-shadow: var(--shadow); scroll-margin-top: 132px;
+  }
+  .section-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;
+    flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .section-title { margin: 0 0 4px; font-size: 17px; font-weight: 800; letter-spacing: -0.015em; }
+  .section-sub { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+  /* Module 1: Side-by-Side Twin Live Diagrams */
+  .twin-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+  }
+  .freedom-stage-card {
+    background: var(--card-alt); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .stage-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .stage-title { margin: 0; font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .stage-svg-wrap {
+    background: var(--stage-bg); border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .stage-svg-wrap svg { width: 100%; height: auto; display: block; }
+  .live-stage-status {
+    align-self: center; display: inline-flex; align-items: center; gap: 7px;
+    padding: 4px 12px; border-radius: 999px; background: var(--card);
+    border: 1px solid var(--border-strong); font-size: 12px; font-weight: 700;
+    color: var(--text);
+  }
+  .live-stage-dot {
+    width: 7px; height: 7px; border-radius: 999px; background: var(--cargo); flex-shrink: 0;
+  }
+  .case-mid-pill {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    padding: 7px 12px; border-radius: 9px; background: var(--card);
+    border: 1px solid var(--border-strong); font-size: 12.5px; font-weight: 700;
+    color: var(--text); line-height: 1.45;
+  }
+  .stage-caption { margin: 0; font-size: 13px; color: var(--text-sec); line-height: 1.58; }
+  .stage-caption strong { color: var(--cargo); }
+  .stage-legend {
+    display: flex; gap: 14px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted);
+    padding-top: 6px; border-top: 1px dashed var(--border);
+  }
+  .legend-dot {
+    display: inline-block; width: 10px; height: 10px; border-radius: 3px;
+    margin-right: 5px; vertical-align: -1px;
+  }
+
+  /* SVG semantic classes */
+  .svg-iata { font: 800 24px ui-monospace, SFMono-Regular, Menlo, monospace; fill: var(--text); text-anchor: middle; }
+  .svg-sub { font: 600 12px -apple-system, "PingFang SC", sans-serif; fill: var(--muted); text-anchor: middle; }
+  .svg-arc { fill: none; stroke: var(--arc-base); stroke-width: 3.5; stroke-dasharray: 6 7; stroke-linecap: round; }
+  .svg-arc-hot { fill: none; stroke: var(--cargo); stroke-width: 5.5; stroke-linecap: round; }
+  .svg-arc-good { fill: none; stroke: var(--good); stroke-width: 5.5; stroke-linecap: round; }
+  .svg-arc-primary { fill: none; stroke: var(--primary); stroke-width: 5; stroke-linecap: round; }
+  .svg-arc-warn { fill: none; stroke: var(--warn); stroke-width: 4.5; stroke-dasharray: 8 6; stroke-linecap: round; }
+  .svg-house { fill: var(--card); stroke: var(--muted); stroke-width: 2.8; stroke-linejoin: round; }
+  .svg-house-home { fill: var(--primary); stroke: var(--primary); }
+  .svg-home-txt { font: 800 15px -apple-system, "PingFang SC", sans-serif; fill: #ffffff; text-anchor: middle; }
+  [data-theme="dark"] .svg-home-txt { fill: #07111f; }
+  .svg-leg { font: 700 13px -apple-system, "PingFang SC", sans-serif; fill: var(--muted); text-anchor: middle; }
+  .svg-leg-hot { fill: var(--cargo); }
+  .svg-leg-good { fill: var(--good); }
+  .svg-call { font: 800 16px -apple-system, "PingFang SC", sans-serif; fill: var(--cargo); text-anchor: middle; }
+  .svg-call-good { font: 800 16px -apple-system, "PingFang SC", sans-serif; fill: var(--good); text-anchor: middle; }
+  .svg-bracket { fill: none; stroke: var(--cargo); stroke-width: 2.2; stroke-linecap: round; }
+  .svg-bracket-good { fill: none; stroke: var(--good); stroke-width: 2.2; stroke-linecap: round; }
+  .svg-plane { fill: var(--text); }
+  .svg-box-own { fill: var(--own-box); }
+  .svg-box-cargo { fill: var(--cargo); }
+  .svg-box-tape { stroke: var(--card); stroke-width: 2; }
+  .svg-status-pill { font: 700 11.5px -apple-system, "PingFang SC", sans-serif; text-anchor: middle; }
+
+  /* Comparison Table */
+  .table-wrap {
+    margin-top: 16px; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px;
+  }
+  .cmp-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 660px; }
+  .cmp-table th, .cmp-table td {
+    padding: 10px 13px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top;
+  }
+  .cmp-table th { background: var(--table-head); font-weight: 800; color: var(--text); font-size: 12.5px; }
+  .cmp-table tbody tr:nth-child(even) { background: var(--table-stripe); }
+  .cmp-table tbody tr:last-child td { border-bottom: none; }
+  .cmp-table td:first-child { font-weight: 700; color: var(--text); white-space: nowrap; }
+
+  /* Module 2: Interactive Scenario Switcher */
+  .scenario-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .scenario-tab {
+    border: 1px solid var(--border-strong); background: var(--card-alt); color: var(--text-sec);
+    font: 650 12.5px/1.2 inherit; padding: 8px 13px; border-radius: 8px; cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .scenario-tab:hover { border-color: var(--primary); color: var(--primary); }
+  .scenario-tab.active {
+    background: var(--primary); border-color: var(--primary); color: #ffffff;
+    box-shadow: 0 2px 8px rgba(11, 92, 171, 0.25);
+  }
+  [data-theme="dark"] .scenario-tab.active { color: #07111f; }
+
+  .scenario-layout {
+    display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: stretch;
+  }
+  .scenario-stage {
+    background: var(--stage-bg); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+  .scenario-stage-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .scenario-route-code { font-size: 15px; font-weight: 800; color: var(--text); }
+  .scenario-stage svg { width: 100%; height: auto; display: block; }
+  .scenario-note-strip {
+    background: var(--card); border: 1px solid var(--border); border-radius: 9px;
+    padding: 10px 12px; font-size: 12.5px; color: var(--text-sec); line-height: 1.55;
+  }
+  .scenario-info-grid {
+    display: grid; grid-template-columns: 1fr; gap: 10px;
+  }
+  .info-box {
+    background: var(--card-alt); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .info-box-k { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .info-box-v { font-size: 13px; color: var(--text); line-height: 1.55; margin: 0; }
+  .info-box-cta {
+    margin-top: 8px; display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12.5px; font-weight: 700; color: var(--primary); text-decoration: none;
+  }
+  .info-box-cta:hover { text-decoration: underline; }
+
+  /* Module 3: 1-7 Freedoms Grid + Interactive Booking Checker */
+  .spectrum-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+  }
+  .f-card {
+    background: var(--card-alt); border: 1px solid var(--border); border-radius: 11px;
+    padding: 12px 13px; display: flex; flex-direction: column; gap: 7px;
+  }
+  .f-card.is-focus {
+    background: var(--cargo-soft); border-color: var(--cargo-border);
+  }
+  .f-card.is-focus-6 {
+    background: var(--good-soft); border-color: var(--good-border);
+  }
+  .f-card-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .f-num { font-size: 13px; font-weight: 800; color: var(--text); }
+  .f-tag { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .f-card svg { width: 100%; height: auto; display: block; background: var(--card); border-radius: 7px; border: 1px solid var(--border); }
+  .f-desc { margin: 0; font-size: 12px; color: var(--text-sec); line-height: 1.48; }
+
+  .checker-box {
+    margin-top: 16px; background: var(--card-alt); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 18px;
+  }
+  .checker-head { margin-bottom: 12px; }
+  .checker-head h3 { margin: 0 0 4px; font-size: 15px; font-weight: 800; }
+  .checker-head p { margin: 0; font-size: 12.5px; color: var(--muted); }
+  .checker-grid {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px; align-items: start;
+  }
+  .checker-steps { display: flex; flex-direction: column; gap: 12px; }
+  .chk-q { display: flex; flex-direction: column; gap: 6px; }
+  .chk-q-label { font-size: 12.5px; font-weight: 700; color: var(--text); }
+  .chk-opts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chk-btn {
+    border: 1px solid var(--border-strong); background: var(--card); color: var(--text-sec);
+    font: 600 12.5px/1.2 inherit; padding: 8px 12px; border-radius: 8px; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .chk-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .chk-btn.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+  [data-theme="dark"] .chk-btn.active { color: #07111f; }
+  .checker-verdict {
+    border-radius: 11px; padding: 14px 16px; border: 1px solid var(--good-border);
+    background: var(--good-soft); display: flex; flex-direction: column; gap: 8px;
+  }
+  .checker-verdict.is-warn { background: var(--warn-soft); border-color: var(--warn-border); }
+  .checker-verdict.is-bad { background: var(--bad-soft); border-color: var(--bad-border); }
+  .checker-verdict.is-primary { background: var(--primary-soft); border-color: var(--primary-border); }
+  .verdict-title { font-size: 15px; font-weight: 800; color: var(--text); margin: 0; }
+  .verdict-body { font-size: 13px; color: var(--text-sec); margin: 0; line-height: 1.58; }
+  .verdict-checks { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--text); line-height: 1.6; }
+
+  /* Module 4: Quiz + Glossary */
+  .qa-layout {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 16px; align-items: start;
+  }
+  .quiz-wrap { display: flex; flex-direction: column; gap: 12px; }
+  .quiz-score-bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    background: var(--card-alt); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px;
+    font-size: 13px; font-weight: 700;
+  }
+  .q-card {
+    background: var(--card-alt); border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px;
+  }
+  .q-title { margin: 0 0 8px; font-size: 13.5px; font-weight: 700; color: var(--text); }
+  .q-opts { display: flex; flex-direction: column; gap: 6px; }
+  .q-opt {
+    text-align: left; border: 1px solid var(--border-strong); background: var(--card); color: var(--text);
+    font: 500 13px/1.45 inherit; padding: 8px 12px; border-radius: 8px; cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .q-opt:hover { border-color: var(--primary); background: var(--primary-soft); }
+  .q-opt.is-ok { background: var(--good); border-color: var(--good); color: #ffffff; font-weight: 700; }
+  .q-opt.is-bad { background: var(--bad); border-color: var(--bad); color: #ffffff; font-weight: 700; }
+  .q-fb { margin-top: 7px; font-size: 12.5px; color: var(--muted); min-height: 1.3em; }
+  .q-fb.is-ok { color: var(--good); font-weight: 600; }
+  .q-fb.is-bad { color: var(--bad); font-weight: 600; }
+
+  .glossary-card {
+    background: var(--card-alt); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+  }
+  .glossary-card h3 { margin: 0 0 12px; font-size: 15px; font-weight: 800; }
+  .glossary-dl { margin: 0; display: grid; gap: 11px; }
+  .glossary-dl div { padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+  .glossary-dl div:last-child { padding-bottom: 0; border-bottom: none; }
+  .glossary-dl dt { font-size: 13px; font-weight: 800; color: var(--primary); margin-bottom: 2px; }
+  .glossary-dl dd { margin: 0; font-size: 12.5px; color: var(--text-sec); line-height: 1.55; }
+
+  /* Bottom Cross-Link Strip */
+  .next-actions-bar {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 20px; display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px 18px; box-shadow: var(--shadow);
+  }
+  .next-actions-text strong { display: block; font-size: 14.5px; color: var(--text); margin-bottom: 2px; }
+  .next-actions-text span { font-size: 12.5px; color: var(--muted); }
+  .next-actions-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-primary-link, .btn-secondary-link {
+    display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; text-decoration: none; transition: all 0.16s ease;
+  }
+  .btn-primary-link { background: var(--primary); color: #ffffff; border: 1px solid var(--primary); }
+  .btn-primary-link:hover { background: var(--primary-dark); }
+  [data-theme="dark"] .btn-primary-link { color: #07111f; }
+  .btn-secondary-link { background: var(--card-alt); color: var(--text); border: 1px solid var(--border-strong); }
+  .btn-secondary-link:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* Footer */
+  .site-disclaimer { max-width: 1360px; margin: 0 auto; padding: 0 20px 18px; font-size: 12px; color: var(--muted); }
+  .site-bottom-footer { border-top: 1px solid var(--border); background-color: var(--bg); }
+  .site-bottom-inner { min-height: 76px; padding-top: 20px; padding-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; font-size: 0.875rem; color: var(--muted); }
+  .site-bottom-links { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .site-bottom-links a { color: inherit; text-decoration: none; }
+  .site-bottom-links a:hover { color: var(--primary); }
+
+  @media (max-width: 1080px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .twin-grid, .scenario-layout, .checker-grid, .qa-layout { grid-template-columns: 1fr; }
+    .spectrum-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .container { padding: 0 14px; }
+    main.container { padding: 16px 14px 32px; gap: 16px; }
+    .page-title { font-size: 17.5px; }
+    .site-top-inner, .site-bottom-inner { padding-left: 16px; padding-right: 16px; }
+    .site-top-inner {
+      min-height: auto; flex-direction: column; align-items: flex-start;
+      padding-top: 10px; padding-bottom: 8px; gap: 4px;
+    }
+    .site-brand { font-size: 1.1875rem; }
+    .site-nav-links {
+      width: 100%; max-width: 100%; flex-wrap: nowrap; overflow-x: auto;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 16px !important; padding-bottom: 2px;
+    }
+    .site-nav-links::-webkit-scrollbar { display: none; }
+    .site-nav-links[data-nav-fade="right"] {
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+      mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+    }
+    .site-nav-links[data-nav-fade="left"] {
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 100%);
+      mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 100%);
+    }
+    .site-nav-links[data-nav-fade="both"] {
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 28px), transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 28px), transparent 100%);
+    }
+    .site-nav-links a { padding: 5px 0; }
+    .tool-breadcrumb-bar { padding: 12px 14px 0; }
+    .top-header { position: static; }
+    .section-card { padding: 16px 14px; }
+    .kpi-grid, .spectrum-grid { grid-template-columns: 1fr; }
+    .site-bottom-links { gap: 12px 18px; }
+  }
+</style>
+</head>
+<body>
+<a class="site-skip" href="#main">跳至正文</a>
+
+<div class="site-top-header">
+  <div class="site-top-inner">
+    <a class="site-brand" href="index.html">冯瑞智</a>
+    <nav class="site-nav-links" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="notes.html" aria-current="page">笔记</a>
+      <a href="routes.html">航线库</a>
+      <a href="calculator.html">学习工具</a>
+      <a href="wechat.html">关于联系</a>
+    </nav>
+  </div>
+</div>
+
+<div class="tool-breadcrumb-bar">
+  <div class="tool-breadcrumb-trail">
+    <a href="notes.html">笔记</a>
+    <span aria-hidden="true">/</span>
+    <a href="notes.html#note=2026-12-fifth-sixth-freedom-cargo">航线与运力</a>
+    <span aria-hidden="true">/</span>
+    <span>第五 / 第六航权交互图解看板</span>
+  </div>
+  <a class="tool-switch-link" href="notes.html#note=2026-12-fifth-sixth-freedom-cargo">← 返回文字版笔记</a>
+</div>
+
+<header class="top-header">
+  <div class="container">
+    <div class="header-row">
+      <div class="brand-wrap">
+        <div class="brand-line">
+          <span class="brand-tag">AIR CARGO TRAFFIC RIGHTS</span>
+          <h1 class="page-title">国际航空货运 · 第五 / 第六航权交互图解看板</h1>
+        </div>
+        <div class="sub-note">一句话分清：看货走的时候，<strong>航司的“家”在航线头上（第五航权：顺路捎别国货）</strong>，还是<strong>在航线中间（第六航权：先运回自家枢纽再中转）</strong>。经停只加油不装货属于第二航权，绝不能当第五航权卖。</div>
+      </div>
+      <div class="controls-bar">
+        <button class="ctrl-btn" id="animToggleBtn" type="button" onclick="toggleAnimation()">⏸ 暂停动画</button>
+        <button class="ctrl-btn" id="themeBtn" type="button" onclick="toggleTheme()">🌙 深色模式</button>
+      </div>
+    </div>
+
+    <nav class="nav-pills" aria-label="看板章节快捷导航">
+      <a class="nav-pill" href="#sec-compare">① 动态对照：家在头上 vs 家在中间</a>
+      <a class="nav-pill" href="#sec-cases">② 真实货运案例切换台</a>
+      <a class="nav-pill" href="#sec-spectrum">③ 第 1–9 航权图谱与经停排雷</a>
+      <a class="nav-pill" href="#sec-quiz">④ 4 题随堂速测与术语速查</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" id="main">
+
+  <!-- KPI Strip -->
+  <section class="kpi-grid" aria-label="航权核心判别要点">
+    <div class="kpi-card">
+      <div class="kpi-label"><span>一秒判别法则</span><span class="badge badge-primary">看母国位置</span></div>
+      <div class="kpi-val">家在头上 = 第五 · 家在中间 = 第六</div>
+      <div class="kpi-desc">盯着货箱和航司母国枢纽的位置：货有没有回航司“老家”过一遍，就是二者根本分界线。</div>
+    </div>
+    <div class="kpi-card tone-cargo">
+      <div class="kpi-label"><span>第五航权 · 5th Freedom</span><span class="badge badge-cargo">顺路捎别国货</span></div>
+      <div class="kpi-val">家 → A → B · 合法装卸 A–B 段</div>
+      <div class="kpi-desc">需 A、B 两个外国政府同时点头，直接分流 A–B 本地航司生意，常附班次与机型限制。</div>
+    </div>
+    <div class="kpi-card tone-good">
+      <div class="kpi-label"><span>第六航权 · 6th Freedom</span><span class="badge badge-good">经家枢纽中转</span></div>
+      <div class="kpi-val">A → 家 → B · 第四 + 第三拼成</div>
+      <div class="kpi-desc">未单独写入 1944 年芝加哥公约，实务靠双边第四与第三航权拼接，中东/日韩/欧亚枢纽主力。</div>
+    </div>
+    <div class="kpi-card tone-bad">
+      <div class="kpi-label"><span>最高频踩坑 · 2nd ≠ 5th</span><span class="badge badge-bad">技术经停排雷</span></div>
+      <div class="kpi-val">落 ANC / ALA 只加油 = 第二航权</div>
+      <div class="kpi-desc">时刻表写着经停并不等于能收本地出口货；只补油换机组的站点没有商业装卸权。</div>
+    </div>
+  </section>
+
+  <!-- Module 1: Side-by-Side Live SVG Animations -->
+  <section class="section-card" id="sec-compare">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">① 核心动态对照：盯着“家”和橙色货箱，一分钟分清第五与第六航权</h2>
+        <p class="section-sub">左侧为第五航权（以新加坡航空 SIN–FRA–JFK 为原型），右侧为第六航权（以中国出口经 DXB / DOH 枢纽中转赴欧洲为原型）。注意观察中间站是否换货箱。</p>
+      </div>
+    </div>
+
+    <div class="twin-grid">
+      <!-- Fifth Freedom Stage -->
+      <article class="freedom-stage-card">
+        <div class="stage-head">
+          <h3 class="stage-title">第五航权：家在头上 <span class="badge badge-cargo">5th Freedom</span></h3>
+          <span class="mono" style="font-size:12px; color:var(--muted);">模型：SIN → FRA → JFK</span>
+        </div>
+        <div class="stage-svg-wrap">
+          <svg id="svg5" viewBox="0 12 640 278" style="width:100%;height:auto;" role="img" aria-label="第五航权动画：航司从母国 SIN 飞至 FRA，在 FRA 装上本地货箱继续飞往 JFK，FRA 到 JFK 段为第五航权">
+            <text class="svg-call" x="440" y="42">这一段 = 第五航权</text>
+            <path class="svg-bracket" d="M320 62 V52 H560 V62"/>
+            <path id="p5a" class="svg-arc" d="M80 185 Q200 72 320 185"/>
+            <path id="p5b" class="svg-arc-hot" d="M320 185 Q440 72 560 185"/>
+            <text class="svg-leg" x="200" y="106">第三航权（送母国货）</text>
+            <text class="svg-leg svg-leg-hot" x="440" y="106">第五航权（捎 FRA 货）</text>
+
+            <!-- Stations -->
+            <g transform="translate(80, 192)">
+              <path class="svg-house svg-house-home" d="M0 0 L28 22 H20 V46 H-20 V22 H-28 Z"/>
+              <text class="svg-home-txt" x="0" y="38">家</text>
+              <text class="svg-iata" x="0" y="74">SIN</text>
+              <text class="svg-sub" x="0" y="92">航司母国</text>
+            </g>
+            <g transform="translate(320, 192)">
+              <path class="svg-house" d="M0 0 L28 22 H20 V46 H-20 V22 H-28 Z"/>
+              <text class="svg-iata" x="0" y="74">FRA</text>
+              <text class="svg-sub" x="0" y="92">中间国（装新货）</text>
+            </g>
+            <g transform="translate(560, 192)">
+              <path class="svg-house" d="M0 0 L28 22 H20 V46 H-20 V22 H-28 Z"/>
+              <text class="svg-iata" x="0" y="74">JFK</text>
+              <text class="svg-sub" x="0" y="92">第三国目的港</text>
+            </g>
+
+            <!-- Animated Plane + Cargo Box -->
+            <g class="mover" transform="translate(440, 128)">
+              <g class="plane-g">
+                <path class="svg-plane" d="M18 0 C18-2 15-3.2 12.5-3.2 H4 L-5-16.5 H-10.5 L-5-3.2 H-13 L-17.5-9 H-21.5 L-18.8 0 L-21.5 9 H-17.5 L-13 3.2 H-5 L-10.5 16.5 H-5 L4 3.2 H12.5 C15 3.2 18 2 18 0 Z"/>
+              </g>
+              <g transform="translate(-12, 20)">
+                <rect class="box svg-box-cargo" width="24" height="19" rx="3"/>
+                <path class="svg-box-tape" d="M12 0 V19 M0 6.5 H24"/>
+              </g>
+            </g>
+          </svg>
+          <div class="live-stage-status" id="status5"><span class="live-stage-dot"></span><span class="live-stage-text">第一段：母国货飞往 FRA</span></div>
+        </div>
+        <p class="stage-caption">飞机从自家（SIN）飞出来，在别人家（FRA）合法装上<strong>橙色本地货箱</strong>，继续送到下一家（JFK）。这票橙色货<strong>全程没碰过母国 SIN</strong>。</p>
+        <div class="stage-legend">
+          <span><i class="legend-dot" style="background:var(--own-box);"></i>灰箱：母国始发段货物</span>
+          <span><i class="legend-dot" style="background:var(--cargo);"></i>橙箱：中间站装上的第五航权货物</span>
+        </div>
+      </article>
+
+      <!-- Sixth Freedom Stage -->
+      <article class="freedom-stage-card">
+        <div class="stage-head">
+          <h3 class="stage-title">第六航权：家在中间 <span class="badge badge-good">6th Freedom</span></h3>
+          <span class="mono" style="font-size:12px; color:var(--muted);">模型：PVG/SZX → DXB/DOH → FRA</span>
+        </div>
+        <div class="stage-svg-wrap">
+          <svg id="svg6" viewBox="0 12 640 278" style="width:100%;height:auto;" role="img" aria-label="第六航权动画：外航先把中国出口货箱运回自家枢纽 DXB 或 DOH，再中转送往欧洲 FRA，两段拼接构成第六航权">
+            <text class="svg-call-good" x="320" y="42">两段连起来卖 = 第六航权</text>
+            <path class="svg-bracket-good" d="M80 62 V52 H560 V62"/>
+            <path id="p6a" class="svg-arc-good" d="M80 185 Q200 72 320 185"/>
+            <path id="p6b" class="svg-arc-good" d="M320 185 Q440 72 560 185"/>
+            <text class="svg-leg svg-leg-good" x="200" y="106">第四航权（拉回自家）</text>
+            <text class="svg-leg svg-leg-good" x="440" y="106">第三航权（送去第三国）</text>
+
+            <!-- Stations -->
+            <g transform="translate(80, 192)">
+              <path class="svg-house" d="M0 0 L28 22 H20 V46 H-20 V22 H-28 Z"/>
+              <text class="svg-iata" x="0" y="74">PVG/SZX</text>
+              <text class="svg-sub" x="0" y="92">中国始发口岸</text>
+            </g>
+            <g transform="translate(320, 192)">
+              <path class="svg-house svg-house-home" d="M0 0 L28 22 H20 V46 H-20 V22 H-28 Z"/>
+              <text class="svg-home-txt" x="0" y="38">家</text>
+              <text class="svg-iata" x="0" y="74">DXB/DOH</text>
+              <text class="svg-sub" x="0" y="92">航司母国枢纽</text>
+            </g>
+            <g transform="translate(560, 192)">
+              <path class="svg-house" d="M0 0 L28 22 H20 V46 H-20 V22 H-28 Z"/>
+              <text class="svg-iata" x="0" y="74">FRA</text>
+              <text class="svg-sub" x="0" y="92">欧洲目的港</text>
+            </g>
+
+            <!-- Animated Plane + Cargo Box -->
+            <g class="mover" transform="translate(200, 128)">
+              <g class="plane-g">
+                <path class="svg-plane" d="M18 0 C18-2 15-3.2 12.5-3.2 H4 L-5-16.5 H-10.5 L-5-3.2 H-13 L-17.5-9 H-21.5 L-18.8 0 L-21.5 9 H-17.5 L-13 3.2 H-5 L-10.5 16.5 H-5 L4 3.2 H12.5 C15 3.2 18 2 18 0 Z"/>
+              </g>
+              <g transform="translate(-12, 20)">
+                <rect class="box svg-box-cargo" width="24" height="19" rx="3"/>
+                <path class="svg-box-tape" d="M12 0 V19 M0 6.5 H24"/>
+              </g>
+            </g>
+          </svg>
+          <div class="live-stage-status" id="status6"><span class="live-stage-dot" style="background:var(--good);"></span><span class="live-stage-text">头程（第四）：中国货拉回枢纽</span></div>
+        </div>
+        <p class="stage-caption">外航把中国出口的<strong>橙色货箱</strong>先运回自家枢纽（DXB / DOH / IST / ICN），再换二程航班送去欧洲。<strong>同一票货全程经“家”中转</strong>。</p>
+        <div class="stage-legend">
+          <span><i class="legend-dot" style="background:var(--primary);"></i>蓝房子：航司母国枢纽（在中间）</span>
+          <span><i class="legend-dot" style="background:var(--cargo);"></i>橙箱：全程联运的中国出口货</span>
+        </div>
+      </article>
+    </div>
+
+    <!-- Compact Comparison Table -->
+    <div class="table-wrap">
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th>对比维度</th>
+            <th>第五航权（5th Freedom）</th>
+            <th>第六航权（6th Freedom）</th>
+            <th>最易混淆：第二航权（Tech Stop）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>航线形状</td>
+            <td><code>家 → A → B</code>，载运 <code>A–B</code> 段客货</td>
+            <td><code>A → 家 → B</code>，经母国枢纽中转联运</td>
+            <td><code>家 → A（加油）→ B</code>，A 站只停不装卸</td>
+          </tr>
+          <tr>
+            <td>谁需要点头</td>
+            <td>A、B 两个外国政府在双边协定里都要同意</td>
+            <td>通常无单独条款，由第四 + 第三航权自然拼出</td>
+            <td>仅需技术经停许可，不涉及商业航权博弈</td>
+          </tr>
+          <tr>
+            <td>直接抢谁的货</td>
+            <td>A–B 两国之间的本地航司</td>
+            <td>A–B 两端之间的直飞航司</td>
+            <td>不抢 A 站本地货源（无法卖 A 站始发舱位）</td>
+          </tr>
+          <tr>
+            <td>典型货运场景</td>
+            <td>SQ26（SIN–FRA–JFK）；美/欧籍货机经亚洲枢纽延伸至第三国</td>
+            <td>中国货经 DXB/DWC（EK）、DOH（QR）、IST（TK）、ICN（KE）转欧美非</td>
+            <td>跨太货机经 ANC 补油；欧线冬季货机经 ALA / GYD 补油保载</td>
+          </tr>
+          <tr>
+            <td>订舱盯防重点</td>
+            <td>确认该经停段是否获批第五航权、每周限几班，以及前段未卸货剩多少 payload</td>
+            <td>核对头程与二程衔接窗、枢纽是否跨场卡转（如 DWC 货机 ↔ DXB 腹舱）及二程宽窄体</td>
+            <td>看到时刻表标 <code>via ANC / ALA</code> 时切勿误判为可售商业装卸点</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Module 2: Interactive Cargo Scenarios -->
+  <section class="section-card" id="sec-cases">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">② 真实航空货运案例切换台：看不同航权在实战中怎么运作</h2>
+        <p class="section-sub">点击下方 4 个一线高频场景，切换路线图、装卸动作与货代订舱盯防点，并可一键跳进全球航线库实查对应航司网络。</p>
+      </div>
+      <div class="scenario-tabs" role="tablist" aria-label="真实货运案例切换">
+        <button class="scenario-tab active" type="button" data-case="sq5" onclick="selectCase('sq5')">案例 1 · SQ26 第五航权</button>
+        <button class="scenario-tab" type="button" data-case="china5" onclick="selectCase('china5')">案例 2 · 外航货机经中国延伸</button>
+        <button class="scenario-tab" type="button" data-case="me6" onclick="selectCase('me6')">案例 3 · 中东/欧亚第六航权</button>
+        <button class="scenario-tab" type="button" data-case="anc2" onclick="selectCase('anc2')">案例 4 · ANC / ALA 技术经停</button>
+      </div>
+    </div>
+
+    <div class="scenario-layout">
+      <div class="scenario-stage">
+        <div class="scenario-stage-head">
+          <span class="scenario-route-code mono" id="caseRouteTitle">SQ26 · SIN → FRA → JFK（B777-300ER 宽体腹舱）</span>
+          <span class="badge badge-cargo" id="caseRightBadge">第五航权 · 5th Freedom</span>
+        </div>
+        <div id="caseSvgHost"></div>
+        <div class="scenario-note-strip" id="caseFootNote"></div>
+      </div>
+
+      <div class="scenario-info-grid">
+        <div class="info-box">
+          <div class="info-box-k">1. 航权定性与结构拆解</div>
+          <p class="info-box-v" id="caseDef"></p>
+        </div>
+        <div class="info-box">
+          <div class="info-box-k">2. 货物流向与中间站动作</div>
+          <p class="info-box-v" id="caseFlow"></p>
+        </div>
+        <div class="info-box">
+          <div class="info-box-k">3. 一线订舱与报价盯防点</div>
+          <p class="info-box-v" id="caseRisk"></p>
+        </div>
+        <div class="info-box">
+          <div class="info-box-k">4. 站内实操联动</div>
+          <p class="info-box-v" id="caseLinkDesc"></p>
+          <a class="info-box-cta" id="caseLinkHref" href="carriers/sq.html">打开对应站内页面 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Module 3: Freedoms 1-7 Spectrum + Booking Decision Checker -->
+  <section class="section-card" id="sec-spectrum">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">③ 第 1–9 航权全景速览 + 外航经停订舱判断器</h2>
+        <p class="section-sub">先建立完整航权坐标系：前 5 种写入 1944 年芝加哥公约附件，第 6–9 种为业内延伸术语（第 8–9 航权属他国国内运输权 Cabotage，各国极少开放）。</p>
+      </div>
+    </div>
+
+    <div class="spectrum-grid">
+      <div class="f-card">
+        <div class="f-card-head"><span class="f-num">第一航权 · 飞越</span><span class="f-tag">1st</span></div>
+        <svg viewBox="0 0 220 82" style="width:100%;height:auto;" aria-hidden="true">
+          <path d="M30 58 Q110 10 190 58" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <circle cx="30" cy="58" r="8" fill="var(--primary)"/><text x="30" y="76" font-size="10" text-anchor="middle" fill="var(--text)">家</text>
+          <circle cx="110" cy="58" r="7" fill="var(--muted)"/><text x="110" y="76" font-size="10" text-anchor="middle" fill="var(--muted)">A(不落地)</text>
+          <circle cx="190" cy="58" r="7" fill="var(--good)"/><text x="190" y="76" font-size="10" text-anchor="middle" fill="var(--text)">B</text>
+        </svg>
+        <p class="f-desc">仅从 A 国领空飞越不落地。受地缘领空禁飞影响大（如中欧北/南走廊绕飞差异）。</p>
+      </div>
+
+      <div class="f-card">
+        <div class="f-card-head"><span class="f-num">第二航权 · 技术经停</span><span class="f-tag">2nd</span></div>
+        <svg viewBox="0 0 220 82" style="width:100%;height:auto;" aria-hidden="true">
+          <line x1="38" y1="54" x2="94" y2="54" stroke="var(--warn)" stroke-width="2.8"/>
+          <polygon points="94,50 101,54 94,58" fill="var(--warn)"/>
+          <line x1="118" y1="54" x2="174" y2="54" stroke="var(--warn)" stroke-width="2.8"/>
+          <polygon points="174,50 181,54 174,58" fill="var(--warn)"/>
+          <circle cx="30" cy="54" r="8" fill="var(--primary)"/><text x="30" y="75" font-size="10" text-anchor="middle" fill="var(--text)">家</text>
+          <circle cx="110" cy="54" r="8" fill="var(--warn)"/><text x="110" y="75" font-size="10" text-anchor="middle" fill="var(--text)">A（只加油）</text>
+          <rect x="66" y="14" width="88" height="20" rx="10" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1"/>
+          <text x="110" y="28" font-size="10" font-weight="700" text-anchor="middle" fill="var(--text)">补油 · 禁装卸</text>
+          <circle cx="190" cy="54" r="7" fill="var(--good)"/><text x="190" y="75" font-size="10" text-anchor="middle" fill="var(--text)">B</text>
+        </svg>
+        <p class="f-desc">在 A 站落地只为加油、换机组或检修，严禁上下商业客货（如货机经 ANC / ALA 补油）。</p>
+      </div>
+
+      <div class="f-card">
+        <div class="f-card-head"><span class="f-num">第三航权 · 送出去</span><span class="f-tag">3rd</span></div>
+        <svg viewBox="0 0 220 82" style="width:100%;height:auto;" aria-hidden="true">
+          <line x1="48" y1="52" x2="168" y2="52" stroke="var(--primary)" stroke-width="3"/>
+          <polygon points="168,47 178,52 168,57" fill="var(--primary)"/>
+          <rect x="99" y="24" width="18" height="14" rx="2" fill="var(--own-box)"/>
+          <circle cx="40" cy="52" r="8" fill="var(--primary)"/><text x="40" y="74" font-size="10" text-anchor="middle" fill="var(--text)">家</text>
+          <circle cx="184" cy="52" r="8" fill="var(--good)"/><text x="184" y="74" font-size="10" text-anchor="middle" fill="var(--text)">A 国</text>
+        </svg>
+        <p class="f-desc">把本国（家）的客货运往 A 国卸下。这是最基础的双边去程商业运输权。</p>
+      </div>
+
+      <div class="f-card">
+        <div class="f-card-head"><span class="f-num">第四航权 · 拉回来</span><span class="f-tag">4th</span></div>
+        <svg viewBox="0 0 220 82" style="width:100%;height:auto;" aria-hidden="true">
+          <line x1="172" y1="52" x2="54" y2="52" stroke="var(--good)" stroke-width="3"/>
+          <polygon points="54,47 44,52 54,57" fill="var(--good)"/>
+          <rect x="99" y="24" width="18" height="14" rx="2" fill="var(--cargo)"/>
+          <circle cx="36" cy="52" r="8" fill="var(--primary)"/><text x="36" y="74" font-size="10" text-anchor="middle" fill="var(--text)">家</text>
+          <circle cx="180" cy="52" r="8" fill="var(--good)"/><text x="180" y="74" font-size="10" text-anchor="middle" fill="var(--text)">A 国</text>
+        </svg>
+        <p class="f-desc">在 A 国装货拉回本国（家）。第三 + 第四航权通常成对授予，构成点对点往返航线。</p>
+      </div>
+
+      <div class="f-card is-focus">
+        <div class="f-card-head"><span class="f-num">第五航权 · 顺路捎</span><span class="badge badge-cargo">重点</span></div>
+        <svg viewBox="0 0 220 82" style="width:100%;height:auto;" aria-hidden="true">
+          <line x1="36" y1="54" x2="100" y2="54" stroke="var(--arc-base)" stroke-width="2.5" stroke-dasharray="4 4"/>
+          <line x1="118" y1="54" x2="178" y2="54" stroke="var(--cargo)" stroke-width="4"/>
+          <polygon points="178,49 187,54 178,59" fill="var(--cargo)"/>
+          <rect x="139" y="26" width="18" height="14" rx="2" fill="var(--cargo)"/>
+          <circle cx="28" cy="54" r="8" fill="var(--primary)"/><text x="28" y="75" font-size="10" text-anchor="middle" fill="var(--text)">家</text>
+          <circle cx="110" cy="54" r="8" fill="var(--good)"/><text x="110" y="75" font-size="10" text-anchor="middle" fill="var(--text)">A(装货)</text>
+          <circle cx="192" cy="54" r="8" fill="var(--cargo)"/><text x="192" y="75" font-size="10" text-anchor="middle" fill="var(--text)">B</text>
+        </svg>
+        <p class="f-desc">航班始发或终到母国，但允许在 A 国装本地货送去 B 国（或反方向）。需 A、B 双向同意。</p>
+      </div>
+
+      <div class="f-card is-focus-6">
+        <div class="f-card-head"><span class="f-num">第六航权 · 回家转</span><span class="badge badge-good">重点</span></div>
+        <svg viewBox="0 0 220 82" style="width:100%;height:auto;" aria-hidden="true">
+          <line x1="36" y1="54" x2="90" y2="54" stroke="var(--good)" stroke-width="3.2"/>
+          <polygon points="90,49 98,54 90,59" fill="var(--good)"/>
+          <line x1="122" y1="54" x2="174" y2="54" stroke="var(--good)" stroke-width="3.2"/>
+          <polygon points="174,49 182,54 174,59" fill="var(--good)"/>
+          <text x="64" y="34" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--good)">第四</text>
+          <text x="154" y="34" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--good)">第三</text>
+          <circle cx="28" cy="54" r="7" fill="var(--good)"/><text x="28" y="75" font-size="10" text-anchor="middle" fill="var(--text)">A</text>
+          <circle cx="110" cy="54" r="10" fill="var(--primary)"/><text x="110" y="75" font-size="10" font-weight="700" text-anchor="middle" fill="var(--text)">家（枢纽）</text>
+          <circle cx="192" cy="54" r="7" fill="var(--cargo)"/><text x="192" y="75" font-size="10" text-anchor="middle" fill="var(--text)">B</text>
+        </svg>
+        <p class="f-desc">把 A 国货先运回自家枢纽，再换二程送往 B 国。本质是第四 + 第三航权拼接，枢纽航司王牌。</p>
+      </div>
+
+      <div class="f-card">
+        <div class="f-card-head"><span class="f-num">第七航权 · 纯境外飞</span><span class="f-tag">7th</span></div>
+        <svg viewBox="0 0 220 82" style="width:100%;height:auto;" aria-hidden="true">
+          <circle cx="82" cy="20" r="6.5" fill="var(--muted)"/><text x="95" y="24" font-size="10" font-weight="600" fill="var(--text-sec)">家（不经过）</text>
+          <line x1="46" y1="56" x2="172" y2="56" stroke="var(--purple)" stroke-width="3.5"/>
+          <polygon points="172,51 181,56 172,61" fill="var(--purple)"/>
+          <circle cx="38" cy="56" r="8" fill="var(--good)"/><text x="38" y="75" font-size="10" text-anchor="middle" fill="var(--text)">A</text>
+          <circle cx="186" cy="56" r="8" fill="var(--cargo)"/><text x="186" y="75" font-size="10" text-anchor="middle" fill="var(--text)">B</text>
+        </svg>
+        <p class="f-desc">航班完全在 A、B 两个外国间往返，不碰航司母国，审批阻力极大，仅少数开放港口偶见。</p>
+      </div>
+
+      <div class="f-card">
+        <div class="f-card-head"><span class="f-num">第八/九航权 · 境内运</span><span class="f-tag">8th/9th</span></div>
+        <svg viewBox="0 0 220 82" style="width:100%;height:auto;" aria-hidden="true">
+          <rect x="64" y="24" width="136" height="44" rx="8" fill="none" stroke="var(--bad)" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <text x="132" y="19" font-size="9.5" text-anchor="middle" fill="var(--bad)">外国境内两点 (Cabotage)</text>
+          <line x1="96" y1="48" x2="164" y2="48" stroke="var(--bad)" stroke-width="2.5"/>
+          <circle cx="88" cy="48" r="6" fill="var(--bad)"/><circle cx="172" cy="48" r="6" fill="var(--bad)"/>
+          <circle cx="28" cy="48" r="7" fill="var(--primary)"/><text x="28" y="68" font-size="10" text-anchor="middle" fill="var(--text)">家</text>
+        </svg>
+        <p class="f-desc">外航在别国国内两点间载运客货（国内运输权）。出于主权与本土保护，除欧盟单一市场内等特例外极少开放。</p>
+      </div>
+    </div>
+
+    <!-- Interactive Booking Decision Checker -->
+    <div class="checker-box">
+      <div class="checker-head">
+        <h3>🧭 订舱实操判断器：遇到“外航经停中国再飞第三国”，这舱到底能不能订？</h3>
+        <p>按实际情况点选左侧两个条件，直接看航权定性、能否收中国始发货，以及询价前必问航司/GSA 的问题。</p>
+      </div>
+      <div class="checker-grid">
+        <div class="checker-steps">
+          <div class="chk-q">
+            <span class="chk-q-label">第一步：中国始发货走这条线，会先飞回外航母国枢纽再换二程吗？</span>
+            <div class="chk-opts">
+              <button class="chk-btn" type="button" data-q1="hub" onclick="setChecker('q1','hub')">会，先飞回外航母国中转</button>
+              <button class="chk-btn active" type="button" data-q1="direct" onclick="setChecker('q1','direct')">不会，外航直接经停中国飞第三国</button>
+            </div>
+          </div>
+          <div class="chk-q" id="chkStep2Wrap">
+            <span class="chk-q-label">第二步：该外航在中国机场落地，有没有取得“中国 ↔ 第三国”双向第五航权许可？</span>
+            <div class="chk-opts">
+              <button class="chk-btn active" type="button" data-q2="yes" onclick="setChecker('q2','yes')">有（已批复第五航权商业装卸）</button>
+              <button class="chk-btn" type="button" data-q2="tech" onclick="setChecker('q2','tech')">没有（仅加油/换机组技术经停，或未获装货权）</button>
+              <button class="chk-btn" type="button" data-q2="unknown" onclick="setChecker('q2','unknown')">不确定（只看到时刻表写了经停）</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="checker-verdict" id="checkerVerdict">
+          <p class="verdict-title" id="verdictTitle"></p>
+          <p class="verdict-body" id="verdictBody"></p>
+          <ul class="verdict-checks" id="verdictChecks"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Module 4: 4-Question Cargo Quiz + Glossary -->
+  <section class="section-card" id="sec-quiz">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">④ 4 题实务随堂速测 + 核心术语速查</h2>
+        <p class="section-sub">检验刚刚记住的判别逻辑：答完即时反馈原因，右侧附航空货运常用航权术语表。</p>
+      </div>
+    </div>
+
+    <div class="qa-layout">
+      <div class="quiz-wrap">
+        <div class="quiz-score-bar">
+          <span id="quizScoreText">答题进度：0 / 4（答对 0 题）</span>
+          <button class="ctrl-btn" type="button" onclick="resetQuiz()">重置测验</button>
+        </div>
+
+        <div class="q-card" data-qid="1" data-explain="甲国航司从母国出发，在乙国顺路装货运往丙国，航司的“家”在航线一端，乙→丙段正是第五航权。">
+          <p class="q-title">1. 甲国航司飞“甲 → 乙 → 丙”，在乙国合法装货运往丙国，乙→丙段用的是？</p>
+          <div class="q-opts">
+            <button class="q-opt" type="button">第三航权</button>
+            <button class="q-opt" type="button" data-ok="1">第五航权</button>
+            <button class="q-opt" type="button">第七航权</button>
+          </div>
+          <div class="q-fb"></div>
+        </div>
+
+        <div class="q-card" data-qid="2" data-explain="韩国航司先把中国货拉回母国枢纽 ICN（第四航权），再换二程送去美国（第三航权），“家在中间”即第六航权。">
+          <p class="q-title">2. 韩国航司把中国出口货先运回 ICN，再中转运往美国，主要依托的是？</p>
+          <div class="q-opts">
+            <button class="q-opt" type="button" data-ok="1">第六航权（经自家枢纽中转）</button>
+            <button class="q-opt" type="button">第五航权</button>
+            <button class="q-opt" type="button">第二航权</button>
+          </div>
+          <div class="q-fb"></div>
+        </div>
+
+        <div class="q-card" data-qid="3" data-explain="经停不等于能装本地货。如果只是加油换机组，属于第二航权技术经停；只有取得中、第三国双向第五航权许可才能收中国始发货。">
+          <p class="q-title">3. 看到外航全货机经停中国机场后继续飞第三国，就一定能装中国始发货吗？</p>
+          <div class="q-opts">
+            <button class="q-opt" type="button">一定能，只要飞机落地有空舱就能装</button>
+            <button class="q-opt" type="button">只要运费给够，航司随时可以收货</button>
+            <button class="q-opt" type="button" data-ok="1">不一定，必须先核实这一段有没有获批第五航权</button>
+          </div>
+          <div class="q-fb"></div>
+        </div>
+
+        <div class="q-card" data-qid="4" data-explain="跨太平洋货机落 ANC 只加油换机组、不装卸商业货物，是典型的第二航权（技术经停），并非第五航权。">
+          <p class="q-title">4. 全货机从亚洲飞北美，在安克雷奇（ANC）落地只加油、换机组、不上下货，这属于？</p>
+          <div class="q-opts">
+            <button class="q-opt" type="button" data-ok="1">第二航权（技术经停）</button>
+            <button class="q-opt" type="button">第五航权（顺路捎货）</button>
+            <button class="q-opt" type="button">第六航权（枢纽中转）</button>
+          </div>
+          <div class="q-fb"></div>
+        </div>
+      </div>
+
+      <aside class="glossary-card" aria-label="航权核心术语表">
+        <h3>📖 航空货运航权术语速查</h3>
+        <dl class="glossary-dl">
+          <div>
+            <dt>航权（Freedoms of the Air）</dt>
+            <dd>一国航司在别国领空及机场被允许开展的业务权限，按开放深度分为第一至第九航权。</dd>
+          </div>
+          <div>
+            <dt>双边航空协定（ASA）</dt>
+            <dd>Air Services Agreement，两国政府签署的航空框架合同，决定通航点、周频上限与是否授予第五航权。</dd>
+          </div>
+          <div>
+            <dt>技术经停（Tech Stop · 第二航权）</dt>
+            <dd>飞机在别国落地仅补油、换机组或检修，不具备商业装卸客货资格。常见于跨太 ANC、中欧冬季 ALA / GYD。</dd>
+          </div>
+          <div>
+            <dt>第五航权（5th Freedom）</dt>
+            <dd>本国航班在经停国 A 装卸客货往返第三国 B，航班必须始发或终到本国，需 A、B 两国共同批准。</dd>
+          </div>
+          <div>
+            <dt>第六航权（6th Freedom）</dt>
+            <dd>将 A 国客货先运回本国枢纽，再中转送往 B 国。本质是第四 + 第三航权拼接，ICAO 称为延伸航权（未写入 1944 年公约正文）。</dd>
+          </div>
+          <div>
+            <dt>第七航权（7th Freedom）</dt>
+            <dd>航班完全在两个外国之间独立运行，不经过航司母国。</dd>
+          </div>
+          <div>
+            <dt>第八/九航权（Cabotage 国内运输权）</dt>
+            <dd>外航在别国国内两点之间载运客货，出于本国航司保护，绝大多数国家不予开放。</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Bottom Cross-Link Bar -->
+  <section class="next-actions-bar" aria-label="站内关联阅读与工具">
+    <div class="next-actions-text">
+      <strong>看完航权原理，直接结合真实航司时刻表练手</strong>
+      <span>去全球航线库查看 25 家航司直飞与第六航权枢纽衔接，或继续阅读《航司时刻表（SKD）六步解读法》。</span>
+    </div>
+    <div class="next-actions-btns">
+      <a class="btn-secondary-link" href="notes.html#note=2026-12-fifth-sixth-freedom-cargo">← 返回文字笔记</a>
+      <a class="btn-secondary-link" href="notes.html#note=2026-12-airline-skd-six-step-guide">读 SKD 六步解读法 →</a>
+      <a class="btn-primary-link" href="routes.html">去全球航线库查实盘网络 →</a>
+    </div>
+  </section>
+
+</main>
+
+<p class="site-disclaimer">注：本看板中的航线走法与示例用于拆解航空货运航权规律，示意数字与航权安排以航司及主管当局当期确认为准。</p>
+
+<footer class="site-bottom-footer">
+  <div class="site-bottom-inner">
+    <span>© 2026 冯瑞智</span>
+    <div class="site-bottom-links">
+      <a href="index.html">返回首页</a>
+      <a href="notes.html">全部笔记</a>
+      <a href="routes.html">全球航线库</a>
+      <a href="calculator.html">学习工具</a>
+      <a href="wechat.html">关于与联系</a>
+      <a href="https://www.linkedin.com/in/%E7%91%9E%E6%99%BA-%E5%86%AF-088648386/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // ==================== 1. TWIN ANIMATION ENGINE ====================
+  const LOOP_MS = 10500;
+  const TIMES = { firstEnd: 0.36, secondStart: 0.50, secondEnd: 0.86 };
+
+  function ease(x) {
+    return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+  }
+  function clamp01(x) { return Math.min(1, Math.max(0, x)); }
+
+  function stateAt(p) {
+    if (p < TIMES.firstEnd) {
+      return { phase: 'leg1', leg: 0, along: ease(p / TIMES.firstEnd), cargoIdx: 0 };
+    }
+    if (p < TIMES.secondStart) {
+      const swapped = p > (TIMES.firstEnd + TIMES.secondStart) / 2;
+      return { phase: 'mid', leg: swapped ? 1 : 0, along: swapped ? 0 : 1, cargoIdx: swapped ? 1 : 0 };
+    }
+    const t = clamp01((p - TIMES.secondStart) / (TIMES.secondEnd - TIMES.secondStart));
+    return { phase: 'leg2', leg: 1, along: ease(t), cargoIdx: 1 };
+  }
+
+  function bindScene(cfg) {
+    const svg = document.getElementById(cfg.svgId);
+    const statusText = document.querySelector('#' + cfg.statusId + ' .live-stage-text');
+    return {
+      cfg: cfg,
+      paths: cfg.legs.map(function (id) { return document.getElementById(id); }),
+      mover: svg.querySelector('.mover'),
+      plane: svg.querySelector('.plane-g'),
+      box: svg.querySelector('.box'),
+      statusText: statusText
+    };
+  }
+
+  const scenes = [
+    bindScene({
+      svgId: 'svg5',
+      statusId: 'status5',
+      legs: ['p5a', 'p5b'],
+      cargo: ['svg-box-own', 'svg-box-cargo'],
+      labels: {
+        leg1: '第一段：母国货飞往 FRA',
+        mid: '在 FRA 卸母国货、装橙色本地货',
+        leg2: '第五航权段：FRA 货飞往 JFK'
+      }
+    }),
+    bindScene({
+      svgId: 'svg6',
+      statusId: 'status6',
+      legs: ['p6a', 'p6b'],
+      cargo: ['svg-box-cargo', 'svg-box-cargo'],
+      labels: {
+        leg1: '头程（第四）：中国货拉回枢纽',
+        mid: '在自家枢纽转板 / 衔接二程',
+        leg2: '二程（第三）：同批货送往 FRA'
+      }
+    })
+  ];
+
+  function drawScene(sc, p) {
+    const s = stateAt(p);
+    const path = sc.paths[s.leg];
+    if (!path || typeof path.getTotalLength !== 'function') return;
+    const len = path.getTotalLength();
+    const dist = s.along * len;
+    const here = path.getPointAtLength(dist);
+    const ahead = path.getPointAtLength(Math.min(len, dist + 2.5));
+    const back = path.getPointAtLength(Math.max(0, dist - 2.5));
+    const angle = Math.atan2(ahead.y - back.y, ahead.x - back.x) * 180 / Math.PI;
+    sc.mover.setAttribute('transform', 'translate(' + here.x.toFixed(1) + ' ' + here.y.toFixed(1) + ')');
+    sc.plane.setAttribute('transform', 'rotate(' + angle.toFixed(1) + ')');
+    sc.box.setAttribute('class', 'box ' + sc.cfg.cargo[s.cargoIdx]);
+    if (sc.statusText) {
+      sc.statusText.textContent = sc.cfg.labels[s.phase];
+    }
+  }
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let running = !prefersReduced;
+  let elapsed = 0;
+  let lastTs = null;
+  const animToggleBtn = document.getElementById('animToggleBtn');
+
+  if (prefersReduced && animToggleBtn) {
+    animToggleBtn.textContent = '▶ 播放动画';
+    scenes.forEach(function (sc) { drawScene(sc, 0.68); });
+  }
+
+  function tick(now) {
+    if (lastTs !== null && running) {
+      elapsed += now - lastTs;
+    }
+    lastTs = now;
+    if (running) {
+      const p = (elapsed % LOOP_MS) / LOOP_MS;
+      scenes.forEach(function (sc) { drawScene(sc, p); });
+    }
+    window.requestAnimationFrame(tick);
+  }
+  window.requestAnimationFrame(tick);
+
+  window.toggleAnimation = function () {
+    running = !running;
+    lastTs = null;
+    if (animToggleBtn) {
+      animToggleBtn.textContent = running ? '⏸ 暂停动画' : '▶ 继续动画';
+    }
+  };
+
+  // ==================== 2. REAL CARGO SCENARIO SWITCHER ====================
+  const CASES = {
+    sq5: {
+      title: 'SQ26 · SIN → FRA → JFK（宽体客机腹舱经典）',
+      badge: '第五航权 · 5th Freedom',
+      badgeClass: 'badge badge-cargo',
+      nodes: [
+        { code: 'SIN', sub: '新加坡（母国）', home: true },
+        { code: 'FRA', sub: '法兰克福（装卸）', home: false },
+        { code: 'JFK', sub: '纽约（第三国）', home: false }
+      ],
+      leg1: { label: '第三航权：SIN → FRA', hot: false },
+      leg2: { label: '第五航权：FRA → JFK（可售）', hot: true },
+      midAction: '在 FRA 卸下新加坡货，并合法装入德国本地货飞 JFK',
+      foot: '新加坡航空的“家”在航线起端（SIN），借助新德、新美双边航权在 FRA–JFK 跨大西洋段直接与德美航司同台收货。',
+      def: '标准第五航权客机腹舱代表：航班源自母国 SIN，在德国 FRA 经停时拥有商业装卸权，可直接承运德国始发赴纽约的客货。',
+      flow: 'SIN→FRA 段消耗的是新德双边第三航权；真正构成第五航权的是 FRA→JFK 这一段，FRA 始发货物无需绕回新加坡。',
+      risk: '此类跨洲长航线前段（SIN→FRA）未卸载的过境货会占用部分腹舱空间，中间站订大批量重货时需提前确认 FRA 站可释放的剩余 payload 与客舱行李挤占。',
+      linkDesc: '前往站内新加坡航空（SQ 618）专馆，查看 SQ 宽体机队与中国出港衔接网络。',
+      linkHref: 'carriers/sq.html',
+      linkText: '查看 SQ 新加坡航空专馆 →'
+    },
+    china5: {
+      title: '外航全货机 · 母国 → HKG / PVG → 第三国（如 UPS 香港 5th 班次）',
+      badge: '第五航权 · 需逐班核权',
+      badgeClass: 'badge badge-cargo',
+      nodes: [
+        { code: 'HOME', sub: '外航母国枢纽', home: true },
+        { code: 'HKG/PVG', sub: '大中华中间站', home: false },
+        { code: 'DEST', sub: '欧/美/亚第三国', home: false }
+      ],
+      leg1: { label: '外航母国 → 中国口岸', hot: false },
+      leg2: { label: '第五航权延伸段（限批复班次）', hot: true },
+      midAction: '仅在获批第五航权的班次上，允许装中国始发货直飞第三国',
+      foot: '例如美国集成商/货航在香港（HKG）持有受配额管控的第五航权周频（如 UPS 持 19 个 HKG 第五航权周频并曾向美交通部申请调整部分至克拉克 CRK）。',
+      def: '高价值货运第五航权：外航货机在大中华大货源口岸（如 HKG、PVG、CGO）经停并向第三国延伸。因为直击中国出口核心蛋糕，通常严格限制周班次与机型。',
+      flow: '对货代而言，这意味着不用经外航母国绕路，在本地就多了一家宽体全货机（B777F / B747F）主舱运力选项。',
+      risk: '千万不要看到“外航货机落中国再飞第三国”就默认能卖——务必先问清：① 这班是否带第五航权装货许可；② 装货配额是否被包板/集成商自用锁满；③ 前段留舱净剩多少吨位。',
+      linkDesc: '前往全球航线库筛选全网 Freighter 主舱通道，横向比对各口岸全货机运力。',
+      linkHref: 'routes.html#cargo=MAIN_DECK',
+      linkText: '去航线库筛全网 Freighter 主舱 →'
+    },
+    me6: {
+      title: 'EK / QR / TK / KE · 中国口岸 → 母国枢纽 → 欧洲 / 美洲 / 非洲',
+      badge: '第六航权 · 6th Freedom',
+      badgeClass: 'badge badge-good',
+      nodes: [
+        { code: 'PVG/CAN/HKG', sub: '中国始发口岸', home: false },
+        { code: 'DXB/DOH/IST', sub: '航司母国枢纽', home: true },
+        { code: 'FRA/GRU/JNB', sub: '第三国目的港', home: false }
+      ],
+      leg1: { label: '第四航权：中国货拉回枢纽', hot: true },
+      leg2: { label: '第三航权：枢纽转飞全球', hot: true },
+      midAction: '在母国枢纽完成拆转板、宽/窄体换机或跨场卡转（如 DWC ↔ DXB）',
+      foot: '中东三强（EK/QR/EY）、土航（TK）、大韩（KE）等是典型的第六航权货运巨擘——把中国出口货吸进自家枢纽，再扇形分发至欧洲二三线、拉美与非洲。',
+      def: '“家在中间”的枢纽中转模式：不需要与中国和目的国签专门的第六航权条约，直接由“中→母国（第四）”与“母国→第三国（第三）”双边航权拼合而成。',
+      flow: '一票主单（AWB）直挂目的港，但货物物理上要在中转枢纽落地衔接第二程航班，通常比直飞多 12–36 小时，换取更广的航点覆盖与主舱大件可达性。',
+      risk: '报价与承诺时效前必核三件事：① 头程与二程班期衔接天数；② 枢纽是否存在双机场跨场 RFS（如 EK 货机主力落 DWC、客机在 DXB）；③ 二程是否从宽体降级为窄体（A320/B737）导致超高板卡壳。',
+      linkDesc: '前往全球航线库查询 FRA / GRU / JNB，一屏对比中国直飞与第六航权枢纽中转方案。',
+      linkHref: 'routes.html#q=FRA',
+      linkText: '去航线库实查 FRA 枢纽中转方案 →'
+    },
+    anc2: {
+      title: '跨太 / 欧线全货机 · 亚洲 → ANC / ALA / GYD（只补油）→ 美洲 / 欧洲',
+      badge: '第二航权 · 非第五航权！',
+      badgeClass: 'badge badge-warn',
+      nodes: [
+        { code: 'PVG/HKG', sub: '亚洲始发枢纽', home: true },
+        { code: 'ANC / ALA', sub: '技术经停补油站', home: false },
+        { code: 'ORD / FRA', sub: '最终商业目的港', home: false }
+      ],
+      leg1: { label: '满载少油起飞，中途补油', hot: false, warn: true },
+      leg2: { label: '补油后直飞目的港（中间不装卸）', hot: false, warn: true },
+      midAction: '⛔ 仅加油、换机组或短停过检——严禁上下商业货物',
+      foot: '很多新人把时刻表里的 via ANC（安克雷奇）或欧线冬季 via ALA（阿拉木图）/ GYD（巴库）误当成第五航权商业经停点，这是最常见的排舱误区。',
+      def: '纯技术经停（第二航权）：目的是在起飞总重（MTOW）硬上限下，用“少带一半油、半路加油”来保住 100 吨级商业 payload，不涉及中间站商业揽货。',
+      flow: '货舱门通常不开展商业装卸作业，整机货从始发港一路封舱飞抵最终目的港；相比直飞硬扛，多花约 2–3 小时地面补油时间，换回十几吨冬季可用载量。',
+      risk: '读航司公开 SKD 或给客户报备选路线时，务必把技术经停站从“可售航点”里剔除；同时冬季中欧线要核清技术经停后的预计落地时刻（ETA）能否赶上目的站 RFS 卡转截单。',
+      linkDesc: '前往《四季高空风向》看板，用 MTOW 载量模拟器亲手算一遍“直飞硬扛 vs 经 ALA/GYD 技术经停补油”差多少吨位。',
+      linkHref: 'winds.html#sec-sim',
+      linkText: '去高空风场看板算补油保载差额 →'
+    }
+  };
+
+  function buildCaseSvg(c) {
+    const stroke1 = c.leg1.warn ? 'var(--warn)' : (c.leg1.hot ? 'var(--cargo)' : 'var(--arc-base)');
+    const dash1 = c.leg1.warn ? '8 5' : (c.leg1.hot ? 'none' : '6 6');
+    const width1 = c.leg1.hot ? 5 : 3.5;
+
+    const stroke2 = c.leg2.warn ? 'var(--warn)' : (c.leg2.hot ? 'var(--cargo)' : 'var(--arc-base)');
+    const dash2 = c.leg2.warn ? '8 5' : (c.leg2.hot ? 'none' : '6 6');
+    const width2 = c.leg2.hot ? 5 : 3.5;
+
+    const xs = [95, 320, 545];
+    const houses = c.nodes.map(function (n, idx) {
+      const x = xs[idx];
+      const cls = n.home ? 'svg-house svg-house-home' : 'svg-house';
+      const homeLabel = n.home ? '<text class="svg-home-txt" x="0" y="32">家</text>' : '';
+      return (
+        '<g transform="translate(' + x + ',112)">' +
+          '<path class="' + cls + '" d="M0 0 L26 20 H18 V42 H-18 V20 H-26 Z"/>' +
+          homeLabel +
+          '<text class="svg-iata" x="0" y="68" style="font-size:19px;">' + n.code + '</text>' +
+          '<text class="svg-sub" x="0" y="87">' + n.sub + '</text>' +
+        '</g>'
+      );
+    }).join('');
+
+    return (
+      '<svg viewBox="0 0 640 208" style="width:100%;height:auto;" role="img" aria-label="' + c.title + '">' +
+        '<path d="M95 106 Q207 14 320 106" fill="none" stroke="' + stroke1 + '" stroke-width="' + width1 + '" stroke-dasharray="' + dash1 + '" stroke-linecap="round"/>' +
+        '<path d="M320 106 Q432 14 545 106" fill="none" stroke="' + stroke2 + '" stroke-width="' + width2 + '" stroke-dasharray="' + dash2 + '" stroke-linecap="round"/>' +
+        '<text x="207" y="42" font-size="13" font-weight="700" text-anchor="middle" fill="' + (c.leg1.warn ? 'var(--warn)' : (c.leg1.hot ? 'var(--cargo)' : 'var(--muted)')) + '">' + c.leg1.label + '</text>' +
+        '<text x="432" y="42" font-size="13" font-weight="700" text-anchor="middle" fill="' + (c.leg2.warn ? 'var(--warn)' : (c.leg2.hot ? 'var(--cargo)' : 'var(--muted)')) + '">' + c.leg2.label + '</text>' +
+        houses +
+      '</svg>' +
+      '<div class="case-mid-pill">中间站动作：' + c.midAction + '</div>'
+    );
+  }
+
+  window.selectCase = function (key) {
+    const c = CASES[key];
+    if (!c) return;
+    document.querySelectorAll('.scenario-tab').forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-case') === key);
+    });
+    document.getElementById('caseRouteTitle').textContent = c.title;
+    const badge = document.getElementById('caseRightBadge');
+    badge.textContent = c.badge;
+    badge.className = c.badgeClass;
+    document.getElementById('caseSvgHost').innerHTML = buildCaseSvg(c);
+    document.getElementById('caseFootNote').textContent = c.foot;
+    document.getElementById('caseDef').textContent = c.def;
+    document.getElementById('caseFlow').textContent = c.flow;
+    document.getElementById('caseRisk').textContent = c.risk;
+    document.getElementById('caseLinkDesc').textContent = c.linkDesc;
+    const linkEl = document.getElementById('caseLinkHref');
+    linkEl.href = c.linkHref;
+    linkEl.textContent = c.linkText;
+  };
+
+  // ==================== 3. INTERACTIVE BOOKING DECISION CHECKER ====================
+  const chkState = { q1: 'direct', q2: 'yes' };
+
+  function renderChecker() {
+    document.querySelectorAll('[data-q1]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-q1') === chkState.q1);
+    });
+    document.querySelectorAll('[data-q2]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-q2') === chkState.q2);
+    });
+    const step2Wrap = document.getElementById('chkStep2Wrap');
+    step2Wrap.style.opacity = chkState.q1 === 'hub' ? '0.42' : '1';
+    step2Wrap.style.pointerEvents = chkState.q1 === 'hub' ? 'none' : 'auto';
+
+    const box = document.getElementById('checkerVerdict');
+    const titleEl = document.getElementById('verdictTitle');
+    const bodyEl = document.getElementById('verdictBody');
+    const ul = document.getElementById('verdictChecks');
+    ul.textContent = '';
+
+    let cls = 'checker-verdict';
+    let title = '';
+    let body = '';
+    let checks = [];
+
+    if (chkState.q1 === 'hub') {
+      cls = 'checker-verdict is-primary';
+      title = '✅ 属于第六航权（经外航母国枢纽中转）—— 常规可订';
+      body = '外航把中国出口货先拉回自家枢纽（第四航权），再转飞第三国（第三航权），不需要额外的第五航权审批。重点不在“能不能装”，而在“中转衔接与机型匹配”。';
+      checks = [
+        '核对头程与二程的衔接窗口（MCT）和一周几班，避开周初/周末衔接断档；',
+        '确认中转枢纽是否涉及跨场卡转（如货机落 DWC、二程客机在 DXB）；',
+        '确认二程机型是否仍为宽体或全货机，防止重货/超高板在枢纽被窄体机卡住。'
+      ];
+    } else if (chkState.q2 === 'yes') {
+      cls = 'checker-verdict';
+      title = '✅ 属于第五航权（顺路捎中国货）—— 可作为直飞补充运力';
+      body = '该外航已同时获得中国与第三国双向许可，可将中国始发货直接装上继续飞第三国。相当于在这条通道多出一家高时效直飞承运人。';
+      checks = [
+        '确认每周哪几天（D1–D7）的班次带第五航权装货许可，避免误把非授权班次报给客户；',
+        '向航司/GSA 核实前段过境货占比，摸清中国中间站真实可释放的剩余 payload 与板位；',
+        '明确截单（CCO）与交仓货站，经停过站地面操作时间通常比始发站更紧。'
+      ];
+    } else if (chkState.q2 === 'tech') {
+      cls = 'checker-verdict is-bad';
+      title = '⛔ 属于第二航权（技术经停）或无装货权 —— 不可售中国始发舱位';
+      body = '飞机虽然落地中国或中途加油点，但只允许补油、换机组或卸载母国来货，法律上不能收中国本地出口货飞往第三国。';
+      checks = [
+        '立即从报价备选清单中剔除该经停段，切勿按公开轨迹或地图连线直接向客户承诺舱位；',
+        '改查同方向有第三/第四航权的中资直飞航司，或切至第六航权枢纽中转方案。'
+      ];
+    } else {
+      cls = 'checker-verdict is-warn';
+      title = '⚠️ 暂不能直接报价 —— 先向航司/GSA 核权再承诺';
+      body = '公开时刻表或航迹软件里的“经停标注”只说明飞机物理落地，不代表该站具备商业揽货许可。未核实前直接报价极易临出运才发现无法订舱。';
+      checks = [
+        '直接问承运人两句话：“该班次在中国站是否持有飞往目的国的第五航权装货许可？”',
+        '“普通货代渠道是否开放散货/整板订舱，还是仅限包机/内部集成商货量？”'
+      ];
+    }
+
+    box.className = cls;
+    titleEl.textContent = title;
+    bodyEl.textContent = body;
+    checks.forEach(function (txt) {
+      const li = document.createElement('li');
+      li.textContent = txt;
+      ul.appendChild(li);
+    });
+  }
+
+  window.setChecker = function (key, val) {
+    chkState[key] = val;
+    renderChecker();
+  };
+
+  // ==================== 4. QUIZ LOGIC ====================
+  const quizResults = {};
+
+  function updateQuizScore() {
+    const answered = Object.keys(quizResults).length;
+    const correct = Object.values(quizResults).filter(Boolean).length;
+    document.getElementById('quizScoreText').textContent =
+      '答题进度：' + answered + ' / 4（答对 ' + correct + ' 题）' + (answered === 4 && correct === 4 ? ' · 全部通关！' : '');
+  }
+
+  document.querySelectorAll('.q-card').forEach(function (card) {
+    const qid = card.getAttribute('data-qid');
+    const explain = card.getAttribute('data-explain') || '';
+    const opts = card.querySelectorAll('.q-opt');
+    const fb = card.querySelector('.q-fb');
+    opts.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        opts.forEach(function (o) { o.classList.remove('is-ok', 'is-bad'); });
+        const ok = btn.hasAttribute('data-ok');
+        btn.classList.add(ok ? 'is-ok' : 'is-bad');
+        quizResults[qid] = ok;
+        fb.className = 'q-fb ' + (ok ? 'is-ok' : 'is-bad');
+        fb.textContent = (ok ? '✅ 答对了：' : '❌ 再想想：') + explain;
+        updateQuizScore();
+      });
+    });
+  });
+
+  window.resetQuiz = function () {
+    Object.keys(quizResults).forEach(function (k) { delete quizResults[k]; });
+    document.querySelectorAll('.q-opt').forEach(function (o) { o.classList.remove('is-ok', 'is-bad'); });
+    document.querySelectorAll('.q-fb').forEach(function (fb) { fb.className = 'q-fb'; fb.textContent = ''; });
+    updateQuizScore();
+  };
+
+  // ==================== 5. THEME TOGGLE & TOP NAV FADE ====================
+  window.toggleTheme = function () {
+    const html = document.documentElement;
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    document.getElementById('themeBtn').textContent = next === 'dark' ? '☀️ 浅色模式' : '🌙 深色模式';
+  };
+
+  (function initTopNav() {
+    const nav = document.querySelector('.site-nav-links');
+    if (!nav) return;
+    function updateFade() {
+      const maxScroll = nav.scrollWidth - nav.clientWidth;
+      if (maxScroll <= 2) {
+        nav.removeAttribute('data-nav-fade');
+        return;
+      }
+      const atStart = nav.scrollLeft <= 3;
+      const atEnd = nav.scrollLeft >= maxScroll - 3;
+      nav.setAttribute('data-nav-fade', (!atStart && !atEnd) ? 'both' : (!atEnd ? 'right' : (!atStart ? 'left' : 'none')));
+    }
+    function centerActive() {
+      const active = nav.querySelector('[aria-current="page"]');
+      const maxScroll = nav.scrollWidth - nav.clientWidth;
+      if (active && maxScroll > 1) {
+        const nr = nav.getBoundingClientRect();
+        const ar = active.getBoundingClientRect();
+        const offsetInNav = (ar.left - nr.left) + nav.scrollLeft;
+        const target = offsetInNav - (nav.clientWidth - ar.width) / 2;
+        nav.scrollLeft = Math.max(0, Math.min(maxScroll, Math.round(target)));
+      }
+      updateFade();
+    }
+    centerActive();
+    requestAnimationFrame(centerActive);
+    window.addEventListener('load', centerActive, { once: true });
+    nav.addEventListener('scroll', updateFade, { passive: true });
+    window.addEventListener('resize', updateFade, { passive: true });
+  })();
+
+  // Init default views
+  selectCase('sq5');
+  renderChecker();
+  updateQuizScore();
+})();
+</script>
+</body>
+</html>
