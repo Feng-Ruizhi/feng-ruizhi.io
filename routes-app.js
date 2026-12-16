@@ -294,7 +294,8 @@
     'BA': { carrier: 'IAG', awb: '125' }, 'BAW': { carrier: 'IAG', awb: '125' }, '英航': { carrier: 'IAG', awb: '125' }, '英国航空': { carrier: 'IAG', awb: '125' }, '英国航空货运': { carrier: 'IAG', awb: '125' }, 'BRITISH AIRWAYS': { carrier: 'IAG', awb: '125' },
     'IB': { carrier: 'IAG', awb: '075' }, 'IBE': { carrier: 'IAG', awb: '075' }, '伊比利亚': { carrier: 'IAG', awb: '075' }, '伊比利亚航空': { carrier: 'IAG', awb: '075' }, '西班牙国家航空': { carrier: 'IAG', awb: '075' }, 'IBERIA': { carrier: 'IAG', awb: '075' },
     'EI': { carrier: 'IAG', awb: '053' }, 'EIN': { carrier: 'IAG', awb: '053' }, '爱尔兰航': { carrier: 'IAG', awb: '053' }, '爱尔兰航空': { carrier: 'IAG', awb: '053' }, 'AER LINGUS': { carrier: 'IAG', awb: '053' },
-    'AA': { carrier: 'AA' }, 'AAL': { carrier: 'AA' }, '美航': { carrier: 'AA' }, '美国航空': { carrier: 'AA' }, '美国航空货运': { carrier: 'AA' }, 'AMERICAN': { carrier: 'AA' }, 'AMERICAN AIRLINES': { carrier: 'AA' }, 'AA CARGO': { carrier: 'AA' }
+    'AA': { carrier: 'AA' }, 'AAL': { carrier: 'AA' }, '美航': { carrier: 'AA' }, '美国航空': { carrier: 'AA' }, '美国航空货运': { carrier: 'AA' }, 'AMERICAN': { carrier: 'AA' }, 'AMERICAN AIRLINES': { carrier: 'AA' }, 'AA CARGO': { carrier: 'AA' },
+    'K4': { carrier: 'K4' }, 'CKS': { carrier: 'K4' }, '康尼': { carrier: 'K4' }, '康尼航空': { carrier: 'K4' }, '卡利塔': { carrier: 'K4' }, '卡利塔航空': { carrier: 'K4' }, 'KALITTA': { carrier: 'K4' }, 'KALITTA AIR': { carrier: 'K4' }
   };
 
   function parseCarrierAndRemainderQuery(rawQ) {
@@ -2214,6 +2215,8 @@
             ? '<div class="transfer-tag is-truck">DFW → ' + esc(hg.hub) + ' 美境二段转运（AA·001 终段空运为单通道窄体纯散舱，禁装 PMC/PAG 宽体大板）</div>'
             : '<div class="transfer-tag is-truck">DFW → ' + esc(hg.hub) + ' 美境保税 RFS 宽体卡班 / 国内宽体二转（衔接 AA·001 双通道宽体下舱限高 ~160cm，规避 DFW 南美连停断档）</div>';
         }
+      } else if (hg.carrier === 'K4') {
+        transferWarn = '<div class="transfer-tag">MIA 枢纽同机改号 / 联运中转（NGB K4961 抵 MIA 改号 K4863→BOG 为原生鼻门 B747-400F；HKG K4243 抵 MIA 改号 K4271→VCP/SCL 为 B777F 无鼻门且属 DHL 枢纽关联层；单票须向 GSA 核实 272 联运条款与控舱方）</div>';
       }
 
       const daysBlocks = hg.tracks.map(function (tr) {
@@ -2661,7 +2664,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'ADD', 'SIN', 'ICN', 'NRT', 'HND', 'TPE', 'KTI', 'LEJ', 'EMA', 'FRA', 'MUC', 'VIE', 'ALA', 'KGF', 'GYD', 'AMS', 'LGG', 'ZAZ', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'DFW', 'LAX', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'SCL', 'EZE', 'SYD', 'WSI'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'ADD', 'SIN', 'ICN', 'NRT', 'HND', 'TPE', 'KTI', 'LEJ', 'EMA', 'FRA', 'MUC', 'VIE', 'ALA', 'KGF', 'GYD', 'AMS', 'LGG', 'ZAZ', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'DFW', 'LAX', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'SCL', 'EZE', 'SYD', 'WSI'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;
