@@ -1,0 +1,2081 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海航货运 2027 国际出口宽体腹舱整板（BSA）运力结构与双轨 EQ 履约看板｜笔记｜冯瑞智</title>
+<meta name="description" content="系统拆解海航货运 2027 国际出口宽体客机腹舱整板（BSA）12大始发口岸×24站运力池、每班2闭口+2开口板位物理切分、北美暑运无闭口与1PMC=3AKE板改箱红线、闭口半月EQ与1:1开口单班独立EQ演练及布伦特燃油联动。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://fengruizhi.cc/hu-belly-bsa.html">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="海航货运 2027 国际出口宽体腹舱整板（BSA）运力结构与双轨 EQ 履约看板｜冯瑞智">
+<meta property="og:description" content="12口岸45线宽体腹舱整板运力图 + 腹舱排载三大底层物理铁律 + 闭口半月EQ/开口单班EQ双板配载演练器 + 7/W四席14板分舱模型与燃油加收测算器。">
+<meta property="og:image" content="https://fengruizhi.cc/og-cover.png">
+<meta property="og:url" content="https://fengruizhi.cc/hu-belly-bsa.html">
+<meta property="og:type" content="article">
+<style>
+:root {
+  --bg-hero-0: #071527;
+  --bg-hero-1: #0C223F;
+  --bg-hero-2: #102A4C;
+  --paper: #F3F6F9;
+  --surface: #FFFFFF;
+  --surface-alt: #F8FAFC;
+  --ink: #0F1C2E;
+  --ink-2: #334155;
+  --ink-muted: #516275;
+  --line: #CBD5E1;
+  --line-soft: #E2E8F0;
+  --brand: #0052CC;
+  --brand-soft: #EFF6FF;
+  --green: #0A755C;
+  --green-soft: #ECFDF5;
+  --amber: #9A5806;
+  --amber-soft: #FEF3C7;
+  --red: #BE2E24;
+  --red-soft: #FEE2E2;
+  --purple: #6D28D9;
+  --purple-soft: #EDE9FE;
+  --sz-h1: 1.66rem;
+  --sz-h2: 1.3rem;
+  --sz-body: 0.95rem;
+  --sz-sm: 0.84375rem;
+  --radius: 8px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-size: var(--sz-body);
+  line-height: 1.56;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-x: hidden;
+}
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.nowrap { white-space: nowrap; }
+
+/* ===== 站点统一外壳（与 cz-can-bsa.html / winds.html 对齐） ===== */
+.site-skip { position: absolute; left: 12px; top: -48px; z-index: 100; padding: 8px 14px; border-radius: 8px; background: var(--brand); color: #fff; text-decoration: none; }
+.site-skip:focus { top: 12px; }
+.site-top-header { background-color: var(--paper); border-bottom: 1px solid var(--line); }
+.site-top-inner, .site-bottom-inner { width: 100%; max-width: 1040px; margin: 0 auto; padding-left: 36px; padding-right: 36px; }
+.site-top-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.site-brand { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.site-nav-links { display: flex; align-items: center; gap: 24px; font-size: 0.875rem; font-weight: 500; color: var(--ink-muted); flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+.site-nav-links::-webkit-scrollbar { display: none; }
+.site-nav-links a { position: relative; padding: 8px 0; color: inherit; text-decoration: none; white-space: nowrap; transition: color 0.16s ease; flex: 0 0 auto; }
+.site-nav-links a:hover, .site-nav-links a[aria-current="page"] { color: var(--ink); }
+.site-nav-links a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background-color: var(--brand); }
+
+.tool-breadcrumb-bar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 10px 16px; padding: 12px 20px; max-width: 1360px; margin: 0 auto;
+  font-size: var(--sz-sm); color: var(--ink-muted);
+}
+.tool-breadcrumb-trail { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tool-breadcrumb-trail a { color: var(--brand); text-decoration: none; font-weight: 600; }
+.tool-breadcrumb-trail a:hover { text-decoration: underline; }
+.tool-breadcrumb-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tool-switch-link {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+  border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
+  color: var(--ink); font-size: var(--sz-sm); font-weight: 600; text-decoration: none;
+}
+.tool-switch-link:hover { border-color: var(--brand); color: var(--brand); }
+
+.wrap { max-width: 1360px; margin: 0 auto; padding: 0 20px; }
+
+/* Section Quick Jump Subnav */
+.subnav {
+  position: sticky; top: 0; z-index: 80;
+  background: rgba(7, 21, 39, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+}
+.subnav .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding-top: 9px; padding-bottom: 9px;
+}
+.brand-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: #F8FAFC; font-weight: 700; font-size: 0.92rem; white-space: nowrap;
+}
+.brand-badge {
+  background: #1D4ED8; color: #FFFFFF; padding: 2px 8px;
+  border-radius: 5px; font-size: var(--sz-sm);
+}
+.links {
+  display: flex; align-items: center; gap: 6px;
+  overflow-x: auto; max-width: 100%; min-width: 0; scrollbar-width: none;
+}
+.links::-webkit-scrollbar { display: none; }
+.links a {
+  flex: 0 0 auto; color: #E2E8F0; text-decoration: none;
+  font-size: var(--sz-sm); padding: 4px 10px; border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+}
+.links a:hover { background: rgba(59, 130, 246, 0.28); color: #FFFFFF; }
+
+.hero {
+  background: linear-gradient(180deg, var(--bg-hero-0) 0%, var(--bg-hero-1) 62%, var(--bg-hero-2) 100%);
+  color: #F8FAFC; padding: 22px 0 24px; border-bottom: 1px solid #1E3A5F;
+}
+.hero-top {
+  display: flex; flex-wrap: wrap; align-items: flex-end;
+  justify-content: space-between; gap: 16px; margin-bottom: 15px;
+}
+.hero h1 {
+  margin: 4px 0 6px; font-size: var(--sz-h1); line-height: 1.28;
+  text-wrap: balance; color: #FFFFFF;
+}
+.eyebrow { font-size: var(--sz-sm); color: #93C5FD; font-weight: 600; }
+.hero-sub { margin: 0; color: #CBD5E1; font-size: var(--sz-body); max-width: 860px; }
+.scope-bar {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  background: rgba(15, 23, 42, 0.55); padding: 5px;
+  border-radius: var(--radius); border: 1px solid rgba(148, 163, 184, 0.28);
+}
+.scope-btn {
+  background: transparent; color: #E2E8F0; border: 1px solid transparent;
+  padding: 6px 11px; border-radius: 6px; font-size: var(--sz-sm); font-weight: 600; cursor: pointer;
+}
+.scope-btn.active { background: #2563EB; color: #FFFFFF; border-color: #60A5FA; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px; margin-bottom: 14px;
+}
+.kpi-card {
+  background: rgba(15, 31, 56, 0.78); border: 1px solid rgba(148, 163, 184, 0.26);
+  border-radius: var(--radius); padding: 12px 13px; min-width: 0;
+}
+.kpi-lbl { font-size: var(--sz-sm); color: #CBD5E1; margin-bottom: 4px; }
+.kpi-val { font-size: 1.36rem; font-weight: 800; color: #FFFFFF; line-height: 1.22; }
+.kpi-sub { font-size: var(--sz-sm); color: #93C5FD; margin-top: 4px; }
+.notice-strip {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; background: rgba(30, 58, 95, 0.65); border: 1px solid rgba(96, 165, 250, 0.38);
+  border-radius: var(--radius); padding: 9px 14px; font-size: var(--sz-sm); color: #F1F5F9;
+}
+
+.badge-tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-weight: 700; font-size: var(--sz-sm); white-space: nowrap; }
+.badge-warn { background: #FEF3C7; color: #92400E; }
+.badge-ok { background: #D1FAE5; color: #065F46; }
+.badge-blue { background: #DBEAFE; color: #1E40AF; }
+.badge-red { background: #FEE2E2; color: #991B1B; }
+.badge-purple { background: #EDE9FE; color: #5B21B6; }
+.badge-slate { background: #E2E8F0; color: #1E293B; }
+
+.sec, header[id] { scroll-margin-top: 58px; }
+.sec { padding: 24px 0 8px; }
+.sec-head {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  justify-content: space-between; gap: 10px; margin-bottom: 14px;
+}
+.sec-head h2 { margin: 0; font-size: var(--sz-h2); color: var(--ink); }
+.sec-desc { margin: 0; font-size: var(--sz-sm); color: var(--ink-muted); }
+.panel {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 16px; min-width: 0; max-width: 100%;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+.panel + .panel { margin-top: 14px; }
+
+/* Section 1: Three Tactical Physical Laws */
+.tac-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+}
+.tac-card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 15px; display: flex; flex-direction: column; gap: 10px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+.tac-card.tac-1 { border-top: 3px solid #0052CC; }
+.tac-card.tac-2 { border-top: 3px solid #D97706; }
+.tac-card.tac-3 { border-top: 3px solid #6D28D9; }
+.tac-kicker { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: var(--sz-sm); font-weight: 700; color: var(--ink-muted); }
+.tac-title { font-size: 1.02rem; font-weight: 800; color: var(--ink); line-height: 1.38; }
+.tac-diagram { background: var(--surface-alt); border: 1px solid var(--line-soft); border-radius: 6px; padding: 10px; }
+.slot-bar { display: flex; width: 100%; min-height: 44px; border-radius: 6px; overflow: hidden; font-size: 0.8125rem; font-weight: 700; }
+.slot-seg { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px; text-align: center; line-height: 1.2; }
+.season-row { display: flex; align-items: center; gap: 8px; font-size: 0.8125rem; font-weight: 700; }
+.season-row + .season-row { margin-top: 7px; }
+.season-lbl { width: 64px; flex: 0 0 auto; color: var(--ink-2); }
+.season-track { flex: 1; display: flex; min-height: 28px; border-radius: 5px; overflow: hidden; font-size: 0.8125rem; }
+.uld-convert-box { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.uld-block { background: #FFFFFF; border: 1px solid var(--line); border-radius: 6px; padding: 8px; text-align: center; font-size: var(--sz-sm); }
+.uld-block.warn-block { background: var(--red-soft); border-color: #FCA5A5; color: var(--red); }
+.tac-body { font-size: 0.89rem; color: var(--ink-2); line-height: 1.56; flex: 1; }
+.tac-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-top: 8px; border-top: 1px dashed var(--line); font-size: var(--sz-sm); }
+.inline-link { color: var(--brand); font-weight: 700; text-decoration: none; cursor: pointer; background: none; border: none; padding: 0; font-size: inherit; }
+.inline-link:hover { text-decoration: underline; }
+
+/* Section 2: Map */
+.mapbox { background: #071629; border: 1px solid #1E3A5F; border-radius: var(--radius); color: #F8FAFC; overflow: hidden; }
+.map-toolbar, .map-subbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+  padding: 10px 12px; background: #0B1E38; border-bottom: 1px solid #1E3A5F;
+}
+.map-subbar { background: #08182E; }
+.tb-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tb-label { font-size: var(--sz-sm); color: #93C5FD; font-weight: 700; margin-right: 2px; }
+.msel {
+  background: #0F2747; color: #F8FAFC; border: 1px solid #2B4C7E;
+  border-radius: 6px; padding: 5px 9px; font-size: var(--sz-sm); font-weight: 600; max-width: 100%;
+}
+.mbtn {
+  background: #0F2747; color: #E2E8F0; border: 1px solid #264573;
+  border-radius: 6px; padding: 5px 10px; font-size: var(--sz-sm); font-weight: 600; cursor: pointer;
+}
+.mbtn:hover:not(:disabled) { background: #1E3A63; color: #FFFFFF; }
+.mbtn.active { background: #2563EB; color: #FFFFFF; border-color: #60A5FA; }
+.mbtn:disabled { opacity: 0.38; cursor: not-allowed; }
+.speed-wrap { display: flex; align-items: center; gap: 6px; font-size: var(--sz-sm); color: #CBD5E1; }
+.speed-wrap input[type="range"] { width: 84px; accent-color: #3B82F6; }
+.legend-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: var(--sz-sm); color: #CBD5E1; }
+.lg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.mapscroll { width: 100%; background: #061325; }
+#worldSvg { display: block; width: 100%; height: auto; touch-action: pan-y; user-select: none; }
+.geo-pin, .lbl-hit { cursor: pointer; }
+.map-detail {
+  padding: 12px 14px; background: #0B1E38; border-top: 1px solid #1E3A5F;
+  font-size: var(--sz-sm); color: #E2E8F0;
+}
+.detail-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.detail-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 8px; margin-top: 10px; }
+.dcard { background: rgba(15, 35, 66, 0.9); border: 1px solid #264573; border-radius: 6px; padding: 9px 11px; line-height: 1.48; }
+.unlock-btn {
+  background: #1E3A63; color: #FFFFFF; border: 1px solid #60A5FA;
+  border-radius: 6px; padding: 4px 10px; font-size: var(--sz-sm); font-weight: 700; cursor: pointer;
+}
+
+/* Controls, Pills & Tables */
+.toolbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.seg-bar { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--surface-alt); padding: 4px; border-radius: 7px; border: 1px solid var(--line); }
+.fbtn {
+  background: transparent; color: var(--ink-2); border: 1px solid transparent;
+  border-radius: 5px; padding: 5px 11px; font-size: var(--sz-sm); font-weight: 600; cursor: pointer;
+}
+.fbtn.active { background: var(--brand); color: #FFFFFF; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.pill-btn {
+  background: var(--surface-alt); color: var(--ink-2); border: 1px solid var(--line);
+  border-radius: 999px; padding: 4px 11px; font-size: var(--sz-sm); font-weight: 600; cursor: pointer;
+}
+.pill-btn:hover { border-color: var(--brand); color: var(--brand); }
+.pill-btn.active { background: var(--brand); color: #FFFFFF; border-color: var(--brand); }
+
+.table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line-soft); border-radius: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: var(--sz-sm); background: var(--surface); }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: middle; }
+th { background: var(--surface-alt); color: var(--ink-2); font-weight: 700; white-space: nowrap; }
+th[data-sort] { cursor: pointer; user-select: none; }
+th[data-sort]:hover { color: var(--brand); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #F8FAFC; }
+
+.mtx-cell { cursor: pointer; transition: background 0.14s ease; border-radius: 5px; padding: 6px 7px; text-align: right; }
+.mtx-cell:hover { outline: 1.5px solid var(--brand); }
+.mtx-cell.selected { outline: 2px solid var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
+
+/* Destination Comparator Cards */
+.comp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.comp-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 7px;
+  padding: 12px 13px; display: flex; flex-direction: column; gap: 8px;
+}
+.comp-card.lowest-rate { border: 2px solid var(--green); background: #F4FBF8; }
+.comp-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.comp-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: var(--surface-alt); padding: 8px; border-radius: 6px; }
+.cm-lbl { font-size: 0.8125rem; color: var(--ink-muted); }
+.cm-num { font-size: 0.96rem; font-weight: 800; color: var(--ink); }
+
+/* Section 4: EQ Dual-Track & 7/W 14-Pallet Slot Allocation */
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.two-col > * { min-width: 0; max-width: 100%; }
+.eq-box { border-radius: 7px; padding: 13px 14px; border: 1px solid var(--line); }
+.eq-box.closed { background: #EFF6FF; border-color: #BFDBFE; }
+.eq-box.open-p { background: #FFF7ED; border-color: #FED7AA; }
+.eq-box-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-weight: 800; margin-bottom: 6px; }
+.sim-box { margin-top: 14px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 7px; padding: 14px; }
+.sim-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
+.form-ctrl { display: flex; flex-direction: column; gap: 5px; font-size: var(--sz-sm); min-width: 0; max-width: 100%; }
+.form-ctrl label { font-weight: 700; color: var(--ink-2); }
+.form-ctrl select, .form-ctrl input[type="text"], .search-input {
+  width: 100%; max-width: 100%; min-width: 0;
+  padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px;
+  font-size: var(--sz-sm); background: #FFFFFF; color: var(--ink);
+}
+.form-ctrl input[type="range"] { width: 100%; accent-color: var(--brand); }
+.sim-kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.sim-kpi { background: #FFFFFF; border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+.kv-lbl { font-size: 0.8125rem; color: var(--ink-muted); }
+.kv-val { font-size: 1.15rem; font-weight: 800; color: var(--ink); margin-top: 2px; }
+
+.slot-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.slot-day-card {
+  background: var(--surface-alt); border: 1px solid var(--line); border-radius: 6px;
+  padding: 9px 8px; display: flex; flex-direction: column; gap: 5px;
+}
+.slot-day-card.peak-day { background: #FFFBEB; border-color: #F59E0B; }
+.slot-day-hdr { font-weight: 800; font-size: var(--sz-sm); color: var(--ink); }
+.slot-pill {
+  display: block; padding: 4px 6px; border-radius: 4px; font-size: 0.8125rem; font-weight: 700; line-height: 1.25;
+}
+.slot-pill.grp4 { background: #DBEAFE; color: #1E40AF; }
+.slot-pill.grp3 { background: #EDE9FE; color: #5B21B6; }
+
+/* Section 5: Cost Structure Calculator */
+.calc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.calc-res-bar {
+  margin-top: 12px; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 7px;
+  padding: 13px 15px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+
+.btn-act {
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 6px; padding: 6px 12px; font-size: var(--sz-sm); font-weight: 600; cursor: pointer;
+}
+.btn-act:hover { border-color: var(--brand); color: var(--brand); }
+.btn-act.primary { background: var(--brand); color: #FFFFFF; border-color: var(--brand); }
+
+.disclaimer-box {
+  margin: 22px 0 28px; padding: 12px 15px; background: var(--surface); border: 1px solid var(--line);
+  border-left: 4px solid var(--brand); border-radius: 6px; font-size: var(--sz-sm); color: var(--ink-muted);
+}
+
+/* Footer */
+.site-bottom-footer { background: var(--surface); border-top: 1px solid var(--line); padding: 22px 0; margin-top: 16px; font-size: var(--sz-sm); color: var(--ink-muted); }
+.site-bottom-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.site-bottom-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.site-bottom-links a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
+.site-bottom-links a:hover { color: var(--brand); }
+
+/* Slide-out Route Rule Drawer */
+.drawer-backdrop {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 120;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+}
+.drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 94vw);
+  background: var(--surface); z-index: 130; box-shadow: -8px 0 28px rgba(15, 23, 42, 0.18);
+  display: none; flex-direction: column;
+}
+.drawer.open { display: flex; }
+.drawer-hdr {
+  padding: 14px 16px; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.drawer-body { padding: 16px; overflow-y: auto; flex: 1; font-size: var(--sz-sm); }
+.kv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.kv-box { background: var(--surface-alt); border: 1px solid var(--line-soft); border-radius: 6px; padding: 9px 11px; }
+
+@media (max-width: 1024px) {
+  .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tac-grid { grid-template-columns: 1fr; }
+  .two-col, .calc-grid { grid-template-columns: 1fr; }
+  .slot-cal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .site-top-inner, .site-bottom-inner { padding-left: 16px; padding-right: 16px; }
+  .site-top-inner { min-height: 58px; gap: 12px; }
+  .site-brand { font-size: 1.15rem; }
+  .site-nav-links { gap: 16px; font-size: 0.84rem; }
+  .subnav { position: static; }
+  .subnav .wrap { flex-wrap: wrap; }
+  .wrap { padding: 0 14px; }
+  .tool-breadcrumb-bar { padding: 10px 14px; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sim-controls, .sim-kpi-grid, .kv-grid, .slot-cal-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<a class="site-skip" href="#overview">跳至正文</a>
+
+<div class="site-top-header">
+  <div class="site-top-inner">
+    <a class="site-brand" href="index.html">冯瑞智</a>
+    <nav class="site-nav-links" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="notes.html" aria-current="page">笔记</a>
+      <a href="routes.html">航线库</a>
+      <a href="calculator.html">学习工具</a>
+      <a href="wechat.html">关于联系</a>
+    </nav>
+  </div>
+</div>
+
+<div class="tool-breadcrumb-bar">
+  <div class="tool-breadcrumb-trail">
+    <a href="notes.html">笔记</a>
+    <span aria-hidden="true">/</span>
+    <a href="notes.html#cat=%E8%88%AA%E7%BA%BF%E4%B8%8E%E8%BF%90%E5%8A%9B">航线与运力</a>
+    <span aria-hidden="true">/</span>
+    <span>海航货运 2027 宽体腹舱整板（BSA）运力与双轨 EQ 履约看板</span>
+  </div>
+  <div class="tool-breadcrumb-actions">
+    <a class="tool-switch-link" href="notes.html#note=2026-12-hu-widebody-belly-bsa-eq">← 返回文字版笔记</a>
+    <a class="tool-switch-link" href="carriers/hu-y8.html">查看 HU/Y8 航线专馆 →</a>
+    <a class="tool-switch-link" href="uld.html">核查 AKE 板改箱尺寸 →</a>
+  </div>
+</div>
+
+<nav class="subnav" aria-label="看板章节导航">
+  <div class="wrap">
+    <div class="brand-pill">
+      <span class="brand-badge">HU · 880</span>
+      <span>宽体腹舱 BSA 与双轨 EQ 看板</span>
+    </div>
+    <div class="links">
+      <a href="#overview">总览指标</a>
+      <a href="#tacticalSec">排载三铁律</a>
+      <a href="#mapSec">全球航线图</a>
+      <a href="#matrixSec">口岸矩阵与横评</a>
+      <a href="#eqSec">双轨EQ与四席排班</a>
+      <a href="#calcSec">整板成本测算器</a>
+      <a href="#tableSec">48线全参数总表</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="overview">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">海航货运 2027 国际出口固定舱位（widebody belly BSA · 不含亚线）机制拆解</div>
+        <h1>12 大始发口岸宽体腹舱整板运力池、排载底层物理机理与双轨 EQ 履约风控看板</h1>
+        <p class="hero-sub">聚焦 45 条宽体腹舱主盘航线（256 板/W 闭口 + 256 板/W 1:1 开口优先）及 3 条联合包板欧美线，系统拆解每班 4 板公约数、北美暑运无闭口、1 PMC = 3 AKE 板改箱红线、半月/单班双轨 EQ 与 7/W 四席分舱机制。</p>
+      </div>
+      <div class="scope-bar" id="heroScope">
+        <button class="scope-btn active" data-scope="ALL">全部腹舱主盘 (45条)</button>
+        <button class="scope-btn" data-scope="HEAVY">重板航线 (25条)</button>
+        <button class="scope-btn" data-scope="FLAT">平板航线 (20条)</button>
+        <button class="scope-btn" data-scope="SEAT4">7/W 四席干线 (3条)</button>
+        <button class="scope-btn" data-scope="SPECIAL">含特殊规则 (19条)</button>
+      </div>
+    </div>
+    <div class="kpi-grid" id="kpiGrid"></div>
+    <div class="notice-strip">
+      <div>
+        <span class="badge-tag badge-blue" style="margin-right:6px;">核算口径</span>
+        周板数、周基准 payload 与起拍基准规模按「计划周班频 × 每班 2 块闭口板 × 单板基重/起拍底价」严格折算（不含竞价溢价及暑期无闭口月份核减）；42 条双席线单席锁定 <code>1板/班</code>，3 条 <code>7/W</code> 四席干线（<code>PEK-MEX / PEK-MAN / PEK-BRU</code>）总计 <code>14板/W</code>，单席选 <code>3/W</code> 或 <code>4/W</code>。
+      </div>
+      <div style="color:#93C5FD;font-weight:600;">示意数字以航司确认为准</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Section 1: Three Physical Belly Laws -->
+  <section class="sec" id="tacticalSec">
+    <div class="sec-head">
+      <h2>一、宽体客机腹舱排载与收货三大底层物理铁律</h2>
+      <p class="sec-desc">从机型行李舱物理余量与集装器锁扣机理出发，看懂 BSA 条款背后的真实装机约束（实操舱位以航司当日配载为准）</p>
+    </div>
+    <div class="tac-grid">
+      <div class="tac-card tac-1">
+        <div class="tac-kicker">
+          <span>底层铁律 01 ｜ 单班整板池切分</span>
+          <span class="badge-tag badge-blue">2 闭口 + 2 开口 = 4 板/班</span>
+        </div>
+        <div class="tac-title">为什么全线统一只放「每班 2 块闭口板 + 2 块 1:1 开口板」？</div>
+        <div class="tac-diagram">
+          <div style="font-size:0.8125rem;color:var(--ink-muted);margin-bottom:5px;font-weight:700;">宽体腹舱扣除旅客行李后单班商业板位切分（示意）：</div>
+          <div class="slot-bar">
+            <div class="slot-seg" style="width:38%;background:#1D4ED8;color:#FFFFFF;">
+              <span>2 块闭口板</span>
+              <span style="font-weight:500;opacity:0.9;">A332/B788 保底线</span>
+            </div>
+            <div class="slot-seg" style="width:38%;background:#0284C7;color:#FFFFFF;border-left:1px solid rgba(255,255,255,0.4);">
+              <span>2 块 1:1 开口板</span>
+              <span style="font-weight:500;opacity:0.9;">常规整板余量</span>
+            </div>
+            <div class="slot-seg" style="width:24%;background:var(--amber-soft);color:var(--amber);border:1px dashed #D97706;">
+              <span>尾舱 1–2 板</span>
+              <span style="font-weight:600;">自营P货+缓冲</span>
+            </div>
+          </div>
+        </div>
+        <div class="tac-body">
+          <code>4 块板</code> 正好是各款宽体客机扣除行李后的<strong>安全最大公约数</strong>：用 <strong>2 块闭口板</strong>守住临时换小机型（<code>A330-200 / B787-8</code>）也不至于频繁拉货违约的底线；再用 <strong>2 块 <code>1:1</code> 开口板</strong>消化常规航班剩余商业板位；大机型（<code>B787-9 / A330-300</code>）多出的 <strong>1–2 块板（或若干 <code>AKE</code> 箱位）</strong>留作航司自营高收益散货（<code>P</code> 运价急件/特货）与换型缓冲垫。
+        </div>
+        <div class="tac-foot">
+          <span style="color:var(--brand);font-weight:700;">全网周容量：256 闭口 + 256 开口 = 512 板/W</span>
+          <span style="color:var(--ink-muted);">弃开口 ≥3 块取消次年匹配权</span>
+        </div>
+      </div>
+
+      <div class="tac-card tac-2">
+        <div class="tac-kicker">
+          <span>底层铁律 02 ｜ 北美暑运无闭口机理</span>
+          <span class="badge-tag badge-warn">7–9月客满重行李挤压</span>
+        </div>
+        <div class="tac-title">为什么 <code>PEK-BOS</code>（7–8月）与 <code>CKG-SEA</code>（7–9月）明确写“无闭口”？</div>
+        <div class="tac-diagram">
+          <div class="season-row">
+            <span class="season-lbl">平季常态</span>
+            <div class="season-track">
+              <div style="width:42%;background:#64748B;color:#FFF;display:flex;align-items:center;justify-content:center;">行李 约10 AKE</div>
+              <div style="width:58%;background:#0A755C;color:#FFF;display:flex;align-items:center;justify-content:center;">商业舱位 约5板 (保2板宽裕)</div>
+            </div>
+          </div>
+          <div class="season-row">
+            <span class="season-lbl" style="color:var(--red);">北美暑运</span>
+            <div class="season-track">
+              <div style="width:76%;background:#BE2E24;color:#FFF;display:flex;align-items:center;justify-content:center;">16–18 AKE 重行李 + 高温油重</div>
+              <div style="width:24%;background:var(--amber-soft);color:var(--red);border:1px solid #FCA5A5;display:flex;align-items:center;justify-content:center;">剩1–2板</div>
+            </div>
+          </div>
+        </div>
+        <div class="tac-body">
+          北美暑运叠加留学生返校季，客座高企且旅客普遍携带 2–3 件重行李（行李箱占用从平季约 <code>10 个 AKE</code> 激增至 <code>16–18 个 AKE</code>），叠加<strong>夏季机场高温减载与跨太平洋长航程航油占重</strong>，平季可放约 5 块板的下货舱在暑期往往仅剩 <strong>1–2 块板甚至只收散货</strong>，物理上无法保住 2 块闭口板，因此协议直接豁免暑期闭口考核。
+        </div>
+        <div class="tac-foot">
+          <div>
+            <button type="button" class="inline-link" data-drawer="BSA-02">查看 PEK-BOS 规则</button>
+            <span> / </span>
+            <button type="button" class="inline-link" data-drawer="BSA-04">查看 CKG-SEA 规则</button>
+          </div>
+          <span style="color:var(--red);font-weight:700;">暑期美线须备妥 Freighter 替代方案</span>
+        </div>
+      </div>
+
+      <div class="tac-card tac-3">
+        <div class="tac-kicker">
+          <span>底层铁律 03 ｜ 现场“板改箱”红线</span>
+          <span class="badge-tag badge-purple">宽 &gt;150cm 托盘卡舱预警</span>
+        </div>
+        <div class="tac-title">为什么协议专门写死 <code>1 PMC = 1 PAG = 3 AKE</code> 容器换算条款？</div>
+        <div class="tac-diagram">
+          <div class="uld-convert-box">
+            <div class="uld-block">
+              <div class="mono" style="font-weight:800;color:var(--brand);">1 × PMC / PAG</div>
+              <div style="color:var(--ink-muted);">整板宽 244 / 224 cm</div>
+            </div>
+            <div style="font-weight:800;color:var(--red);text-align:center;line-height:1.2;font-size:0.8125rem;">
+              <div>缺整板锁位</div>
+              <div>➔ 拆箱 ➔</div>
+            </div>
+            <div class="uld-block warn-block">
+              <div class="mono" style="font-weight:800;">3 × AKE 集装箱</div>
+              <div style="font-weight:700;">底宽153cm｜&gt;150cm卡舱</div>
+            </div>
+          </div>
+        </div>
+        <div class="tac-body">
+          当前后下货舱因旅客行李箱排布单双数不齐、腾不出整块 <code>PMC</code> 导轨锁扣位时，现场配载会将 <strong>1 块整板折算拆装进 3 个 <code>AKE</code> 集装箱</strong>。若收运的是<strong>单件宽度超过 <code>150 cm</code> 的托盘大件或不可拆解木箱</strong>，一旦交货后遇到现场临时“板改箱”，货物无法塞入 <code>AKE</code> 箱门将直接卡舱拉下。
+        </div>
+        <div class="tac-foot">
+          <span style="color:var(--purple);font-weight:700;">收大件前必核腹舱箱门余量</span>
+          <a class="inline-link" href="uld.html">打开 ULD 3D 舱门审单台 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Real Vector World Route Map -->
+  <section class="sec" id="mapSec">
+    <div class="sec-head">
+      <h2>二、12 大口岸始发全球宽体腹舱 BSA 航线网络态势图</h2>
+      <p class="sec-desc">基于真实全球矢量底图与球面大圆/北太平洋走廊绘制；点击任意机场圆点或三字码可锁定查看该站班频、板型基重、起拍底价与附加费规则</p>
+    </div>
+    <div class="mapbox">
+      <div class="map-toolbar">
+        <div class="tb-group">
+          <span class="tb-label">始发口岸</span>
+          <select id="originPick" class="msel" aria-label="始发口岸筛选">
+            <option value="ALL">全部 12 座国内始发口岸</option>
+          </select>
+        </div>
+        <div class="tb-group" id="mapTabs">
+          <button type="button" class="mbtn active" data-tab="GLOBAL">全球全景</button>
+          <button type="button" class="mbtn" data-tab="欧陆">欧陆</button>
+          <button type="button" class="mbtn" data-tab="英爱">英爱</button>
+          <button type="button" class="mbtn" data-tab="美洲">美洲</button>
+          <button type="button" class="mbtn" data-tab="澳新">澳新</button>
+          <button type="button" class="mbtn" data-tab="俄线">俄线</button>
+          <button type="button" class="mbtn" data-tab="非洲">非洲</button>
+          <button type="button" class="mbtn" data-tab="南亚">南亚</button>
+        </div>
+        <div class="tb-group">
+          <select id="stationPick" class="msel" aria-label="目的港快速定位">
+            <option value="__VIEW__">视图全览 (未锁定单站)</option>
+          </select>
+          <button type="button" class="mbtn" id="zoomInBtn" title="放大">+</button>
+          <button type="button" class="mbtn" id="zoomOutBtn" title="缩小">−</button>
+          <button type="button" class="mbtn" id="resetMapBtn">重置视图</button>
+        </div>
+        <div class="speed-wrap">
+          <label for="speedRange">航线流速</label>
+          <input type="range" id="speedRange" min="0" max="100" value="26">
+          <span id="speedVal">慢速</span>
+        </div>
+      </div>
+
+      <div class="map-subbar">
+        <div class="tb-group" id="layers">
+          <span class="tb-label">单板基重档</span>
+          <button type="button" class="mbtn active" data-layer="all">全部板型</button>
+          <button type="button" class="mbtn" data-layer="3000">3000kg 重板</button>
+          <button type="button" class="mbtn" data-layer="2500">2500kg 重板</button>
+          <button type="button" class="mbtn" data-layer="2000">2000kg 平板</button>
+          <button type="button" class="mbtn" data-layer="1850">1850/1800kg 平板</button>
+        </div>
+        <div class="legend-row">
+          <span><i class="lg-dot" style="background:#F43F5E;border:2px solid #FFF"></i>国内始发口岸 (12站)</span>
+          <span><i class="lg-dot" style="background:#FB923C"></i>3000kg 重板</span>
+          <span><i class="lg-dot" style="background:#38BDF8"></i>2500kg 重板</span>
+          <span><i class="lg-dot" style="background:#34D399"></i>2000kg 平板</span>
+          <span><i class="lg-dot" style="background:#A78BFA"></i>1850/1800kg 平板</span>
+          <span><i class="lg-dot" style="background:transparent;border:1.8px dashed #FACC15"></i>EDI 空卡联运锚点</span>
+        </div>
+      </div>
+
+      <div class="mapscroll">
+        <svg id="worldSvg" viewBox="0 0 3600 1360" preserveAspectRatio="xMidYMid meet" role="img" aria-label="海航货运12口岸始发全球宽体腹舱BSA航线网络图">
+          <rect x="0" y="0" width="3600" height="1360" fill="#061325"/>
+          <g id="basemap">
+            <path id="land" d="" fill="#112744" stroke="#112744" stroke-width="0.8"/>
+            <path id="borders" d="" fill="none" stroke="#1F3E66" stroke-width="1.2"/>
+            <path id="china" d="" fill="#16345B" stroke="#3B82F6" stroke-width="2.2"/>
+            <path id="jd" d="" fill="none" stroke="#60A5FA" stroke-width="2.8" stroke-linecap="round"/>
+            <g id="islands"></g>
+          </g>
+          <g id="arcs"></g>
+          <g id="particles"></g>
+          <g id="relays"></g>
+          <g id="labels"></g>
+          <g id="pins"></g>
+        </svg>
+      </div>
+
+      <div class="map-detail" id="detail"></div>
+    </div>
+  </section>
+
+  <!-- Section 3: 12x7 Capacity Matrix & Multi-Origin Destination Comparator -->
+  <section class="sec" id="matrixSec">
+    <div class="sec-head">
+      <h2>三、12 大始发口岸 × 7 大目的区域运力矩阵与同目的站多口岸横评</h2>
+      <p class="sec-desc">点击矩阵任意非空单元格可展开对应航段卡片；点选下方目的港胶囊可横向比对各国内口岸的起拍底本、基重与附加费</p>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar-row">
+        <div>
+          <strong>1. 12 口岸 × 7 区域宽体腹舱运力热力矩阵</strong>
+          <span id="matrixFilterHint" style="margin-left:8px;font-size:var(--sz-sm);color:var(--brand);font-weight:700;"></span>
+        </div>
+        <div class="seg-bar" id="metricSeg">
+          <button type="button" class="fbtn active" data-metric="tons">按周基准 payload (t/W)</button>
+          <button type="button" class="fbtn" data-metric="pallets">按周闭口板数 (板/W)</button>
+          <button type="button" class="fbtn" data-metric="wan">按周起拍规模 (万元/W)</button>
+          <button type="button" class="fbtn" data-metric="seats">按开放席位数 (席)</button>
+        </div>
+      </div>
+      <div class="table-wrap" id="matrixContainer"></div>
+      <div id="matrixDrilldownBox" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar-row">
+        <div>
+          <strong>2. 同目的航点多口岸整板起拍底价与板型横评器</strong>
+          <span style="margin-left:8px;font-size:var(--sz-sm);color:var(--ink-muted);">绿框代表同目的港含口岸/专车附加后的最低折算起拍底本口岸</span>
+        </div>
+      </div>
+      <div class="pill-row" id="destCompPills"></div>
+      <div class="comp-grid" id="destCompCards"></div>
+    </div>
+  </section>
+
+  <!-- Section 4: Dual-Track EQ Simulator & 7/W 4-Seat Slot Allocation -->
+  <section class="sec" id="eqSec">
+    <div class="sec-head">
+      <h2>四、闭口/开口双轨 EQ 配载演练、7/W 四席 14 板分舱模型与三套 EQ 机制横评</h2>
+      <p class="sec-desc">全部 46 条宽体腹舱 BSA 航线统一采用「闭口板（半月通算 EQ）+ 1:1 开口板（单班独立 EQ）」双轨并行考核</p>
+    </div>
+
+    <div class="panel">
+      <div style="font-weight:800;margin-bottom:10px;">1. 一句话吃透「闭口半月 EQ」vs「1:1 开口单班独立 EQ」（附同班双板配载演练器）</div>
+      <div class="two-col">
+        <div class="eq-box closed">
+          <div class="eq-box-title">
+            <span style="color:var(--brand);">闭口板：半月通算 EQ（半月共享流量包）</span>
+            <span class="badge-tag badge-blue">1–15日 / 16–月底通算</span>
+          </div>
+          <div style="font-size:var(--sz-sm);color:var(--ink-2);">
+            <strong>跨班拉平机制：</strong>同一半月周期内，中标席位所有执飞班次的板内实装总重合并考核。淡班欠装 400 kg、旺班超装 400 kg，半月拉齐即可打平，既无亏重死舱费也无超基重费；若半月总实装低于「板数 × 单板基重」，按满基重刚性结算（同一航线不同执飞航司代码分开核算 EQ）。
+          </div>
+        </div>
+        <div class="eq-box open-p">
+          <div class="eq-box-title">
+            <span style="color:var(--red);">1:1 开口板：单班独立 EQ（当班清零单次券）</span>
+            <span class="badge-tag badge-warn">双禁止 · 严禁跨班与同班借重</span>
+          </div>
+          <div style="font-size:var(--sz-sm);color:var(--ink-2);">
+            <strong>两道刚性隔离线：</strong>第一，严禁跨班拉平（当班欠装当场按满基重计收，次班超装照收超基重费）；第二，严禁与同航班闭口板合并计重。<strong>现场打板铁律：优先把 1:1 开口板填满基重，多余尾数或欠重缺口一律留给可半月拉平的闭口板消化。</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-box">
+        <div class="toolbar-row" style="margin-bottom:6px;">
+          <div>
+            <strong>同班双板配载算账演练（以 PEK-MAN 平板 2,000 kg、起拍底价 28.00 元/kg 为例，示意）</strong>
+            <div style="font-size:0.8125rem;color:var(--ink-muted);">假设同航班同时装运 1 块闭口板 + 1 块 1:1 开口板，拖动滑块对比“先填闭口”与“先填开口”的当班死舱损益差</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-act" data-eqpreset="2300,1700">反面踩坑：闭口2300 + 开口1700</button>
+            <button type="button" class="btn-act primary" data-eqpreset="2000,2000">均衡满配：闭口2000 + 开口2000</button>
+            <button type="button" class="btn-act" data-eqpreset="1700,2000">货少止损：闭口1700 + 开口2000</button>
+          </div>
+        </div>
+        <div class="sim-controls">
+          <div class="form-ctrl">
+            <label for="eqSimClosed">同航班「闭口板」实装重量：<span id="eqSimClosedVal" class="mono" style="color:var(--brand);">2300 kg</span>（基重 2,000 kg · 半月通算）</label>
+            <input type="range" id="eqSimClosed" min="1200" max="2800" step="50" value="2300">
+          </div>
+          <div class="form-ctrl">
+            <label for="eqSimOpen">同航班「1:1 开口板」实装重量：<span id="eqSimOpenVal" class="mono" style="color:var(--red);">1700 kg</span>（基重 2,000 kg · 单班独立）</label>
+            <input type="range" id="eqSimOpen" min="1200" max="2800" step="50" value="1700">
+          </div>
+        </div>
+        <div class="sim-kpi-grid" id="eqSimOutput"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar-row" style="margin-bottom:6px;">
+        <div>
+          <strong>2. 7/W 四席每日干线（PEK-MEX / PEK-MAN / PEK-BRU）14 块板数学分舱模型</strong>
+          <div style="font-size:var(--sz-sm);color:var(--ink-muted);">三线均为 7/W × 2板/班 = 14板/W；单席限选 3/W 或 4/W（每班限 1 板），唯一满额排班解为「2席拿 4/W + 2席拿 3/W」，按单板报价从高到低依次选班期（金框 D5–D7 为出口黄金班期）</div>
+        </div>
+      </div>
+      <div class="slot-cal-grid" id="sevenDaySlotGrid"></div>
+
+      <div class="two-col" style="margin-top:14px;">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>7/W 四席干线</th>
+                <th>板型与基重</th>
+                <th class="num">整板起拍底价</th>
+                <th class="num">周总运力 (14板/W)</th>
+                <th>席位切分规则</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><button type="button" class="inline-link mono" data-drawer="BSA-01">PEK-MEX</button></td>
+                <td>重板 3,000 kg</td>
+                <td class="num mono">12.00万 (40.00元/kg)</td>
+                <td class="num mono">42.0 t/W (168.0万)</td>
+                <td>4 席：2席×4/W + 2席×3/W</td>
+              </tr>
+              <tr>
+                <td><button type="button" class="inline-link mono" data-drawer="BSA-13">PEK-MAN</button></td>
+                <td>平板 2,000 kg</td>
+                <td class="num mono">5.60万 (28.00元/kg)</td>
+                <td class="num mono">28.0 t/W (78.4万)</td>
+                <td>4 席：2席×4/W + 2席×3/W</td>
+              </tr>
+              <tr>
+                <td><button type="button" class="inline-link mono" data-drawer="BSA-16">PEK-BRU</button></td>
+                <td>重板 3,000 kg</td>
+                <td class="num mono">7.80万 (26.00元/kg)</td>
+                <td class="num mono">42.0 t/W (109.2万)</td>
+                <td>4 席：2席×4/W + 2席×3/W</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="background:var(--surface-alt);border:1px solid var(--line-soft);border-radius:6px;padding:12px 14px;font-size:var(--sz-sm);color:var(--ink-2);">
+          <div style="font-weight:800;color:var(--ink);margin-bottom:6px;">单席半月 EQ 履约与担保资金基准测算（以 PEK-MAN 起拍底价 5.60 万/板为例，示意）：</div>
+          <div>1. <strong>4/W 席位（如 D1357 组）</strong>：周闭口 <code>4 板 = 8.0 t/W</code>，周起拍基准 <code>22.40 万元/W</code>，1 个半月 EQ 期担保基准约 <code>48.5 万元</code>，全年闭口基准约 <code>1,165 万元</code>（另享每周 4 块 1:1 开口板优先权）。</div>
+          <div style="margin-top:6px;">2. <strong>3/W 席位（如 D246 组）</strong>：周闭口 <code>3 板 = 6.0 t/W</code>，周起拍基准 <code>16.80 万元/W</code>，1 个半月 EQ 期担保基准约 <code>36.4 万元</code>，全年闭口基准约 <code>874 万元</code>（另享每周 3 块 1:1 开口板优先权）。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div style="font-weight:800;margin-bottom:10px;">3. 三套非亚线 EQ 考核机制硬指标横向对比（宽体腹舱闭口 vs 宽体腹舱 1:1 开口 vs 金鹏 Y8 Freighter）</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:150px;">对比维度</th>
+              <th>海航宽体腹舱闭口板（46 条）</th>
+              <th>海航宽体腹舱 1:1 开口板（46 条）</th>
+              <th>金鹏 Y8 欧美 Freighter（2 条）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>适用航线范围</strong></td>
+              <td>主盘 45 条宽体腹舱 + 联合包板 <code>PEK-BER-AMS</code></td>
+              <td>同左（主盘部分航线开口全年平均为重板；<code>PEK-BER-AMS</code> 为开口低板）</td>
+              <td><code>NKG/PVG-AMS</code>（4/W，底价 34 元/kg）、<code>NKG/PVG/JNH-ORD</code>（4/W，底价 48 元/kg）</td>
+            </tr>
+            <tr>
+              <td><strong>EQ 考核周期</strong></td>
+              <td><strong>半月 EQ</strong>（每月 1–15 日、16–月底）</td>
+              <td><strong>单班独立 EQ</strong>（一班一结）</td>
+              <td><strong>两周 EQ + 单班底线混合制</strong>（两周结、第三周付）</td>
+            </tr>
+            <tr>
+              <td><strong>单班完成下限</strong></td>
+              <td>单班无硬下限，半月通算须满「板数 × 单板基重」</td>
+              <td><strong>单班 100% 满基重</strong>（欠重当班照收）</td>
+              <td><strong>每班必须完成包板量 80%</strong>，单班上限 120%</td>
+            </tr>
+            <tr>
+              <td><strong>跨班/跨板借重</strong></td>
+              <td>同一半月内可跨班拉平；同线不同航司代码分开核算</td>
+              <td><strong>双禁止：</strong>不可跨班拉平，亦不可与同班闭口板合并计重</td>
+              <td>仅在每班均 ≥80% 前提下按两周周期汇总结算</td>
+            </tr>
+            <tr>
+              <td><strong>退约与弃板红线</strong></td>
+              <td>提前 6 个月书面提出（6个月内照常履约）+ 另付 1 个 EQ 期运费违约金</td>
+              <td>全年单方面放弃 1:1 开口板累计 <strong>≥ 3 块</strong>，取消下一年度 BSA 最高价匹配权</td>
+              <td>提前 2 个月书面申请 + 罚 2 个月固定协议货量运费；固定量须搭 ≥1:1 浮动量</td>
+            </tr>
+            <tr>
+              <td><strong>担保形式与资金占用</strong></td>
+              <td>1 个半月 EQ 期预估闭口运费，支持现金 / 银行保函 / CASS</td>
+              <td>随行就市公布价按单班结算</td>
+              <td><strong>纯现金押金 = 3 周预估运费</strong>（不支持保函或 CASS）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Special Route Rules, Cost Calculator & Contract Guardrails -->
+  <section class="sec" id="calcSec">
+    <div class="sec-head">
+      <h2>五、整板成本结构与布伦特燃油联动试算器、特殊航线风控与履约条款矩阵</h2>
+      <p class="sec-desc">综合整板起拍底价、口岸/专车附加、小票与带电特货混装加收、ICE 布伦特原油联动及竞价加价阶梯（最小 1,000 元/板）</p>
+    </div>
+
+    <div class="panel">
+      <div style="font-weight:800;margin-bottom:10px;">1. 45 条宽体腹舱 BSA 整板满基重成本结构试算器（示意）</div>
+      <div class="calc-grid">
+        <div class="form-ctrl">
+          <label for="calcRoute">1. 选择 BSA 航线（45 条）</label>
+          <select id="calcRoute"></select>
+        </div>
+        <div class="form-ctrl">
+          <label for="calcCargo">2. 混装品类与单票毛重档位</label>
+          <select id="calcCargo">
+            <option value="gen_100">普货（单票 ≥ 100kg，+0 元/kg）</option>
+            <option value="gen_u100">小票普货（单票 &lt; 100kg，按毛重 +4 元/kg）</option>
+            <option value="bat_100">带电货物（单票 ≥ 100kg，按毛重 +2 元/kg）</option>
+            <option value="bat_u100">小票带电（单票 &lt; 100kg，按毛重 +6 元/kg）</option>
+            <option value="spc_100">非带电特货/温敏（单票 ≥ 100kg，按毛重 +4 元/kg）</option>
+            <option value="spc_u100">小票非带电特货（单票 &lt; 100kg，按毛重 +8 元/kg）</option>
+          </select>
+        </div>
+        <div class="form-ctrl">
+          <label for="calcOil">3. ICE 布伦特原油均价档（USD/桶）</label>
+          <select id="calcOil">
+            <option value="0">79.99 及以下（执行协议价，+0）</option>
+            <option value="1">80.00 – 89.99（+1 元 × 整板基重）</option>
+            <option value="2">90.00 – 99.99（+2 元 × 整板基重）</option>
+            <option value="3">100.00 – 109.99（+3 元 × 整板基重）</option>
+            <option value="4">110.00 – 119.99（+4 元 × 整板基重）</option>
+            <option value="5">120.00 – 129.99（+5 元 × 整板基重）</option>
+          </select>
+        </div>
+        <div class="form-ctrl">
+          <label for="calcPrem">4. 假设竞价加价阶梯（示意：<span id="calcPremVal" class="mono">+0</span> 千元/板）</label>
+          <input type="range" id="calcPrem" min="0" max="25" step="1" value="0">
+        </div>
+      </div>
+      <div class="calc-res-bar" id="calcOutput"></div>
+    </div>
+
+    <div class="two-col" style="margin-top:14px;">
+      <div class="panel">
+        <div style="font-weight:800;margin-bottom:10px;">2. 五类特殊规则航线实操风控清单</div>
+        <div class="table-wrap" id="specialRoutesTableWrap"></div>
+      </div>
+
+      <div class="panel">
+        <div style="font-weight:800;margin-bottom:10px;">3. 宽体腹舱 BSA 八大核心履约条款速查</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:145px;">条款维度</th>
+                <th>官方机制与边界摘要</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 周期与竞价阶梯</strong></td>
+                <td>执行期 <code>2027-01-01</code> 至 <code>2027-12-31</code>；投标保证金 20 万元；最小加价阶梯 <code>1,000 元/板</code>，须覆盖全班期，禁联合竞价与转包。</td>
+              </tr>
+              <tr>
+                <td><strong>2. 半月 EQ 与担保</strong></td>
+                <td>每月 1–15 日、16–月底半月结；按 1 个 EQ 期预估闭口运费提供现金/银行保函/CASS 担保，欠重不予调减。</td>
+              </tr>
+              <tr>
+                <td><strong>3. 提前退约高压线</strong></td>
+                <td>须<strong>提前 6 个月书面提出</strong>（期间照常履约结算），并另付 <strong>1 个 EQ 期闭口运费违约金</strong>（支持跨合同抵扣保证金）。</td>
+              </tr>
+              <tr>
+                <td><strong>4. 1:1 开口与匹配权</strong></td>
+                <td>享同航线 1:1 开口板优先权（随行就市，单班独立 EQ）；全年单方面弃板 <strong>≥ 3 块</strong>取消次年最高报价匹配权。</td>
+              </tr>
+              <tr>
+                <td><strong>5. 超基重与板外溢出</strong></td>
+                <td><strong>板内超基重</strong>按系统当期固定超基重单价（每 EQ 期可调）核算；<strong>板外溢出</strong>按当期 <code>P</code> 运价结算（不适用 <code>M</code> 运价）。</td>
+              </tr>
+              <tr>
+                <td><strong>6. 板型折算与减班</strong></td>
+                <td>签约板型为 <code>PMC / PAG</code>，现场调整按 <code>1 PMC = 1 PAG = 3 AKE</code> 折算；换季实飞班次 &lt; 计划班次按实飞考核。</td>
+              </tr>
+              <tr>
+                <td><strong>7. 小票与特货加收</strong></td>
+                <td>毛重计入基重，另按毛重加收：<code>&lt;100kg</code> 普货 +4 元/kg；<code>≥100kg</code> 带电 +2、非带电特货 +4 元/kg；<code>&lt;100kg</code> 带电 +6、非带电特货 +8 元/kg。</td>
+              </tr>
+              <tr>
+                <td><strong>8. 口岸费与原油联动</strong></td>
+                <td><code>SZX</code> 出港库区服务费 +1 元/kg；<code>CKG</code> 本地交运 +1 元/kg；<code>PEK-EDI-LHR</code> 仅收 <code>LHR</code> 货，卡车段按 P 运价差 + 专车费 2 元/kg；布伦特 80 美金起每 +10 美金上调 +1 元×基重。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Master Sortable Table (45 Main + 48 EQ Full View) -->
+  <section class="sec" id="tableSec">
+    <div class="sec-head">
+      <h2>六、2027 全量 48 条非亚线 BSA 航线运力参数与双轨 EQ 规则总表</h2>
+      <p class="sec-desc">支持在「45 条宽体腹舱主盘参数可排序表」与「48 条非亚线（含联合包板与 Y8 Freighter）双轨 EQ 规则表」间切换，并可导出 CSV</p>
+    </div>
+    <div class="panel">
+      <div class="toolbar-row">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          <div class="seg-bar" id="tableModeSeg">
+            <button type="button" class="fbtn active" data-tmode="main45">45 条宽体腹舱主盘参数表</button>
+            <button type="button" class="fbtn" data-tmode="eq48">48 条非亚线双轨 EQ 规则总表</button>
+          </div>
+          <input type="text" id="tableSearch" class="search-input" placeholder="输入三字码(如 LHR/BRU/SZX)或货带过滤..." aria-label="航线参数表检索">
+          <span id="tableCountHint" style="font-size:var(--sz-sm);color:var(--ink-muted);font-weight:600;"></span>
+        </div>
+        <button type="button" class="btn-act" id="exportCsvBtn">导出当前筛选表 CSV</button>
+      </div>
+      <div class="table-wrap" id="masterTableWrap"></div>
+    </div>
+
+    <div class="disclaimer-box">
+      <strong>免责与学习口径说明：</strong>本交互看板基于公开竞标通知与包板规则整理，仅用于国际空运宽体客机腹舱排载物理机理、容器置换红线及 BSA / EQ 履约机制的实务学习拆解，不含任何货代企业名称、席位归属或实际成交价格。文中起拍基准价、燃油阶梯及试算器输出均为示意数字，实际执飞班期、运价及协议细则以航司官方最新确认为准（示意数字以航司确认为准）。
+    </div>
+  </section>
+</main>
+
+<!-- Slide-out Route Rule Drawer -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="detailDrawer" aria-label="航线规则详情">
+  <div class="drawer-hdr">
+    <strong id="drawerTitle" style="font-size:1.05rem;">BSA 航线规则档案</strong>
+    <button type="button" class="btn-act" id="closeDrawerBtn">关闭</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<footer class="site-bottom-footer">
+  <div class="site-bottom-inner">
+    <span>© 2026 冯瑞智 · 深圳大运国际航空货运</span>
+    <div class="site-bottom-links">
+      <a href="index.html">返回首页</a>
+      <a href="notes.html">全部笔记</a>
+      <a href="routes.html">全球航线库</a>
+      <a href="calculator.html">学习工具</a>
+      <a href="wechat.html">关于与联系</a>
+      <a href="https://www.linkedin.com/in/%E7%91%9E%E6%99%BA-%E5%86%AF-088648386/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script src="world-map-geo.js?v=20261216-1"></script>
+<script id="huBsaData" type="application/json">{"proj":{"lon_min":-34.0,"lat_max":80.0,"lat_min":-48.0,"w":3600.0,"h":1360.0},"airports":{"PEK":{"coord":[40.0842,116.5927],"role":"ORIGIN","belt":"华北"},"PKX":{"coord":[39.5092,116.4106],"role":"ORIGIN","belt":"华北"},"TAO":{"coord":[36.3696,120.0851],"role":"ORIGIN","belt":"华东及山东"},"PVG":{"coord":[31.1434,121.8052],"role":"ORIGIN","belt":"华东及山东"},"HGH":{"coord":[30.2295,120.4344],"role":"ORIGIN","belt":"华东及山东"},"SZX":{"coord":[22.6388,113.804],"role":"ORIGIN","belt":"华南及海南"},"HAK":{"coord":[19.9349,110.4589],"role":"ORIGIN","belt":"华南及海南"},"CKG":{"coord":[29.7192,106.6416],"role":"ORIGIN","belt":"西南"},"TFU":{"coord":[30.319,104.445],"role":"ORIGIN","belt":"西南"},"XIY":{"coord":[34.4471,108.7515],"role":"ORIGIN","belt":"华中及西北"},"CSX":{"coord":[28.1916,113.2235],"role":"ORIGIN","belt":"华中及西北"},"CGO":{"coord":[34.5197,113.8408],"role":"ORIGIN","belt":"华中及西北"},"EDI":{"coord":[55.9508,-3.3615],"role":"RELAY","region":"英爱"},"MEX":{"coord":[19.4361,-99.0719],"role":"DEST","region":"美洲"},"BOS":{"coord":[42.3656,-71.0096],"role":"DEST","region":"美洲"},"SEA":{"coord":[47.4482,-122.3112],"role":"DEST","region":"美洲"},"YYZ":{"coord":[43.6806,-79.627],"role":"DEST","region":"美洲"},"YVR":{"coord":[49.1937,-123.1893],"role":"DEST","region":"美洲"},"LHR":{"coord":[51.47,-0.4543],"role":"DEST","region":"英爱"},"MAN":{"coord":[53.3537,-2.275],"role":"DEST","region":"英爱"},"DUB":{"coord":[53.4264,-6.2499],"role":"DEST","region":"英爱"},"BRU":{"coord":[50.9014,4.4844],"role":"DEST","region":"欧陆"},"MAD":{"coord":[40.4887,-3.57],"role":"DEST","region":"欧陆"},"CDG":{"coord":[49.0097,2.5479],"role":"DEST","region":"欧陆"},"MXP":{"coord":[45.6301,8.7255],"role":"DEST","region":"欧陆"},"FCO":{"coord":[41.8045,12.2508],"role":"DEST","region":"欧陆"},"PRG":{"coord":[50.1009,14.2599],"role":"DEST","region":"欧陆"},"BEG":{"coord":[44.8184,20.3091],"role":"DEST","region":"欧陆"},"VIE":{"coord":[48.1103,16.5697],"role":"DEST","region":"欧陆"},"OSL":{"coord":[60.1939,11.1004],"role":"DEST","region":"欧陆"},"SVO":{"coord":[55.9726,37.4146],"role":"DEST","region":"俄线"},"LED":{"coord":[59.8003,30.2625],"role":"DEST","region":"俄线"},"CAI":{"coord":[30.1219,31.4056],"role":"DEST","region":"非洲"},"AKL":{"coord":[-37.0109,174.7902],"role":"DEST","region":"澳新"},"SYD":{"coord":[-33.9461,151.1772],"role":"DEST","region":"澳新"},"MEL":{"coord":[-37.6658,144.8373],"role":"DEST","region":"澳新"},"MLE":{"coord":[4.1918,73.5291],"role":"DEST","region":"南亚"}},"routes":[{"id":"BSA-01","seq":1,"code":"PEK-MEX","origin":"PEK","belt":"华北","dest":"MEX","via":"","region":"美洲","freq":7,"unitType":"重板","unitKg":3000,"unitsPerFlight":2,"weeklyPallets":14,"weeklyTons":42.0,"unitPriceWan":12.0,"baseRateKg":40.0,"surchargeKg":0.0,"weeklyWan":168.0,"seatCount":4,"allocRule":"单席选 3或4板/W (1板/班)，按单板报价排序选班期","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-02","seq":2,"code":"PEK-BOS","origin":"PEK","belt":"华北","dest":"BOS","via":"","region":"美洲","freq":3,"unitType":"平板","unitKg":2000,"unitsPerFlight":2,"weeklyPallets":6,"weeklyTons":12.0,"unitPriceWan":7.0,"baseRateKg":35.0,"surchargeKg":0.0,"weeklyWan":42.0,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"7–8月无闭口","note":"7-8月无闭口"},{"id":"BSA-03","seq":3,"code":"PEK-SEA","origin":"PEK","belt":"华北","dest":"SEA","via":"","region":"美洲","freq":2,"unitType":"重板","unitKg":3000,"unitsPerFlight":2,"weeklyPallets":4,"weeklyTons":12.0,"unitPriceWan":7.2,"baseRateKg":24.0,"surchargeKg":0.0,"weeklyWan":28.8,"seatCount":2,"allocRule":"单席锁定 1板/班 (PEK/CKG双线同投)","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":"与CKG-SEA绑定竞投"},{"id":"BSA-04","seq":4,"code":"CKG-SEA","origin":"CKG","belt":"西南","dest":"SEA","via":"","region":"美洲","freq":1,"unitType":"重板","unitKg":3000,"unitsPerFlight":2,"weeklyPallets":2,"weeklyTons":6.0,"unitPriceWan":7.2,"baseRateKg":24.0,"surchargeKg":1.0,"weeklyWan":14.4,"seatCount":2,"allocRule":"单席锁定 1板/班 (PEK/CKG双线同投)","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"7–9月无闭口","note":"7-9月无闭口；CKG本地交运+1元/kg；与PEK-SEA绑定"},{"id":"BSA-05","seq":5,"code":"PEK-YYZ","origin":"PEK","belt":"华北","dest":"YYZ","via":"","region":"美洲","freq":1,"unitType":"平板","unitKg":2000,"unitsPerFlight":2,"weeklyPallets":2,"weeklyTons":4.0,"unitPriceWan":7.4,"baseRateKg":37.0,"surchargeKg":0.0,"weeklyWan":14.8,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-06","seq":6,"code":"SZX-YVR","origin":"SZX","belt":"华南及海南","dest":"YVR","via":"","region":"美洲","freq":1,"unitType":"重板","unitKg":2500,"unitsPerFlight":2,"weeklyPallets":2,"weeklyTons":5.0,"unitPriceWan":7.5,"baseRateKg":30.0,"surchargeKg":1.0,"weeklyWan":15.0,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":"SZX库区服务费+1元/kg"},{"id":"BSA-07","seq":7,"code":"TAO-YVR","origin":"TAO","belt":"华东及山东","dest":"YVR","via":"","region":"美洲","freq":2,"unitType":"重板","unitKg":2500,"unitsPerFlight":2,"weeklyPallets":4,"weeklyTons":10.0,"unitPriceWan":7.5,"baseRateKg":30.0,"surchargeKg":0.0,"weeklyWan":30.0,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-08","seq":8,"code":"XIY-LHR","origin":"XIY","belt":"华中及西北","dest":"LHR","via":"","region":"英爱","freq":2,"unitType":"重板","unitKg":3000,"unitsPerFlight":2,"weeklyPallets":4,"weeklyTons":12.0,"unitPriceWan":7.5,"baseRateKg":25.0,"surchargeKg":0.0,"weeklyWan":30.0,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-09","seq":9,"code":"CKG-LHR","origin":"CKG","belt":"西南","dest":"LHR","via":"","region":"英爱","freq":2,"unitType":"重板","unitKg":3000,"unitsPerFlight":2,"weeklyPallets":4,"weeklyTons":12.0,"unitPriceWan":7.8,"baseRateKg":26.0,"surchargeKg":1.0,"weeklyWan":31.2,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":"CKG本地交运+1元/kg"},{"id":"BSA-10","seq":10,"code":"CSX-LHR","origin":"CSX","belt":"华中及西北","dest":"LHR","via":"","region":"英爱","freq":3,"unitType":"重板","unitKg":3000,"unitsPerFlight":2,"weeklyPallets":6,"weeklyTons":18.0,"unitPriceWan":8.1,"baseRateKg":27.0,"surchargeKg":0.0,"weeklyWan":48.6,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-11","seq":11,"code":"TAO-LHR","origin":"TAO","belt":"华东及山东","dest":"LHR","via":"","region":"英爱","freq":3,"unitType":"平板","unitKg":1850,"unitsPerFlight":2,"weeklyPallets":6,"weeklyTons":11.1,"unitPriceWan":5.37,"baseRateKg":29.03,"surchargeKg":0.0,"weeklyWan":32.22,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-12","seq":12,"code":"HAK-LHR","origin":"HAK","belt":"华南及海南","dest":"LHR","via":"","region":"英爱","freq":1,"unitType":"平板","unitKg":1850,"unitsPerFlight":2,"weeklyPallets":2,"weeklyTons":3.7,"unitPriceWan":5.0,"baseRateKg":27.03,"surchargeKg":0.0,"weeklyWan":10.0,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-13","seq":13,"code":"PEK-MAN","origin":"PEK","belt":"华北","dest":"MAN","via":"","region":"英爱","freq":7,"unitType":"平板","unitKg":2000,"unitsPerFlight":2,"weeklyPallets":14,"weeklyTons":28.0,"unitPriceWan":5.6,"baseRateKg":28.0,"surchargeKg":0.0,"weeklyWan":78.4,"seatCount":4,"allocRule":"单席选 3或4板/W (1板/班)，按单板报价排序选班期","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-14","seq":14,"code":"PEK-EDI-LHR","origin":"PEK","belt":"华北","dest":"LHR","via":"EDI","region":"英爱","freq":4,"unitType":"重板","unitKg":2500,"unitsPerFlight":2,"weeklyPallets":8,"weeklyTons":20.0,"unitPriceWan":5.5,"baseRateKg":22.0,"surchargeKg":2.0,"weeklyWan":44.0,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":"仅收LHR目的货；底价为PEK-EDI空运段，EDI-LHR卡车按P运价价差+专车费2元/kg"},{"id":"BSA-15","seq":15,"code":"PEK-DUB","origin":"PEK","belt":"华北","dest":"DUB","via":"","region":"英爱","freq":4,"unitType":"平板","unitKg":2000,"unitsPerFlight":2,"weeklyPallets":8,"weeklyTons":16.0,"unitPriceWan":5.4,"baseRateKg":27.0,"surchargeKg":0.0,"weeklyWan":43.2,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-16","seq":16,"code":"PEK-BRU","origin":"PEK","belt":"华北","dest":"BRU","via":"","region":"欧陆","freq":7,"unitType":"重板","unitKg":3000,"unitsPerFlight":2,"weeklyPallets":14,"weeklyTons":42.0,"unitPriceWan":7.8,"baseRateKg":26.0,"surchargeKg":0.0,"weeklyWan":109.2,"seatCount":4,"allocRule":"单席选 3或4板/W (1板/班)，按单板报价排序选班期","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-17","seq":17,"code":"PVG-BRU","origin":"PVG","belt":"华东及山东","dest":"BRU","via":"","region":"欧陆","freq":3,"unitType":"重板","unitKg":3000,"unitsPerFlight":2,"weeklyPallets":6,"weeklyTons":18.0,"unitPriceWan":8.7,"baseRateKg":29.0,"surchargeKg":0.0,"weeklyWan":52.2,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-18","seq":18,"code":"CKG-BRU","origin":"CKG","belt":"西南","dest":"BRU","via":"","region":"欧陆","freq":3,"unitType":"重板","unitKg":3000,"unitsPerFlight":2,"weeklyPallets":6,"weeklyTons":18.0,"unitPriceWan":7.8,"baseRateKg":26.0,"surchargeKg":1.0,"weeklyWan":46.8,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":"CKG本地交运+1元/kg"},{"id":"BSA-19","seq":19,"code":"CKG-MAD","origin":"CKG","belt":"西南","dest":"MAD","via":"","region":"欧陆","freq":3,"unitType":"平板","unitKg":1850,"unitsPerFlight":2,"weeklyPallets":6,"weeklyTons":11.1,"unitPriceWan":5.18,"baseRateKg":28.0,"surchargeKg":1.0,"weeklyWan":31.08,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":"CKG本地交运+1元/kg"},{"id":"BSA-20","seq":20,"code":"SZX-CDG","origin":"SZX","belt":"华南及海南","dest":"CDG","via":"","region":"欧陆","freq":2,"unitType":"平板","unitKg":1850,"unitsPerFlight":2,"weeklyPallets":4,"weeklyTons":7.4,"unitPriceWan":5.55,"baseRateKg":30.0,"surchargeKg":1.0,"weeklyWan":22.2,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":"SZX库区服务费+1元/kg"},{"id":"BSA-21","seq":21,"code":"CKG-CDG","origin":"CKG","belt":"西南","dest":"CDG","via":"","region":"欧陆","freq":2,"unitType":"重板","unitKg":3000,"unitsPerFlight":2,"weeklyPallets":4,"weeklyTons":12.0,"unitPriceWan":7.8,"baseRateKg":26.0,"surchargeKg":1.0,"weeklyWan":31.2,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":"CKG本地交运+1元/kg"},{"id":"BSA-22","seq":22,"code":"XIY-CDG","origin":"XIY","belt":"华中及西北","dest":"CDG","via":"","region":"欧陆","freq":1,"unitType":"重板","unitKg":3000,"unitsPerFlight":2,"weeklyPallets":2,"weeklyTons":6.0,"unitPriceWan":7.5,"baseRateKg":25.0,"surchargeKg":0.0,"weeklyWan":15.0,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-23","seq":23,"code":"SZX-MXP","origin":"SZX","belt":"华南及海南","dest":"MXP","via":"","region":"欧陆","freq":3,"unitType":"平板","unitKg":1850,"unitsPerFlight":2,"weeklyPallets":6,"weeklyTons":11.1,"unitPriceWan":5.18,"baseRateKg":28.0,"surchargeKg":1.0,"weeklyWan":31.08,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":"SZX库区服务费+1元/kg"},{"id":"BSA-24","seq":24,"code":"CKG-MXP","origin":"CKG","belt":"西南","dest":"MXP","via":"","region":"欧陆","freq":2,"unitType":"重板","unitKg":3000,"unitsPerFlight":2,"weeklyPallets":4,"weeklyTons":12.0,"unitPriceWan":7.2,"baseRateKg":24.0,"surchargeKg":1.0,"weeklyWan":28.8,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":"CKG本地交运+1元/kg"},{"id":"BSA-25","seq":25,"code":"SZX-FCO","origin":"SZX","belt":"华南及海南","dest":"FCO","via":"","region":"欧陆","freq":3,"unitType":"平板","unitKg":1850,"unitsPerFlight":2,"weeklyPallets":6,"weeklyTons":11.1,"unitPriceWan":5.0,"baseRateKg":27.03,"surchargeKg":1.0,"weeklyWan":30.0,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":"SZX库区服务费+1元/kg"},{"id":"BSA-26","seq":26,"code":"CKG-FCO","origin":"CKG","belt":"西南","dest":"FCO","via":"","region":"欧陆","freq":2,"unitType":"平板","unitKg":1850,"unitsPerFlight":2,"weeklyPallets":4,"weeklyTons":7.4,"unitPriceWan":4.81,"baseRateKg":26.0,"surchargeKg":1.0,"weeklyWan":19.24,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":"CKG本地交运+1元/kg"},{"id":"BSA-27","seq":27,"code":"PEK-PRG","origin":"PEK","belt":"华北","dest":"PRG","via":"","region":"欧陆","freq":3,"unitType":"重板","unitKg":3000,"unitsPerFlight":2,"weeklyPallets":6,"weeklyTons":18.0,"unitPriceWan":8.1,"baseRateKg":27.0,"surchargeKg":0.0,"weeklyWan":48.6,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-28","seq":28,"code":"PEK-BEG","origin":"PEK","belt":"华北","dest":"BEG","via":"","region":"欧陆","freq":2,"unitType":"重板","unitKg":3000,"unitsPerFlight":2,"weeklyPallets":4,"weeklyTons":12.0,"unitPriceWan":7.8,"baseRateKg":26.0,"surchargeKg":0.0,"weeklyWan":31.2,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-29","seq":29,"code":"TFU-VIE","origin":"TFU","belt":"西南","dest":"VIE","via":"","region":"欧陆","freq":3,"unitType":"重板","unitKg":3000,"unitsPerFlight":2,"weeklyPallets":6,"weeklyTons":18.0,"unitPriceWan":6.6,"baseRateKg":22.0,"surchargeKg":0.0,"weeklyWan":39.6,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-30","seq":30,"code":"PEK-OSL","origin":"PEK","belt":"华北","dest":"OSL","via":"","region":"欧陆","freq":3,"unitType":"重板","unitKg":3000,"unitsPerFlight":2,"weeklyPallets":6,"weeklyTons":18.0,"unitPriceWan":6.9,"baseRateKg":23.0,"surchargeKg":0.0,"weeklyWan":41.4,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-31","seq":31,"code":"TAO-SVO","origin":"TAO","belt":"华东及山东","dest":"SVO","via":"","region":"俄线","freq":3,"unitType":"重板","unitKg":2500,"unitsPerFlight":2,"weeklyPallets":6,"weeklyTons":15.0,"unitPriceWan":6.25,"baseRateKg":25.0,"surchargeKg":0.0,"weeklyWan":37.5,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-32","seq":32,"code":"HGH-SVO","origin":"HGH","belt":"华东及山东","dest":"SVO","via":"","region":"俄线","freq":3,"unitType":"重板","unitKg":3000,"unitsPerFlight":2,"weeklyPallets":6,"weeklyTons":18.0,"unitPriceWan":7.5,"baseRateKg":25.0,"surchargeKg":0.0,"weeklyWan":45.0,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-33","seq":33,"code":"CKG-SVO","origin":"CKG","belt":"西南","dest":"SVO","via":"","region":"俄线","freq":2,"unitType":"重板","unitKg":3000,"unitsPerFlight":2,"weeklyPallets":4,"weeklyTons":12.0,"unitPriceWan":7.2,"baseRateKg":24.0,"surchargeKg":1.0,"weeklyWan":28.8,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":"CKG本地交运+1元/kg"},{"id":"BSA-34","seq":34,"code":"HAK-SVO","origin":"HAK","belt":"华南及海南","dest":"SVO","via":"","region":"俄线","freq":5,"unitType":"平板","unitKg":1800,"unitsPerFlight":2,"weeklyPallets":10,"weeklyTons":18.0,"unitPriceWan":4.68,"baseRateKg":26.0,"surchargeKg":0.0,"weeklyWan":46.8,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-35","seq":35,"code":"PEK-LED","origin":"PEK","belt":"华北","dest":"LED","via":"","region":"俄线","freq":4,"unitType":"重板","unitKg":3000,"unitsPerFlight":2,"weeklyPallets":8,"weeklyTons":24.0,"unitPriceWan":6.0,"baseRateKg":20.0,"surchargeKg":0.0,"weeklyWan":48.0,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-36","seq":36,"code":"SZX-CAI","origin":"SZX","belt":"华南及海南","dest":"CAI","via":"","region":"非洲","freq":3,"unitType":"重板","unitKg":3000,"unitsPerFlight":2,"weeklyPallets":6,"weeklyTons":18.0,"unitPriceWan":6.3,"baseRateKg":21.0,"surchargeKg":1.0,"weeklyWan":37.8,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":"SZX库区服务费+1元/kg"},{"id":"BSA-37","seq":37,"code":"HAK-AKL","origin":"HAK","belt":"华南及海南","dest":"AKL","via":"","region":"澳新","freq":3,"unitType":"平板","unitKg":1850,"unitsPerFlight":2,"weeklyPallets":6,"weeklyTons":11.1,"unitPriceWan":3.52,"baseRateKg":19.03,"surchargeKg":0.0,"weeklyWan":21.12,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-38","seq":38,"code":"TAO-SYD","origin":"TAO","belt":"华东及山东","dest":"SYD","via":"","region":"澳新","freq":3,"unitType":"平板","unitKg":1850,"unitsPerFlight":2,"weeklyPallets":6,"weeklyTons":11.1,"unitPriceWan":3.33,"baseRateKg":18.0,"surchargeKg":0.0,"weeklyWan":19.98,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-39","seq":39,"code":"CKG-SYD","origin":"CKG","belt":"西南","dest":"SYD","via":"","region":"澳新","freq":2,"unitType":"平板","unitKg":1850,"unitsPerFlight":2,"weeklyPallets":4,"weeklyTons":7.4,"unitPriceWan":3.33,"baseRateKg":18.0,"surchargeKg":1.0,"weeklyWan":13.32,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":"CKG本地交运+1元/kg"},{"id":"BSA-40","seq":40,"code":"CGO-SYD","origin":"CGO","belt":"华中及西北","dest":"SYD","via":"","region":"澳新","freq":1,"unitType":"平板","unitKg":1850,"unitsPerFlight":2,"weeklyPallets":2,"weeklyTons":3.7,"unitPriceWan":3.33,"baseRateKg":18.0,"surchargeKg":0.0,"weeklyWan":6.66,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-41","seq":41,"code":"HAK-SYD","origin":"HAK","belt":"华南及海南","dest":"SYD","via":"","region":"澳新","freq":3,"unitType":"平板","unitKg":1850,"unitsPerFlight":2,"weeklyPallets":6,"weeklyTons":11.1,"unitPriceWan":3.33,"baseRateKg":18.0,"surchargeKg":0.0,"weeklyWan":19.98,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-42","seq":42,"code":"HAK-MEL","origin":"HAK","belt":"华南及海南","dest":"MEL","via":"","region":"澳新","freq":3,"unitType":"平板","unitKg":1850,"unitsPerFlight":2,"weeklyPallets":6,"weeklyTons":11.1,"unitPriceWan":3.15,"baseRateKg":17.03,"surchargeKg":0.0,"weeklyWan":18.9,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-43","seq":43,"code":"HGH-MEL","origin":"HGH","belt":"华东及山东","dest":"MEL","via":"","region":"澳新","freq":3,"unitType":"平板","unitKg":1850,"unitsPerFlight":2,"weeklyPallets":6,"weeklyTons":11.1,"unitPriceWan":3.15,"baseRateKg":17.03,"surchargeKg":0.0,"weeklyWan":18.9,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-44","seq":44,"code":"TAO-MEL","origin":"TAO","belt":"华东及山东","dest":"MEL","via":"","region":"澳新","freq":3,"unitType":"平板","unitKg":1850,"unitsPerFlight":2,"weeklyPallets":6,"weeklyTons":11.1,"unitPriceWan":3.15,"baseRateKg":17.03,"surchargeKg":0.0,"weeklyWan":18.9,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""},{"id":"BSA-45","seq":45,"code":"PKX-MLE","origin":"PKX","belt":"华北","dest":"MLE","via":"","region":"南亚","freq":2,"unitType":"重板","unitKg":3000,"unitsPerFlight":2,"weeklyPallets":4,"weeklyTons":12.0,"unitPriceWan":3.3,"baseRateKg":11.0,"surchargeKg":0.0,"weeklyWan":13.2,"seatCount":2,"allocRule":"双席均分 · 单席锁定 1板/班","eqCycle":"闭口半月通算 (1–15日 / 16–月底) + 1:1开口单班独立EQ","summerGap":"","note":""}],"extraJoint":[{"id":"JOINT-01","code":"PEK-BER-AMS","category":"联合包板 · HU腹舱+RFS","region":"欧陆","freq":"5/W","unitType":"重板","unitKg":3000,"closedRule":"3板/班闭口重板（单席限1板/班，覆盖全班期），起拍底价 7.20万/板 (24.00元/kg)","closedEq":"半月 EQ（1–15日 / 16–月底）","openRule":"1:1 开口低板优先权（随行就市）","openEq":"单班独立 EQ（不与闭口合并）","group":"joint","seasonNote":"二程 BER-AMS 为 RFS 卡班，可沟通调往 FRA / CDG / LGG / BRU"},{"id":"Y8-01","code":"NKG/PVG-AMS","category":"联合包板 · Y8 Freighter","region":"欧陆","freq":"4/W","unitType":"Freighter","unitKg":2000,"closedRule":"固定价包板量 ≥2000 kg/班（起拍底价 34.00元/kg，B747F / B777F）","closedEq":"两周 EQ + 单班硬底线 80%–120%","openRule":"须搭配至少 1:1 浮动价包板重量","openEq":"随行就市（两周结、3周纯现金押金）","group":"joint","seasonNote":"每班实装须达包板量 80%–120%；含 16.2元/kg 基准油安费"},{"id":"Y8-02","code":"NKG/PVG/JNH-ORD","category":"联合包板 · Y8 Freighter","region":"美洲","freq":"4/W","unitType":"Freighter","unitKg":2000,"closedRule":"固定价包板量 ≥2000 kg/班（起拍底价 48.00元/kg，B747F / B777F）","closedEq":"两周 EQ + 单班硬底线 80%–120%","openRule":"须搭配至少 1:1 浮动价包板重量","openEq":"随行就市（两周结、3周纯现金押金）","group":"joint","seasonNote":"JNH 与 NKG / PVG 同栏联动调剂；纯现金押金门槛 = 3 周预估运费"}]}</script>
+<script>
+(function() {
+  const RAW = JSON.parse(document.getElementById('huBsaData').textContent);
+  const P = RAW.proj;
+  const AIRPORTS = RAW.airports;
+  const ROUTES = RAW.routes;
+  const EXTRA_JOINT = RAW.extraJoint;
+
+  const REGIONS = ['美洲', '英爱', '欧陆', '俄线', '非洲', '澳新', '南亚'];
+  const ORIGINS_ORDER = ['PEK', 'PKX', 'TAO', 'PVG', 'HGH', 'SZX', 'HAK', 'CKG', 'TFU', 'XIY', 'CSX', 'CGO'];
+
+  // Populate vector world map from cached world-map-geo.js
+  const GEO = window.WORLD_MAP_GEO || {};
+  if (GEO.landWorld) document.getElementById('land').setAttribute('d', GEO.landWorld);
+  if (GEO.landBorders) document.getElementById('borders').setAttribute('d', GEO.landBorders);
+  if (GEO.landChina) document.getElementById('china').setAttribute('d', GEO.landChina);
+  if (GEO.jd) document.getElementById('jd').setAttribute('d', GEO.jd);
+  if (GEO.islandsHtml) document.getElementById('islands').innerHTML = GEO.islandsHtml;
+
+  const LON_MIN = P.lon_min, LON_SPAN = 360, LAT_MAX = P.lat_max, LAT_MIN = P.lat_min, MAP_W = P.w, MAP_H = P.h;
+  function millerY(lat) {
+    const c = Math.max(LAT_MIN, Math.min(LAT_MAX, lat));
+    return 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * c * Math.PI / 180));
+  }
+  const Y_TOP = millerY(LAT_MAX), Y_BOT = millerY(LAT_MIN);
+  function normLon(lon) {
+    let x = lon;
+    while (x < LON_MIN) x += 360;
+    while (x >= LON_MIN + 360) x -= 360;
+    return x;
+  }
+  function projLonLat(lon, lat) {
+    return [((normLon(lon) - LON_MIN) / LON_SPAN) * MAP_W, ((Y_TOP - millerY(lat)) / (Y_TOP - Y_BOT)) * MAP_H];
+  }
+  function point(code) {
+    const [lat, lon] = AIRPORTS[code].coord;
+    return projLonLat(lon, lat);
+  }
+
+  function slerpLatLon(c1, c2, steps) {
+    const r = Math.PI / 180, p1 = c1[0] * r, l1 = c1[1] * r, p2 = c2[0] * r, l2 = c2[1] * r;
+    const x1 = Math.cos(p1) * Math.cos(l1), y1 = Math.cos(p1) * Math.sin(l1), z1 = Math.sin(p1);
+    const x2 = Math.cos(p2) * Math.cos(l2), y2 = Math.cos(p2) * Math.sin(l2), z2 = Math.sin(p2);
+    const dot = Math.max(-1, Math.min(1, x1 * x2 + y1 * y2 + z1 * z2));
+    const omega = Math.acos(dot);
+    const pts = [];
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      let x, y, z;
+      if (omega < 1e-6) { x = x1; y = y1; z = z1; }
+      else {
+        const s1 = Math.sin((1 - t) * omega) / Math.sin(omega);
+        const s2 = Math.sin(t * omega) / Math.sin(omega);
+        x = s1 * x1 + s2 * x2; y = s1 * y1 + s2 * y2; z = s1 * z1 + s2 * z2;
+      }
+      pts.push(projLonLat(Math.atan2(y, x) / r, Math.atan2(z, Math.hypot(x, y)) / r));
+    }
+    return pts;
+  }
+
+  // North-Pacific / Bering-Alaska realistic corridor for East-Coast North America (BOS / YYZ) so arcs follow real trans-Pacific flight corridor without hitting 85°N pole clip
+  const NPAC_CORRIDOR_WP = [62.5, -156.0];
+  function routePoints(rt) {
+    const cOrig = AIRPORTS[rt.origin].coord;
+    const cDest = AIRPORTS[rt.dest].coord;
+    if (rt.via === 'EDI') {
+      const cVia = AIRPORTS.EDI.coord;
+      return slerpLatLon(cOrig, cVia, 36).concat(slerpLatLon(cVia, cDest, 10).slice(1));
+    }
+    if (rt.dest === 'BOS' || rt.dest === 'YYZ') {
+      return slerpLatLon(cOrig, NPAC_CORRIDOR_WP, 26).concat(slerpLatLon(NPAC_CORRIDOR_WP, cDest, 24).slice(1));
+    }
+    return slerpLatLon(cOrig, cDest, 44);
+  }
+
+  function ptsToPath(pts) {
+    let d = '';
+    for (let i = 0; i < pts.length; i++) {
+      const [x, y] = pts[i];
+      d += (i === 0 || Math.abs(x - pts[i - 1][0]) > MAP_W * 0.45 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1);
+    }
+    return d;
+  }
+
+  // Hero Scope & KPIs
+  let heroScope = 'ALL';
+  function routesByScope(sc) {
+    if (sc === 'HEAVY') return ROUTES.filter(r => r.unitType === '重板');
+    if (sc === 'FLAT') return ROUTES.filter(r => r.unitType === '平板');
+    if (sc === 'SEAT4') return ROUTES.filter(r => r.seatCount === 4);
+    if (sc === 'SPECIAL') return ROUTES.filter(r => r.note || r.seatCount === 4);
+    return ROUTES;
+  }
+
+  function renderHeroKpis() {
+    const sub = routesByScope(heroScope);
+    const origCnt = new Set(sub.map(r => r.origin)).size;
+    const destCnt = new Set(sub.map(r => r.dest)).size;
+    const totalPallets = sub.reduce((s, r) => s + r.weeklyPallets, 0);
+    const totalTons = sub.reduce((s, r) => s + r.weeklyTons, 0);
+    const totalWan = sub.reduce((s, r) => s + r.weeklyWan, 0);
+    const totalSeats = sub.reduce((s, r) => s + r.seatCount, 0);
+    const heavyCnt = sub.filter(r => r.unitType === '重板').length;
+    const flatCnt = sub.length - heavyCnt;
+    const minRate = Math.min(...sub.map(r => r.baseRateKg));
+    const maxRate = Math.max(...sub.map(r => r.baseRateKg));
+    const wAvgRate = (totalWan * 10) / (totalTons || 1);
+
+    const cards = [
+      { lbl: 'BSA 航线与航点覆盖', val: sub.length + ' 条 / ' + destCnt + ' 站', sub: origCnt + ' 座国内口岸直发国际' },
+      { lbl: '每周闭口整板运力', val: totalPallets + ' 板/W', sub: '另配 1:1 开口优先 ' + totalPallets + ' 板 = ' + (totalPallets * 2) + ' 板' },
+      { lbl: '每周闭口基准 payload', val: totalTons.toFixed(1) + ' t/W', sub: '重板 ' + heavyCnt + ' 条 · 平板 ' + flatCnt + ' 条' },
+      { lbl: '每周起拍基准规模 (示意)', val: totalWan.toFixed(1) + ' 万/W', sub: '折全年52周基准约 ' + ((totalWan * 52) / 10000).toFixed(2) + ' 亿元' },
+      { lbl: '起拍公斤净底价区间', val: minRate.toFixed(1) + '–' + maxRate.toFixed(1), sub: '基重加权 ' + wAvgRate.toFixed(2) + ' 元/kg (不含附加)' },
+      { lbl: '席位切分与双轨 EQ', val: totalSeats + ' 席', sub: '闭口半月通算 · 1:1开口单班独立' }
+    ];
+    document.getElementById('kpiGrid').innerHTML = cards.map(c => (
+      '<div class="kpi-card"><div class="kpi-lbl">' + c.lbl + '</div>' +
+      '<div class="kpi-val">' + c.val + '</div><div class="kpi-sub">' + c.sub + '</div></div>'
+    )).join('');
+  }
+
+  document.getElementById('heroScope').addEventListener('click', e => {
+    const btn = e.target.closest('.scope-btn');
+    if (!btn) return;
+    heroScope = btn.dataset.scope;
+    document.querySelectorAll('#heroScope .scope-btn').forEach(b => b.classList.toggle('active', b === btn));
+    renderHeroKpis();
+    onMapStateChange(false);
+    renderMatrixAndComparator();
+  });
+
+  // Populate Origin Select
+  const originSel = document.getElementById('originPick');
+  ORIGINS_ORDER.forEach(o => {
+    const rts = ROUTES.filter(r => r.origin === o);
+    const bds = rts.reduce((s, r) => s + r.weeklyPallets, 0);
+    const opt = document.createElement('option');
+    opt.value = o;
+    opt.textContent = o + ' (' + AIRPORTS[o].belt + ' · ' + rts.length + '条 / ' + bds + '板/W)';
+    originSel.appendChild(opt);
+  });
+
+  // Map State & Pure Region Isolation
+  const svg = document.getElementById('worldSvg');
+  const gIslands = document.getElementById('islands');
+  const gArcs = document.getElementById('arcs');
+  const gParticles = document.getElementById('particles');
+  const gRelays = document.getElementById('relays');
+  const gLabels = document.getElementById('labels');
+  const gPins = document.getElementById('pins');
+
+  let mapOrigin = 'ALL', mapTab = 'GLOBAL', mapLayer = 'all', spotlight = null, speedFactor = 0.26;
+  let camera = [0, 0, MAP_W, MAP_H];
+
+  // Every region box includes West China (<=71°E) and South China Sea Ten-Dash Line (<= -1.5°S) so China borders & #jd are 100% intact
+  function presetBox(tabKey) {
+    if (tabKey === '欧陆') return [-10, 128, -1.5, 69];
+    if (tabKey === '英爱') return [-12, 128, -1.5, 70];
+    if (tabKey === '美洲') return [71, 296, -1.5, 75];
+    if (tabKey === '澳新') return [71, 182, -43.5, 45];
+    if (tabKey === '俄线') return [22, 128, -1.5, 70];
+    if (tabKey === '非洲') return [24, 128, -1.5, 48];
+    if (tabKey === '南亚') return [66, 128, -2.5, 46];
+    return [-13, 298, -44.5, 75];
+  }
+
+  function boxToCamera(lon0, lon1, latMin, latMax) {
+    const [x0, y1] = projLonLat(lon0, latMin);
+    const [x1, y0] = projLonLat(lon1, latMax);
+    let w = Math.max(240, (x1 - x0) * 1.07), h = Math.max(130, (y1 - y0) * 1.11);
+    const aspect = MAP_W / MAP_H;
+    if (w / h < aspect) w = h * aspect; else h = w / aspect;
+    if (w > MAP_W) { w = MAP_W; h = MAP_H; }
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    return [Math.max(0, Math.min(MAP_W - w, cx - w / 2)), Math.max(0, Math.min(MAP_H - h, cy - h / 2)), w, h];
+  }
+
+  function clampCamera() {
+    camera[2] = Math.max(220, Math.min(MAP_W, camera[2]));
+    camera[3] = camera[2] * (MAP_H / MAP_W);
+    const [jdX0, jdY1] = projLonLat(104.0, 1.1);
+    const [jdX1, jdY0] = projLonLat(124.8, 26.5);
+    const [pekX, pekY] = point('PEK');
+    const [hakX, hakY] = point('HAK');
+    const touchesChina = (
+      (pekX >= camera[0] - 40 && pekX <= camera[0] + camera[2] + 40 && pekY >= camera[1] - 40 && pekY <= camera[1] + camera[3] + 40) ||
+      (hakX >= camera[0] - 40 && hakX <= camera[0] + camera[2] + 40 && hakY >= camera[1] - 40 && hakY <= camera[1] + camera[3] + 40)
+    );
+    if (touchesChina && camera[2] >= (jdX1 - jdX0) * 1.04 && camera[3] >= (jdY1 - jdY0) * 1.06) {
+      if (camera[1] + camera[3] < jdY1 + 8) camera[1] = jdY1 + 8 - camera[3];
+      if (camera[1] > jdY0 - 8) camera[1] = jdY0 - 8;
+    }
+    camera[0] = Math.max(0, Math.min(MAP_W - camera[2], camera[0]));
+    camera[1] = Math.max(0, Math.min(MAP_H - camera[3], camera[1]));
+  }
+
+  function applyCamera() {
+    clampCamera();
+    svg.setAttribute('viewBox', camera.map(v => v.toFixed(2)).join(' '));
+    const k = MAP_W / camera[2];
+    const r = Math.max(2.2, 5.2 / Math.pow(k, 0.65));
+    gIslands.querySelectorAll('circle').forEach(c => c.setAttribute('r', r.toFixed(2)));
+  }
+
+  function routeMatchesLayer(rt, lyr) {
+    if (lyr === 'all') return true;
+    if (lyr === '1850') return rt.unitKg === 1850 || rt.unitKg === 1800;
+    return rt.unitKg === Number(lyr);
+  }
+
+  function filteredMapRoutes(orig, t, lyr) {
+    const base = routesByScope(heroScope);
+    return base.filter(rt => {
+      if (orig !== 'ALL' && rt.origin !== orig) return false;
+      if (t !== 'GLOBAL' && rt.region !== t) return false;
+      if (!routeMatchesLayer(rt, lyr)) return false;
+      return true;
+    });
+  }
+
+  function activeOutstations(orig, t, lyr) {
+    const rts = filteredMapRoutes(orig, t, lyr);
+    return Array.from(new Set(rts.map(r => r.dest))).sort();
+  }
+
+  function unitColor(unitKg) {
+    if (unitKg === 3000) return '#FB923C';
+    if (unitKg === 2500) return '#38BDF8';
+    if (unitKg === 2000) return '#34D399';
+    return '#A78BFA';
+  }
+
+  function destPrimaryColor(destCode, rts) {
+    const sub = rts.filter(r => r.dest === destCode);
+    if (!sub.length) return '#38BDF8';
+    const maxKg = Math.max(...sub.map(r => r.unitKg));
+    return unitColor(maxKg);
+  }
+
+  function syncTabsAndLayers() {
+    const tabBtns = document.querySelectorAll('#mapTabs .mbtn');
+    tabBtns.forEach(btn => {
+      const t = btn.dataset.tab;
+      const cnt = activeOutstations(mapOrigin, t, 'all').length;
+      const lbl = t === 'GLOBAL' ? '全球全景' : t;
+      btn.textContent = lbl + ' (' + cnt + ')';
+      btn.disabled = (cnt === 0);
+      btn.classList.toggle('active', t === mapTab);
+    });
+    if (activeOutstations(mapOrigin, mapTab, 'all').length === 0) {
+      mapTab = 'GLOBAL';
+      tabBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === mapTab));
+    }
+
+    const layerBtns = document.querySelectorAll('#layers .mbtn');
+    const lyrNames = { all: '全部板型', '3000': '3000kg 重板', '2500': '2500kg 重板', '2000': '2000kg 平板', '1850': '1850/1800kg 平板' };
+    layerBtns.forEach(btn => {
+      const l = btn.dataset.layer;
+      const cnt = activeOutstations(mapOrigin, mapTab, l).length;
+      btn.textContent = lyrNames[l] + ' (' + cnt + ')';
+      btn.disabled = (cnt === 0);
+      btn.classList.toggle('active', l === mapLayer);
+    });
+    if (activeOutstations(mapOrigin, mapTab, mapLayer).length === 0) {
+      mapLayer = 'all';
+      layerBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.layer === mapLayer));
+    }
+
+    const rts = filteredMapRoutes(mapOrigin, mapTab, mapLayer);
+    const outs = Array.from(new Set(rts.map(r => r.dest))).sort();
+    const origs = Array.from(new Set(rts.map(r => r.origin)));
+    if (spotlight && !outs.includes(spotlight) && !origs.includes(spotlight)) spotlight = null;
+
+    const sel = document.getElementById('stationPick');
+    sel.innerHTML = '<option value="__VIEW__">视图全览 (' + outs.length + ' 座目的港)</option>' +
+      outs.map(c => {
+        const bds = rts.filter(r => r.dest === c).reduce((s, r) => s + r.weeklyPallets, 0);
+        return '<option value="' + c + '">' + c + ' · ' + bds + '板/W</option>';
+      }).join('');
+    sel.value = (spotlight && outs.includes(spotlight)) ? spotlight : '__VIEW__';
+  }
+
+  function segmentsCross(ax, ay, bx, by, cx, cy, dx, dy) {
+    function ccw(p1x, p1y, p2x, p2y, p3x, p3y) {
+      return (p3y - p1y) * (p2x - p1x) > (p2y - p1y) * (p3x - p1x);
+    }
+    return (ccw(ax, ay, cx, cy, dx, dy) !== ccw(bx, by, cx, cy, dx, dy)) &&
+           (ccw(ax, ay, bx, by, cx, cy) !== ccw(ax, ay, bx, by, dx, dy));
+  }
+
+  let activeArcRecords = [];
+
+  function renderMapElements() {
+    const rts = filteredMapRoutes(mapOrigin, mapTab, mapLayer);
+    const outs = Array.from(new Set(rts.map(r => r.dest))).sort();
+    const origs = ORIGINS_ORDER.filter(o => rts.some(r => r.origin === o));
+    const k = MAP_W / camera[2];
+    const inv = (MAP_W / 1280) / Math.pow(k, 0.78);
+    const isMobile = window.innerWidth < 640;
+    const svgRectW = svg.clientWidth || (isMobile ? 362 : 1280);
+    const unitPerScreenPx = camera[2] / svgRectW;
+
+    activeArcRecords = [];
+    const arcHtml = [];
+    rts.forEach(rt => {
+      const pts = routePoints(rt);
+      const col = unitColor(rt.unitKg);
+      const matchesSpot = !spotlight || rt.dest === spotlight || rt.origin === spotlight;
+      const isHi = spotlight && (rt.dest === spotlight || rt.origin === spotlight);
+      const sw = (isHi ? 2.6 : Math.min(2.3, 1.0 + rt.weeklyPallets * 0.08)) * inv;
+      const op = !matchesSpot ? 0.10 : (isHi ? 0.96 : 0.68);
+      const dash = rt.via === 'EDI' ? (' stroke-dasharray="' + (5.2 * inv).toFixed(1) + ' ' + (3.2 * inv).toFixed(1) + '"') : '';
+      arcHtml.push('<path class="route-arc" data-route="' + rt.id + '" d="' + ptsToPath(pts) + '" fill="none" stroke="' + col + '" stroke-width="' + sw.toFixed(2) + '" stroke-opacity="' + op + '"' + dash + '/>');
+      if (matchesSpot) activeArcRecords.push({ id: rt.id, pts, col });
+    });
+    gArcs.innerHTML = arcHtml.join('');
+
+    // Relay waypoint EDI (non-pin hollow dashed marker when PEK-EDI-LHR is active)
+    if (rts.some(r => r.via === 'EDI')) {
+      const [ex, ey] = point('EDI');
+      const er = 3.2 * inv;
+      gRelays.innerHTML = '<g class="relay-wp" pointer-events="none"><circle cx="' + ex.toFixed(2) + '" cy="' + ey.toFixed(2) + '" r="' + er.toFixed(2) + '" fill="#071527" stroke="#FACC15" stroke-width="' + (1.3 * inv).toFixed(2) + '" stroke-dasharray="' + (2.2 * inv).toFixed(1) + ' ' + (1.6 * inv).toFixed(1) + '"/></g>';
+    } else {
+      gRelays.innerHTML = '';
+    }
+
+    // Pins: destinations first, origins last (top of DOM). Cap radius to 0.42 * minNeighborDist so no two pin disks ever overlap!
+    const pinNodes = outs.concat(origs);
+    const pinCoords = {};
+    pinNodes.forEach(c => { pinCoords[c] = point(c); });
+    const minNeighbor = {};
+    pinNodes.forEach(a => {
+      let md = 1e9;
+      pinNodes.forEach(b => {
+        if (a === b) return;
+        const d = Math.hypot(pinCoords[a][0] - pinCoords[b][0], pinCoords[a][1] - pinCoords[b][1]);
+        if (d < md) md = d;
+      });
+      minNeighbor[a] = md;
+    });
+
+    const pinRadii = {}, pinHtml = [];
+    pinNodes.forEach(code => {
+      const [x, y] = pinCoords[code];
+      const isOrig = AIRPORTS[code].role === 'ORIGIN';
+      const baseR = (isOrig ? 4.5 : (spotlight === code ? 4.8 : 3.9)) * inv;
+      const r = Math.min(baseR, minNeighbor[code] * 0.42);
+      pinRadii[code] = r;
+      const isConnected = !spotlight || spotlight === code || rts.some(rt => (rt.origin === spotlight && rt.dest === code) || (rt.dest === spotlight && rt.origin === code));
+      const op = isConnected ? 1.0 : 0.25;
+      if (isOrig) {
+        const haloR = Math.min(r * 1.42, minNeighbor[code] * 0.46);
+        pinHtml.push('<g class="geo-pin" data-code="' + code + '" data-role="ORIGIN" opacity="' + op + '"><circle cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="' + haloR.toFixed(2) + '" fill="rgba(244,63,94,0.24)"/><circle cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="' + r.toFixed(2) + '" fill="#F43F5E" stroke="#FFFFFF" stroke-width="' + Math.min(1.4 * inv, r * 0.35).toFixed(2) + '"/></g>');
+      } else {
+        const col = destPrimaryColor(code, rts);
+        pinHtml.push('<g class="geo-pin" data-code="' + code + '" data-role="DEST" opacity="' + op + '"><circle cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="' + r.toFixed(2) + '" fill="' + col + '" stroke="#071527" stroke-width="' + Math.min(1.15 * inv, r * 0.32).toFixed(2) + '"/></g>');
+      }
+    });
+    gPins.innerHTML = pinHtml.join('');
+
+    // Labels with strict non-overlap & zero line-crossing
+    let labelTargets = pinNodes.slice();
+    if (isMobile && mapTab === 'GLOBAL' && pinNodes.length > 13) {
+      const mobileAnchors = new Set(['PEK', 'SZX', 'CKG', 'LHR', 'BRU', 'SVO', 'CAI', 'MLE', 'SYD', 'AKL', 'SEA', 'MEX']);
+      if (spotlight) mobileAnchors.add(spotlight);
+      if (mapOrigin !== 'ALL') mobileAnchors.add(mapOrigin);
+      labelTargets = pinNodes.filter(c => mobileAnchors.has(c));
+    }
+
+    const fontSvg = (isMobile ? 13.3 : 13.5) * unitPerScreenPx;
+    const padX = 4.2 * unitPerScreenPx, padY = 2.4 * unitPerScreenPx;
+
+    const placedBoxes = pinNodes.map(c => {
+      const [px, py] = pinCoords[c], pr = pinRadii[c] + 3.0 * unitPerScreenPx;
+      return { x0: px - pr, y0: py - pr, x1: px + pr, y1: py + pr };
+    });
+    const placedLines = [];
+
+    const PREF_DIR = {
+      PEK: [1.05, -0.75], PKX: [-1.15, -0.35], TAO: [1.2, -0.15], PVG: [1.2, 0.25], HGH: [1.15, 0.75],
+      SZX: [1.15, 0.55], HAK: [-1.1, 0.85], CKG: [-1.15, 0.45], TFU: [-1.2, -0.35], XIY: [-1.1, -0.75],
+      CSX: [-1.05, 0.85], CGO: [-0.95, -0.95],
+      DUB: [-1.2, -0.25], MAN: [-1.15, -0.85], LHR: [-1.2, 0.35],
+      OSL: [0.15, -1.15], LED: [0.85, -1.0], SVO: [1.1, -0.45],
+      BRU: [-0.85, -1.1], CDG: [-1.15, 0.75], MAD: [-1.15, 0.55],
+      PRG: [0.95, -0.95], VIE: [1.15, -0.25], BEG: [1.15, 0.45], MXP: [-0.95, 1.05], FCO: [1.1, 0.85],
+      CAI: [-1.1, 0.45], MLE: [1.1, 0.45],
+      SYD: [1.15, -0.25], MEL: [-1.1, 0.75], AKL: [1.1, 0.45],
+      YVR: [-1.15, -0.55], SEA: [-1.15, 0.45], BOS: [1.15, 0.25], YYZ: [-1.05, -0.85], MEX: [-1.1, 0.55]
+    };
+    const DIRS_12 = [
+      [1.1, -0.5], [1.1, 0.35], [-1.1, -0.5], [-1.1, 0.5],
+      [0.15, -1.15], [0.15, 1.15], [-0.8, -1.05], [0.9, 1.0],
+      [1.25, 0.0], [-1.25, 0.0], [0.75, -1.1], [-0.85, 1.05]
+    ];
+
+    labelTargets.sort((a, b) => pinCoords[a][1] - pinCoords[b][1]);
+    const lblHtml = [];
+    labelTargets.forEach(code => {
+      const [px, py] = pinCoords[code];
+      const isOrig = AIRPORTS[code].role === 'ORIGIN';
+      let text = code;
+      if (!isOrig && mapTab !== 'GLOBAL' && !isMobile) {
+        const bds = rts.filter(r => r.dest === code).reduce((s, r) => s + r.weeklyPallets, 0);
+        text = code + ' ' + bds + '板';
+      }
+      const tw = (text.length * 0.64 + (text.length > 3 ? 0.65 : 0)) * fontSvg + padX * 2;
+      const th = fontSvg * 1.22 + padY * 2;
+      const cands = [];
+      if (PREF_DIR[code]) cands.push(PREF_DIR[code]);
+      DIRS_12.forEach(d => cands.push(d));
+
+      const baseGap = (isMobile ? 8.5 : 12.0) * unitPerScreenPx;
+      const maxSteps = isMobile ? 2 : 4;
+      let chosen = null;
+      for (let s = 1; s <= maxSteps && !chosen; s++) {
+        const dist = baseGap * (0.82 + s * 0.42);
+        for (let ci = 0; ci < cands.length; ci++) {
+          const [dx, dy] = cands[ci];
+          const cx = px + dx * dist + (dx >= 0 ? tw / 2 : -tw / 2), cy = py + dy * dist;
+          const bx0 = cx - tw / 2, by0 = cy - th / 2, bx1 = cx + tw / 2, by1 = cy + th / 2;
+          if (bx0 < camera[0] + 3 * unitPerScreenPx || bx1 > camera[0] + camera[2] - 3 * unitPerScreenPx ||
+              by0 < camera[1] + 3 * unitPerScreenPx || by1 > camera[1] + camera[3] - 3 * unitPerScreenPx) continue;
+          let hit = false;
+          for (let bi = 0; bi < placedBoxes.length; bi++) {
+            const b = placedBoxes[bi];
+            if (!(bx1 < b.x0 || bx0 > b.x1 || by1 < b.y0 || by0 > b.y1)) { hit = true; break; }
+          }
+          if (hit) continue;
+          const lx = dx >= 0 ? bx0 : bx1, ly = cy;
+          let cross = false;
+          for (let li = 0; li < placedLines.length; li++) {
+            const L = placedLines[li];
+            if (segmentsCross(px, py, lx, ly, L.x1, L.y1, L.x2, L.y2)) { cross = true; break; }
+          }
+          if (cross) continue;
+          chosen = { cx, cy, bx0, by0, bx1, by1, lx, ly };
+          break;
+        }
+      }
+      if (!chosen) return; // Cleanly skip overcrowded secondary label rather than crossing leader lines
+      placedBoxes.push({ x0: chosen.bx0, y0: chosen.by0, x1: chosen.bx1, y1: chosen.by1 });
+      const needLine = Math.hypot(chosen.lx - px, chosen.ly - py) > (pinRadii[code] + 3.5 * unitPerScreenPx);
+      if (needLine) placedLines.push({ x1: px, y1: py, x2: chosen.lx, y2: chosen.ly });
+
+      const isConnected = !spotlight || spotlight === code || rts.some(rt => (rt.origin === spotlight && rt.dest === code) || (rt.dest === spotlight && rt.origin === code));
+      const op = isConnected ? 1.0 : 0.24;
+      const bgFill = isOrig ? '#881337' : (spotlight === code ? '#1D4ED8' : 'rgba(7, 21, 39, 0.90)');
+      const strokeCol = isOrig ? '#FDA4AF' : (spotlight === code ? '#93C5FD' : '#334E73');
+      lblHtml.push(
+        '<g class="lbl-hit" data-code="' + code + '" opacity="' + op + '">' +
+        (needLine ? '<line x1="' + px.toFixed(2) + '" y1="' + py.toFixed(2) + '" x2="' + chosen.lx.toFixed(2) + '" y2="' + chosen.ly.toFixed(2) + '" stroke="#64748B" stroke-width="' + (0.9 * unitPerScreenPx).toFixed(2) + '"/>' : '') +
+        '<rect x="' + chosen.bx0.toFixed(2) + '" y="' + chosen.by0.toFixed(2) + '" width="' + (chosen.bx1 - chosen.bx0).toFixed(2) + '" height="' + (chosen.by1 - chosen.by0).toFixed(2) + '" rx="' + (3 * unitPerScreenPx).toFixed(2) + '" fill="' + bgFill + '" stroke="' + strokeCol + '" stroke-width="' + (0.9 * unitPerScreenPx).toFixed(2) + '"/>' +
+        '<text x="' + chosen.cx.toFixed(2) + '" y="' + (chosen.cy + fontSvg * 0.35).toFixed(2) + '" text-anchor="middle" fill="#F8FAFC" font-size="' + fontSvg.toFixed(2) + '" font-weight="700">' + text + '</text></g>'
+      );
+    });
+    gLabels.innerHTML = lblHtml.join('');
+    renderDetailStrip(rts, outs, origs);
+  }
+
+  function renderDetailStrip(rts, outs, origs) {
+    const box = document.getElementById('detail');
+    if (!spotlight) {
+      const bds = rts.reduce((s, r) => s + r.weeklyPallets, 0);
+      const tns = rts.reduce((s, r) => s + r.weeklyTons, 0);
+      box.innerHTML =
+        '<div class="detail-head">' +
+        '<div><strong>当前视野概览</strong>：共激活 <strong>' + origs.length + '</strong> 座国内口岸 → <strong>' + outs.length + '</strong> 座海外目的港（<strong>' + rts.length + '</strong> 条 BSA 航线），每周闭口 <strong>' + bds + ' 板/W</strong>（基准 payload <strong>' + tns.toFixed(1) + ' t/W</strong>）。</div>' +
+        '<div style="color:#93C5FD">点击任意始发港或目的港圆点/标签可锁定查看航段明细</div></div>';
+      return;
+    }
+
+    const isOrig = AIRPORTS[spotlight].role === 'ORIGIN';
+    const sub = rts.filter(r => isOrig ? r.origin === spotlight : r.dest === spotlight);
+    const bds = sub.reduce((s, r) => s + r.weeklyPallets, 0);
+    const tns = sub.reduce((s, r) => s + r.weeklyTons, 0);
+    const titleDesc = isOrig
+      ? (spotlight + ' 始发出港（' + AIRPORTS[spotlight].belt + '）')
+      : ('直达目的港 ' + spotlight + '（' + AIRPORTS[spotlight].region + '）');
+
+    box.innerHTML =
+      '<div class="detail-head">' +
+      '<div><span class="badge-tag badge-blue" style="margin-right:6px">已聚光锁定</span>' +
+      '<strong>' + titleDesc + '</strong> · 当前视野共 <strong>' + sub.length + '</strong> 条航线 · 每周闭口 <strong>' + bds + ' 板/W</strong>（<strong>' + tns.toFixed(1) + ' t/W</strong>）</div>' +
+      '<button type="button" class="unlock-btn" id="unlockBtn">× 恢复全视野航线</button>' +
+      '</div>' +
+      '<div class="detail-cards">' +
+      sub.map(r => {
+        const eff = (r.baseRateKg + r.surchargeKg).toFixed(2);
+        return '<div class="dcard">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;"><strong>' + r.code + ' (' + r.freq + '/W)</strong><button type="button" class="inline-link" style="color:#93C5FD" data-drawer="' + r.id + '">规则详情 →</button></div>' +
+          '<div style="margin-top:4px;color:#93C5FD">' + r.unitType + ' <strong>' + r.unitKg + ' kg/板</strong> · 闭口 <strong>' + r.weeklyPallets + ' 板/W</strong> (' + r.weeklyTons + ' t/W) · 开放 <strong>' + r.seatCount + ' 席</strong></div>' +
+          '<div style="margin-top:3px;color:#E2E8F0">整板底价 <strong>' + r.unitPriceWan.toFixed(2) + ' 万</strong> · 折算 <strong>' + eff + ' 元/kg</strong>' + (r.surchargeKg > 0 ? ' (含+' + r.surchargeKg + '附加)' : '') + (r.note ? ' · ' + r.note : '') + '</div>' +
+          '</div>';
+      }).join('') +
+      '</div>';
+
+    const ub = document.getElementById('unlockBtn');
+    if (ub) ub.addEventListener('click', () => {
+      spotlight = null;
+      document.getElementById('stationPick').value = '__VIEW__';
+      renderMapElements();
+    });
+  }
+
+  let animT = 0;
+  function stepParticles() {
+    if (speedFactor > 0 && activeArcRecords.length > 0) {
+      animT = (animT + 0.0020 * speedFactor) % 1;
+      const k = MAP_W / camera[2];
+      const pr = (MAP_W / 1280) * Math.max(1.1, 2.4 / Math.pow(k, 0.72));
+      const pHtml = [];
+      const vx0 = camera[0], vy0 = camera[1], vx1 = vx0 + camera[2], vy1 = vy0 + camera[3];
+      activeArcRecords.forEach((rec, idx) => {
+        const pts = rec.pts;
+        let i0 = -1, i1 = -1;
+        for (let i = 0; i < pts.length; i++) {
+          const [x, y] = pts[i];
+          if (x >= vx0 && x <= vx1 && y >= vy0 && y <= vy1) { if (i0 === -1) i0 = i; i1 = i; }
+        }
+        if (i0 === -1 || i1 <= i0) return;
+        const fIdx = i0 + ((animT + idx * 0.137) % 1) * (i1 - i0);
+        const lo = Math.floor(fIdx), hi = Math.min(pts.length - 1, lo + 1), frac = fIdx - lo;
+        if (Math.abs(pts[hi][0] - pts[lo][0]) < MAP_W * 0.3) {
+          const x = pts[lo][0] + (pts[hi][0] - pts[lo][0]) * frac;
+          const y = pts[lo][1] + (pts[hi][1] - pts[lo][1]) * frac;
+          pHtml.push('<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + pr.toFixed(2) + '" fill="' + rec.col + '" opacity="0.9"/>');
+        }
+      });
+      gParticles.innerHTML = pHtml.join('');
+    } else if (speedFactor === 0) {
+      gParticles.innerHTML = '';
+    }
+    requestAnimationFrame(stepParticles);
+  }
+
+  function onMapStateChange(reframe) {
+    syncTabsAndLayers();
+    if (reframe) {
+      const [lon0, lon1, latMin, latMax] = presetBox(mapTab);
+      camera = boxToCamera(lon0, lon1, latMin, latMax);
+      applyCamera();
+    }
+    renderMapElements();
+  }
+
+  originSel.addEventListener('change', e => {
+    mapOrigin = e.target.value; spotlight = null; onMapStateChange(false);
+  });
+  document.getElementById('mapTabs').addEventListener('click', e => {
+    const btn = e.target.closest('.mbtn');
+    if (!btn || btn.disabled) return;
+    mapTab = btn.dataset.tab; spotlight = null; onMapStateChange(true);
+  });
+  document.getElementById('layers').addEventListener('click', e => {
+    const btn = e.target.closest('.mbtn');
+    if (!btn || btn.disabled) return;
+    mapLayer = btn.dataset.layer; onMapStateChange(false);
+  });
+  document.getElementById('stationPick').addEventListener('change', e => {
+    spotlight = (e.target.value === '__VIEW__') ? null : e.target.value;
+    renderMapElements();
+  });
+  document.getElementById('zoomInBtn').addEventListener('click', () => {
+    const cx = camera[0] + camera[2] / 2, cy = camera[1] + camera[3] / 2;
+    camera[2] *= 0.76; camera[3] = camera[2] * (MAP_H / MAP_W);
+    camera[0] = cx - camera[2] / 2; camera[1] = cy - camera[3] / 2;
+    applyCamera(); renderMapElements();
+  });
+  document.getElementById('zoomOutBtn').addEventListener('click', () => {
+    const cx = camera[0] + camera[2] / 2, cy = camera[1] + camera[3] / 2;
+    camera[2] = Math.min(MAP_W, camera[2] * 1.28); camera[3] = camera[2] * (MAP_H / MAP_W);
+    camera[0] = cx - camera[2] / 2; camera[1] = cy - camera[3] / 2;
+    applyCamera(); renderMapElements();
+  });
+  document.getElementById('resetMapBtn').addEventListener('click', () => {
+    mapOrigin = 'ALL'; mapTab = 'GLOBAL'; mapLayer = 'all'; spotlight = null;
+    originSel.value = 'ALL';
+    heroScope = 'ALL';
+    document.querySelectorAll('#heroScope .scope-btn').forEach(b => b.classList.toggle('active', b.dataset.scope === 'ALL'));
+    renderHeroKpis();
+    onMapStateChange(true);
+    renderMatrixAndComparator();
+  });
+  document.getElementById('speedRange').addEventListener('input', e => {
+    const v = Number(e.target.value);
+    speedFactor = v / 100;
+    document.getElementById('speedVal').textContent = v === 0 ? '暂停' : (v <= 38 ? '慢速' : '常速');
+  });
+
+  svg.addEventListener('click', e => {
+    const hit = e.target.closest('[data-code]');
+    if (!hit) return;
+    const code = hit.dataset.code;
+    spotlight = (spotlight === code) ? null : code;
+    const sel = document.getElementById('stationPick');
+    sel.value = (spotlight && Array.from(sel.options).some(o => o.value === spotlight)) ? spotlight : '__VIEW__';
+    renderMapElements();
+  });
+  window.addEventListener('resize', renderMapElements);
+
+  // Section 3: 12x7 Capacity Matrix & Multi-Origin Destination Comparator
+  let mtxMetric = 'tons', selectedCell = null, selectedDest = 'LHR';
+
+  function metricVal(r, m) {
+    if (m === 'pallets') return r.weeklyPallets;
+    if (m === 'wan') return r.weeklyWan;
+    if (m === 'seats') return r.seatCount;
+    return r.weeklyTons;
+  }
+  function fmtMetric(val, m) {
+    if (m === 'pallets') return Math.round(val) + ' 板';
+    if (m === 'seats') return Math.round(val) + ' 席';
+    if (m === 'wan') return val.toFixed(1) + ' 万';
+    return val.toFixed(1) + ' t';
+  }
+
+  function buildCompCardHTML(r, isLowest) {
+    const effRate = (r.baseRateKg + r.surchargeKg).toFixed(2);
+    const summerTag = r.summerGap
+      ? '<span class="badge-tag badge-warn">' + r.summerGap + '</span>'
+      : '<span class="badge-tag badge-blue">闭口半月EQ</span>';
+    const seatTag = r.seatCount === 4
+      ? '<span class="badge-tag badge-purple">4席切分 (2×4/W + 2×3/W)</span>'
+      : '<span class="badge-tag badge-slate">双席均分 (1板/班)</span>';
+    return (
+      '<div class="comp-card ' + (isLowest ? 'lowest-rate' : '') + '">' +
+      '<div class="comp-top">' +
+        '<div><button type="button" class="inline-link mono" style="font-size:1.02rem" data-drawer="' + r.id + '">' + r.code + '</button>' +
+        '<span style="font-size:0.8125rem;color:var(--ink-muted);margin-left:6px">' + r.belt + '</span></div>' +
+        '<div style="display:flex;gap:4px;flex-wrap:wrap">' +
+          (isLowest ? '<span class="badge-tag badge-ok">同向最低底本</span>' : '') +
+          '<span class="badge-tag ' + (r.unitType === '重板' ? 'badge-warn' : 'badge-blue') + '">' + r.unitType + ' ' + r.unitKg + 'kg</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="comp-metrics">' +
+        '<div><div class="cm-lbl">班频 / 闭口板</div><div class="cm-num mono">' + r.freq + '/W (' + r.weeklyPallets + '板)</div></div>' +
+        '<div><div class="cm-lbl">整板起拍底价</div><div class="cm-num mono">' + r.unitPriceWan.toFixed(2) + '万</div></div>' +
+        '<div><div class="cm-lbl">折算底价+附加</div><div class="cm-num mono" style="color:var(--brand)">' + effRate + '元</div></div>' +
+      '</div>' +
+      '<div style="font-size:0.84rem;color:var(--ink-2)">周基准 payload：<strong>' + r.weeklyTons.toFixed(1) + ' t/W</strong> ｜ 净底价：' + r.baseRateKg.toFixed(2) + ' 元/kg' + (r.surchargeKg > 0 ? ' (+' + r.surchargeKg + '附加)' : '') + '</div>' +
+      '<div style="display:flex;gap:5px;flex-wrap:wrap">' + summerTag + '<span class="badge-tag badge-ok">1:1开口单班EQ</span>' + seatTag + '</div>' +
+      (r.note ? '<div style="font-size:0.8125rem;color:var(--amber);font-weight:600">条款备注：' + r.note + '</div>' : '') +
+      '</div>'
+    );
+  }
+
+  function renderMatrixAndComparator() {
+    const sub = routesByScope(heroScope);
+    const activeOrigs = ORIGINS_ORDER.filter(o => sub.some(r => r.origin === o));
+    let maxVal = 0;
+    const cellMap = {};
+    activeOrigs.forEach(o => {
+      cellMap[o] = {};
+      REGIONS.forEach(reg => {
+        const list = sub.filter(r => r.origin === o && r.region === reg);
+        const val = list.reduce((s, r) => s + metricVal(r, mtxMetric), 0);
+        if (val > maxVal) maxVal = val;
+        cellMap[o][reg] = { list, val };
+      });
+    });
+
+    const colTotals = {};
+    REGIONS.forEach(reg => {
+      colTotals[reg] = activeOrigs.reduce((s, o) => s + cellMap[o][reg].val, 0);
+    });
+    const grandTotal = REGIONS.reduce((s, reg) => s + colTotals[reg], 0);
+
+    let html = '<table><thead><tr><th>始发口岸 (货带)</th>' +
+      REGIONS.map(reg => '<th class="num">' + reg + '</th>').join('') +
+      '<th class="num">口岸动态合计</th></tr></thead><tbody>';
+
+    activeOrigs.forEach(o => {
+      let rowSum = 0, rowCnt = 0;
+      const cells = REGIONS.map(reg => {
+        const c = cellMap[o][reg];
+        rowSum += c.val;
+        rowCnt += c.list.length;
+        if (!c.list.length) return '<td class="num" style="color:#94A3B8">—</td>';
+        const alpha = (0.10 + 0.34 * (c.val / (maxVal || 1))).toFixed(2);
+        const isSel = selectedCell && selectedCell.o === o && selectedCell.reg === reg;
+        return '<td><div class="mtx-cell ' + (isSel ? 'selected' : '') + '" data-mtx="' + o + '|' + reg + '" style="background:rgba(0,82,204,' + alpha + ')">' +
+          '<div class="mono" style="font-weight:800;color:var(--ink)">' + fmtMetric(c.val, mtxMetric) + '</div>' +
+          '<div style="font-size:0.8125rem;color:var(--ink-2)">' + c.list.length + '条线</div></div></td>';
+      }).join('');
+      html += '<tr><td class="nowrap"><strong class="mono">' + o + '</strong> <span style="color:var(--ink-muted)">(' + AIRPORTS[o].belt + ')</span></td>' +
+        cells + '<td class="num mono" style="background:#F8FAFC;font-weight:800">' + fmtMetric(rowSum, mtxMetric) + ' <span style="font-weight:500;color:var(--ink-muted)">(' + rowCnt + '条)</span></td></tr>';
+    });
+
+    html += '<tr style="background:#EFF6FF;font-weight:800"><td>全网动态求和总计 (' + sub.length + '条)</td>' +
+      REGIONS.map(reg => '<td class="num mono">' + (colTotals[reg] > 0 ? fmtMetric(colTotals[reg], mtxMetric) : '—') + '</td>').join('') +
+      '<td class="num mono" style="color:var(--brand)">' + fmtMetric(grandTotal, mtxMetric) + '</td></tr></tbody></table>';
+    document.getElementById('matrixContainer').innerHTML = html;
+
+    const hintEl = document.getElementById('matrixFilterHint');
+    const drillEl = document.getElementById('matrixDrilldownBox');
+    if (selectedCell && cellMap[selectedCell.o] && cellMap[selectedCell.o][selectedCell.reg] && cellMap[selectedCell.o][selectedCell.reg].list.length) {
+      const list = cellMap[selectedCell.o][selectedCell.reg].list;
+      hintEl.innerHTML = '已锁定单元格：' + selectedCell.o + ' → ' + selectedCell.reg + '（' + list.length + ' 条） <button type="button" class="inline-link" id="clearCellBtn">[取消锁定]</button>';
+      drillEl.innerHTML = '<div class="comp-grid">' + list.map(r => buildCompCardHTML(r, false)).join('') + '</div>';
+      document.getElementById('clearCellBtn').addEventListener('click', () => { selectedCell = null; renderMatrixAndComparator(); });
+    } else {
+      hintEl.textContent = '';
+      drillEl.innerHTML = '';
+    }
+
+    // Destination comparator
+    const destMap = {};
+    sub.forEach(r => {
+      if (!destMap[r.dest]) destMap[r.dest] = [];
+      destMap[r.dest].push(r);
+    });
+    const destList = Object.entries(destMap).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+    if (destList.length && !destMap[selectedDest]) selectedDest = destList[0][0];
+
+    document.getElementById('destCompPills').innerHTML = destList.map(([d, list]) =>
+      '<button type="button" class="pill-btn mono ' + (selectedDest === d ? 'active' : '') + '" data-dest="' + d + '">' + d + ' (' + list.length + '口岸)</button>'
+    ).join('');
+
+    const selRoutes = (destMap[selectedDest] || []).slice().sort((a, b) => (a.baseRateKg + a.surchargeKg) - (b.baseRateKg + b.surchargeKg));
+    const minEff = selRoutes.length ? Math.min(...selRoutes.map(r => r.baseRateKg + r.surchargeKg)) : 0;
+    document.getElementById('destCompCards').innerHTML = selRoutes.map(r =>
+      buildCompCardHTML(r, selRoutes.length > 1 && Math.abs((r.baseRateKg + r.surchargeKg) - minEff) < 0.01)
+    ).join('');
+  }
+
+  document.getElementById('metricSeg').addEventListener('click', e => {
+    const b = e.target.closest('.fbtn'); if (!b) return;
+    mtxMetric = b.dataset.metric;
+    document.querySelectorAll('#metricSeg .fbtn').forEach(x => x.classList.toggle('active', x === b));
+    renderMatrixAndComparator();
+  });
+  document.getElementById('matrixContainer').addEventListener('click', e => {
+    const cell = e.target.closest('[data-mtx]'); if (!cell) return;
+    const [o, reg] = cell.dataset.mtx.split('|');
+    if (selectedCell && selectedCell.o === o && selectedCell.reg === reg) selectedCell = null;
+    else selectedCell = { o, reg };
+    renderMatrixAndComparator();
+  });
+  document.getElementById('destCompPills').addEventListener('click', e => {
+    const b = e.target.closest('[data-dest]'); if (!b) return;
+    selectedDest = b.dataset.dest;
+    renderMatrixAndComparator();
+  });
+
+  // Section 4: EQ Dual-Track Simulator & 7-Day Slot Calendar (Abstracted Seats)
+  function updateEqSimulator() {
+    const cW = Number(document.getElementById('eqSimClosed').value);
+    const oW = Number(document.getElementById('eqSimOpen').value);
+    document.getElementById('eqSimClosedVal').textContent = cW + ' kg';
+    document.getElementById('eqSimOpenVal').textContent = oW + ' kg';
+
+    const pivot = 2000, rate = 28;
+    const openShort = Math.max(0, pivot - oW);
+    const openOver = Math.max(0, oW - pivot);
+    const closedDiff = cW - pivot;
+    const openLossYuan = openShort * rate;
+    const totalW = cW + oW;
+
+    let advice = '', col = 'var(--green)';
+    if (openShort > 0) {
+      advice = '1:1 开口板当班直接亏重 ' + openShort + ' kg（按起拍底价折算白交死舱费约 ' + openLossYuan.toLocaleString() + ' 元），即便同航班闭口板超装 ' + Math.max(0, closedDiff) + ' kg 也严禁抵消！应优先将货量拨入开口板填满 2,000 kg。';
+      col = 'var(--red)';
+    } else if (closedDiff < 0) {
+      advice = '开口板已满 2,000 kg 基重（0 当班死舱损失）；闭口板暂欠 ' + Math.abs(closedDiff) + ' kg 可留待同一半月 EQ 期内由后续旺班超装拉平，属于最优止损打板法。';
+      col = 'var(--brand)';
+    } else {
+      advice = '双板均达基重，开口板零亏重！闭口板超装的 +' + closedDiff + ' kg 记入半月池，可直接冲抵同半月内其他淡班的欠重差额。';
+      col = 'var(--green)';
+    }
+
+    document.getElementById('eqSimOutput').innerHTML =
+      '<div class="sim-kpi"><div class="kv-lbl">同航班双板合计实装</div><div class="kv-val mono">' + totalW.toLocaleString() + ' kg <span style="font-size:0.8125rem;color:var(--ink-muted)">/ 基准 4,000 kg</span></div><div style="font-size:0.8125rem;color:var(--ink-2);margin-top:4px">闭口记入半月池：<strong class="mono">' + (closedDiff >= 0 ? '+' + closedDiff : closedDiff) + ' kg</strong></div></div>' +
+      '<div class="sim-kpi" style="' + (openShort > 0 ? 'background:#FEF2F2;border-color:#FCA5A5' : '') + '"><div class="kv-lbl">1:1 开口板（单班独立 EQ）当班核算</div><div class="kv-val mono" style="color:' + (openShort > 0 ? 'var(--red)' : 'var(--green)') + '">' + (openShort > 0 ? '当班亏重 ' + openShort + ' kg' : (openOver > 0 ? '满基重 (+' + openOver + 'kg超重)' : '满基重 (0 死舱)')) + '</div><div style="font-size:0.8125rem;color:' + (openShort > 0 ? 'var(--red)' : 'var(--ink-2)') + ';margin-top:4px">' + (openShort > 0 ? '折合当班死舱损耗 ≈ ' + openLossYuan.toLocaleString() + ' 元' : '无当班亏重损耗') + '</div></div>' +
+      '<div class="sim-kpi"><div class="kv-lbl">现场打板配载诊断</div><div style="font-size:0.84rem;font-weight:700;color:' + col + ';margin-top:3px;line-height:1.48">' + advice + '</div></div>';
+  }
+
+  document.getElementById('eqSimClosed').addEventListener('input', updateEqSimulator);
+  document.getElementById('eqSimOpen').addEventListener('input', updateEqSimulator);
+  document.querySelectorAll('[data-eqpreset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [c, o] = btn.dataset.eqpreset.split(',').map(Number);
+      document.getElementById('eqSimClosed').value = c;
+      document.getElementById('eqSimOpen').value = o;
+      document.querySelectorAll('[data-eqpreset]').forEach(b => b.classList.toggle('primary', b === btn));
+      updateEqSimulator();
+    });
+  });
+
+  const slotDays = [
+    { d: 'D1 周一', grp: '4/W 组 (D1357)', cls: 'grp4', s1: '舱位1：4/W 席位甲 (1板)', s2: '舱位2：4/W 席位乙 (1板)', peak: false },
+    { d: 'D2 周二', grp: '3/W 组 (D246)',  cls: 'grp3', s1: '舱位1：3/W 席位丙 (1板)', s2: '舱位2：3/W 席位丁 (1板)', peak: false },
+    { d: 'D3 周三', grp: '4/W 组 (D1357)', cls: 'grp4', s1: '舱位1：4/W 席位甲 (1板)', s2: '舱位2：4/W 席位乙 (1板)', peak: false },
+    { d: 'D4 周四', grp: '3/W 组 (D246)',  cls: 'grp3', s1: '舱位1：3/W 席位丙 (1板)', s2: '舱位2：3/W 席位丁 (1板)', peak: false },
+    { d: 'D5 周五', grp: '4/W 组 (黄金班)', cls: 'grp4', s1: '舱位1：4/W 席位甲 (1板)', s2: '舱位2：4/W 席位乙 (1板)', peak: true },
+    { d: 'D6 周六', grp: '3/W 组 (黄金班)', cls: 'grp3', s1: '舱位1：3/W 席位丙 (1板)', s2: '舱位2：3/W 席位丁 (1板)', peak: true },
+    { d: 'D7 周日', grp: '4/W 组 (黄金班)', cls: 'grp4', s1: '舱位1：4/W 席位甲 (1板)', s2: '舱位2：4/W 席位乙 (1板)', peak: true }
+  ];
+  document.getElementById('sevenDaySlotGrid').innerHTML = slotDays.map(item => (
+    '<div class="slot-day-card ' + (item.peak ? 'peak-day' : '') + '">' +
+    '<div class="slot-day-hdr">' + item.d + '</div>' +
+    '<div style="font-size:0.8125rem;color:var(--ink-muted)">' + item.grp + '</div>' +
+    '<span class="slot-pill ' + item.cls + '">' + item.s1 + '</span>' +
+    '<span class="slot-pill ' + item.cls + '">' + item.s2 + '</span></div>'
+  )).join('');
+
+  // Section 5: Cost Structure Calculator & Special Routes
+  const calcSel = document.getElementById('calcRoute');
+  calcSel.innerHTML = ROUTES.map(r => (
+    '<option value="' + r.id + '">' + r.code + ' ｜ ' + r.region + ' ｜ ' + r.freq + '/W ' + r.unitType + r.unitKg + 'kg ｜ 底价 ' + r.unitPriceWan.toFixed(2) + '万/板 (' + r.baseRateKg.toFixed(2) + '元/kg)</option>'
+  )).join('');
+
+  function updateCalculator() {
+    const r = ROUTES.find(x => x.id === calcSel.value) || ROUTES[0];
+    const cargo = document.getElementById('calcCargo').value;
+    const oilStep = Number(document.getElementById('calcOil').value);
+    const premK = Number(document.getElementById('calcPrem').value);
+    document.getElementById('calcPremVal').textContent = '+' + premK;
+
+    let cargoAdd = 0, cargoNote = '普货 ≥100kg (+0)';
+    if (cargo === 'gen_u100') { cargoAdd = 4; cargoNote = '小票普货 <100kg (+4元/kg)'; }
+    else if (cargo === 'bat_100') { cargoAdd = 2; cargoNote = '带电 ≥100kg (+2元/kg)'; }
+    else if (cargo === 'bat_u100') { cargoAdd = 6; cargoNote = '小票带电 <100kg (+6元/kg)'; }
+    else if (cargo === 'spc_100') { cargoAdd = 4; cargoNote = '非带电特货 ≥100kg (+4元/kg)'; }
+    else if (cargo === 'spc_u100') { cargoAdd = 8; cargoNote = '小票非带电特货 <100kg (+8元/kg)'; }
+
+    const oilAddKg = oilStep * 1.0;
+    const premKg = (premK * 1000.0) / r.unitKg;
+    const totalKg = r.baseRateKg + r.surchargeKg + cargoAdd + oilAddKg + premKg;
+    const totalPalletWan = (totalKg * r.unitKg) / 10000.0;
+    const singleSeatBoards = r.seatCount === 4 ? 3.5 : (r.weeklyPallets / 2);
+    const halfMonthEqWan = totalPalletWan * singleSeatBoards * 2.165;
+
+    document.getElementById('calcOutput').innerHTML =
+      '<div style="max-width:820px">' +
+        '<div style="font-weight:800;color:var(--ink)">测算航段：<span class="mono" style="color:var(--brand)">' + r.code + '</span>（' + r.unitType + ' 基重 ' + r.unitKg + ' kg / 起拍底价 ' + r.unitPriceWan.toFixed(2) + ' 万/板 / ' + r.allocRule + '）</div>' +
+        '<div style="margin-top:5px;font-size:var(--sz-sm);color:var(--ink-2)">单价构成：净底价 <strong>' + r.baseRateKg.toFixed(2) + '</strong> + 口岸/专车附加 <strong>' + r.surchargeKg.toFixed(2) + '</strong> + 品类加收 <strong>' + cargoAdd.toFixed(2) + '</strong> (' + cargoNote + ') + 布伦特联动 <strong>' + oilAddKg.toFixed(2) + '</strong> + 竞价阶梯折算 <strong>' + premKg.toFixed(2) + '</strong> 元/kg (+' + premK + '千元/板)</div>' +
+        '<div style="margin-top:4px;font-size:0.8125rem;color:var(--ink-muted)">单席 1 个半月 EQ 期担保估算 ≈ <strong>' + halfMonthEqWan.toFixed(1) + ' 万元</strong>' + (r.seatCount === 4 ? ' (按3.5板/W中值示意)' : '') + (r.via === 'EDI' ? ' ｜ 注：EDI-LHR 卡车段另叠加当期 P 运价中转与直达价差' : '') + ' ｜ <span style="color:var(--red);font-weight:700">1PMC=3AKE：宽&gt;150cm大件防拆箱卡舱</span></div>' +
+      '</div>' +
+      '<div style="text-align:right">' +
+        '<div style="font-size:0.8125rem;color:var(--ink-muted);font-weight:700">满基重折算单价 / 整板成本 (示意)</div>' +
+        '<div class="mono" style="font-size:1.55rem;font-weight:900;color:var(--brand)">' + totalKg.toFixed(2) + ' <span style="font-size:0.88rem">元/kg</span> <span style="font-size:1rem;color:var(--ink-2)">(' + totalPalletWan.toFixed(2) + ' 万/板)</span></div>' +
+      '</div>';
+  }
+  ['calcRoute', 'calcCargo', 'calcOil', 'calcPrem'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateCalculator);
+    document.getElementById(id).addEventListener('change', updateCalculator);
+  });
+
+  const codeToId = {};
+  ROUTES.forEach(r => { codeToId[r.code] = r.id; });
+  const specialRules = [
+    { cat: '暑期无闭口', cls: 'badge-warn', codes: ['PEK-BOS', 'CKG-SEA'], desc: 'PEK-BOS 于 7–8 月无闭口，CKG-SEA 于 7–9 月无闭口（北美返校重行李+高温减载）。' },
+    { cat: '双口岸同投', cls: 'badge-purple', codes: ['PEK-SEA', 'CKG-SEA'], desc: '华北 PEK-SEA (2/W) 与西南 CKG-SEA (1/W) 须绑定联合竞投履约。' },
+    { cat: '7/W 四席切分', cls: 'badge-blue', codes: ['PEK-MEX', 'PEK-MAN', 'PEK-BRU'], desc: '全网仅此 3 条每日干线设 4 席（14板/W），单席选 3 或 4 板/W，按报价高低依次挑班。' },
+    { cat: '空卡专车联运', cls: 'badge-red', codes: ['PEK-EDI-LHR'], desc: '仅收 LHR 目的货；5.50万/板为空运段底价，EDI-LHR 卡车段按 P 运价差另收 +2元/kg 专车费。' },
+    { cat: 'SZX / CKG 口岸费', cls: 'badge-slate', codes: ['SZX-YVR', 'SZX-CDG', 'SZX-MXP', 'SZX-FCO', 'SZX-CAI', 'CKG-SEA', 'CKG-LHR', 'CKG-BRU', 'CKG-MAD'], desc: 'SZX 出港全线另收库区服务费 +1元/kg（5条）；CKG 出港本地交运另收 +1元/kg（共9条）。' }
+  ];
+  document.getElementById('specialRoutesTableWrap').innerHTML =
+    '<table><thead><tr><th style="width:120px">规则类型</th><th>代表航段</th><th>风控与计费边界</th></tr></thead><tbody>' +
+    specialRules.map(it => (
+      '<tr><td><span class="badge-tag ' + it.cls + '">' + it.cat + '</span></td>' +
+      '<td class="mono">' + it.codes.map(c => '<button type="button" class="inline-link mono" data-drawer="' + codeToId[c] + '">' + c + '</button>').join(' / ') + '</td>' +
+      '<td>' + it.desc + '</td></tr>'
+    )).join('') + '</tbody></table>';
+
+  // Section 6: Master Table (main45 vs eq48) & CSV Export
+  let tMode = 'main45', tQuery = '', sortKey = 'seq', sortAsc = true;
+
+  function buildAll48() {
+    const mainRows = ROUTES.map(r => ({
+      id: r.id,
+      clickable: true,
+      code: r.code,
+      category: '宽体腹舱主盘',
+      region: r.region,
+      freq: r.freq + '/W',
+      closedRule: '2板/班闭口' + r.unitType + ' (' + r.unitKg + 'kg) · 起拍 ' + r.unitPriceWan.toFixed(2) + '万/板 (' + (r.baseRateKg + r.surchargeKg).toFixed(2) + '元/kg)',
+      closedEq: r.summerGap ? ('半月 EQ (' + r.summerGap + ')') : '半月 EQ (1–15日 / 16–月底)',
+      openEq: '1:1 开口板：单班独立 EQ (不与闭口合并)',
+      note: r.note || r.allocRule
+    }));
+    const jointRows = EXTRA_JOINT.map(j => ({
+      id: j.id,
+      clickable: false,
+      code: j.code,
+      category: j.category,
+      region: j.region,
+      freq: j.freq,
+      closedRule: j.closedRule,
+      closedEq: j.closedEq,
+      openEq: j.openRule + ' · ' + j.openEq,
+      note: j.seasonNote
+    }));
+    return mainRows.concat(jointRows);
+  }
+
+  function renderMasterTable() {
+    const q = tQuery.trim().toUpperCase();
+    const wrap = document.getElementById('masterTableWrap');
+    if (tMode === 'main45') {
+      let rows = ROUTES.filter(r => {
+        if (!q) return true;
+        return r.code.includes(q) || r.origin.includes(q) || r.dest.includes(q) || r.belt.includes(q) || r.region.includes(q) || r.unitType.includes(q) || r.note.toUpperCase().includes(q);
+      });
+      rows.sort((a, b) => {
+        const va = sortKey === 'effRate' ? (a.baseRateKg + a.surchargeKg) : a[sortKey];
+        const vb = sortKey === 'effRate' ? (b.baseRateKg + b.surchargeKg) : b[sortKey];
+        if (typeof va === 'number' && typeof vb === 'number') return sortAsc ? va - vb : vb - va;
+        return sortAsc ? String(va).localeCompare(String(vb)) : String(vb).localeCompare(String(va));
+      });
+      document.getElementById('tableCountHint').textContent = '当前显示 ' + rows.length + ' / 45 条宽体腹舱航线';
+      const arrow = k => (sortKey === k ? (sortAsc ? ' ▲' : ' ▼') : '');
+      wrap.innerHTML =
+        '<table><thead><tr>' +
+        '<th data-sort="seq">#序号' + arrow('seq') + '</th>' +
+        '<th data-sort="code">航线代码' + arrow('code') + '</th>' +
+        '<th data-sort="belt">货带 / 区域' + arrow('belt') + '</th>' +
+        '<th data-sort="freq" class="num">周班频' + arrow('freq') + '</th>' +
+        '<th data-sort="unitKg" class="num">板型与基重' + arrow('unitKg') + '</th>' +
+        '<th data-sort="weeklyPallets" class="num">闭口板/W' + arrow('weeklyPallets') + '</th>' +
+        '<th data-sort="weeklyTons" class="num">周基准 t/W' + arrow('weeklyTons') + '</th>' +
+        '<th data-sort="unitPriceWan" class="num">整板底价' + arrow('unitPriceWan') + '</th>' +
+        '<th data-sort="effRate" class="num">折算底价+附加' + arrow('effRate') + '</th>' +
+        '<th data-sort="seatCount" class="num">席位机制' + arrow('seatCount') + '</th>' +
+        '<th>特殊规则与备注</th></tr></thead><tbody>' +
+        rows.map(r => {
+          const eff = (r.baseRateKg + r.surchargeKg).toFixed(2);
+          return '<tr>' +
+            '<td class="mono">' + r.seq + '</td>' +
+            '<td class="mono nowrap"><button type="button" class="inline-link mono" data-drawer="' + r.id + '">' + r.code + '</button></td>' +
+            '<td class="nowrap">' + r.belt + ' → <strong>' + r.region + '</strong></td>' +
+            '<td class="num mono">' + r.freq + '/W</td>' +
+            '<td class="num nowrap"><span class="badge-tag ' + (r.unitType === '重板' ? 'badge-warn' : 'badge-blue') + '">' + r.unitType + ' ' + r.unitKg + 'kg</span></td>' +
+            '<td class="num mono"><strong>' + r.weeklyPallets + '</strong></td>' +
+            '<td class="num mono">' + r.weeklyTons.toFixed(1) + '</td>' +
+            '<td class="num mono">' + r.unitPriceWan.toFixed(2) + '万</td>' +
+            '<td class="num mono"><strong>' + eff + '元</strong>' + (r.surchargeKg > 0 ? ' <span style="color:var(--ink-muted)">(+' + r.surchargeKg + ')</span>' : '') + '</td>' +
+            '<td class="num nowrap">' + r.seatCount + '席 (' + (r.seatCount === 4 ? '3或4/W' : '1板/班') + ')</td>' +
+            '<td>' + (r.note || '常规双轨 EQ') + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    } else {
+      const all48 = buildAll48().filter(r => {
+        if (!q) return true;
+        return r.code.toUpperCase().includes(q) || r.category.toUpperCase().includes(q) || r.region.includes(q) || r.closedRule.toUpperCase().includes(q) || r.note.toUpperCase().includes(q);
+      });
+      document.getElementById('tableCountHint').textContent = '当前显示 ' + all48.length + ' / 48 条非亚线双轨 EQ 记录';
+      wrap.innerHTML =
+        '<table><thead><tr><th>航线代码</th><th>产品类别</th><th>目的区域 / 班频</th><th>固定/闭口板位规则</th><th>闭口 EQ 口径</th><th>配套开口/浮动 EQ 口径</th><th>履约红线备注</th></tr></thead><tbody>' +
+        all48.map(r => (
+          '<tr>' +
+          '<td class="mono nowrap">' + (r.clickable ? '<button type="button" class="inline-link mono" data-drawer="' + r.id + '">' + r.code + '</button>' : '<strong style="color:var(--amber)">' + r.code + '</strong>') + '</td>' +
+          '<td class="nowrap">' + r.category + '</td>' +
+          '<td class="mono nowrap">' + r.region + ' · <strong>' + r.freq + '</strong></td>' +
+          '<td>' + r.closedRule + '</td>' +
+          '<td class="nowrap"><span class="badge-tag ' + (r.closedEq.includes('无闭口') ? 'badge-warn' : (r.category.includes('Freighter') ? 'badge-purple' : 'badge-blue')) + '">' + r.closedEq + '</span></td>' +
+          '<td style="color:var(--red);font-weight:600">' + r.openEq + '</td>' +
+          '<td>' + r.note + '</td></tr>'
+        )).join('') + '</tbody></table>';
+    }
+  }
+
+  document.getElementById('tableModeSeg').addEventListener('click', e => {
+    const b = e.target.closest('.fbtn'); if (!b) return;
+    tMode = b.dataset.tmode;
+    document.querySelectorAll('#tableModeSeg .fbtn').forEach(x => x.classList.toggle('active', x === b));
+    renderMasterTable();
+  });
+  document.getElementById('tableSearch').addEventListener('input', e => {
+    tQuery = e.target.value; renderMasterTable();
+  });
+  document.getElementById('masterTableWrap').addEventListener('click', e => {
+    const th = e.target.closest('th[data-sort]'); if (!th) return;
+    const k = th.dataset.sort;
+    if (sortKey === k) sortAsc = !sortAsc; else { sortKey = k; sortAsc = true; }
+    renderMasterTable();
+  });
+
+  document.getElementById('exportCsvBtn').addEventListener('click', () => {
+    const headers = ['序号', '航线代码', '始发口岸', '货带', '目的港', '目的区域', '周班频', '板型', '单板基重kg', '周闭口板数', '周基准吨位t', '整板起拍底价万元', '净底价元kg', '口岸或专车附加元kg', '开放席位数', '席位分配规则', '备注'];
+    const lines = [headers.join(',')];
+    ROUTES.forEach(r => {
+      lines.push([
+        r.seq, r.code, r.origin, r.belt, r.dest, r.region, r.freq + '/W', r.unitType, r.unitKg,
+        r.weeklyPallets, r.weeklyTons, r.unitPriceWan, r.baseRateKg, r.surchargeKg,
+        r.seatCount, '"' + r.allocRule + '"', '"' + (r.note || '') + '"'
+      ].join(','));
+    });
+    const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'hu-2027-widebody-belly-bsa-mechanism.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  // Slide-out Route Rule Drawer (pure route mechanics, zero agent info)
+  function openRouteDrawer(routeId) {
+    const r = ROUTES.find(x => x.id === routeId);
+    if (!r) return;
+    const eff = (r.baseRateKg + r.surchargeKg).toFixed(2);
+    document.getElementById('drawerTitle').textContent = 'BSA 航线机制档案：' + r.code;
+    document.getElementById('drawerBody').innerHTML =
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">' +
+        '<span class="badge-tag ' + (r.unitType === '重板' ? 'badge-warn' : 'badge-blue') + '">' + r.unitType + ' ' + r.unitKg + ' kg/板</span>' +
+        '<span class="badge-tag badge-slate">' + r.belt + ' → ' + r.region + '</span>' +
+        '<span class="badge-tag badge-purple">开放 ' + r.seatCount + ' 席</span>' +
+      '</div>' +
+      '<div class="kv-grid">' +
+        '<div class="kv-box"><div class="kv-lbl">计划周班频 × 每班闭口板</div><div class="kv-val mono">' + r.freq + '/W × 2板 = ' + r.weeklyPallets + ' 板/W</div></div>' +
+        '<div class="kv-box"><div class="kv-lbl">整板起拍基准底价 (示意)</div><div class="kv-val mono">' + r.unitPriceWan.toFixed(2) + ' 万元/板</div></div>' +
+        '<div class="kv-box"><div class="kv-lbl">折算净底价 / 含附加</div><div class="kv-val mono">' + r.baseRateKg.toFixed(2) + ' / ' + eff + ' 元/kg</div></div>' +
+        '<div class="kv-box"><div class="kv-lbl">每周闭口基准 payload</div><div class="kv-val mono">' + r.weeklyTons.toFixed(1) + ' t/W</div></div>' +
+      '</div>' +
+      '<div style="background:var(--surface-alt);border:1px solid var(--line-soft);border-radius:6px;padding:12px;line-height:1.56">' +
+        '<div><strong>席位分配规则：</strong>' + r.allocRule + '</div>' +
+        '<div style="margin-top:6px"><strong>双轨 EQ 考核：</strong>闭口板执行半月通算（每月 1–15 日、16–月底）；配套 1:1 开口板执行单班独立 EQ（严禁跨班拉平或与同班闭口合并）。</div>' +
+        (r.note ? '<div style="margin-top:6px;color:var(--amber);font-weight:700">特殊规则备注：' + r.note + '</div>' : '') +
+        (r.summerGap ? '<div style="margin-top:8px;padding:8px 10px;border-radius:5px;background:var(--amber-soft);color:var(--amber);font-weight:700">暑运无闭口提醒：该航线 ' + r.summerGap + '，北美暑运重行李与高温减载挤压下货舱，须提前备妥 Freighter 替代运力。</div>' : '') +
+        '<div style="margin-top:8px;padding:8px 10px;border-radius:5px;background:var(--purple-soft);color:var(--purple);font-weight:700">现场“板改箱”红线：协议约定 1 PMC = 1 PAG = 3 AKE；遇前后下货舱缺整板锁扣位时拆装 3 个 AKE，单件宽 &gt;150cm 托盘货易卡舱拉下。</div>' +
+      '</div>' +
+      '<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">' +
+        '<button type="button" class="btn-act primary" id="drawerJumpComp">在多口岸横评器中对比 ' + r.dest + ' 航线</button>' +
+        '<button type="button" class="btn-act" id="drawerJumpCalc">带入整板成本试算器</button>' +
+      '</div>';
+
+    document.getElementById('drawerBackdrop').classList.add('open');
+    document.getElementById('detailDrawer').classList.add('open');
+
+    document.getElementById('drawerJumpComp').onclick = () => {
+      selectedDest = r.dest;
+      renderMatrixAndComparator();
+      closeDrawer();
+      document.getElementById('destCompPills').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    document.getElementById('drawerJumpCalc').onclick = () => {
+      calcSel.value = r.id;
+      updateCalculator();
+      closeDrawer();
+      document.getElementById('calcSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+  }
+
+  function closeDrawer() {
+    document.getElementById('drawerBackdrop').classList.remove('open');
+    document.getElementById('detailDrawer').classList.remove('open');
+  }
+  document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+  document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+  document.body.addEventListener('click', e => {
+    const btn = e.target.closest('[data-drawer]');
+    if (btn) openRouteDrawer(btn.dataset.drawer);
+  });
+
+  // Initial Boot
+  renderHeroKpis();
+  onMapStateChange(true);
+  renderMatrixAndComparator();
+  updateEqSimulator();
+  updateCalculator();
+  renderMasterTable();
+  requestAnimationFrame(stepParticles);
+})();
+</script>
+</body>
+</html>
