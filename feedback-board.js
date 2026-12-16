@@ -9,6 +9,14 @@
   var CALIBRATION_LOG = [
     {
       date: "2026-12-16",
+      scope: "AFKLMP (057/074)",
+      tag: "新专馆并网与停场校准",
+      tone: "blue",
+      title: "法荷航与马丁货运双枢纽并网：PH-MPS 停场零冗余与 RUH 延停校准",
+      detail: "新增 AF(057·CDG) + KL/MP(074·AMS) 双枢纽时刻专馆；校准 PH-MPS(BCF) 自 2026-10-26 停场致 MP 仅 3 架 747ERF 零冗余运转、AF RUH 延停至 2027-02-28、KL 海湾客班 0/W 及 ORY 远程全迁 CDG。"
+    },
+    {
+      date: "2026-12-16",
       scope: "K4 (272)",
       tag: "机队与控舱校准",
       tone: "amber",
@@ -622,7 +630,7 @@
         '<div class="frz-fb-body">' +
           '<div class="frz-fb-pane" id="frzFbPaneBoard" role="tabpanel">' +
             '<div class="frz-fb-strip">' +
-              '<span class="frz-fb-stat-pill is-good">在库 26 家航司集团持续核验</span>' +
+              '<span class="frz-fb-stat-pill is-good">在库 27 家航司集团持续核验</span>' +
               '<span class="frz-fb-stat-pill">核实即更 · 支持署名或匿名致谢</span>' +
               '<span class="frz-fb-stat-pill">免登录零门槛</span>' +
             '</div>' +

@@ -258,7 +258,7 @@
     const t = String(rawTok || '').trim().toUpperCase().replace(/[\-\/]+/g, '_');
     if (!t) return '';
     if (ALL_CARRIERS.indexOf(t) !== -1) return t;
-    const subMap = { 'MU': 'MU_CK', 'CK': 'MU_CK', 'HU': 'HU_Y8', 'Y8': 'HU_Y8', 'NH': 'NH_KZ', 'KZ': 'NH_KZ', 'BA': 'IAG', 'IB': 'IAG', 'EI': 'IAG' };
+    const subMap = { 'MU': 'MU_CK', 'CK': 'MU_CK', 'HU': 'HU_Y8', 'Y8': 'HU_Y8', 'NH': 'NH_KZ', 'KZ': 'NH_KZ', 'BA': 'IAG', 'IB': 'IAG', 'EI': 'IAG', 'AF': 'AFKLMP', 'KL': 'AFKLMP', 'MP': 'AFKLMP' };
     return subMap[t] || '';
   }
 
@@ -295,7 +295,11 @@
     'IB': { carrier: 'IAG', awb: '075' }, 'IBE': { carrier: 'IAG', awb: '075' }, '伊比利亚': { carrier: 'IAG', awb: '075' }, '伊比利亚航空': { carrier: 'IAG', awb: '075' }, '西班牙国家航空': { carrier: 'IAG', awb: '075' }, 'IBERIA': { carrier: 'IAG', awb: '075' },
     'EI': { carrier: 'IAG', awb: '053' }, 'EIN': { carrier: 'IAG', awb: '053' }, '爱尔兰航': { carrier: 'IAG', awb: '053' }, '爱尔兰航空': { carrier: 'IAG', awb: '053' }, 'AER LINGUS': { carrier: 'IAG', awb: '053' },
     'AA': { carrier: 'AA' }, 'AAL': { carrier: 'AA' }, '美航': { carrier: 'AA' }, '美国航空': { carrier: 'AA' }, '美国航空货运': { carrier: 'AA' }, 'AMERICAN': { carrier: 'AA' }, 'AMERICAN AIRLINES': { carrier: 'AA' }, 'AA CARGO': { carrier: 'AA' },
-    'K4': { carrier: 'K4' }, 'CKS': { carrier: 'K4' }, '康尼': { carrier: 'K4' }, '康尼航空': { carrier: 'K4' }, '卡利塔': { carrier: 'K4' }, '卡利塔航空': { carrier: 'K4' }, 'KALITTA': { carrier: 'K4' }, 'KALITTA AIR': { carrier: 'K4' }
+    'K4': { carrier: 'K4' }, 'CKS': { carrier: 'K4' }, '康尼': { carrier: 'K4' }, '康尼航空': { carrier: 'K4' }, '卡利塔': { carrier: 'K4' }, '卡利塔航空': { carrier: 'K4' }, 'KALITTA': { carrier: 'K4' }, 'KALITTA AIR': { carrier: 'K4' },
+    'AFKLMP': { carrier: 'AFKLMP' }, 'AF/KL/MP': { carrier: 'AFKLMP' }, 'AFKL': { carrier: 'AFKLMP' }, 'AF-KL': { carrier: 'AFKLMP' }, '法荷航': { carrier: 'AFKLMP' }, '法荷航货运': { carrier: 'AFKLMP' },
+    'AF': { carrier: 'AFKLMP', awb: '057' }, 'AFR': { carrier: 'AFKLMP', awb: '057' }, '法航': { carrier: 'AFKLMP', awb: '057' }, '法国航空': { carrier: 'AFKLMP', awb: '057' }, '法国航空货运': { carrier: 'AFKLMP', awb: '057' }, 'AIR FRANCE': { carrier: 'AFKLMP', awb: '057' },
+    'KL': { carrier: 'AFKLMP', awb: '074' }, 'KLM': { carrier: 'AFKLMP', awb: '074' }, '荷航': { carrier: 'AFKLMP', awb: '074' }, '荷兰皇家航空': { carrier: 'AFKLMP', awb: '074' }, '荷兰航空': { carrier: 'AFKLMP', awb: '074' },
+    'MP': { carrier: 'AFKLMP', awb: '074' }, 'MPH': { carrier: 'AFKLMP', awb: '074' }, '马丁航空': { carrier: 'AFKLMP', awb: '074' }, '马丁货运': { carrier: 'AFKLMP', awb: '074' }, 'MARTINAIR': { carrier: 'AFKLMP', awb: '074' }
   };
 
   function parseCarrierAndRemainderQuery(rawQ) {
@@ -2219,6 +2223,26 @@
         }
       } else if (hg.carrier === 'K4') {
         transferWarn = '<div class="transfer-tag">MIA 枢纽同机改号 / 联运中转（NGB K4961 抵 MIA 改号 K4863→BOG 为原生鼻门 B747-400F；HKG K4243 抵 MIA 改号 K4271→VCP/SCL 为 B777F 无鼻门且属 DHL 枢纽关联层；单票须向 GSA 核实 272 联运条款与控舱方）</div>';
+      } else if (hg.carrier === 'AFKLMP') {
+        const akHasNb = hg.tracks.some(function (t) { return t.spokeGauge === 'NB' || t.spokeService === 'NB'; });
+        const akHasF  = hg.tracks.some(function (t) { return t.spokeService === 'F' && t.spokeGauge === 'F_WIDE'; });
+        if (hg.hub === 'CDG') {
+          if (akHasF) {
+            transferWarn = '<div class="transfer-tag">CDG (057·G1XL) 主舱/宽体中转（AF B777F 侧货门主舱；若由 HKG MP 747ERF 落 AMS 转入须走 398km 保税 RFS 重卡并留足 24–36h）</div>';
+          } else if (akHasNb) {
+            transferWarn = '<div class="transfer-tag is-truck">CDG (057) 同场转单通道窄体散舱（马格里布 CMN/RBA/ALG/TUN、IST 及加勒比 A320 支线 100% 窄体，严禁收 PMC/PAG 大板）</div>';
+          } else {
+            transferWarn = '<div class="transfer-tag">CDG (057·G1XL) 主枢纽空侧同场直转（AF 已撤清 ORY 远程线，PTP/FDF/RUN/CAY 全在 CDG 同场宽体下舱限高 ~160cm；TPE 经 AMS RFS 转入留 24–36h）</div>';
+          }
+        } else {
+          if (akHasF) {
+            transferWarn = '<div class="transfer-tag">AMS (074·SPL) 主舱枢纽同场中转（MP 在飞 3 架 B747-400ERF 带机头鼻舱门，PH-MPS BCF 自 10/26 停场零冗余，出货前必核当周机位）</div>';
+          } else if (akHasNb) {
+            transferWarn = '<div class="transfer-tag is-truck">AMS (074) 转单通道窄体散舱（KL 飞 IST 及经 OTP 飞 TLV 全系 B737/A321 窄体，严禁收 PMC/PAG 宽体大板）</div>';
+          } else {
+            transferWarn = '<div class="transfer-tag">AMS (074·SPL) 超级枢纽同场宽体直转（KL 双通道宽体下舱限高 ~160cm；转 CDG 独有站须走 398km 保税 RFS 重卡预留 24–36h）</div>';
+          }
+        }
       }
 
       const daysBlocks = hg.tracks.map(function (tr) {
@@ -2668,7 +2692,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'ADD', 'SIN', 'ICN', 'NRT', 'HND', 'TPE', 'KTI', 'LEJ', 'EMA', 'FRA', 'MUC', 'VIE', 'ALA', 'KGF', 'GYD', 'AMS', 'LGG', 'ZAZ', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'DFW', 'LAX', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'SCL', 'EZE', 'SYD', 'WSI'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'ADD', 'SIN', 'ICN', 'NRT', 'HND', 'TPE', 'KTI', 'LEJ', 'EMA', 'FRA', 'MUC', 'VIE', 'ALA', 'KGF', 'GYD', 'CDG', 'AMS', 'LGG', 'ZAZ', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'DFW', 'LAX', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'SCL', 'EZE', 'SYD', 'WSI'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;
