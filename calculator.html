@@ -301,11 +301,83 @@
       background-color: var(--status-ok-bg);
       border: 1px solid #6EE7B7;
     }
+    .heavy-cargo-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
     .heavy-cargo-title {
-      margin: 0 0 10px;
+      margin: 0;
       font-size: var(--text-body);
       font-weight: 700;
       color: var(--status-ok);
+    }
+    .heavy-note-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid #6EE7B7;
+      background-color: var(--surface);
+      color: var(--status-ok);
+      font-size: 0.8125rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: border-color 150ms, color 150ms, background-color 150ms;
+    }
+    .heavy-note-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--surface-tint);
+    }
+    .heavy-mix-bar {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background-color: var(--surface);
+      border: 1px solid #A7F3D0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .heavy-mix-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      font-size: var(--text-sm);
+    }
+    .heavy-mix-controls label {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-width: 100%;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .heavy-mix-controls select {
+      max-width: 100%;
+      box-sizing: border-box;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .heavy-mix-readout {
+      margin: 0;
+      font-size: var(--text-sm);
+      line-height: 1.58;
+      color: var(--ink);
     }
     .heavy-kpi-grid {
       display: grid;
@@ -605,6 +677,17 @@
           <span>PI965–970 / 976–978</span>
         </div>
       </a>
+
+      <a class="tool-card" href="awb.html">
+        <div>
+          <h2>空运主单（AWB）反查校验与 SHC / 实务术语词典</h2>
+          <p>3 位前缀反查全球 143 家航司并直达站内 26 家航司专馆、11 位主单号 Mod 7 校验位查错，内置 54 个高频 SHC 特货代码（ELI/ELM/DGR/CAO/PER/HEA/VAL）与 79 条空运实务术语及 FSU 报文词典。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入 AWB 与术语速查台 →</span>
+          <span>143 前缀 × Mod 7 × SHC</span>
+        </div>
+      </a>
     </nav>
 
     <section class="workbench-section is-standalone" aria-label="分泡计算工作台">
@@ -793,20 +876,39 @@
 
         <!-- Heavy Cargo Density & Bubble Absorption View (Shown automatically when gross >= volume) -->
         <div id="heavy-cargo-panel" class="heavy-cargo-panel" hidden>
-          <h3 class="heavy-cargo-title" id="heavy-panel-headline">高比重重货诊断与可吃泡（配泡）空间测算</h3>
+          <div class="heavy-cargo-head">
+            <h3 class="heavy-cargo-title" id="heavy-panel-headline">高比重重货诊断与可吃泡（配泡）空间测算</h3>
+            <a class="heavy-note-link" href="notes.html#note=2026-12-freighter-density-mixing-logic">原理：Freighter 泡重比与混拼逻辑 →</a>
+          </div>
           <div class="heavy-kpi-grid">
             <div class="heavy-kpi-box">
               <span>当前货物实测比重</span>
               <strong id="heavy-density-val">—</strong>
             </div>
             <div class="heavy-kpi-box">
-              <span>1:167 平货临界总体积</span>
+              <span id="heavy-flat-cbm-label">1:167 平货临界总体积</span>
               <strong id="heavy-flat-cbm-val">—</strong>
             </div>
             <div class="heavy-kpi-box">
               <span>可免费搭泡空间（不增主单计费重）</span>
               <strong id="heavy-free-cbm-val">—</strong>
             </div>
+          </div>
+          <div class="heavy-mix-bar">
+            <div class="heavy-mix-controls">
+              <label for="heavy-light-rho">
+                <span>目标混拼泡货比重反推：</span>
+                <select id="heavy-light-rho">
+                  <option value="80">1:80 极轻抛货（80 kg/CBM）</option>
+                  <option value="100" selected>1:100 典型电商轻泡货（100 kg/CBM）</option>
+                  <option value="110">1:110 标准纸箱泡货（110 kg/CBM）</option>
+                  <option value="125">1:125 常规普泡（125 kg/CBM）</option>
+                  <option value="140">1:140 微泡普货（140 kg/CBM）</option>
+                </select>
+              </label>
+              <button type="button" class="mini-btn" id="btn-apply-heavy-mix">带入合票平泡参数验算</button>
+            </div>
+            <p class="heavy-mix-readout" id="heavy-mix-readout"></p>
           </div>
           <p class="field-hint" id="heavy-panel-tip" style="margin:10px 0 0;color:var(--ink);"></p>
         </div>
@@ -819,7 +921,7 @@
           <div class="output-box">
             <textarea id="calc-output" rows="8" readonly placeholder="输入实重、体积与单价后自动生成测算文本，可一键复制发送。"></textarea>
           </div>
-          <p class="formula-note">计算口径：泡货计费重 = 实重 + (体积重 − 实重) × 收泡比例；预计总运费 = 参与分泡单价 × 分泡计费重 + 附加单价 × 所选附加费基数重（同一币种，切勿用分泡计费重重复乘折算单价）；含附加折算单价 = 预计总运费 ÷ 全泡计费重。未含最低收费及其他单票固定杂费，实际结算口径以承运渠道确认为准。</p>
+          <p class="formula-note">计算口径：泡货计费重 = 实重 + (体积重 − 实重) × 收泡比例；预计总运费 = 参与分泡单价 × 分泡计费重 + 附加单价 × 所选附加费基数重（同一币种，切勿用分泡计费重重复乘折算单价）；含附加折算单价 = 预计总运费 ÷ 全泡计费重。未含最低收费及其他单票固定杂费，实际结算口径以承运渠道确认为准。配载原理延伸：<a href="notes.html#note=2026-12-freighter-density-mixing-logic" style="color:var(--accent);font-weight:600;">Freighter 泡重比与重泡混拼底层逻辑 →</a></p>
         </div>
 
         <!-- Module 2: M / N / +45 / +100 / +300 / +500 / +1000kg Break-point Auto Tier Selector -->
@@ -988,12 +1090,13 @@
         <a href="winds.html">高空风场看板</a>
         <a href="flight-check.html">航班动态核查</a>
         <a href="battery-check.html">带电 PAX/CAO 自检</a>
+        <a href="awb.html">AWB 反查与词典</a>
         <a href="wechat.html">关于与联系</a>
         <a href="https://www.linkedin.com/in/%E7%91%9E%E6%99%BA-%E5%86%AF-088648386/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </div>
     </div>
   </footer>
 
-  <script src="calculator.js?v=20261216-1" defer></script>
+  <script src="calculator.js?v=20261216-2" defer></script>
 </body>
 </html>

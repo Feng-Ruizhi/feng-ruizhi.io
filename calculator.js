@@ -913,15 +913,20 @@
         heavyPanel.hidden = false;
         const hm = result.heavyMetrics;
         const ratioInt = Math.round(hm.densityKgPerCbm);
-        const tierHint = hm.densityKgPerCbm >= 500 ? '1:500 超高比重特价档' : (hm.densityKgPerCbm >= 300 ? '1:300 重货优惠档' : '平重货区间');
+        const tierHint = hm.densityKgPerCbm >= 500 ? '1:500 超高比重区间' : (hm.densityKgPerCbm >= 300 ? '1:300 重货区间' : '平重货区间');
+        const flatLbl = $('heavy-flat-cbm-label');
+        if (flatLbl) {
+          flatLbl.textContent = result.volStandard === '6000' ? '÷6000 平货临界总体积' : '1:167 平货临界总体积';
+        }
         $('heavy-density-val').textContent = `1 : ${ratioInt}（${hm.densityKgPerCbm.toFixed(1)} kg/CBM）`;
         $('heavy-flat-cbm-val').textContent = `${hm.maxFlatCbm.toFixed(2)} CBM（当前仅 ${result.cbm} CBM）`;
         $('heavy-free-cbm-val').textContent = hm.freeBubbleCbm > 0.005
           ? `+${hm.freeBubbleCbm.toFixed(2)} CBM（约 ${fmt(hm.freeBubbleWeightKg)} kg 泡差）`
-          : '刚好 1:167 平货临界点';
+          : (result.volStandard === '6000' ? '刚好 ÷6000 平货临界点' : '刚好 1:167 平货临界点');
         $('heavy-panel-tip').textContent = hm.freeBubbleCbm > 0.005
-          ? `实操策略：① 向航司/庄家询 ${tierHint} 重货底价；② 若与轻泡货合票混拼，最多可免费吃进 ${hm.freeBubbleCbm.toFixed(2)} CBM 净泡空间而不增加主单 ${fmt(result.fullWeight)} kg 计费重。`
-          : `当前货物刚好处于平货平衡线（${tierHint}），按实重 ${fmt(result.fullWeight)} kg 计收。`;
+          ? `实操策略：① 该货处于 ${tierHint}，占重不占方；② 在原实重不变时外包装放大不超过 +${hm.freeBubbleCbm.toFixed(2)} CBM 均不增加主单 ${fmt(result.fullWeight)} kg 计费重；若拿去与轻泡货合票对冲，真实可吃平的泡货总方数见上方反推栏。`
+          : `当前货物刚好处于平货平衡线（${tierHint}），按实重 ${fmt(result.fullWeight)} kg 计收，无额外净泡重差损耗。`;
+        updateHeavyMixReadout(result);
       }
     } else {
       if (heavyPanel) heavyPanel.hidden = true;
@@ -999,6 +1004,40 @@
     updateTierSection();
     updateAbSection();
     updateCrossPageLinks();
+  }
+
+  let latestHeavyMixCandidate = null;
+
+  function updateHeavyMixReadout(result) {
+    const readoutEl = $('heavy-mix-readout');
+    const applyBtn = $('btn-apply-heavy-mix');
+    if (!readoutEl) return;
+    if (!result || result.bubble) {
+      latestHeavyMixCandidate = null;
+      readoutEl.textContent = '';
+      if (applyBtn) applyBtn.disabled = true;
+      return;
+    }
+    const hm = result.heavyMetrics;
+    const rhoSelect = $('heavy-light-rho');
+    const targetRho = Number(rhoSelect?.value || 100);
+    const k = result.divisorPerCbm;
+    if (!(hm.freeBubbleWeightKg > 0.5) || !(targetRho > 0 && targetRho < k - 1)) {
+      latestHeavyMixCandidate = null;
+      if (applyBtn) applyBtn.disabled = true;
+      readoutEl.innerHTML = '当前已处于平货平衡临界线（无多余吃泡余量）；可打开右上角 <a href="notes.html#note=2026-12-freighter-density-mixing-logic" style="color:var(--accent);font-weight:600;">《Freighter 泡重比与重泡混拼底层逻辑》</a> 查阅各机型满舱平衡密度与物理装板边界。';
+      return;
+    }
+    const exactLightCbm = hm.freeBubbleWeightKg / (k - targetRho);
+    const lightCbm = Math.floor(exactLightCbm * 100 + 1e-6) / 100;
+    const lightGross = +(lightCbm * targetRho).toFixed(2);
+    const mixGross = +(result.gross + lightGross).toFixed(2);
+    const mixCbm = +(result.cbm + lightCbm).toFixed(2);
+    const savedCw = +((k * lightCbm) - lightGross).toFixed(2);
+    latestHeavyMixCandidate = { mixGross, mixCbm };
+    if (applyBtn) applyBtn.disabled = false;
+
+    readoutEl.innerHTML = `若与 <strong>1:${targetRho}</strong> 轻泡货合票对冲：最多可满额吃平 <strong>${lightCbm.toFixed(2)} CBM</strong>（实重 <strong>${fmt(lightGross)} kg</strong>）泡货 → 合票共 <strong>${fmt(mixGross)} kg / ${mixCbm.toFixed(2)} CBM</strong> 刚好踩准平泡线，物理抵消 <strong>${fmt(savedCw)} kg</strong> 泡重差（装板前须同步核查单板 <code>MGW</code> 与可叠放性）。`;
   }
 
   function getOptionalCustomRatio() {
@@ -1287,6 +1326,20 @@
     });
   });
 
+  $('heavy-light-rho')?.addEventListener('change', () => {
+    if (currentResult && !currentResult.bubble) {
+      updateHeavyMixReadout(currentResult);
+    }
+  });
+  $('btn-apply-heavy-mix')?.addEventListener('click', () => {
+    if (!latestHeavyMixCandidate) return;
+    $('gross').value = String(latestHeavyMixCandidate.mixGross);
+    $('cbm').value = String(latestHeavyMixCandidate.mixCbm);
+    const manualRadio = document.querySelector('input[name="preset"][value="custom"]');
+    if (manualRadio) manualRadio.checked = true;
+    tryLiveCalculate(true);
+  });
+
   // Packing panel events
   $('packing-panel')?.addEventListener('toggle', () => syncPackingSummary(false));
   document.querySelectorAll('input[name="pack-unit"]').forEach(r => {
@@ -1445,8 +1498,10 @@
   (function applyInitialUrlParams() {
     const rawSearch = (window.location.search || '').replace(/^\?/, '');
     const rawHash = (window.location.hash || '').replace(/^#/, '');
-    const merged = [rawSearch, rawHash].filter(Boolean).join('&');
-    if (!merged) return;
+    const wantsHeavyScroll = rawHash === 'heavy-cargo-panel' || /(?:^|&)heavy-cargo-panel(?:=|$)/.test(rawHash);
+    const cleanHashParams = rawHash === 'heavy-cargo-panel' ? '' : rawHash;
+    const merged = [rawSearch, cleanHashParams].filter(Boolean).join('&');
+    if (!merged && !wantsHeavyScroll) return;
     let params;
     try {
       params = new URLSearchParams(merged);
@@ -1454,6 +1509,7 @@
       return;
     }
 
+    const presetP = (params.get('preset') || '').trim();
     const grossP = (params.get('gross') || '').trim();
     const cbmP = (params.get('cbm') || '').trim();
     const rateP = (params.get('rate') || '').trim();
@@ -1461,10 +1517,24 @@
     const stdP = (params.get('std') || '').trim();
     const customPctP = (params.get('custom_pct') || '').trim();
     const dimsP = (params.get('dims') || '').trim();
+    const mixRhoP = (params.get('mix_rho') || '').trim();
 
+    if (presetP && Object.prototype.hasOwnProperty.call(presets, presetP)) {
+      const pr = document.querySelector(`input[name="preset"][value="${presetP}"]`);
+      if (pr) pr.checked = true;
+      const pObj = presets[presetP];
+      $('gross').value = pObj.gross;
+      $('cbm').value = pObj.cbm;
+      $('rate').value = pObj.rate;
+      $('addon').value = pObj.addon;
+    }
     if (stdP === '6000' || stdP === '167') {
       const r = document.querySelector(`input[name="vol-standard"][value="${stdP}"]`);
       if (r) r.checked = true;
+    }
+    if (mixRhoP && $('heavy-light-rho')) {
+      const opt = Array.from($('heavy-light-rho').options).find(o => o.value === mixRhoP);
+      if (opt) $('heavy-light-rho').value = mixRhoP;
     }
     if (customPctP && $('custom-bubble-pct') && Number.isFinite(Number(customPctP))) {
       $('custom-bubble-pct').value = customPctP;
@@ -1483,10 +1553,15 @@
     if (rateP && Number(rateP) > 0) $('rate').value = rateP;
     if (addonP && Number(addonP) >= 0) $('addon').value = addonP;
 
-    if (grossP || cbmP || rateP || dimsP) {
+    if (presetP || grossP || cbmP || rateP || dimsP) {
       tryLiveCalculate(false);
-      if ((grossP || cbmP) && !rateP && $('rate')) {
+      if ((grossP || cbmP) && !rateP && !presetP && $('rate')) {
         $('rate').focus();
+      } else if (wantsHeavyScroll || params.get('focus') === 'heavy') {
+        const hp = $('heavy-cargo-panel');
+        if (hp && !hp.hidden) {
+          requestAnimationFrame(() => hp.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+        }
       }
     }
   })();

@@ -110,7 +110,7 @@
               <span>ULD 板型与机型舱门</span>
             </a>
             <a class="home-stat-box" href="calculator.html">
-              <strong>6 套</strong>
+              <strong>7 套</strong>
               <span>交互实务与自检工具</span>
             </a>
           </div>
@@ -157,12 +157,12 @@
       </div>
     </section>
 
-    <!-- 3. 六大交互学习与实务工具箱 -->
+    <!-- 3. 七大交互学习与实务工具箱 -->
     <section class="home-section" aria-labelledby="home-tools-heading">
       <div class="home-section-head">
         <div>
-          <h2 id="home-tools-heading">六大交互学习与实务工具箱</h2>
-          <p>覆盖航线排舱比选、计费靠级测算、集装板过门审单、气象载损原理、当日航班动态核查与带电 PAX/CAO 合规自检。</p>
+          <h2 id="home-tools-heading">七大交互学习与实务工具箱</h2>
+          <p>覆盖航线排舱比选、计费靠级测算、集装板过门审单、气象载损原理、航班动态核查、带电合规自检与主单 AWB / SHC / 术语速查。</p>
         </div>
         <a class="inline-link" href="calculator.html">进入学习工具总台 →</a>
       </div>
@@ -245,6 +245,19 @@
             <span class="bento-tool-cta">进入带电自检台 →</span>
           </div>
         </a>
+
+        <a class="bento-tool-card" href="awb.html">
+          <div class="bento-tool-top">
+            <span class="bento-tool-num">TOOL 07 · 主单反查与实务代码词典</span>
+            <span class="bento-tool-spec">143 前缀 × Mod 7 × SHC</span>
+          </div>
+          <h3>空运主单（AWB）反查校验与 SHC / 实务术语词典</h3>
+          <p>输入 3 位 AWB 前缀秒查全球 143 家航司并直达站内 26 家航司时刻专馆，输入 11 位主单号自动做 <code>Mod 7</code> 校验位防录错检测；内置 54 个高频 IATA <code>SHC</code> 特货代码（<code>ELI / ELM / DGR / CAO / PER / HEA / VAL</code>）与 79 条实务术语、FSU 节点词典。</p>
+          <div class="bento-tool-foot">
+            <span>纯本地校验不留存单号 · 支持带参链接分享</span>
+            <span class="bento-tool-cta">进入 AWB 与术语速查台 →</span>
+          </div>
+        </a>
       </div>
     </section>
 
@@ -317,13 +330,14 @@
         <a href="winds.html">高空风场看板</a>
         <a href="flight-check.html">航班动态核查</a>
         <a href="battery-check.html">带电 PAX/CAO 自检</a>
+        <a href="awb.html">AWB 反查与词典</a>
         <a href="wechat.html">关于与联系</a>
         <a href="https://www.linkedin.com/in/%E7%91%9E%E6%99%BA-%E5%86%AF-088648386/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </div>
     </div>
   </footer>
 
-  <script src="notes-data.js?v=20261216-3" defer></script>
+  <script src="notes-data.js?v=20261216-4" defer></script>
   <script src="profile-modal.js?v=20261216-1" defer></script>
   <script>
     (function () {
@@ -368,7 +382,7 @@
           if (linkBlock) {
             var interTag = document.createElement("span");
             interTag.className = "note-interactive-tag";
-            interTag.textContent = "附交互图解看板";
+            interTag.textContent = item.interactiveBadge || "附交互图解看板";
             meta.appendChild(interTag);
           }
 
