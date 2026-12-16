@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>航班动态与起降时刻批量核查｜学习工具｜冯瑞智 · 深圳大运</title>
+  <meta name="description" content="国际空运航班动态批量核查工作台：支持 Excel 与微信航班号整列粘贴、3字ICAO航司码自动转2字IATA码、跨夜红眼货机回溯，一键核查当天航班飞没飞、延误时长及实际起降时刻（ATD / ATA）。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=20261216-2">
+  <link rel="canonical" href="https://fengruizhi.cc/flight-check.html">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="航班动态与起降时刻批量核查｜冯瑞智 · 深圳大运">
+  <meta property="og:description" content="一键批量核查指定航班号当天飞没飞、延误时长及实际起降时刻（ATD / ATA），支持多经停航段展开与跨夜红眼航班自动回溯。">
+  <meta property="og:image" content="https://fengruizhi.cc/og-cover.png">
+  <meta property="og:url" content="https://fengruizhi.cc/flight-check.html">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --bg: #F3F6F9;
+      --surface: #FFFFFF;
+      --surface-subtle: #E6ECF2;
+      --surface-tint: #EBF2FC;
+      --ink: #0F1C2E;
+      --muted: #46586B;
+      --line: #CFD9E3;
+      --line-strong: #9FB0C2;
+      --accent: #0052CC;
+      --accent-hover: #003E9C;
+      --status-ok: #046C4E;
+      --status-ok-bg: #ECFDF5;
+      --status-warn: #9A3412;
+      --status-warn-bg: #FFF7ED;
+      --status-err: #B42318;
+      --status-err-bg: #FEF2F2;
+    }
+
+    .fc-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      padding: 14px 24px;
+      background-color: var(--surface-tint);
+      border-bottom: 1px solid var(--line);
+    }
+    .fc-mode-status {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      font-size: var(--text-sm);
+    }
+    .fc-mode-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      border: 1px solid #93C5FD;
+      background-color: #FFFFFF;
+      color: var(--accent);
+    }
+    .fc-mode-badge.is-unlocked {
+      border-color: #6EE7B7;
+      background-color: var(--status-ok-bg);
+      color: var(--status-ok);
+    }
+    .fc-pass-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .fc-pass-input {
+      width: 170px;
+      padding: 6px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8125rem;
+    }
+
+    .fc-body {
+      padding: 20px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .fc-presets-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8125rem;
+    }
+    .fc-presets-label {
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .fc-chip-btn {
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 550;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+    }
+    .fc-chip-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--surface-tint);
+      color: var(--accent);
+    }
+    .fc-chip-btn.is-demo {
+      border-style: dashed;
+      color: var(--accent);
+    }
+
+    .fc-input-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+    .fc-textarea-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .fc-field-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: var(--text-sm);
+      font-weight: 650;
+      color: var(--ink);
+    }
+    .fc-token-count {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .fc-textarea {
+      width: 100%;
+      min-height: 118px;
+      padding: 11px 13px;
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    .fc-parsed-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 24px;
+      align-items: center;
+      font-size: 0.78125rem;
+      color: var(--muted);
+    }
+    .fc-parsed-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .fc-parsed-pill small {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .fc-controls-card {
+      padding: 14px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .fc-date-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .fc-date-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .fc-date-input {
+      flex: 1 1 135px;
+      padding: 7px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+    .fc-day-shortcuts {
+      display: inline-flex;
+      gap: 4px;
+    }
+    .fc-day-btn {
+      padding: 6px 9px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.78125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .fc-day-btn.is-active {
+      border-color: var(--accent);
+      background-color: var(--surface-tint);
+      color: var(--accent);
+    }
+    .fc-check-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .fc-check-opt input {
+      margin-top: 3px;
+      accent-color: var(--accent);
+    }
+    .fc-action-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .fc-action-btns .primary-btn {
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+    .fc-mini-btn {
+      padding: 8px 13px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .fc-mini-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .fc-alert {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: 1px solid #FCA5A5;
+      background-color: var(--status-err-bg);
+      color: var(--status-err);
+      font-size: var(--text-sm);
+      line-height: 1.55;
+    }
+    .fc-alert.is-warn {
+      border-color: #FDBA74;
+      background-color: var(--status-warn-bg);
+      color: var(--status-warn);
+    }
+    .fc-alert.is-info {
+      border-color: #93C5FD;
+      background-color: var(--surface-tint);
+      color: #1E40AF;
+    }
+
+    .fc-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .fc-kpi-card {
+      padding: 11px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+    .fc-kpi-card:hover,
+    .fc-kpi-card.is-active {
+      border-color: var(--accent);
+      background-color: var(--surface-tint);
+    }
+    .fc-kpi-num {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .fc-kpi-card[data-filter="departed"] .fc-kpi-num { color: var(--accent); }
+    .fc-kpi-card[data-filter="arrived"] .fc-kpi-num { color: var(--status-ok); }
+    .fc-kpi-card[data-filter="abnormal"] .fc-kpi-num { color: var(--status-err); }
+    .fc-kpi-card[data-filter="missing"] .fc-kpi-num { color: var(--status-warn); }
+    .fc-kpi-label {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.78125rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .fc-results-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .fc-results-title {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .fc-results-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .fc-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background-color: var(--surface);
+    }
+    .fc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+      min-width: 720px;
+    }
+    .fc-table th {
+      padding: 11px 13px;
+      text-align: left;
+      font-size: 0.78125rem;
+      font-weight: 700;
+      color: var(--muted);
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .fc-table td {
+      padding: 12px 13px;
+      border-bottom: 1px solid var(--surface-subtle);
+      vertical-align: top;
+    }
+    .fc-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .fc-table tbody tr.is-abnormal-row {
+      background-color: #FFFBEB;
+    }
+    .fc-table tbody tr.is-cancel-row {
+      background-color: #FEF2F2;
+    }
+
+    .fc-fnum-main {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .fc-sub-meta {
+      margin-top: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .fc-mini-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .fc-mini-tag.is-prevday {
+      background-color: #FEF3C7;
+      border-color: #FCD34D;
+      color: #92400E;
+    }
+    .fc-od-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 750;
+      font-size: 0.92rem;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .fc-state-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78125rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .fc-state-pill.st-arrived {
+      background-color: var(--status-ok-bg);
+      color: var(--status-ok);
+      border: 1px solid #A7F3D0;
+    }
+    .fc-state-pill.st-departed {
+      background-color: var(--surface-tint);
+      color: var(--accent);
+      border: 1px solid #93C5FD;
+    }
+    .fc-state-pill.st-plan {
+      background-color: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--line);
+    }
+    .fc-state-pill.st-delay {
+      background-color: var(--status-warn-bg);
+      color: var(--status-warn);
+      border: 1px solid #FDBA74;
+    }
+    .fc-state-pill.st-cancel {
+      background-color: var(--status-err-bg);
+      color: var(--status-err);
+      border: 1px solid #FCA5A5;
+    }
+
+    .fc-time-primary {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 750;
+      font-size: 0.92rem;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .fc-time-primary.is-actual {
+      color: var(--status-ok);
+    }
+    .fc-time-primary.is-est {
+      color: var(--accent);
+    }
+    .fc-time-plan {
+      margin-top: 2px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .fc-delay-tag {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .fc-delay-tag.is-late {
+      background-color: var(--status-err-bg);
+      color: var(--status-err);
+    }
+    .fc-delay-tag.is-minor {
+      background-color: var(--status-warn-bg);
+      color: var(--status-warn);
+    }
+    .fc-delay-tag.is-ontime {
+      background-color: var(--status-ok-bg);
+      color: var(--status-ok);
+    }
+
+    .fc-caution-note {
+      padding: 13px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+      font-size: 0.8125rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .fc-caution-note strong {
+      color: var(--ink);
+    }
+
+    .fc-manual-copy {
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #93C5FD;
+      background-color: var(--surface-tint);
+      font-size: var(--text-sm);
+    }
+    .fc-manual-copy textarea {
+      width: 100%;
+      min-height: 96px;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.8125rem;
+      background-color: var(--surface);
+      color: var(--ink);
+    }
+
+    @media (max-width: 820px) {
+      .fc-input-grid {
+        grid-template-columns: 1fr;
+      }
+      .fc-kpi-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 600px) {
+      .fc-mode-bar,
+      .fc-body {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .fc-kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .fc-pass-input {
+        width: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">冯瑞智</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="notes.html">笔记</a>
+        <a href="routes.html">航线库</a>
+        <a href="calculator.html" aria-current="page">学习工具</a>
+        <a href="wechat.html">关于联系</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <div class="page-head">
+      <h1>航班动态与起降时刻批量核查</h1>
+      <p>面向空运出港盯单与交接班复核：粘贴一批指定航班号，一键核查当天飞没飞、延误时长及实际起降时刻（<code>ATD / ATA</code>），支持多段经停展开与跨夜红眼航班回溯。</p>
+    </div>
+
+    <nav class="tools-switcher" aria-label="学习工具列表">
+      <a class="tool-card" href="calculator.html">
+        <div>
+          <h2>空运分泡、阶梯靠级与双渠道比价计算器</h2>
+          <p>支持多规箱单秒贴、1:167 与 ÷6000 主单切换、分 8 成至不分泡单调总价测算、+45～+1000kg 自动靠级比选与 A/B 渠道 PK。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入分泡计算器 →</span>
+          <span>1:167 / ÷6000</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="uld.html">
+        <div>
+          <h2>空运 ULD 板型 3D 与客/货机舱门限重看板</h2>
+          <p>8 种常规集装板 360° 模型与实拍图、15 款主流机型 1:1 舱门过门模拟、不可叠放占板数与算垫木工作台。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入宽屏交互看板 →</span>
+          <span>8 板型 × 15 机型</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="routes.html">
+        <div>
+          <h2>全球航司运力与航点检索引擎</h2>
+          <p>融合 25 家航司集团时刻表与航线网络，支持航点反查、货带 O-D 比选与 main-deck 舱门反向筛线。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入全球航线库 →</span>
+          <span>25 航司 × 473 站</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="winds.html">
+        <div>
+          <h2>中国出港四季高空风向与 MTOW 载量看板</h2>
+          <p>动态可视化五大洲际货运走廊西风急流季节规律，以及欧线冬季顶风增油挤占商业 payload 算账模拟器。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入风向与载量看板 →</span>
+          <span>四季风场 × 载损模拟</span>
+        </div>
+      </a>
+
+      <div class="tool-card is-current fc-span-full" aria-current="true">
+        <div>
+          <h2>当日航班起降动态与延误批量核查台</h2>
+          <p>接入飞常准实时航空动态接口，支持 Excel 航班列秒贴、3 字 ICAO 航司码自动转换、跨夜红眼 Freighter 回溯及一键生成交接简报。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>正在下方工作台展开 ↓</span>
+          <span>STD / ETD / ATD · ATA</span>
+        </div>
+      </div>
+    </nav>
+
+    <section class="workbench-section is-standalone" aria-label="航班动态批量核查工作台">
+      <div class="workbench-sheet">
+        <!-- Mode A Passcode & Quota Bar -->
+        <div class="fc-mode-bar">
+          <div class="fc-mode-status">
+            <span id="fc-mode-badge" class="fc-mode-badge">公开访客模式 · 单次限查 5 班</span>
+            <span id="fc-mode-desc">相同航班自动共享 15 分钟～12 小时服务端缓存，避免重复扣费。</span>
+          </div>
+          <div class="fc-pass-wrap">
+            <input id="fc-pass-input" class="fc-pass-input" type="password" autocomplete="off" placeholder="输入口令解锁 30 班批量" aria-label="批量核查解锁口令">
+            <button id="fc-pass-save" type="button" class="fc-mini-btn">解锁批量</button>
+            <button id="fc-pass-clear" type="button" class="fc-mini-btn" hidden>退出批量模式</button>
+          </div>
+        </div>
+
+        <div class="fc-body">
+          <!-- Quick Sample Presets from Verified routes-data.js -->
+          <div class="fc-presets-row" aria-label="快捷航班组填充">
+            <span class="fc-presets-label">快捷填入：</span>
+            <button type="button" class="fc-chip-btn" data-preset="CZ2543, CK221, CA867, LH729, BA168">访客五班速测 (5班)</button>
+            <button type="button" class="fc-chip-btn" data-preset="CZ2543, CZ2537, CA867, CX37, BA032, EY871">珠三角出港样本 (6班)</button>
+            <button type="button" class="fc-chip-btn" data-preset="CK221, CK225, CK215, CA1059, LH8401, BA168">长三角出港样本 (6班)</button>
+            <button type="button" class="fc-chip-btn" data-preset="O3181, O3157, O3101, CK601, CK235">鄂州与中西部货机 (5班)</button>
+            <button type="button" id="fc-load-demo" class="fc-chip-btn is-demo">预览演示样板（零扣费）</button>
+          </div>
+
+          <form id="fc-form" class="fc-input-grid" novalidate>
+            <div class="fc-textarea-box">
+              <div class="fc-field-head">
+                <label for="fc-flights-input">待核查航班号清单（支持换行、逗号、斜杠或直接从 Excel 整列粘贴）</label>
+                <span id="fc-token-count" class="fc-token-count">已识别 0 个航班</span>
+              </div>
+              <textarea id="fc-flights-input" class="fc-textarea" placeholder="示例：&#10;CZ2543, CK221&#10;O3181 / LH8401 / CKK225（3字ICAO码自动转2字IATA码）"></textarea>
+              <div id="fc-parsed-preview" class="fc-parsed-preview">粘贴航班号后自动清洗括号班期与空格，自动去重。</div>
+            </div>
+
+            <div class="fc-controls-card">
+              <div class="fc-date-group">
+                <div class="fc-field-head">
+                  <label for="fc-date-input">计划出港日期（东八区基准）</label>
+                </div>
+                <div class="fc-date-row">
+                  <input id="fc-date-input" class="fc-date-input" type="date">
+                  <div class="fc-day-shortcuts" role="group" aria-label="快捷日期切换">
+                    <button type="button" class="fc-day-btn" data-day-offset="-1">昨天</button>
+                    <button type="button" class="fc-day-btn is-active" data-day-offset="0">今天</button>
+                    <button type="button" class="fc-day-btn" data-day-offset="1">明天</button>
+                  </div>
+                </div>
+              </div>
+
+              <label class="fc-check-opt">
+                <input id="fc-prevday-fallback" type="checkbox" checked>
+                <span>当日查无计划时，自动回溯前一日跨夜红眼航班（防凌晨起飞或隔夜延误漏查）</span>
+              </label>
+
+              <label class="fc-check-opt" id="fc-force-wrap" hidden>
+                <input id="fc-force-refresh" type="checkbox">
+                <span>跳过 15 分钟缓存强制拉取最新实时状态（仅批量口令解锁后可用）</span>
+              </label>
+
+              <!-- Honeypot anti-bot trap -->
+              <input id="fc-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
+
+              <div class="fc-action-btns">
+                <button id="fc-submit-btn" type="submit" class="primary-btn">立即核查起降动态 →</button>
+                <button id="fc-clear-btn" type="button" class="fc-mini-btn">清空</button>
+              </div>
+            </div>
+          </form>
+
+          <div id="fc-alert-box" class="fc-alert" role="status" hidden></div>
+
+          <!-- Results Section -->
+          <div id="fc-results-wrap" hidden>
+            <div class="fc-kpi-strip" role="tablist" aria-label="按航班状态筛选结果" style="margin-bottom: 14px;">
+              <button type="button" class="fc-kpi-card is-active" data-filter="all">
+                <span id="kpi-total" class="fc-kpi-num">0</span>
+                <span class="fc-kpi-label">全部核查航班</span>
+              </button>
+              <button type="button" class="fc-kpi-card" data-filter="departed">
+                <span id="kpi-departed" class="fc-kpi-num">0</span>
+                <span class="fc-kpi-label">已起飞 / 在途 (ATD)</span>
+              </button>
+              <button type="button" class="fc-kpi-card" data-filter="arrived">
+                <span id="kpi-arrived" class="fc-kpi-num">0</span>
+                <span class="fc-kpi-label">已落地 (ATA)</span>
+              </button>
+              <button type="button" class="fc-kpi-card" data-filter="abnormal">
+                <span id="kpi-abnormal" class="fc-kpi-num">0</span>
+                <span class="fc-kpi-label">延误≥30m / 取消</span>
+              </button>
+              <button type="button" class="fc-kpi-card" data-filter="missing">
+                <span id="kpi-missing" class="fc-kpi-num">0</span>
+                <span class="fc-kpi-label">未查到当日计划</span>
+              </button>
+            </div>
+
+            <div class="fc-results-toolbar" style="margin-bottom: 10px;">
+              <span id="fc-results-title" class="fc-results-title">核查明细</span>
+              <div class="fc-results-actions">
+                <button type="button" id="fc-copy-summary" class="fc-mini-btn">一键复制交接播报文本</button>
+                <a class="fc-mini-btn" href="routes.html">去航线库核对周班期 →</a>
+              </div>
+            </div>
+
+            <div id="fc-manual-copy" class="fc-manual-copy" style="margin-bottom: 12px;" hidden>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <strong>已生成无黑点编号播报文本，请按 ⌘C / Ctrl+C 复制：</strong>
+                <button type="button" id="fc-close-copy" class="fc-mini-btn">收起</button>
+              </div>
+              <textarea id="fc-manual-ta" readonly></textarea>
+            </div>
+
+            <div class="fc-table-wrap">
+              <table class="fc-table" aria-label="航班起降时刻与延误明细表">
+                <thead>
+                  <tr>
+                    <th>航班号 / 机型</th>
+                    <th>航段 (IATA)</th>
+                    <th>当班状态</th>
+                    <th>起飞时刻 (STD / ETD / ATD)</th>
+                    <th>落地时刻 (STA / ETA / ATA)</th>
+                    <th>来源备注</th>
+                  </tr>
+                </thead>
+                <tbody id="fc-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="fc-caution-note">
+            <strong>货代实操交叉复核提示</strong>：1. 本工具返回的 <code>ATD / ATA</code> 代表<strong>飞机物理起飞与落地时刻</strong>，不能单独替代单票货物的装机确认；旺季重板或舱位超售时，请同步核对航司主单 <code>DEP</code> 报文确认货物未被拉下（Offloaded）。2. 部分纯包机或临时加班 <code>Freighter</code> 若未向民航客运动态源公开报送，可能显示“未查到当日计划”，请以航司货运官网时刻为准。示意数字与航班动态仅供参考，实际以航司确认为准。
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 冯瑞智 · 深圳大运国际航空货运（示意数字以航司确认为准）</span>
+      <div class="footer-links">
+        <a href="index.html">返回首页</a>
+        <a href="notes.html">实务笔记</a>
+        <a href="routes.html">全球航线库</a>
+        <a href="calculator.html">分泡计算器</a>
+        <a href="uld.html">ULD 舱门看板</a>
+        <a href="winds.html">高空风场看板</a>
+        <a href="wechat.html">关于与联系</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="flight-check.js?v=20261216-4" defer></script>
+</body>
+</html>

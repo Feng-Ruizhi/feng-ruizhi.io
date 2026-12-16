@@ -1406,6 +1406,12 @@ select:focus-visible {
   margin-bottom: 28px;
 }
 
+.fc-span-full,
+.tools-switcher > .tool-card:nth-child(odd):last-child,
+.home-tools-bento > .bento-tool-card:nth-child(odd):last-child {
+  grid-column: 1 / -1;
+}
+
 .tool-card {
   display: flex;
   flex-direction: column;
