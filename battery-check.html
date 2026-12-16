@@ -1,0 +1,1374 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>带电空运 PAX / CAO 合规自检台｜学习工具｜冯瑞智 · 深圳大运</title>
+  <meta name="description" content="依据 IATA DGR 第 67 版（2026）打造的全系带电货物空运自检工具：覆盖锂离子（PI965–967）、锂金属（PI968–970）、钠离子（PI976–978），内置单箱电池净重自动反算器、Wh 换算、2026 SoC≤30% 红线校验与拆箱降级客机方案。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=20261216-3">
+  <link rel="canonical" href="https://fengruizhi.cc/battery-check.html">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="带电空运 PAX / CAO 合规自检台｜冯瑞智 · 深圳大运">
+  <meta property="og:description" content="一键核查锂离子（PI965–967）、锂金属（PI968–970）与钠离子（PI976–978）能否走客机 PAX 或必须走 CAO 全货机，附单箱净重反算与 2026 SoC 新规校验。">
+  <meta property="og:image" content="https://fengruizhi.cc/og-cover.png">
+  <meta property="og:url" content="https://fengruizhi.cc/battery-check.html">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --bg: #F3F6F9;
+      --surface: #FFFFFF;
+      --surface-subtle: #E6ECF2;
+      --surface-tint: #EBF2FC;
+      --ink: #0F1C2E;
+      --muted: #46586B;
+      --line: #CFD9E3;
+      --line-strong: #9FB0C2;
+      --accent: #0052CC;
+      --accent-hover: #003E9C;
+      --status-ok: #046C4E;
+      --status-ok-bg: #ECFDF5;
+      --status-ok-bd: #A7F3D0;
+      --status-warn: #9A3412;
+      --status-warn-bg: #FFF7ED;
+      --status-warn-bd: #FDBA74;
+      --status-err: #B42318;
+      --status-err-bg: #FEF2F2;
+      --status-err-bd: #FCA5A5;
+    }
+
+    .bc-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      padding: 14px 24px;
+      background-color: var(--surface-tint);
+      border-bottom: 1px solid var(--line);
+    }
+    .bc-top-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      font-size: var(--text-sm);
+      color: var(--ink);
+    }
+    .bc-ed-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78125rem;
+      font-weight: 700;
+      border: 1px solid #93C5FD;
+      background-color: #FFFFFF;
+      color: var(--accent);
+    }
+
+    .bc-body {
+      padding: 20px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .bc-presets-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8125rem;
+    }
+    .bc-presets-label {
+      font-weight: 650;
+      color: var(--muted);
+    }
+    .bc-chip-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 550;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+    }
+    .bc-chip-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--surface-tint);
+      color: var(--accent);
+    }
+
+    /* Section Card Wrapper */
+    .bc-panel {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background-color: var(--bg);
+      padding: 16px 18px;
+    }
+    .bc-panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-bottom: 14px;
+    }
+    .bc-panel-head h2 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 750;
+      color: var(--ink);
+    }
+    .bc-panel-head p {
+      margin: 3px 0 0;
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+
+    /* Net Weight Calculator */
+    .bc-calc-inputs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .bc-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .bc-field span {
+      font-size: 0.78125rem;
+      font-weight: 650;
+      color: var(--muted);
+    }
+    .bc-input-pair {
+      display: flex;
+      gap: 6px;
+    }
+    .bc-input,
+    .bc-select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.875rem;
+    }
+    .bc-input:focus,
+    .bc-select:focus {
+      outline: 2px solid color-mix(in srgb, var(--accent) 25%, transparent);
+      border-color: var(--accent);
+    }
+    .bc-select.is-unit {
+      width: 72px;
+      flex-shrink: 0;
+    }
+
+    .bc-calc-kpis {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+    .bc-kpi {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+    .bc-kpi.is-highlight {
+      border-color: #93C5FD;
+      background-color: var(--surface-tint);
+    }
+    .bc-kpi-lbl {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .bc-kpi-val {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .bc-kpi.is-highlight .bc-kpi-val {
+      color: var(--accent);
+      font-size: 1.05rem;
+    }
+
+    .bc-advice-banner {
+      padding: 10px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--status-ok-bd);
+      background-color: var(--status-ok-bg);
+      color: var(--status-ok);
+      font-size: 0.83rem;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .bc-wh-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      padding-top: 11px;
+      border-top: 1px dashed var(--line);
+      font-size: 0.8125rem;
+    }
+    .bc-wh-bar strong {
+      color: var(--ink);
+    }
+    .bc-wh-mini {
+      width: 96px;
+      padding: 5px 8px;
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      background-color: var(--surface);
+      font-size: 0.8125rem;
+      color: var(--ink);
+    }
+    .bc-wh-out {
+      font-weight: 650;
+      color: var(--accent);
+    }
+
+    /* 5-Step Checker Grid */
+    .bc-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .bc-step-card {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bc-step-card.is-full {
+      grid-column: 1 / -1;
+    }
+    .bc-step-card.is-muted-block {
+      opacity: 0.72;
+      background-color: var(--bg);
+    }
+    .bc-step-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 750;
+      color: var(--ink);
+    }
+    .bc-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: var(--surface-tint);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .bc-opt-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+    .bc-opt-list.is-2col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .bc-opt-list.is-3col {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .bc-opt-btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      line-height: 1.35;
+      transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+    }
+    .bc-opt-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--surface-tint);
+    }
+    .bc-opt-btn.is-active {
+      border-color: var(--accent);
+      background-color: var(--surface-tint);
+      color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .bc-opt-btn small {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.74rem;
+      font-weight: 450;
+      color: var(--muted);
+    }
+
+    .bc-wt-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .bc-wt-manual {
+      width: 130px;
+      padding: 7px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background-color: var(--surface);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .bc-wt-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bc-wt-chip:hover,
+    .bc-wt-chip.is-active {
+      border-color: var(--accent);
+      background-color: var(--surface-tint);
+      color: var(--accent);
+    }
+
+    .bc-check-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.8125rem;
+      color: var(--ink);
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      line-height: 1.45;
+    }
+    .bc-check-line input {
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .bc-inline-note {
+      font-size: 0.78rem;
+      color: var(--status-ok);
+      background-color: var(--status-ok-bg);
+      border: 1px solid var(--status-ok-bd);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-weight: 600;
+    }
+
+    /* Result Board */
+    .bc-result-card {
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      background-color: var(--surface);
+      overflow: hidden;
+    }
+    .bc-res-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      padding: 15px 18px;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .bc-verdict-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .bc-verdict-badge.st-pax {
+      background-color: var(--status-ok-bg);
+      color: var(--status-ok);
+      border: 1px solid var(--status-ok-bd);
+    }
+    .bc-verdict-badge.st-warn {
+      background-color: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FCD34D;
+    }
+    .bc-verdict-badge.st-cao {
+      background-color: var(--status-warn-bg);
+      color: var(--status-warn);
+      border: 1px solid var(--status-warn-bd);
+    }
+    .bc-verdict-badge.st-stop {
+      background-color: var(--status-err-bg);
+      color: var(--status-err);
+      border: 1px solid var(--status-err-bd);
+    }
+    .bc-code-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      font-weight: 750;
+      padding: 5px 11px;
+      border-radius: 7px;
+      background-color: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+    }
+
+    .bc-res-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .bc-res-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .bc-res-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .bc-detail-box {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 12px 14px;
+      background-color: var(--bg);
+    }
+    .bc-detail-box h3 {
+      margin: 0 0 7px;
+      font-size: 0.8125rem;
+      font-weight: 750;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    .bc-detail-box ul {
+      margin: 0;
+      padding-left: 17px;
+      font-size: 0.84rem;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .bc-detail-box li {
+      margin: 4px 0;
+    }
+    .bc-warn-bar {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px dashed var(--status-warn-bd);
+      background-color: var(--status-warn-bg);
+      color: var(--status-warn);
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .bc-res-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+    .bc-action-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    .bc-mini-btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 650;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    .bc-mini-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--surface-tint);
+    }
+    .bc-mini-btn.is-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .bc-mini-btn.is-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #FFFFFF;
+    }
+    .bc-mini-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .bc-manual-copy {
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background-color: var(--bg);
+    }
+    .bc-manual-copy textarea {
+      width: 100%;
+      min-height: 120px;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.8125rem;
+      color: var(--ink);
+      background-color: var(--surface);
+    }
+
+    /* Full 9-PI Reference Table */
+    .bc-filter-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .bc-filter-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .bc-filter-btn.is-active,
+    .bc-filter-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--surface-tint);
+      color: var(--accent);
+    }
+    .bc-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background-color: var(--surface);
+    }
+    .bc-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      font-size: 0.8125rem;
+    }
+    .bc-table th {
+      padding: 10px 12px;
+      text-align: left;
+      font-weight: 700;
+      color: var(--muted);
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .bc-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--surface-subtle);
+      color: var(--ink);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    .bc-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .bc-tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .bc-tag.t-no { background: var(--status-err-bg); color: var(--status-err); border: 1px solid var(--status-err-bd); }
+    .bc-tag.t-ok { background: var(--status-ok-bg); color: var(--status-ok); border: 1px solid var(--status-ok-bd); }
+    .bc-tag.t-cao { background: var(--status-warn-bg); color: var(--status-warn); border: 1px solid var(--status-warn-bd); }
+    .bc-tag.t-code { background: var(--bg); color: var(--ink); border: 1px solid var(--line); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    /* Pitfalls Grid */
+    .bc-pitfall-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .bc-pitfall-item {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 11px 13px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    .bc-pitfall-item strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 3px;
+      font-size: 0.84rem;
+    }
+
+    .bc-disclaimer {
+      padding: 13px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+      font-size: 0.8125rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .bc-disclaimer strong {
+      color: var(--ink);
+    }
+
+    @media (max-width: 900px) {
+      .bc-calc-inputs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .bc-calc-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .bc-res-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .bc-steps-grid,
+      .bc-res-grid,
+      .bc-pitfall-grid {
+        grid-template-columns: 1fr;
+      }
+      .bc-opt-list.is-3col {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+      .bc-top-bar,
+      .bc-body {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .bc-panel {
+        padding: 13px 12px;
+      }
+      .bc-calc-inputs,
+      .bc-opt-list.is-2col {
+        grid-template-columns: 1fr;
+      }
+      .bc-res-head,
+      .bc-res-body {
+        padding-left: 13px;
+        padding-right: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">冯瑞智</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="notes.html">笔记</a>
+        <a href="routes.html">航线库</a>
+        <a href="calculator.html" aria-current="page">学习工具</a>
+        <a href="wechat.html">关于联系</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <div class="page-head">
+      <h1>带电空运 PAX / CAO 合规自检台</h1>
+      <p>依据 <code>IATA DGR 第 67 版（2026-01-01 生效）</code>：一站式核查<strong>锂离子（PI965–967）</strong>、<strong>锂金属（PI968–970）</strong>与<strong>钠离子（PI976–978）</strong>能否走客机腹舱（PAX）还是必须走全货机（CAO），内置单箱电池净重反算与 2026 SoC 红线校验。</p>
+    </div>
+
+    <nav class="tools-switcher" aria-label="学习工具列表">
+      <a class="tool-card" href="calculator.html">
+        <div>
+          <h2>空运分泡、阶梯靠级与双渠道比价计算器</h2>
+          <p>支持多规箱单秒贴、1:167 与 ÷6000 主单切换、分 8 成至不分泡单调总价测算、+45～+1000kg 自动靠级比选与 A/B 渠道 PK。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入分泡计算器 →</span>
+          <span>1:167 / ÷6000</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="uld.html">
+        <div>
+          <h2>空运 ULD 板型 3D 与客/货机舱门限重看板</h2>
+          <p>8 种常规集装板 360° 模型与实拍图、15 款主流机型 1:1 舱门过门模拟、不可叠放占板数与算垫木工作台。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入宽屏交互看板 →</span>
+          <span>8 板型 × 15 机型</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="routes.html">
+        <div>
+          <h2>全球航司运力与航点检索引擎</h2>
+          <p>融合 25 家航司集团时刻表与航线网络，支持航点反查、货带 O-D 比选与 main-deck 舱门反向筛线。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入全球航线库 →</span>
+          <span>25 航司 × 473 站</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="winds.html">
+        <div>
+          <h2>中国出港四季高空风向与 MTOW 载量看板</h2>
+          <p>动态可视化五大洲际货运走廊西风急流季节规律，以及欧线冬季顶风增油挤占商业 payload 算账模拟器。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入风向与载量看板 →</span>
+          <span>四季风场 × 载损模拟</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="flight-check.html">
+        <div>
+          <h2>当日航班起降动态与延误批量核查台</h2>
+          <p>支持 Excel 与微信航班号整列粘贴、3 字 ICAO 航司码自动转换、跨夜红眼 Freighter 回溯与一键生成交接简报。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入航班批量核查台 →</span>
+          <span>STD / ETD / ATD · ATA</span>
+        </div>
+      </a>
+
+      <div class="tool-card is-current" aria-current="true">
+        <div>
+          <h2>带电空运 PAX / CAO 合规自检台</h2>
+          <p>覆盖锂离子（PI965–967）、锂金属（PI968–970）与钠离子（PI976–978），含单箱净重反算与 2026 SoC 红线校验。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>正在下方工作台展开 ↓</span>
+          <span>PI965–970 / 976–978</span>
+        </div>
+      </div>
+    </nav>
+
+    <section class="workbench-section is-standalone" aria-label="带电合规自检工作台">
+      <div class="workbench-sheet">
+        <div class="bc-top-bar">
+          <div class="bc-top-meta">
+            <span class="bc-ed-badge">IATA DGR 67th Edition · 2026</span>
+            <span>覆盖 9 条电池包装指令（UN3480/3481 · UN3090/3091 · UN3551/3552）｜本地浏览器即时验算</span>
+          </div>
+        </div>
+
+        <div class="bc-body">
+          <!-- Presets -->
+          <div class="bc-presets-row" aria-label="高频业务场景快捷载入">
+            <span class="bc-presets-label">典型场景速测：</span>
+            <button type="button" class="bc-chip-btn" data-preset="powerbank">充电宝 10000mAh（PI965 IB）</button>
+            <button type="button" class="bc-chip-btn" data-preset="earbuds">蓝牙耳机带充电盒（PI966 II ≤2.7Wh）</button>
+            <button type="button" class="bc-chip-btn" data-preset="over5kg_split">小设备超 5kg 拆箱降客机</button>
+            <button type="button" class="bc-chip-btn" data-preset="limetal_sensor">锂金属纯电（PI968 限 2.5kg）</button>
+            <button type="button" class="bc-chip-btn" data-preset="naion_alone">钠离子纯电（PI976 无 IB）</button>
+            <button type="button" class="bc-chip-btn" data-preset="pi966_soc_fail">PI966 电量 &gt;30% 红线拦截</button>
+          </div>
+
+          <!-- Module 1: Net Weight Reverse Calculator & Wh Helper -->
+          <div class="bc-panel" aria-label="单箱电池净重自动反算器">
+            <div class="bc-panel-head">
+              <div>
+                <h2>① 单箱电池净重自动反算器 &amp; 拆箱上限反推</h2>
+                <p>IATA 限重均指<strong>单件包装内电池本身的净重</strong>（不含设备机身与外箱）。填单颗电池重与装箱数，自动算单箱净重并联动下方 PAX / CAO 判定。</p>
+              </div>
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.8125rem;font-weight:650;color:var(--ink);cursor:pointer;">
+                <input id="calc-auto-sync" type="checkbox" checked>
+                <span>自动同步净重到下方自检</span>
+              </label>
+            </div>
+
+            <div class="bc-calc-inputs">
+              <label class="bc-field">
+                <span>单个电芯 / 单块电池净重</span>
+                <div class="bc-input-pair">
+                  <input id="calc-cell-wt" class="bc-input" type="number" min="0" step="any" value="185" placeholder="如 185">
+                  <select id="calc-wt-unit" class="bc-select is-unit" aria-label="重量单位">
+                    <option value="g" selected>克 (g)</option>
+                    <option value="kg">公斤 (kg)</option>
+                  </select>
+                </div>
+              </label>
+              <label class="bc-field">
+                <span>每台设备 / 每内盒含电池块数</span>
+                <input id="calc-cells-per-unit" class="bc-input" type="number" min="1" step="1" value="1" placeholder="如 1">
+              </label>
+              <label class="bc-field">
+                <span>每外箱装设备台数 / 电池盒数</span>
+                <input id="calc-units-per-box" class="bc-input" type="number" min="1" step="1" value="40" placeholder="如 40">
+              </label>
+              <label class="bc-field">
+                <span>整票总箱数（选填，用于算拆箱数）</span>
+                <input id="calc-total-boxes" class="bc-input" type="number" min="1" step="1" value="12" placeholder="如 12">
+              </label>
+            </div>
+
+            <div class="bc-calc-kpis">
+              <div class="bc-kpi is-highlight">
+                <span class="bc-kpi-lbl">单箱电池净重（决定档位）</span>
+                <strong id="out-box-net" class="bc-kpi-val">—</strong>
+              </div>
+              <div class="bc-kpi">
+                <span class="bc-kpi-lbl">整票总电池净重</span>
+                <strong id="out-total-net" class="bc-kpi-val">—</strong>
+              </div>
+              <div class="bc-kpi">
+                <span class="bc-kpi-lbl">客机 PAX / Sec II 上限 (≤5kg)</span>
+                <strong id="out-max-pax" class="bc-kpi-val">—</strong>
+              </div>
+              <div class="bc-kpi">
+                <span id="out-max-ib-label" class="bc-kpi-lbl">PI965 IB 单箱上限 (≤10kg)</span>
+                <strong id="out-max-ib" class="bc-kpi-val">—</strong>
+              </div>
+              <div class="bc-kpi">
+                <span class="bc-kpi-lbl">常规 CAO 上限 (≤35kg)</span>
+                <strong id="out-max-cao" class="bc-kpi-val">—</strong>
+              </div>
+            </div>
+
+            <div id="calc-split-advice" class="bc-advice-banner" hidden></div>
+
+            <div class="bc-wh-bar">
+              <strong>Wh 快速换算（锂离子 / 钠离子）：</strong>
+              <input id="wh-volt" class="bc-wh-mini" type="number" min="0" step="any" value="3.7" placeholder="电压 V" aria-label="标称电压">
+              <span>V ×</span>
+              <input id="wh-mah" class="bc-wh-mini" type="number" min="0" step="any" value="10000" placeholder="容量 mAh" aria-label="毫安时容量">
+              <span>mAh ÷ 1000 =</span>
+              <span id="wh-result" class="bc-wh-out">—</span>
+              <button id="btn-apply-wh" type="button" class="bc-mini-btn">一键套用到下方容量档</button>
+            </div>
+          </div>
+
+          <!-- Module 2: 5-Step Decision Workbench -->
+          <div class="bc-panel" aria-label="5 步合规自检工作台">
+            <div class="bc-panel-head">
+              <div>
+                <h2>② 五步合规自检面板（点选实时出结论）</h2>
+                <p>按 IATA DGR 第 67 版规则顺序排查：化学体系 → 包装关系 → 单体规格与单件净重 → 2026 SoC 红线 → UN38.3 与特殊附加条件。</p>
+              </div>
+            </div>
+
+            <div class="bc-steps-grid">
+              <!-- Step 1: Chemistry -->
+              <div class="bc-step-card is-full">
+                <div class="bc-step-title"><span class="bc-step-num">1</span>选择电池化学体系</div>
+                <div id="q-chem" class="bc-opt-list is-2col">
+                  <button type="button" class="bc-opt-btn is-active" data-val="li_ion" aria-pressed="true">
+                    锂离子电池（可充电 Li-ion）
+                    <small>UN3480 / UN3481 · PI965 / PI966 / PI967（按 Wh 判定）</small>
+                  </button>
+                  <button type="button" class="bc-opt-btn" data-val="li_metal" aria-pressed="false">
+                    锂金属电池（一次不可充 Li-metal）
+                    <small>UN3090 / UN3091 · PI968 / PI969 / PI970（按锂含量克数 g 判定，无 SoC 限制）</small>
+                  </button>
+                  <button type="button" class="bc-opt-btn" data-val="na_ion" aria-pressed="false">
+                    钠离子电池（有机电解液 Na-ion）
+                    <small>UN3551 / UN3552 · PI976 / PI977 / PI978（按 Wh 判定；纯电 PI976 无 IB 分档）</small>
+                  </button>
+                  <button type="button" class="bc-opt-btn" data-val="exclude" aria-pressed="false">
+                    其他特殊类：电驱动整车 / 水系碱液钠电 / 召回件
+                    <small>UN3556–3558（PI952）/ UN2795 / A154 禁运排查</small>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Step 2: Packaging relation -->
+              <div class="bc-step-card">
+                <div class="bc-step-title"><span class="bc-step-num">2</span>电池与设备的包装关系</div>
+                <div id="q-pack" class="bc-opt-list">
+                  <button id="btn-pack-alone" type="button" class="bc-opt-btn is-active" data-val="alone" aria-pressed="true">
+                    纯电池 / 电池组 / 充电宝
+                    <small>UN3480 · PI965（IB 限 10kg · 全 CAO）</small>
+                  </button>
+                  <button id="btn-pack-with" type="button" class="bc-opt-btn" data-val="with_eq" aria-pressed="false">
+                    配套包装（与设备同箱，未装入）
+                    <small>UN3481 · PI966（≤5kg 客机 / &gt;5kg CAO）</small>
+                  </button>
+                  <button id="btn-pack-in" type="button" class="bc-opt-btn" data-val="in_eq" aria-pressed="false">
+                    内置电池（已安装在设备内）
+                    <small>UN3481 · PI967（≤5kg 客机 / &gt;5kg CAO）</small>
+                  </button>
+                </div>
+
+                <label id="spare-check-wrap" class="bc-check-line" hidden>
+                  <input id="chk-spare-ok" type="checkbox" checked>
+                  <span>确认每箱配套电池数量 <strong>不超过“驱动同箱设备所需数量 + 最多 2 套备用”</strong>（且同箱含真实主机设备，而非仅有充电线/适配器）</span>
+                </label>
+
+                <label id="exempt-check-wrap" class="bc-check-line" hidden>
+                  <input id="chk-in-eq-exempt" type="checkbox">
+                  <span>满足内置 Section II 免标豁免：<strong>整票托运 ≤ 2 件且每件 ≤ 4 电芯或 ≤ 2 电池</strong>（不可混搭折算），或仅含内置纽扣电池</span>
+                </label>
+              </div>
+
+              <!-- Step 3: Rating & Net Weight -->
+              <div class="bc-step-card">
+                <div class="bc-step-title"><span class="bc-step-num">3</span><span id="rating-step-title">单体额定能量（Wh）</span>与单件电池净重</div>
+                <div id="q-rating" class="bc-opt-list">
+                  <button id="btn-rating-tiny" type="button" class="bc-opt-btn" data-val="tiny" aria-pressed="false" hidden>
+                    极小电芯 / 电池（≤ 2.7 Wh）
+                    <small>PI966 Section II 法定豁免 2026 强制 SoC ≤ 30%</small>
+                  </button>
+                  <button id="btn-rating-small" type="button" class="bc-opt-btn is-active" data-val="small" aria-pressed="true">
+                    电芯 ≤ 20Wh 且 电池 ≤ 100Wh
+                    <small>中小容量档（IB / Section II 候选）</small>
+                  </button>
+                  <button id="btn-rating-large" type="button" class="bc-opt-btn" data-val="large" aria-pressed="false">
+                    电芯 &gt; 20Wh 或 电池 &gt; 100Wh
+                    <small>大容量档（IA / Section I 全套 DG）</small>
+                  </button>
+                </div>
+
+                <div style="margin-top:2px;">
+                  <div style="font-size:0.78rem;font-weight:650;color:var(--muted);margin-bottom:6px;">单件内电池净重（kg，可由上方反算器同步或直接手填/快选）：</div>
+                  <div class="bc-wt-row">
+                    <input id="manual-net-kg" class="bc-wt-manual" type="number" min="0" step="0.1" value="7.4" aria-label="单件电池净重公斤数">
+                    <span style="font-size:0.82rem;font-weight:650;color:var(--muted);">kg</span>
+                    <button type="button" class="bc-wt-chip" data-kg="2.0">2.0 kg</button>
+                    <button type="button" class="bc-wt-chip" data-kg="2.5">2.5 kg</button>
+                    <button type="button" class="bc-wt-chip" data-kg="4.8">4.8 kg</button>
+                    <button type="button" class="bc-wt-chip" data-kg="8.5">8.5 kg</button>
+                    <button type="button" class="bc-wt-chip" data-kg="18">18 kg</button>
+                    <button type="button" class="bc-wt-chip" data-kg="38">38 kg</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 4: 2026 SoC -->
+              <div id="soc-block" class="bc-step-card">
+                <div class="bc-step-title"><span class="bc-step-num">4</span>出运荷电状态 SoC（2026 DGR 第 67 版新规）</div>
+                <div id="soc-metal-note" class="bc-inline-note" hidden>当前为锂金属一次电池（不可充电），不适用 SoC ≤ 30% 规则，以下选项自动忽略。</div>
+                <div id="q-soc" class="bc-opt-list">
+                  <button type="button" class="bc-opt-btn is-active" data-val="le30" aria-pressed="true">
+                    SoC ≤ 30%（满足 2026 强制上限）
+                    <small>适用 PI965 / PI966 / PI976 及推荐档位</small>
+                  </button>
+                  <button type="button" class="bc-opt-btn" data-val="gt30" aria-pressed="false">
+                    SoC &gt; 30%（未放电至 30% 以下）
+                    <small>PI965 / PI966(&gt;2.7Wh或Sec I) / PI976 将直接拦截</small>
+                  </button>
+                  <button type="button" class="bc-opt-btn" data-val="unk" aria-pressed="false">
+                    客户未确认 / 暂不知情
+                    <small>提醒报价前补问，防止货到机场退仓</small>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Step 5: UN38.3 & Condition -->
+              <div class="bc-step-card">
+                <div class="bc-step-title"><span class="bc-step-num">5</span>UN38.3 测试与电池完好性</div>
+                <div id="q-un383" class="bc-opt-list">
+                  <button type="button" class="bc-opt-btn is-active" data-val="ok" aria-pressed="true">
+                    已通过 UN38.3 测试，电池外观完好无召回
+                    <small>具备或可调取 UN38.3 测试概要及当年有效空运鉴定书</small>
+                  </button>
+                  <button type="button" class="bc-opt-btn" data-val="no" aria-pressed="false">
+                    未过 UN38.3 / 研发未测样机 / 损坏缺陷或召回件
+                    <small>常规空运禁运（仅样机可走 A88 特批；损坏件按 A154 禁运）</small>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Result Panel -->
+          <div class="bc-result-card" aria-live="polite" aria-label="自检判定结果">
+            <div class="bc-res-head">
+              <span id="res-badge" class="bc-verdict-badge st-cao">判定中…</span>
+              <span id="res-code" class="bc-code-pill">—</span>
+            </div>
+
+            <div class="bc-res-body">
+              <div class="bc-res-kpis">
+                <div class="bc-kpi">
+                  <span class="bc-kpi-lbl">UN 编号</span>
+                  <strong id="res-kpi-un" class="bc-kpi-val">—</strong>
+                </div>
+                <div class="bc-kpi">
+                  <span class="bc-kpi-lbl">包装指令 &amp; 分档</span>
+                  <strong id="res-kpi-pi" class="bc-kpi-val">—</strong>
+                </div>
+                <div class="bc-kpi">
+                  <span class="bc-kpi-lbl">订舱 IMP 代码</span>
+                  <strong id="res-kpi-imp" class="bc-kpi-val">—</strong>
+                </div>
+                <div class="bc-kpi">
+                  <span class="bc-kpi-lbl">2026 SoC 口径</span>
+                  <strong id="res-kpi-soc" class="bc-kpi-val" style="font-family:inherit;font-size:0.82rem;">—</strong>
+                </div>
+              </div>
+
+              <div class="bc-res-grid">
+                <div class="bc-detail-box">
+                  <h3>客机 PAX vs 全货机 CAO 口径</h3>
+                  <ul>
+                    <li><strong>客机腹舱 PAX：</strong><span id="res-pax-line">—</span></li>
+                    <li><strong>全货机 CAO：</strong><span id="res-cao-line">—</span></li>
+                  </ul>
+                </div>
+
+                <div class="bc-detail-box">
+                  <h3>文件与 2026 SoC 核查清单</h3>
+                  <ul id="res-docs"></ul>
+                </div>
+
+                <div class="bc-detail-box">
+                  <h3>包装规格与外箱标签</h3>
+                  <ul id="res-marks"></ul>
+                </div>
+
+                <div class="bc-detail-box">
+                  <h3>航司 / 口岸防坑与降本实操</h3>
+                  <ul id="res-ops"></ul>
+                </div>
+              </div>
+
+              <div id="res-warn" class="bc-warn-bar" hidden></div>
+
+              <div class="bc-res-actions">
+                <div class="bc-action-left">
+                  <button id="bc-copy-btn" type="button" class="bc-mini-btn is-primary">一键复制询舱 / 对客口径</button>
+                  <a id="btn-goto-cao-routes" class="bc-mini-btn" href="routes.html#cargo=MAIN_DECK">去航线库筛全货机主舱航线 →</a>
+                </div>
+                <span style="font-size:0.78rem;color:var(--muted);">提示：法定允许 ≠ 航司必收，订舱前务必单核承运航司 Operator Variation</span>
+              </div>
+
+              <div id="bc-manual-copy" class="bc-manual-copy" hidden>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.8125rem;">
+                  <strong>已生成询舱与对客确认口径，请按 ⌘C / Ctrl+C 手动复制：</strong>
+                  <button id="bc-close-manual" type="button" class="bc-mini-btn">收起</button>
+                </div>
+                <textarea id="bc-manual-ta" readonly></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Module 3: Complete 9-PI Reference Matrix -->
+          <div class="bc-panel" aria-label="2026 IATA DGR 全系 9 条 PI 速查矩阵">
+            <div class="bc-panel-head">
+              <div>
+                <h2>③ 2026 IATA DGR 第 67 版全系 9 条电池 PI 速查总表</h2>
+                <p>锂离子（PI965–967）、锂金属（PI968–970）、钠离子（PI976–978）核心红线横向对照。</p>
+              </div>
+              <div class="bc-filter-bar" style="margin-bottom:0;" role="tablist" aria-label="按电池体系筛选速查表">
+                <button type="button" class="bc-filter-btn is-active" data-matrix-filter="all">全部 9 条 PI</button>
+                <button type="button" class="bc-filter-btn" data-matrix-filter="li_ion">锂离子 (965–967)</button>
+                <button type="button" class="bc-filter-btn" data-matrix-filter="li_metal">锂金属 (968–970)</button>
+                <button type="button" class="bc-filter-btn" data-matrix-filter="na_ion">钠离子 (976–978)</button>
+              </div>
+            </div>
+
+            <div class="bc-table-wrap">
+              <table class="bc-table">
+                <thead>
+                  <tr>
+                    <th>体系 &amp; UN</th>
+                    <th>PI 与分档</th>
+                    <th>IMP</th>
+                    <th>单体门槛</th>
+                    <th>客机 PAX</th>
+                    <th>全货机 CAO</th>
+                    <th>包装与标签核心</th>
+                    <th>2026 SoC 口径</th>
+                  </tr>
+                </thead>
+                <tbody id="pi-matrix-body">
+                  <tr data-chem="li_ion">
+                    <td><strong>锂离子</strong><br><span class="bc-tag t-code">UN3480</span></td>
+                    <td><strong>PI965 Sec IB</strong>（纯电）</td>
+                    <td><span class="bc-tag t-code">RBI</span></td>
+                    <td>芯≤20Wh 且 池≤100Wh</td>
+                    <td><span class="bc-tag t-no">禁运</span></td>
+                    <td><span class="bc-tag t-cao">≤ 10 kg</span></td>
+                    <td><strong>要 DGD</strong>｜9A + CAO + 锂电标｜1.2m 跌落 / 3m 堆码</td>
+                    <td><strong>强制 ≤ 30%</strong></td>
+                  </tr>
+                  <tr data-chem="li_ion">
+                    <td><strong>锂离子</strong><br><span class="bc-tag t-code">UN3480</span></td>
+                    <td><strong>PI965 Sec IA</strong>（纯电）</td>
+                    <td><span class="bc-tag t-code">RBI</span></td>
+                    <td>芯&gt;20Wh 或 池&gt;100Wh（或&gt;10kg）</td>
+                    <td><span class="bc-tag t-no">禁运</span></td>
+                    <td><span class="bc-tag t-cao">≤ 35 kg</span></td>
+                    <td><strong>要 DGD</strong>｜UN 规格箱(PG II)｜9A + CAO（不贴锂电标）</td>
+                    <td><strong>强制 ≤ 30%</strong></td>
+                  </tr>
+                  <tr data-chem="li_ion">
+                    <td><strong>锂离子</strong><br><span class="bc-tag t-code">UN3481</span></td>
+                    <td><strong>PI966 Sec II</strong>（配套）</td>
+                    <td><span class="bc-tag t-code">ELI</span></td>
+                    <td>芯≤20Wh 且 池≤100Wh</td>
+                    <td><span class="bc-tag t-ok">≤ 5 kg</span></td>
+                    <td>≤ 5 kg</td>
+                    <td>免 DGD｜锂电标 + AWB 声明｜1.2m 跌落｜≤所需+2套备用</td>
+                    <td><strong>&gt;2.7Wh 强制 ≤ 30%</strong></td>
+                  </tr>
+                  <tr data-chem="li_ion">
+                    <td><strong>锂离子</strong><br><span class="bc-tag t-code">UN3481</span></td>
+                    <td><strong>PI966 Sec I</strong>（配套）</td>
+                    <td><span class="bc-tag t-code">RLI</span></td>
+                    <td>芯&gt;20Wh 或 池&gt;100Wh（或&gt;5kg）</td>
+                    <td><span class="bc-tag t-ok">≤ 5 kg*</span></td>
+                    <td><span class="bc-tag t-cao">≤ 35 kg</span></td>
+                    <td><strong>要 DGD</strong>｜UN 规格箱(PG II)｜9A（&gt;5kg 加 CAO，不贴锂电标）</td>
+                    <td><strong>强制 ≤ 30%</strong></td>
+                  </tr>
+                  <tr data-chem="li_ion">
+                    <td><strong>锂离子</strong><br><span class="bc-tag t-code">UN3481</span></td>
+                    <td><strong>PI967 Sec II</strong>（内置）</td>
+                    <td><span class="bc-tag t-code">ELI</span></td>
+                    <td>芯≤20Wh 且 池≤100Wh</td>
+                    <td><span class="bc-tag t-ok">≤ 5 kg</span></td>
+                    <td>≤ 5 kg</td>
+                    <td>免 DGD｜坚固外箱｜整票≤2件且≤4芯/2池或纯纽扣免标</td>
+                    <td>强烈建议 ≤30% / 屏显 ≤25%</td>
+                  </tr>
+                  <tr data-chem="li_ion">
+                    <td><strong>锂离子</strong><br><span class="bc-tag t-code">UN3481</span></td>
+                    <td><strong>PI967 Sec I</strong>（内置）</td>
+                    <td><span class="bc-tag t-code">RLI</span></td>
+                    <td>芯&gt;20Wh 或 池&gt;100Wh（或&gt;5kg）</td>
+                    <td><span class="bc-tag t-ok">≤ 5 kg*</span></td>
+                    <td><span class="bc-tag t-cao">≤ 35 kg</span></td>
+                    <td><strong>要 DGD</strong>｜坚固外箱（<strong>不强制 UN 箱</strong>）｜9A（&gt;5kg 加 CAO）</td>
+                    <td>强烈建议 ≤30% / 屏显 ≤25%</td>
+                  </tr>
+                  <tr data-chem="li_metal">
+                    <td><strong>锂金属</strong><br><span class="bc-tag t-code">UN3090</span></td>
+                    <td><strong>PI968 Sec IB</strong>（纯电）</td>
+                    <td><span class="bc-tag t-code">RBM</span></td>
+                    <td>芯≤1g 且 池≤2g</td>
+                    <td><span class="bc-tag t-no">禁运</span></td>
+                    <td><span class="bc-tag t-cao">≤ 2.5 kg</span></td>
+                    <td><strong>要 DGD</strong>｜9A + CAO + 锂电标｜1.2m 跌落 / 3m 堆码</td>
+                    <td>无 SoC 限制（一次电池）</td>
+                  </tr>
+                  <tr data-chem="li_metal">
+                    <td><strong>锂金属</strong><br><span class="bc-tag t-code">UN3090</span></td>
+                    <td><strong>PI968 Sec IA</strong>（纯电）</td>
+                    <td><span class="bc-tag t-code">RBM</span></td>
+                    <td>芯&gt;1g 或 池&gt;2g（或&gt;2.5kg）</td>
+                    <td><span class="bc-tag t-no">禁运</span></td>
+                    <td><span class="bc-tag t-cao">≤ 35 kg</span></td>
+                    <td><strong>要 DGD</strong>｜UN 规格箱(PG II)｜9A + CAO（不贴锂电标）</td>
+                    <td>无 SoC 限制（一次电池）</td>
+                  </tr>
+                  <tr data-chem="li_metal">
+                    <td><strong>锂金属</strong><br><span class="bc-tag t-code">UN3091</span></td>
+                    <td><strong>PI969 Sec II</strong>（配套）</td>
+                    <td><span class="bc-tag t-code">ELM</span></td>
+                    <td>芯≤1g 且 池≤2g</td>
+                    <td><span class="bc-tag t-ok">≤ 5 kg</span></td>
+                    <td>≤ 5 kg</td>
+                    <td>免 DGD｜锂电标 + AWB 声明｜1.2m 跌落｜≤所需+2套备用</td>
+                    <td>无 SoC 限制（一次电池）</td>
+                  </tr>
+                  <tr data-chem="li_metal">
+                    <td><strong>锂金属</strong><br><span class="bc-tag t-code">UN3091</span></td>
+                    <td><strong>PI969 Sec I</strong>（配套）</td>
+                    <td><span class="bc-tag t-code">RLM</span></td>
+                    <td>芯&gt;1g 或 池&gt;2g（或&gt;5kg）</td>
+                    <td><span class="bc-tag t-ok">≤ 5 kg*</span></td>
+                    <td><span class="bc-tag t-cao">≤ 35 kg</span></td>
+                    <td><strong>要 DGD</strong>｜UN 规格箱(PG II)｜9A（&gt;5kg 加 CAO，不贴锂电标）</td>
+                    <td>无 SoC 限制（一次电池）</td>
+                  </tr>
+                  <tr data-chem="li_metal">
+                    <td><strong>锂金属</strong><br><span class="bc-tag t-code">UN3091</span></td>
+                    <td><strong>PI970 Sec II</strong>（内置）</td>
+                    <td><span class="bc-tag t-code">ELM</span></td>
+                    <td>芯≤1g 且 池≤2g</td>
+                    <td><span class="bc-tag t-ok">≤ 5 kg</span></td>
+                    <td>≤ 5 kg</td>
+                    <td>免 DGD｜坚固外箱｜整票≤2件且≤4芯/2池或纯纽扣免标</td>
+                    <td>无 SoC 限制（一次电池）</td>
+                  </tr>
+                  <tr data-chem="li_metal">
+                    <td><strong>锂金属</strong><br><span class="bc-tag t-code">UN3091</span></td>
+                    <td><strong>PI970 Sec I</strong>（内置）</td>
+                    <td><span class="bc-tag t-code">RLM</span></td>
+                    <td>芯&gt;1g 或 池&gt;2g（或&gt;5kg）</td>
+                    <td><span class="bc-tag t-ok">≤ 5 kg*</span></td>
+                    <td><span class="bc-tag t-cao">≤ 35 kg</span></td>
+                    <td><strong>要 DGD</strong>｜坚固外箱（<strong>不强制 UN 箱</strong>）｜9A（&gt;5kg 加 CAO）</td>
+                    <td>无 SoC 限制（一次电池）</td>
+                  </tr>
+                  <tr data-chem="na_ion">
+                    <td><strong>钠离子</strong><br><span class="bc-tag t-code">UN3551</span></td>
+                    <td><strong>PI976</strong>（纯电·无 IB）</td>
+                    <td><span class="bc-tag t-code">RBI</span></td>
+                    <td>全部尺寸均无 IB 分档</td>
+                    <td><span class="bc-tag t-no">禁运</span></td>
+                    <td><span class="bc-tag t-cao">≤ 35 kg</span></td>
+                    <td><strong>要 DGD</strong>｜强制 UN 规格箱(PG II)｜9A + CAO（不贴电池标）</td>
+                    <td><strong>强制 ≤ 30%</strong></td>
+                  </tr>
+                  <tr data-chem="na_ion">
+                    <td><strong>钠离子</strong><br><span class="bc-tag t-code">UN3552</span></td>
+                    <td><strong>PI977 Sec II</strong>（配套）</td>
+                    <td><span class="bc-tag t-code">ELI</span></td>
+                    <td>芯≤20Wh 且 池≤100Wh</td>
+                    <td><span class="bc-tag t-ok">≤ 5 kg</span></td>
+                    <td>≤ 5 kg</td>
+                    <td>免 DGD｜电池标 + AWB 声明｜1.2m 跌落｜≤所需+2套备用</td>
+                    <td>2026 建议 ≤ 30%（未强制）</td>
+                  </tr>
+                  <tr data-chem="na_ion">
+                    <td><strong>钠离子</strong><br><span class="bc-tag t-code">UN3552</span></td>
+                    <td><strong>PI977 Sec I</strong>（配套）</td>
+                    <td><span class="bc-tag t-code">RLI</span></td>
+                    <td>芯&gt;20Wh 或 池&gt;100Wh（或&gt;5kg）</td>
+                    <td><span class="bc-tag t-ok">≤ 5 kg*</span></td>
+                    <td><span class="bc-tag t-cao">≤ 35 kg</span></td>
+                    <td><strong>要 DGD</strong>｜UN 规格箱(PG II)｜9A（&gt;5kg 加 CAO，不贴电池标）</td>
+                    <td>2026 建议 ≤ 30%（未强制）</td>
+                  </tr>
+                  <tr data-chem="na_ion">
+                    <td><strong>钠离子</strong><br><span class="bc-tag t-code">UN3552</span></td>
+                    <td><strong>PI978 Sec II</strong>（内置）</td>
+                    <td><span class="bc-tag t-code">ELI</span></td>
+                    <td>芯≤20Wh 且 池≤100Wh</td>
+                    <td><span class="bc-tag t-ok">≤ 5 kg</span></td>
+                    <td>≤ 5 kg</td>
+                    <td>免 DGD｜坚固外箱｜整票≤2件且≤4芯/2池或纯纽扣免标</td>
+                    <td>2026 建议 ≤ 30%（未强制）</td>
+                  </tr>
+                  <tr data-chem="na_ion">
+                    <td><strong>钠离子</strong><br><span class="bc-tag t-code">UN3552</span></td>
+                    <td><strong>PI978 Sec I</strong>（内置）</td>
+                    <td><span class="bc-tag t-code">RLI</span></td>
+                    <td>芯&gt;20Wh 或 池&gt;100Wh（或&gt;5kg）</td>
+                    <td><span class="bc-tag t-ok">≤ 5 kg*</span></td>
+                    <td><span class="bc-tag t-cao">≤ 35 kg</span></td>
+                    <td><strong>要 DGD</strong>｜坚固外箱（<strong>不强制 UN 箱</strong>）｜9A（&gt;5kg 加 CAO）</td>
+                    <td>2026 建议 ≤ 30%（未强制）</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin:9px 0 0;font-size:0.78rem;color:var(--muted);">* 注：表中标注“≤ 5 kg*”的 Section I 档位在 IATA 法规上允许上客机，但大量客机航司实操拒收 9 类 DG（RLI / RLM），订舱前必须单询承运航司实时口径。</p>
+          </div>
+
+          <!-- Module 4: 6 High-Frequency Pitfalls -->
+          <div class="bc-panel" aria-label="一线审单高频踩坑速览">
+            <div class="bc-panel-head">
+              <div>
+                <h2>④ 一线报价与交仓高频排雷（6 个最易翻车的细节）</h2>
+                <p>审单时顺手扫一遍，能拦掉 90% 的机场退仓与错报价。</p>
+              </div>
+            </div>
+            <div class="bc-pitfall-grid">
+              <div class="bc-pitfall-item">
+                <strong>1. 充电宝 / 单独充电盒 / 仅配充电线 ≠ 配套或内置</strong>
+                移动电源、无耳机的单独充电盒、仅带电源线或适配器的电池组，一律按纯电池（UN3480 / PI965）走全货机 CAO，不可蹭 PI966/967 客机。
+              </div>
+              <div class="bc-pitfall-item">
+                <strong>2. 锂金属 PI968 IB 单箱上限仅 2.5 kg（不是 10 kg）</strong>
+                锂离子 PI965 IB 可装到 10 kg，但锂金属 PI968 IB 超过 2.5 kg 就必须升级 Section IA 用 UN 规格箱，装满一箱极易超限。
+              </div>
+              <div class="bc-pitfall-item">
+                <strong>3. 钠离子纯电池 PI976 没有 Section IB</strong>
+                所有有机电解液钠离子纯电池（UN3551）无论 Wh 大小，均须按 PI976 全套 DG + UN 规格箱走 CAO；水系碱性钠电属于 UN2795。
+              </div>
+              <div class="bc-pitfall-item">
+                <strong>4. 2026 起 PI966（配套锂电）已强制 SoC ≤ 30%</strong>
+                不再只是纯电池限电！PI966 Section I 全部、以及 Section II 中超过 2.7Wh 的配套锂离子电池，2026-01-01 起强制控电 ≤ 30%。
+              </div>
+              <div class="bc-pitfall-item">
+                <strong>5. 内置 Section I 不强制 UN 箱，配套 Section I 强制 UN 箱</strong>
+                PI967 / PI970 / PI978 的 Section I 仅需坚固刚性外包装 + 防意外启动；但 PI966 / PI969 / PI977 的 Section I 强制 UN 规格外包装（PG II）。
+              </div>
+              <div class="bc-pitfall-item">
+                <strong>6. 限量按“单个包装件”计，Overpack 禁止混装特定 DG</strong>
+                5kg / 10kg / 35kg 限重针对每个独立包装件而非整托 Overpack；打托成 Overpack 且内标被遮挡时须加印 OVERPACK 字样并复贴标，且纯电禁与 1 类（除 1.4S）/ 2.1 / 3 / 4.1 / 5.1 类 DG 同箱或同 Overpack。
+              </div>
+            </div>
+          </div>
+
+          <div class="bc-disclaimer">
+            <strong>口径与免责声明：</strong>本自检台依据 <strong>IATA Dangerous Goods Regulations 第 67 版（2026-01-01 生效）</strong>及 2026 版《IATA Battery Guidance Document》核心条款整理，用于日常空运报价前快速预判与教学演示。<strong>法定允许上客机不代表具体承运航司、始发地货站、中转站或目的港必收</strong>；示意数字与收运要求以承运航司最新 Operator Variations、航司认可鉴定机构报告及机场货站现场确认为准。
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 冯瑞智 · 深圳大运国际航空货运 · 示意数字以航司确认为准</span>
+      <div class="footer-links">
+        <a href="notes.html">实务笔记</a>
+        <a href="routes.html">全球航线库</a>
+        <a href="calculator.html">分泡计算器</a>
+        <a href="uld.html">ULD 舱门看板</a>
+        <a href="winds.html">高空风场看板</a>
+        <a href="flight-check.html">航班动态核查</a>
+        <a href="battery-check.html">带电 PAX/CAO 自检</a>
+        <a href="wechat.html">关于与联系</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="battery-check.js?v=20261216-1" defer></script>
+</body>
+</html>
