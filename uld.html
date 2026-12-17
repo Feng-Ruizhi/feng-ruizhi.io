@@ -14624,12 +14624,15 @@ function renderAircraftMode() {
   }).join('');
 
   listEl.querySelectorAll('[data-acid]').forEach(btn => {
-    btn.addEventListener('click', () => { state.selectedAcId = btn.dataset.acid; renderAircraftMode(); });
+    btn.addEventListener('click', () => { state.selectedAcId = btn.dataset.acid; state.unknownAcParam = ''; renderAircraftMode(); });
   });
 
   const ac = getSelectedAircraft();
   const vp = document.getElementById('aircraftViewport');
   const gBadgeClass = ac.group === 'freighter' ? 'badge-blue' : (ac.group === 'wb_belly' ? 'badge-green' : 'badge-amber');
+  const unknownAcBanner = state.unknownAcParam
+    ? `<div style="margin-bottom:12px;padding:10px 14px;border-radius:8px;background:#FFF7ED;border:1px solid #FDBA74;color:#9A3412;font-size:13px;"><strong>⚠️ 未识别网址中的机型参数 <code>${String(state.unknownAcParam).replace(/[<>&"]/g, '')}</code>：</strong>当前暂展示默认机型（${ac.name}），请在左侧列表手动选择实际执飞机型。</div>`
+    : '';
 
   const compatCards = PALLETS.map(p => {
     const c = ac.compat[p.id];
@@ -14642,7 +14645,7 @@ function renderAircraftMode() {
   }).join('');
 
   const sb = ac.safeBoxCm;
-  vp.innerHTML = `
+  vp.innerHTML = `${unknownAcBanner}
     <div class="vp-header">
       <div class="vp-title-block">
         <h2>
@@ -15406,11 +15409,29 @@ function applyUrlHashToWorkbench() {
     state.topMode = modeParam;
     touchedAny = true;
   }
+  const AC_ID_ALIASES = {
+    B737_800BCF: 'B737F',
+    B737_800F: 'B737F',
+    B737BCF: 'B737F',
+    B737SF: 'B737F',
+    B767_300F: 'B767F',
+    A330_200F: 'A330F',
+    B747_8F: 'B747F',
+    B747_400F: 'B747F'
+  };
   const acParam = params.get('ac');
-  if (acParam && AIRCRAFT_DB.some(a => a.id === acParam)) {
-    state.selectedAcId = acParam;
-    state.topMode = 'aircraft';
-    touchedAny = true;
+  state.unknownAcParam = '';
+  if (acParam) {
+    const resolvedAc = AC_ID_ALIASES[acParam] || acParam;
+    if (AIRCRAFT_DB.some(a => a.id === resolvedAc)) {
+      state.selectedAcId = resolvedAc;
+      state.topMode = 'aircraft';
+      touchedAny = true;
+    } else {
+      state.unknownAcParam = acParam;
+      state.topMode = 'aircraft';
+      touchedAny = true;
+    }
   }
   const palParam = params.get('pal');
   if (palParam && PALLETS.some(p => p.id === palParam)) {

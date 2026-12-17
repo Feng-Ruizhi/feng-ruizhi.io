@@ -14,6 +14,7 @@
     CAL: 'CI', EVA: 'BR',
     CLX: 'CV', ICV: 'C8',
     GEC: 'LH', DLH: 'LH', BOX: '3S',
+    AFR: 'AF', KLM: 'KL', MPH: 'MP',
     BAW: 'BA', IBE: 'IB', EIN: 'EI', AAL: 'AA',
     THY: 'TK', QTR: 'QR', UAE: 'EK', ETD: 'EY', SVA: 'SV', ETH: 'ET',
     SIA: 'SQ', KAL: 'KE', AAR: 'OZ', AZP: 'KJ',
@@ -108,10 +109,30 @@
   }
 
   function parseInputTokens(text) {
-    var chunks = String(text || '')
-      .split(/[\n\r,，、;；/|+ \t]+/)
-      .map(function (s) { return s.trim(); })
-      .filter(Boolean);
+    // 1. 先剔除成对的班期/备注括号，避免括号内的逗号/顿号/空格（如 CZ2543(D1,D3,D5)、CK221（周一、三、五））拆断航班号
+    var pre = String(text || '')
+      .replace(/\([^)]*\)/g, ' ')
+      .replace(/\[[^\]]*\]/g, ' ')
+      .replace(/（[^）]*）/g, ' ')
+      .replace(/【[^】]*】/g, ' ');
+
+    // 2. 先按强分隔符（换行/逗号/顿号/分号/斜杠/竖线）切段，段内合并「航司码 + 空格/连字符 + 1~4位数字」
+    var segments = pre.split(/[\n\r,，、;；/|]+/);
+    var chunks = [];
+    segments.forEach(function (seg) {
+      var s = seg.toUpperCase().trim();
+      if (!s) return;
+      // 循环合并同一行里多个带空格航班号（如 "CZ 2543 CK 221 LH 8401"）
+      var prev = '';
+      while (s !== prev) {
+        prev = s;
+        s = s.replace(/(^|[\s\t])([A-Z]{2,3}|[A-Z]\d|\d[A-Z])[\s\-_]+(0*[1-9]\d{0,3}[A-Z]?)(?=$|[\s\t])/g, '$1$2$3');
+      }
+      s.split(/[\s\t+]+/).forEach(function (tok) {
+        var t = tok.trim();
+        if (t) chunks.push(t);
+      });
+    });
 
     var seen = {};
     var valid = [];

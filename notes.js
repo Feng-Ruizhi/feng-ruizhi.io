@@ -256,11 +256,9 @@
     if (noteId) {
       renderReader(noteId);
     } else {
-      if (catParam) {
-        document.querySelectorAll('input[name="note-category"]').forEach(r => {
-          if (r.value === catParam) r.checked = true;
-        });
-      }
+      document.querySelectorAll('input[name="note-category"]').forEach(r => {
+        r.checked = catParam ? (r.value === catParam) : (r.value === '');
+      });
       if (readerView) readerView.hidden = true;
       archiveView.hidden = false;
       document.title = defaultTitle;
@@ -268,8 +266,22 @@
     }
   }
 
+  function syncCategoryHash() {
+    const category = getSelectedCategory();
+    const nextHash = category ? `#cat=${encodeURIComponent(category)}` : '';
+    const nextUrl = window.location.pathname + window.location.search + nextHash;
+    if (window.location.hash !== nextHash) {
+      try {
+        history.replaceState(null, '', nextUrl);
+      } catch {}
+    }
+  }
+
   document.querySelectorAll('input[name="note-category"]').forEach(radio => {
-    radio.addEventListener('change', renderArchive);
+    radio.addEventListener('change', () => {
+      syncCategoryHash();
+      renderArchive();
+    });
   });
   document.getElementById('note-search')?.addEventListener('input', renderArchive);
   window.addEventListener('hashchange', syncRoute);

@@ -834,7 +834,25 @@
     });
   }
 
+  function initMobileSiteNav() {
+    var nav = document.querySelector('.site-nav');
+    if (!nav || nav.dataset.navReady) return;
+    nav.dataset.navReady = '1';
+    var syncMask = function () {
+      var atEnd = nav.scrollWidth <= nav.clientWidth + 3 || (nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 4);
+      nav.classList.toggle('is-at-end', atEnd);
+    };
+    nav.addEventListener('scroll', syncMask, { passive: true });
+    window.addEventListener('resize', syncMask);
+    var active = nav.querySelector('[aria-current="page"]');
+    if (active && nav.scrollWidth > nav.clientWidth + 3) {
+      nav.scrollLeft = Math.max(0, active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2);
+    }
+    syncMask();
+  }
+
   function init() {
+    initMobileSiteNav();
     renderKpis();
     populateStorageSelect();
     applyHash();

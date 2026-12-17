@@ -196,7 +196,77 @@
     return /^(?:序号|箱号|品名|货物|唛头|长|宽|高|尺寸|箱规|规格|件数|箱数|托数|数量|单重|毛重|净重|重量|总重|实重|体积|方数|单位|备注|no\.?|item|cargo|length|width|height|l|w|h|dim(?:ension)?s?|size|qty|quantity|pcs|ctns?|cartons?|plts?|pallets?|weight|g\.?w\.?|n\.?w\.?|cbm|vol(?:ume)?|m3|m³|cm|mm|m|inch|in|kg|kgs|[\s\t,，/|()（）[\]【】*×xX:：_-])+$/i.test(s);
   }
 
-  // Parse multi-line WeChat / Excel packing list strings with strict weight-exclusion, tab-column support, and unparsed line tracking
+  function parseHeaderColumnSpec(line) {
+    if (!line || !line.includes('\t')) return null;
+    const cells = line.split('\t').map(c => c.trim());
+    const spec = {
+      lIdx: -1, wIdx: -1, hIdx: -1,
+      pcsIdx: -1, weightIdx: -1, volIdx: -1, dimsIdx: -1,
+      lScale: null, wScale: null, hScale: null,
+      sharedScale: null,
+      colCount: cells.length
+    };
+    let matchedCols = 0;
+
+    function detectCellUnitScale(c) {
+      const m = c.match(/(毫米|厘米|公分|英寸|mm|cm|inches|inch|\bin\b|米|(?<![a-zA-Z])m(?![a-zA-Z0-9³²]))/i);
+      if (!m) return null;
+      return unitTokenToCmScale(m[1], null);
+    }
+
+    cells.forEach((cell, idx) => {
+      const c = cell.trim();
+      const lower = c.toLowerCase();
+      const sc = detectCellUnitScale(c);
+      if (sc && !spec.sharedScale) spec.sharedScale = sc;
+
+      if (/^(?:尺寸|箱规|规格|外箱尺寸|dim(?:ension)?s?|size|l\s*[*xX×]\s*w\s*[*xX×]\s*h)/i.test(c)) {
+        spec.dimsIdx = idx;
+        matchedCols++;
+        return;
+      }
+      if (spec.lIdx === -1 && /^(?:长|长度|length|l)(?:[\s(/（【-]|$)/i.test(c) && !/^(?:lbs?)/i.test(lower)) {
+        spec.lIdx = idx;
+        if (sc) spec.lScale = sc;
+        matchedCols++;
+        return;
+      }
+      if (spec.wIdx === -1 && /^(?:宽|宽度|width|w)(?:[\s(/（【-]|$)/i.test(c) && !/^(?:weight|wt)/i.test(lower)) {
+        spec.wIdx = idx;
+        if (sc) spec.wScale = sc;
+        matchedCols++;
+        return;
+      }
+      if (spec.hIdx === -1 && /^(?:高|高度|height|h)(?:[\s(/（【-]|$)/i.test(c)) {
+        spec.hIdx = idx;
+        if (sc) spec.hScale = sc;
+        matchedCols++;
+        return;
+      }
+      if (spec.pcsIdx === -1 && /(?:件数|箱数|托数|板数|数量|qty|quantity|pcs|ctns?|cartons?|plts?|pallets?|pkgs?|boxes?)/i.test(c)) {
+        spec.pcsIdx = idx;
+        matchedCols++;
+        return;
+      }
+      if (spec.weightIdx === -1 && /(?:毛重|净重|单重|单件重|总重|实重|重量|weight|g\.?w\.?|n\.?w\.?|kg|kgs)/i.test(c)) {
+        spec.weightIdx = idx;
+        matchedCols++;
+        return;
+      }
+      if (spec.volIdx === -1 && /(?:体积|方数|cbm|vol(?:ume)?|m3|m³)/i.test(c)) {
+        spec.volIdx = idx;
+        matchedCols++;
+        return;
+      }
+    });
+
+    if (matchedCols >= 2 && (spec.dimsIdx !== -1 || (spec.lIdx !== -1 && spec.wIdx !== -1 && spec.hIdx !== -1))) {
+      return spec;
+    }
+    return null;
+  }
+
+  // Parse multi-line WeChat / Excel packing list strings with strict weight-exclusion, header-aware tab-column support, same-line multi-spec splitting, and unparsed line tracking
   function parsePackingListDetailed(rawText, defaultUnit) {
     const defScale = defaultUnit === 'mm' ? 0.1 : (defaultUnit === 'inch' ? 2.54 : 1);
     const cleaned = String(rawText || '').replace(/(\d),(?=\d{3}(?:\D|$))/g, '$1');
@@ -204,6 +274,7 @@
     const parsedRows = [];
     const unparsed = [];
 
+    const tripleCoreRe = /\d+(?:\.\d+)?\s*(?:毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m(?![a-zA-Z0-9³²]))?\s*[xX×*＊\/]\s*\d+(?:\.\d+)?\s*(?:毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m(?![a-zA-Z0-9³²]))?\s*[xX×*＊\/]\s*\d+(?:\.\d+)?/gi;
     const tripleRe = /(\d+(?:\.\d+)?)\s*(毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m(?![a-zA-Z0-9³²]))?\s*[xX×*＊\/]\s*(\d+(?:\.\d+)?)\s*(毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m(?![a-zA-Z0-9³²]))?\s*[xX×*＊\/]\s*(\d+(?:\.\d+)?)\s*(毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m(?![a-zA-Z0-9³²]))?(?:\s*[xX×*＊]\s*(\d+)(?![.\d]|\s*(?:毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m|kgs?|g|lbs?|tons?|t|cbm|公斤|千克|吨|磅|立方|方))\s*(?:ctns?|cartons?|pcs?|plts?|pallets?|pkgs?|boxes?|sets?|箱|件|托|板|卡板|包|捆)?|\s*(?:[\/／,，]|共|-|\s)\s*(\d+)\s*(?:ctns?|cartons?|pcs?|plts?|pallets?|pkgs?|boxes?|sets?|箱|件|托|板|卡板|包|捆))?/i;
     const pcsTokenRe = /(\d+)\s*(?:ctns?|cartons?|pcs?|plts?|pallets?|pkgs?|boxes?|sets?|箱|件|托|板|卡板|包|捆)(?![a-zA-Z])/i;
     const wtVolCellRe = /^(?:单件重|单重|毛重|净重|总重|实重|体积|方数|weight|gw|nw|vol(?:ume)?)?\s*[:：=]?\s*\d+(?:\.\d+)?\s*(?:kgs?|g|lbs?|tons?|t|cbm|m3|m³|公斤|千克|吨|磅|立方米?|方)(?:\s*\/\s*(?:ctns?|pcs?|plts?|箱|件|托|板))?$/i;
@@ -211,69 +282,197 @@
     const dimCellRe = /^(\d+(?:\.\d+)?)\s*(毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m(?![a-zA-Z0-9³²]))?$/i;
 
     let seenFirstNonEmpty = false;
+    let headerSpec = null;
+
+    function parseSingleTripleSegment(segLine, lineNo, fallbackScale) {
+      const stripped = stripWeightAndVolumeTokens(segLine);
+      const m = stripped.match(tripleRe);
+      if (!m) {
+        unparsed.push({ lineNo, raw: segLine });
+        return false;
+      }
+      const rawL = Number(m[1]);
+      const rawW = Number(m[3]);
+      const rawH = Number(m[5]);
+      if (![rawL, rawW, rawH].every(n => Number.isFinite(n) && n > 0)) {
+        unparsed.push({ lineNo, raw: segLine, reason: '长宽高必须大于 0' });
+        return false;
+      }
+
+      const explicitUnit = m[6] || m[4] || m[2] || '';
+      const sharedScale = explicitUnit
+        ? unitTokenToCmScale(explicitUnit, fallbackScale)
+        : detectLineUnitScale(stripped, fallbackScale);
+      const scL = m[2] ? unitTokenToCmScale(m[2], sharedScale) : sharedScale;
+      const scW = m[4] ? unitTokenToCmScale(m[4], sharedScale) : sharedScale;
+      const scH = m[6] ? unitTokenToCmScale(m[6], sharedScale) : sharedScale;
+
+      let pcs = null;
+      let explicitZeroPcs = false;
+      if (m[7] !== undefined) {
+        const nPcs = Math.round(Number(m[7]));
+        if (nPcs <= 0) explicitZeroPcs = true;
+        else pcs = nPcs;
+      } else if (m[8] !== undefined) {
+        const nPcs = Math.round(Number(m[8]));
+        if (nPcs <= 0) explicitZeroPcs = true;
+        else pcs = nPcs;
+      }
+
+      if (explicitZeroPcs) {
+        unparsed.push({ lineNo, raw: segLine, reason: '件数为 0，请修正为大于 0 的整数件数' });
+        return false;
+      }
+
+      const rest = (stripped.slice(0, m.index) + ' ' + stripped.slice(m.index + m[0].length)).trim();
+      if (pcs === null) {
+        const qMatch = rest.match(pcsTokenRe);
+        if (qMatch) {
+          const nPcs = Math.round(Number(qMatch[1]));
+          if (nPcs <= 0) {
+            unparsed.push({ lineNo, raw: segLine, reason: '件数为 0，请修正为大于 0 的整数件数' });
+            return false;
+          }
+          pcs = nPcs;
+        } else if (segLine.includes('\t')) {
+          const tailTabs = stripped.slice(m.index + m[0].length).split(/\t+/).map(s => s.trim()).filter(Boolean);
+          const bareInt = tailTabs.find(c => /^\d+$/.test(c));
+          if (bareInt !== undefined) {
+            const nPcs = Math.round(Number(bareInt));
+            if (nPcs <= 0) {
+              unparsed.push({ lineNo, raw: segLine, reason: '件数为 0，请修正为大于 0 的整数件数' });
+              return false;
+            }
+            pcs = nPcs;
+          } else {
+            pcs = 1;
+          }
+        } else {
+          pcs = 1;
+        }
+      }
+
+      parsedRows.push({
+        L: cleanNum(rawL * scL),
+        W: cleanNum(rawW * scW),
+        H: cleanNum(rawH * scH),
+        pcs
+      });
+      return true;
+    }
+
     rawLines.forEach((origLine, idx) => {
       const line = origLine.trim();
       if (!line) return;
       const isFirst = !seenFirstNonEmpty;
       seenFirstNonEmpty = true;
-      if (isLikelyHeaderLine(line, isFirst)) return;
 
-      const lineNo = idx + 1;
-      const stripped = stripWeightAndVolumeTokens(line);
-      const m = stripped.match(tripleRe);
-      if (m) {
-        const rawL = Number(m[1]);
-        const rawW = Number(m[3]);
-        const rawH = Number(m[5]);
-        if ([rawL, rawW, rawH].every(n => Number.isFinite(n) && n > 0)) {
-          const explicitUnit = m[6] || m[4] || m[2] || '';
-          const sharedScale = explicitUnit
-            ? unitTokenToCmScale(explicitUnit, defScale)
-            : detectLineUnitScale(stripped, defScale);
-          const scL = m[2] ? unitTokenToCmScale(m[2], sharedScale) : sharedScale;
-          const scW = m[4] ? unitTokenToCmScale(m[4], sharedScale) : sharedScale;
-          const scH = m[6] ? unitTokenToCmScale(m[6], sharedScale) : sharedScale;
-
-          let pcs = 0;
-          if (m[7]) pcs = Math.max(1, Math.round(Number(m[7])));
-          else if (m[8]) pcs = Math.max(1, Math.round(Number(m[8])));
-
-          if (!pcs) {
-            const rest = (stripped.slice(0, m.index) + ' ' + stripped.slice(m.index + m[0].length)).trim();
-            const qMatch = rest.match(pcsTokenRe);
-            if (qMatch) {
-              pcs = Math.max(1, Math.round(Number(qMatch[1])));
-            } else if (line.includes('\t')) {
-              const tailTabs = stripped.slice(m.index + m[0].length).split(/\t+/).map(s => s.trim()).filter(Boolean);
-              const bareInt = tailTabs.find(c => /^\d+$/.test(c) && Number(c) >= 1);
-              pcs = bareInt ? Math.round(Number(bareInt)) : 1;
-            } else {
-              pcs = 1;
-            }
-          }
-
-          parsedRows.push({
-            L: cleanNum(rawL * scL),
-            W: cleanNum(rawW * scW),
-            H: cleanNum(rawH * scH),
-            pcs
-          });
+      if (isFirst && line.includes('\t')) {
+        const hs = parseHeaderColumnSpec(line);
+        if (hs) {
+          headerSpec = hs;
           return;
         }
       }
+      if (isLikelyHeaderLine(line, isFirst)) {
+        // Also capture unit hint from non-tab header if present (e.g. "长(mm) 宽(mm) 高(mm) 件数")
+        const hdrScale = detectLineUnitScale(line, null);
+        if (hdrScale) headerSpec = { sharedScale: hdrScale, lIdx: -1, wIdx: -1, hIdx: -1, pcsIdx: -1, weightIdx: -1, dimsIdx: -1 };
+        return;
+      }
 
-      // Excel Tab-delimited multi-column fallback (e.g. "100\t80\t60\t5" or "50cm\t40cm\t35cm\t20件\t80kg")
+      const lineNo = idx + 1;
+      const rowDefaultScale = (headerSpec && headerSpec.sharedScale) ? headerSpec.sharedScale : defScale;
+
+      // 1. Header-mapped Excel Tab-delimited row (highest accuracy: never misreads 毛重 as 件数, applies header mm/cm/inch units!)
+      if (headerSpec && headerSpec.lIdx !== -1 && headerSpec.wIdx !== -1 && headerSpec.hIdx !== -1 && line.includes('\t')) {
+        const cells = line.split('\t').map(c => c.trim());
+        const lCell = cells[headerSpec.lIdx] || '';
+        const wCell = cells[headerSpec.wIdx] || '';
+        const hCell = cells[headerSpec.hIdx] || '';
+        const lm = lCell.match(dimCellRe);
+        const wm = wCell.match(dimCellRe);
+        const hm = hCell.match(dimCellRe);
+        if (lm && wm && hm) {
+          const rawL = Number(lm[1]);
+          const rawW = Number(wm[1]);
+          const rawH = Number(hm[1]);
+          if (rawL > 0 && rawW > 0 && rawH > 0) {
+            // If header has a weight column (e.g. 毛重) and NO pcs column, block and ask user to enter pcs instead of treating weight as pcs or silently assuming 1!
+            if (headerSpec.pcsIdx === -1) {
+              unparsed.push({
+                lineNo,
+                raw: line,
+                reason: headerSpec.weightIdx !== -1
+                  ? 'Excel 表头含「毛重/重量」列但缺少「件数」列，为防把毛重误当件数已拦截，请补「件数」列后重试'
+                  : 'Excel 表头缺少「件数」列，请补充件数列或改用「长*宽*高*件数」格式'
+              });
+              return;
+            }
+            const pcsCell = (cells[headerSpec.pcsIdx] || '').trim();
+            const pm = pcsCell.match(pcsCellRe) || pcsCell.match(/^(\d+)$/);
+            if (!pm) {
+              unparsed.push({ lineNo, raw: line, reason: '件数列未填写有效整数件数' });
+              return;
+            }
+            const pcsVal = Math.round(Number(pm[1]));
+            if (pcsVal <= 0) {
+              unparsed.push({ lineNo, raw: line, reason: '件数为 0，请修正为大于 0 的整数件数' });
+              return;
+            }
+            const scL = lm[2] ? unitTokenToCmScale(lm[2], rowDefaultScale) : (headerSpec.lScale || rowDefaultScale);
+            const scW = wm[2] ? unitTokenToCmScale(wm[2], rowDefaultScale) : (headerSpec.wScale || rowDefaultScale);
+            const scH = hm[2] ? unitTokenToCmScale(hm[2], rowDefaultScale) : (headerSpec.hScale || rowDefaultScale);
+            parsedRows.push({
+              L: cleanNum(rawL * scL),
+              W: cleanNum(rawW * scW),
+              H: cleanNum(rawH * scH),
+              pcs: pcsVal
+            });
+            return;
+          }
+        }
+        unparsed.push({ lineNo, raw: line, reason: '与 Excel 表头列位不匹配，请核对长/宽/高/件数列' });
+        return;
+      }
+
+      // 2. Check if a single line contains MULTIPLE L*W*H specs (e.g. "100*100*100cm*2件，100*100*100cm*3件")
+      const strippedLine = stripWeightAndVolumeTokens(line);
+      const allTriples = strippedLine.match(tripleCoreRe);
+      if (allTriples && allTriples.length >= 2) {
+        const subSegs = line.split(/[,，、|]+/).map(s => s.trim()).filter(Boolean);
+        if (subSegs.length >= 2) {
+          subSegs.forEach(seg => {
+            parseSingleTripleSegment(seg, lineNo, rowDefaultScale);
+          });
+          return;
+        }
+        // Multiple dimension groups on one line with no comma separator -> flag to prevent silent drop
+        unparsed.push({ lineNo, raw: line, reason: '同一行包含多组尺寸但缺少逗号或换行分隔，请分行粘贴以防漏算' });
+        return;
+      }
+
+      // 3. Single L*W*H expression
+      if (allTriples && allTriples.length === 1) {
+        parseSingleTripleSegment(line, lineNo, rowDefaultScale);
+        return;
+      }
+
+      // 4. Headerless Excel Tab-delimited multi-column fallback (e.g. "100\t80\t60\t5" or "50cm\t40cm\t35cm\t20件\t80kg")
       if (line.includes('\t')) {
         const cells = line.split(/\t+/).map(c => c.trim()).filter(Boolean);
-        let explicitPcs = 0;
+        let explicitPcs = null;
+        let explicitZeroPcs = false;
         const dimCells = [];
         let hasUnexpectedNumeric = false;
 
         cells.forEach(cell => {
           if (wtVolCellRe.test(cell)) return;
           const pm = cell.match(pcsCellRe);
-          if (pm && !explicitPcs) {
-            explicitPcs = Math.max(1, Math.round(Number(pm[1])));
+          if (pm && explicitPcs === null) {
+            const nPcs = Math.round(Number(pm[1]));
+            if (nPcs <= 0) explicitZeroPcs = true;
+            else explicitPcs = nPcs;
             return;
           }
           const dm = cell.match(dimCellRe);
@@ -284,26 +483,37 @@
           if (/\d/.test(cell) && !/^(?:#?\d+|箱号\d+|item\s*\d+|no\.?\s*\d+)$/i.test(cell)) {
             const subStripped = stripWeightAndVolumeTokens(cell).trim();
             const subPcs = subStripped.match(pcsCellRe);
-            if (subPcs && !explicitPcs) {
-              explicitPcs = Math.max(1, Math.round(Number(subPcs[1])));
+            if (subPcs && explicitPcs === null) {
+              const nPcs = Math.round(Number(subPcs[1]));
+              if (nPcs <= 0) explicitZeroPcs = true;
+              else explicitPcs = nPcs;
             } else if (/\d/.test(subStripped)) {
               hasUnexpectedNumeric = true;
             }
           }
         });
 
+        if (explicitZeroPcs) {
+          unparsed.push({ lineNo, raw: line, reason: '件数为 0，请修正为大于 0 的整数件数' });
+          return;
+        }
+
         if (!hasUnexpectedNumeric && dimCells.length >= 3 && dimCells.length <= 4) {
           let pcs = explicitPcs;
           let dimsUse = dimCells;
-          if (!pcs && dimCells.length === 4 && !dimCells[3].unit && Number.isInteger(dimCells[3].val) && dimCells[3].val >= 1) {
+          if (pcs === null && dimCells.length === 4 && !dimCells[3].unit && Number.isInteger(dimCells[3].val)) {
+            if (dimCells[3].val <= 0) {
+              unparsed.push({ lineNo, raw: line, reason: '件数为 0，请修正为大于 0 的整数件数' });
+              return;
+            }
             pcs = dimCells[3].val;
             dimsUse = dimCells.slice(0, 3);
-          } else if (!pcs && dimCells.length === 3) {
+          } else if (pcs === null && dimCells.length === 3) {
             pcs = 1;
           }
           if (dimsUse.length === 3 && pcs >= 1 && dimsUse.every(d => Number.isFinite(d.val) && d.val > 0)) {
             const explicitU = dimsUse[2].unit || dimsUse[1].unit || dimsUse[0].unit || '';
-            const sharedScale = explicitU ? unitTokenToCmScale(explicitU, defScale) : detectLineUnitScale(stripped, defScale);
+            const sharedScale = explicitU ? unitTokenToCmScale(explicitU, rowDefaultScale) : detectLineUnitScale(strippedLine, rowDefaultScale);
             const sc0 = dimsUse[0].unit ? unitTokenToCmScale(dimsUse[0].unit, sharedScale) : sharedScale;
             const sc1 = dimsUse[1].unit ? unitTokenToCmScale(dimsUse[1].unit, sharedScale) : sharedScale;
             const sc2 = dimsUse[2].unit ? unitTokenToCmScale(dimsUse[2].unit, sharedScale) : sharedScale;
@@ -529,8 +739,16 @@
   let packRowsCm = [];
   let lastUnparsedLines = [];
   let unparsedConfirmed = true;
+  let cbmFromPack = false;
   let latestTierCopyText = '';
   let latestAbCopyText = '';
+
+  function formatCbmDisplay(cbm) {
+    if (!Number.isFinite(cbm) || cbm <= 0) return 0;
+    if (cbm < 0.001) return Number(cbm.toFixed(6));
+    if (cbm < 0.01) return Number(cbm.toFixed(5));
+    return Number(cbm.toFixed(3));
+  }
 
   function getSelectedRadio(name, fallback) {
     const checked = document.querySelector(`input[name="${name}"]:checked`);
@@ -640,8 +858,8 @@
 
     const detail = document.createElement('span');
     detail.textContent = lastUnparsedLines
-      .map(u => `第 ${u.lineNo} 行「${u.raw}」`)
-      .join('；') + (unparsedConfirmed ? '（已确认忽略未识别行，仅按已识别行汇总）' : '（为防漏算，尚未自动覆盖主表总 CBM，请修正上方文本后重新识别，或确认仅按已识别行汇总）');
+      .map(u => `第 ${u.lineNo} 行「${u.raw}」${u.reason ? `（${u.reason}）` : ''}`)
+      .join('；') + (unparsedConfirmed ? '（已确认忽略未识别行，仅按已识别行汇总）' : '（为防漏算，已拦截并暂停沿用旧体积报价，请修正上方文本后重新识别，或确认仅按已识别行汇总）');
     alertEl.append(detail);
 
     if (!unparsedConfirmed && packRowsCm.length > 0) {
@@ -724,16 +942,24 @@
     const pill = $('pack-summary-pill');
 
     if (lastUnparsedLines.length > 0 && !unparsedConfirmed) {
-      const partRounded = +rawTotalCbm.toFixed(3);
+      const partFmt = formatCbmDisplay(rawTotalCbm);
       if (readout) {
         readout.textContent = rawValid.length
-          ? `存在 ${lastUnparsedLines.length} 行未识别（暂缓同步至主表）：已识别 ${rawValid.length} 组 · ${rawTotalPcs} 件 · ${partRounded} CBM，请先修正未识别行或点击上方确认按钮。`
+          ? `存在 ${lastUnparsedLines.length} 行未识别（已暂停沿用旧报价）：已识别 ${rawValid.length} 组 · ${rawTotalPcs} 件 · ${partFmt} CBM，请先修正未识别行或点击上方确认按钮。`
           : `共 ${lastUnparsedLines.length} 行未识别到有效长×宽×高格式，请核对上方红色提示。`;
       }
       if (pill) {
         pill.textContent = `含 ${lastUnparsedLines.length} 行未识别 · 待确认`;
       }
-      updateCrossPageLinks();
+      if (cbmFromPack) {
+        $('cbm').value = '';
+        cbmFromPack = false;
+      }
+      if (autoWriteCbm || currentResult) {
+        resetResults('箱单含未识别或待确认行，已清除旧报价防误复制；请修正后重新识别或确认忽略。', true);
+      } else {
+        updateCrossPageLinks();
+      }
       return;
     }
 
@@ -741,18 +967,26 @@
     if (!valid.length) {
       if (readout) readout.textContent = '尚未录入有效分箱尺寸（可在上方粘贴箱单或点击「+ 添加箱规行」）。';
       if (pill) pill.textContent = $('packing-panel')?.open ? '收起面板 ↑' : '点击展开 ↓';
+      if (autoWriteCbm && cbmFromPack) {
+        $('cbm').value = '';
+        cbmFromPack = false;
+        resetResults('箱规明细已清空，原自动汇总的体积与旧报价已作废，请重新录入箱规或手填总体积 (CBM)。', false);
+        return;
+      }
       updateCrossPageLinks();
       return;
     }
-    const cbmRounded = +totalCbm.toFixed(3);
+    const cbmDisplay = formatCbmDisplay(totalCbm);
+    const tinyPrecisionNote = (totalCbm > 0 && totalCbm < 0.001) ? '（极小体积保留 6 位小数精度）' : '';
     if (readout) {
-      readout.textContent = `已汇总 ${valid.length} 组箱规 · 共 ${totalPcs} 件 · 合计 ${cbmRounded} CBM`;
+      readout.textContent = `已汇总 ${valid.length} 组箱规 · 共 ${totalPcs} 件 · 合计 ${cbmDisplay} CBM${tinyPrecisionNote}`;
     }
     if (pill) {
-      pill.textContent = `已汇总 ${totalPcs} 件 / ${cbmRounded} CBM`;
+      pill.textContent = `已汇总 ${totalPcs} 件 / ${cbmDisplay} CBM`;
     }
-    if (autoWriteCbm && cbmRounded > 0) {
-      $('cbm').value = String(cbmRounded);
+    if (autoWriteCbm && totalCbm > 0) {
+      $('cbm').value = String(cbmDisplay);
+      cbmFromPack = true;
       tryLiveCalculate();
     }
     updateCrossPageLinks();
@@ -800,8 +1034,9 @@
       } else if (valid.length > 1) {
         ctHash.set('rows', valid.map(r => `${cleanNum(r.L)}x${cleanNum(r.W)}x${cleanNum(r.H)}x0x${r.pcs}x1`).join(';'));
         if (totalGross > 0) ctHash.set('lot_gross', String(totalGross));
-      } else if (totalGross > 0) {
-        ctHash.set('lot_gross', String(totalGross));
+      } else if (totalGross > 0 || totalCbmNum > 0) {
+        if (totalGross > 0) ctHash.set('lot_gross', String(totalGross));
+        if (totalCbmNum > 0) ctHash.set('lot_cbm', String(totalCbmNum));
       }
       const ctQs = ctHash.toString();
       iccsCtLink.href = ctQs ? `szx-iccs-ct.html#${ctQs}` : 'szx-iccs-ct.html';
@@ -1296,6 +1531,7 @@
     const t = event.target;
     if (t && (t.name === 'preset' || t.name === 'addon-basis' || t.name === 'vol-standard' || t.name === 'pack-unit')) return;
     if (t && t.closest('#packing-panel')) return;
+    if (t && t.id === 'cbm') cbmFromPack = false;
     const manualRadio = document.querySelector('input[name="preset"][value="custom"]');
     if (manualRadio && !manualRadio.checked) manualRadio.checked = true;
     tryLiveCalculate(false);
@@ -1310,6 +1546,7 @@
     packRowsCm = [];
     lastUnparsedLines = [];
     unparsedConfirmed = true;
+    cbmFromPack = false;
     if ($('pack-paste-input')) $('pack-paste-input').value = '';
     hidePackParseAlert();
     hideManualCopyFallback('calc-row-manual-copy');
@@ -1396,7 +1633,7 @@
       }
       renderPackParseAlert();
       $('pack-total-readout').textContent = '未识别到有效长×宽×高格式，请按「60*40*50 25ctns」或 Excel 四列「长 宽 高 件数」格式输入。';
-      syncPackingSummary(false);
+      syncPackingSummary(true);
       return;
     }
     packRowsCm = rows;
@@ -1407,7 +1644,7 @@
       syncPackingSummary(true);
     } else {
       if ($('packing-panel')) $('packing-panel').open = true;
-      syncPackingSummary(false);
+      syncPackingSummary(true);
     }
   });
   $('btn-apply-pack')?.addEventListener('click', () => {
@@ -1422,7 +1659,7 @@
     if ($('pack-paste-input')) $('pack-paste-input').value = '';
     hidePackParseAlert();
     renderPackRows();
-    syncPackingSummary(false);
+    syncPackingSummary(true);
   });
 
   // Tier Break-point events

@@ -142,6 +142,19 @@
     return Number(n.toFixed(d)).toString();
   }
 
+  function fmtKgPrecise(n, limitKg) {
+    if (!Number.isFinite(n)) return "—";
+    var exact = Math.round(n * 1e6) / 1e6;
+    if (typeof limitKg === "number" && exact > limitKg && (exact - limitKg) < 0.05) {
+      var delta = Math.round((exact - limitKg) * 1e6) / 1e6;
+      return exact.toString() + " kg（超 " + limitKg + " kg 限值 +" + delta + " kg）";
+    }
+    if (typeof limitKg === "number" && Math.abs(exact - limitKg) > 0 && Math.abs(exact - limitKg) < 0.05) {
+      return exact.toString() + " kg";
+    }
+    return fmtNum(exact, 2) + " kg";
+  }
+
   function evaluateBattery(input) {
     var chem = input.chem;
     var pack = input.pack;
@@ -383,7 +396,7 @@
 
       if (canSplitToIB) {
         opsAlone.unshift(
-          "💡 包装降级提示：单体规格符合小档（" + m.smallDesc + "），仅因单件电池净重 " + fmtNum(netKg, 2) + " kg 超过 " + m.ibLimit + " kg 被迫升为 Section IA（须 UN 危包箱）。若拆箱把单件净重控在 ≤ " + m.ibLimit + " kg，可降回 Section IB 免用 UN 规格箱！"
+          "💡 包装降级提示：单体规格符合小档（" + m.smallDesc + "），仅因单件电池净重 " + fmtKgPrecise(netKg, m.ibLimit) + " 超过 " + m.ibLimit + " kg 被迫升为 Section IA（须 UN 危包箱）。若拆箱把单件净重控在 ≤ " + m.ibLimit + " kg，可降回 Section IB 免用 UN 规格箱！"
         );
       }
       if (isMetal) {
@@ -399,7 +412,7 @@
         section: secName,
         imp: m.impAlone,
         pax: "禁运（Forbidden，商业常规无客机通道）",
-        cao: "允许（" + secName + " 单件电池净重上限 " + (isIB ? m.ibLimit : 35) + " kg，当前 " + fmtNum(netKg, 2) + " kg）",
+        cao: "允许（" + secName + " 单件电池净重上限 " + (isIB ? m.ibLimit : 35) + " kg，当前 " + fmtKgPrecise(netKg, isIB ? m.ibLimit : m.ibLimit) + "）",
         socSummary: isMetal
           ? "锂金属一次电池不适用 SoC 30% 限制"
           : (soc === "le30" ? "强制 SoC ≤ 30%（已符合）" : "强制 SoC ≤ 30%（待客户确认）"),
@@ -797,9 +810,17 @@
       }
     }
 
-    if (valid && state.autoSync) {
-      state.netKg = Number(boxNetKg.toFixed(3));
-      $("manual-net-kg").value = state.netKg;
+    if (state.autoSync) {
+      if (valid) {
+        // 比较阈值前保留完整有效精度（如 250.01g×40 = 10.0004kg），禁止提前 toFixed(3) 舍成 10kg 导致 IB/IA 跨档不一致
+        var exactNetKg = Math.round(boxNetKg * 1e9) / 1e9;
+        state.netKg = exactNetKg;
+        $("manual-net-kg").value = String(exactNetKg);
+      } else {
+        // 自动同步开启时，任一必填值缺失即清空旧净重并撤销旧结论，防止沿用上一票数据
+        state.netKg = NaN;
+        $("manual-net-kg").value = "";
+      }
     }
   }
 
@@ -889,22 +910,36 @@
         : "去全球航线库查直飞/中转 →";
     }
 
-    // Prepare copyable text
-    var netLine = (state.chem === "exclude" || state.un383 === "no" || !(Number.isFinite(state.netKg) && state.netKg > 0))
-      ? ("2026 SoC 口径：" + r.socSummary)
-      : ("单件电池净重：" + fmtNum(state.netKg, 3) + " kg｜2026 SoC 口径：" + r.socSummary);
-    var copyText = [
-      "【带电空运 PAX / CAO 自检结论】" + r.verdict,
-      "归类与代码：" + r.code,
-      netLine,
-      "客机 PAX：" + r.pax,
-      "全货机 CAO：" + r.cao,
-      "文件核查：" + r.docs.join("；"),
-      "包装与标签：" + r.marks.join("；"),
-      "实操复核：" + r.ops.join("；"),
-      "注：依据 IATA DGR 第 67 版（2026），法定允许不代表具体航司必收，订舱前请单核航司实时口径与鉴定机构白名单。"
-    ].join("\n");
-    $("bc-copy-btn").dataset.copyText = copyText;
+    // Prepare copyable text; disable copy when net weight is missing/invalid for standard battery checks
+    var isPendingNetWt = (state.chem !== "exclude" && state.un383 !== "no" && !(Number.isFinite(state.netKg) && state.netKg > 0));
+    var copyBtn = $("bc-copy-btn");
+    if (isPendingNetWt) {
+      if (copyBtn) {
+        copyBtn.disabled = true;
+        copyBtn.dataset.copyText = "";
+      }
+      if ($("bc-manual-copy")) $("bc-manual-copy").hidden = true;
+    } else {
+      var netDisplay = Math.round(state.netKg * 1e6) / 1e6;
+      var netLine = (state.chem === "exclude" || state.un383 === "no" || !(Number.isFinite(state.netKg) && state.netKg > 0))
+        ? ("2026 SoC 口径：" + r.socSummary)
+        : ("单件电池净重：" + netDisplay + " kg｜2026 SoC 口径：" + r.socSummary);
+      var copyText = [
+        "【带电空运 PAX / CAO 自检结论】" + r.verdict,
+        "归类与代码：" + r.code,
+        netLine,
+        "客机 PAX：" + r.pax,
+        "全货机 CAO：" + r.cao,
+        "文件核查：" + r.docs.join("；"),
+        "包装与标签：" + r.marks.join("；"),
+        "实操复核：" + r.ops.join("；"),
+        "注：依据 IATA DGR 第 67 版（2026），法定允许不代表具体航司必收，订舱前请单核航司实时口径与鉴定机构白名单。"
+      ].join("\n");
+      if (copyBtn) {
+        copyBtn.disabled = false;
+        copyBtn.dataset.copyText = copyText;
+      }
+    }
   }
 
   function applyPreset(key) {
@@ -1058,8 +1093,9 @@
 
     // Copy button with manual fallback
     $("bc-copy-btn").addEventListener("click", function () {
-      var text = $("bc-copy-btn").dataset.copyText || "";
       var btn = $("bc-copy-btn");
+      var text = btn.dataset.copyText || "";
+      if (btn.disabled || !text) return;
       var manualWrap = $("bc-manual-copy");
       var manualTa = $("bc-manual-ta");
       if (navigator.clipboard && navigator.clipboard.writeText) {

@@ -140,28 +140,119 @@
   }
 
   /**
+   * 评估多行箱单中每一行的普通机 / 大型 CT 包络与缺失毛重情况，确保任何超限项（如超高 350cm）永不被其他行综合分覆盖
+   */
+  function analyzeMultiRows(rows, allowRotate) {
+    var rot = allowRotate !== false;
+    var nx = ICCS_SPECS.normalXray;
+    var ct = ICCS_SPECS.largeCt;
+    var items = [];
+    var hasSmallNormalPiece = false;
+    var hasOversizePiece = false;
+    var totalPcs = 0;
+
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var L_in = rot ? Math.max(r.L, r.W) : r.L;
+      var W_in = rot ? Math.min(r.L, r.W) : r.W;
+      var H_in = r.H;
+      var kg = r.kg > 0 ? r.kg : 0;
+      var pcs = Math.max(1, parseInt(r.pcs, 10) || 1);
+      totalPcs += pcs;
+
+      var nxFails = [];
+      if (W_in > nx.maxW) nxFails.push("宽 " + W_in + "cm>" + nx.maxW);
+      if (H_in > nx.maxH) nxFails.push("高 " + H_in + "cm>" + nx.maxH);
+      if (kg > nx.maxKg) nxFails.push("重 " + kg + "kg>" + nx.maxKg);
+
+      var ctFails = [];
+      if (L_in > ct.maxL) ctFails.push("长 " + L_in + "cm>" + ct.maxL);
+      if (W_in > ct.maxW) ctFails.push("宽 " + W_in + "cm>" + ct.maxW);
+      if (H_in > ct.maxH) ctFails.push("高 " + H_in + "cm>" + ct.maxH);
+      if (kg > ct.maxKg) ctFails.push("重 " + kg + "kg>" + ct.maxKg);
+
+      var overNormal = nxFails.length > 0;
+      var overCt = ctFails.length > 0;
+      if (overNormal) hasOversizePiece = true;
+      else hasSmallNormalPiece = true;
+
+      var maxRatio = Math.max(L_in / ct.maxL, W_in / ct.maxW, H_in / ct.maxH, kg / ct.maxKg);
+      var sumScore = (L_in / ct.maxL) + (W_in / ct.maxW) + (H_in / ct.maxH) + (kg / ct.maxKg);
+      var severityTier = overCt ? 3 : (overNormal ? 2 : 1);
+
+      items.push({
+        index: i,
+        row: r,
+        L_in: L_in,
+        W_in: W_in,
+        H_in: H_in,
+        kg: kg,
+        pcs: pcs,
+        weightMissing: kg <= 0,
+        overNormal: overNormal,
+        overCt: overCt,
+        nxFails: nxFails,
+        ctFails: ctFails,
+        severityTier: severityTier,
+        maxRatio: maxRatio,
+        sumScore: sumScore
+      });
+    }
+
+    var govIdx = 0;
+    for (var j = 1; j < items.length; j++) {
+      var cur = items[j];
+      var best = items[govIdx];
+      if (
+        cur.severityTier > best.severityTier ||
+        (cur.severityTier === best.severityTier && cur.maxRatio > best.maxRatio + 1e-6) ||
+        (cur.severityTier === best.severityTier && Math.abs(cur.maxRatio - best.maxRatio) <= 1e-6 && cur.sumScore > best.sumScore)
+      ) {
+        govIdx = j;
+      }
+    }
+
+    var overCtItems = items.filter(function (it) { return it.overCt; });
+    var missingWeightItems = items.filter(function (it) { return it.weightMissing; });
+
+    return {
+      items: items,
+      governingIndex: govIdx,
+      governing: rows[govIdx],
+      totalPcs: totalPcs,
+      overCtItems: overCtItems,
+      missingWeightItems: missingWeightItems,
+      isMixedNormalAndOversize: hasSmallNormalPiece && hasOversizePiece
+    };
+  }
+
+  /**
    * 解析微信 / Excel 单行或多行箱单文本
    * 支持示例：
-   *   "240*185*215cm 3200kg"
+   *   "240*185*215cm 3,200kg" / "240*185*215cm 7200公斤"
    *   "2.4*1.85*2.15m 3.2t"
-   *   "2件 210x180x195cm 单件2800kg"
+   *   "2件 210x180x195cm 总重8000kg"
    *   "120*100*145*2托 650kg"
    */
   function parseCargoQuickText(rawText) {
     var text = String(rawText || "").trim();
     if (!text) return { rows: [], error: "请输入或粘贴尺寸与重量文本" };
 
-    var lines = text
+    // 先剔除数字千分位逗号（如 7,200kg -> 7200kg），不影响作为分隔符的逗号
+    var normalizedText = text.replace(/(\d),(?=\d{3}(?:\D|$))/g, "$1");
+
+    var lines = normalizedText
       .split(/[\r\n;；]+/)
       .map(function (s) { return s.trim(); })
       .filter(Boolean);
 
     var rows = [];
+    var unparsedLines = [];
     for (var i = 0; i < lines.length; i++) {
       var line = lines[i].replace(/，/g, " ").replace(/,/g, " ");
       var leadPcs = 1;
       var hasExplicitPcs = false;
-      var leadMatch = line.match(/^\s*(\d+)\s*(?:件|箱|托|板|台|pcs|ctns|plts)\b/i);
+      var leadMatch = line.match(/^\s*(\d+)\s*(?:件|箱|托|板|台|pcs|ctns|plts)(?![a-zA-Z])/i);
       if (leadMatch) {
         leadPcs = Math.max(1, parseInt(leadMatch[1], 10));
         hasExplicitPcs = true;
@@ -170,10 +261,12 @@
 
       var dimRegex = /(\d+(?:\.\d+)?)\s*(cm|mm|m|in|inch|米|厘米|毫米|英寸)?\s*[*xX×]\s*(\d+(?:\.\d+)?)\s*(cm|mm|m|in|inch|米|厘米|毫米|英寸)?\s*[*xX×]\s*(\d+(?:\.\d+)?)\s*(cm|mm|m|in|inch|米|厘米|毫米|英寸)?(?:\s*[*xX×/]\s*(\d+)\s*(?:件|箱|托|板|台|pcs|ctns|plts)?)?/i;
       var dm = line.match(dimRegex);
-      if (!dm) continue;
+      if (!dm) {
+        unparsedLines.push(lines[i]);
+        continue;
+      }
 
       var sharedUnit = dm[6] || dm[4] || dm[2] || "";
-      // Heuristic: if no unit given and all 3 numbers <= 12 (e.g. 2.4*1.85*2.15), treat as meters
       var n1 = Number(dm[1]), n2 = Number(dm[3]), n3 = Number(dm[5]);
       var autoScale = (!sharedUnit && n1 <= 12 && n2 <= 12 && n3 <= 12 && (String(dm[1]).indexOf(".") !== -1 || String(dm[3]).indexOf(".") !== -1 || String(dm[5]).indexOf(".") !== -1)) ? 100 : 1;
 
@@ -189,51 +282,55 @@
 
       var rest = line.replace(dm[0], " ");
       if (!hasExplicitPcs) {
-        var pcsMatch = rest.match(/(\d+)\s*(?:件|箱|托|板|台|pcs|ctns|plts)\b/i);
-        if (pcsMatch) pcs = Math.max(1, parseInt(pcsMatch[1], 10));
+        var pcsMatch = rest.match(/(\d+)\s*(?:件|箱|托|板|台|pcs|ctns|plts)(?![a-zA-Z])/i);
+        if (pcsMatch) {
+          pcs = Math.max(1, parseInt(pcsMatch[1], 10));
+          hasExplicitPcs = true;
+        }
       }
 
       var kg = 0;
-      var isTotalWt = /总重|共重|合计/.test(rest) && !/单件|单重|每件/.test(rest);
-      var wtMatch = rest.match(/(?:单件|单重|每件|毛重|总重|重|wt|gw)?\s*[:：]?\s*(\d+(?:\.\d+)?)\s*(kg|kgs|公斤|千克|t|ton|tons|吨)\b/i);
+      var weightAssumedUniform = false;
+      var totalRawKg = 0;
+      var isTotalWt = /总重|共重|合计|总毛重/.test(rest) && !/单件|单重|每件/.test(rest);
+      var wtMatch = rest.match(/(?:单件重|单件|单重|每件|毛重|总毛重|总重|共重|重|wt|gw)?\s*[:：=]?\s*(\d+(?:\.\d+)?)\s*(kgs?|公斤|千克|tons?|t|吨)(?![a-zA-Z])/i);
       if (wtMatch) {
         var parsedKg = parseWeightKg(wtMatch[1], wtMatch[2]);
-        kg = (isTotalWt && pcs > 1) ? cleanNum(parsedKg / pcs, 1) : parsedKg;
+        if (isTotalWt && pcs > 1) {
+          totalRawKg = parsedKg;
+          kg = cleanNum(parsedKg / pcs, 1);
+          weightAssumedUniform = true;
+        } else {
+          kg = parsedKg;
+        }
       }
 
       if (L > 0 && W > 0 && H > 0) {
-        rows.push({ L: L, W: W, H: H, kg: kg, pcs: pcs });
+        rows.push({
+          L: L,
+          W: W,
+          H: H,
+          kg: kg,
+          pcs: pcs,
+          weightAssumedUniform: weightAssumedUniform,
+          totalRawKg: totalRawKg
+        });
       }
     }
 
     if (!rows.length) {
-      return { rows: [], error: "未识别出有效长×宽×高尺寸（支持格式如 240*185*215cm 3200kg 或 2.4*1.85*2.15m 3.2t）" };
+      return { rows: [], error: "未识别出有效长×宽×高尺寸（支持格式如 240*185*215cm 3,200kg 或 2.4*1.85*2.15m 3.2吨）" };
     }
 
-    // Pick governing (most restrictive) row for security tunnel check
-    var govIdx = 0;
-    var bestScore = -1;
-    var hasSmallNormalPiece = false;
-    var hasOversizePiece = false;
-
-    rows.forEach(function (r, idx) {
-      var minHoriz = Math.min(r.L, r.W);
-      var maxHoriz = Math.max(r.L, r.W);
-      var overNormal = minHoriz > 153 || r.H > 180 || r.kg > 2500;
-      if (overNormal) hasOversizePiece = true;
-      else hasSmallNormalPiece = true;
-      var score = (maxHoriz / 317) + (minHoriz / 244) + (r.H / 300) + ((r.kg || 0) / 6800);
-      if (score > bestScore) {
-        bestScore = score;
-        govIdx = idx;
-      }
-    });
+    var multi = analyzeMultiRows(rows, true);
 
     return {
       rows: rows,
-      governing: rows[govIdx],
-      governingIndex: govIdx,
-      isMixedNormalAndOversize: hasSmallNormalPiece && hasOversizePiece
+      governing: multi.governing,
+      governingIndex: multi.governingIndex,
+      isMixedNormalAndOversize: multi.isMixedNormalAndOversize,
+      multiAnalysis: multi,
+      unparsedLines: unparsedLines
     };
   }
 
@@ -267,7 +364,7 @@
         name: "窄体全货机主舱",
         example: "B737-800BCF / A321P2F（如 SC · 2Y）",
         limitText: "单排圆拱 ≤205 cm · 88\" PAG 板 · 板位 ≤4,536 kg",
-        acLink: "uld.html#mode=aircraft&ac=B737_800BCF",
+        acLink: "uld.html#mode=aircraft&ac=B737F",
         status: (H <= 195 && W <= 223.5 && L <= 317.5 && kg <= 4536)
           ? "ok"
           : ((H <= 205 && W <= 223.5 && L <= 317.5 && kg <= 4536) ? "edge" : "no"),
@@ -644,13 +741,18 @@
         }
       } else if (passLargeCtDim) {
         var isEdgeOrRisk = ctEdgeNotes.length > 0 || art48HighRisk || inp.terminal === "iccs_t3" || weightMissing;
-        verdict.code = isEdgeOrRisk ? "LARGE_CT_CONDITIONAL" : "LARGE_CT_ELIGIBLE";
+        verdict.code = weightMissing ? "LARGE_CT_PENDING_WEIGHT" : (isEdgeOrRisk ? "LARGE_CT_CONDITIONAL" : "LARGE_CT_ELIGIBLE");
         verdict.tone = art48HighRisk ? "danger" : (isEdgeOrRisk ? "warn" : "info");
-        verdict.badge = art48HighRisk
-          ? "尺寸进 CT · 第 48 条退运高危"
-          : (ctEdgeNotes.length > 0 ? "大型 CT 临界贴边 · 必做双确认" : "超出普通机 · 落入大型 CT 公示包络");
-        verdict.headline = "超出常规 X 光机（" + nxFailReasons.join("；") + "），但处于 ICCS 大型 CT 公示规格（3.17×2.44×3.00 m / 6.8 t）内";
-        verdict.detail = (ctEdgeNotes.length > 0 ? "【临界提示：" + ctEdgeNotes.join("；") + "】" : "") +
+        verdict.badge = weightMissing
+          ? "待补单件毛重 · 仅几何尺寸落入 CT"
+          : (art48HighRisk
+            ? "尺寸进 CT · 第 48 条退运高危"
+            : (ctEdgeNotes.length > 0 ? "大型 CT 临界贴边 · 必做双确认" : "超出普通机 · 落入大型 CT 公示包络"));
+        verdict.headline = weightMissing
+          ? "几何尺寸超出常规 X 光机（" + nxFailReasons.join("；") + "）但暂在大型 CT 尺寸范围内，须补填含包装单件毛重（限 ≤6.8 t）方可定论"
+          : "超出常规 X 光机（" + nxFailReasons.join("；") + "），但处于 ICCS 大型 CT 公示规格（3.17×2.44×3.00 m / 6.8 t）内";
+        verdict.detail = (weightMissing ? "【毛重缺失已暂停最终放行结论：请先补录含外箱/集装板总毛重，若单件 >6,800 kg 将触发第 49 条 24 小时隔离。】" : "") +
+          (ctEdgeNotes.length > 0 ? "【临界提示：" + ctEdgeNotes.join("；") + "】" : "") +
           "若当班由 ICCS 受理大型 CT 检查且三维图像清晰无疑点，无需因超普通机尺寸转入 24 小时隔离；但须在订舱前联系 ICCS 预约，并于航班起飞前一日 17:00 前完成二次确认。";
       } else {
         verdict.code = "OVER_CT_24H_HOLD";
@@ -832,7 +934,11 @@
       scSingleName: true,
       scWoodCrate: true,
       etdIso: "",
-      lotHint: ""
+      lotHint: "",
+      multiRows: [],
+      multiNote: "",
+      incomingLotGross: 0,
+      incomingLotCbm: 0
     };
 
     var latestEval = null;
@@ -849,7 +955,7 @@
       $("ct-W").value = state.W > 0 ? state.W : "";
       $("ct-H").value = state.H > 0 ? state.H : "";
       $("ct-kg").value = state.kg > 0 ? state.kg : "";
-      $("ct-pcs").value = state.pcs >= 1 ? state.pcs : 1;
+      $("ct-pcs").value = state.pcs >= 1 ? state.pcs : "";
       $("ct-pad-lw").value = state.padLW;
       $("ct-pad-h").value = state.padH;
       $("ct-pad-kg").value = state.padKg;
@@ -901,11 +1007,13 @@
     }
 
     function readStateFromInputs() {
+      var prevL = state.L, prevW = state.W, prevH = state.H, prevKg = state.kg, prevPcs = state.pcs;
       state.L = cleanNum($("ct-L").value, 1);
       state.W = cleanNum($("ct-W").value, 1);
       state.H = cleanNum($("ct-H").value, 1);
       state.kg = cleanNum($("ct-kg").value, 1);
-      state.pcs = Math.max(1, parseInt($("ct-pcs").value, 10) || 1);
+      var rawPcs = parseInt($("ct-pcs").value, 10);
+      state.pcs = (Number.isFinite(rawPcs) && rawPcs >= 1) ? rawPcs : (state.L > 0 || state.W > 0 || state.H > 0 ? 1 : 0);
       state.padLW = Math.max(0, cleanNum($("ct-pad-lw").value, 1));
       state.padH = Math.max(0, cleanNum($("ct-pad-h").value, 1));
       state.padKg = Math.max(0, cleanNum($("ct-pad-kg").value, 1));
@@ -916,24 +1024,67 @@
       state.scSingleName = $("ct-sc-single").checked;
       state.scWoodCrate = $("ct-sc-wood").checked;
       $("ct-sc-box").hidden = state.terminal !== "shenchang";
+      // If user manually edited governing single-piece dimensions away from multiRows, clear stale multiRows cache
+      if (state.multiRows.length > 1 && (state.L !== prevL || state.W !== prevW || state.H !== prevH || state.kg !== prevKg || state.pcs !== prevPcs)) {
+        state.multiRows = [];
+        state.multiNote = "";
+      }
     }
 
     function buildUrlHash() {
       var p = new URLSearchParams();
       if (state.measureMode !== "packed") p.set("mode", state.measureMode);
-      if (state.L > 0 && state.W > 0 && state.H > 0) {
-        p.set("rows", [state.L, state.W, state.H, state.kg > 0 ? state.kg : 0, state.pcs, 1].join("x"));
+      if (state.multiRows.length > 1) {
+        p.set("rows", state.multiRows.map(function (r) {
+          return [r.L, r.W, r.H, r.kg > 0 ? r.kg : 0, r.pcs >= 1 ? r.pcs : 1, 1].join("x");
+        }).join(";"));
+      } else if (state.L > 0 && state.W > 0 && state.H > 0) {
+        p.set("rows", [state.L, state.W, state.H, state.kg > 0 ? state.kg : 0, state.pcs >= 1 ? state.pcs : 1, 1].join("x"));
+      } else {
+        if (state.incomingLotGross > 0) p.set("lot_gross", String(state.incomingLotGross));
+        if (state.incomingLotCbm > 0) p.set("lot_cbm", String(state.incomingLotCbm));
+      }
+      if (state.measureMode === "bare") {
+        p.set("pad_lw", String(state.padLW));
+        p.set("pad_h", String(state.padH));
+        p.set("pad_kg", String(state.padKg));
       }
       if (state.measureMode === "bup") {
         p.set("uld", state.uldCode);
-        if (state.shoringKg > 0) p.set("shoring", String(state.shoringKg));
+        p.set("shoring", String(state.shoringKg));
       }
       if (!state.allowRotate) p.set("rot", "0");
       if (state.terminal !== "iccs_t1") p.set("term", state.terminal);
+      if (state.terminal === "shenchang" || !state.scAllOversize || !state.scSingleName || !state.scWoodCrate) {
+        p.set("sc_all", state.scAllOversize ? "1" : "0");
+        p.set("sc_single", state.scSingleName ? "1" : "0");
+        p.set("sc_wood", state.scWoodCrate ? "1" : "0");
+      }
       if (state.density !== "normal") p.set("den", state.density);
       if (state.openBox !== "allow") p.set("open", state.openBox);
       var qs = p.toString();
       return qs ? ("#" + qs) : "";
+    }
+
+    function buildMultiRowSummaryText(multi) {
+      if (!multi || multi.items.length <= 1) return "";
+      var parts = [];
+      if (multi.overCtItems.length > 0) {
+        var overStr = multi.overCtItems.map(function (it) {
+          return "第" + (it.index + 1) + "行(" + it.row.L + "×" + it.row.W + "×" + it.row.H + "cm" + (it.kg > 0 ? "/" + it.kg + "kg" : "") + "：" + it.ctFails.join("、") + ")";
+        }).join("；");
+        parts.push("共 " + multi.overCtItems.length + " 组规格超出大型 CT 上限：" + overStr);
+      }
+      if (multi.missingWeightItems.length > 0) {
+        var missStr = multi.missingWeightItems.map(function (it) {
+          return "第" + (it.index + 1) + "行(" + it.row.L + "×" + it.row.W + "×" + it.row.H + "cm)";
+        }).join("、");
+        parts.push("以下规格缺少单件毛重待补：" + missStr);
+      }
+      if (multi.isMixedNormalAndOversize) {
+        parts.push("检测到普通件与超限件混票（已自动取消深畅「整票全超限」勾选）");
+      }
+      return parts.join("；");
     }
 
     function applyInitialUrlParams() {
@@ -943,20 +1094,45 @@
       var sp = new URLSearchParams(rawSearch);
       var hp = new URLSearchParams(rawHash.indexOf("=") !== -1 ? rawHash : "");
 
-      function getParam(k) { return hp.get(k) || sp.get(k); }
+      function getParam(k) {
+        var v = hp.get(k);
+        return v !== null ? v : sp.get(k);
+      }
 
       var mode = getParam("mode");
       if (mode === "packed" || mode === "bare" || mode === "bup") state.measureMode = mode;
+      var padLwParam = getParam("pad_lw");
+      if (padLwParam !== null && padLwParam !== "") state.padLW = Math.max(0, cleanNum(padLwParam, 1));
+      var padHParam = getParam("pad_h");
+      if (padHParam !== null && padHParam !== "") state.padH = Math.max(0, cleanNum(padHParam, 1));
+      var padKgParam = getParam("pad_kg");
+      if (padKgParam !== null && padKgParam !== "") state.padKg = Math.max(0, cleanNum(padKgParam, 1));
+
       var uld = getParam("uld") || getParam("pal");
       if (uld && ICCS_SPECS.uldPresets[uld.toUpperCase()]) state.uldCode = uld.toUpperCase();
-      if (getParam("shoring")) state.shoringKg = Math.max(0, cleanNum(getParam("shoring"), 1));
+      var shoringParam = getParam("shoring");
+      if (shoringParam !== null && shoringParam !== "") state.shoringKg = Math.max(0, cleanNum(shoringParam, 1));
       if (getParam("rot") === "0") state.allowRotate = false;
+      else if (getParam("rot") === "1") state.allowRotate = true;
+
       var term = getParam("term");
       if (["iccs_t1", "iccs_t3", "shenchang", "tbd"].indexOf(term) !== -1) state.terminal = term;
+
+      var scAllParam = getParam("sc_all");
+      var scSingleParam = getParam("sc_single");
+      var scWoodParam = getParam("sc_wood");
+      if (scAllParam === "0" || scAllParam === "1") state.scAllOversize = scAllParam === "1";
+      if (scSingleParam === "0" || scSingleParam === "1") state.scSingleName = scSingleParam === "1";
+      if (scWoodParam === "0" || scWoodParam === "1") state.scWoodCrate = scWoodParam === "1";
+
       if (getParam("den") === "high_density") state.density = "high_density";
       if (getParam("open") === "forbid") state.openBox = "forbid";
 
       var lotGross = Number(getParam("lot_gross") || 0);
+      var lotCbm = Number(getParam("lot_cbm") || 0);
+      state.incomingLotGross = lotGross > 0 ? cleanNum(lotGross, 2) : 0;
+      state.incomingLotCbm = lotCbm > 0 ? cleanNum(lotCbm, 4) : 0;
+
       var rowsParam = getParam("rows");
       if (rowsParam) {
         var segs = rowsParam.split(";").map(function (s) { return s.trim(); }).filter(Boolean);
@@ -973,35 +1149,43 @@
           }
         });
         if (parsedRows.length > 0) {
-          var bestIdx = 0;
-          var bestScore = -1;
-          var hasNormal = false, hasOver = false;
-          var totalPcs = 0;
-          parsedRows.forEach(function (r, idx) {
-            totalPcs += r.pcs;
-            var minH = Math.min(r.L, r.W), maxH = Math.max(r.L, r.W);
-            if (minH > 153 || r.H > 180 || r.kg > 2500) hasOver = true;
-            else hasNormal = true;
-            var sc = (maxH / 317) + (minH / 244) + (r.H / 300) + ((r.kg || 0) / 6800);
-            if (sc > bestScore) { bestScore = sc; bestIdx = idx; }
-          });
-          var gov = parsedRows[bestIdx];
+          var multi = analyzeMultiRows(parsedRows, state.allowRotate);
+          var gov = multi.governing;
+          state.multiRows = parsedRows.length > 1 ? parsedRows : [];
           state.L = gov.L;
           state.W = gov.W;
           state.H = gov.H;
           state.kg = gov.kg > 0 ? gov.kg : (parsedRows.length === 1 && lotGross > 0 ? cleanNum(lotGross / gov.pcs, 1) : 0);
           state.pcs = gov.pcs;
-          if (hasNormal && hasOver) state.scAllOversize = false;
+          if (multi.isMixedNormalAndOversize && scAllParam === null) state.scAllOversize = false;
+          state.multiNote = buildMultiRowSummaryText(multi);
           if (parsedRows.length > 1) {
-            state.lotHint = "已从跨工具箱单带入 " + parsedRows.length + " 行（共 " + totalPcs + " 件），当前按最严苛单件规格 " + gov.L + "×" + gov.W + "×" + gov.H + " cm 审查过机包络" + (state.kg <= 0 && lotGross > 0 ? "（整票总毛重 " + lotGross + " kg，请补填该最大单件实重）" : "") + "。";
+            state.lotHint = "已带入 " + parsedRows.length + " 组箱规（共 " + multi.totalPcs + " 件），已锁定最严苛/超限单件第 " + (multi.governingIndex + 1) + " 行 " + gov.L + "×" + gov.W + "×" + gov.H + " cm" + (state.multiNote ? "｜" + state.multiNote : "") + (state.kg <= 0 && lotGross > 0 ? "（整票总毛重 " + lotGross + " kg，请补填单件实重）" : "") + "。";
+          } else if (parsedRows.length === 1 && gov.kg <= 0 && lotGross > 0 && gov.pcs > 1) {
+            state.lotHint = "已按同规 " + gov.pcs + " 件均分整票实重 " + lotGross + " kg → 估算单件 " + state.kg + " kg；若各件不等重请改填最重单件实重。";
           }
         }
       } else if (getParam("l") && getParam("w") && getParam("h")) {
+        state.multiRows = [];
+        state.multiNote = "";
         state.L = cleanNum(getParam("l"), 1);
         state.W = cleanNum(getParam("w"), 1);
         state.H = cleanNum(getParam("h"), 1);
-        if (getParam("kg")) state.kg = cleanNum(getParam("kg"), 1);
-        if (getParam("pcs")) state.pcs = Math.max(1, parseInt(getParam("pcs"), 10) || 1);
+        state.kg = getParam("kg") ? cleanNum(getParam("kg"), 1) : 0;
+        state.pcs = getParam("pcs") ? Math.max(1, parseInt(getParam("pcs"), 10) || 1) : 1;
+      } else if (lotGross > 0 || lotCbm > 0) {
+        // Cross-page jump from calculator without box dimensions: clear default example & pause verdict until user enters real piece dimensions
+        state.multiRows = [];
+        state.multiNote = "";
+        state.L = 0;
+        state.W = 0;
+        state.H = 0;
+        state.kg = 0;
+        state.pcs = 0;
+        var lotParts = [];
+        if (lotGross > 0) lotParts.push("整票总实重 " + state.incomingLotGross + " kg");
+        if (lotCbm > 0) lotParts.push("整票总体积 " + state.incomingLotCbm + " CBM");
+        state.lotHint = "已从运费计算器带入" + lotParts.join("、") + "（来源页未录入单箱箱规）。为防误判，系统已清空默认示例尺寸且不把整票总重当作单件重；请在下方补填单件实测长×宽×高、件数与单件毛重后再查看过机结论。";
       }
     }
 
@@ -1105,15 +1289,36 @@
       latestEval = res;
 
       var vCard = $("ct-verdict-card");
+      var copyClientBtn = $("ct-copy-client");
       if (!res.valid) {
         vCard.className = "ct-verdict-card is-warn";
-        $("ct-verdict-badge").textContent = "等待输入有效尺寸";
+        $("ct-verdict-badge").textContent = "等待补全单件尺寸";
         $("ct-verdict-title").textContent = res.message;
-        $("ct-verdict-detail").textContent = "在左侧填入单件长、宽、高与毛重（或点击上方典型场景预设），即刻输出过机结论。";
+        $("ct-verdict-detail").textContent = state.lotHint
+          ? "已保留上方带入的整票参考信息，未用默认示例替代；请补填单件实测长、宽、高与毛重后立即出结论。"
+          : "在左侧填入单件长、宽、高与毛重（或点击上方典型场景预设），即刻输出过机结论。";
         $("ct-eff-strip").textContent = "";
         renderTunnelSvg(null);
+        ["ct-clr-nx", "ct-clr-l", "ct-clr-w", "ct-clr-hkg"].forEach(function (id) {
+          var box = $(id);
+          if (box) box.className = "ct-clr-box";
+        });
+        $("ct-clr-nx-val").textContent = "待补尺寸";
+        $("ct-clr-l-val").textContent = "待补尺寸";
+        $("ct-clr-w-val").textContent = "待补尺寸";
+        $("ct-clr-hkg-val").textContent = "待补尺寸/毛重";
+        $("ct-warnings-list").hidden = true;
+        $("ct-warnings-list").innerHTML = "";
+        $("ct-belly-bonus").hidden = true;
+        $("ct-ac-tiers").innerHTML = '<div class="ct-callout is-info" style="grid-column:1/-1;"><strong>等待输入单件长×宽×高</strong><p>补全单件尺寸与毛重后，将自动对照 5 档客/货机舱门与集装板包络。</p></div>';
+        if (copyClientBtn) copyClientBtn.disabled = true;
+        $("ct-manual-copy-box").hidden = true;
         return;
       }
+
+      var needsWeightBeforeCopy = (res.verdict.code === "LARGE_CT_PENDING_WEIGHT" || (res.verdict.code === "NORMAL_XRAY_CHECK" && res.effective.weightMissing));
+      if (copyClientBtn) copyClientBtn.disabled = needsWeightBeforeCopy;
+      if (needsWeightBeforeCopy) $("ct-manual-copy-box").hidden = true;
 
       vCard.className = "ct-verdict-card is-" + res.verdict.tone;
       $("ct-verdict-badge").textContent = res.verdict.badge;
@@ -1150,14 +1355,22 @@
       $("ct-clr-hkg").className = "ct-clr-box " + (hKgOver ? "is-over" : (hKgOk ? "is-ok" : "is-edge"));
       $("ct-clr-hkg-val").textContent = "高 " + fmtDelta(cl.ctH, "cm") + " · 重 " + fmtDelta(cl.ctKg, "kg");
 
-      // Warnings list
+      // Warnings list (include multi-row aggregate findings if any)
+      var allWarnings = res.warnings.slice();
+      if (state.multiNote) {
+        allWarnings.unshift({
+          tone: state.multiNote.indexOf("超出大型 CT") !== -1 ? "danger" : "warn",
+          title: "多规格整票逐行汇总校验（共 " + state.multiRows.length + " 组箱规）",
+          text: state.multiNote
+        });
+      }
       var wWrap = $("ct-warnings-list");
-      if (res.warnings.length === 0) {
+      if (allWarnings.length === 0) {
         wWrap.hidden = true;
         wWrap.innerHTML = "";
       } else {
         wWrap.hidden = false;
-        wWrap.innerHTML = res.warnings.map(function (w) {
+        wWrap.innerHTML = allWarnings.map(function (w) {
           return '<div class="ct-callout is-' + esc(w.tone) + '"><strong>' + esc(w.title) + '</strong><p>' + esc(w.text) + '</p></div>';
         }).join("");
       }
@@ -1231,6 +1444,10 @@
         state.scSingleName = p.scSingleName !== false;
         state.scWoodCrate = p.scWoodCrate !== false;
         state.lotHint = "";
+        state.multiRows = [];
+        state.multiNote = "";
+        state.incomingLotGross = 0;
+        state.incomingLotCbm = 0;
         syncInputsFromState();
         renderAll();
       });
@@ -1285,19 +1502,39 @@
         msgEl.textContent = parsed.error;
         return;
       }
-      var g = parsed.governing;
+      var multi = analyzeMultiRows(parsed.rows, state.allowRotate);
+      var g = multi.governing;
       state.L = g.L;
       state.W = g.W;
       state.H = g.H;
-      if (g.kg > 0) state.kg = g.kg;
+      // 未识别到新重量时必须清空旧毛重，绝不沿用上一票或默认示例的 3200 kg
+      state.kg = g.kg > 0 ? g.kg : 0;
       state.pcs = g.pcs;
-      if (parsed.isMixedNormalAndOversize) state.scAllOversize = false;
-      state.lotHint = parsed.rows.length > 1
-        ? ("已解析 " + parsed.rows.length + " 行箱单，自动提取最严苛单件 " + g.L + "×" + g.W + "×" + g.H + " cm 进行过机审查" + (parsed.isMixedNormalAndOversize ? "（检测到大小件混票，已同步取消深畅「整票全超限」勾选）" : "") + "。")
-        : "";
+      state.incomingLotGross = 0;
+      state.incomingLotCbm = 0;
+      state.multiRows = parsed.rows.length > 1 ? parsed.rows : [];
+      state.multiNote = buildMultiRowSummaryText(multi);
+      if (multi.isMixedNormalAndOversize) state.scAllOversize = false;
+
+      var hintParts = [];
+      if (parsed.rows.length > 1) {
+        hintParts.push("已逐行校验 " + parsed.rows.length + " 组箱规（共 " + multi.totalPcs + " 件），主控单件锁定为第 " + (multi.governingIndex + 1) + " 行 " + g.L + "×" + g.W + "×" + g.H + " cm");
+        if (state.multiNote) hintParts.push(state.multiNote);
+      }
+      if (g.weightAssumedUniform && g.totalRawKg > 0) {
+        hintParts.push("按同规 " + g.pcs + " 件均分总重 " + g.totalRawKg + " kg → 估算单件 " + g.kg + " kg（假设各件等重；若不等重请改填最重单件实重）");
+      }
+      if (g.kg <= 0) {
+        hintParts.push("文本中未识别到有效重量，已清空旧毛重，请手动补填单件毛重后再定论");
+      }
+      if (parsed.unparsedLines && parsed.unparsedLines.length > 0) {
+        hintParts.push("另有 " + parsed.unparsedLines.length + " 行未识别出尺寸，请核对");
+      }
+      state.lotHint = hintParts.join("；");
+
       msgEl.hidden = false;
-      msgEl.className = "ct-parse-msg is-ok";
-      msgEl.textContent = "✓ 已填入：" + g.L + " × " + g.W + " × " + g.H + " cm" + (g.kg > 0 ? " / " + g.kg + " kg" : "（请补填毛重）");
+      msgEl.className = (g.kg > 0 && (!parsed.unparsedLines || !parsed.unparsedLines.length)) ? "ct-parse-msg is-ok" : "ct-parse-msg is-err";
+      msgEl.textContent = (g.kg > 0 ? "✓ 已填入：" : "⚠ 已填入尺寸（毛重待补）：") + g.L + " × " + g.W + " × " + g.H + " cm" + (g.pcs > 1 ? " × " + g.pcs + " 件" : "") + (g.kg > 0 ? " / 单件 " + g.kg + " kg" + (g.weightAssumedUniform ? "（总重均分估算）" : "") : " / 未识别重量（已清旧值）");
       syncInputsFromState();
       renderAll();
     });
