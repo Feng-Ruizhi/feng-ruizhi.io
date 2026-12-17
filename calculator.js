@@ -789,6 +789,23 @@
       }
       uldLink.href = `uld.html#${uldHash.toString()}`;
     }
+
+    const iccsCtLink = $('calc-to-iccs-ct');
+    if (iccsCtLink) {
+      const ctHash = new URLSearchParams();
+      if (valid.length === 1) {
+        const r = valid[0];
+        const perPieceKg = totalGross > 0 && r.pcs > 0 ? cleanNum(totalGross / r.pcs) : 0;
+        ctHash.set('rows', `${cleanNum(r.L)}x${cleanNum(r.W)}x${cleanNum(r.H)}x${perPieceKg}x${r.pcs}x1`);
+      } else if (valid.length > 1) {
+        ctHash.set('rows', valid.map(r => `${cleanNum(r.L)}x${cleanNum(r.W)}x${cleanNum(r.H)}x0x${r.pcs}x1`).join(';'));
+        if (totalGross > 0) ctHash.set('lot_gross', String(totalGross));
+      } else if (totalGross > 0) {
+        ctHash.set('lot_gross', String(totalGross));
+      }
+      const ctQs = ctHash.toString();
+      iccsCtLink.href = ctQs ? `szx-iccs-ct.html#${ctQs}` : 'szx-iccs-ct.html';
+    }
   }
 
   /* ===================== MAIN BUBBLE SHARING RENDERER ===================== */

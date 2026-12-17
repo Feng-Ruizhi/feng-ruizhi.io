@@ -15799,6 +15799,10 @@ function evaluateAndRenderWorkbench() {
   calcParams.set('dims', rows.map(r => `${cleanUldNum(r.L)}x${cleanUldNum(r.W)}x${cleanUldNum(r.H)}cm*${r.pcs}pcs`).join('; '));
   const calcHref = `calculator.html?${calcParams.toString()}`;
 
+  const iccsParams = new URLSearchParams();
+  iccsParams.set('rows', rows.map(r => `${cleanUldNum(r.L)}x${cleanUldNum(r.W)}x${cleanUldNum(r.H)}x${cleanUldNum(r.kg)}x${r.pcs}x${r.stackable === false ? 0 : 1}`).join(';'));
+  const iccsHref = `szx-iccs-ct.html#${iccsParams.toString()}`;
+
   document.getElementById('wbSummaryPanel').innerHTML = `
     <div style="font-size:14px;font-weight:800;margin-bottom:8px;">整票汇总与板位/垫木建议</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;margin-bottom:8px;">
@@ -15822,6 +15826,7 @@ function evaluateAndRenderWorkbench() {
     ${pivotAlertHtml}
     <div class="wb-cta-strip">
       <a class="btn" id="wbToRoutesLink" href="${routesHref}">${routeFilterLabel} →</a>
+      <a class="btn" id="wbToIccsCtLink" href="${iccsHref}">核 SZX ICCS 大型 CT →</a>
       <a class="btn btn-primary" id="wbToCalcLink" href="${calcHref}">带此尺寸重量测算分泡与靠级 →</a>
     </div>
   `;

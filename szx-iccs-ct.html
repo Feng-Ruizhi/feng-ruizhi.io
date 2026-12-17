@@ -1,0 +1,1218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>深圳机场（ICCS）大型 CT 安检机过机尺寸审查与超规选港自检台｜笔记｜冯瑞智</title>
+  <meta name="description" content="依据《民用航空安全检查规则》第 48、49 条与深圳机场国际货站（ICCS）公示规格（大型 CT 3.17×2.44×3.00m / 6.8t、常规 X 光机 1.53×1.80m / 2.5t），在线核查超规货物与 BUP 整板能否过机、双通道 1:1 截面余量、机型舱门匹配及起飞前一日 17:00 确认死线。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=20261216-3">
+  <link rel="canonical" href="https://fengruizhi.cc/szx-iccs-ct.html">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="深圳机场（ICCS）大型 CT 安检过机与超规选港自检台｜冯瑞智 · 深圳大运">
+  <meta property="og:description" content="一键审查大件货物与 PMC 预组板能否通过深圳国际货站大型 CT（3.17×2.44×3.00m / 6.8t），同步校验民航安检第 48/49 条红线、深畅货站边界、五档机型舱门与 D-1 17:00 确认死线。">
+  <meta property="og:image" content="https://fengruizhi.cc/og-cover.png">
+  <meta property="og:url" content="https://fengruizhi.cc/szx-iccs-ct.html">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "深圳机场（ICCS）大型 CT 安检过机与超规选港自检台",
+        "url": "https://fengruizhi.cc/szx-iccs-ct.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "zh-CN",
+        "description": "依据《民用航空安全检查规则》第 48/49 条与深圳机场国际货站（ICCS）公示规格打造的超规货物安检过机、预组板包络与交运死线核算工具。",
+        "author": { "@type": "Person", "name": "冯瑞智", "url": "https://fengruizhi.cc/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "深圳机场国际货站（ICCS）大型 CT 安检机与普通 X 光机的公示最大过机尺寸和限重是多少？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "据 ICCS 官网《设施设备》公示：大型 CT 安检机（1 台）尺寸规格为长 3.17 米 × 宽 2.44 米 × 高 3.00 米、限重 6.8 吨；常规大口 X 光安检机（10 台，通道口 1.60×1.90 米）能过机货物最大尺寸为宽 1.53 米 × 高 1.80 米、限重 2.5 吨。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "尺寸在大型 CT 范围内但射线穿不透或有图像疑点，能否直接改为静置 24 小时放行？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不能。依据《民用航空安全检查规则》（交通运输部令 2016 年第 76 号）第 48 条，已通过安检设备检查但有疑点、图像不清或与申报不符的航空货物，必须采取开箱包检查等措施排除疑点；无法排除疑点的须作退运处理。第 49 条至少 24 小时隔离停放+爆炸物探测仅适用于单体超大、超重等物理上无法通过安检设备检查的货物。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    .ct-shell {
+      max-width: 1180px;
+    }
+    .ct-breadcrumb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+    }
+    .ct-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 650;
+      color: var(--accent);
+    }
+    .ct-back-link:hover {
+      text-decoration: underline;
+    }
+    .ct-quick-jumps {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ct-jump-pill {
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .ct-jump-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--surface-tint);
+    }
+
+    .ct-head h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .ct-head p {
+      margin: 0 0 14px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Compact inline KPI strip */
+    .ct-kpi-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .ct-kpi-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .ct-kpi-pill strong {
+      font-weight: 750;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .ct-kpi-pill.is-warn-pill strong {
+      color: var(--status-warn);
+    }
+
+    /* Presets bar */
+    .ct-presets-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background-color: var(--surface);
+      margin-bottom: 16px;
+    }
+    .ct-presets-label {
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+    .ct-preset-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 560;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+    }
+    .ct-preset-chip:hover {
+      border-color: var(--accent);
+      background-color: var(--surface-tint);
+      color: var(--accent);
+    }
+
+    /* Main 2-column workbench */
+    .ct-workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.14fr);
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+    .ct-card {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .ct-card-title {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 750;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ct-card-title small {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Quick paste row */
+    .ct-paste-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+    .ct-paste-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .ct-paste-row input {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 7px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      background-color: var(--surface);
+      font-family: inherit;
+      font-size: 0.84rem;
+      color: var(--ink);
+    }
+    .ct-btn-sm {
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ct-btn-sm:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--surface-tint);
+    }
+    .ct-btn-sm.is-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .ct-btn-sm.is-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #FFFFFF;
+    }
+    .ct-parse-msg {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+    .ct-parse-msg.is-ok { color: var(--status-ok); }
+    .ct-parse-msg.is-err { color: var(--status-err); }
+    .ct-lot-banner {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background-color: var(--surface-tint);
+      border: 1px solid #BFDBFE;
+      font-size: 0.78rem;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    /* Segmented button groups */
+    .ct-field-block {
+      margin-bottom: 13px;
+    }
+    .ct-field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .ct-seg-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .ct-seg-row.is-two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ct-seg-btn {
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      line-height: 1.35;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+    }
+    .ct-seg-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--surface-tint);
+    }
+    .ct-seg-btn.is-active {
+      border-color: var(--accent);
+      background-color: var(--surface-tint);
+      color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .ct-sub-drawer {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background-color: var(--bg);
+      border: 1px dashed var(--line-strong);
+    }
+    .ct-mini-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .ct-mini-grid-2 {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 8px;
+    }
+
+    .ct-dims-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      align-items: end;
+      margin-bottom: 9px;
+    }
+    .ct-wt-pcs-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 9px;
+    }
+    .ct-input-cell label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 650;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .ct-input-cell input,
+    .ct-input-cell select,
+    .ct-select-full {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+    .ct-select-full,
+    .ct-input-cell select {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .ct-sc-checks {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 0.79rem;
+    }
+    .ct-sc-checks label {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+    .ct-sc-checks input {
+      margin-top: 2px;
+    }
+
+    .ct-etd-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .ct-etd-row input[type="datetime-local"] {
+      flex: 1 1 190px;
+      min-width: 0;
+      padding: 7px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+    }
+
+    /* Right column: Verdict card with vertically inset ::before stripe */
+    .ct-verdict-card {
+      position: relative;
+      padding: 15px 16px 15px 20px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+      margin-bottom: 14px;
+    }
+    .ct-verdict-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      bottom: 12px;
+      width: 4px;
+      border-radius: 0 3px 3px 0;
+      background-color: var(--accent);
+    }
+    .ct-verdict-card.is-ok {
+      background-color: var(--status-ok-bg);
+      border-color: #A7F3D0;
+    }
+    .ct-verdict-card.is-ok::before { background-color: var(--status-ok); }
+    .ct-verdict-card.is-info {
+      background-color: var(--surface-tint);
+      border-color: #93C5FD;
+    }
+    .ct-verdict-card.is-info::before { background-color: var(--accent); }
+    .ct-verdict-card.is-warn {
+      background-color: var(--status-warn-bg);
+      border-color: #FDBA74;
+    }
+    .ct-verdict-card.is-warn::before { background-color: #D97706; }
+    .ct-verdict-card.is-danger {
+      background-color: var(--status-err-bg);
+      border-color: #FCA5A5;
+    }
+    .ct-verdict-card.is-danger::before { background-color: var(--status-err); }
+
+    .ct-verdict-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 750;
+      background-color: #FFFFFF;
+      border: 1px solid rgba(15, 28, 46, 0.14);
+      margin-bottom: 6px;
+    }
+    .ct-verdict-card.is-ok .ct-verdict-badge { color: var(--status-ok); }
+    .ct-verdict-card.is-info .ct-verdict-badge { color: var(--accent); }
+    .ct-verdict-card.is-warn .ct-verdict-badge { color: var(--status-warn); }
+    .ct-verdict-card.is-danger .ct-verdict-badge { color: var(--status-err); }
+
+    .ct-verdict-title {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 750;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .ct-verdict-detail {
+      margin: 0;
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .ct-eff-strip {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(15, 28, 46, 0.16);
+      font-size: 0.77rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* SVG Stage & 4-Cell Clearance Strip */
+    .ct-stage-wrap {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background-color: #F8FAFD;
+      padding: 10px 10px 12px;
+      margin-bottom: 14px;
+    }
+    .ct-clearance-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .ct-clr-box {
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      font-size: 0.75rem;
+      line-height: 1.35;
+    }
+    .ct-clr-box span {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .ct-clr-box strong {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      color: var(--ink);
+    }
+    .ct-clr-box.is-ok { border-color: #A7F3D0; background-color: #F0FDF4; }
+    .ct-clr-box.is-ok strong { color: var(--status-ok); }
+    .ct-clr-box.is-edge { border-color: #FDBA74; background-color: #FFFBEB; }
+    .ct-clr-box.is-edge strong { color: var(--status-warn); }
+    .ct-clr-box.is-over { border-color: #FCA5A5; background-color: #FEF2F2; }
+    .ct-clr-box.is-over strong { color: var(--status-err); }
+
+    /* Callouts stack */
+    .ct-warnings-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .ct-callout {
+      position: relative;
+      padding: 10px 12px 10px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+      font-size: 0.81rem;
+      line-height: 1.5;
+    }
+    .ct-callout::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 4px;
+      border-radius: 0 3px 3px 0;
+      background-color: var(--accent);
+    }
+    .ct-callout.is-warn { background-color: #FFFBEB; border-color: #FCD34D; }
+    .ct-callout.is-warn::before { background-color: #D97706; }
+    .ct-callout.is-danger { background-color: #FEF2F2; border-color: #FCA5A5; }
+    .ct-callout.is-danger::before { background-color: var(--status-err); }
+    .ct-callout.is-info { background-color: var(--surface-tint); border-color: #BFDBFE; }
+    .ct-callout strong {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--ink);
+    }
+    .ct-callout p {
+      margin: 0;
+      color: var(--ink);
+    }
+
+    /* Deadline reverse box */
+    .ct-deadline-box {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background-color: var(--bg);
+    }
+    .ct-deadline-head {
+      font-size: 0.84rem;
+      font-weight: 750;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .ct-dl-placeholder {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .ct-dl-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .ct-dl-item {
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .ct-dl-item.is-accent { border-color: #93C5FD; background-color: var(--surface-tint); }
+    .ct-dl-item.is-ok { border-color: #A7F3D0; background-color: #F0FDF4; }
+    .ct-dl-item.is-warn { border-color: #FDBA74; background-color: #FFF7ED; }
+    .ct-dl-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .ct-dl-item strong {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.81rem;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+    .ct-dl-item small {
+      font-size: 0.73rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Full-width Aircraft Tiers & Action Bar */
+    .ct-full-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .ct-belly-bonus {
+      padding: 10px 14px;
+      border-radius: 9px;
+      background-color: #ECFDF5;
+      border: 1px solid #6EE7B7;
+      color: #065F46;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .ct-ac-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .ct-ac-card {
+      display: flex;
+      flex-direction: column;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+      transition: transform 140ms ease, border-color 140ms ease;
+    }
+    .ct-ac-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+    .ct-ac-card.is-ok { border-color: #A7F3D0; background-color: #F0FDF4; }
+    .ct-ac-card.is-edge { border-color: #FDBA74; background-color: #FFFBEB; }
+    .ct-ac-card.is-no { border-color: #FECACA; background-color: #FEF2F2; opacity: 0.92; }
+    .ct-ac-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .ct-ac-top strong {
+      font-size: 0.83rem;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .ct-ac-badge {
+      font-size: 0.71rem;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+    .ct-ac-ex {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      line-height: 1.35;
+    }
+    .ct-ac-lim {
+      font-size: 0.74rem;
+      font-weight: 650;
+      color: var(--ink);
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+    .ct-ac-note {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(15, 28, 46, 0.12);
+      font-size: 0.74rem;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .ct-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .ct-copy-group,
+    .ct-nav-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ct-manual-copy {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 9px;
+      border: 1px solid #FDBA74;
+      background-color: #FFF7ED;
+    }
+    .ct-manual-copy-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--status-warn);
+    }
+    .ct-manual-copy textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      font-family: inherit;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    /* Static Reference Tables */
+    .ct-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+    .ct-ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      line-height: 1.5;
+    }
+    .ct-ref-table th,
+    .ct-ref-table td {
+      padding: 10px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .ct-ref-table th {
+      background-color: var(--bg);
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .ct-ref-table tr:last-child td {
+      border-bottom: none;
+    }
+    .ct-disclaimer {
+      font-size: 0.79rem;
+      color: var(--muted);
+      line-height: 1.6;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+    }
+    .ct-disclaimer a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 1020px) {
+      .ct-ac-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 920px) {
+      .ct-workbench-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 720px) {
+      .ct-shell {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .ct-breadcrumb-row {
+        margin-bottom: 8px;
+      }
+      .ct-quick-jumps {
+        display: none;
+      }
+      .ct-card,
+      .ct-full-panel {
+        padding: 14px 15px;
+      }
+      .ct-head h1 {
+        font-size: 1.24rem;
+        margin-bottom: 4px;
+      }
+      .ct-head p {
+        font-size: 0.82rem;
+        margin-bottom: 10px;
+        line-height: 1.45;
+      }
+      .ct-kpi-strip {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+        margin-bottom: 10px;
+      }
+      .ct-kpi-pill {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+      .ct-presets-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 9px 12px;
+        margin-bottom: 12px;
+      }
+      .ct-presets-label,
+      .ct-preset-chip {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+      .ct-clearance-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .ct-dl-grid,
+      .ct-ac-grid {
+        grid-template-columns: 1fr;
+      }
+      .ct-seg-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .ct-seg-btn {
+        font-size: 0.74rem;
+        padding: 6px 5px;
+      }
+      .ct-seg-row.is-two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .ct-mini-grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .ct-mini-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">冯瑞智</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="notes.html" aria-current="page">笔记</a>
+        <a href="routes.html">航线库</a>
+        <a href="calculator.html">学习工具</a>
+        <a href="wechat.html">关于联系</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell ct-shell">
+    <div class="ct-breadcrumb-row">
+      <a class="ct-back-link" href="notes.html#note=2026-12-szx-iccs-ct-oversized-screening">← 阅读《ICCS 大型 CT 与选港边界》全文笔记</a>
+      <div class="ct-quick-jumps">
+        <a class="ct-jump-pill" href="uld.html">ULD 3D 舱门看板</a>
+        <a class="ct-jump-pill" href="calculator.html">分泡靠级计算器</a>
+        <a class="ct-jump-pill" href="routes.html#origin=SZX">SZX 全球航线库</a>
+      </div>
+    </div>
+
+    <div class="ct-head">
+      <h1>深圳 ICCS 大型 CT <span style="display:inline-block;">过机与超规选港自检台</span></h1>
+      <p>整合《民用航空安全检查规则》第 48 / 49 条、<code>ICCS</code> 公示包络及《国际货物交运协议》死线：一步预审地面能否过机、五档飞机舱门匹配与起飞前一日 <code>17:00</code> 二次确认节点。</p>
+    </div>
+
+    <div class="ct-kpi-strip" aria-label="深圳国际货站公示安检参数速览">
+      <span class="ct-kpi-pill">大型 CT（1台）<strong>3.17 × 2.44 × 3.00 m · ≤6.8 t</strong></span>
+      <span class="ct-kpi-pill">常规大口 X 光机（10台）<strong>宽 1.53 × 高 1.80 m · ≤2.5 t</strong></span>
+      <span class="ct-kpi-pill is-warn-pill">大件协议二次确认 <strong>起飞前一日 17:00 前</strong></span>
+      <span class="ct-kpi-pill">法定双轨 <strong>第48条排疑/退运 · 第49条≥24h隔离</strong></span>
+    </div>
+
+    <div class="ct-presets-bar" aria-label="典型实操场景一键代入">
+      <span class="ct-presets-label">实操案例代入：</span>
+      <button type="button" class="ct-preset-chip" data-ct-preset="std_pallet">常规托盘直过普通机</button>
+      <button type="button" class="ct-preset-chip" data-ct-preset="belly_bonus">✨ 低矮宽重·过CT上客机腹舱</button>
+      <button type="button" class="ct-preset-chip" data-ct-preset="semi_ct_t1">半导体机台·禁开箱</button>
+      <button type="button" class="ct-preset-chip" data-ct-preset="mold_art48">⚠️ 实心模具+禁开箱 (第48条)</button>
+      <button type="button" class="ct-preset-chip" data-ct-preset="pmc_bup_q7">PMC 整板 Q7 预组板 (5mm临界)</button>
+      <button type="button" class="ct-preset-chip" data-ct-preset="over_ct_49">4.2m 超长件 (24h隔离/HKG比选)</button>
+      <button type="button" class="ct-preset-chip" data-ct-preset="shenchang_trap">🛑 深畅货站混票超限拦截</button>
+    </div>
+
+    <section id="ct-workbench-root" class="ct-workbench-grid" aria-label="大件过机尺寸审查工作台">
+      <!-- Left Column: Inputs -->
+      <div class="ct-card">
+        <h2 class="ct-card-title">
+          <span>1. 货物尺寸与现场条件录入</span>
+          <small>输入即算 · 支持带参链接分享</small>
+        </h2>
+
+        <div class="ct-paste-box">
+          <div class="ct-paste-row">
+            <input id="ct-quick-paste" type="text" placeholder="如 245*185*215cm 3200kg" aria-label="快速粘贴箱单尺寸与重量">
+            <button id="ct-parse-btn" type="button" class="ct-btn-sm is-primary">识别填入</button>
+          </div>
+          <div id="ct-parse-msg" class="ct-parse-msg" hidden></div>
+          <div id="ct-lot-banner" class="ct-lot-banner" hidden></div>
+        </div>
+
+        <div class="ct-field-block">
+          <span class="ct-field-label">尺寸核算口径（防重复扣减/漏加底座）</span>
+          <div class="ct-seg-row" role="group" aria-label="尺寸口径切换">
+            <button type="button" class="ct-seg-btn is-active" data-mode="packed">已包装实测外廓</button>
+            <button type="button" class="ct-seg-btn" data-mode="bare">裸机 + 预估底座</button>
+            <button type="button" class="ct-seg-btn" data-mode="bup">整板 BUP 预组板</button>
+          </div>
+
+          <div id="ct-bare-box" class="ct-sub-drawer" hidden>
+            <div class="ct-mini-grid-3">
+              <div class="ct-input-cell">
+                <label for="ct-pad-lw">长宽外箱余量 (cm)</label>
+                <input id="ct-pad-lw" type="number" min="0" max="80" step="1" value="8">
+              </div>
+              <div class="ct-input-cell">
+                <label for="ct-pad-h">木托/垫木增高 (cm)</label>
+                <input id="ct-pad-h" type="number" min="0" max="60" step="1" value="12">
+              </div>
+              <div class="ct-input-cell">
+                <label for="ct-pad-kg">包装/垫木增重 (kg)</label>
+                <input id="ct-pad-kg" type="number" min="0" max="1000" step="5" value="60">
+              </div>
+            </div>
+          </div>
+
+          <div id="ct-bup-box" class="ct-sub-drawer" hidden>
+            <div class="ct-mini-grid-2">
+              <div class="ct-input-cell">
+                <label for="ct-uld-code">集装板型号（自动叠算板厚与皮重）</label>
+                <select id="ct-uld-code">
+                  <option value="PMC">PMC 96板 (317.5×243.8cm · 皮重~120kg)</option>
+                  <option value="PAG">PAG 88板 (317.5×223.5cm · 皮重~110kg)</option>
+                  <option value="PLA">PLA 半板 (317.5×153.4cm · 皮重~85kg)</option>
+                </select>
+              </div>
+              <div class="ct-input-cell">
+                <label for="ct-shoring-kg">分压枕木重 (kg)</label>
+                <input id="ct-shoring-kg" type="number" min="0" max="800" step="5" value="40">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ct-field-block">
+          <div class="ct-dims-grid">
+            <div class="ct-input-cell">
+              <label for="ct-L">单件长 L (cm)</label>
+              <input id="ct-L" type="number" min="1" max="2000" step="0.5" value="245">
+            </div>
+            <div class="ct-input-cell">
+              <label for="ct-W">单件宽 W (cm)</label>
+              <input id="ct-W" type="number" min="1" max="1000" step="0.5" value="185">
+            </div>
+            <div class="ct-input-cell">
+              <label id="ct-h-label" for="ct-H">外廓总高 H (cm)</label>
+              <input id="ct-H" type="number" min="1" max="600" step="0.5" value="215">
+            </div>
+          </div>
+          <div class="ct-wt-pcs-grid">
+            <div class="ct-input-cell">
+              <label id="ct-kg-label" for="ct-kg">单件含包装毛重 (kg)</label>
+              <input id="ct-kg" type="number" min="0" max="50000" step="1" value="3200">
+            </div>
+            <div class="ct-input-cell">
+              <label for="ct-pcs">同规件数</label>
+              <input id="ct-pcs" type="number" min="1" max="9999" step="1" value="1">
+            </div>
+          </div>
+        </div>
+
+        <div class="ct-field-block">
+          <span class="ct-field-label">水平进机摆放方向（高度 H 保持直立不倾倒）</span>
+          <div class="ct-seg-row is-two" role="group" aria-label="水平摆放方向">
+            <button type="button" class="ct-seg-btn is-active" data-rotate="1">水平可调头（取窄边入机）</button>
+            <button type="button" class="ct-seg-btn" data-rotate="0">固定宽边 W 正进</button>
+          </div>
+        </div>
+
+        <div class="ct-field-block">
+          <label class="ct-field-label" for="ct-terminal">深圳口岸拟交仓货站 / 库区</label>
+          <select id="ct-terminal" class="ct-select-full">
+            <option value="iccs_t1">ICCS 国际货站 · T1 交仓（历史样本：外航及部分中资货机）</option>
+            <option value="iccs_t3">ICCS 国际货站 · T3 交仓（历史样本：CZ / CA / TH / SC 等）</option>
+            <option value="shenchang">深畅国际货站（与 ICCS 物理隔离 · 不可跨站调拨大机）</option>
+            <option value="tbd">暂未确定当班交仓货站（先按 ICCS 参数试算）</option>
+          </select>
+
+          <div id="ct-sc-box" class="ct-sub-drawer" hidden>
+            <strong style="font-size:0.78rem;color:var(--status-warn);">深畅货站 24 小时静置三项硬条件核对（缺一不可）：</strong>
+            <div class="ct-sc-checks">
+              <label><input id="ct-sc-all" type="checkbox" checked> <span>① 整票主单下全部货物均为超大超重件（无常规小件混票）</span></label>
+              <label><input id="ct-sc-single" type="checkbox" checked> <span>② 单件货物为单一品名</span></label>
+              <label><input id="ct-sc-wood" type="checkbox" checked> <span>③ 外包装为木箱包装</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="ct-field-block">
+          <span class="ct-field-label">内部材质与射线穿透特征（关联第 48 条排疑）</span>
+          <div class="ct-seg-row is-two" role="group" aria-label="货物材质密度">
+            <button type="button" class="ct-seg-btn is-active" data-density="normal">常规机电 / 普通密度</button>
+            <button type="button" class="ct-seg-btn" data-density="high_density">实心厚金属 / 模具 / 屏蔽体</button>
+          </div>
+        </div>
+
+        <div class="ct-field-block">
+          <span class="ct-field-label">现场开箱排疑许可</span>
+          <div class="ct-seg-row is-two" role="group" aria-label="开箱限制">
+            <button type="button" class="ct-seg-btn is-active" data-openbox="allow">可派员配合开箱排疑</button>
+            <button type="button" class="ct-seg-btn" data-openbox="forbid">无尘真空 / 合同严禁开箱</button>
+          </div>
+        </div>
+
+        <div class="ct-field-block" style="margin-bottom:0;">
+          <label class="ct-field-label" for="ct-etd">选填计划起飞时间（自动倒推 D-1 17:00 二次确认死线）</label>
+          <div class="ct-etd-row">
+            <input id="ct-etd" type="datetime-local">
+            <button id="ct-fill-etd-btn" type="button" class="ct-btn-sm">代入次日 04:30 货机</button>
+            <button id="ct-clear-etd-btn" type="button" class="ct-btn-sm">清空</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Live Verdict + 1:1 Dual-View SVG + Warnings + Deadlines -->
+      <div class="ct-card">
+        <h2 class="ct-card-title">
+          <span>2. 地面安检过机结论与 1:1 包络比对</span>
+          <button id="ct-copy-link" type="button" class="ct-btn-sm">复制当前审查链接</button>
+        </h2>
+
+        <div id="ct-verdict-card" class="ct-verdict-card is-info" role="status" aria-live="polite">
+          <span id="ct-verdict-badge" class="ct-verdict-badge">超出普通机 · 落入大型 CT 公示包络</span>
+          <h3 id="ct-verdict-title" class="ct-verdict-title">正在核算货物过机包络…</h3>
+          <p id="ct-verdict-detail" class="ct-verdict-detail"></p>
+          <div id="ct-eff-strip" class="ct-eff-strip"></div>
+        </div>
+
+        <div class="ct-stage-wrap">
+          <svg id="ct-tunnel-svg" viewBox="0 0 620 256" style="width:100%;height:auto;display:block;" role="img" aria-label="常规X光机与大型CT通道1比1尺寸包络对比图"></svg>
+          <div class="ct-clearance-grid">
+            <div id="ct-clr-nx" class="ct-clr-box">
+              <span>普通 X 光机 (153×180cm)</span>
+              <strong id="ct-clr-nx-val">—</strong>
+            </div>
+            <div id="ct-clr-l" class="ct-clr-box">
+              <span>大型 CT 长度 (限 317cm)</span>
+              <strong id="ct-clr-l-val">—</strong>
+            </div>
+            <div id="ct-clr-w" class="ct-clr-box">
+              <span>大型 CT 宽度 (限 244cm)</span>
+              <strong id="ct-clr-w-val">—</strong>
+            </div>
+            <div id="ct-clr-hkg" class="ct-clr-box">
+              <span>大型 CT 高/重 (300cm/6.8t)</span>
+              <strong id="ct-clr-hkg-val">—</strong>
+            </div>
+          </div>
+        </div>
+
+        <div id="ct-warnings-list" class="ct-warnings-stack" hidden></div>
+
+        <div class="ct-deadline-box">
+          <div class="ct-deadline-head">⏱ ICCS 交运协议死线与 24h 隔离倒推对照（09:00–23:00 收货窗）</div>
+          <div id="ct-deadline-output"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Width Aircraft Co-Screening & Cross-Tool Handoff -->
+    <section class="ct-full-panel" aria-labelledby="ct-ac-heading">
+      <h2 id="ct-ac-heading" class="ct-card-title">
+        <span>3. 天地双关联动：五档航空器舱门初筛与跨工具一键带参</span>
+        <small>过得了地面安检机 ≠ 进得了所有货机舱门 · 点击任一机型卡可跳 ULD 3D 看板看 1:1 舱门模拟</small>
+      </h2>
+
+      <div id="ct-belly-bonus" class="ct-belly-bonus" hidden>
+        <strong>✨ 发现「低矮宽重件」选舱红利：</strong>当前货物因超宽（<code>&gt;153 cm</code>）或超重（<code>&gt;2.5 t</code>）无法进普通 X 光机，但总高处于宽体客机腹舱红线（<code>≤160 cm</code>）内且满足大型 CT 包络——若锁定由 <code>ICCS</code> 代理且获准调拨大型 CT 的宽体客班，有机会走 <strong><code>widebody belly</code> 下舱集装板</strong>，无需强制包全货机主舱！
+      </div>
+
+      <div id="ct-ac-tiers" class="ct-ac-grid"></div>
+
+      <div class="ct-actions-bar">
+        <div class="ct-copy-group">
+          <button id="ct-copy-client" type="button" class="ct-btn-sm is-primary">复制【发客户稳健评估话术】</button>
+          <button id="ct-copy-gha" type="button" class="ct-btn-sm">复制【问货站/航司双确认核实单】</button>
+        </div>
+        <div class="ct-nav-group">
+          <a id="ct-to-uld" class="ct-btn-sm" href="uld.html#wb=1">带尺寸去 ULD 看板核 15 机型舱门与垫木 →</a>
+          <a id="ct-to-routes-szx" class="ct-btn-sm" href="routes.html#origin=SZX">查 SZX 适配航司运力 →</a>
+          <a id="ct-to-routes-hkg" class="ct-btn-sm" href="routes.html#origin=HKG">比选 HKG 运力 →</a>
+          <a id="ct-to-calc" class="ct-btn-sm" href="calculator.html">测算分泡与靠级 →</a>
+        </div>
+      </div>
+
+      <div id="ct-manual-copy-box" class="ct-manual-copy" hidden>
+        <div class="ct-manual-copy-head">
+          <span id="ct-manual-copy-title">请按 ⌘C / Ctrl+C 复制下方内容：</span>
+          <button id="ct-manual-copy-close" type="button" class="ct-btn-sm">收起</button>
+        </div>
+        <textarea id="ct-manual-copy-ta" readonly></textarea>
+      </div>
+    </section>
+
+    <!-- Static SEO & Regulatory Reference Tables -->
+    <section class="ct-full-panel" aria-labelledby="ct-ref-heading">
+      <h2 id="ct-ref-heading" class="ct-card-title">
+        <span>4. 法规条款、货站参数与跨口岸选港核查基准表</span>
+        <small>严格区分公开已证实条款与需单票核认边界</small>
+      </h2>
+
+      <div class="ct-table-wrap">
+        <table class="ct-ref-table">
+          <thead>
+            <tr>
+              <th>核查维度</th>
+              <th>深圳国际货站（ICCS）现行公示口径</th>
+              <th>法定规则与一线防踩坑要点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>大型 CT 安检机（1 台）</strong></td>
+              <td>公示尺寸规格：<strong>长 <code>3.17 m</code> × 宽 <code>2.44 m</code> × 高 <code>3.00 m</code></strong>；限重 <strong><code>6.8 t</code></strong>（同方威视 <code>CTitan</code>，已获民航局使用许可）</td>
+              <td>标准 <code>PMC</code> 底板 <code>125 in = 3.175 m</code> 与公示 <code>3.17 m</code> 差 <code>5 mm</code>，严禁货物超板外探；<code>6.8 t</code> 为含集装板、网罩、垫木与外箱的过机总毛重。（厂商宣传册所载 <code>W2 4.73×2.44×1.62 m / 7.0 t</code> 不构成货站收运承诺。）</td>
+            </tr>
+            <tr>
+              <td><strong>常规 X 光安检机（10 台）</strong></td>
+              <td>物理通道口宽 <code>1.60 m</code> × 高 <code>1.90 m</code>；能过机货物最大尺寸：<strong>宽 <code>1.53 m</code> × 高 <code>1.80 m</code></strong>，限重 <strong><code>2.5 t</code></strong></td>
+              <td>仅代表 <code>ICCS</code> 常规散货/托盘通道上限，不构成其他机场或深畅货站的统一法定触发阈值。</td>
+            </tr>
+            <tr>
+              <td><strong>第 48 条 vs 第 49 条分界</strong></td>
+              <td>《民用航空安全检查规则》（交通运输部令 2016 年第 76 号）</td>
+              <td><strong>第 49 条（物理无法过机）</strong>：装机前<strong>隔离停放至少 <code>24 小时</code> + 爆炸物探测检查</strong>（<code>ICCS</code> 站内细则另含入库前开箱/认可检查）。<br><strong>第 48 条（已过机但图像不清/有疑点）</strong>：必须<strong>开箱包检查等排疑</strong>（代理须在场），<strong>无法排疑须作退运处理</strong>——隔离静置不能替代过机排疑。</td>
+            </tr>
+            <tr>
+              <td><strong>交运死线与二次确认</strong></td>
+              <td>出港交货窗 <code>09:00–23:00</code>；《国际货物交运协议（2025-03版）》第 6、7 项</td>
+              <td>已订舱普货须提前 <code>6 小时</code>（快件交快件监管中心、提前 <code>4 小时</code>）办妥货单交运；<strong>超大、超重或大宗货物须事先联系 <code>ICCS</code> 受理，并于航班起飞前一日 <code>17:00</code> 前再次确认</strong>（客服 <code>400-0520-109</code> / 业务 <code>0755-29982543</code>）。</td>
+            </tr>
+            <tr>
+              <td><strong>深畅货站与跨港（HKG / EHU）对比</strong></td>
+              <td>• <strong>深畅国际货站</strong>：与 <code>ICCS</code> 物理隔离，无法调拨过大机<br>• <strong>HKG 香港</strong>：无统一 <code>24h</code> 静置条款（<code>CAD RACSF</code> 框架）<br>• <strong>EHU 鄂州</strong>：空港综保区 <code>2026-12</code> 刚获批待封关</td>
+              <td>深畅走 <code>24h</code> 静置须同时满足<strong>「整票全超限 + 单件单品名 + 木箱包装」</strong>；<code>HKG</code> 不可拆解超规件虽可询 <code>CTO / RACSF</code> 走 <code>ETD</code> 等替代安检，但高密度/复杂货若无法有效排疑同样须<strong>拒运（reject）</strong>；<code>EHU</code> 综保区招标所列 1 套整板 CT 尚属在建工程线索。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="ct-disclaimer">
+      <strong>合规与免责声明：</strong>本自检台依据中国民航局 <a href="https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/MHGZ/201610/t20161028_40361.html" target="_blank" rel="noopener noreferrer">《民用航空安全检查规则》第 48、49 条</a>、深圳机场国际货站官网公示 <a href="https://www.iccs.com.cn/service/equipment/index.aspx" target="_blank" rel="noopener noreferrer">《设施设备》</a> / <a href="https://www.iccs.com.cn/service/safe/index.aspx" target="_blank" rel="noopener noreferrer">《安全管理》</a> / <a href="https://www.iccs.com.cn/upload/20250305/0939pp64bv.pdf" target="_blank" rel="noopener noreferrer">《国际货物交运协议（2025-03版）》</a> 及香港民航处 <a href="https://www.cad.gov.hk/english/pdf/Notice_to_RACSF_1-2023.pdf" target="_blank" rel="noopener noreferrer"><code>Notice to RACSF 1/2023</code></a> 整理，纯浏览器本地运算不上传任何货物信息。<strong>通过尺寸初筛不代表自动免拆、免开箱或当班必走；示意数字以航司确认为准</strong>，正式接单前请务必取得实际交仓货站与承运航司配载部门的双重确认。
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 冯瑞智 · 深圳大运国际航空货运 · 示意数字以航司确认为准</span>
+      <div class="footer-links">
+        <a href="index.html">返回首页</a>
+        <a href="notes.html">实务笔记</a>
+        <a href="routes.html">全球航线库</a>
+        <a href="calculator.html">分泡计算器</a>
+        <a href="uld.html">ULD 舱门看板</a>
+        <a href="winds.html">高空风场看板</a>
+        <a href="flight-check.html">航班动态核查</a>
+        <a href="battery-check.html">带电 PAX/CAO 自检</a>
+        <a href="awb.html">AWB 反查与词典</a>
+        <a href="airports.html">机场地面档案</a>
+        <a href="wechat.html">关于与联系</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="szx-iccs-ct.js?v=20261217-1" defer></script>
+  <script src="feedback-board.js?v=20261217-1" defer></script>
+</body>
+</html>
