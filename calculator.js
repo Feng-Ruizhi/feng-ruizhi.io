@@ -276,9 +276,9 @@
 
     const tripleCoreRe = /\d+(?:\.\d+)?\s*(?:毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m(?![a-zA-Z0-9³²]))?\s*[xX×*＊\/]\s*\d+(?:\.\d+)?\s*(?:毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m(?![a-zA-Z0-9³²]))?\s*[xX×*＊\/]\s*\d+(?:\.\d+)?/gi;
     const tripleRe = /(\d+(?:\.\d+)?)\s*(毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m(?![a-zA-Z0-9³²]))?\s*[xX×*＊\/]\s*(\d+(?:\.\d+)?)\s*(毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m(?![a-zA-Z0-9³²]))?\s*[xX×*＊\/]\s*(\d+(?:\.\d+)?)\s*(毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m(?![a-zA-Z0-9³²]))?(?:\s*[xX×*＊]\s*(\d+)(?![.\d]|\s*(?:毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m|kgs?|g|lbs?|tons?|t|cbm|公斤|千克|吨|磅|立方|方))\s*(?:ctns?|cartons?|pcs?|plts?|pallets?|pkgs?|boxes?|sets?|箱|件|托|板|卡板|包|捆)?|\s*(?:[\/／,，]|共|-|\s)\s*(\d+)\s*(?:ctns?|cartons?|pcs?|plts?|pallets?|pkgs?|boxes?|sets?|箱|件|托|板|卡板|包|捆))?/i;
-    const pcsTokenRe = /(\d+)\s*(?:ctns?|cartons?|pcs?|plts?|pallets?|pkgs?|boxes?|sets?|箱|件|托|板|卡板|包|捆)(?![a-zA-Z])/i;
+    const pcsTokenRe = /(\d+)\s*(?:ctns?|cartons?|pcs?|plts?|pallets?|pkgs?|boxes?|sets?|纸箱|木箱|铁箱|胶箱|塑料箱|木托|卡板|箱|件|托|板|包|捆)(?![a-zA-Z])/i;
     const wtVolCellRe = /^(?:单件重|单重|毛重|净重|总重|实重|体积|方数|weight|gw|nw|vol(?:ume)?)?\s*[:：=]?\s*\d+(?:\.\d+)?\s*(?:kgs?|g|lbs?|tons?|t|cbm|m3|m³|公斤|千克|吨|磅|立方米?|方)(?:\s*\/\s*(?:ctns?|pcs?|plts?|箱|件|托|板))?$/i;
-    const pcsCellRe = /^(\d+)\s*(?:ctns?|cartons?|pcs?|plts?|pallets?|pkgs?|boxes?|sets?|箱|件|托|板|卡板|包|捆)$/i;
+    const pcsCellRe = /^(\d+)\s*(?:ctns?|cartons?|pcs?|plts?|pallets?|pkgs?|boxes?|sets?|纸箱|木箱|铁箱|胶箱|塑料箱|木托|卡板|箱|件|托|板|包|捆)$/i;
     const dimCellRe = /^(\d+(?:\.\d+)?)\s*(毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m(?![a-zA-Z0-9³²]))?$/i;
 
     let seenFirstNonEmpty = false;
@@ -336,9 +336,17 @@
           pcs = nPcs;
         } else if (segLine.includes('\t')) {
           const tailTabs = stripped.slice(m.index + m[0].length).split(/\t+/).map(s => s.trim()).filter(Boolean);
-          const bareInt = tailTabs.find(c => /^\d+$/.test(c));
-          if (bareInt !== undefined) {
-            const nPcs = Math.round(Number(bareInt));
+          const bareNums = tailTabs.filter(c => /^\d+(?:\.\d+)?$/.test(c));
+          if (bareNums.length > 1) {
+            unparsed.push({ lineNo, raw: segLine, reason: '尺寸后存在多个未标明单位的数字，请加表头或注明件数单位（如 25件）与重量单位（如 kg）' });
+            return false;
+          }
+          if (bareNums.length === 1) {
+            if (bareNums[0].includes('.')) {
+              unparsed.push({ lineNo, raw: segLine, reason: `尺寸后「${bareNums[0]}」未标明单位且非整数件数，请补充单位（如 kg / 件）` });
+              return false;
+            }
+            const nPcs = Math.round(Number(bareNums[0]));
             if (nPcs <= 0) {
               unparsed.push({ lineNo, raw: segLine, reason: '件数为 0，请修正为大于 0 的整数件数' });
               return false;
@@ -348,7 +356,29 @@
             pcs = 1;
           }
         } else {
-          pcs = 1;
+          const tailStr = stripped.slice(m.index + m[0].length).trim();
+          const bareTailMatch = tailStr.match(/^(?:[\/／,，\-:：\s]|共)*(\d+(?:\.\d+)?)(?!\s*(?:毫米|厘米|公分|英寸|mm|cm|inches|inch|in|"|米|m(?![a-zA-Z0-9³²])|kgs?|g|lbs?|tons?|t|cbm|公斤|千克|吨|磅|立方|方))(?=$|[\s,，\/／\-;；()（）])/i);
+          if (bareTailMatch) {
+            const numToken = bareTailMatch[1];
+            const afterToken = tailStr.slice(bareTailMatch[0].length);
+            const extraBareNum = /(?:^|[\s,，\/／\-:：])\d+(?:\.\d+)?(?=$|[\s,，\/／\-;；()（）])/.test(afterToken);
+            if (extraBareNum) {
+              unparsed.push({ lineNo, raw: segLine, reason: '尺寸后存在多个未标明单位的数字，请注明件数单位（如 25件 / 25ctns）及重量单位（如 kg）' });
+              return false;
+            }
+            if (numToken.includes('.')) {
+              unparsed.push({ lineNo, raw: segLine, reason: `尺寸后「${numToken}」未标明单位且非整数件数，请补充单位（如 kg / 件）` });
+              return false;
+            }
+            const nPcs = Math.round(Number(numToken));
+            if (nPcs <= 0) {
+              unparsed.push({ lineNo, raw: segLine, reason: '件数为 0，请修正为大于 0 的整数件数' });
+              return false;
+            }
+            pcs = nPcs;
+          } else {
+            pcs = 1;
+          }
         }
       }
 
@@ -1407,15 +1437,60 @@
     readoutEl.innerHTML = `若与 <strong>1:${targetRho}</strong> 轻泡货合票对冲：最多可满额吃平 <strong>${lightCbm.toFixed(2)} CBM</strong>（实重 <strong>${fmt(lightGross)} kg</strong>）泡货 → 合票共 <strong>${fmt(mixGross)} kg / ${mixCbm.toFixed(2)} CBM</strong> 刚好踩准平泡线，物理抵消 <strong>${fmt(savedCw)} kg</strong> 泡重差（装板前须同步核查单板 <code>MGW</code> 与可叠放性）。`;
   }
 
-  function getOptionalCustomRatio() {
-    const raw = String($('custom-bubble-pct')?.value ?? '').trim();
-    if (raw === '') return null;
+  function getCustomRatioState() {
+    const inputEl = $('custom-bubble-pct');
+    const raw = String(inputEl?.value ?? '').trim();
+    if (raw === '') {
+      // Native number input can return empty value when user types non-numeric text (validity.badInput)
+      if (inputEl && inputEl.validity && inputEl.validity.badInput) {
+        return {
+          valid: false,
+          ratio: null,
+          raw: '',
+          error: '自定义收泡比例须填写 0～100 之间的数字（如 45 表示收泡 45%），已忽略无效输入（其余 8 档正常测算）。'
+        };
+      }
+      return { valid: true, ratio: null, raw: '', error: '' };
+    }
     const pct = Number(raw);
-    if (!Number.isFinite(pct) || pct < 0 || pct > 100) return null;
-    return pct / 100;
+    if (!Number.isFinite(pct) || pct < 0 || pct > 100) {
+      return {
+        valid: false,
+        ratio: null,
+        raw,
+        error: `自定义收泡比例需在 0%～100% 之间（如 45 表示收泡 45%），当前输入「${raw}%」超出范围，已忽略自定义档位（其余 8 档正常测算）。`
+      };
+    }
+    return { valid: true, ratio: pct / 100, raw, error: '' };
+  }
+
+  function syncCustomRatioValidation() {
+    const state = getCustomRatioState();
+    const inputEl = $('custom-bubble-pct');
+    const errEl = $('custom-bubble-error');
+    if (inputEl) {
+      inputEl.classList.toggle('is-invalid', !state.valid);
+      if (!state.valid) inputEl.setAttribute('aria-invalid', 'true');
+      else inputEl.removeAttribute('aria-invalid');
+    }
+    if (errEl) {
+      if (!state.valid) {
+        errEl.textContent = state.error;
+        errEl.hidden = false;
+      } else {
+        errEl.textContent = '';
+        errEl.hidden = true;
+      }
+    }
+    return state;
+  }
+
+  function getOptionalCustomRatio() {
+    return getCustomRatioState().ratio;
   }
 
   function tryLiveCalculate(showValidationError) {
+    const customState = syncCustomRatioValidation();
     const gStr = String($('gross').value || '').trim();
     const cStr = String($('cbm').value || '').trim();
     const rStr = String($('rate').value || '').trim();
@@ -1440,7 +1515,7 @@
       const parsed = parseInputs([gStr, cStr, rStr, aStr === '' ? '0' : aStr], {
         addonBasis: getSelectedAddonBasis(),
         volStandard: getSelectedVolStandard(),
-        customRatio: getOptionalCustomRatio()
+        customRatio: customState.ratio
       });
       renderCalculation(parsed);
     } catch (error) {
@@ -1479,6 +1554,15 @@
     const verdictEl = $('tier-verdict');
     const copyBtn = $('btn-tier-copy');
     if (!verdictEl) return;
+
+    const customState = syncCustomRatioValidation();
+    if (($('tier-cw-source')?.value || '') === 'custom_ratio' && !customState.valid) {
+      verdictEl.className = 'verdict-banner';
+      verdictEl.innerHTML = '<strong>自定义收泡比例超出范围（已暂停靠级测算）：</strong>上方「自定义收泡比例」须填写 <strong>0%～100%</strong> 之间的有效数值，请修正后再测算。';
+      if (copyBtn) copyBtn.disabled = true;
+      latestTierCopyText = '';
+      return;
+    }
 
     const cw = getEffectiveTierCw();
     const tierRates = {
@@ -1568,7 +1652,23 @@
 
     const gross = Number($('gross')?.value || 0);
     const cbm = Number($('cbm')?.value || 0);
-    const optCr = getOptionalCustomRatio();
+    const customState = syncCustomRatioValidation();
+    const optCr = customState.ratio;
+    if (!customState.valid && ($('ab-a-ratio')?.value === 'custom_ratio' || $('ab-b-ratio')?.value === 'custom_ratio')) {
+      cardA?.classList.remove('is-winner');
+      cardB?.classList.remove('is-winner');
+      $('ab-badge-a').textContent = '待修正';
+      $('ab-badge-b').textContent = '待修正';
+      $('ab-a-cw').textContent = '计费重：—';
+      $('ab-a-total').textContent = '总价：—';
+      $('ab-b-cw').textContent = '计费重：—';
+      $('ab-b-total').textContent = '总价：—';
+      verdictEl.className = 'verdict-banner';
+      verdictEl.innerHTML = '<strong>自定义收泡比例超出范围（已暂停比价）：</strong>上方「自定义收泡比例」须填写 <strong>0%～100%</strong> 之间的有效数值，请修正后再比价。';
+      if (copyBtn) copyBtn.disabled = true;
+      latestAbCopyText = '';
+      return;
+    }
     function resolveAbChannelRatio(selectId) {
       const sel = $(selectId);
       const rawVal = sel?.value || '1';
@@ -1724,6 +1824,7 @@
     ['gross', 'cbm', 'rate'].forEach(id => { $(id).value = ''; });
     $('addon').value = '0';
     if ($('custom-bubble-pct')) $('custom-bubble-pct').value = '';
+    syncCustomRatioValidation();
     const manualRadio = document.querySelector('input[name="preset"][value="custom"]');
     if (manualRadio) manualRadio.checked = true;
     clearPackingMemoryAndUrl();
@@ -1978,6 +2079,7 @@
     }
     if (customPctP && $('custom-bubble-pct') && Number.isFinite(Number(customPctP))) {
       $('custom-bubble-pct').value = customPctP;
+      syncCustomRatioValidation();
     }
     if (rowsP) {
       const parsedFromRows = [];

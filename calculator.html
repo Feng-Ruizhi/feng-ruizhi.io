@@ -277,6 +277,26 @@
       color: var(--ink);
       background-color: var(--surface);
     }
+    .custom-ratio-inline input.is-invalid {
+      border-color: #DC2626;
+      background-color: #FEF2F2;
+    }
+    .custom-ratio-inline input.is-invalid:focus {
+      outline: none;
+      border-color: #DC2626;
+      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.18);
+    }
+    .custom-ratio-error {
+      flex: 1 0 100%;
+      margin: 2px 0 0;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #FECACA;
+      background-color: #FEF2F2;
+      color: #B91C1C;
+      font-size: 0.8125rem;
+      line-height: 1.5;
+    }
     .row-copy-btn {
       padding: 4px 10px;
       border-radius: 6px;
@@ -828,9 +848,10 @@
             <span class="addon-basis-label">自定义收泡比例<span class="addon-basis-sub">（选填，主表已含收泡 20%～70% 及全泡共 8 档；谈妥特殊比例如收泡 45% / 65% 可直接填入）</span></span>
             <label class="custom-ratio-inline">
               <span>收泡</span>
-              <input id="custom-bubble-pct" type="number" min="0" max="100" step="any" placeholder="如 45 或 65">
+              <input id="custom-bubble-pct" type="number" min="0" max="100" step="any" placeholder="如 45 或 65" aria-describedby="custom-bubble-error">
               <span>%</span>
             </label>
+            <p id="custom-bubble-error" class="custom-ratio-error" role="alert" hidden></p>
           </div>
 
           <div class="form-actions">
@@ -1110,7 +1131,7 @@
     </div>
   </footer>
 
-  <script src="calculator.js?v=20261217-4" defer></script>
+  <script src="calculator.js?v=20261217-5" defer></script>
   <script src="feedback-board.js?v=20261217-1" defer></script>
 </body>
 </html>
