@@ -1805,7 +1805,17 @@
       const viaHint = (res.viaRefLegs && res.viaRefLegs.length && res.viaTargetCode)
         ? ('（下方已折叠 ' + res.viaRefLegs.length + ' 条途经 <code>' + esc(res.viaTargetCode) + '</code> 续飞其他终到港的经停参考航线）')
         : '';
-      tbody.innerHTML = '<tr><td colspan="7" class="empty-cell">当前条件下暂无终到该目的站的中国直飞或第五航权直达通道' + viaHint + '，请查看下方第六航权枢纽中转方案或调整筛选条件。</td></tr>';
+      const hasHubHits = res.hubGroups && res.hubGroups.length > 0;
+      const qTrim = (state.query || '').trim();
+      let emptyMsg;
+      if (hasHubHits) {
+        emptyMsg = '当前条件下暂无终到该目的站的中国直飞或第五航权直达通道' + viaHint + '，请查看下方第六航权枢纽中转方案（' + res.hubGroups.length + ' 组）或调整筛选条件。';
+      } else if (qTrim) {
+        emptyMsg = '未识别或暂无匹配「' + esc(qTrim) + '」的直飞与中转航线' + viaHint + '，请输入 IATA 三字码、城市名、O-D 或航司代码（如 FRA、PVG-ORD、LH、020）或放宽筛选条件。';
+      } else {
+        emptyMsg = '当前筛选条件下直飞与枢纽中转均暂无匹配航线' + viaHint + '，请放宽上方出港地、航司、机型或班期筛选。';
+      }
+      tbody.innerHTML = '<tr><td colspan="7" class="empty-cell">' + emptyMsg + '</td></tr>';
       $('#directMoreWrap').hidden = true;
       return;
     }
@@ -3729,6 +3739,15 @@
     return;
   }
 
+  let hasIncomingSearchIntent = false;
+  function hasHashSearchIntent() {
+    const raw = (window.location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return false;
+    const params = new URLSearchParams(raw);
+    return !!(params.get('q') || params.get('cargo') || params.get('origin') || params.get('carriers'));
+  }
+
+  hasIncomingSearchIntent = hasHashSearchIntent();
   applyInitialUrlHash();
   populateOriginDropdown();
   renderCarrierGallery();
@@ -3750,6 +3769,22 @@
       window.addEventListener('load', scrollToAnchor, { once: true });
       setTimeout(scrollToAnchor, 120);
     }
+  } else if (hasIncomingSearchIntent) {
+    // 从首页搜索框、速查标签或跨工具带参进入时，渲染后自动滚到直飞/中转结果区（扣掉吸顶导航高度）
+    const scrollToDirectResults = function () {
+      const target = document.getElementById('directHeading');
+      if (!target) return;
+      const card = target.closest('.table-card, section') || target;
+      const nav = document.querySelector('.site-header, header.top-bar, .site-nav');
+      const navH = nav ? Math.ceil(nav.getBoundingClientRect().height) : 76;
+      const top = Math.max(0, card.getBoundingClientRect().top + window.scrollY - navH - 16);
+      window.scrollTo({ top: top, behavior: 'auto' });
+    };
+    requestAnimationFrame(function () {
+      requestAnimationFrame(scrollToDirectResults);
+    });
+    window.addEventListener('load', scrollToDirectResults, { once: true });
+    setTimeout(scrollToDirectResults, 140);
   }
 
   window.addEventListener('hashchange', function () {

@@ -341,6 +341,12 @@ module.exports = async function handler(req, res) {
         req.socket.remoteAddress === '::ffff:127.0.0.1'));
 
   const origin = req.headers.origin || '';
+  const referer = req.headers.referer || '';
+  let refererOrigin = '';
+  if (referer) {
+    try { refererOrigin = new URL(referer).origin; } catch (_) {}
+  }
+
   if (origin) {
     if (origin === 'null' && isLocalLoopback) {
       res.setHeader('Access-Control-Allow-Origin', '*');
@@ -350,16 +356,25 @@ module.exports = async function handler(req, res) {
       res.setHeader('Access-Control-Allow-Origin', origin);
       res.setHeader('Vary', 'Origin');
     }
+  } else if (!isLocalLoopback) {
+    // 生产环境拒绝无 Origin 且无合法同源 Referer 的直接脚本调用，防恶意消耗额度
+    if (!refererOrigin || !ALLOWED_ORIGIN_RE.test(refererOrigin)) {
+      return res.status(403).json({ ok: false, error: '缺少合法页面来源，请通过本站航班核查页发起查询' });
+    }
   }
 
   if (req.method === 'OPTIONS') {
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-FRZ-Client');
     return res.status(204).end();
   }
 
   if (req.method !== 'POST') {
     return res.status(405).json({ ok: false, error: '仅支持 POST 请求' });
+  }
+
+  if (!isLocalLoopback && req.headers['x-frz-client'] !== 'flight-check-web') {
+    return res.status(403).json({ ok: false, error: '客户端标识校验未通过，请刷新航班核查页后重试' });
   }
 
   let body = req.body;

@@ -1242,7 +1242,37 @@
       white-space: nowrap;
     }
     .mobile-console-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-adv-drawer {
       display: none;
+    }
+    .btn-jump-results {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .btn-jump-results:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+    #directHeading,
+    #hubHeading {
+      scroll-margin-top: 96px;
     }
     .adv-filters-drawer {
       display: block;
@@ -1849,7 +1879,10 @@
         margin-top: 10px;
       }
       .btn-adv-drawer {
-        flex: 1 1 150px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 1 1 155px;
         min-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -2059,7 +2092,7 @@
     <section class="console-card" aria-label="多维航线检索控制台">
       <div class="search-row">
         <div class="search-box">
-          <input type="search" id="searchInput" placeholder="输入三字码 / 城市简称 / 航司或主单号 / O-D / 专线（例：法兰、LH、020、深圳-FRA、欧基港、美西）" autocomplete="off">
+          <input type="search" id="searchInput" placeholder="三字码 / 城市 / 航司 / O-D，如 深圳-FRA" autocomplete="off">
           <button type="button" class="clear-btn" id="btnClearSearch">清空</button>
         </div>
         <div class="origin-select-wrap">
@@ -2341,7 +2374,7 @@
 
   <script src="world-map-geo.js?v=20261216-4"></script>
   <script src="routes-data.js?v=20261217-1"></script>
-  <script src="routes-app.js?v=20261217-2"></script>
+  <script src="routes-app.js?v=20261217-3"></script>
   <script src="feedback-board.js?v=20261217-1" defer></script>
 </body>
 </html>

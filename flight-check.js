@@ -710,7 +710,10 @@
     try {
       var resp = await fetch(resolveApiEndpoint(), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'X-FRZ-Client': 'flight-check-web'
+        },
         body: JSON.stringify({
           flights: parsed.valid.map(function (t) { return t.fnum; }),
           date: dateVal,

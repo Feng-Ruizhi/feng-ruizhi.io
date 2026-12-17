@@ -135,7 +135,7 @@
 
   function getFilteredAirports() {
     var q = state.query.trim().toLowerCase();
-    return AIRPORTS.filter(function (a) {
+    var filtered = AIRPORTS.filter(function (a) {
       if (state.region && a.region !== state.region) return false;
       if (state.auditFilter && a.auditStatus !== state.auditFilter) return false;
       if (state.tagFilter && (!a.tags || a.tags.indexOf(state.tagFilter) === -1)) return false;
@@ -153,6 +153,22 @@
       ].join(' ').toLowerCase();
       return hay.indexOf(q) !== -1;
     });
+    if (q) {
+      function scoreAirport(a) {
+        var iata = (a.iata || '').toLowerCase();
+        var zh = (a.nameZh || '').toLowerCase();
+        var en = (a.nameEn || '').toLowerCase();
+        if (iata === q) return 0;
+        if (zh === q || en === q) return 1;
+        if (iata.indexOf(q) === 0 || zh.indexOf(q) === 0 || en.indexOf(q) === 0) return 2;
+        if (zh.indexOf(q) !== -1 || en.indexOf(q) !== -1) return 3;
+        return 4;
+      }
+      filtered.sort(function (a, b) {
+        return scoreAirport(a) - scoreAirport(b);
+      });
+    }
+    return filtered;
   }
 
   function renderDirectoryCards() {
