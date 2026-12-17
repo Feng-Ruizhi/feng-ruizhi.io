@@ -741,15 +741,27 @@
   function updateCalculator() {
     var cellWt = Number($("calc-cell-wt").value);
     var wtUnit = $("calc-wt-unit").value;
-    var cellsPerUnit = Number($("calc-cells-per-unit").value);
-    var unitsPerBox = Number($("calc-units-per-box").value);
-    var totalBoxes = Number($("calc-total-boxes").value);
+    var rawCells = String($("calc-cells-per-unit").value || "").trim();
+    var rawUnits = String($("calc-units-per-box").value || "").trim();
+    var rawBoxes = String($("calc-total-boxes").value || "").trim();
+    var cellsPerUnit = Number(rawCells);
+    var unitsPerBox = Number(rawUnits);
+    var totalBoxes = rawBoxes === "" ? NaN : Number(rawBoxes);
 
-    var valid = cellWt > 0 && cellsPerUnit > 0 && unitsPerBox > 0;
+    var cellsValid = rawCells !== "" && Number.isInteger(cellsPerUnit) && cellsPerUnit >= 1;
+    var unitsValid = rawUnits !== "" && Number.isInteger(unitsPerBox) && unitsPerBox >= 1;
+    var totalBoxesEmpty = rawBoxes === "";
+    var totalBoxesValid = !totalBoxesEmpty && Number.isInteger(totalBoxes) && totalBoxes >= 1;
+    var hasDiscreteDecimalErr =
+      (rawCells !== "" && (!Number.isInteger(cellsPerUnit) || cellsPerUnit < 1)) ||
+      (rawUnits !== "" && (!Number.isInteger(unitsPerBox) || unitsPerBox < 1)) ||
+      (!totalBoxesEmpty && (!Number.isInteger(totalBoxes) || totalBoxes < 1));
+
+    var valid = Number.isFinite(cellWt) && cellWt > 0 && cellsValid && unitsValid;
     var perCellKg = wtUnit === "g" ? cellWt / 1000 : cellWt;
     var perUnitKg = perCellKg * cellsPerUnit;
     var boxNetKg = perUnitKg * unitsPerBox;
-    var totalNetKg = totalBoxes > 0 ? boxNetKg * totalBoxes : NaN;
+    var totalNetKg = (valid && totalBoxesValid) ? boxNetKg * totalBoxes : NaN;
 
     $("out-box-net").textContent = valid ? (fmtNum(boxNetKg, 3) + " kg") : "—";
     $("out-total-net").textContent = (valid && Number.isFinite(totalNetKg)) ? (fmtNum(totalNetKg, 2) + " kg") : "—";
@@ -775,26 +787,29 @@
             : (maxIB > 0 ? (maxIB + " 盒（" + fmtNum(maxIB * perUnitKg, 2) + " kg）") : "单盒已超 " + ibLim + " kg")));
     $("out-max-cao").textContent = !valid ? "—" : (isExclude ? "不适用（需另行归类）" : (maxCao > 0 ? (maxCao + " 台/盒（" + fmtNum(maxCao * perUnitKg, 2) + " kg）") : "单台已超 35 kg"));
 
-    // Smart split box advice
+    // Smart split box advice & discrete integer validation notice
     var adviceEl = $("calc-split-advice");
-    if (!valid || isExclude) {
+    if (hasDiscreteDecimalErr) {
+      adviceEl.textContent = "输入提醒：每台含电池块数、每箱装机台数与总箱数均为离散数量，必须填写正整数（不可填 1.5 台或 2.5 箱等小数）；请修正后再核定重量与分档。";
+      adviceEl.hidden = false;
+    } else if (!valid || isExclude) {
       adviceEl.hidden = true;
     } else {
       var msgs = [];
       if ((state.pack === "with_eq" || state.pack === "in_eq") && boxNetKg > 5 && state.rating !== "large" && maxPax > 0) {
-        var totalUnits = totalBoxes > 0 ? unitsPerBox * totalBoxes : unitsPerBox;
+        var totalUnits = totalBoxesValid ? unitsPerBox * totalBoxes : unitsPerBox;
         var newBoxes = Math.ceil(totalUnits / maxPax);
         msgs.push(
           "拆箱降级建议：当前每箱电池净重 " + fmtNum(boxNetKg, 2) + " kg（超客机 5 kg 线）。若改为每箱最多装 " + maxPax + " 台（单箱电池净重 " + fmtNum(maxPax * perUnitKg, 2) + " kg ≤ 5 kg）" +
-          (totalBoxes > 0 ? "，整票由 " + totalBoxes + " 箱拆为 " + newBoxes + " 箱" : "") +
+          (totalBoxesValid ? "，整票由 " + totalBoxes + " 箱拆为 " + newBoxes + " 箱" : "") +
           "，即可从全货机 Section I 降回 Section II 走客机、免 DGD！"
         );
       } else if (state.pack === "alone" && ibLim !== null && boxNetKg > ibLim && boxNetKg <= 35 && state.rating !== "large" && maxIB > 0) {
-        var totalU2 = totalBoxes > 0 ? unitsPerBox * totalBoxes : unitsPerBox;
+        var totalU2 = totalBoxesValid ? unitsPerBox * totalBoxes : unitsPerBox;
         var newB2 = Math.ceil(totalU2 / maxIB);
         msgs.push(
           "省 UN 规格箱建议：当前单箱纯电池 " + fmtNum(boxNetKg, 2) + " kg，超 " + (state.chem === "li_metal" ? "PI968" : "PI965") + " IB 上限（" + ibLim + " kg）被迫用 UN 规格箱。若改为每箱最多 " + maxIB + " 盒（" + fmtNum(maxIB * perUnitKg, 2) + " kg）" +
-          (totalBoxes > 0 ? "，总箱数调整为 " + newB2 + " 箱" : "") +
+          (totalBoxesValid ? "，总箱数调整为 " + newB2 + " 箱" : "") +
           "，可走 Section IB 免 UN 危包箱。"
         );
       } else if (boxNetKg > 35 && maxCao > 0) {
@@ -817,7 +832,7 @@
         state.netKg = exactNetKg;
         $("manual-net-kg").value = String(exactNetKg);
       } else {
-        // 自动同步开启时，任一必填值缺失即清空旧净重并撤销旧结论，防止沿用上一票数据
+        // 自动同步开启时，任一必填值缺失或为小数即清空旧净重并撤销旧结论，防止沿用上一票数据
         state.netKg = NaN;
         $("manual-net-kg").value = "";
       }

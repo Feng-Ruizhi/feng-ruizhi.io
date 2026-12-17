@@ -530,17 +530,37 @@
   function parseOdQuery(rawQ) {
     const raw = String(rawQ || '').trim();
     if (!raw) return null;
+    function tryBuildOd(leftPart, rightPart) {
+      const leftRaw = String(leftPart || '').trim().toUpperCase().replace(/(?:国际机场|机场|空港)$/, '');
+      const rightRaw = String(rightPart || '').trim().toUpperCase().replace(/(?:国际机场|机场|空港)$/, '');
+      if (!leftRaw || !rightRaw) return null;
+      const orig = normalizeAirportToken(leftRaw);
+      const dest = normalizeAirportToken(rightRaw);
+      if (!orig || !dest) return null;
+      const origins = (state.includeMetro && CN_METRO_ORIGIN_EXPAND[leftRaw])
+        ? CN_METRO_ORIGIN_EXPAND[leftRaw].filter(function (c) { return !!DATA.airports[c]; })
+        : [orig];
+      return { origin: orig, origins: origins.length ? origins : [orig], dest: dest, leftToken: leftRaw };
+    }
+
     const m = raw.match(/^([^\s\-→/>—–]+)\s*(?:[-→/>—–]+|\s+到\s*|\s+至\s*|\s+)\s*([^\s\-→/>—–]+)$/);
-    if (!m) return null;
-    const leftRaw = m[1].trim().toUpperCase().replace(/(?:国际机场|机场|空港)$/, '');
-    const rightRaw = m[2].trim().toUpperCase().replace(/(?:国际机场|机场|空港)$/, '');
-    const orig = normalizeAirportToken(leftRaw);
-    const dest = normalizeAirportToken(rightRaw);
-    if (!orig || !dest) return null;
-    const origins = (state.includeMetro && CN_METRO_ORIGIN_EXPAND[leftRaw])
-      ? CN_METRO_ORIGIN_EXPAND[leftRaw].filter(function (c) { return !!DATA.airports[c]; })
-      : [orig];
-    return { origin: orig, origins: origins.length ? origins : [orig], dest: dest, leftToken: leftRaw };
+    if (m) {
+      const hit = tryBuildOd(m[1], m[2]);
+      if (hit) return hit;
+    }
+
+    // 兼容无空格中文起止连接词（如 "深圳到伦敦"、"SZX到LHR"、"上海至法兰克福"），仅在两侧都能解析为有效机场时生效
+    if (/^[^\s\-→/>—–]+$/.test(raw) && /[到至]/.test(raw)) {
+      const sepRe = /[到至]/g;
+      let sm;
+      while ((sm = sepRe.exec(raw)) !== null) {
+        const left = raw.slice(0, sm.index);
+        const right = raw.slice(sm.index + 1);
+        const hit = tryBuildOd(left, right);
+        if (hit) return hit;
+      }
+    }
+    return null;
   }
 
   // #28 当搜索框输入显式 O-D（如 PVG-LAX）或单口岸反查时，自动消解与已锁定出港口岸/货带下拉框的冲突

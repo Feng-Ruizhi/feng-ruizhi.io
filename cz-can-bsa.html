@@ -1586,10 +1586,13 @@ td.note-col { white-space: normal; min-width: 240px; max-width: 380px; color: va
     const actualKg = eqBaseKg * (fillPct / 100);
     const emptyRatio = Math.max(0, (eqBaseKg - actualKg) / (eqBaseKg || 1));
     let eqBill = 0, deadRatePct = 0;
+    const rawOverUnit = overRate + fuelAdj + feederAdd;
+    const effOverUnit = Math.max(0, rawOverUnit);
+    const overFloorHit = actualKg > eqBaseKg && (overRate <= 0 || rawOverUnit < 0);
 
     if (actualKg >= eqBaseKg) {
       const overKg = actualKg - eqBaseKg;
-      eqBill = eqBaseKg * netUnitPrice + overKg * (overRate + fuelAdj + feederAdd);
+      eqBill = eqBaseKg * netUnitPrice + overKg * effOverUnit;
     } else {
       deadRatePct = (emptyRatio <= 0.300001) ? 50 : 100;
       const deadFeePerKg = fixedPrice * (deadRatePct / 100);
@@ -1652,6 +1655,9 @@ td.note-col { white-space: normal; min-width: 240px; max-width: 380px; color: va
     }
     if (roundedUp) {
       msgs.push('加价取整：输入 +' + rawAdd.toFixed(2) + ' 不足 ' + r.step.toFixed(1) + ' 整数倍，已自动向上取整为 +' + effAdd.toFixed(2) + ' 元/kg。');
+    }
+    if (overFloorHit) {
+      msgs.push('超基重单价边界提醒：当前超基重发文价（' + overRate.toFixed(1) + ' 元/kg）叠加燃油调节（' + (fuelAdj >= 0 ? '+' : '') + fuelAdj.toFixed(1) + '）后原始值为 ' + rawOverUnit.toFixed(1) + ' 元/kg，系统已按 0 元/kg 封底防出现负运费，请核对当期南航超基重发文价与合同口径。');
     }
     if (!msgs.length) {
       alertEl.className = 'calc-alert badge-ok';

@@ -436,6 +436,70 @@
         return;
       }
 
+      // 1b. Header-mapped Excel Tab-delimited row with merged 尺寸 column (e.g. "尺寸\t毛重\t件数" -> "100*100*100\t80\t2")
+      if (headerSpec && headerSpec.dimsIdx !== -1 && line.includes('\t')) {
+        const cells = line.split('\t').map(c => c.trim());
+        const dimCell = cells[headerSpec.dimsIdx] || '';
+        const dm = stripWeightAndVolumeTokens(dimCell).match(tripleRe);
+        if (!dm) {
+          unparsed.push({ lineNo, raw: line, reason: '「尺寸」列未能识别有效长×宽×高，请核对格式' });
+          return;
+        }
+        const rawL = Number(dm[1]);
+        const rawW = Number(dm[3]);
+        const rawH = Number(dm[5]);
+        if (![rawL, rawW, rawH].every(n => Number.isFinite(n) && n > 0)) {
+          unparsed.push({ lineNo, raw: line, reason: '长宽高必须大于 0' });
+          return;
+        }
+        const explicitUnit = dm[6] || dm[4] || dm[2] || '';
+        const sharedScale = explicitUnit
+          ? unitTokenToCmScale(explicitUnit, rowDefaultScale)
+          : detectLineUnitScale(dimCell, rowDefaultScale);
+        const scL = dm[2] ? unitTokenToCmScale(dm[2], sharedScale) : sharedScale;
+        const scW = dm[4] ? unitTokenToCmScale(dm[4], sharedScale) : sharedScale;
+        const scH = dm[6] ? unitTokenToCmScale(dm[6], sharedScale) : sharedScale;
+
+        let pcsVal = null;
+        if (dm[7] !== undefined || dm[8] !== undefined) {
+          const inlinePcs = Math.round(Number(dm[7] !== undefined ? dm[7] : dm[8]));
+          if (inlinePcs <= 0) {
+            unparsed.push({ lineNo, raw: line, reason: '件数为 0，请修正为大于 0 的整数件数' });
+            return;
+          }
+          pcsVal = inlinePcs;
+        } else if (headerSpec.pcsIdx !== -1) {
+          const pcsCell = (cells[headerSpec.pcsIdx] || '').trim();
+          const pm = pcsCell.match(pcsCellRe) || pcsCell.match(/^(\d+)$/);
+          if (!pm) {
+            unparsed.push({ lineNo, raw: line, reason: '件数列未填写有效整数件数' });
+            return;
+          }
+          pcsVal = Math.round(Number(pm[1]));
+          if (pcsVal <= 0) {
+            unparsed.push({ lineNo, raw: line, reason: '件数为 0，请修正为大于 0 的整数件数' });
+            return;
+          }
+        } else {
+          unparsed.push({
+            lineNo,
+            raw: line,
+            reason: headerSpec.weightIdx !== -1
+              ? 'Excel 表头含「毛重/重量」列但缺少「件数」列，为防把毛重误当件数已拦截，请补「件数」列后重试'
+              : 'Excel 表头缺少「件数」列，请补充件数列或在尺寸列注明件数（如 100*100*100*2件）'
+          });
+          return;
+        }
+
+        parsedRows.push({
+          L: cleanNum(rawL * scL),
+          W: cleanNum(rawW * scW),
+          H: cleanNum(rawH * scH),
+          pcs: pcsVal
+        });
+        return;
+      }
+
       // 2. Check if a single line contains MULTIPLE L*W*H specs (e.g. "100*100*100cm*2件，100*100*100cm*3件")
       const strippedLine = stripWeightAndVolumeTokens(line);
       const allTriples = strippedLine.match(tripleCoreRe);
@@ -685,6 +749,11 @@
   function evaluateChannelPk(gross, cbm, volStandard, chA, chB, addonBasis) {
     if (!Number.isFinite(gross) || gross <= 0 || !Number.isFinite(cbm) || cbm <= 0) return null;
     if (!Number.isFinite(chA.rate) || chA.rate <= 0 || !Number.isFinite(chB.rate) || chB.rate <= 0) return null;
+    // Reject negative surcharges or fixed fees rather than silently clamping them to 0
+    if ((Number.isFinite(chA.addon) && chA.addon < 0) || (Number.isFinite(chA.flat) && chA.flat < 0) ||
+        (Number.isFinite(chB.addon) && chB.addon < 0) || (Number.isFinite(chB.flat) && chB.flat < 0)) {
+      return null;
+    }
     const std = normalizeVolStandard(volStandard);
     const basisKey = normalizeAddonBasis(addonBasis);
     const div = std === '6000' ? (1000 / 6) : 167;
@@ -881,11 +950,20 @@
   }
 
   /* ===================== PACKING LIST MULTI-ROW PANEL ===================== */
+  function isCompletePackRow(r) {
+    return !!(r && Number.isFinite(r.L) && r.L > 0 && Number.isFinite(r.W) && r.W > 0 && Number.isFinite(r.H) && r.H > 0 && Number.isInteger(r.pcs) && r.pcs >= 1);
+  }
+
   function getPackingStats() {
     let totalPcs = 0;
     let totalCbm = 0;
     const activeRows = (lastUnparsedLines.length > 0 && !unparsedConfirmed) ? [] : packRowsCm;
-    const valid = activeRows.filter(r => r.L > 0 && r.W > 0 && r.H > 0 && r.pcs > 0);
+    const incompleteRowNos = [];
+    activeRows.forEach((r, idx) => {
+      if (!isCompletePackRow(r)) incompleteRowNos.push(idx + 1);
+    });
+    const hasIncomplete = incompleteRowNos.length > 0;
+    const valid = hasIncomplete ? [] : activeRows.filter(isCompletePackRow);
     valid.forEach(r => {
       totalPcs += r.pcs;
       totalCbm += ((r.L * r.W * r.H) / 1e6) * r.pcs;
@@ -893,7 +971,7 @@
     const dimsStr = valid
       .map(r => `${cleanNum(r.L)}x${cleanNum(r.W)}x${cleanNum(r.H)}cm*${r.pcs}pcs`)
       .join('; ');
-    return { valid, totalPcs, totalCbm, dimsStr };
+    return { valid, totalPcs, totalCbm, dimsStr, hasIncomplete, incompleteRowNos };
   }
 
   function renderPackRows() {
@@ -912,15 +990,20 @@
         <input type="number" min="0" step="any" data-pfield="L" placeholder="长 (${unit})" value="${row.L ? cleanNum(row.L * factorFromCm) : ''}">
         <input type="number" min="0" step="any" data-pfield="W" placeholder="宽 (${unit})" value="${row.W ? cleanNum(row.W * factorFromCm) : ''}">
         <input type="number" min="0" step="any" data-pfield="H" placeholder="高 (${unit})" value="${row.H ? cleanNum(row.H * factorFromCm) : ''}">
-        <input type="number" min="1" step="1" data-pfield="pcs" placeholder="件数" value="${row.pcs || 1}">
+        <input type="number" min="1" step="1" data-pfield="pcs" placeholder="件数" value="${row.pcs > 0 ? row.pcs : ''}">
         <button type="button" class="mini-btn" data-pdel="${idx}">删除</button>
       `;
       div.querySelectorAll('input').forEach(inp => {
         inp.addEventListener('input', () => {
           const f = inp.dataset.pfield;
-          const v = Math.max(0, Number(inp.value) || 0);
-          if (f === 'pcs') packRowsCm[idx].pcs = Math.max(1, Math.round(v || 1));
-          else packRowsCm[idx][f] = cleanNum(v * toCm);
+          const rawStr = String(inp.value || '').trim();
+          if (f === 'pcs') {
+            const n = Number(rawStr);
+            packRowsCm[idx].pcs = (rawStr !== '' && Number.isInteger(n) && n >= 1) ? n : 0;
+          } else {
+            const n = Number(rawStr);
+            packRowsCm[idx][f] = (rawStr !== '' && Number.isFinite(n) && n > 0) ? cleanNum(n * toCm) : 0;
+          }
           syncPackingSummary(unparsedConfirmed);
         });
       });
@@ -935,7 +1018,7 @@
   }
 
   function syncPackingSummary(autoWriteCbm) {
-    const rawValid = packRowsCm.filter(r => r.L > 0 && r.W > 0 && r.H > 0 && r.pcs > 0);
+    const rawValid = packRowsCm.filter(isCompletePackRow);
     const rawTotalPcs = rawValid.reduce((s, r) => s + r.pcs, 0);
     const rawTotalCbm = rawValid.reduce((s, r) => s + ((r.L * r.W * r.H) / 1e6) * r.pcs, 0);
     const readout = $('pack-total-readout');
@@ -963,7 +1046,27 @@
       return;
     }
 
-    const { valid, totalPcs, totalCbm } = getPackingStats();
+    const { valid, totalPcs, totalCbm, hasIncomplete, incompleteRowNos } = getPackingStats();
+    if (hasIncomplete) {
+      const rowLabels = incompleteRowNos.map(n => `#${n}`).join('、');
+      if (readout) {
+        readout.textContent = `第 ${rowLabels} 行箱规未填完整（长/宽/高/正整数件数均须填写），已暂停汇总报价与跨页传参；请补全该行，或点击该行右侧「删除」移除整行。`;
+      }
+      if (pill) {
+        pill.textContent = `第 ${rowLabels} 行待补全 · 暂停报价`;
+      }
+      if (cbmFromPack) {
+        $('cbm').value = '';
+        cbmFromPack = false;
+      }
+      if (autoWriteCbm || currentResult) {
+        resetResults(`箱规明细第 ${rowLabels} 行未填完整，已暂停报价复制与跨页传参；请补全该行或删除整行。`, true);
+      } else {
+        updateCrossPageLinks();
+      }
+      return;
+    }
+
     if (!valid.length) {
       if (readout) readout.textContent = '尚未录入有效分箱尺寸（可在上方粘贴箱单或点击「+ 添加箱规行」）。';
       if (pill) pill.textContent = $('packing-panel')?.open ? '收起面板 ↑' : '点击展开 ↓';
@@ -996,9 +1099,16 @@
   function updateCrossPageLinks() {
     const grossVal = String($('gross')?.value || '').trim();
     const cbmVal = String($('cbm')?.value || '').trim();
-    const { valid } = getPackingStats();
+    const { valid, hasIncomplete } = getPackingStats();
     const totalGross = Number(grossVal) > 0 ? cleanNum(grossVal) : 0;
     const totalCbmNum = Number(cbmVal) > 0 ? cleanNum(cbmVal) : 0;
+
+    // 存在未填完整的半行箱规或未确认解析行时，重置跨页链接防传残缺箱单
+    if (hasIncomplete || (lastUnparsedLines.length > 0 && !unparsedConfirmed)) {
+      if ($('calc-to-uld')) $('calc-to-uld').href = 'uld.html#wb=1';
+      if ($('calc-to-iccs-ct')) $('calc-to-iccs-ct').href = 'szx-iccs-ct.html';
+      return;
+    }
 
     const uldLink = $('calc-to-uld');
     if (uldLink) {
@@ -1008,11 +1118,12 @@
         // Single spec row: exact per-piece weight if totalGross entered, else 0 (triggers ULD missing-weight prompt, never fake 500kg!)
         const r = valid[0];
         const perPieceKg = totalGross > 0 && r.pcs > 0 ? cleanNum(totalGross / r.pcs) : 0;
-        uldHash.set('rows', `${cleanNum(r.L)}x${cleanNum(r.W)}x${cleanNum(r.H)}x${perPieceKg}x${r.pcs}x1`);
+        const stBit = r.stackable === false ? 0 : 1;
+        uldHash.set('rows', `${cleanNum(r.L)}x${cleanNum(r.W)}x${cleanNum(r.H)}x${perPieceKg}x${r.pcs}x${stBit}`);
       } else if (valid.length > 1) {
         // Multi-row packing list without per-row weights: never average total gross across different sizes; pass 0 unit weight + lot_gross hint
         const rowsParam = valid
-          .map(r => `${cleanNum(r.L)}x${cleanNum(r.W)}x${cleanNum(r.H)}x0x${r.pcs}x1`)
+          .map(r => `${cleanNum(r.L)}x${cleanNum(r.W)}x${cleanNum(r.H)}x0x${r.pcs}x${r.stackable === false ? 0 : 1}`)
           .join(';');
         uldHash.set('rows', rowsParam);
         if (totalGross > 0) uldHash.set('lot_gross', String(totalGross));
@@ -1030,9 +1141,10 @@
       if (valid.length === 1) {
         const r = valid[0];
         const perPieceKg = totalGross > 0 && r.pcs > 0 ? cleanNum(totalGross / r.pcs) : 0;
-        ctHash.set('rows', `${cleanNum(r.L)}x${cleanNum(r.W)}x${cleanNum(r.H)}x${perPieceKg}x${r.pcs}x1`);
+        const stBit = r.stackable === false ? 0 : 1;
+        ctHash.set('rows', `${cleanNum(r.L)}x${cleanNum(r.W)}x${cleanNum(r.H)}x${perPieceKg}x${r.pcs}x${stBit}`);
       } else if (valid.length > 1) {
-        ctHash.set('rows', valid.map(r => `${cleanNum(r.L)}x${cleanNum(r.W)}x${cleanNum(r.H)}x0x${r.pcs}x1`).join(';'));
+        ctHash.set('rows', valid.map(r => `${cleanNum(r.L)}x${cleanNum(r.W)}x${cleanNum(r.H)}x0x${r.pcs}x${r.stackable === false ? 0 : 1}`).join(';'));
         if (totalGross > 0) ctHash.set('lot_gross', String(totalGross));
       } else if (totalGross > 0 || totalCbmNum > 0) {
         if (totalGross > 0) ctHash.set('lot_gross', String(totalGross));
@@ -1409,15 +1521,29 @@
       verdictEl.className = 'verdict-banner is-info';
       const missLbl = res.missingBracket ? res.missingBracket.label : '适用低档';
       const skipNote = res.hasSkippedLowerN ? '（注：已填 N (<45kg) 仅适用于 <45kg 散货，不跨空档套用）' : '';
-      const minTag = res.minTriggered ? `（触发最低收费 M = ${fmtMoney(res.minCharge)}）` : '';
+      const rawThreshProd = res.bestOption.billedCw * res.bestOption.rate;
+      const threshFormula = res.minTriggered
+        ? `${res.bestOption.billedCw} kg × ${fmt(res.bestOption.rate)}/kg = ${fmtMoney(rawThreshProd)}，低于最低收费 M → 实收 ${fmtMoney(res.bestOption.cost)}`
+        : `${res.bestOption.billedCw} kg × ${fmt(res.bestOption.rate)}/kg = ${fmtMoney(res.bestOption.cost)}`;
       const otherThresholds = res.higherCandidates.length > 1
-        ? `；其余已填高档门槛候选：${res.higherCandidates.filter(c => c.tier.key !== res.bestOption.tier.key).map(c => `${c.tier.label} 门槛 ${c.billedCw} kg × ${fmt(c.rate)} = ${fmtMoney(c.cost)}`).join('、')}`
+        ? `；其余已填高档门槛候选：${res.higherCandidates.filter(c => c.tier.key !== res.bestOption.tier.key).map(c => {
+            const p = c.billedCw * c.rate;
+            return c.minTriggered
+              ? `${c.tier.label} 门槛 ${c.billedCw} kg × ${fmt(c.rate)} = ${fmtMoney(p)}（取最低收费 ${fmtMoney(c.cost)}）`
+              : `${c.tier.label} 门槛 ${c.billedCw} kg × ${fmt(c.rate)} = ${fmtMoney(c.cost)}`;
+          }).join('、')}`
         : '';
-      verdictEl.innerHTML = `<strong>未填本档 ${missLbl} 单价，仅展示按已填高档门槛起算方案：</strong>当前计费重 <strong>${fmt(res.inputCw)} kg</strong> 所属 <strong>${missLbl}</strong> 单价未填${skipNote}，不得直接用 ${res.bestOption.tier.label} 单价乘 ${fmt(res.inputCw)} kg；按已填更高档门槛计收最优为 <strong>${res.bestOption.tier.label}（${res.bestOption.billedCw} kg × ${fmt(res.bestOption.rate)}/kg = ${fmtMoney(res.bestOption.cost)}）</strong>${minTag}${otherThresholds}。请补填上方 <strong>${missLbl}</strong> 单价后再对比本档实算。`;
-      latestTierCopyText = `【阶梯运价靠级测算】当前计费重 ${fmt(res.inputCw)} kg（未填本档 ${missLbl} 单价），按已填高档 ${res.bestOption.tier.label} 门槛（${res.bestOption.billedCw} kg × ${fmt(res.bestOption.rate)}/kg）起算，主运费 ${fmtMoney(res.bestOption.cost)}${minTag}。`;
+      verdictEl.innerHTML = `<strong>未填本档 ${missLbl} 单价，仅展示按已填高档门槛起算方案：</strong>当前计费重 <strong>${fmt(res.inputCw)} kg</strong> 所属 <strong>${missLbl}</strong> 单价未填${skipNote}，不得直接用 ${res.bestOption.tier.label} 单价乘 ${fmt(res.inputCw)} kg；按已填更高档门槛计收最优为 <strong>${res.bestOption.tier.label}（${threshFormula}）</strong>${otherThresholds}。请补填上方 <strong>${missLbl}</strong> 单价后再对比本档实算。`;
+      latestTierCopyText = `【阶梯运价靠级测算】当前计费重 ${fmt(res.inputCw)} kg（未填本档 ${missLbl} 单价），按已填高档 ${res.bestOption.tier.label} 门槛（${threshFormula}）起算。`;
     } else {
       verdictEl.className = 'verdict-banner is-info';
-      const minTag = res.minTriggered ? `（触发最低收费 M = ${fmtMoney(res.minCharge)}）` : '';
+      const rawNaturalProd = res.inputCw * res.naturalTier.rate;
+      const naturalExprHtml = res.minTriggered
+        ? `当前计费重 <strong>${fmt(res.inputCw)} kg</strong> × ${fmt(res.naturalTier.rate)}/kg = ${fmtMoney(rawNaturalProd)}，低于最低收费 M → <strong>实收 ${fmtMoney(res.naturalCost)}</strong>`
+        : `当前计费重 <strong>${fmt(res.inputCw)} kg</strong> × ${fmt(res.naturalTier.rate)}/kg = <strong>${fmtMoney(res.naturalCost)}</strong>`;
+      const naturalExprPlain = res.minTriggered
+        ? `原价 ${fmt(res.inputCw)} kg × ${fmt(res.naturalTier.rate)}/kg = ${fmtMoney(rawNaturalProd)}，触发最低收费 M 实收 ${fmtMoney(res.naturalCost)}`
+        : `${fmt(res.inputCw)} kg × ${fmt(res.naturalTier.rate)}/kg = ${fmtMoney(res.naturalCost)}`;
       let nextHint = '（已处最高填报重量档）';
       if (res.nextCandidate) {
         if (res.minTriggered && res.nextCandidate.minConstrained) {
@@ -1426,8 +1552,8 @@
           nextHint = `；下一档 ${res.nextCandidate.tier.label}（${fmt(res.nextCandidate.rate)}/kg）靠级临界点为 <strong>${fmt(res.nextCandidate.breakPointKg)} kg</strong>（还差 ${fmt(Math.max(0, res.nextCandidate.breakPointKg - res.inputCw))} kg 触发靠级，硬靠需 ${fmtMoney(res.nextCandidate.cost)} 不划算）`;
         }
       }
-      verdictEl.innerHTML = `<strong>按本档 ${res.naturalTier.label} 实算最优：</strong>当前计费重 <strong>${fmt(res.inputCw)} kg</strong> × ${fmt(res.naturalTier.rate)}/kg = <strong>${fmtMoney(res.naturalCost)}</strong>${minTag}${nextHint}。`;
-      latestTierCopyText = `【阶梯运价靠级测算】当前计费重 ${fmt(res.inputCw)} kg，按本档 ${res.naturalTier.label}（${fmt(res.naturalTier.rate)}/kg）实算最优，主运费 ${fmtMoney(res.naturalCost)}${res.nextCandidate ? `（下一档 ${res.nextCandidate.tier.label} 靠级临界点为 ${fmt(res.nextCandidate.breakPointKg)} kg）` : ''}。`;
+      verdictEl.innerHTML = `<strong>按本档 ${res.naturalTier.label} 实算最优：</strong>${naturalExprHtml}${nextHint}。`;
+      latestTierCopyText = `【阶梯运价靠级测算】当前计费重 ${fmt(res.inputCw)} kg，按本档 ${res.naturalTier.label} 实算最优（${naturalExprPlain}）${res.nextCandidate ? `；下一档 ${res.nextCandidate.tier.label} 靠级临界点为 ${fmt(res.nextCandidate.breakPointKg)} kg` : ''}。`;
     }
     if (copyBtn) copyBtn.disabled = false;
   }
@@ -1479,6 +1605,39 @@
     const curAddonLbl = ADDON_BASIS_LABELS[curAddonBasis] || '按 100% 体积重';
     if ($('ab-a-addon-lbl')) $('ab-a-addon-lbl').textContent = `附加单价 (/kg, ${curAddonLbl})`;
     if ($('ab-b-addon-lbl')) $('ab-b-addon-lbl').textContent = `附加单价 (/kg, ${curAddonLbl})`;
+
+    const rawAbFields = [
+      { id: 'ab-a-rate', label: '方案 A 空运单价', allowZero: false },
+      { id: 'ab-a-addon', label: '方案 A 附加单价', allowZero: true },
+      { id: 'ab-a-flat', label: '方案 A 单票杂费', allowZero: true },
+      { id: 'ab-b-rate', label: '方案 B 空运单价', allowZero: false },
+      { id: 'ab-b-addon', label: '方案 B 附加单价', allowZero: true },
+      { id: 'ab-b-flat', label: '方案 B 单票杂费', allowZero: true }
+    ];
+    const invalidAbField = rawAbFields.find(f => {
+      const el = $(f.id);
+      if (!el) return false;
+      const s = String(el.value || '').trim();
+      if (s === '') return false;
+      const n = Number(s);
+      if (!Number.isFinite(n)) return true;
+      return f.allowZero ? n < 0 : n <= 0;
+    });
+    if (invalidAbField) {
+      cardA?.classList.remove('is-winner');
+      cardB?.classList.remove('is-winner');
+      $('ab-badge-a').textContent = '待修正';
+      $('ab-badge-b').textContent = '待修正';
+      $('ab-a-cw').textContent = '计费重：—';
+      $('ab-a-total').textContent = '总价：—';
+      $('ab-b-cw').textContent = '计费重：—';
+      $('ab-b-total').textContent = '总价：—';
+      verdictEl.className = 'verdict-banner';
+      verdictEl.innerHTML = `<strong>输入费用无效（已暂停比价）：</strong>「${invalidAbField.label}」不可为负数${invalidAbField.allowZero ? '' : '或 0'}，请修正为有效数值后再比价（如需折让请直接折算至单价或单列说明）。`;
+      if (copyBtn) copyBtn.disabled = true;
+      latestAbCopyText = '';
+      return;
+    }
 
     const pk = evaluateChannelPk(gross, cbm, getSelectedVolStandard(), chA, chB, curAddonBasis);
     if (!pk) {
@@ -1600,8 +1759,21 @@
   });
   $('btn-apply-heavy-mix')?.addEventListener('click', () => {
     if (!latestHeavyMixCandidate) return;
-    $('gross').value = String(latestHeavyMixCandidate.mixGross);
-    $('cbm').value = String(latestHeavyMixCandidate.mixCbm);
+    const mixGross = latestHeavyMixCandidate.mixGross;
+    const mixCbm = latestHeavyMixCandidate.mixCbm;
+    // 模拟合票新增的轻泡货暂无单箱尺寸：必须清离原单箱箱规，避免跨页到 ULD/ICCS 时把合票总重压在原重货箱上、体积丢失！
+    packRowsCm = [];
+    lastUnparsedLines = [];
+    unparsedConfirmed = true;
+    cbmFromPack = false;
+    if ($('pack-paste-input')) $('pack-paste-input').value = '';
+    hidePackParseAlert();
+    renderPackRows();
+    if ($('pack-total-readout')) {
+      $('pack-total-readout').textContent = `已切入重泡合票模拟（总重 ${mixGross} kg / 总体积 ${mixCbm} CBM）：因模拟拼入的轻泡货暂无单箱尺寸，已清空原单箱箱规，防止跨页把合票总重误压在原箱上。`;
+    }
+    $('gross').value = String(mixGross);
+    $('cbm').value = String(mixCbm);
     const manualRadio = document.querySelector('input[name="preset"][value="custom"]');
     if (manualRadio) manualRadio.checked = true;
     tryLiveCalculate(true);
@@ -1784,6 +1956,7 @@
     const stdP = (params.get('std') || '').trim();
     const customPctP = (params.get('custom_pct') || '').trim();
     const dimsP = (params.get('dims') || '').trim();
+    const rowsP = (params.get('rows') || '').trim();
     const mixRhoP = (params.get('mix_rho') || '').trim();
 
     if (presetP && Object.prototype.hasOwnProperty.call(presets, presetP)) {
@@ -1806,7 +1979,32 @@
     if (customPctP && $('custom-bubble-pct') && Number.isFinite(Number(customPctP))) {
       $('custom-bubble-pct').value = customPctP;
     }
-    if (dimsP) {
+    if (rowsP) {
+      const parsedFromRows = [];
+      rowsP.split(';').forEach(seg => {
+        const toks = seg.trim().split(/[*xX×,]/);
+        if (toks.length >= 3) {
+          const L = cleanNum(toks[0]);
+          const W = cleanNum(toks[1]);
+          const H = cleanNum(toks[2]);
+          const pcs = toks.length >= 5 ? Math.max(1, Math.round(Number(toks[4]) || 1)) : 1;
+          const stackable = toks.length >= 6 ? Number(toks[5]) !== 0 : true;
+          if (L > 0 && W > 0 && H > 0) {
+            parsedFromRows.push({ L, W, H, pcs, stackable });
+          }
+        }
+      });
+      if (parsedFromRows.length) {
+        packRowsCm = parsedFromRows;
+        if ($('pack-paste-input')) {
+          $('pack-paste-input').value = dimsP
+            ? dimsP.replace(/;\s*/g, '\n')
+            : parsedFromRows.map(r => `${r.L}x${r.W}x${r.H}cm*${r.pcs}pcs`).join('\n');
+        }
+        renderPackRows();
+        syncPackingSummary(!cbmP);
+      }
+    } else if (dimsP) {
       const rows = parsePackingListText(dimsP, 'cm');
       if (rows.length) {
         packRowsCm = rows;

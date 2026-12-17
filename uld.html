@@ -15318,6 +15318,7 @@ function estimateRequiredUldPositions(rows, ac) {
 
   const netBoardL = Math.max(60, lim.boardL - 12);
   let rawBoards = 0;
+  let needsSpecialHeavy = false;
 
   rows.forEach(it => {
     const pcs = Math.max(1, it.pcs || 1);
@@ -15326,6 +15327,14 @@ function estimateRequiredUldPositions(rows, ac) {
     const H = Math.max(1, it.H || 1);
     const kg = Math.max(0, it.kg || 0);
     const isStackable = it.stackable !== false;
+
+    // Single piece exceeds single-pallet MGW net capacity -> requires married/multi-pallet engineering span, never 1 ordinary board!
+    if (kg > lim.netCapKg) {
+      needsSpecialHeavy = true;
+      const minBoardsPerPiece = Math.max(2, Math.ceil(kg / lim.netCapKg));
+      rawBoards += pcs * minBoardsPerPiece;
+      return;
+    }
 
     if (pL > netBoardL) {
       // Oversize length spans 2 longitudinal pallet positions (married/overhang pallet)
@@ -15349,7 +15358,7 @@ function estimateRequiredUldPositions(rows, ac) {
   });
 
   const requiredPositions = rawBoards > 0 ? Math.max(1, Math.ceil(rawBoards - 1e-6)) : 0;
-  return { requiredPositions, boardCode: lim.boardCode, limit: lim, hasNonStackable };
+  return { requiredPositions, boardCode: lim.boardCode, limit: lim, hasNonStackable, needsSpecialHeavy };
 }
 
 function serializeWorkbenchHash() {
@@ -15683,9 +15692,11 @@ function evaluateAndRenderWorkbench() {
   const redList = results.filter(x => x.res.status === 'red').map(x => `${x.ac.name.split(' (')[0]}(${x.res.reason})`);
   const redCount = redList.length;
 
-  // Recommend primary ULD Pallet
+  // Recommend primary ULD Pallet (never recommend 1 ordinary PMC/PAG when single piece exceeds single-pallet MGW or shoring footprint!)
+  const exceedsSingleBoardWeightOrShoring = (maxSingleKg > 6500) || (maxShoringAreaEntry.sh.main1465GrossRaw > 7.5) || (maxShoringAreaEntry.sh.sugMainLenCm > 306 && maxSingleKg > 4500);
   let recPalletCode = 'PMC (96×125 低板/高板)', recPalletJump = 'PMC';
   if (redCount === AIRCRAFT_DB.length) { recPalletCode = '⚠️ 超常规客/货机极限（需拆解分装或申请特种包机）'; recPalletJump = 'PGA'; }
+  else if (exceedsSingleBoardWeightOrShoring) { recPalletCode = '⚠️ 超常规单板承载（须双板跨锁 / PGA 20尺专板 + 航司配载工程专项核定，严禁按普通单块 PMC/PAG 受理）'; recPalletJump = 'PGA'; }
   else if (maxL > 585) { recPalletCode = '多板跨锁 / PGA(20尺板) · 特种超长送审'; recPalletJump = 'PGA'; }
   else if (maxL > 484) { recPalletCode = 'PGA (20尺超长板) 或 双PMC特种连板'; recPalletJump = 'PGA'; }
   else if (maxL > 306) { recPalletCode = 'PRA (16尺板) 或 双PMC连板 (Married Pallet)'; recPalletJump = 'PRA'; }
@@ -15818,11 +15829,16 @@ function evaluateAndRenderWorkbench() {
   calcParams.set('gross', String(cleanUldNum(totalKg)));
   calcParams.set('cbm', String(cleanUldNum(totalCbm)));
   calcParams.set('dims', rows.map(r => `${cleanUldNum(r.L)}x${cleanUldNum(r.W)}x${cleanUldNum(r.H)}cm*${r.pcs}pcs`).join('; '));
+  calcParams.set('rows', rows.map(r => `${cleanUldNum(r.L)}x${cleanUldNum(r.W)}x${cleanUldNum(r.H)}x${cleanUldNum(r.kg)}x${r.pcs}x${r.stackable === false ? 0 : 1}`).join(';'));
   const calcHref = `calculator.html?${calcParams.toString()}`;
 
   const iccsParams = new URLSearchParams();
   iccsParams.set('rows', rows.map(r => `${cleanUldNum(r.L)}x${cleanUldNum(r.W)}x${cleanUldNum(r.H)}x${cleanUldNum(r.kg)}x${r.pcs}x${r.stackable === false ? 0 : 1}`).join(';'));
   const iccsHref = `szx-iccs-ct.html#${iccsParams.toString()}`;
+
+  const posHeadlineHtml = (exceedsSingleBoardWeightOrShoring || mainPmcEst.needsSpecialHeavy)
+    ? `<strong style="color:#B42318;">须专项跨板核定（≥${Math.max(2, mainPmcEst.requiredPositions)} 板位）</strong> <span style="font-size:11px;color:var(--text-muted);">(单件超单板承载/扩压面积，停用普通单板估算)</span>`
+    : `<strong style="color:var(--accent-primary);">~${displayPmcCount} 块 PMC 板位</strong> <span style="font-size:11px;color:var(--text-muted);">(${isMixedStack ? '混合可叠/禁叠' : (hasNonStack ? '不可叠放排布' : '可叠放排布')})</span>`;
 
   document.getElementById('wbSummaryPanel').innerHTML = `
     <div style="font-size:14px;font-weight:800;margin-bottom:8px;">整票汇总与板位/垫木建议</div>
@@ -15833,11 +15849,11 @@ function evaluateAndRenderWorkbench() {
       </div>
       <div style="background:var(--bg-surface);padding:8px 10px;border-radius:8px;border:1px solid var(--border-light);">
         <span style="color:var(--text-muted);">预计最少占板位数：</span><br>
-        <strong style="color:var(--accent-primary);">~${displayPmcCount} 块 PMC 板位</strong> <span style="font-size:11px;color:var(--text-muted);">(${isMixedStack ? '混合可叠/禁叠' : (hasNonStack ? '不可叠放排布' : '可叠放排布')})</span>
+        ${posHeadlineHtml}
       </div>
     </div>
     <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;padding:6px 10px;background:var(--bg-surface);border-radius:7px;border:1px solid var(--border-light);">
-      1:167 散货计费重参考：<strong>~${chgWt.toLocaleString()} kg</strong> (${totalCbm * 167 > totalKg + 1e-9 ? '泡货' : '重货'})${bellyPmcEst.requiredPositions !== mainPmcEst.requiredPositions ? ` · 走 belly 约占 ${bellyPmcEst.requiredPositions} 板 / 走 Freighter main-deck 约占 ${mainPmcEst.requiredPositions} 板` : ''}
+      1:167 散货计费重参考：<strong>~${chgWt.toLocaleString()} kg</strong> (${totalCbm * 167 > totalKg + 1e-9 ? '泡货' : '重货'})${(!exceedsSingleBoardWeightOrShoring && bellyPmcEst.requiredPositions !== mainPmcEst.requiredPositions) ? ` · 走 belly 约占 ${bellyPmcEst.requiredPositions} 板 / 走 Freighter main-deck 约占 ${mainPmcEst.requiredPositions} 板` : ''}
     </div>
     <div style="font-size:13px;padding:9px 11px;border-radius:8px;background:var(--accent-soft);border:1px solid var(--accent-border);">
       <strong>推荐板型：</strong>${recPalletCode}

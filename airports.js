@@ -523,7 +523,10 @@
     var a = byIata(state.storageAirport);
     var curEl = document.getElementById('ag-st-currency');
     var currency = curEl ? curEl.value : 'USD';
-    var cw = getNum('ag-st-cw', 0);
+    var cwEl = document.getElementById('ag-st-cw');
+    var rawCwStr = cwEl ? String(cwEl.value || '').trim() : '';
+    var cw = parseFloat(rawCwStr);
+    var hasValidCw = rawCwStr !== '' && isFinite(cw) && cw > 0;
     var dwellDays = getNum('ag-st-dwell', 0);
     var freeDays = getNum('ag-st-free-days', 0);
     var rate1 = getNum('ag-st-rate1', 0);
@@ -539,17 +542,38 @@
       tier2Days = chargeableDays - stepDay;
     }
 
-    var weightFee = cw * (tier1Days * rate1 + tier2Days * rate2);
-    var finalFee = chargeableDays > 0 ? Math.max(weightFee, minFee) : 0;
-    var hitMin = chargeableDays > 0 && minFee > weightFee;
-
     var outDays = document.getElementById('ag-out-days');
     var outTotal = document.getElementById('ag-out-total');
     var outUnit = document.getElementById('ag-out-unit');
     var outBreakdown = document.getElementById('ag-out-breakdown');
     var outScript = document.getElementById('ag-out-script');
+    var copyBtn = document.getElementById('ag-copy-script');
 
     if (outDays) outDays.textContent = chargeableDays + ' 天';
+
+    if (!hasValidCw) {
+      if (outTotal) outTotal.textContent = '待补计费重';
+      if (outUnit) outUnit.textContent = '—';
+      if (outBreakdown) {
+        var minHint = (minFee > 0 && chargeableDays > 0)
+          ? '（当前参数含最低收费条件 ' + currency + ' ' + fmtNum(minFee, 2) + '，但缺失计费重前不作为已知货重与最终费用报价）'
+          : '';
+        outBreakdown.innerHTML = '请填写大于 0 的<strong>计费重 (kg)</strong> 后测算最终滞仓费' + minHint + '。';
+      }
+      if (outScript) {
+        outScript.value = '';
+        outScript.placeholder = '请先填写大于 0 的计费重 (kg)，补齐后自动生成对客清关提醒话术';
+      }
+      if (copyBtn) copyBtn.disabled = true;
+      return;
+    }
+
+    if (copyBtn) copyBtn.disabled = false;
+
+    var weightFee = cw * (tier1Days * rate1 + tier2Days * rate2);
+    var finalFee = chargeableDays > 0 ? Math.max(weightFee, minFee) : 0;
+    var hitMin = chargeableDays > 0 && minFee > weightFee;
+
     if (outTotal) outTotal.textContent = currency + ' ' + fmtNum(finalFee, 2);
     if (outUnit) {
       var perKg = cw > 0 ? finalFee / cw : 0;

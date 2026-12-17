@@ -234,22 +234,57 @@
    *   "2件 210x180x195cm 总重8000kg"
    *   "120*100*145*2托 650kg"
    */
+  function normalizeFullwidthForCargo(str) {
+    return String(str || "")
+      .replace(/[０-９]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0); })
+      .replace(/．/g, ".")
+      .replace(/／/g, "/")
+      .replace(/＊/g, "*")
+      .replace(/：/g, ":")
+      .replace(/＝/g, "=");
+  }
+
   function parseCargoQuickText(rawText) {
-    var text = String(rawText || "").trim();
+    var text = normalizeFullwidthForCargo(rawText).trim();
     if (!text) return { rows: [], error: "请输入或粘贴尺寸与重量文本" };
 
-    // 先剔除数字千分位逗号（如 7,200kg -> 7200kg），不影响作为分隔符的逗号
-    var normalizedText = text.replace(/(\d),(?=\d{3}(?:\D|$))/g, "$1");
+    // 先剔除半角与全角数字千分位逗号（如 7,200kg / 7，200kg -> 7200kg），同时绝不误吞尺寸分隔逗号（如 100*100*100,120*100*350）
+    var normalizedText = text.replace(/(^|[^\d*xX×])(\d{1,3}(?:[,，]\d{3})+)(?!\d|\s*[*xX×])/g, function (_, pre, num) {
+      return pre + num.replace(/[,，]/g, "");
+    });
 
-    var lines = normalizedText
+    var dimCoreRe = /\d+(?:\.\d+)?\s*(?:cm|mm|m|in|inch|米|厘米|毫米|英寸)?\s*[*xX×]\s*\d+(?:\.\d+)?\s*(?:cm|mm|m|in|inch|米|厘米|毫米|英寸)?\s*[*xX×]\s*\d+(?:\.\d+)?/gi;
+    var rawLines = normalizedText
       .split(/[\r\n;；]+/)
       .map(function (s) { return s.trim(); })
       .filter(Boolean);
 
-    var rows = [];
+    // 同一行内含多组尺寸（如中文逗号/英文逗号/顿号分隔）时逐组拆开，防只取首组漏掉后续超高超重件
+    var lines = [];
     var unparsedLines = [];
+    for (var li = 0; li < rawLines.length; li++) {
+      var rl = rawLines[li];
+      var coreHits = rl.match(dimCoreRe);
+      if (coreHits && coreHits.length >= 2) {
+        var subSegs = rl.split(/[,，、|]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+        if (subSegs.length >= coreHits.length) {
+          for (var si = 0; si < subSegs.length; si++) lines.push(subSegs[si]);
+        } else {
+          unparsedLines.push(rl + "（同一行含多组尺寸但分隔符不足，请用换行或逗号/分号隔开）");
+        }
+      } else {
+        lines.push(rl);
+      }
+    }
+
+    var dimRegex = /(\d+(?:\.\d+)?)\s*(cm|mm|m|in|inch|米|厘米|毫米|英寸)?\s*[*xX×]\s*(\d+(?:\.\d+)?)\s*(cm|mm|m|in|inch|米|厘米|毫米|英寸)?\s*[*xX×]\s*(\d+(?:\.\d+)?)\s*(cm|mm|m|in|inch|米|厘米|毫米|英寸)?(?:\s*[*xX×/]\s*(\d+)(?![.\d]|\s*(?:cm|mm|m|in|inch|米|厘米|毫米|英寸|kgs?|g|lbs?|tons?|t|cbm|公斤|千克|吨|磅|立方|方))\s*(?:件|箱|托|板|台|pcs|ctns|plts)?)?/i;
+    var unitWtRe = /(?:单件毛重|单件重|单件|单重|每件|每箱|每托|每板)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*(kgs?|公斤|千克|tons?|t|吨)(?![a-zA-Z])/i;
+    var totalWtRe = /(?:总毛重|总重|共重|合计|总计|整票重?)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*(kgs?|公斤|千克|tons?|t|吨)(?![a-zA-Z])/i;
+    var genericWtRe = /(?:毛重|重|wt|gw)?\s*[:=]?\s*(\d+(?:\.\d+)?)\s*(kgs?|公斤|千克|tons?|t|吨)(?![a-zA-Z])/i;
+
+    var rows = [];
     for (var i = 0; i < lines.length; i++) {
-      var line = lines[i].replace(/，/g, " ").replace(/,/g, " ");
+      var line = lines[i].replace(/[,，]/g, " ");
       var leadPcs = 1;
       var hasExplicitPcs = false;
       var leadMatch = line.match(/^\s*(\d+)\s*(?:件|箱|托|板|台|pcs|ctns|plts)(?![a-zA-Z])/i);
@@ -259,7 +294,6 @@
         line = line.slice(leadMatch[0].length);
       }
 
-      var dimRegex = /(\d+(?:\.\d+)?)\s*(cm|mm|m|in|inch|米|厘米|毫米|英寸)?\s*[*xX×]\s*(\d+(?:\.\d+)?)\s*(cm|mm|m|in|inch|米|厘米|毫米|英寸)?\s*[*xX×]\s*(\d+(?:\.\d+)?)\s*(cm|mm|m|in|inch|米|厘米|毫米|英寸)?(?:\s*[*xX×/]\s*(\d+)\s*(?:件|箱|托|板|台|pcs|ctns|plts)?)?/i;
       var dm = line.match(dimRegex);
       if (!dm) {
         unparsedLines.push(lines[i]);
@@ -289,19 +323,48 @@
         }
       }
 
+      // 若残留疑似未合并的异常数字+空格+数字+重量单位（如非标准千分位），防静默截断
+      if (/(?:^|\s)\d+\s+\d{3}\s*(?:kgs?|公斤|千克|tons?|t|吨)(?![a-zA-Z])/i.test(rest)) {
+        return {
+          rows: [],
+          error: "检测到疑似被分隔截断的重量数值（如千分位格式异常），为防误读重量已拦截，请检查原文后重试：" + lines[i]
+        };
+      }
+
       var kg = 0;
       var weightAssumedUniform = false;
       var totalRawKg = 0;
-      var isTotalWt = /总重|共重|合计|总毛重/.test(rest) && !/单件|单重|每件/.test(rest);
-      var wtMatch = rest.match(/(?:单件重|单件|单重|每件|毛重|总毛重|总重|共重|重|wt|gw)?\s*[:：=]?\s*(\d+(?:\.\d+)?)\s*(kgs?|公斤|千克|tons?|t|吨)(?![a-zA-Z])/i);
-      if (wtMatch) {
-        var parsedKg = parseWeightKg(wtMatch[1], wtMatch[2]);
-        if (isTotalWt && pcs > 1) {
-          totalRawKg = parsedKg;
-          kg = cleanNum(parsedKg / pcs, 1);
+      var unitWtMatch = rest.match(unitWtRe);
+      var totalWtMatch = rest.match(totalWtRe);
+      var parsedUnitKg = unitWtMatch ? parseWeightKg(unitWtMatch[1], unitWtMatch[2]) : 0;
+      var parsedTotalKg = totalWtMatch ? parseWeightKg(totalWtMatch[1], totalWtMatch[2]) : 0;
+
+      if (parsedUnitKg > 0 && parsedTotalKg > 0) {
+        var expectedTotal = cleanNum(parsedUnitKg * pcs, 1);
+        var tol = Math.max(1, parsedTotalKg * 0.01);
+        if (Math.abs(expectedTotal - parsedTotalKg) > tol) {
+          return {
+            rows: [],
+            weightConflict: true,
+            error: "检测到总重（" + parsedTotalKg + " kg）与件数×单重（" + pcs + " × " + parsedUnitKg + " = " + expectedTotal + " kg）不一致，已暂停填入与跨页传参，请核对原文后重试。"
+          };
+        }
+        kg = parsedUnitKg;
+        totalRawKg = parsedTotalKg;
+      } else if (parsedUnitKg > 0) {
+        kg = parsedUnitKg;
+      } else if (parsedTotalKg > 0) {
+        totalRawKg = parsedTotalKg;
+        if (pcs > 1) {
+          kg = cleanNum(parsedTotalKg / pcs, 1);
           weightAssumedUniform = true;
         } else {
-          kg = parsedKg;
+          kg = parsedTotalKg;
+        }
+      } else {
+        var wtMatch = rest.match(genericWtRe);
+        if (wtMatch) {
+          kg = parseWeightKg(wtMatch[1], wtMatch[2]);
         }
       }
 
@@ -783,21 +846,27 @@
 
     // Build Copy Templates
     var sizeSummary = L_in + " × " + W_in + " × " + H_in + " cm" + (weightMissing ? "（毛重待补）" : " / 单件总毛重 " + effKg + " kg") + (pcs > 1 ? "（共 " + pcs + " 件）" : "");
-    var clientCopy = buildClientCopyText(inp, sizeSummary, verdict, acEval, deadlines);
+    var clientCopy = buildClientCopyText(inp, sizeSummary, verdict, acEval, deadlines, {
+      L_in: L_in,
+      normalLongPieceWarn: normalLongPieceWarn,
+      weightMissing: weightMissing
+    });
     var ghaCopy = buildGhaChecklistText(inp, sizeSummary, verdict, deadlines, bupMeta);
 
-    // Cross-tool URLs
-    var totalKg = weightMissing ? 0 : cleanNum(effKg * pcs, 1);
-    var totalCbm = cleanNum((L_in * W_in * H_in * pcs) / 1000000, 3);
-    var uldHash = new URLSearchParams();
-    uldHash.set("wb", "1");
-    uldHash.set("rows", [L_in, W_in, H_in, weightMissing ? 0 : effKg, pcs, 1].join("x"));
-    if (inp.measureMode === "bup" && inp.uldCode) uldHash.set("pal", inp.uldCode);
+      // Cross-tool URLs (preserve stackable flag!)
+      var rowStackBit = inp.stackable === false ? 0 : 1;
+      var totalKg = weightMissing ? 0 : cleanNum(effKg * pcs, 1);
+      var totalCbm = cleanNum((L_in * W_in * H_in * pcs) / 1000000, 3);
+      var uldHash = new URLSearchParams();
+      uldHash.set("wb", "1");
+      uldHash.set("rows", [L_in, W_in, H_in, weightMissing ? 0 : effKg, pcs, rowStackBit].join("x"));
+      if (inp.measureMode === "bup" && inp.uldCode) uldHash.set("pal", inp.uldCode);
 
-    var calcQuery = new URLSearchParams();
-    if (totalKg > 0) calcQuery.set("gross", String(totalKg));
-    if (totalCbm > 0) calcQuery.set("cbm", String(totalCbm));
-    calcQuery.set("dims", L_in + "x" + W_in + "x" + H_in + "cm*" + pcs + "pcs");
+      var calcQuery = new URLSearchParams();
+      if (totalKg > 0) calcQuery.set("gross", String(totalKg));
+      if (totalCbm > 0) calcQuery.set("cbm", String(totalCbm));
+      calcQuery.set("dims", L_in + "x" + W_in + "x" + H_in + "cm*" + pcs + "pcs");
+      calcQuery.set("rows", [L_in, W_in, H_in, weightMissing ? 0 : effKg, pcs, rowStackBit].join("x"));
 
     var routeOrigin = (verdict.code === "OVER_CT_24H_HOLD" || verdict.code === "SC_BLOCKED") ? "SZX" : "SZX";
     var routesSzxHref = "routes.html#origin=" + routeOrigin + "&cargo=" + acEval.routeCargoFilter;
@@ -846,20 +915,36 @@
     };
   }
 
-  function buildClientCopyText(inp, sizeSummary, verdict, acEval, deadlines) {
+  function buildClientCopyText(inp, sizeSummary, verdict, acEval, deadlines, meta) {
+    var m = meta || {};
     var lines = [];
     lines.push("【深圳 SZX 大件安检与出运合规初筛反馈】");
     lines.push("• 核算外廓/毛重：" + sizeSummary + "（按含底座包装最外廓总尺寸计）");
 
-    if (verdict.code === "NORMAL_XRAY_OK" || verdict.code === "NORMAL_XRAY_CHECK") {
+    if (verdict.code === "NORMAL_XRAY_OK") {
       lines.push("• 地面安检初筛：处于深圳国际货站（ICCS）常规大口 X 光机公示尺寸上限（宽1.53×高1.80m / 2.5t）内，正常情况下可直接走常规过机通道。");
+    } else if (verdict.code === "NORMAL_XRAY_CHECK") {
+      var pendingParts = [];
+      if (m.normalLongPieceWarn) {
+        pendingParts.push("单件长度 " + m.L_in + " cm 较长（>3.17 m），须先向货站确认常规通道滚筒与升降台转弯余量");
+      }
+      if (m.weightMissing) {
+        pendingParts.push("单件含包装毛重待补齐（常规机限重 ≤2.5 t）");
+      }
+      lines.push("• 地面安检初筛（待核实）：宽×高虽处于常规大口 X 光机截面内（≤1.53×1.80m），但暂不可按常规件直接承诺放行——" + (pendingParts.length ? pendingParts.join("；") : "请先核实长度与单件毛重") + "。");
+    } else if (verdict.code === "SC_NORMAL_CHECK") {
+      lines.push("• 地面安检初筛：尺寸处于常规大口 X 光机量级（≤1.53×1.80m / ≤2.5t），无需借用 ICCS 大型 CT（深畅国际货站与 ICCS 物理隔离），直接按深畅货站本场常规安检机通道标准核认即可。");
+    } else if (verdict.code === "LARGE_CT_PENDING_WEIGHT") {
+      lines.push("• 地面安检初筛（毛重待补）：几何尺寸超出常规 X 光机，暂落入深圳 ICCS 大型 CT 尺寸规格（3.17×2.44×3.00m）内，但因缺少单件毛重暂无法定论；须补齐含包装/集装板总毛重（限 ≤6.8t）后确认是否触发 24 小时隔离。");
     } else if (verdict.code === "LARGE_CT_ELIGIBLE" || verdict.code === "LARGE_CT_CONDITIONAL") {
       lines.push("• 地面安检初筛：已超常规 X 光机上限，但处于深圳 ICCS 大型 CT 安检机公示规格（长3.17×宽2.44×高3.00m / 6.8t）内。");
       lines.push("• 免静置前置条件：须锁定由 ICCS 地面代理且支持调拨大型 CT 的航班，提前预约并于起飞前一日 17:00 前完成货站二次确认；若现场 CT 射线可清晰穿透且无疑点，无需转入 24 小时隔离存放。");
     } else if (verdict.code === "SC_BLOCKED" || verdict.code === "SC_24H_HOLD") {
       lines.push("• 地面安检提示：深畅国际货站与 ICCS 物理隔离，无法调拨借用大型 CT；走深畅 24 小时静置须同时满足「整票全超大超重 + 单件单品名 + 木箱包装」，否则建议改配 ICCS 代理全货机或比选香港 HKG 直飞方案。");
-    } else {
+    } else if (verdict.code === "OVER_CT_24H_HOLD") {
       lines.push("• 地面安检初筛：单件已超出深圳 ICCS 大型 CT 公示规格上限（3.17×2.44×3.00m / 6.8t）。内地口岸出港须按《民用航空安全检查规则》第 49 条执行爆炸物探测及至少 24 小时库内隔离停放；若时效紧急，可同步比选香港 HKG 合规替代安检方案。");
+    } else {
+      lines.push("• 地面安检初筛：当前状态待人工核实，请先与实际交仓货站书面确认后再向客户答复。");
     }
 
     if (inp.density === "high_density" || inp.openBox === "forbid") {
@@ -933,10 +1018,12 @@
       scAllOversize: true,
       scSingleName: true,
       scWoodCrate: true,
+      stackable: true,
       etdIso: "",
       lotHint: "",
       multiRows: [],
       multiNote: "",
+      hasParseIncomplete: false,
       incomingLotGross: 0,
       incomingLotCbm: 0
     };
@@ -1036,10 +1123,10 @@
       if (state.measureMode !== "packed") p.set("mode", state.measureMode);
       if (state.multiRows.length > 1) {
         p.set("rows", state.multiRows.map(function (r) {
-          return [r.L, r.W, r.H, r.kg > 0 ? r.kg : 0, r.pcs >= 1 ? r.pcs : 1, 1].join("x");
+          return [r.L, r.W, r.H, r.kg > 0 ? r.kg : 0, r.pcs >= 1 ? r.pcs : 1, r.stackable === false ? 0 : 1].join("x");
         }).join(";"));
       } else if (state.L > 0 && state.W > 0 && state.H > 0) {
-        p.set("rows", [state.L, state.W, state.H, state.kg > 0 ? state.kg : 0, state.pcs >= 1 ? state.pcs : 1, 1].join("x"));
+        p.set("rows", [state.L, state.W, state.H, state.kg > 0 ? state.kg : 0, state.pcs >= 1 ? state.pcs : 1, state.stackable === false ? 0 : 1].join("x"));
       } else {
         if (state.incomingLotGross > 0) p.set("lot_gross", String(state.incomingLotGross));
         if (state.incomingLotCbm > 0) p.set("lot_cbm", String(state.incomingLotCbm));
@@ -1145,7 +1232,8 @@
             var H = cleanNum(toks[2], 1);
             var kg = toks.length >= 4 ? cleanNum(toks[3], 1) : 0;
             var pcs = toks.length >= 5 ? Math.max(1, parseInt(toks[4], 10) || 1) : 1;
-            if (L > 0 && W > 0 && H > 0) parsedRows.push({ L: L, W: W, H: H, kg: kg, pcs: pcs });
+            var stackable = toks.length >= 6 ? Number(toks[5]) !== 0 : true;
+            if (L > 0 && W > 0 && H > 0) parsedRows.push({ L: L, W: W, H: H, kg: kg, pcs: pcs, stackable: stackable });
           }
         });
         if (parsedRows.length > 0) {
@@ -1157,6 +1245,7 @@
           state.H = gov.H;
           state.kg = gov.kg > 0 ? gov.kg : (parsedRows.length === 1 && lotGross > 0 ? cleanNum(lotGross / gov.pcs, 1) : 0);
           state.pcs = gov.pcs;
+          state.stackable = gov.stackable !== false;
           if (multi.isMixedNormalAndOversize && scAllParam === null) state.scAllOversize = false;
           state.multiNote = buildMultiRowSummaryText(multi);
           if (parsedRows.length > 1) {
@@ -1313,6 +1402,17 @@
         $("ct-ac-tiers").innerHTML = '<div class="ct-callout is-info" style="grid-column:1/-1;"><strong>等待输入单件长×宽×高</strong><p>补全单件尺寸与毛重后，将自动对照 5 档客/货机舱门与集装板包络。</p></div>';
         if (copyClientBtn) copyClientBtn.disabled = true;
         $("ct-manual-copy-box").hidden = true;
+        // 清空下游跨页链接，绝不残留上一票货物的尺寸与毛重参数
+        var resetUldHash = new URLSearchParams();
+        resetUldHash.set("wb", "1");
+        if (state.incomingLotGross > 0 || state.incomingLotCbm > 0) {
+          resetUldHash.set("rows", "0x0x0x" + (state.incomingLotGross > 0 ? state.incomingLotGross : 0) + "x1x1");
+          if (state.incomingLotCbm > 0) resetUldHash.set("lot_cbm", String(state.incomingLotCbm));
+        }
+        $("ct-to-uld").href = "uld.html#" + resetUldHash.toString();
+        $("ct-to-calc").href = "calculator.html";
+        $("ct-to-routes-szx").href = "routes.html#origin=SZX";
+        $("ct-to-routes-hkg").href = "routes.html#origin=HKG";
         return;
       }
 
@@ -1394,9 +1494,39 @@
         ].join("");
       }).join("");
 
-      // Cross-tool action links
-      $("ct-to-uld").href = res.links.uldHref;
-      $("ct-to-calc").href = res.links.calcHref;
+      // Copy client button: disable when weight is missing OR multi-spec input had unparsed segments
+      if (copyClientBtn) {
+        copyClientBtn.disabled = !!res.verdict.copyDisabled || !!state.hasParseIncomplete;
+      }
+
+      // Cross-tool action links (preserve ALL multiRows + full-lot gross/CBM + stackable flags end-to-end)
+      if (state.multiRows.length > 1) {
+        var mrUld = new URLSearchParams();
+        mrUld.set("wb", "1");
+        mrUld.set("rows", state.multiRows.map(function (r) {
+          return [r.L, r.W, r.H, r.kg > 0 ? r.kg : 0, r.pcs >= 1 ? r.pcs : 1, r.stackable === false ? 0 : 1].join("x");
+        }).join(";"));
+        if (state.measureMode === "bup" && state.uldCode) mrUld.set("pal", state.uldCode);
+        $("ct-to-uld").href = "uld.html#" + mrUld.toString();
+
+        var mrCalc = new URLSearchParams();
+        var allHaveKg = state.multiRows.every(function (r) { return r.kg > 0; });
+        var sumKg = allHaveKg ? cleanNum(state.multiRows.reduce(function (s, r) { return s + r.kg * (r.pcs >= 1 ? r.pcs : 1); }, 0), 1) : 0;
+        var sumCbm = cleanNum(state.multiRows.reduce(function (s, r) { return s + ((r.L * r.W * r.H) / 1000000) * (r.pcs >= 1 ? r.pcs : 1); }, 0), 4);
+        if (sumKg > 0) mrCalc.set("gross", String(sumKg));
+        else if (state.incomingLotGross > 0) mrCalc.set("gross", String(state.incomingLotGross));
+        if (sumCbm > 0) mrCalc.set("cbm", String(sumCbm));
+        mrCalc.set("dims", state.multiRows.map(function (r) {
+          return r.L + "x" + r.W + "x" + r.H + "cm*" + (r.pcs >= 1 ? r.pcs : 1) + "pcs";
+        }).join("; "));
+        mrCalc.set("rows", state.multiRows.map(function (r) {
+          return [r.L, r.W, r.H, r.kg > 0 ? r.kg : 0, r.pcs >= 1 ? r.pcs : 1, r.stackable === false ? 0 : 1].join("x");
+        }).join(";"));
+        $("ct-to-calc").href = "calculator.html?" + mrCalc.toString();
+      } else {
+        $("ct-to-uld").href = res.links.uldHref;
+        $("ct-to-calc").href = res.links.calcHref;
+      }
       $("ct-to-routes-szx").href = res.links.routesSzxHref;
       $("ct-to-routes-hkg").href = res.links.routesHkgHref;
     }
@@ -1443,6 +1573,7 @@
         state.scAllOversize = p.scAllOversize !== false;
         state.scSingleName = p.scSingleName !== false;
         state.scWoodCrate = p.scWoodCrate !== false;
+        state.stackable = true;
         state.lotHint = "";
         state.multiRows = [];
         state.multiNote = "";
@@ -1487,8 +1618,18 @@
     ["ct-L", "ct-W", "ct-H", "ct-kg", "ct-pcs", "ct-pad-lw", "ct-pad-h", "ct-pad-kg", "ct-uld-code", "ct-shoring-kg", "ct-terminal", "ct-sc-all", "ct-sc-single", "ct-sc-wood"].forEach(function (id) {
       var el = $(id);
       if (!el) return;
-      el.addEventListener("input", renderAll);
-      el.addEventListener("change", renderAll);
+      el.addEventListener("input", function () {
+        if (id === "ct-L" || id === "ct-W" || id === "ct-H" || id === "ct-kg" || id === "ct-pcs") {
+          state.hasParseIncomplete = false;
+        }
+        renderAll();
+      });
+      el.addEventListener("change", function () {
+        if (id === "ct-L" || id === "ct-W" || id === "ct-H" || id === "ct-kg" || id === "ct-pcs") {
+          state.hasParseIncomplete = false;
+        }
+        renderAll();
+      });
     });
 
     // Quick paste parser
@@ -1497,9 +1638,23 @@
       var parsed = parseCargoQuickText(raw);
       var msgEl = $("ct-parse-msg");
       if (parsed.error) {
+        // 解析报错或总重/单重冲突时清空旧票并暂停结论与跨页传参，绝不沿用上一票数据
+        state.L = 0;
+        state.W = 0;
+        state.H = 0;
+        state.kg = 0;
+        state.pcs = 1;
+        state.multiRows = [];
+        state.multiNote = "";
+        state.hasParseIncomplete = true;
+        state.incomingLotGross = 0;
+        state.incomingLotCbm = 0;
+        state.lotHint = parsed.error;
         msgEl.hidden = false;
         msgEl.className = "ct-parse-msg is-err";
         msgEl.textContent = parsed.error;
+        syncInputsFromState();
+        renderAll();
         return;
       }
       var multi = analyzeMultiRows(parsed.rows, state.allowRotate);
@@ -1514,6 +1669,7 @@
       state.incomingLotCbm = 0;
       state.multiRows = parsed.rows.length > 1 ? parsed.rows : [];
       state.multiNote = buildMultiRowSummaryText(multi);
+      state.hasParseIncomplete = !!(parsed.unparsedLines && parsed.unparsedLines.length > 0);
       if (multi.isMixedNormalAndOversize) state.scAllOversize = false;
 
       var hintParts = [];
@@ -1528,13 +1684,13 @@
         hintParts.push("文本中未识别到有效重量，已清空旧毛重，请手动补填单件毛重后再定论");
       }
       if (parsed.unparsedLines && parsed.unparsedLines.length > 0) {
-        hintParts.push("另有 " + parsed.unparsedLines.length + " 行未识别出尺寸，请核对");
+        hintParts.push("另有 " + parsed.unparsedLines.length + " 段未能完整识别（已暂停对客话术复制）：" + parsed.unparsedLines.join(" / "));
       }
       state.lotHint = hintParts.join("；");
 
       msgEl.hidden = false;
       msgEl.className = (g.kg > 0 && (!parsed.unparsedLines || !parsed.unparsedLines.length)) ? "ct-parse-msg is-ok" : "ct-parse-msg is-err";
-      msgEl.textContent = (g.kg > 0 ? "✓ 已填入：" : "⚠ 已填入尺寸（毛重待补）：") + g.L + " × " + g.W + " × " + g.H + " cm" + (g.pcs > 1 ? " × " + g.pcs + " 件" : "") + (g.kg > 0 ? " / 单件 " + g.kg + " kg" + (g.weightAssumedUniform ? "（总重均分估算）" : "") : " / 未识别重量（已清旧值）");
+      msgEl.textContent = (g.kg > 0 ? "✓ 已填入：" : "⚠ 已填入尺寸（毛重待补）：") + g.L + " × " + g.W + " × " + g.H + " cm" + (g.pcs > 1 ? " × " + g.pcs + " 件" : "") + (g.kg > 0 ? " / 单件 " + g.kg + " kg" + (g.weightAssumedUniform ? "（总重均分估算）" : "") : " / 未识别重量（已清旧值）") + (state.hasParseIncomplete ? "（存在未完整解析段，已暂停复制）" : "");
       syncInputsFromState();
       renderAll();
     });
