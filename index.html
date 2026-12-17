@@ -15,6 +15,19 @@
   <meta property="og:image" content="https://fengruizhi.cc/og-cover.png">
   <meta property="og:url" content="https://fengruizhi.cc/">
   <meta property="og:type" content="website">
+  <style>
+    .home-network-card { display: block; position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background-color: #EEF2F6; box-shadow: 0 2px 8px rgba(15, 28, 46, 0.03); transition: border-color 160ms var(--ease-out); }
+    .home-network-card:hover { border-color: var(--line-strong); }
+    .home-network-card img { display: block; width: 100%; height: auto; aspect-ratio: 3140 / 1208; }
+    .home-network-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 10px 16px; border-top: 1px solid var(--line); background-color: var(--surface); font-size: 0.8125rem; color: var(--muted); }
+    .home-network-legend i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background-color: var(--accent); }
+    .home-network-legend i.is-dim { opacity: 0.45; }
+    .home-network-legend .home-network-note { margin-left: auto; }
+    @media (max-width: 720px) {
+      .home-network-card img { height: 240px; aspect-ratio: auto; object-fit: cover; object-position: 26% 50%; }
+      .home-network-legend .home-network-note { margin-left: 0; width: 100%; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">跳至正文</a>
@@ -81,21 +94,6 @@
         </div>
 
         <aside class="home-radar-card" aria-label="知识库收录概览">
-          <div class="home-arc" aria-hidden="true">
-            <svg viewBox="0 0 680 176" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <line x1="28" y1="142" x2="652" y2="142" stroke="#CFD9E3" stroke-width="1.5"/>
-              <line x1="168" y1="134" x2="168" y2="150" stroke="#9FB0C2" stroke-width="1.5"/>
-              <line x1="340" y1="134" x2="340" y2="150" stroke="#9FB0C2" stroke-width="1.5"/>
-              <line x1="512" y1="134" x2="512" y2="150" stroke="#9FB0C2" stroke-width="1.5"/>
-              <path d="M64 142C198 34 438 14 612 74" stroke="#C5D3E2" stroke-width="1.5" stroke-dasharray="4 5" stroke-linecap="round"/>
-              <path id="home-flight-path" d="M64 142C198 34 438 14 612 74" stroke="#0052CC" stroke-width="2.5" stroke-linecap="round"/>
-              <circle class="arc-origin-pulse" cx="64" cy="142" r="5" fill="none" stroke="#0052CC" stroke-width="1.5"/>
-              <circle cx="64" cy="142" r="5" fill="#0F1C2E"/>
-              <g id="home-flight-plane" transform="translate(612, 74) rotate(19)">
-                <path d="M14.5 0C12.5 -1.45 9.5 -2.05 5.5 -2.05L2.2 -2.05L-4.2 -13.4L-6.8 -13.4L-3.2 -2.05L-9.2 -1.95L-12.6 -6.1L-14.2 -6.1L-12.2 -1.35L-13.8 0L-12.2 1.35L-14.2 6.1L-12.6 6.1L-9.2 1.95L-3.2 2.05L-6.8 13.4L-4.2 13.4L2.2 2.05L5.5 2.05C9.5 2.05 12.5 1.45 14.5 0Z" fill="#0052CC"/>
-              </g>
-            </svg>
-          </div>
           <div class="home-stat-grid">
             <a class="home-stat-box" href="routes.html">
               <strong>28 家</strong>
@@ -116,6 +114,25 @@
           </div>
         </aside>
       </div>
+    </section>
+
+    <!-- 1.5 中国出港直飞航线网络图（静态 SVG，由 build_home_network_map.py 生成，含南海九段线） -->
+    <section class="home-section" aria-labelledby="home-network-heading">
+      <div class="home-section-head">
+        <div>
+          <h2 id="home-network-heading">中国出港直飞航线网络</h2>
+          <p>28 家主力航司 · 2026 冬春航季。点击地图进入航线库，按口岸、航司与机型筛选。</p>
+        </div>
+        <a class="inline-link" href="routes.html">打开全球航线库 →</a>
+      </div>
+      <a class="home-network-card" href="routes.html" aria-label="打开全球航线库">
+        <img src="media/home-network-map.svg?v=20261217-1" width="3140" height="1208" loading="lazy" decoding="async" alt="中国出港直飞货运航线网络示意图：蓝色弧线从中国各口岸连往欧洲、北美、中东、非洲与大洋洲航点">
+        <span class="home-network-legend">
+          <span><i></i>中国出港口岸</span>
+          <span><i class="is-dim"></i>海外航点</span>
+          <span class="home-network-note">示意图，班期以航司确认为准</span>
+        </span>
+      </a>
     </section>
 
     <!-- 2. 精选实务笔记专栏 -->
@@ -451,57 +468,6 @@
       } else {
         hydrateFeaturedNotes();
       }
-
-      var path = document.getElementById("home-flight-path");
-      var plane = document.getElementById("home-flight-plane");
-      if (!path || !plane || typeof path.getTotalLength !== "function") return;
-      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-      var totalLen = path.getTotalLength();
-      path.style.strokeDasharray = totalLen.toFixed(2);
-
-      var FLIGHT_MS = 5600;
-      var HOLD_MS = 1600;
-      var FADE_MS = 700;
-      var CYCLE_MS = FLIGHT_MS + HOLD_MS + FADE_MS;
-      var startTs = null;
-
-      function easeInOutCubic(t) {
-        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      }
-
-      function setPose(progress, opacity) {
-        var s = progress * totalLen;
-        var pt = path.getPointAtLength(s);
-        var p1 = path.getPointAtLength(Math.max(0, s - 2.5));
-        var p2 = path.getPointAtLength(Math.min(totalLen, s + 2.5));
-        var deg = Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI;
-
-        path.style.strokeDashoffset = ((1 - progress) * totalLen).toFixed(2);
-        path.style.opacity = opacity;
-        plane.setAttribute("transform", "translate(" + pt.x.toFixed(2) + "," + pt.y.toFixed(2) + ") rotate(" + deg.toFixed(2) + ")");
-        plane.style.opacity = opacity;
-      }
-
-      function tick(ts) {
-        if (!startTs) startTs = ts;
-        var elapsed = (ts - startTs) % CYCLE_MS;
-
-        if (elapsed <= FLIGHT_MS) {
-          var t = elapsed / FLIGHT_MS;
-          var p = easeInOutCubic(t);
-          var fadeIn = Math.min(1, elapsed / 320);
-          setPose(p, fadeIn.toFixed(3));
-        } else if (elapsed <= FLIGHT_MS + HOLD_MS) {
-          setPose(1, "1");
-        } else {
-          var fadeOut = 1 - (elapsed - FLIGHT_MS - HOLD_MS) / FADE_MS;
-          setPose(1, Math.max(0, fadeOut).toFixed(3));
-        }
-        window.requestAnimationFrame(tick);
-      }
-
-      window.requestAnimationFrame(tick);
     })();
   </script>
   <script src="feedback-board.js?v=20261217-1" defer></script>
