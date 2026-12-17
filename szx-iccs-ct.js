@@ -330,7 +330,7 @@
   }
 
   /**
-   * 依据 ICCS《国际货物交运协议（2025-03版）》第 6、7 项及 09:00-23:00 营业窗倒推死线
+   * 依据 ICCS《国际货物交运协议（2025-03版）》第 6、7 项及 09:00-23:00 营业窗倒推交运时限
    */
   function computeIccsDeadlines(etdIso, needs24hHold) {
     if (!etdIso) return null;
@@ -768,7 +768,7 @@
       lines.push("• 机型选舱建议：高度符合宽体客机腹舱限制（≤1.60m），确认大型 CT 排程后可同步比选宽体客机腹舱平板与全货机主舱。");
     }
     if (deadlines) {
-      lines.push("• 参考时间节点（以计划起飞 " + deadlines.etdText + " 倒推）：ICCS 协议二次确认死线 " + deadlines.d1ConfirmText + "；" + (deadlines.needs24hHold ? "24h 隔离参考最晚入仓 " + deadlines.holdInText : "过机普货建议最晚办妥货单 " + deadlines.effectiveGateText) + "。");
+      lines.push("• 参考时间节点（以计划起飞 " + deadlines.etdText + " 倒推）：ICCS 协议二次确认截止时间 " + deadlines.d1ConfirmText + "；" + (deadlines.needs24hHold ? "24h 隔离参考最晚入仓 " + deadlines.holdInText : "过机普货建议最晚办妥货单 " + deadlines.effectiveGateText) + "。");
     }
     lines.push("（注：以上为口岸公开参数初筛，最终免拆/免隔离及装机可行性以实际交仓货站与执飞航司配载书面双确认为准。）");
     return lines.join("\n");
@@ -859,7 +859,6 @@
       $("ct-sc-all").checked = !!state.scAllOversize;
       $("ct-sc-single").checked = !!state.scSingleName;
       $("ct-sc-wood").checked = !!state.scWoodCrate;
-      $("ct-etd").value = state.etdIso || "";
 
       document.querySelectorAll("[data-mode]").forEach(function (btn) {
         btn.classList.toggle("is-active", btn.getAttribute("data-mode") === state.measureMode);
@@ -916,7 +915,6 @@
       state.scAllOversize = $("ct-sc-all").checked;
       state.scSingleName = $("ct-sc-single").checked;
       state.scWoodCrate = $("ct-sc-wood").checked;
-      state.etdIso = $("ct-etd").value || "";
       $("ct-sc-box").hidden = state.terminal !== "shenchang";
     }
 
@@ -1164,33 +1162,6 @@
         }).join("");
       }
 
-      // Deadlines card
-      var dlBox = $("ct-deadline-output");
-      if (!res.deadlines) {
-        dlBox.innerHTML = '<p class="ct-dl-placeholder">在左侧选填目标航班计划起飞时间（例如次日凌晨 <code>04:30</code> 全货机），自动按 <code>ICCS</code>《国际货物交运协议》倒推<strong>前一日 17:00 二次确认死线</strong>、<strong>09:00–23:00 收货窗最晚办妥时间</strong>及<strong>24h 法定隔离最晚入库线</strong>。</p>';
-      } else {
-        var d = res.deadlines;
-        dlBox.innerHTML = [
-          '<div class="ct-dl-grid">',
-          '  <div class="ct-dl-item is-accent">',
-          '    <span class="ct-dl-tag">协议第 6 项 · 强制二次确认</span>',
-          '    <strong>' + esc(d.d1ConfirmText) + ' 前</strong>',
-          '    <small>须先订舱并联系 ICCS 受理，再于起飞前一日 17:00 前向 ICCS 二次确认</small>',
-          '  </div>',
-          '  <div class="ct-dl-item ' + (d.needs24hHold ? '' : 'is-ok') + '">',
-          '    <span class="ct-dl-tag">协议第 7 项 · 过机办妥货单</span>',
-          '    <strong>' + esc(d.effectiveGateText) + ' 前</strong>',
-          '    <small>' + (d.windowAdjusted ? ('理论 D-6h 为 ' + esc(d.rawCutoffText) + '（处夜间闭闸段），已校准至 23:00 收货关闸前') : '按 09:00–23:00 收货窗及普货 D-6h 死线测算（大件建议提前 2–4h 到仓）') + '</small>',
-          '  </div>',
-          '  <div class="ct-dl-item ' + (d.needs24hHold ? 'is-warn' : '') + '">',
-          '    <span class="ct-dl-tag">第 49 条 · 24h 隔离入库</span>',
-          '    <strong>' + esc(d.holdInText) + ' 前</strong>',
-          '    <small>按 ≥24h 库内隔离 + 6h 结载缓冲测算' + (d.savedHours > 0 && !d.needs24hHold ? ('（过大型 CT 约省 ~' + d.savedHours + ' 小时压库）') : '（起算点以货站签收入库为准）') + '</small>',
-          '  </div>',
-          '</div>'
-        ].join("");
-      }
-
       // Belly bonus & 5 Aircraft tiers
       var bonusEl = $("ct-belly-bonus");
       bonusEl.hidden = !res.aircraft.bellyBonus;
@@ -1296,7 +1267,7 @@
     });
 
     // Bind numeric & select inputs
-    ["ct-L", "ct-W", "ct-H", "ct-kg", "ct-pcs", "ct-pad-lw", "ct-pad-h", "ct-pad-kg", "ct-uld-code", "ct-shoring-kg", "ct-terminal", "ct-sc-all", "ct-sc-single", "ct-sc-wood", "ct-etd"].forEach(function (id) {
+    ["ct-L", "ct-W", "ct-H", "ct-kg", "ct-pcs", "ct-pad-lw", "ct-pad-h", "ct-pad-kg", "ct-uld-code", "ct-shoring-kg", "ct-terminal", "ct-sc-all", "ct-sc-single", "ct-sc-wood"].forEach(function (id) {
       var el = $(id);
       if (!el) return;
       el.addEventListener("input", renderAll);
@@ -1338,31 +1309,10 @@
       }
     });
 
-    // Tomorrow 04:30 AM night-freighter ETD helper
-    $("ct-fill-etd-btn").addEventListener("click", function () {
-      var now = new Date();
-      var tmr = new Date(now.getTime() + 24 * 3600 * 1000);
-      var y = tmr.getFullYear();
-      var m = String(tmr.getMonth() + 1).padStart(2, "0");
-      var d = String(tmr.getDate()).padStart(2, "0");
-      state.etdIso = y + "-" + m + "-" + d + "T04:30";
-      $("ct-etd").value = state.etdIso;
-      renderAll();
-    });
-    $("ct-clear-etd-btn").addEventListener("click", function () {
-      state.etdIso = "";
-      $("ct-etd").value = "";
-      renderAll();
-    });
-
     // Copy buttons
     $("ct-copy-client").addEventListener("click", function () {
       if (!latestEval || !latestEval.valid) return;
       copyWithFallback(latestEval.copy.client, $("ct-copy-client"), "✓ 已复制客户评估话术", "发客户稳健评估话术");
-    });
-    $("ct-copy-gha").addEventListener("click", function () {
-      if (!latestEval || !latestEval.valid) return;
-      copyWithFallback(latestEval.copy.gha, $("ct-copy-gha"), "✓ 已复制双确认核实单", "问货站/航司双确认核实单");
     });
     $("ct-copy-link").addEventListener("click", function () {
       copyWithFallback(window.location.href, $("ct-copy-link"), "✓ 已复制带参链接", "当前审查分享链接");

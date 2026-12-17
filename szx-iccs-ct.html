@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>深圳机场（ICCS）大型 CT 安检机过机尺寸审查与超规选港自检台｜笔记｜冯瑞智</title>
-  <meta name="description" content="依据《民用航空安全检查规则》第 48、49 条与深圳机场国际货站（ICCS）公示规格（大型 CT 3.17×2.44×3.00m / 6.8t、常规 X 光机 1.53×1.80m / 2.5t），在线核查超规货物与 BUP 整板能否过机、双通道 1:1 截面余量、机型舱门匹配及起飞前一日 17:00 确认死线。">
+  <meta name="description" content="依据《民用航空安全检查规则》第 48、49 条与深圳机场国际货站（ICCS）公示规格（大型 CT 3.17×2.44×3.00m / 6.8t、常规 X 光机 1.53×1.80m / 2.5t），在线核查超规货物与 BUP 整板能否过机、双通道 1:1 截面余量、机型舱门匹配及起飞前一日 17:00 确认时限。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=20261216-3">
   <link rel="canonical" href="https://fengruizhi.cc/szx-iccs-ct.html">
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="深圳机场（ICCS）大型 CT 安检过机与超规选港自检台｜冯瑞智 · 深圳大运">
-  <meta property="og:description" content="一键审查大件货物与 PMC 预组板能否通过深圳国际货站大型 CT（3.17×2.44×3.00m / 6.8t），同步校验民航安检第 48/49 条红线、深畅货站边界、五档机型舱门与 D-1 17:00 确认死线。">
+  <meta property="og:description" content="一键审查大件货物与 PMC 预组板能否通过深圳国际货站大型 CT（3.17×2.44×3.00m / 6.8t），同步校验民航安检第 48/49 条红线、深畅货站边界、五档机型舱门与前一日 17:00 确认时限。">
   <meta property="og:image" content="https://fengruizhi.cc/og-cover.png">
   <meta property="og:url" content="https://fengruizhi.cc/szx-iccs-ct.html">
   <meta property="og:type" content="website">
@@ -25,7 +25,7 @@
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
         "inLanguage": "zh-CN",
-        "description": "依据《民用航空安全检查规则》第 48/49 条与深圳机场国际货站（ICCS）公示规格打造的超规货物安检过机、预组板包络与交运死线核算工具。",
+        "description": "依据《民用航空安全检查规则》第 48/49 条与深圳机场国际货站（ICCS）公示规格打造的超规货物安检过机、预组板包络与机型舱门核查工具。",
         "author": { "@type": "Person", "name": "冯瑞智", "url": "https://fengruizhi.cc/" }
       },
       {
@@ -900,7 +900,7 @@
 
     <div class="ct-head">
       <h1>深圳 ICCS 大型 CT <span style="display:inline-block;">过机与超规选港自检台</span></h1>
-      <p>整合《民用航空安全检查规则》第 48 / 49 条、<code>ICCS</code> 公示包络及《国际货物交运协议》死线：一步预审地面能否过机、五档飞机舱门匹配与起飞前一日 <code>17:00</code> 二次确认节点。</p>
+      <p>整合《民用航空安全检查规则》第 48 / 49 条与 <code>ICCS</code> 公示包络：一步预审地面能否过机、<code>1:1</code> 双通道净空余量与五档飞机舱门匹配。</p>
     </div>
 
     <div class="ct-kpi-strip" aria-label="深圳国际货站公示安检参数速览">
@@ -1043,25 +1043,16 @@
           </div>
         </div>
 
-        <div class="ct-field-block">
+        <div class="ct-field-block" style="margin-bottom:0;">
           <span class="ct-field-label">现场开箱排疑许可</span>
           <div class="ct-seg-row is-two" role="group" aria-label="开箱限制">
             <button type="button" class="ct-seg-btn is-active" data-openbox="allow">可派员配合开箱排疑</button>
             <button type="button" class="ct-seg-btn" data-openbox="forbid">无尘真空 / 合同严禁开箱</button>
           </div>
         </div>
-
-        <div class="ct-field-block" style="margin-bottom:0;">
-          <label class="ct-field-label" for="ct-etd">选填计划起飞时间（自动倒推 D-1 17:00 二次确认死线）</label>
-          <div class="ct-etd-row">
-            <input id="ct-etd" type="datetime-local">
-            <button id="ct-fill-etd-btn" type="button" class="ct-btn-sm">代入次日 04:30 货机</button>
-            <button id="ct-clear-etd-btn" type="button" class="ct-btn-sm">清空</button>
-          </div>
-        </div>
       </div>
 
-      <!-- Right Column: Live Verdict + 1:1 Dual-View SVG + Warnings + Deadlines -->
+      <!-- Right Column: Live Verdict + 1:1 Dual-View SVG + Warnings -->
       <div class="ct-card">
         <h2 class="ct-card-title">
           <span>2. 地面安检过机结论与 1:1 包络比对</span>
@@ -1075,7 +1066,7 @@
           <div id="ct-eff-strip" class="ct-eff-strip"></div>
         </div>
 
-        <div class="ct-stage-wrap">
+        <div class="ct-stage-wrap" style="margin-bottom:0;">
           <svg id="ct-tunnel-svg" viewBox="0 0 620 256" style="width:100%;height:auto;display:block;" role="img" aria-label="常规X光机与大型CT通道1比1尺寸包络对比图"></svg>
           <div class="ct-clearance-grid">
             <div id="ct-clr-nx" class="ct-clr-box">
@@ -1097,12 +1088,7 @@
           </div>
         </div>
 
-        <div id="ct-warnings-list" class="ct-warnings-stack" hidden></div>
-
-        <div class="ct-deadline-box">
-          <div class="ct-deadline-head">⏱ ICCS 交运协议死线与 24h 隔离倒推对照（09:00–23:00 收货窗）</div>
-          <div id="ct-deadline-output"></div>
-        </div>
+        <div id="ct-warnings-list" class="ct-warnings-stack" style="margin-top:12px;margin-bottom:0;" hidden></div>
       </div>
     </section>
 
@@ -1122,7 +1108,6 @@
       <div class="ct-actions-bar">
         <div class="ct-copy-group">
           <button id="ct-copy-client" type="button" class="ct-btn-sm is-primary">复制【发客户稳健评估话术】</button>
-          <button id="ct-copy-gha" type="button" class="ct-btn-sm">复制【问货站/航司双确认核实单】</button>
         </div>
         <div class="ct-nav-group">
           <a id="ct-to-uld" class="ct-btn-sm" href="uld.html#wb=1">带尺寸去 ULD 看板核 15 机型舱门与垫木 →</a>
@@ -1174,7 +1159,7 @@
               <td><strong>第 49 条（物理无法过机）</strong>：装机前<strong>隔离停放至少 <code>24 小时</code> + 爆炸物探测检查</strong>（<code>ICCS</code> 站内细则另含入库前开箱/认可检查）。<br><strong>第 48 条（已过机但图像不清/有疑点）</strong>：必须<strong>开箱包检查等排疑</strong>（代理须在场），<strong>无法排疑须作退运处理</strong>——隔离静置不能替代过机排疑。</td>
             </tr>
             <tr>
-              <td><strong>交运死线与二次确认</strong></td>
+              <td><strong>交运时限与二次确认</strong></td>
               <td>出港交货窗 <code>09:00–23:00</code>；《国际货物交运协议（2025-03版）》第 6、7 项</td>
               <td>已订舱普货须提前 <code>6 小时</code>（快件交快件监管中心、提前 <code>4 小时</code>）办妥货单交运；<strong>超大、超重或大宗货物须事先联系 <code>ICCS</code> 受理，并于航班起飞前一日 <code>17:00</code> 前再次确认</strong>（客服 <code>400-0520-109</code> / 业务 <code>0755-29982543</code>）。</td>
             </tr>
@@ -1212,7 +1197,7 @@
     </div>
   </footer>
 
-  <script src="szx-iccs-ct.js?v=20261217-1" defer></script>
+  <script src="szx-iccs-ct.js?v=20261217-4" defer></script>
   <script src="feedback-board.js?v=20261217-1" defer></script>
 </body>
 </html>
