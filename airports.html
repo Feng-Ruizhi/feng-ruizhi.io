@@ -306,6 +306,10 @@
       color: var(--ag-pend);
       border-color: var(--ag-pend-bd);
     }
+    .ag-field input.is-invalid {
+      border-color: #DC2626 !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+    }
 
     .ag-tier-badge {
       display: inline-flex;
@@ -1135,11 +1139,11 @@
             </div>
             <div class="ag-field">
               <label for="ag-st-rate1">基础逾期单价（每 kg·天）</label>
-              <input id="ag-st-rate1" type="number" min="0" step="0.01" value="0.50">
+              <input id="ag-st-rate1" type="number" min="0" step="0.01" value="" placeholder="如 0.45（按当地货站价目表）">
             </div>
             <div class="ag-field">
               <label for="ag-st-min-fee">每票最低收费 Minimum（选填）</label>
-              <input id="ag-st-min-fee" type="number" min="0" step="1" value="150">
+              <input id="ag-st-min-fee" type="number" min="0" step="1" value="" placeholder="选填，如 150">
             </div>
             <div class="ag-field">
               <label for="ag-st-step-day">阶梯跳涨门槛（计费满 N 天后，0=无）</label>
@@ -1159,11 +1163,11 @@
               </div>
               <div class="ag-res-box is-accent">
                 <span>预计滞仓总额</span>
-                <strong id="ag-out-total">USD 1,500.00</strong>
+                <strong id="ag-out-total">待填逾期单价</strong>
               </div>
               <div class="ag-res-box">
                 <span>折合单公斤额外成本</span>
-                <strong id="ag-out-unit">USD 1.50 / kg</strong>
+                <strong id="ag-out-unit">—</strong>
               </div>
             </div>
 
@@ -1211,6 +1215,96 @@
         </div>
       </div>
     </section>
+
+    <nav class="tools-switcher" aria-label="学习工具列表" style="margin-top:28px;margin-bottom:0;">
+      <a class="tool-card" href="calculator.html">
+        <div>
+          <h2>空运分泡、阶梯靠级与双渠道比价计算器</h2>
+          <p>支持多规箱单秒贴、1:167 与 ÷6000 主单切换、分 8 成至不分泡单调总价测算、+45～+1000kg 自动靠级比选与 A/B 渠道 PK。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入分泡计算器 →</span>
+          <span>1:167 / ÷6000</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="uld.html">
+        <div>
+          <h2>空运 ULD 板型 3D 与客/货机舱门限重看板</h2>
+          <p>8 种常规集装板 360° 模型与实拍图、15 款主流机型 1:1 舱门过门模拟、不可叠放占板数与算垫木工作台。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入宽屏交互看板 →</span>
+          <span>8 板型 × 15 机型</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="routes.html">
+        <div>
+          <h2>全球航司运力与航点检索引擎</h2>
+          <p>融合 28 家航司集团时刻表与航线网络，支持航点反查、货带 O-D 比选与 main-deck 舱门反向筛线。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入全球航线库 →</span>
+          <span>28 航司 × 510 站</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="winds.html">
+        <div>
+          <h2>中国出港四季高空风向与 MTOW 载量看板</h2>
+          <p>动态可视化五大洲际货运走廊西风急流季节规律，以及欧线冬季顶风增油挤占商业 payload 算账模拟器。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入风向与载量看板 →</span>
+          <span>四季风场 × 载损模拟</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="flight-check.html">
+        <div>
+          <h2>当日航班起降动态与延误批量核查台</h2>
+          <p>支持 Excel 与微信航班号整列粘贴、3 字 ICAO 航司码自动转换、跨夜红眼 Freighter 回溯与一键生成交接简报。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入航班批量核查台 →</span>
+          <span>STD / ETD / ATD · ATA</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="battery-check.html">
+        <div>
+          <h2>带电空运 PAX / CAO 合规自检台</h2>
+          <p>覆盖锂离子（PI965–967）、锂金属（PI968–970）与钠离子（PI976–978），含单箱净重反算与 2026 SoC 红线校验。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入带电自检台 →</span>
+          <span>PI965–970 / 976–978</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="awb.html">
+        <div>
+          <h2>空运主单（AWB）反查校验与 SHC / 实务术语词典</h2>
+          <p>3 位前缀反查全球 143 家航司、11 位主单 Mod 7 校验位查错，内置 54 个 SHC 特货代码与 79 条实务术语词典。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入 AWB 与术语速查台 →</span>
+          <span>143 前缀 × Mod 7 × SHC</span>
+        </div>
+      </a>
+
+      <div class="tool-card is-current" aria-current="true">
+        <div>
+          <h2>全球货运机场地面实操档案与滞仓试算台</h2>
+          <p>拆解 12 座核心货运口岸的货站拆板、RFS 卡转替代、旺季拉货、清关红线与滞仓费风险试算，支持多口岸同屏对比。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>当前所在工具台 ↑</span>
+          <span>12 口岸 × 6 维骨架</span>
+        </div>
+      </div>
+    </nav>
   </main>
 
   <footer class="site-footer">
@@ -1218,6 +1312,7 @@
       <span>© 2026 冯瑞智 · 深圳大运国际航空货运（示意数字以航司及货站确认为准）</span>
       <div class="footer-links">
         <a href="index.html">返回首页</a>
+        <a href="daily-news.html">空运每日动态</a>
         <a href="notes.html">实务笔记</a>
         <a href="routes.html">全球航线库</a>
         <a href="calculator.html">分泡计算器</a>
@@ -1232,7 +1327,7 @@
   </footer>
 
   <script src="airports-data.js?v=20261216-1" defer></script>
-  <script src="airports.js?v=20261217-3" defer></script>
+  <script src="airports.js?v=20261218-1" defer></script>
   <script src="feedback-board.js?v=20261217-1" defer></script>
 </body>
 </html>

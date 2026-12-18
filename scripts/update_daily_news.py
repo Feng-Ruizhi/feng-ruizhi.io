@@ -397,9 +397,10 @@ CARRIER_NAME_TO_CODE = {
     "dhl air": ("D0", "carriers/d0.html"),
     "dhl aviation": ("D0", "carriers/d0.html"),
     "dhl express": ("D0", "carriers/d0.html"),
-    "dhl launches": ("D0", "carriers/d0.html"),
-    "dhl:": ("D0", "carriers/d0.html"),
+    "eat leipzig": ("QY", ""),
+    "european air transport": ("QY", ""),
     "atlas air": ("5Y", "carriers/5y.html"),
+    "atlas,": ("5Y", "carriers/5y.html"),
     "kalitta air": ("K4", "carriers/k4.html"),
     "ups airlines": ("5X", "carriers/5x.html"),
     "ups orders": ("5X", "carriers/5x.html"),
@@ -420,6 +421,10 @@ CARRIER_NAME_TO_CODE = {
     "air france klm martinair": ("AF/KL/MP", "carriers/afklmp.html"),
     "afklmp": ("AF/KL/MP", "carriers/afklmp.html"),
     "martinair": ("AF/KL/MP", "carriers/afklmp.html"),
+    "vietnam airlines": ("VN", ""),
+    "越南航空": ("VN", ""),
+    "my freighter": ("C6", ""),
+    "warsaw cargo": ("WC", ""),
     "fedex": ("FX", ""),
     "cma cgm air cargo": ("2C", ""),
     "msc air cargo": ("5Y/MSC", ""),
@@ -885,13 +890,36 @@ def extract_airports(text: str) -> list[str]:
     return found[:6]
 
 
-def extract_carriers(text: str) -> list[dict[str, str]]:
-    lower = text.lower()
-    found: dict[str, str] = {}
-    for phrase, (code, page) in CARRIER_NAME_TO_CODE.items():
-        if phrase in lower and code not in found:
-            found[code] = page
-    return [{"code": k, "page": v} for k, v in list(found.items())[:4]]
+DHL_FORWARDER_RE = re.compile(
+    r"(\bdhl\s+global\s+forwarding\b|\bdhl\s+gf\b|\bdhl\s+supply\s+chain\b|\bdhl\s+ecommerce\b|dhl\s*全球货运|敦豪全球货运)",
+    re.IGNORECASE,
+)
+EAT_LEIPZIG_RE = re.compile(r"(\beat\s+leipzig\b|\beuropean\s+air\s+transport\b|\bsubsidiary\s+eat\b)", re.IGNORECASE)
+DHL_OWN_AIRLINE_RE = re.compile(r"(\bdhl\s+air\b|\bdhl\s+air\s+uk\b|\bd0\b)", re.IGNORECASE)
+
+
+def extract_carriers(title: str, description: str = "") -> list[dict[str, str]]:
+    combined = f"{title} {description}".strip()
+    is_dhl_fwd = bool(DHL_FORWARDER_RE.search(combined)) and not bool(DHL_OWN_AIRLINE_RE.search(combined))
+    is_eat_only = bool(EAT_LEIPZIG_RE.search(combined)) and not bool(DHL_OWN_AIRLINE_RE.search(combined))
+
+    def _scan(segment: str) -> dict[str, str]:
+        lower = segment.lower()
+        found: dict[str, str] = {}
+        if is_eat_only and ("eat" in lower or "dhl" in lower):
+            found["QY"] = ""
+        for phrase, (code, page) in CARRIER_NAME_TO_CODE.items():
+            if code == "D0" and (is_dhl_fwd or is_eat_only):
+                continue
+            if phrase in lower and code not in found:
+                found[code] = page
+        return found
+
+    # 优先从标题提取新闻主角航司；仅当标题未命中任何航司时才扫描摘要（避免正文背景对比误挂竞品航司）
+    found_map = _scan(title)
+    if not found_map and description:
+        found_map = _scan(description)
+    return [{"code": k, "page": v} for k, v in list(found_map.items())[:4]]
 
 
 def extract_ghas(text: str) -> list[str]:
@@ -920,10 +948,10 @@ def normalize_token(tok: str) -> str:
     t = t.replace("liège", "liege")
     if t in ("freighters", "777fs", "747fs", "767fs"):
         t = t[:-1]
-    if t.startswith("b777"):
-        t = t[1:]
-    if t.startswith("b747"):
-        t = t[1:]
+    if re.fullmatch(r"b?777(?:-[0-9a-z]+)?f?", t):
+        t = "777f"
+    if re.fullmatch(r"b?747(?:-[0-9a-z]+)?f?", t):
+        t = "747f"
     if t == "nca":
         t = "nippon"
     if t in ("heathrow", "uk"):
@@ -983,7 +1011,7 @@ def cluster_articles(raw_items: list[dict[str, Any]]) -> list[dict[str, Any]]:
         full_text = f"{it['title']} {it['description']}"
         it["_tokens"] = tokenize_for_cluster(it["title"])
         it["_airports"] = extract_airports(full_text)
-        it["_carriers"] = extract_carriers(full_text)
+        it["_carriers"] = extract_carriers(it["title"], it["description"])
         it["_carrierCodes"] = {c["code"] for c in it["_carriers"]}
         it["_ghas"] = extract_ghas(full_text)
 
@@ -1136,17 +1164,17 @@ def heuristic_classify(cluster: dict[str, Any]) -> tuple[str, str, str]:
         region = "非洲"
 
     # 状态判定
-    if re.search(r"\b(strike|disruption|delay|suspend|halt|close|accident|warning|weather)\b|停航|延误|罢工|预警|暂停", text):
+    if re.search(r"\b(strike|disruption|delay|suspend|halt|close|accident|warning|weather)\b|停航|延误|罢工|预警|暂停|被查|落马|调查|处罚", text):
         status = "运行预警"
-    elif re.search(r"\b(mou|memorandum|plans to|eyes|forecast|predicts|outlook|considers|proposes)\b|备忘录|计划|拟|预测|展望", text):
+    elif re.search(r"\b(tonnage|volume|revenue|profit|statistics|report|index|rates|q1|q2|q3|q4|monthly|forecast|predicts|outlook)\b|吞吐量|财报|统计|指数|同比增长|预测|预计|展望|未来\s*\d+\s*年|到\s*20[3-9]\d\s*年", text):
+        status = "数据/财报"
+    elif re.search(r"\b(mou|memorandum|plans to|eyes|considers|proposes|explore)\b|备忘录|计划|拟|探索|意向", text):
         status = "意向/规划"
     elif re.search(r"\b(signs|partnership|agreement|pact|contract|awards|renews|selects|alliance|joint venture)\b|签约|合作|协议|中标", text):
         status = "签约/合作"
     elif re.search(r"\b(orders|delivers|opens terminal|certification|obtains|completes|expansion)\b|订单|交付|投用|获批|认证", text):
         status = "机队/基建"
-    elif re.search(r"\b(tonnage|volume|revenue|profit|statistics|report|index|rates|q1|q2|q3|q4|monthly)\b|吞吐量|财报|统计|指数|同比增长", text):
-        status = "数据/财报"
-    elif re.search(r"\b(from [a-z]+ \d|starting|will launch|set to launch|1q27|2q27)\b|定于|将开通", text):
+    elif re.search(r"\b(from [a-z]+ \d|starting|will launch|set to launch|1q27|2q27)\b|定于|将于|将开通|起开通", text):
         status = "官宣定档"
     else:
         status = "已生效/实飞"
@@ -1334,6 +1362,225 @@ def has_cjk(s: str) -> bool:
     return any("\u4e00" <= ch <= "\u9fff" for ch in (s or ""))
 
 
+RAW_SEO_TITLE_RE = re.compile(
+    r"(_新浪|_腾讯|_网易|_搜狐|7x24快讯|\|[A-Za-z0-9\u4e00-\u9fff]{1,12}\|[A-Za-z0-9\u4e00-\u9fff]{1,12})"
+)
+
+
+def is_genuinely_curated(it: dict[str, Any]) -> bool:
+    """校验条目是否真正完成了中文结构化精编（拦截未精编的中文门户标题复读稿与 SEO 尾巴）。"""
+    if not it or not it.get("curated"):
+        return False
+    title = (it.get("title") or "").strip()
+    summary = (it.get("summary") or "").strip()
+    raw_title = (it.get("rawTitle") or "").strip()
+    highlight = (it.get("highlight") or "").strip()
+    if not title or not summary or not highlight or not has_cjk(title):
+        return False
+    if summary == title or (raw_title and summary == raw_title):
+        return False
+    if RAW_SEO_TITLE_RE.search(title):
+        return False
+    return True
+
+
+def normalize_source_url(url: str) -> str:
+    u = (url or "").strip()
+    if not u:
+        return ""
+    u = re.sub(r"[?&](?:oc=5|utm_[a-z_]+=[^&]+)", "", u)
+    return u.rstrip("?&/")
+
+
+def build_item_jumps(carrier_objs: list[dict[str, str]], airports: list[str]) -> list[dict[str, str]]:
+    jumps: list[dict[str, str]] = []
+    seen_hrefs: set[str] = set()
+    for cr in carrier_objs:
+        page = cr.get("page") or ""
+        if page and page not in seen_hrefs:
+            seen_hrefs.add(page)
+            jumps.append({"label": f"{cr['code']} 航司专馆", "href": page, "kind": "carrier"})
+    for ap in airports[:3]:
+        r_href = f"routes.html#q={ap}"
+        if r_href not in seen_hrefs:
+            seen_hrefs.add(r_href)
+            jumps.append({"label": f"{ap} 航线检索", "href": r_href, "kind": "route"})
+        if ap in SITE_GROUND_AIRPORTS:
+            a_href = f"airports.html#airport={ap}"
+            if a_href not in seen_hrefs:
+                seen_hrefs.add(a_href)
+                jumps.append({"label": f"{ap} 地面与GHA档案", "href": a_href, "kind": "airport"})
+    return jumps[:5]
+
+
+def _item_carrier_codes(it: dict[str, Any]) -> set[str]:
+    crs = it.get("carriers") or []
+    out: set[str] = set()
+    for c in crs:
+        if isinstance(c, dict) and c.get("code"):
+            out.add(c["code"])
+        elif isinstance(c, str) and c:
+            out.add(c)
+    return out
+
+
+def items_are_same_event(a: dict[str, Any], b: dict[str, Any]) -> bool:
+    """跨轮次/归档级同一事件判定：共同原文 URL 或 96h 内同主体高重合度标题。"""
+    if abs((a.get("pubTs") or 0) - (b.get("pubTs") or 0)) > 96 * 3600:
+        return False
+    urls_a = {normalize_source_url(s.get("url", "")) for s in (a.get("sources") or []) if s.get("url")} - {""}
+    urls_b = {normalize_source_url(s.get("url", "")) for s in (b.get("sources") or []) if s.get("url")} - {""}
+    if urls_a and urls_b and (urls_a & urls_b):
+        return True
+
+    aps_a = set(a.get("airports") or [])
+    aps_b = set(b.get("airports") or [])
+    if aps_a and aps_b and not (aps_a & aps_b):
+        return False
+
+    crs_a = _item_carrier_codes(a)
+    crs_b = _item_carrier_codes(b)
+    if crs_a and crs_b and not (crs_a & crs_b):
+        return False
+
+    tok_a = tokenize_for_cluster(f"{a.get('title', '')} {a.get('rawTitle', '')}")
+    tok_b = tokenize_for_cluster(f"{b.get('title', '')} {b.get('rawTitle', '')}")
+    if not tok_a or not tok_b:
+        return False
+    inter = len(tok_a & tok_b)
+    union = len(tok_a | tok_b)
+    if len(crs_a & crs_b) >= 2 and inter >= 3:
+        return True
+    jaccard = inter / union if union else 0.0
+    overlap = inter / min(len(tok_a), len(tok_b))
+    bonus = 0.0
+    if len(crs_a & crs_b) >= 2 and inter >= 2:
+        bonus = 0.28
+    elif (crs_a & crs_b) and (aps_a & aps_b) and inter >= 2:
+        bonus = 0.24
+    elif (crs_a & crs_b) and inter >= 3:
+        bonus = 0.18
+    elif len(aps_a & aps_b) >= 2 and inter >= 2:
+        bonus = 0.24
+    return (max(jaccard, overlap * 0.78) + bonus) >= 0.48
+
+
+def merge_source_lists(primary_srcs: list[dict[str, Any]], extra_srcs: list[dict[str, Any]], limit: int = 6) -> list[dict[str, Any]]:
+    combined = list(primary_srcs or []) + list(extra_srcs or [])
+    combined.sort(
+        key=lambda s: (
+            0 if s.get("social") else 1,
+            1 if s.get("direct") else 0,
+        ),
+        reverse=True,
+    )
+    out: list[dict[str, Any]] = []
+    seen_names: set[str] = set()
+    seen_urls: set[str] = set()
+    for s in combined:
+        if not s or not s.get("url"):
+            continue
+        nu = normalize_source_url(s["url"])
+        nm = (s.get("name") or "").strip().lower()
+        if (nu and nu in seen_urls) or (nm and nm in seen_names):
+            continue
+        if nu:
+            seen_urls.add(nu)
+        if nm:
+            seen_names.add(nm)
+        out.append(s)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def consolidate_historical_items(items_list: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """对历史归档与当期条目执行跨轮次去重合并、航司主体校准与跳链规范化。"""
+    # 排序：真正精编 > 主流媒体（非纯社媒待核） > 多源印证 > 摘要完整 > 最新时间
+    ranked = sorted(
+        items_list,
+        key=lambda it: (
+            1 if is_genuinely_curated(it) else 0,
+            0 if (it.get("isSocialLead") or it.get("statusTag") == "社媒线索/待核") else 1,
+            it.get("sourceCount") or len(it.get("sources") or []),
+            len(it.get("highlight") or ""),
+            it.get("pubTs") or 0,
+        ),
+        reverse=True,
+    )
+
+    groups: list[dict[str, Any]] = []
+    for it in ranked:
+        matched = None
+        for grp in groups:
+            if items_are_same_event(it, grp["canon"]) or any(items_are_same_event(it, m) for m in grp["members"]):
+                matched = grp
+                break
+        if matched is None:
+            groups.append({"canon": dict(it), "members": [it]})
+        else:
+            matched["members"].append(it)
+
+    consolidated: list[dict[str, Any]] = []
+    for grp in groups:
+        canon = dict(grp["canon"])
+        members = grp["members"]
+        if not is_genuinely_curated(canon):
+            continue
+
+        merged_srcs: list[dict[str, Any]] = []
+        for m in members:
+            merged_srcs = merge_source_lists(merged_srcs, m.get("sources") or [], limit=6)
+
+        merged_aps: list[str] = []
+        for m in members:
+            for ap in m.get("airports") or []:
+                if ap not in merged_aps and ap in KNOWN_AIRPORTS and ap not in AMBIGUOUS_3LETTER_STOPWORDS:
+                    merged_aps.append(ap)
+
+        merged_ghas: list[str] = []
+        for m in members:
+            for g in m.get("ghas") or []:
+                if g not in merged_ghas:
+                    merged_ghas.append(g)
+
+        # 用合并簇的全部标题与摘要重新做精准航司主体识别（自动剥离 DHL Global Forwarding -> D0 等历史误标）
+        all_titles = " | ".join(f"{m.get('title', '')} {m.get('rawTitle', '')}" for m in members)
+        all_descs = " ".join(m.get("summary", "") for m in members)
+        clean_carrier_objs = extract_carriers(all_titles, all_descs)
+
+        is_social_only = bool(merged_srcs) and all(bool(s.get("social")) for s in merged_srcs)
+        latest_m = max(members, key=lambda m: m.get("pubTs") or 0)
+
+        canon["sources"] = merged_srcs
+        canon["sourceCount"] = len(merged_srcs)
+        canon["airports"] = merged_aps[:5]
+        canon["carriers"] = [c["code"] for c in clean_carrier_objs]
+        canon["ghas"] = merged_ghas[:4]
+        canon["isSocialLead"] = is_social_only
+        if canon.get("statusTag") == "社媒线索/待核" and not is_social_only:
+            _, _, upgraded_st = heuristic_classify({
+                "rawTitle": canon.get("rawTitle") or canon.get("title") or "",
+                "rawDescription": canon.get("summary") or "",
+                "ghas": canon["ghas"],
+                "defaultRegion": canon.get("region") or "全球",
+            })
+            canon["statusTag"] = upgraded_st
+        elif is_social_only:
+            canon["statusTag"] = "社媒线索/待核"
+
+        canon["pubTs"] = latest_m.get("pubTs") or canon.get("pubTs") or 0
+        canon["publishedUtc"] = latest_m.get("publishedUtc") or canon.get("publishedUtc") or ""
+        canon["publishedDate"] = latest_m.get("publishedDate") or canon.get("publishedDate") or ""
+        canon["publishedBjt"] = latest_m.get("publishedBjt") or canon.get("publishedBjt") or ""
+        canon["jumps"] = build_item_jumps(clean_carrier_objs, canon["airports"])
+        canon["curated"] = True
+        consolidated.append(canon)
+
+    consolidated.sort(key=lambda x: x.get("pubTs", 0), reverse=True)
+    return consolidated
+
+
 def load_existing_cache(js_path: Path, archive_dir: Path) -> dict[str, dict[str, Any]]:
     """加载已归档且已真正完成中文编译的历史条目，用于增量指纹复用。"""
     cache: dict[str, dict[str, Any]] = {}
@@ -1342,7 +1589,7 @@ def load_existing_cache(js_path: Path, archive_dir: Path) -> dict[str, dict[str,
             try:
                 data = json.loads(p.read_text(encoding="utf-8"))
                 for it in data.get("items", []):
-                    if it.get("id") and it.get("curated") and has_cjk(it.get("title", "")):
+                    if it.get("id") and is_genuinely_curated(it):
                         cache[it["id"]] = it
             except Exception:
                 continue
@@ -1353,7 +1600,7 @@ def load_existing_cache(js_path: Path, archive_dir: Path) -> dict[str, dict[str,
             if idx != -1:
                 data = json.loads(raw[idx:].rstrip().rstrip(";"))
                 for it in data.get("items", []):
-                    if it.get("id") and it.get("curated") and has_cjk(it.get("title", "")):
+                    if it.get("id") and is_genuinely_curated(it):
                         cache[it["id"]] = it
         except Exception:
             pass
@@ -1382,11 +1629,42 @@ def enrich_clusters(
     llm_results: dict[str, dict[str, Any]] = {}
     engine_mode = "cache_or_curated"
 
+    # 跨轮次同事件指针对齐：若新簇与历史缓存条目共享原文 URL 或属同一事件，继承原稳定 ID（保障外部分享 #id= 永不失效，且社媒线索跟进后原地转正）
+    cached_list = list(existing_cache.values())
+    used_cache_ids: set[str] = set()
     for cl in clusters:
         cid = cl["id"]
+        if cid in existing_cache:
+            used_cache_ids.add(cid)
+            continue
+        cl_probe = {
+            "title": cl["rawTitle"],
+            "rawTitle": cl["rawTitle"],
+            "pubTs": cl["pubTs"],
+            "airports": cl["airports"],
+            "carriers": cl["carriers"],
+            "sources": cl["sources"],
+        }
+        for old_it in cached_list:
+            oid = old_it["id"]
+            if oid in used_cache_ids:
+                continue
+            if items_are_same_event(cl_probe, old_it):
+                cl["id"] = oid
+                cl["sources"] = merge_source_lists(cl["sources"], old_it.get("sources") or [], limit=6)
+                cl["sourceCount"] = len(cl["sources"])
+                used_cache_ids.add(oid)
+                break
+
+    for cl in clusters:
+        cid = cl["id"]
+        is_social_only = all(bool(s.get("social")) for s in cl["sources"])
         if cid in override_map:
             llm_results[cid] = override_map[cid]
         elif cid not in existing_cache:
+            to_translate.append(cl)
+        elif (existing_cache[cid].get("isSocialLead") or existing_cache[cid].get("statusTag") == "社媒线索/待核") and not is_social_only:
+            # 原本仅是 X 社媒待核线索，本轮已有主流媒体报道并入：强制送入大模型按正式报道重新精编并原地升级转正
             to_translate.append(cl)
 
     if to_translate and (gemini_key or openai_key):
@@ -1462,10 +1740,18 @@ def enrich_clusters(
         cur = llm_results.get(cid, {})
         title_cand = (cur.get("title") or "").strip()
         summary_cand = (cur.get("summary") or "").strip()
-        is_curated = bool(title_cand and summary_cand and has_cjk(title_cand))
+        highlight_cand = (cur.get("highlight") or "").strip()
+        is_curated = bool(
+            title_cand
+            and summary_cand
+            and highlight_cand
+            and has_cjk(title_cand)
+            and summary_cand != title_cand
+            and not RAW_SEO_TITLE_RE.search(title_cand)
+        )
 
-        # 硬保护锁：无论因未配 Key 还是单次 API 波动未拿到中文编译结果，绝不将纯英文生肉推入公网中文页面
-        if not is_curated and cl["lang"] != "zh":
+        # 硬保护锁：无论英文还是中文源，未完成大模型结构化精编（如标题复读、带门户 SEO 尾巴、缺看点）一律拦截，绝不带病上线
+        if not is_curated:
             continue
 
         cat = cur.get("category") if cur.get("category") in VALID_CATEGORIES else cat_fb
@@ -1480,25 +1766,18 @@ def enrich_clusters(
             aps = [
                 a for a in cur["airports"]
                 if isinstance(a, str) and re.fullmatch(r"[A-Z]{3}", a) and a not in AMBIGUOUS_3LETTER_STOPWORDS
-            ][:6]
+            ][:5]
         else:
-            aps = cl["airports"]
+            aps = cl["airports"][:5]
 
-        title = (cur.get("title") or cl["rawTitle"]).strip()
-        summary = (cur.get("summary") or cl["rawDescription"] or cl["rawTitle"]).strip()
-        highlight = (cur.get("highlight") or "").strip()
+        title = title_cand
+        summary = summary_cand
+        highlight = highlight_cand
         if is_social_only and "待核" not in highlight and "线索" not in highlight:
             highlight = ("源自官方社媒快讯线索，待航司或口岸官方公告进一步核实。" + (" " + highlight if highlight else "")).strip()
 
-        # 生成站内工具直达跳链
-        jumps: list[dict[str, str]] = []
-        for cr in cl["carriers"]:
-            if cr.get("page"):
-                jumps.append({"label": f"{cr['code']} 航司专馆", "href": cr["page"], "kind": "carrier"})
-        for ap in aps[:3]:
-            jumps.append({"label": f"{ap} 航线检索", "href": f"routes.html#q={ap}", "kind": "route"})
-            if ap in SITE_GROUND_AIRPORTS:
-                jumps.append({"label": f"{ap} 地面与GHA档案", "href": f"airports.html#port={ap}", "kind": "airport"})
+        clean_carriers = extract_carriers(f"{title} {cl['rawTitle']}", summary)
+        jumps = build_item_jumps(clean_carriers, aps)
 
         final_items.append({
             "id": cid,
@@ -1514,13 +1793,13 @@ def enrich_clusters(
             "publishedBjt": cl["publishedBjt"],
             "pubTs": cl["pubTs"],
             "airports": aps,
-            "carriers": [c["code"] for c in cl["carriers"]],
+            "carriers": [c["code"] for c in clean_carriers],
             "ghas": cl["ghas"],
             "sources": cl["sources"],
             "sourceCount": len(cl["sources"]),
             "isSocialLead": is_social_only,
-            "jumps": jumps[:5],
-            "curated": is_curated or (cl["lang"] == "zh"),
+            "jumps": jumps,
+            "curated": True,
         })
 
     return final_items, engine_mode
@@ -1553,21 +1832,22 @@ def write_outputs(
     now_bjt = now_utc.astimezone(BEIJING_TZ)
     archive_dir.mkdir(parents=True, exist_ok=True)
 
-    # 合并历史按月归档（仅保留真正含中文标题的已精编条目，自动剔除任何异常未翻译生肉）
+    # 合并历史按月归档（仅保留真正完成精编的条目，并执行跨轮次同事件去重归并）
     by_id: dict[str, dict[str, Any]] = {}
     for p in sorted(archive_dir.glob("*.json")):
         try:
             old_obj = json.loads(p.read_text(encoding="utf-8"))
             for it in old_obj.get("items", []):
-                if it.get("id") and has_cjk(it.get("title", "")):
+                if it.get("id") and is_genuinely_curated(it):
                     by_id[it["id"]] = it
         except Exception:
             continue
 
     for it in items:
-        by_id[it["id"]] = it
+        if it.get("id") and is_genuinely_curated(it):
+            by_id[it["id"]] = it
 
-    all_sorted = sorted(by_id.values(), key=lambda x: x.get("pubTs", 0), reverse=True)
+    all_sorted = consolidate_historical_items(list(by_id.values()))
 
     # 按月份分片写入 data/daily-news/YYYY-MM.json
     by_month: dict[str, list[dict[str, Any]]] = {}

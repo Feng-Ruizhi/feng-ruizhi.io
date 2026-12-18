@@ -387,11 +387,18 @@
     return shown;
   }
 
-  function runAwbLookup(updateHash) {
+  function awbCarrierMatchesFilter(c) {
+    if (state.awbFilter === 'featured') return Boolean(c.page);
+    if (state.awbFilter === 'freighter') return c.kind === 'freighter';
+    if (state.awbFilter !== 'all') return c.region === state.awbFilter;
+    return true;
+  }
+
+  function runAwbLookup(updateHash, preserveFilter) {
     var raw = els.awbInput ? els.awbInput.value : '';
     var parsed = parseAwbInput(raw);
 
-    if (parsed.mode !== 'empty' && state.awbFilter !== 'all') {
+    if (!preserveFilter && parsed.mode !== 'empty' && state.awbFilter !== 'all') {
       state.awbFilter = 'all';
       els.awbFilterBtns.forEach(function (b) {
         b.classList.toggle('is-active', (b.dataset.awbFilter || 'all') === 'all');
@@ -416,16 +423,24 @@
       var hit3 = PREFIX_MAP[parsed.prefix];
       blocks.push(hit3 ? renderCarrierCard(hit3) : renderUnknownPrefixCard(parsed.prefix));
     } else {
-      var hits = findCarriersByText(parsed.query);
-      if (hits.length > 0 && hits.length <= 4) {
-        hits.forEach(function (c) {
+      var allHits = findCarriersByText(parsed.query);
+      var scopedHits = state.awbFilter === 'all' ? allHits : allHits.filter(awbCarrierMatchesFilter);
+      if (scopedHits.length > 0 && scopedHits.length <= 4 && shownCount === scopedHits.length) {
+        scopedHits.forEach(function (c) {
           blocks.push(renderCarrierCard(c));
         });
-      } else if (hits.length > 4 || shownCount > 0) {
+      } else if (shownCount > 0) {
         blocks.push(
           '<div class="mod7-banner is-info">' +
             '<div class="mod7-title">已在下方目录筛选出 ' + shownCount + ' 家相关航司</div>' +
             '<p class="mod7-formula">点击表格左侧任意 3 位前缀即可查看完整航司定位与专馆入口。</p>' +
+          '</div>'
+        );
+      } else if (allHits.length > 0 && state.awbFilter !== 'all') {
+        blocks.push(
+          '<div class="mod7-banner is-info">' +
+            '<div class="mod7-title">当前分类胶囊下命中 0 家（全目录共匹配 ' + allHits.length + ' 家相关航司）</div>' +
+            '<p class="mod7-formula">点击下方目录顶部的“全部”筛选胶囊即可查看完整匹配结果。</p>' +
           '</div>'
         );
       } else {
@@ -593,7 +608,7 @@
       els.awbFilterBtns.forEach(function (b) {
         b.classList.toggle('is-active', b === btn);
       });
-      filterAwbDirectory(els.awbInput ? els.awbInput.value : '');
+      runAwbLookup(false, true);
     });
   });
 

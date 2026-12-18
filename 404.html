@@ -44,6 +44,16 @@
   </footer>
   <script>
     (function () {
+      var nav = document.querySelector(".site-nav");
+      if (nav) {
+        var syncMask = function () {
+          var atEnd = nav.scrollWidth <= nav.clientWidth + 3 || nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 4;
+          nav.classList.toggle("is-at-end", atEnd);
+        };
+        nav.addEventListener("scroll", syncMask, { passive: true });
+        window.addEventListener("resize", syncMask);
+        syncMask();
+      }
       if (window.location.protocol !== "file:") return;
       var fav = document.querySelector('link[rel="icon"]');
       if (fav) fav.setAttribute("href", "favicon.svg");

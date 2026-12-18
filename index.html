@@ -27,17 +27,22 @@
     .home-dn-card:hover { border-color: var(--line-strong); box-shadow: 0 4px 12px rgba(15, 28, 46, 0.05); color: var(--ink); }
     .home-dn-card::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 0 3px 3px 0; background-color: var(--accent); }
     .home-dn-card[data-alert="1"]::before { background-color: #D97706; }
+    .home-dn-card[data-social-lead="1"] { border-style: dashed; border-color: #A5B4FC; background-color: #FCFDFF; }
+    .home-dn-card[data-social-lead="1"]::before { background-color: #6366F1; }
     .home-dn-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.75rem; color: var(--muted); }
     .home-dn-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .home-dn-tag { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 5px; background-color: var(--surface-tint); color: var(--accent); font-weight: 650; }
     .home-dn-status { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 5px; background-color: var(--status-ok-bg); color: var(--status-ok); font-weight: 650; }
     .home-dn-status.is-warn { background-color: var(--status-warn-bg); color: var(--status-warn); }
+    .home-dn-status.is-plan { background-color: #F1F5F9; color: #475569; }
+    .home-dn-status.is-data { background-color: #EEF2FF; color: #3730A3; }
+    .home-dn-status.is-social { background-color: #EEF2FF; border: 1px solid #C7D2FE; color: #4338CA; }
     .home-dn-card h3 { margin: 0; font-size: 0.98rem; line-height: 1.45; font-weight: 700; color: var(--ink); }
     .home-dn-card p { margin: 0; font-size: 0.85rem; line-height: 1.6; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .home-dn-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.75rem; color: var(--muted); padding-top: 8px; border-top: 1px dashed var(--line); }
     .home-dn-cta { color: var(--accent); font-weight: 600; white-space: nowrap; }
     @media (max-width: 720px) {
-      .home-network-card img { height: 240px; aspect-ratio: auto; object-fit: cover; object-position: 26% 50%; }
+      .home-network-card img { width: 100%; height: auto; aspect-ratio: 3140 / 1208; }
       .home-dn-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -140,7 +145,7 @@
         <a class="inline-link" href="routes.html">打开全球航线库 →</a>
       </div>
       <a class="home-network-card" href="routes.html" aria-label="打开全球航线库">
-        <img src="media/home-network-map.svg?v=20261217-1" width="3140" height="1208" loading="lazy" decoding="async" alt="中国出港直飞货运航线网络示意图：蓝色弧线从中国各口岸连往欧洲、北美、中东、非洲与大洋洲航点">
+        <img src="media/home-network-map.svg?v=20261218-1" width="3140" height="1208" decoding="async" alt="中国出港直飞货运航线网络示意图：蓝色弧线从中国各口岸连往欧洲、北美、中东、非洲与大洋洲航点">
         <span class="home-network-legend">
           <span><i></i>中国出港口岸</span>
           <span><i class="is-dim"></i>海外航点</span>
@@ -428,47 +433,81 @@
     </div>
   </footer>
 
-  <script src="daily-news-data.js?v=20261218-1722" defer></script>
+  <script src="daily-news-data.js?v=20261218-1728" defer></script>
   <script src="notes-data.js?v=20261217-5" defer></script>
   <script src="profile-modal.js?v=20261216-2" defer></script>
   <script>
     (function () {
+      function statusClassForHome(statusTag, isSocial) {
+        if (isSocial || statusTag === "社媒线索/待核") return " is-social";
+        if (statusTag === "运行预警") return " is-warn";
+        if (statusTag === "意向/规划") return " is-plan";
+        if (statusTag === "数据/财报") return " is-data";
+        return "";
+      }
+
+      function eventFingerprint(it) {
+        var aps = Array.isArray(it.airports) ? it.airports.slice().sort().join("-") : "";
+        var crs = Array.isArray(it.carriers) ? it.carriers.slice().sort().join("-") : "";
+        if (aps && aps.indexOf("-") !== -1) return "ap:" + aps + "|cr:" + crs;
+        return "id:" + (it.id || it.title || "");
+      }
+
       function hydrateDailyNews() {
         var payload = window.DAILY_CARGO_NEWS || {};
         var items = Array.isArray(payload.items) ? payload.items.slice() : [];
         var grid = document.getElementById("home-daily-news-grid");
         if (!grid || !items.length) return;
-        // 首页精选：优先挑选最近 36 小时内多源印证、运行预警或航线/GHA/机队代表性动态，保持板块多样
+        // 首页精选：优先挑选最近 36 小时内多源印证、突发运行预警或航线/GHA/机队代表性动态（单源社媒待核线索降权，且强防同口岸对撞车）
         var maxTs = items.reduce(function (m, x) { return Math.max(m, x.pubTs || 0); }, 0);
         var recent = items.filter(function (x) { return (x.pubTs || 0) >= maxTs - 36 * 3600; });
         var pool = recent.length >= 6 ? recent : items.slice(0, 12);
+        function scoreItem(x) {
+          var isSocial = Boolean(x.isSocialLead || x.statusTag === "社媒线索/待核");
+          return ((x.sourceCount || 1) >= 2 ? 4 : 0)
+            + (x.statusTag === "运行预警" || x.category === "突发与异常" ? 3 : 0)
+            + ((x.airports && x.airports.length) ? 2 : 0)
+            - (isSocial ? 6 : 0);
+        }
         pool.sort(function (a, b) {
-          var scoreA = (a.sourceCount >= 2 ? 4 : 0) + (a.statusTag === "运行预警" ? 3 : 0) + ((a.airports && a.airports.length) ? 2 : 0);
-          var scoreB = (b.sourceCount >= 2 ? 4 : 0) + (b.statusTag === "运行预警" ? 3 : 0) + ((b.airports && b.airports.length) ? 2 : 0);
-          if (scoreB !== scoreA) return scoreB - scoreA;
+          var diff = scoreItem(b) - scoreItem(a);
+          if (diff !== 0) return diff;
           return (b.pubTs || 0) - (a.pubTs || 0);
         });
         var picked = [];
         var catCount = {};
+        var seenFp = {};
         pool.forEach(function (it) {
           if (picked.length >= 4) return;
+          var fp = eventFingerprint(it);
+          if (seenFp[fp]) return;
           var c = it.category || "";
           if ((catCount[c] || 0) < 2) {
             picked.push(it);
             catCount[c] = (catCount[c] || 0) + 1;
+            seenFp[fp] = true;
           }
         });
         if (picked.length < 4) {
           pool.forEach(function (it) {
-            if (picked.length < 4 && picked.indexOf(it) === -1) picked.push(it);
+            var fp = eventFingerprint(it);
+            if (picked.length < 4 && !seenFp[fp] && picked.indexOf(it) === -1) {
+              picked.push(it);
+              seenFp[fp] = true;
+            }
           });
         }
         grid.textContent = "";
         picked.forEach(function (it) {
+          var isSocial = Boolean(it.isSocialLead || it.statusTag === "社媒线索/待核");
           var card = document.createElement("a");
           card.className = "home-dn-card";
           card.href = "daily-news.html#id=" + encodeURIComponent(it.id);
-          if (it.statusTag === "运行预警") card.dataset.alert = "1";
+          if (isSocial) {
+            card.dataset.socialLead = "1";
+          } else if (it.statusTag === "运行预警" || it.category === "突发与异常") {
+            card.dataset.alert = "1";
+          }
 
           var meta = document.createElement("div");
           meta.className = "home-dn-meta";
@@ -481,7 +520,7 @@
           badges.appendChild(cat);
 
           var st = document.createElement("span");
-          st.className = "home-dn-status" + (it.statusTag === "运行预警" ? " is-warn" : "");
+          st.className = "home-dn-status" + statusClassForHome(it.statusTag, isSocial);
           st.textContent = it.statusTag || "实飞";
           badges.appendChild(st);
 

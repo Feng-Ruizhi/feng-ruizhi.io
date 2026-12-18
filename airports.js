@@ -500,6 +500,13 @@
     }
   }
 
+  var DEFAULT_CURRENCY_BY_IATA = {
+    FRA: 'EUR', AMS: 'EUR', LGG: 'EUR', CDG: 'EUR',
+    LHR: 'GBP',
+    HKG: 'HKD', SIN: 'SGD', DXB: 'AED',
+    LAX: 'USD', ORD: 'USD', JFK: 'USD', MIA: 'USD'
+  };
+
   function updateStorageAirportBanner() {
     var banner = document.getElementById('ag-storage-status-banner');
     var a = byIata(state.storageAirport);
@@ -507,48 +514,129 @@
 
     if (a.auditStatus === 'verified' && a.storageProfile) {
       var p = a.storageProfile;
-      setVal('ag-st-currency', p.currency || 'USD');
+      setVal('ag-st-currency', p.currency || DEFAULT_CURRENCY_BY_IATA[a.iata] || 'USD');
       setVal('ag-st-free-days', p.freeDays != null ? p.freeDays : 2);
-      setVal('ag-st-rate1', p.baseRate != null ? p.baseRate : 0);
+      setVal('ag-st-rate1', p.baseRate != null ? p.baseRate : '');
       setVal('ag-st-step-day', p.stepAfterDay != null ? p.stepAfterDay : 0);
       setVal('ag-st-rate2', p.stepRate != null ? p.stepRate : 0);
-      setVal('ag-st-min-fee', p.minFee != null ? p.minFee : 0);
+      setVal('ag-st-min-fee', p.minFee != null ? p.minFee : '');
       banner.className = 'ag-storage-banner is-verified';
       banner.innerHTML = '<strong>已加载 ' + esc(a.iata) + ' 核验参考费率：</strong>' + esc(p.note || '') + '（核查日期：' + esc(a.verifiedDate || '') + '；你仍可手动微调参数做情景推演）。';
     } else {
+      setVal('ag-st-currency', DEFAULT_CURRENCY_BY_IATA[a.iata] || 'USD');
+      setVal('ag-st-rate1', '');
+      setVal('ag-st-min-fee', '');
+      setVal('ag-st-step-day', '0');
+      setVal('ag-st-rate2', '0');
       banner.className = 'ag-storage-banner is-pending';
       banner.innerHTML =
         '<strong>' + esc(a.iata + ' ' + a.nameZh) + ' 官方 GHA 费率待核查：</strong>' +
-        '为避免误导，系统<strong>不会自动填入未经审核的旧底稿费率</strong>。你现在可以直接输入该票对应货站（GHA）价目表里的免仓天数、每公斤每日单价和最低收费，立即测算滞仓风险并生成客户提醒话术。';
+        '为避免误导，系统<strong>不会自动填入未经审核的旧底稿费率</strong>。请在下方填入该票对应货站（GHA）价目表里的逾期单价（及选填最低收费），立即测算滞仓风险并生成客户提醒话术。';
     }
   }
 
   function setVal(id, v) {
     var el = document.getElementById(id);
-    if (el) el.value = String(v);
+    if (el) {
+      el.value = String(v);
+      el.classList.remove('is-invalid');
+    }
   }
 
-  function getNum(id, fallback) {
+  function readFieldNumber(id) {
     var el = document.getElementById(id);
-    if (!el) return fallback || 0;
-    var n = parseFloat(el.value);
-    return isFinite(n) && n >= 0 ? n : (fallback || 0);
+    if (!el) return { raw: '', val: 0, empty: true, invalid: false, el: null };
+    var raw = String(el.value == null ? '' : el.value).trim();
+    if (raw === '') {
+      el.classList.remove('is-invalid');
+      return { raw: '', val: 0, empty: true, invalid: false, el: el };
+    }
+    var n = Number(raw);
+    var bad = !isFinite(n) || n < 0;
+    el.classList.toggle('is-invalid', bad);
+    return { raw: raw, val: bad ? 0 : n, empty: false, invalid: bad, el: el };
   }
 
   function recalcStorage() {
     var a = byIata(state.storageAirport);
     var curEl = document.getElementById('ag-st-currency');
     var currency = curEl ? curEl.value : 'USD';
-    var cwEl = document.getElementById('ag-st-cw');
-    var rawCwStr = cwEl ? String(cwEl.value || '').trim() : '';
-    var cw = parseFloat(rawCwStr);
-    var hasValidCw = rawCwStr !== '' && isFinite(cw) && cw > 0;
-    var dwellDays = getNum('ag-st-dwell', 0);
-    var freeDays = getNum('ag-st-free-days', 0);
-    var rate1 = getNum('ag-st-rate1', 0);
-    var stepDay = getNum('ag-st-step-day', 0);
-    var rate2 = getNum('ag-st-rate2', 0);
-    var minFee = getNum('ag-st-min-fee', 0);
+
+    var fCw = readFieldNumber('ag-st-cw');
+    var fFree = readFieldNumber('ag-st-free-days');
+    var fDwell = readFieldNumber('ag-st-dwell');
+    var fRate1 = readFieldNumber('ag-st-rate1');
+    var fMin = readFieldNumber('ag-st-min-fee');
+    var fStep = readFieldNumber('ag-st-step-day');
+    var fRate2 = readFieldNumber('ag-st-rate2');
+
+    var outDays = document.getElementById('ag-out-days');
+    var outTotal = document.getElementById('ag-out-total');
+    var outUnit = document.getElementById('ag-out-unit');
+    var outBreakdown = document.getElementById('ag-out-breakdown');
+    var outScript = document.getElementById('ag-out-script');
+    var copyBtn = document.getElementById('ag-copy-script');
+
+    var hasNegativeOrNaN = fCw.invalid || fFree.invalid || fDwell.invalid || fRate1.invalid || fMin.invalid || fStep.invalid || fRate2.invalid || (!fCw.empty && fCw.val <= 0);
+    if (!fCw.empty && fCw.val <= 0 && fCw.el) {
+      fCw.el.classList.add('is-invalid');
+    }
+
+    if (hasNegativeOrNaN) {
+      if (outDays) outDays.textContent = '—';
+      if (outTotal) outTotal.textContent = '参数有误';
+      if (outUnit) outUnit.textContent = '—';
+      if (outBreakdown) {
+        outBreakdown.setAttribute('role', 'alert');
+        outBreakdown.innerHTML = '<strong>输入参数有误：</strong>计费重量须大于 0，且免仓天数、停留天数、逾期单价及最低收费均不能为负数，请修正标红字段。';
+      }
+      if (outScript) {
+        outScript.value = '';
+        outScript.placeholder = '请先修正左侧标红的异常输入项';
+      }
+      if (copyBtn) copyBtn.disabled = true;
+      return;
+    }
+
+    if (outBreakdown) outBreakdown.removeAttribute('role');
+
+    if (fCw.empty) {
+      if (outDays) outDays.textContent = '—';
+      if (outTotal) outTotal.textContent = '待补计费重';
+      if (outUnit) outUnit.textContent = '—';
+      if (outBreakdown) {
+        outBreakdown.innerHTML = '请填写大于 0 的<strong>计费重 (kg)</strong> 后测算最终滞仓费。';
+      }
+      if (outScript) {
+        outScript.value = '';
+        outScript.placeholder = '请先填写大于 0 的计费重 (kg)，补齐后自动生成对客清关提醒话术';
+      }
+      if (copyBtn) copyBtn.disabled = true;
+      return;
+    }
+
+    if (fFree.empty || fDwell.empty) {
+      if (outDays) outDays.textContent = '—';
+      if (outTotal) outTotal.textContent = '待补仓期天数';
+      if (outUnit) outUnit.textContent = '—';
+      if (outBreakdown) {
+        outBreakdown.innerHTML = '请填写<strong>免费仓期</strong>与<strong>预计停留天数</strong>后测算计费天数。';
+      }
+      if (outScript) {
+        outScript.value = '';
+        outScript.placeholder = '请补齐免费仓期与预计停留天数';
+      }
+      if (copyBtn) copyBtn.disabled = true;
+      return;
+    }
+
+    var cw = fCw.val;
+    var freeDays = fFree.val;
+    var dwellDays = fDwell.val;
+    var rate1 = fRate1.val;
+    var minFee = fMin.val;
+    var stepDay = fStep.val;
+    var rate2 = fRate2.val;
 
     var chargeableDays = Math.max(0, Math.ceil(dwellDays - freeDays));
     var tier1Days = chargeableDays;
@@ -558,27 +646,17 @@
       tier2Days = chargeableDays - stepDay;
     }
 
-    var outDays = document.getElementById('ag-out-days');
-    var outTotal = document.getElementById('ag-out-total');
-    var outUnit = document.getElementById('ag-out-unit');
-    var outBreakdown = document.getElementById('ag-out-breakdown');
-    var outScript = document.getElementById('ag-out-script');
-    var copyBtn = document.getElementById('ag-copy-script');
-
     if (outDays) outDays.textContent = chargeableDays + ' 天';
 
-    if (!hasValidCw) {
-      if (outTotal) outTotal.textContent = '待补计费重';
+    if (chargeableDays > 0 && (fRate1.empty || rate1 <= 0)) {
+      if (outTotal) outTotal.textContent = '待填逾期单价';
       if (outUnit) outUnit.textContent = '—';
       if (outBreakdown) {
-        var minHint = (minFee > 0 && chargeableDays > 0)
-          ? '（当前参数含最低收费条件 ' + currency + ' ' + fmtNum(minFee, 2) + '，但缺失计费重前不作为已知货重与最终费用报价）'
-          : '';
-        outBreakdown.innerHTML = '请填写大于 0 的<strong>计费重 (kg)</strong> 后测算最终滞仓费' + minHint + '。';
+        outBreakdown.innerHTML = '当前预计产生 <strong>' + chargeableDays + ' 天</strong>逾期计费仓期；请在左侧填入该口岸对应货站（GHA）价目表的<strong>基础逾期单价（每 kg·天）</strong>后核算金额并生成对客话术。';
       }
       if (outScript) {
         outScript.value = '';
-        outScript.placeholder = '请先填写大于 0 的计费重 (kg)，补齐后自动生成对客清关提醒话术';
+        outScript.placeholder = '请在左侧输入大于 0 的基础逾期单价（每 kg·天），避免未填费率误报 0 元账单';
       }
       if (copyBtn) copyBtn.disabled = true;
       return;
@@ -598,7 +676,7 @@
 
     if (outBreakdown) {
       if (chargeableDays <= 0) {
-        outBreakdown.innerHTML = '预计停留 <strong>' + fmtNum(dwellDays, 1) + ' 天</strong>，未超过免仓期（' + fmtNum(freeDays, 1) + ' 天），按当前口径<strong>暂不产生逾期仓储费</strong>。仍需核对免仓期是否包含周末及节假日。';
+        outBreakdown.innerHTML = '预计停留 <strong>' + fmtNum(dwellDays, 1) + ' 天</strong>，未超过免仓期（' + fmtNum(freeDays, 1) + ' 天），按当前口径<strong>暂不产生逾期仓储费</strong>。仍需核对免仓期起算节点（ATA vs RCF）及是否包含周末节假日。';
       } else {
         var detail = '预计产生 <strong>' + chargeableDays + ' 天</strong>计费仓期';
         if (tier2Days > 0) {
@@ -620,12 +698,16 @@
 
     if (outScript) {
       var portLabel = a ? (a.iata + '（' + a.nameZh + '）') : '目的港';
-      var scriptText =
-        '【目的港仓储风险提醒】目的港 ' + portLabel + ' 货重约 ' + fmtNum(cw, 0) + 'kg，按输入口径（免仓 ' + fmtNum(freeDays, 1) + ' 天，逾期 ' + rate1 + ' ' + currency + '/kg·天' +
-        (tier2Days > 0 ? '，超 ' + stepDay + ' 天后阶梯 ' + rate2 + ' ' + currency + '/kg·天' : '') +
-        (minFee > 0 ? '，最低收费 ' + currency + ' ' + fmtNum(minFee, 2) : '') +
-        '），若因清关资料或预约延迟导致滞留 ' + fmtNum(dwellDays, 1) + ' 天，预计将产生约 ' + currency + ' ' + fmtNum(finalFee, 2) + ' 滞仓费。建议航班起飞前备齐商业发票、装箱单、税号/POA 及预申报信息，避免落地后被动产生高额仓储账单（具体以当地货站实际账单为准）。';
-      outScript.value = scriptText;
+      if (chargeableDays <= 0) {
+        outScript.value =
+          '【目的港提货免仓窗口提醒】目的港 ' + portLabel + ' 货重约 ' + fmtNum(cw, 0) + 'kg，按当前货站参考免仓期 ' + fmtNum(freeDays, 1) + ' 天测算，若在落地拆板后 ' + fmtNum(dwellDays, 1) + ' 天内完成清关提货，暂不产生逾期仓储费。建议航班起飞前备齐商业发票、装箱单、税号/POA 及预申报资料，并留意当地货站免仓期是否计入周末及节假日。';
+      } else {
+        outScript.value =
+          '【目的港仓储风险提醒】目的港 ' + portLabel + ' 货重约 ' + fmtNum(cw, 0) + 'kg，按输入口径（免仓 ' + fmtNum(freeDays, 1) + ' 天，逾期 ' + rate1 + ' ' + currency + '/kg·天' +
+          (tier2Days > 0 ? '，计费超 ' + stepDay + ' 天后阶梯 ' + rate2 + ' ' + currency + '/kg·天' : '') +
+          (minFee > 0 ? '，最低收费 ' + currency + ' ' + fmtNum(minFee, 2) : '') +
+          '），若因清关资料或预约延迟导致滞留 ' + fmtNum(dwellDays, 1) + ' 天（计费 ' + chargeableDays + ' 天），预计将产生约 ' + currency + ' ' + fmtNum(finalFee, 2) + ' 滞仓费。建议航班起飞前备齐商业发票、装箱单、税号/POA 及预申报信息，避免落地后被动产生高额仓储账单（具体以当地货站实际账单为准）。';
+      }
     }
   }
 
@@ -715,15 +797,20 @@
 
   function applyHash() {
     var raw = (window.location.hash || '').replace(/^#/, '');
-    if (!raw) return;
+    if (!raw) return false;
     var params = new URLSearchParams(raw);
-    var airport = params.get('airport') || params.get('q');
+    var airport = params.get('airport') || params.get('port') || params.get('q');
     var tab = params.get('tab');
     var ports = params.get('ports');
+    var matchedAirport = false;
 
     if (airport && byIata(airport)) {
-      state.selectedIata = airport.toUpperCase();
-      state.storageAirport = airport.toUpperCase();
+      var code = airport.toUpperCase();
+      state.selectedIata = code;
+      state.storageAirport = code;
+      var storageSel = document.getElementById('ag-storage-airport');
+      if (storageSel) storageSel.value = code;
+      matchedAirport = true;
     }
     if (ports) {
       var arr = ports.split(',').map(function (x) { return x.trim().toUpperCase(); }).filter(byIata).slice(0, 3);
@@ -731,7 +818,10 @@
     }
     if (tab && ['directory', 'compare', 'storage', 'protocol'].indexOf(tab) !== -1) {
       setActiveTab(tab);
+    } else if (matchedAirport) {
+      setActiveTab('directory');
     }
+    return matchedAirport;
   }
 
   function bindEvents() {
@@ -865,12 +955,16 @@
     }
 
     window.addEventListener('hashchange', function () {
-      applyHash();
+      var jumped = applyHash();
       renderDirectoryCards();
       renderDetailPanel();
       renderCompareSection();
       updateStorageAirportBanner();
       recalcStorage();
+      if (jumped && state.activeTab === 'directory') {
+        var detail = document.getElementById('ag-detail-panel');
+        if (detail) detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
   }
 
@@ -895,7 +989,7 @@
     initMobileSiteNav();
     renderKpis();
     populateStorageSelect();
-    applyHash();
+    var jumped = applyHash();
     renderDirectoryCards();
     renderDetailPanel();
     renderCompareSection();
@@ -903,6 +997,12 @@
     updateStorageAirportBanner();
     recalcStorage();
     bindEvents();
+    if (jumped && state.activeTab === 'directory') {
+      window.setTimeout(function () {
+        var detail = document.getElementById('ag-detail-panel');
+        if (detail) detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
   }
 
   if (document.readyState === 'loading') {

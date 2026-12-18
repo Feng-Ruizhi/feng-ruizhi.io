@@ -20,8 +20,10 @@
     status: "",
     win: "all",
     focusId: "",
-    items: [],
-    archiveLoaded: {}
+    activeItems: [],
+    archiveByMonth: {},
+    archiveLoaded: {},
+    updatedTs: 0
   };
 
   function syncMobileNavMask() {
@@ -51,7 +53,16 @@
 
   function parseHashToState() {
     var raw = (window.location.hash || "").replace(/^#/, "");
-    if (!raw || raw.indexOf("=") === -1) {
+    if (!raw) {
+      state.q = "";
+      state.cat = "";
+      state.region = "";
+      state.status = "";
+      state.win = "all";
+      state.focusId = "";
+      return true;
+    }
+    if (raw.indexOf("=") === -1) {
       return false;
     }
     var params = new URLSearchParams(raw);
@@ -72,6 +83,7 @@
     if (state.region) params.set("region", state.region);
     if (state.status) params.set("status", state.status);
     if (state.win && state.win !== "all") params.set("win", state.win);
+    if (state.focusId) params.set("id", state.focusId);
 
     var nextStr = params.toString();
     var curHash = (window.location.hash || "").replace(/^#/, "");
@@ -88,16 +100,27 @@
     }
   }
 
-  function getMaxTimestamp(items) {
-    var maxTs = 0;
-    for (var i = 0; i < items.length; i++) {
-      if ((items[i].pubTs || 0) > maxTs) maxTs = items[i].pubTs;
+  function getReferenceNowTs() {
+    var nowSec = Math.floor(Date.now() / 1000);
+    // 始终按真实当前时间衡量 24h / 3d / 7d（仅在本机系统时钟明显落后于数据生成时间时回退至数据时间戳）
+    if (state.updatedTs && nowSec < state.updatedTs - 3600) {
+      return state.updatedTs;
     }
-    return maxTs || Math.floor(Date.now() / 1000);
+    return nowSec;
+  }
+
+  function getCurrentPool() {
+    if (state.win.indexOf("month:") === 0) {
+      var monthKey = state.win.slice(6);
+      if (Array.isArray(state.archiveByMonth[monthKey]) && state.archiveByMonth[monthKey].length) {
+        return state.archiveByMonth[monthKey];
+      }
+    }
+    return state.activeItems;
   }
 
   function matchesBaseFilters(item, ignoreCat) {
-    var refTs = getMaxTimestamp(state.items);
+    var refTs = getReferenceNowTs();
     if (state.win === "24h" && (item.pubTs || 0) < refTs - 24 * 3600) return false;
     if (state.win === "3d" && (item.pubTs || 0) < refTs - 72 * 3600) return false;
     if (state.win === "7d" && (item.pubTs || 0) < refTs - 7 * 24 * 3600) return false;
@@ -154,7 +177,8 @@
       if (c.key) counts[c.key] = 0;
     });
 
-    state.items.forEach(function (it) {
+    var pool = getCurrentPool();
+    pool.forEach(function (it) {
       if (matchesBaseFilters(it, true)) {
         counts[""] += 1;
         if (counts[it.category] !== undefined) {
@@ -181,6 +205,7 @@
       btn.append(lbl, badge);
       btn.addEventListener("click", function () {
         state.cat = c.key;
+        state.focusId = "";
         syncStateToHash();
         renderAll();
       });
@@ -310,7 +335,7 @@
   }
 
   function getFilteredItems() {
-    return state.items.filter(function (it) {
+    return getCurrentPool().filter(function (it) {
       return matchesBaseFilters(it, false);
     });
   }
@@ -463,43 +488,87 @@
       })
       .then(function (payload) {
         state.archiveLoaded[monthKey] = true;
-        var existingIds = {};
-        state.items.forEach(function (x) { existingIds[x.id] = true; });
+        var seen = {};
+        var list = [];
         (payload.items || []).forEach(function (x) {
-          if (x && x.id && !existingIds[x.id]) {
-            state.items.push(x);
-            existingIds[x.id] = true;
+          if (x && x.id && !seen[x.id]) {
+            list.push(x);
+            seen[x.id] = true;
           }
         });
-        state.items.sort(function (a, b) { return (b.pubTs || 0) - (a.pubTs || 0); });
+        list.sort(function (a, b) { return (b.pubTs || 0) - (a.pubTs || 0); });
+        state.archiveByMonth[monthKey] = list;
         renderAll();
       })
       .catch(function () {
-        // file:// 本地直接双击时 fetch 可能受浏览器同源限制，优雅退回使用已内嵌在 daily-news-data.js 的当期数据
+        // file:// 本地直接双击时 fetch 可能受浏览器同源限制，优雅退回使用已内嵌在 daily-news-data.js 的当期数据子集
         state.archiveLoaded[monthKey] = true;
+        state.archiveByMonth[monthKey] = state.activeItems.filter(function (x) {
+          return (x.publishedDate || "").slice(0, 7) === monthKey;
+        });
         renderAll();
       });
+  }
+
+  function renderViewForCurrentState() {
+    if (state.focusId && state.win === "all") {
+      var inActive = state.activeItems.some(function (x) { return x && x.id === state.focusId; });
+      if (!inActive) {
+        var m = state.focusId.match(/^(\d{4}-\d{2})-/);
+        var winSel = document.getElementById("dn-window-select");
+        if (m && winSel) {
+          var targetVal = "month:" + m[1];
+          var exists = Array.prototype.some.call(winSel.options, function (o) { return o.value === targetVal; });
+          if (exists) {
+            state.win = targetVal;
+            maybeLoadArchiveMonth(m[1]);
+            return;
+          }
+        }
+      }
+    }
+    if (state.win.indexOf("month:") === 0) {
+      maybeLoadArchiveMonth(state.win.slice(6));
+    } else {
+      renderAll();
+    }
   }
 
   function init() {
     syncMobileNavMask();
 
     var data = window.DAILY_CARGO_NEWS || {};
-    state.items = Array.isArray(data.items) ? data.items.slice() : [];
-    state.items.sort(function (a, b) { return (b.pubTs || 0) - (a.pubTs || 0); });
+    state.activeItems = Array.isArray(data.items) ? data.items.slice() : [];
+    state.activeItems.sort(function (a, b) { return (b.pubTs || 0) - (a.pubTs || 0); });
+    var parsedUpdated = data.updatedAtUtc ? Date.parse(data.updatedAtUtc) : NaN;
+    state.updatedTs = isFinite(parsedUpdated) ? Math.floor(parsedUpdated / 1000) : 0;
 
-    // 填充 KPI 指标条
+    // 填充 KPI 指标条（动态校验云端同步鲜度，避免停更仍常亮绿灯；24h 严格按真实当前时间衡量）
+    var elHealthPill = document.getElementById("dn-kpi-health");
+    var elHealthText = document.getElementById("dn-kpi-health-text");
+    var elLiveDot = document.getElementById("dn-live-dot");
     var elUpdated = document.getElementById("dn-kpi-updated");
     var elTotal = document.getElementById("dn-kpi-total");
     var el24h = document.getElementById("dn-kpi-24h");
     var elMulti = document.getElementById("dn-kpi-multi");
 
-    var refTs = getMaxTimestamp(state.items);
-    var cnt24h = state.items.filter(function (it) { return (it.pubTs || 0) >= refTs - 24 * 3600; }).length;
-    var cntMulti = state.items.filter(function (it) { return (it.sourceCount || 1) >= 2; }).length;
+    var nowSec = Math.floor(Date.now() / 1000);
+    var refTs = getReferenceNowTs();
+    var healthObj = data.health || {};
+    var isStale = !state.updatedTs || (nowSec - state.updatedTs > 36 * 3600) || (healthObj.status && healthObj.status !== "healthy");
+    if (elHealthPill && elHealthText) {
+      elHealthPill.classList.toggle("is-warn", isStale);
+      if (elLiveDot) elLiveDot.classList.toggle("is-warn", isStale);
+      elHealthText.textContent = !state.activeItems.length
+        ? "数据源待加载"
+        : (isStale ? "同步延迟 · 请留意最近更新时间" : "云端定时运行正常");
+    }
+
+    var cnt24h = state.activeItems.filter(function (it) { return (it.pubTs || 0) >= refTs - 24 * 3600; }).length;
+    var cntMulti = state.activeItems.filter(function (it) { return (it.sourceCount || 1) >= 2; }).length;
 
     if (elUpdated) elUpdated.textContent = (data.updatedAtBjt || "--") + " BJT";
-    if (elTotal) elTotal.textContent = state.items.length + " 条";
+    if (elTotal) elTotal.textContent = state.activeItems.length + " 条";
     if (el24h) el24h.textContent = cnt24h + " 条";
     if (elMulti) elMulti.textContent = cntMulti + " 起事件";
 
@@ -530,6 +599,7 @@
     if (qInput) {
       qInput.addEventListener("input", function () {
         state.q = qInput.value.trim();
+        state.focusId = "";
         if (drawer) drawer.hidden = true;
         syncStateToHash();
         renderAll();
@@ -539,6 +609,7 @@
     if (regSel) {
       regSel.addEventListener("change", function () {
         state.region = regSel.value;
+        state.focusId = "";
         if (drawer) drawer.hidden = true;
         syncStateToHash();
         renderAll();
@@ -548,6 +619,7 @@
     if (stSel) {
       stSel.addEventListener("change", function () {
         state.status = stSel.value;
+        state.focusId = "";
         if (drawer) drawer.hidden = true;
         syncStateToHash();
         renderAll();
@@ -557,13 +629,10 @@
     if (winSel) {
       winSel.addEventListener("change", function () {
         state.win = winSel.value;
+        state.focusId = "";
         if (drawer) drawer.hidden = true;
         syncStateToHash();
-        if (state.win.indexOf("month:") === 0) {
-          maybeLoadArchiveMonth(state.win.slice(6));
-        } else {
-          renderAll();
-        }
+        renderViewForCurrentState();
       });
     }
 
@@ -633,18 +702,10 @@
 
     window.addEventListener("hashchange", function () {
       parseHashToState();
-      if (state.win.indexOf("month:") === 0) {
-        maybeLoadArchiveMonth(state.win.slice(6));
-      } else {
-        renderAll();
-      }
+      renderViewForCurrentState();
     });
 
-    if (state.win.indexOf("month:") === 0) {
-      maybeLoadArchiveMonth(state.win.slice(6));
-    } else {
-      renderAll();
-    }
+    renderViewForCurrentState();
   }
 
   if (document.readyState === "loading") {

@@ -54,6 +54,10 @@
       box-shadow: 0 0 0 3px rgba(4, 108, 78, 0.16);
       flex-shrink: 0;
     }
+    .dn-live-dot.is-warn {
+      background-color: var(--status-warn);
+      box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.18);
+    }
     .dn-head h1 {
       margin: 0 0 8px;
       font-size: clamp(1.65rem, 3vw, 2.15rem);
@@ -102,6 +106,14 @@
     }
     .dn-kpi-pill.is-health strong {
       color: var(--status-ok);
+    }
+    .dn-kpi-pill.is-health.is-warn {
+      background-color: var(--status-warn-bg);
+      border-color: #FED7AA;
+      color: var(--status-warn);
+    }
+    .dn-kpi-pill.is-health.is-warn strong {
+      color: var(--status-warn);
     }
 
     /* 筛选工作台（非 sticky，避免移动端滚屏遮挡） */
@@ -677,7 +689,7 @@
   <main id="main" class="page-shell">
     <section class="dn-head" aria-label="页面说明">
       <div class="dn-kicker">
-        <span class="dn-live-dot" aria-hidden="true"></span>
+        <span id="dn-live-dot" class="dn-live-dot" aria-hidden="true"></span>
         <span>AIR CARGO DAILY · 全球每日定时巡检</span>
       </div>
       <h1>空运每日动态</h1>
@@ -685,7 +697,7 @@
     </section>
 
     <div class="dn-kpi-strip" id="dn-kpi-strip" aria-label="更新状态与收录统计">
-      <span class="dn-kpi-pill is-health"><strong>云端定时运行正常</strong></span>
+      <span id="dn-kpi-health" class="dn-kpi-pill is-health"><strong id="dn-kpi-health-text">云端定时运行正常</strong></span>
       <span class="dn-kpi-pill">最近同步：<strong id="dn-kpi-updated">--</strong></span>
       <span class="dn-kpi-pill">当期收录：<strong id="dn-kpi-total">--</strong></span>
       <span class="dn-kpi-pill">近 24h 新增：<strong id="dn-kpi-24h">--</strong></span>
@@ -792,8 +804,8 @@
     </div>
   </footer>
 
-  <script src="daily-news-data.js?v=20261218-1722" defer></script>
-  <script src="daily-news.js?v=20261218-5" defer></script>
+  <script src="daily-news-data.js?v=20261218-1728" defer></script>
+  <script src="daily-news.js?v=20261218-6" defer></script>
   <script src="feedback-board.js?v=20261217-1" defer></script>
 </body>
 </html>
