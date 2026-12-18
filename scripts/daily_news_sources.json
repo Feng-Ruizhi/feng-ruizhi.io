@@ -170,6 +170,15 @@
       "tier": 2,
       "lang": "zh",
       "defaultRegion": "中国与亚太"
+    },
+    {
+      "id": "gn_disruption_airspace",
+      "name": "Global Airspace, Weather & Strike Alerts",
+      "url": "https://news.google.com/rss/search?q=(strike+OR+%22airspace%22+OR+snowstorm+OR+blizzard+OR+typhoon+OR+%22conflict+zone%22+OR+%22single+runway%22+OR+%22ground+handling+strike%22)+(%22air+cargo%22+OR+freighter+OR+%22international+airport%22+OR+%22airport+workers%22+OR+cargo)+when:4d&hl=en-US&gl=US&ceid=US:en",
+      "mode": "google_rss_ops",
+      "tier": 2,
+      "lang": "en",
+      "defaultRegion": "全球"
     }
   ]
 }

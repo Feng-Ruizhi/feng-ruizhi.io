@@ -46,6 +46,7 @@ USER_AGENT = (
 )
 
 VALID_CATEGORIES = (
+    "突发与异常",
     "航线与运力",
     "航司与机队",
     "机场与口岸",
@@ -131,7 +132,7 @@ BLOCKED_SOURCE_NAMES = {
 NOISE_TITLE_PATTERNS = re.compile(
     r"(\bpodcast\b|\bwebinar\b|\bsponsored\b|\badvertorial\b|\bpartner content\b|\bwhite\s*paper\b|"
     r"\bstock price\b|\bshares bought\b|\bshares sold\b|\bshort interest\b|\bdividend\b|\bearnings call transcript\b|"
-    r"\barchives$|\barchive$|^[A-Z0-9]{4,8}\s*-\s*(?:Boeing|Airbus)\b|\bmarket\s+to\s+reach\s+usd\b|\bcagr\b|"
+    r"\barchives$|\barchive$|^[A-Z0-9-]{4,8}\s*-\s*(?:Boeing|Airbus)\b|^log\s+in\s*-|\bmarket\s+to\s+reach\s+usd\b|\bcagr\b|"
     r"哪家好|哪家适配性强|选型指南|评估指南|排行榜|推荐榜|冲刺纳斯达克|新股前瞻|医保质量)",
     re.IGNORECASE,
 )
@@ -152,13 +153,21 @@ AIR_CARGO_MUST_MATCH = re.compile(
     re.IGNORECASE,
 )
 
-# 明显非空运（纯海运船期、沉船、海港散货、纯美国城配外卖/卡车法案、纯铁路）剔除
+# 明显非空运（纯海运船期、沉船、海港散货、纯美国城配外卖/卡车法案、纯铁路、鸟击/雷击/小型私人通航机场）剔除
 PURE_NON_AIR_NOISE = re.compile(
     r"(\bcontainer\s+ship|\bcontainership\b|\bboxship\b|\bmaritime\s+shipping|\btruckload\b|\bltl\s+carrier\b|"
     r"\brail\s+intermodal|\bdelivery\s+driver|\bparcel\s+locker|\bcruise\s+ship|\bbusiness\s+jet|\blearjet\b|"
     r"\bsank\s+in\s+\d{4}\b|\bshipwreck\b|\boiled\s+birds\b|\braw\s+cashew\b|\bport\s+authority\s+handled\b|\bseaport\b|"
     r"\bgreat\s+lakes\s+freighter|\bst\.\s*marys\s+river|零星材料采购|招标公告|怎么走|能运.+吗|"
-    r"\bmongla\s+port\b|\bjetty\s+pact\b|\beBL\s+adoption\b)",
+    r"\bmongla\s+port\b|\bjetty\s+pact\b|\beBL\s+adoption\b|\bbird\s+strike\b|\blightning\s+strike\b|"
+    r"\bsanta\s+monica\s+airport\b|\bdrone\s+incursion|\blng\s+cargo\s+handling\b)",
+    re.IGNORECASE,
+)
+
+OPS_ALERT_MUST_MATCH = re.compile(
+    r"(\bstrike\b|\bwalkout\b|\bindustrial\s+action\b|\bairspace\b|\bconflict\s+zone\b|\bczib\b|"
+    r"\bsnowstorm\b|\bblizzard\b|\btyphoon\b|\bhurricane\b|\bvolcanic\s+ash\b|\bde-icing\b|"
+    r"\bsingle\s+runway\b|\brunway\s+clos|\bairport\s+clos|\batc\s+outage\b|\bground\s+stop\b)",
     re.IGNORECASE,
 )
 
@@ -196,6 +205,7 @@ AMBIGUOUS_3LETTER_STOPWORDS = {
 # 常见城市/机场中英文全称到标准 IATA 三字码的确定性映射
 CITY_AIRPORT_NAME_TO_IATA = {
     "hong kong international": "HKG",
+    "kuwait international": "KWI",
     "hong kong airport": "HKG",
     "hkia": "HKG",
     "香港国际机场": "HKG",
@@ -649,6 +659,9 @@ def fetch_single_feed(feed: dict[str, Any], cutoff_utc: dt.datetime, now_utc: dt
         elif mode == "google_rss_zh":
             if not ZH_AIR_CARGO_MUST_MATCH.search(title):
                 continue
+        elif mode == "google_rss_ops":
+            if not OPS_ALERT_MUST_MATCH.search(title):
+                continue
         elif mode == "google_rss":
             if not AIR_CARGO_MUST_MATCH.search(title) and feed["id"] != "gn_aeroroutes_cargo":
                 continue
@@ -1084,9 +1097,17 @@ def cluster_articles(raw_items: list[dict[str, Any]]) -> list[dict[str, Any]]:
 def heuristic_classify(cluster: dict[str, Any]) -> tuple[str, str, str]:
     """无 LLM 时的确定性分类、区域与状态兜底。"""
     text = f"{cluster['rawTitle']} {cluster['rawDescription']}".lower()
-    if cluster["ghas"] or re.search(r"\b(ground handling|cargo terminal|warehouse|gha|handling contract|cargo village|uld)\b|货站|地勤|安保认证", text):
+    if re.search(
+        r"\b(strike|walkout|industrial action|closed airspace|airspace closure|approval-only airspace|airspace rules limit|"
+        r"conflict zone|czib|missile|war\b|rerouting.*airspace|blizzard|snowstorm|typhoon|hurricane|volcanic ash|"
+        r"de-icing|single runway|runway closed|airport closed|atc outage|equipment outage|ground stop)\b|"
+        r"罢工|空域关闭|空域限制|禁飞|战事|冲突|绕飞|暴雪|迎雪|除冰|台风|大雾封航|停摆|瘫痪",
+        text,
+    ):
+        cat = "突发与异常"
+    elif cluster["ghas"] or re.search(r"\b(ground handling|cargo terminal|warehouse|gha|handling contract|cargo village|uld)\b|货站|地勤|安保认证", text):
         cat = "GHA 与货站"
-    elif re.search(r"\b(customs|tariff|de minimis|acas|ics2|faa|easa|caac|cbp|tsa|security|regulation|sanction|ban|strike)\b|海关|关税|民航局|法规|安检|罢工", text):
+    elif re.search(r"\b(customs|tariff|de minimis|acas|ics2|faa|easa|caac|cbp|tsa|security|regulation|sanction|ban)\b|海关|关税|民航局|法规|安检", text):
         cat = "海关与合规"
     elif re.search(r"\b(orders|order|boeing|airbus|p2f|conversion|delivery|delivers|fleet|lease|acmi|777-8f|a350f|acquire|ceo|appoints|board)\b|机队|交付|订单|客改货|预测", text):
         cat = "航司与机队"
@@ -1144,8 +1165,9 @@ LLM_SYSTEM_PROMPT = """你是拥有10年经验的国际航空货运与全球机�
 3. 严分状态（statusTag 只能取以下 7 个值之一）：
    "已生效/实飞"、"官宣定档"、"签约/合作"、"机队/基建"、"运行预警"、"数据/财报"、"意向/规划"。
    若仅为签署 MOU 备忘录、市场预测或远期设想，必须标为 "意向/规划" 或 "数据/财报"，绝不写成已实飞运力！
-4. category 只能取以下 6 个值之一：
-   "航线与运力"、"航司与机队"、"机场与口岸"、"GHA 与货站"、"海关与合规"、"市场与货代"。
+4. category 只能取以下 7 个值之一：
+   "突发与异常"、"航线与运力"、"航司与机队"、"机场与口岸"、"GHA 与货站"、"海关与合规"、"市场与货代"。
+   分类边界铁律：凡涉及极端天气（台风/暴雪除冰/大雾）、地缘战争与空域关闭/冲突区禁飞/航路绕飞、飞行员/空管/机场/GHA工会罢工、跑道受限或空管系统突发故障等直接影响航班起降与履约安全的事件，一律归入 "突发与异常"（此时 statusTag 通常标为 "运行预警"）；而常规关税政策、锂电池/DGR日常申报规范、SAF环保配额等制度性监管归入 "海关与合规"。
 5. region 只能取以下 7 个值之一：
    "中国与亚太"、"欧洲"、"北美"、"中东与中亚"、"拉美"、"非洲"、"全球"。
 6. 每条输出字段：

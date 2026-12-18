@@ -8,11 +8,12 @@ window.DAILY_CARGO_NEWS = {
     "status": "healthy",
     "feedsSucceeded": 15,
     "feedsTotal": 15,
-    "activeCount": 84,
+    "activeCount": 88,
     "socialLeadCount": 3,
-    "totalArchived": 84
+    "totalArchived": 88
   },
   "categories": [
+    "突发与异常",
     "航线与运力",
     "航司与机队",
     "机场与口岸",
@@ -32,7 +33,7 @@ window.DAILY_CARGO_NEWS = {
   "archiveMonths": [
     {
       "month": "2026-12",
-      "count": 84
+      "count": 88
     }
   ],
   "items": [
@@ -398,6 +399,50 @@ window.DAILY_CARGO_NEWS = {
         {
           "label": "TAO 航线检索",
           "href": "routes.html#q=TAO",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-5e403908",
+      "title": "KWI 重新开放但维持单跑道运行与特批准入空域管制，航班运力仍受限",
+      "rawTitle": "Kuwait International Airport Open Again, but Single Runway and Approval-Only Airspace Still Constrain Flights",
+      "summary": "KWI 现已恢复开放并接收中转航班，但受单跑道运行以及须事先审批方可进入的空域管制规则（Approval-Only Airspace）约束，进出港航班架次与宽体腹舱运力恢复仍受严格限制。",
+      "highlight": "中东海湾局部口岸空域与跑道容量尚未完全恢复常态，发往或经停 KWI 货件须提前向航司单核当班时刻与舱位。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "statusTag": "运行预警",
+      "publishedUtc": "2026-12-18T03:05:55Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 11:05",
+      "pubTs": 1797563155,
+      "airports": [
+        "KWI"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Avi-Go",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE51ck5SR1BOd1lTMWhiSDFFRlRXMGJES2U3eGxaLXRqcHlVOWowaXYzNUhzWHhOdkdnTU1wV2pObzNpLTM0Ul9ta1oxbjNHRE5kLVJUcUFKZU5PaUdMeFdFVGZJa0hXRm5Pb3N4ekNVOHNjRnc?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "International Business Times",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9UQU5OTkYwWVJwdWlpZ1daT094VFNIYkFuZV83X1R5ZGpwSjhiY2hwT0UzNTJhN3RxYkkxdERHZldrazdxcm5wQ0VzdmlKWHBmMlRGWnEtMXM4N09LSldlQ0RBdTFvZXVlMlotVVdaMGtzbmc?oc=5",
+          "date": "2026-12-17",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 2,
+      "jumps": [
+        {
+          "label": "KWI 航线检索",
+          "href": "routes.html#q=KWI",
           "kind": "route"
         }
       ],
@@ -1033,6 +1078,71 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
+      "id": "2026-12-17-a8009be6",
+      "title": "英国 LBA 机场员工达成加薪协议，解除圣诞节前罢工停摆警报",
+      "rawTitle": "Leeds Bradford Airport workers win battle over pay after strike threats",
+      "summary": "英国 Unite 工会确认，LBA 机场一线员工在与管理层达成薪资改善协议后已正式取消原定于圣诞节前举行的罢工计划，口岸节假日期间航班与地面保障恢复正常。",
+      "highlight": "英国区域机场劳资纠纷在节前最后窗口化解，未外溢至核心货运干线门户。",
+      "category": "突发与异常",
+      "region": "欧洲",
+      "statusTag": "已生效/实飞",
+      "publishedUtc": "2026-12-17T15:32:47Z",
+      "publishedDate": "2026-12-17",
+      "publishedBjt": "2026-12-17 23:32",
+      "pubTs": 1797521567,
+      "airports": [
+        "LBA"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "The Hoot Leeds",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOS3N6Wi1qdDB5VklEZGNPQmNMZTZVeWMyY0ZXX3ZPbEdBdENpNzNsaEwtYlpPR2ctd2VDZDRSMWVXLW1BSmZ5RnhXX0RTNlk4X18yOG9UU2JYU3UtdTBPRTgyVEVUNmRHMl9VMTlRMmtmNzFfMU1NTEJZZ09aN2xsT2EzNEN4aXlyd1ZnNklpNWpuYVRSZEgydnk3bGZpTXdMemhFS2l3?oc=5",
+          "date": "2026-12-17",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "Yorkshire Evening Post",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQODMyUW1fOGxfOGJDZmNINFlycVIwRDVSS3BhYkxUZHBYa0pENnRVUjNuTGpqMk1MdlhsN3BxXzYxc1ljQ1NCYkt5T0JianZucmVTRWMycE9WdFZob1pPUzZXLWdQZ1ZycU1HVnpWMHhaRWdzdXlZVGl2b0JZWC1xRWVKQVBHT19zOG4tSktsM3hnYXdmV1Z0d2tDZW1qSVR5TjBueHBPUW9uS1hUNDhFeGxubEF1dlZmTjJ5cFdR?oc=5",
+          "date": "2026-12-16",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "Telegraph and Argus",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOa3libDE3MFlTa1NiV3dsWFd1SUU2Q2hlUkdQR0FpYmR4SlZwdzc3QnBnZTNjWWY1WHo2Yk9VMjBhaGhhWmhqUlpqbTNnckNScmtwTWMzQUpwbkxWejZkLWNDbXotTXAtMGdFcmZsTzNOUFJkRzR6blVsN0ZRT1FiTnBNYzlOVGVnMEtRRDJYdWJHbVNsY2lscHZDLTFRcHZUbC10MVJ1cw?oc=5",
+          "date": "2026-12-15",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "Your Harrogate",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOUVp1by0wR29WOXUydjBPSzloVklxcUR3RXZQSG1fZUFaemJWNGM2VkFBbFFFenNCbFNtWGQ3NVR6MjBLcTBSemJJZ1BobjdBZDVLa3RQcVF5T0hEUUNibmw5YWFJUmxHRkcwSGxXc1NzM01XMWh1c2Izc1hseVFPTWt4dmVIRFBsTy0xTXhlMFBBTFlGQUZZb2tjR2ZqQlExMlRuMVJadXNXYV90RDQ0QkNGb3h6bndhcllSOUhB?oc=5",
+          "date": "2026-12-15",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "Unite the Union",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPMlhsdFQ2cGJkTUVkUGFhSnkyb0xRdnlxVHpQeXJOb294eUwxemdmSkU2WkR6bXV5QTlBaWFJVVg1Mzg3SFJDTHdMREs5OHk5Y1B2alBHanRJQzN1MTBtckJqbkhKYWRQQ0ZLaHFTcWk1WVl0M2dLajVmRG0wRDJWRkJoYVZJYm9SVXQxQkpTNUxHd1lNSXVHdEUzNVg2Sy1ZZ1k3TTNoa1REOE9uenlYQlhibW1xdzNyc3hNdml1dzJyeFQ3aGtB?oc=5",
+          "date": "2026-12-15",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 5,
+      "jumps": [
+        {
+          "label": "LBA 航线检索",
+          "href": "routes.html#q=LBA",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
       "id": "2026-12-17-c8fbb433",
       "title": "IAG Cargo 定于 2027 年 1 月 10 日新开 LHR–KUL–MEL 每日 B787 宽体腹舱航线",
       "rawTitle": "IAG Cargo adds daily Melbourne service to Australian network",
@@ -1375,6 +1485,35 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
+      "id": "2026-12-17-61304468",
+      "title": "欧洲四国机场地勤员工酝酿圣诞假期罢工，年末客机腹舱与地面拆板面临扰动",
+      "rawTitle": "Christmas flights face possible disruption as airport workers strike in four countries across Europe",
+      "summary": "欧洲多国机场一线员工与地勤工会宣布在圣诞假期窗口发起罢工行动，预计将对涉事欧洲口岸的航班准点率、机坪装卸及当地 GHA 货站年末拆板提货效率造成阶段性冲击。",
+      "highlight": "圣诞至元旦窗口赴欧急件建议优先选择纯货运枢纽或避开罢工日落地的宽体客机 belly 航班。",
+      "category": "突发与异常",
+      "region": "欧洲",
+      "statusTag": "运行预警",
+      "publishedUtc": "2026-12-17T12:32:32Z",
+      "publishedDate": "2026-12-17",
+      "publishedBjt": "2026-12-17 20:32",
+      "pubTs": 1797510752,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "The Economic Times",
+          "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOVHBzNjZ2Um1iT0s1S2RjaGZqbXRkSVZFZ1BManEtZ080SXl3S1ROQ3YtWkRRc0tjZFhjcnppVFRZNHhDVjNWdUZkTkVvRlVhYW53azBDMzFVaU5XRVVfZkZRWTBvdV9kdTc5OVo1OHNHRFBCajJqbUpKcF9HSGxZQWVBZVQwck56UVNkWlh3WlEwcVRuV1cyUzBJR1gzd1Vac0dCSnNWY1RiQmV5dnJhcnloRFZKUlQ0ZEExd01Sb1hkWjM3aFpfTXdlejF1U1FaNzBob0U1OXJ4UTR1RDVQcThzV3dnWlF6eUN3QmhnYkdEMWl5SWRN0gH8AUFVX3lxTFAwcTVfRWQ5U0VfdUlDVzRQRWt4a2tPZTllMjA0Y3U0bXgwM1UxWFlVQ0R6Wk1yLU4zSjQ2NV9sZ092YXBXaDlxOUVjR2dDRFdKRDJFSDVqYjZ6QW9aYmVVZzJyM0RMOUJMZFNtdVBtZ1FXWTRnWG9pY0FqWG1NWkV0dDc0VFZoenlfRGxzWW1SZ3AyZWloOXBldmhNXzEtbkhuYUl3ZzFTSDV5S2FFSUFUZTNJWWxWZUwtZ3dHNDBDOG1WaVdJYjl4MFRxTGlrZnY4TVYxeF9MNW5xeGtjdktvRzRvRlZoS0kxdnEzdHpUdGNwZlUwTFBnU2dXcg?oc=5",
+          "date": "2026-12-17",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "jumps": [],
+      "curated": true
+    },
+    {
       "id": "2026-12-17-4a4fdb1e",
       "title": "2027 年初春节、斋月与情人节“三节重叠”，行业预警亚洲出港舱位或现挤压",
       "rawTitle": "Triple holiday overlap may spark new year air cargo capacity squeeze",
@@ -1710,7 +1849,7 @@ window.DAILY_CARGO_NEWS = {
       "rawTitle": "German pilot’s union calls ‘warning strike’ on DHL subsidiary EAT",
       "summary": "德国飞行员工会 Vereinigung Cockpit（VC）号召欧洲航空运输莱比锡公司（EAT Leipzig，DHL 核心欧洲货运航司）飞行员自当地时间 12 月 17 日 20:00 至 12 月 18 日 08:00 举行警告性罢工，直接波及夜间由 LEJ 出港的欧洲及洲际快件与普货航班。",
       "highlight": "运行预警（证据截至 12 月 18 日）：近期走 DHL / D0 经 LEJ 中转货件须核查夜间航班延误与滚仓积压恢复进度。",
-      "category": "海关与合规",
+      "category": "突发与异常",
       "region": "欧洲",
       "statusTag": "运行预警",
       "publishedUtc": "2026-12-17T11:01:54Z",
@@ -2272,7 +2411,7 @@ window.DAILY_CARGO_NEWS = {
       "rawTitle": "Flying the Slim Corridor: The Cost of Rerouting Cargo Around Closed Airspace",
       "summary": "受俄罗斯空域限制及海湾飞越航路不确定性双重影响，亚欧往返货运航班被迫集中挤入狭窄的中亚高空走廊。绕飞不仅拉长飞行时间并推高航油消耗，还因多带备份油在冬季顶风季进一步挤压宽体货机商业可用 payload。",
       "highlight": "亚欧线欧籍航司绕飞航时与载损劣势持续存在，冬季重板与超长件排舱需预留更高顶风减载余量。",
-      "category": "航线与运力",
+      "category": "突发与异常",
       "region": "中东与中亚",
       "statusTag": "运行预警",
       "publishedUtc": "2026-12-17T09:12:44Z",
@@ -2457,6 +2596,43 @@ window.DAILY_CARGO_NEWS = {
       ],
       "sourceCount": 1,
       "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-17-8428cd0e",
+      "title": "肯尼亚航空业工会威胁自 12 月 23 日起罢工，或冲击 NBO 节前鲜活出港",
+      "rawTitle": "Kenya aviation workers threaten strike from December 23",
+      "summary": "据路透社报道，肯尼亚航空业工人工会发出罢工预告，威胁自 12 月 23 日起发起工业行动。若谈判未果，东非核心航空枢纽 NBO 的地面保障、空管衔接及圣诞新年鲜花果蔬空运出港或面临延误。",
+      "highlight": "12 月下旬有东非 NBO 直飞或中转欧洲生鲜冷链计划的货主与代理，需紧盯 12 月 23 日前劳资磋商进展。",
+      "category": "突发与异常",
+      "region": "非洲",
+      "statusTag": "运行预警",
+      "publishedUtc": "2026-12-17T07:35:02Z",
+      "publishedDate": "2026-12-17",
+      "publishedBjt": "2026-12-17 15:35",
+      "pubTs": 1797492902,
+      "airports": [
+        "NBO"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPMUx2emg4OFg0b21IUVA5al9RY3JCNUVOS1BZMzdXbXUtajN6Nmc5SVNDQVQ2R2hSeV9EUkdIOXl6NkZ5ZzZRMEFlWmMyVVNEenBBMkExU29lZjF0UmxyOG5iQUhQeUU5TTZyMlFFZkVVTjgwaG80NFd3VTlRQndhczVkbDB4T09MaEtTMHZvQ2gxeTVWb09ZQk9VaVZNTVE4bi1NMXAtQnBOZTYzc3c?oc=5",
+          "date": "2026-12-17",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "jumps": [
+        {
+          "label": "NBO 航线检索",
+          "href": "routes.html#q=NBO",
+          "kind": "route"
+        }
+      ],
       "curated": true
     },
     {
@@ -3553,7 +3729,7 @@ window.DAILY_CARGO_NEWS = {
       "rawTitle": "火速出击！鄂州花湖国际机场全力迎雪保畅通",
       "summary": "面对寒潮降雪天气，EHU 迅速启动场道除冰雪与机坪航空器除冰协同作业，全力保障夜间至凌晨波峰时段全货机航班群按计划正点集疏与转运。",
       "highlight": "冬季寒潮期间华中与华东夜间货运枢纽需关注除冰排队对凌晨航班截载与衔接窗口的微调。",
-      "category": "机场与口岸",
+      "category": "突发与异常",
       "region": "中国与亚太",
       "statusTag": "运行预警",
       "publishedUtc": "2026-12-16T12:21:02Z",

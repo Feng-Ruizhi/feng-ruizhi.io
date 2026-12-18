@@ -4,6 +4,7 @@
 
   var CATEGORIES = [
     { key: "", label: "全部动态" },
+    { key: "突发与异常", label: "突发与异常" },
     { key: "航线与运力", label: "航线与运力" },
     { key: "航司与机队", label: "航司与机队" },
     { key: "机场与口岸", label: "机场与口岸" },
