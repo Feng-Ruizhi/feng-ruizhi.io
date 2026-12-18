@@ -148,6 +148,8 @@
       font-size: 0.8125rem;
       font-weight: 600;
       color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .fc-textarea {
       width: 100%;
@@ -301,7 +303,7 @@
 
     .fc-kpi-strip {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 10px;
     }
     .fc-kpi-card {
@@ -330,6 +332,7 @@
     .fc-kpi-card[data-filter="arrived"] .fc-kpi-num { color: var(--status-ok); }
     .fc-kpi-card[data-filter="abnormal"] .fc-kpi-num { color: var(--status-err); }
     .fc-kpi-card[data-filter="missing"] .fc-kpi-num { color: var(--status-warn); }
+    .fc-kpi-card[data-filter="error"] .fc-kpi-num { color: var(--status-err); }
     .fc-kpi-label {
       display: block;
       margin-top: 3px;
@@ -771,11 +774,16 @@
                 <span id="kpi-missing" class="fc-kpi-num">0</span>
                 <span class="fc-kpi-label">未查到当日计划</span>
               </button>
+              <button type="button" class="fc-kpi-card" data-filter="error">
+                <span id="kpi-error" class="fc-kpi-num">0</span>
+                <span class="fc-kpi-label">接口查询异常</span>
+              </button>
             </div>
 
             <div class="fc-results-toolbar" style="margin-bottom: 10px;">
               <span id="fc-results-title" class="fc-results-title">核查明细</span>
               <div class="fc-results-actions">
+                <button type="button" id="fc-retry-errors" class="fc-mini-btn" hidden>仅重试异常航班</button>
                 <button type="button" id="fc-copy-summary" class="fc-mini-btn">一键复制交接播报文本</button>
                 <a class="fc-mini-btn" href="routes.html">去航线库核对周班期 →</a>
               </div>
@@ -833,7 +841,7 @@
     </div>
   </footer>
 
-  <script src="flight-check.js?v=20261217-2" defer></script>
+  <script src="flight-check.js?v=20261218-1" defer></script>
   <script src="feedback-board.js?v=20261218-1" defer></script>
 </body>
 </html>

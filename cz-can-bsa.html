@@ -1560,7 +1560,16 @@ td.note-col { white-space: normal; min-width: 240px; max-width: 380px; color: va
   function updateSimulator() {
     const r = ROWS.find(x => x.id === simSel.value) || ROWS[0];
     const rawAdd = Math.max(0, Number(document.getElementById('simAddPrice').value) || 0);
-    const reqBoards = Math.max(1, Math.round(Number(document.getElementById('simBoards').value) || 1));
+    const boardsEl = document.getElementById('simBoards');
+    const rawBoardsStr = String(boardsEl && boardsEl.value != null ? boardsEl.value : '').trim();
+    const parsedBoards = rawBoardsStr === '' ? NaN : Number(rawBoardsStr);
+    const boardsInvalid = (
+      rawBoardsStr === '' ||
+      (boardsEl && boardsEl.validity && boardsEl.validity.badInput) ||
+      !Number.isFinite(parsedBoards) ||
+      !Number.isInteger(parsedBoards) ||
+      parsedBoards < 1
+    );
     const haul = document.getElementById('simHaul').value;
     const fuelTier = FUEL_TIERS.find(f => f.id === fuelSel.value) || FUEL_TIERS[10];
     const feeder = document.getElementById('simFeeder').value;
@@ -1582,6 +1591,32 @@ td.note-col { white-space: normal; min-width: 240px; max-width: 380px; color: va
       else feederAdd = 1.5; // 0.2 USD * ~7.15 -> ceil to 0.1 = 1.5 CNY/kg
     }
     const netUnitPrice = Math.max(0, fixedPrice + fuelAdj + feederAdd);
+
+    document.getElementById('resFixedPrice').textContent = fixedPrice.toFixed(2) + ' 元/kg';
+    document.getElementById('resStepHint').textContent = '底价 ' + r.price.toFixed(1) + ' + 阶梯加价 ' + effAdd.toFixed(2);
+    document.getElementById('resNetPrice').textContent = netUnitPrice.toFixed(2) + ' 元/kg';
+    document.getElementById('resFuelHint').textContent = '燃油 ' + (fuelAdj >= 0 ? '+' : '') + fuelAdj.toFixed(1) + ' 元 + 头程 +' + feederAdd.toFixed(1) + ' 元';
+
+    // #13: 拟报每周板数须先强校验 ≥1 的正整数，0、负数、空白或小数均阻止输出应付金额、保证金及通过结论
+    if (boardsInvalid) {
+      if (boardsEl) boardsEl.style.borderColor = '#BE2E24';
+      document.getElementById('resEqBill').textContent = '板数无效';
+      document.getElementById('resEqUnitCost').textContent = '请填写 ≥1 的正整数板数';
+      const deadElErr = document.getElementById('resDeadStatus');
+      deadElErr.textContent = '暂停考核';
+      deadElErr.style.color = '#BE2E24';
+      document.getElementById('resDeadHint').textContent = '不可填 0、负数、空白或小数板';
+      document.getElementById('resDeposit').textContent = '—';
+      document.getElementById('resDepositHint').textContent = '待输入有效正整数板数';
+      document.getElementById('resExitPenalty').textContent = '—';
+      document.getElementById('resExitHint').textContent = '待输入有效正整数板数';
+      const alertElErr = document.getElementById('simAlert');
+      alertElErr.className = 'calc-alert badge-red';
+      alertElErr.textContent = '规则核验未通过：拟报每周板数必须为 ≥ 1 的正整数（当前输入「' + (rawBoardsStr || '空') + '」无效，不可填 0、负数或 1.5 等半板小数），已暂停核算应付金额与保证金。';
+      return;
+    }
+    if (boardsEl) boardsEl.style.borderColor = '';
+    const reqBoards = parsedBoards;
 
     // 1-week EQ baseline weight
     const eqBaseKg = reqBoards * r.pmc;
@@ -1611,12 +1646,6 @@ td.note-col { white-space: normal; min-width: 240px; max-width: 380px; color: va
     const isNew = clientType.startsWith('NEW');
     const baseDeposit = (cycleWeeks * eqBaseKg * fixedPrice) * 2;
     const totalDeposit = baseDeposit + (isNew ? exitPenalty : 0);
-
-    document.getElementById('resFixedPrice').textContent = fixedPrice.toFixed(2) + ' 元/kg';
-    document.getElementById('resStepHint').textContent = '底价 ' + r.price.toFixed(1) + ' + 阶梯加价 ' + effAdd.toFixed(2);
-
-    document.getElementById('resNetPrice').textContent = netUnitPrice.toFixed(2) + ' 元/kg';
-    document.getElementById('resFuelHint').textContent = '燃油 ' + (fuelAdj >= 0 ? '+' : '') + fuelAdj.toFixed(1) + ' 元 + 头程 +' + feederAdd.toFixed(1) + ' 元';
 
     document.getElementById('resEqBill').textContent = (eqBill / 10000).toFixed(2) + ' 万元/期';
     document.getElementById('resEqUnitCost').textContent = actualKg > 0 ? ('折合实装货 ' + effRealUnit.toFixed(2) + ' 元/kg (' + Math.round(actualKg) + 'kg)') : '0 到货全额死板';

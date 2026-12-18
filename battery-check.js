@@ -258,7 +258,7 @@
         section: "超限（需 SP A99）",
         imp: pack === "alone" ? m.impAlone : m.impSec1,
         pax: "禁运（Forbidden）",
-        cao: "常规禁运（当前 " + fmtNum(netKg, 2) + " kg > 35 kg，须始发国+航司国 A99 书面特批）",
+        cao: "常规禁运（当前 " + fmtKgPrecise(netKg, 35) + " > 35 kg，须始发国+航司国 A99 书面特批）",
         socSummary: isMetal ? "锂金属一次电池无 SoC 限制" : "需同步满足对应 SoC ≤ 30% 要求",
         docs: [
           "IATA DGR 常规 CAO 全货机单件电池净重天花板为 35 kg",
@@ -342,7 +342,7 @@
           section: "无分档（全套 DG）",
           imp: "RBI",
           pax: "禁运（Forbidden，除非极罕见 A201/A334 政府特批）",
-          cao: "允许（单件电池净重 ≤ 35 kg，当前 " + fmtNum(netKg, 2) + " kg）",
+          cao: "允许（单件电池净重 ≤ 35 kg，当前 " + fmtKgPrecise(netKg, 35) + "）",
           socSummary: soc === "le30" ? "强制 SoC ≤ 30%（已符合）" : "强制 SoC ≤ 30%（待客户确认）",
           docs: [
             "必须提交全套危险品申报单（DGD）+ NOTOC，运单注明 Dangerous Goods as per associated DGD - CAO",
@@ -492,7 +492,7 @@
     if (overPaxWeight) {
       var needUnPkg = isWith; // PI966/969/977 Sec I requires UN spec packaging; PI967/970/978 Sec I does NOT!
       var opsOver5 = [
-        "单件电池净重 " + fmtNum(netKg, 2) + " kg 超过客机 5 kg 红线，必须走全货机（CAO）并按 Section I 做全套 9 类 DG！",
+        "单件电池净重 " + fmtKgPrecise(netKg, 5) + " 超过客机 5 kg 红线，必须走全货机（CAO）并按 Section I 做全套 9 类 DG！",
         "核实全货机直达或全货机中转链路，避免头程货机、二程客机无法承接 CAO 货物"
       ];
       if (!isLargeRating) {
@@ -512,8 +512,8 @@
         pi: piEq,
         section: "Section I（CAO）",
         imp: impEq,
-        pax: "禁运（当前 " + fmtNum(netKg, 2) + " kg > 客机 5 kg 上限）",
-        cao: "允许（单件电池净重 ≤ 35 kg，当前 " + fmtNum(netKg, 2) + " kg）",
+        pax: "禁运（当前 " + fmtKgPrecise(netKg, 5) + " > 客机 5 kg 上限）",
+        cao: "允许（单件电池净重 ≤ 35 kg，当前 " + fmtKgPrecise(netKg, 35) + "）",
         socSummary: socSummaryEq,
         docs: [
           "必须提交全套危险品申报单（DGD）+ NOTOC（哪怕单体 Wh/锂含量小，超 5kg 也严禁走 Section II！）",
@@ -545,7 +545,7 @@
         pi: piEq,
         section: "Section I（全套 DG）",
         imp: impEq,
-        pax: "法定允许（单件电池净重 ≤ 5 kg，当前 " + fmtNum(netKg, 2) + " kg）",
+        pax: "法定允许（单件电池净重 ≤ 5 kg，当前 " + fmtKgPrecise(netKg, 5) + "）",
         cao: "允许（单件电池净重 ≤ 35 kg；许多航司仅用全货机承运 " + impEq + "）",
         socSummary: socSummaryEq,
         docs: [
@@ -557,13 +557,13 @@
           "贴 Class 9A 电池危险品标（注意：Section I 禁止贴电池操作标！）",
           "走客机时不贴 CAO 标；若最终配全货机且航司按 CAO 接收，再依航司要求执行",
           needUnPkgPax
-            ? "强制 UN 规格外包装（PG II 标准），备电不超设备所需 + 2 套"
-            : "坚固刚性外包装 + 有效防意外启动措施",
+            ? "强制使用 UN 规格外包装（PG II 标准），不超设备所需 + 2 套备用"
+            : "坚固刚性外包装（不强制 UN 箱）+ 严格防意外启动保护",
           "外箱标注：" + m.unEquip + " + " + psnEq + " + 电池净重 + 收发货人完整名称地址"
         ],
         ops: [
           "⚠️ 实操高频坑：虽然 IATA 允许 ≤ 5 kg 的 " + piEq + " Section I 上客机，但大量客机航司拒收 9 类 DG（" + impEq + "），实操常需转全货机或指定收 DG 的宽体客机！",
-          "订舱前必问航司/总代一句：“" + m.unEquip + " " + piEq + " Section I（" + impEq + "）单件 " + fmtNum(netKg, 2) + " kg，客机腹舱接不接？”",
+          "订舱前必问航司/总代一句：“" + m.unEquip + " " + piEq + " Section I（" + impEq + "）单件 " + fmtKgPrecise(netKg, 5) + "，客机腹舱接不接？”",
           isNa ? "提前核实承运航司是否已开放 UN3552 钠离子电池 DG 接收资质。" : "核实起运港货站 DG 交仓窗口、鉴定机构白名单及中转二程（窄体机常拒收 RLI/RLM）。"
         ],
         warn: socWarnEq || "单体超过 " + (isMetal ? "1g/2g" : "20Wh/100Wh") + " 即为正式 9 类 DG，就算单箱电池只有 2 kg 也必须做 DGD 并收 DG 申报费！"
@@ -610,7 +610,7 @@
       pi: piEq,
       section: "Section II（免 DGD）",
       imp: impEq,
-      pax: "允许（单件电池净重 ≤ 5 kg，当前 " + fmtNum(netKg, 2) + " kg）",
+      pax: "允许（单件电池净重 ≤ 5 kg，当前 " + fmtKgPrecise(netKg, 5) + "）",
       cao: "允许（单件电池净重 ≤ 5 kg）",
       socSummary: socSummaryEq,
       docs: docsSec2,
@@ -641,7 +641,8 @@
     un383: "ok",
     spareOk: true,
     inEqExempt: false,
-    autoSync: true
+    autoSync: true,
+    whKind: ""
   };
 
   function $(id) { return document.getElementById(id); }
@@ -763,7 +764,7 @@
     var boxNetKg = perUnitKg * unitsPerBox;
     var totalNetKg = (valid && totalBoxesValid) ? boxNetKg * totalBoxes : NaN;
 
-    $("out-box-net").textContent = valid ? (fmtNum(boxNetKg, 3) + " kg") : "—";
+    $("out-box-net").textContent = valid ? (Math.round(boxNetKg * 1e6) / 1e6 + " kg") : "—";
     $("out-total-net").textContent = (valid && Number.isFinite(totalNetKg)) ? (fmtNum(totalNetKg, 2) + " kg") : "—";
 
     var isExclude = state.chem === "exclude";
@@ -787,34 +788,70 @@
             : (maxIB > 0 ? (maxIB + " 盒（" + fmtNum(maxIB * perUnitKg, 2) + " kg）") : "单盒已超 " + ibLim + " kg")));
     $("out-max-cao").textContent = !valid ? "—" : (isExclude ? "不适用（需另行归类）" : (maxCao > 0 ? (maxCao + " 台/盒（" + fmtNum(maxCao * perUnitKg, 2) + " kg）") : "单台已超 35 kg"));
 
-    // Smart split box advice & discrete integer validation notice
+    // First sync netKg if autoSync is enabled so evaluateBattery inspects exact current weight
+    if (state.autoSync) {
+      if (valid) {
+        var exactNetKg = Math.round(boxNetKg * 1e9) / 1e9;
+        state.netKg = exactNetKg;
+        $("manual-net-kg").value = String(exactNetKg);
+      } else {
+        state.netKg = NaN;
+        $("manual-net-kg").value = "";
+      }
+    }
+
+    // Smart split box advice & blocking-rule pre-check (#01: never suggest PAX/Section II split when blocked by UN38.3 / damage / SoC>30% / spare-battery rule!)
     var adviceEl = $("calc-split-advice");
+    var simEval = valid ? evaluateBattery(Object.assign({}, state, { netKg: Math.round(boxNetKg * 1e9) / 1e9 })) : null;
+    var isHardBlocked = Boolean(state.un383 === "no" || (simEval && simEval.level === "stop"));
+    var needsSocConfirm = Boolean(
+      state.soc === "unk" && (
+        (state.chem === "li_ion" && state.pack === "alone") ||
+        (state.chem === "na_ion" && state.pack === "alone") ||
+        (state.chem === "li_ion" && state.pack === "with_eq" && state.rating !== "tiny")
+      )
+    );
+
     if (hasDiscreteDecimalErr) {
+      adviceEl.classList.add("is-blocked");
       adviceEl.textContent = "输入提醒：每台含电池块数、每箱装机台数与总箱数均为离散数量，必须填写正整数（不可填 1.5 台或 2.5 箱等小数）；请修正后再核定重量与分档。";
       adviceEl.hidden = false;
     } else if (!valid || isExclude) {
+      adviceEl.classList.remove("is-blocked");
       adviceEl.hidden = true;
+    } else if (isHardBlocked) {
+      adviceEl.classList.add("is-blocked");
+      if (state.un383 === "no") {
+        adviceEl.textContent = "禁运阻断提示：当前处于「无合格 UN38.3 报告 / 疑似受损缺陷召回」禁运状态，常规客机与全货机均禁止收运，拆箱减重不可绕过此红线（已停用拆箱建议）。";
+      } else if (state.pack === "with_eq" && !state.spareOk) {
+        adviceEl.textContent = "包装规则冲突提示：当前配套电池超过「驱动同箱设备所需 + 2 套备用」限制，不可按配套包装（PI966/969/977）分箱降级，须先把多余备用电池独立按纯电池 CAO 托运。";
+      } else {
+        adviceEl.textContent = "强制阻断提示：当前触发 2026 SoC > 30% 法定禁运红线，拆箱不能绕过电量上限；必须先将出厂荷电状态降至 SoC ≤ 30%（且持有合格 UN38.3），方可再评估拆箱方案。";
+      }
+      adviceEl.hidden = false;
     } else {
+      adviceEl.classList.remove("is-blocked");
+      var preCondSuffix = needsSocConfirm ? "（前提：须先核实出厂 SoC ≤ 30% 且持有合格 UN38.3）" : "";
       var msgs = [];
       if ((state.pack === "with_eq" || state.pack === "in_eq") && boxNetKg > 5 && state.rating !== "large" && maxPax > 0) {
         var totalUnits = totalBoxesValid ? unitsPerBox * totalBoxes : unitsPerBox;
         var newBoxes = Math.ceil(totalUnits / maxPax);
         msgs.push(
-          "拆箱降级建议：当前每箱电池净重 " + fmtNum(boxNetKg, 2) + " kg（超客机 5 kg 线）。若改为每箱最多装 " + maxPax + " 台（单箱电池净重 " + fmtNum(maxPax * perUnitKg, 2) + " kg ≤ 5 kg）" +
+          "拆箱降级建议：当前每箱电池净重 " + fmtKgPrecise(boxNetKg, 5) + "（超客机 5 kg 线）。若改为每箱最多装 " + maxPax + " 台（单箱电池净重 " + fmtNum(maxPax * perUnitKg, 2) + " kg ≤ 5 kg）" +
           (totalBoxesValid ? "，整票由 " + totalBoxes + " 箱拆为 " + newBoxes + " 箱" : "") +
-          "，即可从全货机 Section I 降回 Section II 走客机、免 DGD！"
+          "，在满足合规前提下即可从全货机 Section I 降回 Section II 走客机、免 DGD" + preCondSuffix + "。"
         );
       } else if (state.pack === "alone" && ibLim !== null && boxNetKg > ibLim && boxNetKg <= 35 && state.rating !== "large" && maxIB > 0) {
         var totalU2 = totalBoxesValid ? unitsPerBox * totalBoxes : unitsPerBox;
         var newB2 = Math.ceil(totalU2 / maxIB);
         msgs.push(
-          "省 UN 规格箱建议：当前单箱纯电池 " + fmtNum(boxNetKg, 2) + " kg，超 " + (state.chem === "li_metal" ? "PI968" : "PI965") + " IB 上限（" + ibLim + " kg）被迫用 UN 规格箱。若改为每箱最多 " + maxIB + " 盒（" + fmtNum(maxIB * perUnitKg, 2) + " kg）" +
+          "省 UN 规格箱建议：当前单箱纯电池 " + fmtKgPrecise(boxNetKg, ibLim) + "，超 " + (state.chem === "li_metal" ? "PI968" : "PI965") + " IB 上限（" + ibLim + " kg）被迫用 UN 规格箱。若改为每箱最多 " + maxIB + " 盒（" + fmtNum(maxIB * perUnitKg, 2) + " kg）" +
           (totalBoxesValid ? "，总箱数调整为 " + newB2 + " 箱" : "") +
-          "，可走 Section IB 免 UN 危包箱。"
+          "，可走 Section IB 免 UN 危包箱" + preCondSuffix + "。"
         );
       } else if (boxNetKg > 35 && maxCao > 0) {
         msgs.push(
-          "超限预警：当前单箱电池净重 " + fmtNum(boxNetKg, 2) + " kg 已突破常规 35 kg 天花板。建议减装至每箱 ≤ " + maxCao + " 台/盒（" + fmtNum(maxCao * perUnitKg, 2) + " kg），避免办理 A99 政府特批。"
+          "超限预警：当前单箱电池净重 " + fmtKgPrecise(boxNetKg, 35) + " 已突破常规 35 kg 天花板。建议减装至每箱 ≤ " + maxCao + " 台/盒（" + fmtNum(maxCao * perUnitKg, 2) + " kg），避免办理 A99 政府特批。"
         );
       }
       if (msgs.length) {
@@ -824,19 +861,16 @@
         adviceEl.hidden = true;
       }
     }
+  }
 
-    if (state.autoSync) {
-      if (valid) {
-        // 比较阈值前保留完整有效精度（如 250.01g×40 = 10.0004kg），禁止提前 toFixed(3) 舍成 10kg 导致 IB/IA 跨档不一致
-        var exactNetKg = Math.round(boxNetKg * 1e9) / 1e9;
-        state.netKg = exactNetKg;
-        $("manual-net-kg").value = String(exactNetKg);
-      } else {
-        // 自动同步开启时，任一必填值缺失或为小数即清空旧净重并撤销旧结论，防止沿用上一票数据
-        state.netKg = NaN;
-        $("manual-net-kg").value = "";
-      }
-    }
+  function syncWhKindButtons() {
+    var wrap = $("wh-kind-wrap");
+    if (!wrap) return;
+    wrap.querySelectorAll("[data-wh-kind]").forEach(function (btn) {
+      var active = btn.getAttribute("data-wh-kind") === state.whKind;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
   }
 
   function updateWhHelper() {
@@ -844,28 +878,48 @@
     var mah = Number($("wh-mah").value);
     var out = $("wh-result");
     var applyBtn = $("btn-apply-wh");
+    var kindWrap = $("wh-kind-wrap");
+    var chemBlocked = (state.chem === "li_metal" || state.chem === "exclude");
     if (v > 0 && mah > 0) {
-      var wh = (v * mah) / 1000;
+      var wh = Math.round(((v * mah) / 1000) * 1e6) / 1e6;
+      var whText = parseFloat(wh.toFixed(4)).toString();
       var tier = "";
-      var targetRating = "small";
+      var targetRating = "";
       if (wh <= 2.7) {
-        tier = "≤ 2.7 Wh（PI966 II 免强制 SoC 30%）";
+        if (kindWrap) kindWrap.hidden = true;
+        tier = "≤ 2.7 Wh（电芯/电池均属极小容量，PI966 II 免强制 SoC 30%）";
         targetRating = "tiny";
       } else if (wh <= 20) {
-        tier = "≤ 20 Wh（电芯 & 电池均在中小档）";
+        if (kindWrap) kindWrap.hidden = true;
+        tier = "≤ 20 Wh（单电芯与多芯电池组均在中小档）";
         targetRating = "small";
       } else if (wh <= 100) {
-        tier = "20 ~ 100 Wh（若为多芯电池组属中小档；若为单电芯则超 20Wh 属大档！）";
-        targetRating = "small";
+        if (kindWrap) {
+          kindWrap.hidden = chemBlocked;
+          syncWhKindButtons();
+        }
+        if (state.whKind === "cell") {
+          tier = "20 ~ 100 Wh · 已选【单电芯】> 20 Wh → 大容量档（Section I / IA 全套 DG！）";
+          targetRating = "large";
+        } else if (state.whKind === "battery") {
+          tier = "20 ~ 100 Wh · 已选【多芯电池组】≤ 100 Wh → 中小容量档";
+          targetRating = "small";
+        } else {
+          tier = "20 ~ 100 Wh 分歧区间：请先选择右侧「单电芯」或「多芯电池组」后再套用";
+          targetRating = "";
+        }
       } else {
-        tier = "> 100 Wh（超限，必走 Section IA / Section I 全套 DG！）";
+        if (kindWrap) kindWrap.hidden = true;
+        tier = "> 100 Wh（超 100 Wh，电芯/电池均必走 Section IA / Section I 全套 DG！）";
         targetRating = "large";
       }
-      out.textContent = fmtNum(wh, 2) + " Wh · " + tier;
+      out.textContent = whText + " Wh · " + tier;
       applyBtn.dataset.rating = targetRating;
-      applyBtn.disabled = (state.chem === "li_metal" || state.chem === "exclude");
+      applyBtn.disabled = chemBlocked || !targetRating;
     } else {
+      if (kindWrap) kindWrap.hidden = true;
       out.textContent = "输入电压（V）与容量（mAh）自动换算 Wh";
+      applyBtn.dataset.rating = "";
       applyBtn.disabled = true;
     }
   }
@@ -968,6 +1022,7 @@
     state.spareOk = p.spareOk;
     state.inEqExempt = p.inEqExempt;
     state.autoSync = true;
+    state.whKind = "";
     $("calc-auto-sync").checked = true;
 
     $("calc-cell-wt").value = p.calc.cellWt;
@@ -1025,10 +1080,12 @@
     });
     bindGroup("q-soc", function (v) {
       state.soc = v;
+      updateCalculator();
       renderResult();
     });
     bindGroup("q-un383", function (v) {
       state.un383 = v;
+      updateCalculator();
       renderResult();
     });
 
@@ -1084,6 +1141,15 @@
     ["wh-volt", "wh-mah"].forEach(function (id) {
       $(id).addEventListener("input", updateWhHelper);
     });
+    if ($("wh-kind-wrap")) {
+      $("wh-kind-wrap").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-wh-kind]");
+        if (!btn) return;
+        state.whKind = btn.getAttribute("data-wh-kind") || "";
+        syncWhKindButtons();
+        updateWhHelper();
+      });
+    }
     $("btn-apply-wh").addEventListener("click", function () {
       var r = $("btn-apply-wh").dataset.rating;
       if (!r) return;
@@ -1099,10 +1165,12 @@
     // Extra switches
     $("chk-spare-ok").addEventListener("change", function (e) {
       state.spareOk = e.target.checked;
+      updateCalculator();
       renderResult();
     });
     $("chk-in-eq-exempt").addEventListener("change", function (e) {
       state.inEqExempt = e.target.checked;
+      updateCalculator();
       renderResult();
     });
 

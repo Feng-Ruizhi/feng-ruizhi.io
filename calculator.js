@@ -1023,7 +1023,7 @@
         <input type="number" min="1" step="1" data-pfield="pcs" placeholder="件数" value="${row.pcs > 0 ? row.pcs : ''}">
         <button type="button" class="mini-btn" data-pdel="${idx}">删除</button>
       `;
-      div.querySelectorAll('input').forEach(inp => {
+        div.querySelectorAll('input').forEach(inp => {
         inp.addEventListener('input', () => {
           const f = inp.dataset.pfield;
           const rawStr = String(inp.value || '').trim();
@@ -1034,6 +1034,8 @@
             const n = Number(rawStr);
             packRowsCm[idx][f] = (rawStr !== '' && Number.isFinite(n) && n > 0) ? cleanNum(n * toCm) : 0;
           }
+          // 箱规或件数发生变化后，使原先带入的单件固定毛重失效，交由下游重新分配
+          packRowsCm[idx].kg = 0;
           syncPackingSummary(unparsedConfirmed);
         });
       });
@@ -1055,6 +1057,7 @@
     const pill = $('pack-summary-pill');
 
     if (lastUnparsedLines.length > 0 && !unparsedConfirmed) {
+      renderPackingConflictBanner();
       const partFmt = formatCbmDisplay(rawTotalCbm);
       if (readout) {
         readout.textContent = rawValid.length
@@ -1077,6 +1080,7 @@
     }
 
     const { valid, totalPcs, totalCbm, hasIncomplete, incompleteRowNos } = getPackingStats();
+    renderPackingConflictBanner();
     if (hasIncomplete) {
       const rowLabels = incompleteRowNos.map(n => `#${n}`).join('、');
       if (readout) {
@@ -1120,9 +1124,151 @@
     if (autoWriteCbm && totalCbm > 0) {
       $('cbm').value = String(cbmDisplay);
       cbmFromPack = true;
+      renderPackingConflictBanner();
       tryLiveCalculate();
+    } else {
+      renderPackingConflictBanner();
     }
     updateCrossPageLinks();
+  }
+
+  function getPackingConflictState() {
+    if (lastUnparsedLines.length > 0 && !unparsedConfirmed) {
+      return {
+        blocked: true,
+        kind: 'unparsed',
+        message: `箱单含 ${lastUnparsedLines.length} 行未识别文本，已暂停全部计费、报价复制与跨页传参；请先在上方确认忽略未识别行，或清空箱规改用纯手填总体积。`
+      };
+    }
+    const stats = getPackingStats();
+    if (stats.hasIncomplete) {
+      const rowLabels = stats.incompleteRowNos.map(n => `#${n}`).join('、');
+      return {
+        blocked: true,
+        kind: 'incomplete',
+        message: `箱规明细第 ${rowLabels} 行未填完整（长/宽/高/正整数件数均须填写），已暂停报价计算、复制与跨页传参；请补全或删除该行。`
+      };
+    }
+    const cStr = String($('cbm')?.value || '').trim();
+    const cNum = cStr === '' ? NaN : Number(cStr);
+    if (stats.valid.length > 0 && stats.totalCbm > 0 && Number.isFinite(cNum) && cNum > 0) {
+      const packDisp = formatCbmDisplay(stats.totalCbm);
+      const packDispNum = Number(packDisp);
+      const diffRaw = Math.abs(cNum - stats.totalCbm);
+      const diffDisp = Number.isFinite(packDispNum) ? Math.abs(cNum - packDispNum) : diffRaw;
+      if (diffRaw > 0.005 && diffDisp > 0.005) {
+        return {
+          blocked: true,
+          kind: 'cbm_mismatch',
+          enteredCbm: cNum,
+          packCbmDisp: packDisp,
+          packPcs: stats.totalPcs,
+          message: `总体积冲突已拦截：分箱明细合计为 ${packDisp} CBM（${stats.totalPcs} 件），但总体积框被手改为 ${cStr} CBM；为防同一份报价单和跨页链接同时出现两套体积，请选择「剥离旧箱规按手填 ${cStr} CBM 计费」或「恢复按分箱明细 ${packDisp} CBM 重算」。`
+        };
+      }
+    }
+    return { blocked: false, kind: '', message: '' };
+  }
+
+  function renderPackingConflictBanner() {
+    const box = $('pack-cbm-conflict-alert');
+    if (!box) return;
+    const conflict = getPackingConflictState();
+    if (!conflict.blocked) {
+      box.hidden = true;
+      box.replaceChildren();
+      return;
+    }
+    if (conflict.kind === 'incomplete') {
+      // Incomplete row alert is shown inside open packing panel + status line
+      box.hidden = false;
+      box.replaceChildren();
+      const st = document.createElement('strong');
+      st.textContent = conflict.message;
+      box.append(st);
+      return;
+    }
+    box.hidden = false;
+    box.replaceChildren();
+
+    const title = document.createElement('strong');
+    const detail = document.createElement('span');
+    const actions = document.createElement('div');
+    actions.className = 'pack-parse-alert-actions';
+
+    if (conflict.kind === 'cbm_mismatch') {
+      title.textContent = `总体积（${conflict.enteredCbm} CBM）与当前分箱明细（${conflict.packCbmDisp} CBM · ${conflict.packPcs} 件）不一致：`;
+      detail.textContent = '已暂停报价复制与带箱规跨页跳转，防止同一份测算单同时写出 2 套互相矛盾的方数与箱规。请选择以下任一方式继续：';
+
+      const detachBtn = document.createElement('button');
+      detachBtn.type = 'button';
+      detachBtn.className = 'mini-btn is-primary';
+      detachBtn.id = 'btn-detach-pack-use-manual-cbm';
+      detachBtn.textContent = `仅按手填 ${conflict.enteredCbm} CBM 计费（剥离旧箱规）`;
+      detachBtn.addEventListener('click', () => {
+        packRowsCm = [];
+        lastUnparsedLines = [];
+        unparsedConfirmed = true;
+        cbmFromPack = false;
+        if ($('pack-paste-input')) $('pack-paste-input').value = '';
+        hidePackParseAlert();
+        renderPackRows();
+        renderPackingConflictBanner();
+        tryLiveCalculate(false);
+      });
+
+      const restoreBtn = document.createElement('button');
+      restoreBtn.type = 'button';
+      restoreBtn.className = 'mini-btn';
+      restoreBtn.id = 'btn-restore-pack-cbm';
+      restoreBtn.textContent = `恢复按分箱明细 ${conflict.packCbmDisp} CBM 重算`;
+      restoreBtn.addEventListener('click', () => {
+        $('cbm').value = String(conflict.packCbmDisp);
+        cbmFromPack = true;
+        renderPackingConflictBanner();
+        tryLiveCalculate(false);
+      });
+
+      actions.append(detachBtn, restoreBtn);
+    } else if (conflict.kind === 'unparsed') {
+      title.textContent = `箱单中存在 ${lastUnparsedLines.length} 行未识别文本，已锁定暂停计费与复制：`;
+      detail.textContent = '仅修改单价或实重不会解除该安全拦截；请先展开上方箱单修正文本，或选择以下任一处理方式：';
+
+      if (packRowsCm.length > 0) {
+        const ignoreBtn = document.createElement('button');
+        ignoreBtn.type = 'button';
+        ignoreBtn.className = 'mini-btn is-primary';
+        ignoreBtn.id = 'btn-inline-confirm-partial-pack';
+        ignoreBtn.textContent = `确认忽略未识别行，按已识别 ${packRowsCm.length} 组箱规填入总 CBM`;
+        ignoreBtn.addEventListener('click', () => {
+          unparsedConfirmed = true;
+          renderPackParseAlert();
+          renderPackingConflictBanner();
+          syncPackingSummary(true);
+        });
+        actions.append(ignoreBtn);
+      }
+
+      const clearPackBtn = document.createElement('button');
+      clearPackBtn.type = 'button';
+      clearPackBtn.className = 'mini-btn';
+      clearPackBtn.id = 'btn-inline-clear-pack-use-manual';
+      clearPackBtn.textContent = '清空箱单明细，仅按上方手填总体积继续';
+      clearPackBtn.addEventListener('click', () => {
+        packRowsCm = [];
+        lastUnparsedLines = [];
+        unparsedConfirmed = true;
+        cbmFromPack = false;
+        if ($('pack-paste-input')) $('pack-paste-input').value = '';
+        hidePackParseAlert();
+        renderPackRows();
+        renderPackingConflictBanner();
+        tryLiveCalculate(false);
+      });
+      actions.append(clearPackBtn);
+    }
+
+    box.append(title, document.createElement('br'), detail, actions);
   }
 
   /* ===================== CROSS-PAGE CONVERSION LINKS ===================== */
@@ -1130,35 +1276,42 @@
     const grossVal = String($('gross')?.value || '').trim();
     const cbmVal = String($('cbm')?.value || '').trim();
     const { valid, hasIncomplete } = getPackingStats();
+    const conflict = getPackingConflictState();
     const totalGross = Number(grossVal) > 0 ? cleanNum(grossVal) : 0;
     const totalCbmNum = Number(cbmVal) > 0 ? cleanNum(cbmVal) : 0;
 
-    // 存在未填完整的半行箱规或未确认解析行时，重置跨页链接防传残缺箱单
-    if (hasIncomplete || (lastUnparsedLines.length > 0 && !unparsedConfirmed)) {
+    // 存在未填完整的半行箱规、未确认解析行、或手改总 CBM 与分箱明细冲突时，重置跨页链接防传残缺/冲突箱单
+    if (hasIncomplete || conflict.blocked || (lastUnparsedLines.length > 0 && !unparsedConfirmed)) {
       if ($('calc-to-uld')) $('calc-to-uld').href = 'uld.html#wb=1';
       if ($('calc-to-iccs-ct')) $('calc-to-iccs-ct').href = 'szx-iccs-ct.html';
       return;
     }
+
+    // #19: 若多行箱单自带逐行单件重量 r.kg > 0，且其加权总毛重与当前实重框一致（或实重框未另改），原样无损带回逐行单重！
+    const allMultiCarryRowKg = valid.length > 1 && valid.every(r => Number(r.kg) > 0);
+    const sumRowKg = allMultiCarryRowKg
+      ? valid.reduce((s, r) => s + Number(r.kg) * r.pcs, 0)
+      : 0;
+    const preserveMultiRowKg = allMultiCarryRowKg && (totalGross <= 0 || Math.abs(sumRowKg - totalGross) <= 0.05);
 
     const uldLink = $('calc-to-uld');
     if (uldLink) {
       const uldHash = new URLSearchParams();
       uldHash.set('wb', '1');
       if (valid.length === 1) {
-        // Single spec row: exact per-piece weight if totalGross entered, else 0 (triggers ULD missing-weight prompt, never fake 500kg!)
         const r = valid[0];
-        const perPieceKg = totalGross > 0 && r.pcs > 0 ? cleanNum(totalGross / r.pcs) : 0;
+        const perPieceKg = totalGross > 0 && r.pcs > 0
+          ? cleanNum(totalGross / r.pcs)
+          : (Number(r.kg) > 0 ? cleanNum(r.kg) : 0);
         const stBit = r.stackable === false ? 0 : 1;
         uldHash.set('rows', `${cleanNum(r.L)}x${cleanNum(r.W)}x${cleanNum(r.H)}x${perPieceKg}x${r.pcs}x${stBit}`);
       } else if (valid.length > 1) {
-        // Multi-row packing list without per-row weights: never average total gross across different sizes; pass 0 unit weight + lot_gross hint
         const rowsParam = valid
-          .map(r => `${cleanNum(r.L)}x${cleanNum(r.W)}x${cleanNum(r.H)}x0x${r.pcs}x${r.stackable === false ? 0 : 1}`)
+          .map(r => `${cleanNum(r.L)}x${cleanNum(r.W)}x${cleanNum(r.H)}x${preserveMultiRowKg ? cleanNum(r.kg) : 0}x${r.pcs}x${r.stackable === false ? 0 : 1}`)
           .join(';');
         uldHash.set('rows', rowsParam);
-        if (totalGross > 0) uldHash.set('lot_gross', String(totalGross));
+        if (!preserveMultiRowKg && totalGross > 0) uldHash.set('lot_gross', String(totalGross));
       } else if (totalCbmNum > 0 || totalGross > 0) {
-        // No dimensions entered: never fabricate a Math.cbrt cube! Pass empty dimensions (0x0x0) so ULD prompts for real L×W×H
         uldHash.set('rows', `0x0x0x${totalGross > 0 ? totalGross : 0}x1x1`);
         if (totalCbmNum > 0) uldHash.set('lot_cbm', String(totalCbmNum));
       }
@@ -1170,12 +1323,14 @@
       const ctHash = new URLSearchParams();
       if (valid.length === 1) {
         const r = valid[0];
-        const perPieceKg = totalGross > 0 && r.pcs > 0 ? cleanNum(totalGross / r.pcs) : 0;
+        const perPieceKg = totalGross > 0 && r.pcs > 0
+          ? cleanNum(totalGross / r.pcs)
+          : (Number(r.kg) > 0 ? cleanNum(r.kg) : 0);
         const stBit = r.stackable === false ? 0 : 1;
         ctHash.set('rows', `${cleanNum(r.L)}x${cleanNum(r.W)}x${cleanNum(r.H)}x${perPieceKg}x${r.pcs}x${stBit}`);
       } else if (valid.length > 1) {
-        ctHash.set('rows', valid.map(r => `${cleanNum(r.L)}x${cleanNum(r.W)}x${cleanNum(r.H)}x0x${r.pcs}x${r.stackable === false ? 0 : 1}`).join(';'));
-        if (totalGross > 0) ctHash.set('lot_gross', String(totalGross));
+        ctHash.set('rows', valid.map(r => `${cleanNum(r.L)}x${cleanNum(r.W)}x${cleanNum(r.H)}x${preserveMultiRowKg ? cleanNum(r.kg) : 0}x${r.pcs}x${r.stackable === false ? 0 : 1}`).join(';'));
+        if (!preserveMultiRowKg && totalGross > 0) ctHash.set('lot_gross', String(totalGross));
       } else if (totalGross > 0 || totalCbmNum > 0) {
         if (totalGross > 0) ctHash.set('lot_gross', String(totalGross));
         if (totalCbmNum > 0) ctHash.set('lot_cbm', String(totalCbmNum));
@@ -1491,6 +1646,12 @@
 
   function tryLiveCalculate(showValidationError) {
     const customState = syncCustomRatioValidation();
+    renderPackingConflictBanner();
+    const packConflict = getPackingConflictState();
+    if (packConflict.blocked) {
+      resetResults(packConflict.message, true);
+      return;
+    }
     const gStr = String($('gross').value || '').trim();
     const cStr = String($('cbm').value || '').trim();
     const rStr = String($('rate').value || '').trim();
@@ -1554,6 +1715,15 @@
     const verdictEl = $('tier-verdict');
     const copyBtn = $('btn-tier-copy');
     if (!verdictEl) return;
+
+    const packConflict = getPackingConflictState();
+    if (packConflict.blocked) {
+      verdictEl.className = 'verdict-banner';
+      verdictEl.textContent = '上方箱单明细存在未识别或总体积冲突，已同步暂停靠级测算与复制；请先在上方确认箱单或体积来源。';
+      if (copyBtn) copyBtn.disabled = true;
+      latestTierCopyText = '';
+      return;
+    }
 
     const customState = syncCustomRatioValidation();
     if (($('tier-cw-source')?.value || '') === 'custom_ratio' && !customState.valid) {
@@ -1649,6 +1819,23 @@
     const cardA = $('ab-card-a');
     const cardB = $('ab-card-b');
     if (!verdictEl) return;
+
+    const packConflict = getPackingConflictState();
+    if (packConflict.blocked) {
+      cardA?.classList.remove('is-winner');
+      cardB?.classList.remove('is-winner');
+      $('ab-badge-a').textContent = '待确认';
+      $('ab-badge-b').textContent = '待确认';
+      $('ab-a-cw').textContent = '计费重：—';
+      $('ab-a-total').textContent = '总价：—';
+      $('ab-b-cw').textContent = '计费重：—';
+      $('ab-b-total').textContent = '总价：—';
+      verdictEl.className = 'verdict-banner';
+      verdictEl.textContent = '上方箱单明细存在未识别或总体积冲突，已同步暂停双渠道比价与复制；请先在上方确认箱单或体积来源。';
+      if (copyBtn) copyBtn.disabled = true;
+      latestAbCopyText = '';
+      return;
+    }
 
     const gross = Number($('gross')?.value || 0);
     const cbm = Number($('cbm')?.value || 0);
@@ -2089,10 +2276,11 @@
           const L = cleanNum(toks[0]);
           const W = cleanNum(toks[1]);
           const H = cleanNum(toks[2]);
+          const kg = toks.length >= 4 && Number(toks[3]) > 0 ? cleanNum(toks[3]) : 0;
           const pcs = toks.length >= 5 ? Math.max(1, Math.round(Number(toks[4]) || 1)) : 1;
           const stackable = toks.length >= 6 ? Number(toks[5]) !== 0 : true;
           if (L > 0 && W > 0 && H > 0) {
-            parsedFromRows.push({ L, W, H, pcs, stackable });
+            parsedFromRows.push({ L, W, H, kg, pcs, stackable });
           }
         }
       });

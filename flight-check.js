@@ -50,6 +50,8 @@
     kpiArrived: document.getElementById('kpi-arrived'),
     kpiAbnormal: document.getElementById('kpi-abnormal'),
     kpiMissing: document.getElementById('kpi-missing'),
+    kpiError: document.getElementById('kpi-error'),
+    retryErrors: document.getElementById('fc-retry-errors'),
     copySummary: document.getElementById('fc-copy-summary'),
     manualCopy: document.getElementById('fc-manual-copy'),
     manualTa: document.getElementById('fc-manual-ta'),
@@ -252,7 +254,10 @@
   }
 
   function classifyFlightItem(item) {
-    if (!item.ok || !item.legs || item.legs.length === 0) {
+    if (!item || !item.ok) {
+      return 'error';
+    }
+    if (!item.legs || item.legs.length === 0) {
       return 'missing';
     }
     var hasCancelOrDivert = item.legs.some(function (l) {
@@ -275,8 +280,9 @@
   function matchesActiveFilter(item, filter) {
     if (filter === 'all') return true;
     var cls = classifyFlightItem(item);
+    if (filter === 'error') return cls === 'error';
     if (filter === 'missing') return cls === 'missing';
-    if (cls === 'missing') return false;
+    if (cls === 'error' || cls === 'missing') return false;
     if (filter === 'abnormal') return cls.isAbnormal;
     if (filter === 'arrived') return cls.isArrived;
     if (filter === 'departed') return cls.isDeparted;
@@ -327,18 +333,24 @@
     var results = state.lastResults;
     if (!results || results.length === 0) {
       els.resultsWrap.hidden = true;
+      if (els.copySummary) els.copySummary.disabled = true;
+      if (els.retryErrors) els.retryErrors.hidden = true;
       return;
     }
     els.resultsWrap.hidden = false;
+    if (els.copySummary) els.copySummary.disabled = false;
 
     var cntDeparted = 0;
     var cntArrived = 0;
     var cntAbnormal = 0;
     var cntMissing = 0;
+    var cntError = 0;
 
     results.forEach(function (item) {
       var c = classifyFlightItem(item);
-      if (c === 'missing') {
+      if (c === 'error') {
+        cntError++;
+      } else if (c === 'missing') {
         cntMissing++;
       } else {
         if (c.isDeparted) cntDeparted++;
@@ -352,10 +364,19 @@
     els.kpiArrived.textContent = String(cntArrived);
     els.kpiAbnormal.textContent = String(cntAbnormal);
     els.kpiMissing.textContent = String(cntMissing);
+    if (els.kpiError) els.kpiError.textContent = String(cntError);
+    if (els.retryErrors) {
+      els.retryErrors.hidden = cntError === 0;
+      els.retryErrors.textContent = '仅重试异常航班（' + cntError + ' 班）';
+    }
 
+    var summaryTail = '（共 ' + results.length + ' 班' +
+      (cntError > 0 ? ' · ' + cntError + ' 班查询异常' : '') +
+      (cntMissing > 0 ? ' · ' + cntMissing + ' 班未查到计划' : '') +
+      '）';
     els.resultsTitle.textContent =
       (state.isDemo ? '【演示样板数据 · 零扣费预览】' : '核查基准日期：' + state.lastDate) +
-      '（共 ' + results.length + ' 班）';
+      summaryTail;
 
     els.tbody.textContent = '';
 
@@ -395,7 +416,7 @@
 
         var tdSt = document.createElement('td');
         var pill = document.createElement('span');
-        pill.className = 'fc-state-pill st-delay';
+        pill.className = item.ok ? 'fc-state-pill st-delay' : 'fc-state-pill st-cancel';
         pill.textContent = item.ok ? '未查到计划' : '接口报错';
         tdSt.appendChild(pill);
         tr.appendChild(tdSt);
@@ -403,9 +424,25 @@
         var tdMsg = document.createElement('td');
         tdMsg.colSpan = 3;
         tdMsg.style.color = 'var(--muted)';
-        tdMsg.textContent = item.ok
-          ? '当日（' + item.queriedDate + '）未检索到公开航班动态；若为纯货运包机或非执飞班期，请对照航线库周班期或航司官网。'
-          : (item.error || '查询异常');
+        if (item.ok) {
+          tdMsg.textContent = '当日（' + item.queriedDate + '）未检索到公开航班动态；若为纯货运包机或非执飞班期，请对照航线库周班期或航司官网。';
+        } else {
+          var errSpan = document.createElement('span');
+          errSpan.textContent = (item.error || '上游接口查询异常') + '（非无航班结论） ';
+          var retryBtn = document.createElement('button');
+          retryBtn.type = 'button';
+          retryBtn.className = 'fc-mini-btn';
+          retryBtn.style.marginLeft = '6px';
+          retryBtn.textContent = '重试此班';
+          retryBtn.addEventListener('click', function () {
+            els.flightsInput.value = item.queriedFnum;
+            if (item.queriedDate) els.dateInput.value = item.queriedDate;
+            renderParsedPreview();
+            submitFlightCheck();
+          });
+          tdMsg.appendChild(errSpan);
+          tdMsg.appendChild(retryBtn);
+        }
         tr.appendChild(tdMsg);
         return;
       }
@@ -501,10 +538,29 @@
 
   function buildPlainBriefingText() {
     var lines = [];
-    lines.push('【航班起降动态核查简报｜基准日 ' + state.lastDate + (state.isDemo ? ' · 样板演示' : '') + '】');
+    var errCount = 0;
+    var missCount = 0;
+    state.lastResults.forEach(function (it) {
+      if (!it.ok) errCount++;
+      else if (!it.legs || it.legs.length === 0) missCount++;
+    });
+    var statNotes = [];
+    if (errCount > 0) statNotes.push(errCount + ' 班接口查询异常');
+    if (missCount > 0) statNotes.push(missCount + ' 班未查到计划');
+    lines.push(
+      '【航班起降动态核查简报｜基准日 ' + state.lastDate +
+      (state.isDemo ? ' · 样板演示' : '') +
+      (statNotes.length ? ('｜' + statNotes.join('、')) : '') +
+      '】'
+    );
     var idx = 1;
     state.lastResults.forEach(function (item) {
-      if (!item.ok || !item.legs || item.legs.length === 0) {
+      if (!item.ok) {
+        lines.push(idx + '. ' + item.queriedFnum + '：接口查询异常（' + (item.error || '暂未获取到实时结果') + '，非无航班计划结论，待复查）');
+        idx++;
+        return;
+      }
+      if (!item.legs || item.legs.length === 0) {
         lines.push(idx + '. ' + item.queriedFnum + '：当日未查到公开航班计划');
         idx++;
         return;
@@ -680,10 +736,39 @@
     });
   }
 
+  function syncQueryHash(flightCodes, dateVal, prevChecked) {
+    try {
+      var hp = new URLSearchParams();
+      if (flightCodes && flightCodes.length) {
+        hp.set('flights', flightCodes.join(','));
+      }
+      if (dateVal && /^\d{4}-\d{2}-\d{2}$/.test(dateVal)) {
+        hp.set('date', dateVal);
+      }
+      hp.set('prev', prevChecked ? '1' : '0');
+      window.history.replaceState(null, '', '#' + hp.toString());
+    } catch (_) {}
+  }
+
+  function syncDayButtonsForDate(dateStr) {
+    document.querySelectorAll('.fc-day-btn').forEach(function (b) {
+      var off = Number(b.getAttribute('data-day-offset') || '0');
+      b.classList.toggle('is-active', dateStr === getBeijingDateString(off));
+    });
+  }
+
   async function submitFlightCheck(e) {
     if (e) e.preventDefault();
     showAlert('');
     els.manualCopy.hidden = true;
+
+    // #07: 发起新请求时立即撤销上一批次结果与复制入口，严防新批次报错（如 429/500）后误复制上一日期/上一批航班简报！
+    state.lastResults = [];
+    state.lastDate = '';
+    state.isDemo = false;
+    state.activeFilter = 'all';
+    syncFilterCards();
+    renderResultsTable();
 
     var parsed = parseInputTokens(els.flightsInput.value);
     if (parsed.valid.length === 0) {
@@ -703,6 +788,11 @@
     }
 
     var dateVal = els.dateInput.value || getBeijingDateString(0);
+    var prevChecked = Boolean(els.prevdayFallback && els.prevdayFallback.checked);
+    var flightList = parsed.valid.map(function (t) { return t.fnum; });
+    // #26: 将航班清单、查询基准日期与跨夜回溯开关同步写入 URL hash（绝不写入解锁口令），确保刷新与分享后日期一致
+    syncQueryHash(flightList, dateVal, prevChecked);
+
     els.submitBtn.disabled = true;
     var oldBtnText = els.submitBtn.textContent;
     els.submitBtn.textContent = '正在核查实时动态...';
@@ -715,10 +805,10 @@
           'X-FRZ-Client': 'flight-check-web'
         },
         body: JSON.stringify({
-          flights: parsed.valid.map(function (t) { return t.fnum; }),
+          flights: flightList,
           date: dateVal,
           passcode: state.passcode,
-          fallbackPrevDay: Boolean(els.prevdayFallback.checked),
+          fallbackPrevDay: prevChecked,
           forceRefresh: Boolean(state.passcode && els.forceRefresh && els.forceRefresh.checked),
           _honey: els.honey ? els.honey.value : ''
         })
@@ -741,11 +831,6 @@
       state.activeFilter = 'all';
       syncFilterCards();
       renderResultsTable();
-
-      try {
-        var hashParams = 'flights=' + encodeURIComponent(parsed.valid.map(function (t) { return t.fnum; }).join(','));
-        window.history.replaceState(null, '', '#' + hashParams);
-      } catch (_) {}
     } catch (err) {
       if (window.location.protocol === 'file:') {
         showAlert(
@@ -762,15 +847,18 @@
   }
 
   function hydrateFromUrl() {
-    var rawQuery = '';
     var sp = new URLSearchParams(window.location.search);
-    if (sp.get('flights')) rawQuery = sp.get('flights');
-    if (!rawQuery && window.location.hash) {
-      var hp = new URLSearchParams(window.location.hash.replace(/^#/, ''));
-      if (hp.get('flights')) rawQuery = hp.get('flights');
+    var hp = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+    var rawQuery = sp.get('flights') || hp.get('flights') || '';
+    var rawDate = sp.get('date') || hp.get('date') || '';
+    var rawPrev = sp.get('prev') !== null ? sp.get('prev') : hp.get('prev');
+
+    if (rawDate && /^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
+      els.dateInput.value = rawDate;
+      syncDayButtonsForDate(rawDate);
     }
-    if (sp.get('date') && /^\d{4}-\d{2}-\d{2}$/.test(sp.get('date'))) {
-      els.dateInput.value = sp.get('date');
+    if (rawPrev === '0' || rawPrev === '1') {
+      if (els.prevdayFallback) els.prevdayFallback.checked = (rawPrev === '1');
     }
     if (rawQuery) {
       els.flightsInput.value = rawQuery;
@@ -851,6 +939,17 @@
     });
 
     els.loadDemoBtn.addEventListener('click', loadDemoData);
+
+    if (els.retryErrors) {
+      els.retryErrors.addEventListener('click', function () {
+        var errFnums = (state.lastResults || []).filter(function (it) { return !it.ok; }).map(function (it) { return it.queriedFnum; });
+        if (!errFnums.length) return;
+        els.flightsInput.value = errFnums.join(', ');
+        if (state.lastDate) els.dateInput.value = state.lastDate;
+        renderParsedPreview();
+        submitFlightCheck();
+      });
+    }
 
     document.querySelectorAll('.fc-kpi-card').forEach(function (card) {
       card.addEventListener('click', function () {

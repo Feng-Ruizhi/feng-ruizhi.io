@@ -25,6 +25,7 @@
     auditFilter: '',
     tagFilter: '',
     selectedIata: AIRPORTS.length ? AIRPORTS[0].iata : '',
+    unlistedIata: '',
     comparePorts: ['FRA', 'AMS', 'LGG'],
     storageAirport: 'ORD'
   };
@@ -303,7 +304,17 @@
       sourcesHtml = '<p class="ag-sources-empty">尚未挂载一手核验来源链接。完成官方核查（机场运营官网、现行 GHA 价目表 PDF、海关预申报公告）后，所有关键字段将附可追溯引用出处与核查日期。</p>';
     }
 
+    var unlistedBannerHtml = state.unlistedIata
+      ? (
+        '<div role="alert" style="margin-bottom:14px;padding:12px 14px;border-radius:10px;border:1px solid #F59E0B;background:#FFFBEB;color:#92400E;font-size:0.875rem;line-height:1.55;">' +
+          '<strong>口岸 ' + esc(state.unlistedIata) + ' 暂未纳入首批 12 座地面实操档案库：</strong>当前下方展示的是默认口岸 <code>' + esc(a.iata) + '</code>，切勿将下方参数误作 <code>' + esc(state.unlistedIata) + '</code> 口径。' +
+          ' <a href="routes.html#q=' + encodeURIComponent(state.unlistedIata) + '" style="color:#B45309;font-weight:700;text-decoration:underline;margin-left:6px;">去航线库检索 ' + esc(state.unlistedIata) + ' 直飞/中转时刻 →</a>' +
+        '</div>'
+      )
+      : '';
+
     box.innerHTML =
+      unlistedBannerHtml +
       '<div class="ag-detail-head">' +
         '<div class="ag-detail-id">' +
           '<div class="ag-detail-title-row">' +
@@ -511,6 +522,11 @@
     var banner = document.getElementById('ag-storage-status-banner');
     var a = byIata(state.storageAirport);
     if (!banner || !a) return;
+    // #10: 始终强制同步下拉框选中值，确保初次带参加载、链接切换与浏览器后退时下拉框、费率横幅、话术口岸三处完全一致
+    var sel = document.getElementById('ag-storage-airport');
+    if (sel && sel.value !== a.iata) {
+      sel.value = a.iata;
+    }
 
     if (a.auditStatus === 'verified' && a.storageProfile) {
       var p = a.storageProfile;
@@ -648,7 +664,8 @@
 
     if (outDays) outDays.textContent = chargeableDays + ' 天';
 
-    if (chargeableDays > 0 && (fRate1.empty || rate1 <= 0)) {
+    // #11: 严格区分空白 (fRate1.empty)、负数 (已在上方 hasNegativeOrNaN 拦截) 与显式填写的 0
+    if (chargeableDays > 0 && fRate1.empty) {
       if (outTotal) outTotal.textContent = '待填逾期单价';
       if (outUnit) outUnit.textContent = '—';
       if (outBreakdown) {
@@ -656,7 +673,7 @@
       }
       if (outScript) {
         outScript.value = '';
-        outScript.placeholder = '请在左侧输入大于 0 的基础逾期单价（每 kg·天），避免未填费率误报 0 元账单';
+        outScript.placeholder = '请在左侧输入基础逾期单价（每 kg·天），避免未填费率误报账单';
       }
       if (copyBtn) copyBtn.disabled = true;
       return;
@@ -797,20 +814,34 @@
 
   function applyHash() {
     var raw = (window.location.hash || '').replace(/^#/, '');
-    if (!raw) return false;
+    if (!raw) {
+      state.unlistedIata = '';
+      state.selectedIata = AIRPORTS.length ? AIRPORTS[0].iata : '';
+      state.storageAirport = 'ORD';
+      var defSel = document.getElementById('ag-storage-airport');
+      if (defSel) defSel.value = 'ORD';
+      setActiveTab('directory');
+      return false;
+    }
     var params = new URLSearchParams(raw);
     var airport = params.get('airport') || params.get('port') || params.get('q');
     var tab = params.get('tab');
     var ports = params.get('ports');
     var matchedAirport = false;
+    state.unlistedIata = '';
 
-    if (airport && byIata(airport)) {
-      var code = airport.toUpperCase();
-      state.selectedIata = code;
-      state.storageAirport = code;
-      var storageSel = document.getElementById('ag-storage-airport');
-      if (storageSel) storageSel.value = code;
-      matchedAirport = true;
+    if (airport) {
+      var cleanCode = airport.trim().toUpperCase();
+      if (byIata(cleanCode)) {
+        state.selectedIata = cleanCode;
+        state.storageAirport = cleanCode;
+        var storageSel = document.getElementById('ag-storage-airport');
+        if (storageSel) storageSel.value = cleanCode;
+        matchedAirport = true;
+      } else if (/^[A-Z]{3}$/.test(cleanCode)) {
+        state.unlistedIata = cleanCode;
+        matchedAirport = true;
+      }
     }
     if (ports) {
       var arr = ports.split(',').map(function (x) { return x.trim().toUpperCase(); }).filter(byIata).slice(0, 3);
@@ -837,6 +868,7 @@
         var action = actionBtn.getAttribute('data-action');
         var iata = actionBtn.getAttribute('data-iata');
         if (action === 'select' && iata) {
+          state.unlistedIata = '';
           state.selectedIata = iata;
           renderDirectoryCards();
           renderDetailPanel();
@@ -988,8 +1020,13 @@
   function init() {
     initMobileSiteNav();
     renderKpis();
+    var hasInitialHash = Boolean((window.location.hash || '').replace(/^#/, ''));
+    var jumped = hasInitialHash ? applyHash() : false;
     populateStorageSelect();
-    var jumped = applyHash();
+    if (hasInitialHash && byIata(state.storageAirport)) {
+      var stSel = document.getElementById('ag-storage-airport');
+      if (stSel) stSel.value = state.storageAirport;
+    }
     renderDirectoryCards();
     renderDetailPanel();
     renderCompareSection();

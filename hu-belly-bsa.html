@@ -456,7 +456,7 @@ tbody tr:hover { background: #F8FAFC; }
         <button class="scope-btn" data-scope="HEAVY">重板航线 (25条)</button>
         <button class="scope-btn" data-scope="FLAT">平板航线 (20条)</button>
         <button class="scope-btn" data-scope="SEAT4">7/W 四席干线 (3条)</button>
-        <button class="scope-btn" data-scope="SPECIAL">含特殊规则 (19条)</button>
+        <button class="scope-btn" data-scope="SPECIAL">含特殊规则 (20条)</button>
       </div>
     </div>
     <div class="kpi-grid" id="kpiGrid"></div>
@@ -1106,6 +1106,23 @@ tbody tr:hover { background: #F8FAFC; }
     if (sc === 'SPECIAL') return ROUTES.filter(r => r.note || r.seatCount === 4);
     return ROUTES;
   }
+
+  // #21: 动态用同一筛选函数校准顶部范围按钮条数，杜绝按钮计数与汇总 KPI 不一致
+  (function syncScopeBtnLabels() {
+    const labelPrefix = {
+      ALL: '全部腹舱主盘',
+      HEAVY: '重板航线',
+      FLAT: '平板航线',
+      SEAT4: '7/W 四席干线',
+      SPECIAL: '含特殊规则'
+    };
+    document.querySelectorAll('#heroScope .scope-btn').forEach(btn => {
+      const sc = btn.dataset.scope;
+      if (labelPrefix[sc]) {
+        btn.textContent = labelPrefix[sc] + ' (' + routesByScope(sc).length + '条)';
+      }
+    });
+  })();
 
   function renderHeroKpis() {
     const sub = routesByScope(heroScope);
@@ -1921,21 +1938,39 @@ tbody tr:hover { background: #F8FAFC; }
     return mainRows.concat(jointRows);
   }
 
-  function renderMasterTable() {
+  function getFilteredSortedMain45() {
     const q = tQuery.trim().toUpperCase();
+    const rows = ROUTES.filter(r => {
+      if (!q) return true;
+      return r.code.includes(q) || r.origin.includes(q) || r.dest.includes(q) || r.belt.includes(q) || r.region.includes(q) || r.unitType.includes(q) || (r.note || '').toUpperCase().includes(q);
+    });
+    rows.sort((a, b) => {
+      const va = sortKey === 'effRate' ? (a.baseRateKg + a.surchargeKg) : a[sortKey];
+      const vb = sortKey === 'effRate' ? (b.baseRateKg + b.surchargeKg) : b[sortKey];
+      if (typeof va === 'number' && typeof vb === 'number') return sortAsc ? va - vb : vb - va;
+      return sortAsc ? String(va).localeCompare(String(vb)) : String(vb).localeCompare(String(va));
+    });
+    return rows;
+  }
+
+  function getFilteredEq48() {
+    const q = tQuery.trim().toUpperCase();
+    return buildAll48().filter(r => {
+      if (!q) return true;
+      return r.code.toUpperCase().includes(q) || r.category.toUpperCase().includes(q) || r.region.includes(q) || r.closedRule.toUpperCase().includes(q) || (r.note || '').toUpperCase().includes(q);
+    });
+  }
+
+  function renderMasterTable() {
     const wrap = document.getElementById('masterTableWrap');
+    const expBtn = document.getElementById('exportCsvBtn');
     if (tMode === 'main45') {
-      let rows = ROUTES.filter(r => {
-        if (!q) return true;
-        return r.code.includes(q) || r.origin.includes(q) || r.dest.includes(q) || r.belt.includes(q) || r.region.includes(q) || r.unitType.includes(q) || r.note.toUpperCase().includes(q);
-      });
-      rows.sort((a, b) => {
-        const va = sortKey === 'effRate' ? (a.baseRateKg + a.surchargeKg) : a[sortKey];
-        const vb = sortKey === 'effRate' ? (b.baseRateKg + b.surchargeKg) : b[sortKey];
-        if (typeof va === 'number' && typeof vb === 'number') return sortAsc ? va - vb : vb - va;
-        return sortAsc ? String(va).localeCompare(String(vb)) : String(vb).localeCompare(String(va));
-      });
+      const rows = getFilteredSortedMain45();
       document.getElementById('tableCountHint').textContent = '当前显示 ' + rows.length + ' / 45 条宽体腹舱航线';
+      if (expBtn) {
+        expBtn.disabled = rows.length === 0;
+        expBtn.textContent = rows.length > 0 ? ('导出当前筛选表 CSV (' + rows.length + '条)') : '无可导出结果 (0条)';
+      }
       const arrow = k => (sortKey === k ? (sortAsc ? ' ▲' : ' ▼') : '');
       wrap.innerHTML =
         '<table><thead><tr>' +
@@ -1950,7 +1985,7 @@ tbody tr:hover { background: #F8FAFC; }
         '<th data-sort="effRate" class="num">折算底价+附加' + arrow('effRate') + '</th>' +
         '<th data-sort="seatCount" class="num">席位机制' + arrow('seatCount') + '</th>' +
         '<th>特殊规则与备注</th></tr></thead><tbody>' +
-        rows.map(r => {
+        (rows.length ? rows.map(r => {
           const eff = (r.baseRateKg + r.surchargeKg).toFixed(2);
           return '<tr>' +
             '<td class="mono">' + r.seq + '</td>' +
@@ -1964,16 +1999,17 @@ tbody tr:hover { background: #F8FAFC; }
             '<td class="num mono"><strong>' + eff + '元</strong>' + (r.surchargeKg > 0 ? ' <span style="color:var(--ink-muted)">(+' + r.surchargeKg + ')</span>' : '') + '</td>' +
             '<td class="num nowrap">' + r.seatCount + '席 (' + (r.seatCount === 4 ? '3或4/W' : '1板/班') + ')</td>' +
             '<td>' + (r.note || '常规双轨 EQ') + '</td></tr>';
-        }).join('') + '</tbody></table>';
+        }).join('') : '<tr><td colspan="11" style="text-align:center;padding:20px;color:var(--ink-muted);">无匹配航线，请调整搜索关键词</td></tr>') + '</tbody></table>';
     } else {
-      const all48 = buildAll48().filter(r => {
-        if (!q) return true;
-        return r.code.toUpperCase().includes(q) || r.category.toUpperCase().includes(q) || r.region.includes(q) || r.closedRule.toUpperCase().includes(q) || r.note.toUpperCase().includes(q);
-      });
+      const all48 = getFilteredEq48();
       document.getElementById('tableCountHint').textContent = '当前显示 ' + all48.length + ' / 48 条非亚线双轨 EQ 记录';
+      if (expBtn) {
+        expBtn.disabled = all48.length === 0;
+        expBtn.textContent = all48.length > 0 ? ('导出当前 EQ 规则表 CSV (' + all48.length + '条)') : '无可导出结果 (0条)';
+      }
       wrap.innerHTML =
         '<table><thead><tr><th>航线代码</th><th>产品类别</th><th>目的区域 / 班频</th><th>固定/闭口板位规则</th><th>闭口 EQ 口径</th><th>配套开口/浮动 EQ 口径</th><th>履约红线备注</th></tr></thead><tbody>' +
-        all48.map(r => (
+        (all48.length ? all48.map(r => (
           '<tr>' +
           '<td class="mono nowrap">' + (r.clickable ? '<button type="button" class="inline-link mono" data-drawer="' + r.id + '">' + r.code + '</button>' : '<strong style="color:var(--amber)">' + r.code + '</strong>') + '</td>' +
           '<td class="nowrap">' + r.category + '</td>' +
@@ -1982,7 +2018,7 @@ tbody tr:hover { background: #F8FAFC; }
           '<td class="nowrap"><span class="badge-tag ' + (r.closedEq.includes('无闭口') ? 'badge-warn' : (r.category.includes('Freighter') ? 'badge-purple' : 'badge-blue')) + '">' + r.closedEq + '</span></td>' +
           '<td style="color:var(--red);font-weight:600">' + r.openEq + '</td>' +
           '<td>' + r.note + '</td></tr>'
-        )).join('') + '</tbody></table>';
+        )).join('') : '<tr><td colspan="7" style="text-align:center;padding:20px;color:var(--ink-muted);">无匹配 EQ 规则记录，请调整搜索关键词</td></tr>') + '</tbody></table>';
     }
   }
 
@@ -2002,21 +2038,47 @@ tbody tr:hover { background: #F8FAFC; }
     renderMasterTable();
   });
 
+  function csvCell(v) {
+    const s = String(v == null ? '' : v);
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
   document.getElementById('exportCsvBtn').addEventListener('click', () => {
-    const headers = ['序号', '航线代码', '始发口岸', '货带', '目的港', '目的区域', '周班频', '板型', '单板基重kg', '周闭口板数', '周基准吨位t', '整板起拍底价万元', '净底价元kg', '口岸或专车附加元kg', '开放席位数', '席位分配规则', '备注'];
-    const lines = [headers.join(',')];
-    ROUTES.forEach(r => {
-      lines.push([
-        r.seq, r.code, r.origin, r.belt, r.dest, r.region, r.freq + '/W', r.unitType, r.unitKg,
-        r.weeklyPallets, r.weeklyTons, r.unitPriceWan, r.baseRateKg, r.surchargeKg,
-        r.seatCount, '"' + r.allocRule + '"', '"' + (r.note || '') + '"'
-      ].join(','));
-    });
+    const qClean = tQuery.trim().replace(/[^A-Za-z0-9\u4e00-\u9fa5_-]+/g, '_');
+    const qSuffix = qClean ? ('-' + qClean) : '';
+    let lines = [];
+    let filename = '';
+    if (tMode === 'main45') {
+      const rows = getFilteredSortedMain45();
+      if (!rows.length) return;
+      const headers = ['序号', '航线代码', '始发口岸', '货带', '目的港', '目的区域', '周班频', '板型', '单板基重kg', '周闭口板数', '周基准吨位t', '整板起拍底价万元', '净底价元kg', '口岸或专车附加元kg', '折算底价含附加元kg', '开放席位数', '席位分配规则', '特殊规则与备注'];
+      lines.push(headers.map(csvCell).join(','));
+      rows.forEach(r => {
+        lines.push([
+          r.seq, r.code, r.origin, r.belt, r.dest, r.region, r.freq + '/W', r.unitType, r.unitKg,
+          r.weeklyPallets, r.weeklyTons.toFixed(1), r.unitPriceWan.toFixed(2), r.baseRateKg.toFixed(2), r.surchargeKg.toFixed(2),
+          (r.baseRateKg + r.surchargeKg).toFixed(2), r.seatCount, r.allocRule, r.note || '常规双轨 EQ'
+        ].map(csvCell).join(','));
+      });
+      filename = 'hu-2027-widebody-belly-bsa-main45' + qSuffix + '.csv';
+    } else {
+      const rows48 = getFilteredEq48();
+      if (!rows48.length) return;
+      const headers = ['航线代码', '产品类别', '目的区域与班频', '固定或闭口板位规则', '闭口EQ口径', '配套开口或浮动EQ口径', '履约红线备注'];
+      lines.push(headers.map(csvCell).join(','));
+      rows48.forEach(r => {
+        lines.push([
+          r.code, r.category, r.region + ' · ' + r.freq, r.closedRule, r.closedEq, r.openEq, r.note || ''
+        ].map(csvCell).join(','));
+      });
+      filename = 'hu-2027-dual-track-eq-rules-48' + qSuffix + '.csv';
+    }
     const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'hu-2027-widebody-belly-bsa-mechanism.csv';
+    a.download = filename;
     a.click();
     URL.revokeObjectURL(url);
   });

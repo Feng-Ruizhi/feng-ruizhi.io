@@ -14615,7 +14615,7 @@ function renderAircraftMode() {
   listEl.innerHTML = items.map(ac => {
     const gBadge = ac.group === 'freighter' ? 'badge-blue' : (ac.group === 'wb_belly' ? 'badge-green' : 'badge-amber');
     const maxDoorH = Math.max(...ac.doors.map(d => d.sopH));
-    return `<button type="button" class="pallet-item ac-list-item ${ac.id === state.selectedAcId ? 'active' : ''}" data-acid="${ac.id}">
+    return `<button type="button" class="pallet-item ac-list-item ${(!state.unknownAcParam && ac.id === state.selectedAcId) ? 'active' : ''}" data-acid="${ac.id}">
       <div>
         <div class="pallet-code-row"><span class="code-badge" style="font-size:14px;">${ac.name.split(' (')[0]}</span></div>
         <div class="pallet-meta">${ac.shortTag}</div>
@@ -14632,8 +14632,33 @@ function renderAircraftMode() {
   const ac = getSelectedAircraft();
   const vp = document.getElementById('aircraftViewport');
   const gBadgeClass = ac.group === 'freighter' ? 'badge-blue' : (ac.group === 'wb_belly' ? 'badge-green' : 'badge-amber');
+  const unknownLabelMap = {
+    'UNLISTED:A380_PAX': 'A380 客机下货舱',
+    'UNLISTED:B747_8_PAX': 'B747-8 / -400 客机下货舱',
+    'UNLISTED:A340_PAX': 'A340 客机下货舱',
+    'UNLISTED:A300_PAX': 'A300 客机下货舱',
+    'UNLISTED:A300-600F': 'A300-600F 全货机',
+    'UNLISTED:ATR72F': 'ATR72F 支线货机',
+    'UNLISTED:C909_PAX': 'C909 (ARJ21) 支线客机散货舱',
+    'UNLISTED:C919_PAX': 'C919 窄体客机散货舱'
+  };
+  const prettyAcCode = code => {
+    const hit = AIRCRAFT_DB.find(a => a.id === code);
+    if (hit) return hit.name.split(' (')[0];
+    return unknownLabelMap[code] || String(code || '').replace(/^UNLISTED:/, '').replace(/_/g, ' ');
+  };
+  const mixList = Array.isArray(state.mixAcParams) ? state.mixAcParams : [];
+  const mixBannerHtml = mixList.length > 1
+    ? `<div id="uldMixChooserBanner" style="margin-bottom:12px;padding:10px 14px;border-radius:8px;background:#EFF6FF;border:1px solid #93C5FD;color:#1E3A8A;font-size:13px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+        <strong>🔀 该航线由多机型混飞，请点选当班执飞机型核对舱门：</strong>
+        ${mixList.map(code => {
+          const isCur = (!state.unknownAcParam && state.selectedAcId === code) || (state.unknownAcParam === code);
+          return `<button type="button" class="pill ${isCur ? 'active' : ''}" data-pick-mix-ac="${String(code).replace(/[<>&"]/g, '')}">${prettyAcCode(code)}</button>`;
+        }).join('')}
+      </div>`
+    : '';
   const unknownAcBanner = state.unknownAcParam
-    ? `<div style="margin-bottom:12px;padding:10px 14px;border-radius:8px;background:#FFF7ED;border:1px solid #FDBA74;color:#9A3412;font-size:13px;"><strong>⚠️ 未识别网址中的机型参数 <code>${String(state.unknownAcParam).replace(/[<>&"]/g, '')}</code>：</strong>当前暂展示默认机型（${ac.name}），请在左侧列表手动选择实际执飞机型。</div>`
+    ? `<div id="uldUnknownAcBanner" style="margin-bottom:12px;padding:10px 14px;border-radius:8px;background:#FFF7ED;border:1px solid #FDBA74;color:#9A3412;font-size:13px;"><strong>⚠️ 本看板 15 款标准机型库暂未单独收录【${prettyAcCode(state.unknownAcParam).replace(/[<>&"]/g, '')}】1:1 截面参数：</strong>为防误判未自动套用其他机型结论，请向承运航司单核当班舱门与板箱限制（下方暂保留 ${ac.name} 面板供手动切换对比）。</div>`
     : '';
 
   const compatCards = PALLETS.map(p => {
@@ -14647,7 +14672,7 @@ function renderAircraftMode() {
   }).join('');
 
   const sb = ac.safeBoxCm;
-  vp.innerHTML = `${unknownAcBanner}
+  vp.innerHTML = `${mixBannerHtml}${unknownAcBanner}
     <div class="vp-header">
       <div class="vp-title-block">
         <h2>
@@ -14732,6 +14757,18 @@ function renderAircraftMode() {
   });
   document.getElementById('jumpFromAcToWb').addEventListener('click', () => {
     document.getElementById('auditWorkbenchSection').scrollIntoView({ behavior: 'smooth' });
+  });
+  vp.querySelectorAll('[data-pick-mix-ac]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetCode = btn.getAttribute('data-pick-mix-ac') || '';
+      if (AIRCRAFT_DB.some(a => a.id === targetCode)) {
+        state.selectedAcId = targetCode;
+        state.unknownAcParam = '';
+      } else {
+        state.unknownAcParam = targetCode;
+      }
+      renderAircraftMode();
+    });
   });
   vp.querySelectorAll('[data-jump-pal]').forEach(el => {
     if (!el.dataset.jumpPal) return;
@@ -15431,7 +15468,15 @@ function applyUrlHashToWorkbench() {
     B747_400F: 'B747F'
   };
   const acParam = params.get('ac');
+  const mixParam = params.get('mix');
   state.unknownAcParam = '';
+  state.mixAcParams = [];
+  if (mixParam) {
+    mixParam.split(',').map(s => s.trim()).filter(Boolean).forEach(rawCode => {
+      const resCode = AC_ID_ALIASES[rawCode] || rawCode;
+      if (!state.mixAcParams.includes(resCode)) state.mixAcParams.push(resCode);
+    });
+  }
   if (acParam) {
     const resolvedAc = AC_ID_ALIASES[acParam] || acParam;
     if (AIRCRAFT_DB.some(a => a.id === resolvedAc)) {
@@ -15825,7 +15870,21 @@ function evaluateAndRenderWorkbench() {
     routeCargoFilter = 'WIDE_ULD';
     routeFilterLabel = '筛宽体集装 ULD 航线';
   }
-  const routesHref = `routes.html#cargo=${routeCargoFilter}`;
+  const passAcIds = results.filter(x => x.res.status !== 'red').map(x => x.ac.id);
+  const routeHashParams = new URLSearchParams();
+  routeHashParams.set('cargo', routeCargoFilter);
+  if (maxH > 0) routeHashParams.set('cargo_h', String(cleanUldNum(maxH)));
+  if (passAcIds.length > 0 && passAcIds.length < AIRCRAFT_DB.length) {
+    routeHashParams.set('fit_ac', passAcIds.join(','));
+  }
+  const routesHref = `routes.html#${routeHashParams.toString()}`;
+
+  const fmtWbCbm = v => {
+    if (!(v > 0)) return '0.00';
+    if (v < 0.01) return v < 0.0001 ? '<0.0001' : String(parseFloat(v.toFixed(4)));
+    return v.toFixed(2);
+  };
+  const totalCbmFmt = fmtWbCbm(totalCbm);
 
   const calcParams = new URLSearchParams();
   calcParams.set('gross', String(cleanUldNum(totalKg)));
@@ -15847,7 +15906,7 @@ function evaluateAndRenderWorkbench() {
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;margin-bottom:8px;">
       <div style="background:var(--bg-surface);padding:8px 10px;border-radius:8px;border:1px solid var(--border-light);">
         <span style="color:var(--text-muted);">总件重 / 体积：</span><br>
-        <strong>${totalPcs.toLocaleString()} 件 · ${cleanUldNum(totalKg).toLocaleString()} kg · ${totalCbm.toFixed(2)} CBM</strong>
+        <strong>${totalPcs.toLocaleString()} 件 · ${cleanUldNum(totalKg).toLocaleString()} kg · ${totalCbmFmt} CBM</strong>
       </div>
       <div style="background:var(--bg-surface);padding:8px 10px;border-radius:8px;border:1px solid var(--border-light);">
         <span style="color:var(--text-muted);">预计最少占板位数：</span><br>
@@ -15904,7 +15963,7 @@ function evaluateAndRenderWorkbench() {
   const dimsSummary = rows.map((r, i) => `(${i + 1}) ${cleanUldNum(r.L)}×${cleanUldNum(r.W)}×${cleanUldNum(r.H)}cm / ${cleanUldNum(r.kg)}kg × ${r.pcs}pcs${r.stackable === false ? ' [不可叠放]' : ' [可叠放]'}`).join('；');
   latestAuditCopyText = [
     `【空运货物配载与机型审单结论（共核 15 款主力机型）】`,
-    `1. 货物明细：${dimsSummary}（合计 ${totalPcs} 件 / ${cleanUldNum(totalKg)} kg / ${totalCbm.toFixed(2)} CBM，1:167 计费重参考 ~${chgWt} kg）`,
+    `1. 货物明细：${dimsSummary}（合计 ${totalPcs} 件 / ${cleanUldNum(totalKg)} kg / ${totalCbmFmt} CBM，1:167 计费重参考 ~${chgWt} kg）`,
     `2. 预计占板与板型：约占 ~${displayPmcCount} 块 PMC 板位｜推荐 ${recPalletCode}`,
     `3. 地板载荷与垫木(Shoring)：${shoringTextPlain}`,
     `4. 可直收主力机型（${greenList.length} 款）：${greenList.length ? greenList.join('、') : '无（需分批核舱、特批或加铺垫木）'}`,

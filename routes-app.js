@@ -154,6 +154,8 @@
     belt: 'ALL_CN',
     originPort: 'ALL',
     cargoFit: 'ALL',        // ALL | MAIN_DECK | HIGH_DECK | NOSE_DOOR | WIDE_ULD
+    cargoHeightCm: 0,       // 从 ULD 审单台联动的货物实测最大净高 (cm)
+    fitAcSet: new Set(),    // 从 ULD 审单台联动的适配机型白名单 ID 集合
     verifiedOnly: false,
     carriers: new Set(ALL_CARRIERS),
     days: new Set(),        // 多选出港星期 1..7（空集 = 全周不限）
@@ -855,8 +857,116 @@
     return belt === state.belt;
   }
 
+  const ULD_AC_MAX_NET_H_CM = {
+    B747F: 298,
+    B777F: 298,
+    B747BCF: 288,
+    A330F: 242,
+    'UNLISTED:A300-600F': 240,
+    B767F: 240,
+    B757F: 208,
+    B737F: 206,
+    A321P2F: 206,
+    'UNLISTED:ATR72F': 170,
+    B777_PAX: 158,
+    A350_PAX: 158,
+    A330_PAX: 158,
+    B767_PAX: 158,
+    'UNLISTED:A380_PAX': 158,
+    'UNLISTED:B747_8_PAX': 158,
+    'UNLISTED:A340_PAX': 158,
+    'UNLISTED:A300_PAX': 158,
+    B787_PAX: 156,
+    A320_PAX: 110,
+    'UNLISTED:C919_PAX': 100,
+    B737_PAX: 82,
+    'UNLISTED:C909_PAX': 75
+  };
+
+  function mapSingleAcTokenToUldId(service, nose, gauge, acToken) {
+    const t = String(acToken || '').trim().toUpperCase();
+    const isFreighter = (service === 'F' || gauge === 'F_WIDE' || gauge === 'F_NARROW' || /(?:^|[^A-Z])(?:\d{3}F|BCF|BDSF|P2F|ERSF|LRMF|SF|ATR72F)(?:$|[^A-Z])/.test(t));
+    if (isFreighter && service !== 'WB' && service !== 'NB') {
+      if (/747-8F|747-400F|747-400ERF|B747F/.test(t)) return 'B747F';
+      if (/747/.test(t)) return nose ? 'B747F' : 'B747BCF';
+      if (/777/.test(t)) return 'B777F';
+      if (/A330|330F|330P2F/.test(t)) return 'A330F';
+      if (/A300/.test(t)) return 'UNLISTED:A300-600F';
+      if (/A340/.test(t)) return 'UNLISTED:A340_PAX';
+      if (/767/.test(t)) return 'B767F';
+      if (/757/.test(t)) return 'B757F';
+      if (/321/.test(t)) return 'A321P2F';
+      if (/ATR72/.test(t)) return 'UNLISTED:ATR72F';
+      if (/737/.test(t)) return 'B737F';
+      if (!t) return nose ? 'B747F' : (gauge === 'F_NARROW' ? 'B737F' : 'B777F');
+      return gauge === 'F_NARROW' ? 'B737F' : 'B777F';
+    }
+    if (service === 'WB' || gauge === 'WB') {
+      if (/380/.test(t)) return 'UNLISTED:A380_PAX';
+      if (/747/.test(t)) return 'UNLISTED:B747_8_PAX';
+      if (/A340|340-/.test(t)) return 'UNLISTED:A340_PAX';
+      if (/A300|300-600/.test(t)) return 'UNLISTED:A300_PAX';
+      if (/350/.test(t)) return 'A350_PAX';
+      if (/787/.test(t)) return 'B787_PAX';
+      if (/330/.test(t)) return 'A330_PAX';
+      if (/767/.test(t)) return 'B767_PAX';
+      if (/777|WIDEBODY/.test(t) || !t) return 'B777_PAX';
+      if (/319|320|321/.test(t)) return 'A320_PAX';
+      if (/737/.test(t)) return 'B737_PAX';
+      return 'UNLISTED:' + t.replace(/[^A-Z0-9_-]+/g, '_');
+    }
+    // Narrowbody / regional belly
+    if (/C909|ARJ21/.test(t)) return 'UNLISTED:C909_PAX';
+    if (/C919/.test(t)) return 'UNLISTED:C919_PAX';
+    if (/DASH|Q400|ATR|CRJ|E190|E195|ERJ/.test(t)) return 'UNLISTED:' + t.replace(/[^A-Z0-9_-]+/g, '_');
+    if (/350/.test(t)) return 'A350_PAX';
+    if (/787/.test(t)) return 'B787_PAX';
+    if (/330/.test(t)) return 'A330_PAX';
+    if (/777/.test(t)) return 'B777_PAX';
+    if (/737/.test(t)) return 'B737_PAX';
+    if (/319|320|321|NARROWBODY/.test(t) || !t) return 'A320_PAX';
+    return 'UNLISTED:' + t.replace(/[^A-Z0-9_-]+/g, '_');
+  }
+
+  function mapRouteAcListToUldIds(service, nose, gauge, acList) {
+    const rawArr = Array.isArray(acList)
+      ? acList
+      : String(acList || '').split(/[\/+,;]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+    if (!rawArr.length) {
+      return [mapSingleAcTokenToUldId(service, nose, gauge, '')];
+    }
+    const ids = [];
+    rawArr.forEach(function (tok) {
+      const id = mapSingleAcTokenToUldId(service, nose, gauge, tok);
+      if (id && ids.indexOf(id) === -1) ids.push(id);
+    });
+    return ids.length ? ids : [mapSingleAcTokenToUldId(service, nose, gauge, '')];
+  }
+
+  function trackPassesUldDimensions(service, nose, gauge, acList) {
+    const hNeed = state.cargoHeightCm > 0 ? state.cargoHeightCm : 0;
+    const hasFitSet = state.fitAcSet && state.fitAcSet.size > 0;
+    if (!hNeed && !hasFitSet) return true;
+    const ids = mapRouteAcListToUldIds(service, nose, gauge, acList);
+    return ids.some(function (id) {
+      if (hasFitSet) {
+        if (!id.startsWith('UNLISTED:')) {
+          if (!state.fitAcSet.has(id)) return false;
+        } else if (hNeed > 0 && (ULD_AC_MAX_NET_H_CM[id] || 0) < hNeed) {
+          return false;
+        }
+      }
+      if (hNeed > 0) {
+        const capH = ULD_AC_MAX_NET_H_CM[id] || (service === 'F' ? 240 : (service === 'WB' ? 158 : 100));
+        if (capH < hNeed) return false;
+      }
+      return true;
+    });
+  }
+
   function directPassesCargoFit(leg) {
     if (state.verifiedOnly && !(leg.freq_act > 0)) return false;
+    if (!trackPassesUldDimensions(leg.service, leg.nose, leg.gauge, leg.ac)) return false;
     if (state.cargoFit === 'MAIN_DECK') return leg.gauge === 'F_WIDE';
     if (state.cargoFit === 'HIGH_DECK') return leg.high_deck === true;
     if (state.cargoFit === 'NOSE_DOOR') return leg.nose === true;
@@ -880,7 +990,7 @@
 
   function isHighDeckMixedTrack(highDeck, acList) {
     if (!highDeck || !Array.isArray(acList) || !acList.length) return false;
-    return acList.some(function (a) { return /767|300|757|737|321/.test(String(a)); });
+    return acList.some(function (a) { return /767|A300|757|737|321/.test(String(a)); });
   }
 
   // #07 头二程木桶效应计算函数（支持整组及逐个中国起运口岸独立定级）
@@ -1013,7 +1123,9 @@
     });
     if (!validFeeds.length) return null;
 
+    if (!trackPassesUldDimensions(spoke.service, spoke.nose, spoke.gauge, spoke.ac)) return null;
     let fitFeeds = validFeeds.filter(function (f) {
+      if (!trackPassesUldDimensions(f.service, f.nose, f.gauge, f.ac)) return false;
       if (state.cargoFit === 'MAIN_DECK') return f.gauge === 'F_WIDE' && spoke.gauge === 'F_WIDE';
       if (state.cargoFit === 'HIGH_DECK') return f.high_deck === true && spoke.high_deck === true;
       if (state.cargoFit === 'NOSE_DOOR') return f.nose && spoke.nose;
@@ -1591,29 +1703,9 @@
     }
   }
 
-  // 将航线执飞机型精准映射到 uld.html AIRCRAFT_DB 15 款标准机型 ID（直达 1:1 舱门截面）
+  // 将航线执飞机型精准映射到 uld.html AIRCRAFT_DB 15 款标准机型 ID（直达 1:1 舱门截面，混飞与未收录机型显式传递）
   function mapRouteAcToUldId(service, nose, gauge, acList) {
-    const joined = Array.isArray(acList) ? acList.join(' ').toUpperCase() : String(acList || '').toUpperCase();
-    if (service === 'F' || gauge === 'F_WIDE' || gauge === 'F_NARROW') {
-      if (nose || /747-8F|747-400F|B747F/.test(joined)) return 'B747F';
-      if (/747/.test(joined)) return 'B747BCF';
-      if (/777/.test(joined)) return 'B777F';
-      if (/330|300/.test(joined)) return 'A330F';
-      if (/767/.test(joined)) return 'B767F';
-      if (/757/.test(joined)) return 'B757F';
-      if (/321/.test(joined)) return 'A321P2F';
-      if (/737/.test(joined) || gauge === 'F_NARROW') return 'B737F';
-      return 'B777F';
-    }
-    if (service === 'WB' || gauge === 'WB') {
-      if (/350/.test(joined)) return 'A350_PAX';
-      if (/787/.test(joined)) return 'B787_PAX';
-      if (/330/.test(joined)) return 'A330_PAX';
-      if (/767/.test(joined)) return 'B767_PAX';
-      return 'B777_PAX';
-    }
-    if (/737/.test(joined)) return 'B737_PAX';
-    return 'A320_PAX';
+    return mapRouteAcListToUldIds(service, nose, gauge, acList)[0];
   }
 
   const CODE_TO_PRIMARY_CN = {};
@@ -1637,8 +1729,16 @@
     return cn || country;
   }
 
-  function buildRouteUldHref(uldAcId) {
-    return uldAcId ? ('uld.html#mode=aircraft&ac=' + encodeURIComponent(uldAcId)) : 'uld.html';
+  function buildRouteUldHref(uldAcIdOrList) {
+    if (Array.isArray(uldAcIdOrList)) {
+      if (!uldAcIdOrList.length) return 'uld.html';
+      const lead = uldAcIdOrList[0];
+      if (uldAcIdOrList.length === 1) {
+        return 'uld.html#mode=aircraft&ac=' + encodeURIComponent(lead);
+      }
+      return 'uld.html#mode=aircraft&ac=' + encodeURIComponent(lead) + '&mix=' + encodeURIComponent(uldAcIdOrList.join(','));
+    }
+    return uldAcIdOrList ? ('uld.html#mode=aircraft&ac=' + encodeURIComponent(uldAcIdOrList)) : 'uld.html';
   }
 
   function renderMetroBanner(res) {
@@ -1685,8 +1785,10 @@
     const targetCode = resolveQueryAirportCode(effQuery);
     const peers = targetCode && portToPeers[targetCode] ? portToPeers[targetCode] : [];
     const isRegionalOutboundHub = (targetCode === 'HKG' || targetCode === 'MFM' || targetCode === 'TPE' || targetCode === 'KHH') && !parseOdQuery(effQuery) && state.originPort !== targetCode;
+    const hasUldLock = (state.cargoHeightCm > 0) || (state.fitAcSet && state.fitAcSet.size > 0);
+    const showBroadHighDeckNote = !hasUldLock && state.cargoFit === 'HIGH_DECK';
 
-    if (!targetCode || (!peers.length && !isRegionalOutboundHub)) {
+    if ((!targetCode || (!peers.length && !isRegionalOutboundHub)) && !hasUldLock && !showBroadHighDeckNote) {
       box.hidden = true;
       return;
     }
@@ -1694,6 +1796,21 @@
     box.hidden = false;
     const textParts = [];
     const btnParts = [];
+
+    if (hasUldLock) {
+      textParts.push(
+        '<strong>已联动 ULD 实测净高与机型准入：</strong>' +
+        (state.cargoHeightCm > 0 ? ('当前按实测货物净高 <code>' + esc(state.cargoHeightCm) + ' cm</code> 精准筛线，') : '') +
+        '已自动剔除舱门限高或审单不达标的机型（如纯 <code>A330F</code> 净高上限 242 cm）。'
+      );
+      btnParts.push(
+        '<button type="button" class="btn-subtle" id="btnClearUldFit">清除实测限高约束 ×</button>'
+      );
+    } else if (showBroadHighDeckNote) {
+      textParts.push(
+        '<strong>超高主舱分机型净高上限提示：</strong><code>B747F / B777F</code> 净高 ≤298 cm（Q7）、<code>B747BCF</code> ≤288 cm，而 <code>A330F</code> 主舱门仅支持 Q6（货物净高 ≤242 cm）；货高 &gt;242 cm 请勿排纯 A330F 航线，或从 <a href="uld.html#wb=1">ULD 审单台</a> 录入实测净高带参精筛。'
+      );
+    }
 
     if (peers.length) {
       const peerTags = peers.map(function (p) { return '<code>' + esc(p) + '</code>'; }).join(' / ');
@@ -1727,6 +1844,14 @@
     if (btn) {
       btn.addEventListener('click', function () {
         state.includeMetro = !state.includeMetro;
+        updateAll();
+      });
+    }
+    const clearUldBtn = $('#btnClearUldFit');
+    if (clearUldBtn) {
+      clearUldBtn.addEventListener('click', function () {
+        state.cargoHeightCm = 0;
+        state.fitAcSet.clear();
         updateAll();
       });
     }
@@ -1851,9 +1976,13 @@
       const acBlocks = grp.tracks.map(function (l) {
         const isMixNose = isNoseMixedTrack(l.nose, l.nose_mixed, l.ac);
         const isMixHd = isHighDeckMixedTrack(l.high_deck, l.ac);
+        const mappedTrackIds = mapRouteAcListToUldIds(l.service, l.nose, l.gauge, l.ac);
+        const isPureA330F = l.service === 'F' && mappedTrackIds.length > 0 && mappedTrackIds.every(function (id) { return id === 'A330F'; });
         const midDeckHint = (l.service === 'F' && l.gauge === 'F_WIDE' && !l.high_deck)
           ? ' <span class="verify-pill is-plan" title="中型宽体主舱（如 B767F/A300F），舱门限高约 240cm">限高~240cm</span>'
-          : ((state.cargoFit === 'HIGH_DECK' && isMixHd) ? ' <span class="verify-pill is-caution" title="含中型主舱机型混飞，超高件须单核当班大货机尾号">含中型主舱混飞</span>' : '');
+          : (isPureA330F
+            ? ' <span class="verify-pill is-plan" title="A330F 主舱门实操限高 244cm（货物净高≤242cm，限 Q6 板），不可承接 250–300cm Q7 超高件">限高≤242cm(Q6)</span>'
+            : ((state.cargoFit === 'HIGH_DECK' && isMixHd) ? ' <span class="verify-pill is-caution" title="含中型主舱机型混飞，超高件须单核当班大货机尾号">含中型主舱混飞</span>' : ''));
         const ccoBadge = l.early_cco
           ? '<div><span class="cco-d1-pill" title="凌晨 00:00–06:00 起飞货机通常须在前一日（D-1）晚间完成截单交货">凌晨起飞·D-1 CCO' + (l.early_etd ? (' (' + esc(l.early_etd) + ')') : '') + '</span></div>'
           : '';
@@ -1917,10 +2046,10 @@
         rowOrigin: grp.origin,
         dest: grp.dest,
         carrierLabel: carrierLabel,
-        wechatLine: grp.origin + '→' + grp.dest + '｜' + carrierLabel + '｜' + (vias.length ? ('直达经停 ' + vias.join('/')) : '直飞') + '｜' + leadSvcTxt + '｜' + leadFreqTxt + '｜' + formatDaysCompact(leadTrack.days) + leadCcoTxt
+        wechatLine: grp.origin + '→' + grp.dest + '｜' + carrierLabel + '｜' + (vias.length ? ('直达经停 ' + vias.join('/')) : '直飞') + '｜' + leadSvcTxt + '｜' + leadFreqTxt + '｜全周 ' + formatDaysCompact(leadTrack.days) + (filterBadgeSuffix ? ('｜所选条件' + filterBadgeSuffix) : '') + leadCcoTxt
       };
 
-      const directUldHref = buildRouteUldHref(mapRouteAcToUldId(leadTrack.service, leadTrack.nose, leadTrack.gauge, leadTrack.ac));
+      const directUldHref = buildRouteUldHref(mapRouteAcListToUldIds(leadTrack.service, leadTrack.nose, leadTrack.gauge, leadTrack.ac));
 
       return '<tr' + (isPicked ? ' class="is-plan-picked"' : '') + '>' +
         '<td>' +
@@ -2355,13 +2484,13 @@
         hub: hg.hub,
         dest: hg.dest,
         carrierLabel: carrierLabel,
-        wechatLine: origSummary + '→' + hg.dest + '｜' + carrierLabel + '｜经 ' + hg.hub + '｜' + (leadTr.spokeAc || []).join('/') + '（' + effAskLabel + '）｜二程' + leadFreqTxt + '｜' + formatDaysCompact(leadTr.days)
+        wechatLine: origSummary + '→' + hg.dest + '｜' + carrierLabel + '｜经 ' + hg.hub + '｜' + (leadTr.spokeAc || []).join('/') + '（' + effAskLabel + '）｜二程' + leadFreqTxt + '｜二程班期 ' + formatDaysCompact(leadTr.days) + (filterBadgeSuffix ? ('｜所选条件' + filterBadgeSuffix) : '')
       };
 
-      const hubBottleneckUldId = (best.e2eLevel === 'WB_TO_F')
-        ? 'B777_PAX'
-        : ((best.e2eLevel === 'NB') ? 'A320_PAX' : mapRouteAcToUldId(best.spokeService, best.spokeNose, best.spokeGauge, best.spokeAc));
-      const hubUldHref = buildRouteUldHref(hubBottleneckUldId);
+      const hubBottleneckUldIds = (best.e2eLevel === 'WB_TO_F')
+        ? ['B777_PAX']
+        : ((best.e2eLevel === 'NB') ? ['A320_PAX'] : mapRouteAcListToUldIds(best.spokeService, best.spokeNose, best.spokeGauge, best.spokeAc));
+      const hubUldHref = buildRouteUldHref(hubBottleneckUldIds);
 
       const trClasses = [];
       if (isTbdRow) trClasses.push('is-tbd-row');
@@ -3186,6 +3315,8 @@
     state.belt = 'ALL_CN';
     state.originPort = 'ALL';
     state.cargoFit = 'ALL';
+    state.cargoHeightCm = 0;
+    state.fitAcSet.clear();
     state.verifiedOnly = false;
     state.carriers = new Set(ALL_CARRIERS);
     state.days = new Set();
@@ -3209,6 +3340,8 @@
     if (state.belt && state.belt !== 'ALL_CN') p.set('belt', state.belt);
     if (state.originPort && state.originPort !== 'ALL') p.set('origin', state.originPort);
     if (state.cargoFit && state.cargoFit !== 'ALL') p.set('cargo', state.cargoFit);
+    if (state.cargoHeightCm > 0) p.set('cargo_h', String(state.cargoHeightCm));
+    if (state.fitAcSet && state.fitAcSet.size > 0) p.set('fit_ac', Array.from(state.fitAcSet).join(','));
     if (state.verifiedOnly) p.set('verified', '1');
     if (!state.includeMetro) p.set('metro', '0');
     if (state.carriers.size > 0 && state.carriers.size < ALL_CARRIERS.length) {
@@ -3363,7 +3496,12 @@
 
     $$('[data-fit]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        state.cargoFit = btn.getAttribute('data-fit');
+        const nextFit = btn.getAttribute('data-fit');
+        if (nextFit !== state.cargoFit) {
+          state.cargoHeightCm = 0;
+          state.fitAcSet.clear();
+        }
+        state.cargoFit = nextFit;
         syncControlsFromState();
         updateAll();
       });
@@ -3682,6 +3820,16 @@
     if (['ALL', 'MAIN_DECK', 'HIGH_DECK', 'NOSE_DOOR', 'WIDE_ULD'].indexOf(rawFit) !== -1) {
       state.cargoFit = rawFit;
     }
+    const rawCargoH = Number(params.get('cargo_h') || params.get('h') || 0);
+    if (Number.isFinite(rawCargoH) && rawCargoH > 0) {
+      state.cargoHeightCm = rawCargoH;
+    }
+    const rawFitAc = (params.get('fit_ac') || '').trim();
+    if (rawFitAc) {
+      rawFitAc.split(',').map(function (s) { return s.trim().toUpperCase(); }).filter(Boolean).forEach(function (code) {
+        state.fitAcSet.add(code);
+      });
+    }
     if (params.get('verified') === '1' || params.get('verified') === 'true') {
       state.verifiedOnly = true;
     }
@@ -3793,6 +3941,8 @@
     state.belt = 'ALL_CN';
     state.originPort = 'ALL';
     state.cargoFit = 'ALL';
+    state.cargoHeightCm = 0;
+    state.fitAcSet.clear();
     state.verifiedOnly = false;
     state.carriers = new Set(ALL_CARRIERS);
     state.days = new Set();

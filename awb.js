@@ -76,27 +76,75 @@
       .replace(/'/g, '&#39;');
   }
 
+  function showAwbManualCopyBox(text, anchorBtn) {
+    var box = document.getElementById('awb-manual-copy-box');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'awb-manual-copy-box';
+      box.setAttribute('role', 'status');
+      box.style.cssText = 'margin:10px 0;padding:10px 12px;border-radius:9px;border:1px solid #F59E0B;background:#FFFBEB;color:#92400E;font-size:0.8125rem;display:flex;flex-wrap:wrap;align-items:center;gap:8px;';
+      box.innerHTML =
+        '<strong style="flex:1 1 220px;">当前环境限制自动复制，已选中文本，请按 ⌘C / Ctrl+C 手动复制：</strong>' +
+        '<input id="awb-manual-copy-input" type="text" readonly aria-label="手动复制内容" style="flex:2 1 200px;padding:6px 10px;border-radius:6px;border:1px solid #D97706;background:#FFFFFF;color:#111827;font-family:monospace;font-size:0.85rem;">' +
+        '<button id="awb-manual-copy-close" type="button" class="awb-chip" style="padding:4px 10px;">收起</button>';
+      box.querySelector('#awb-manual-copy-close').addEventListener('click', function () {
+        box.hidden = true;
+      });
+    }
+    var host = (anchorBtn && anchorBtn.closest('.mod7-banner, .awb-result-card, .shc-card, .gloss-card, .awb-lookup-box')) || els.resultStage;
+    if (host && host.parentNode) {
+      if (host.id === 'awb-result-stage') {
+        host.appendChild(box);
+      } else {
+        host.insertAdjacentElement('afterend', box);
+      }
+    } else if (document.body && !box.parentNode) {
+      document.body.appendChild(box);
+    }
+    box.hidden = false;
+    var inp = box.querySelector('#awb-manual-copy-input');
+    if (inp) {
+      inp.value = text;
+      inp.focus();
+      inp.select();
+    }
+  }
+
+  function hideAwbManualCopyBox() {
+    var box = document.getElementById('awb-manual-copy-box');
+    if (box) box.hidden = true;
+  }
+
   function copyText(text, btn) {
-    var done = function () {
+    var finish = function (ok) {
+      if (ok) {
+        hideAwbManualCopyBox();
+      } else {
+        showAwbManualCopyBox(text, btn);
+      }
       if (!btn) return;
       var orig = btn.dataset.origLabel || btn.textContent;
       btn.dataset.origLabel = orig;
-      btn.textContent = '已复制';
-      setTimeout(function () {
+      btn.textContent = ok ? '已复制' : '请手动复制 ↓';
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(function () {
         btn.textContent = orig;
-      }, 1400);
+      }, 1800);
     };
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, function () {
-        fallbackCopy(text, done);
+      navigator.clipboard.writeText(text).then(function () {
+        finish(true);
+      }, function () {
+        fallbackCopy(text, finish);
       });
     } else {
-      fallbackCopy(text, done);
+      fallbackCopy(text, finish);
     }
   }
 
   function fallbackCopy(text, onDone) {
+    var ok = false;
     try {
       var ta = document.createElement('textarea');
       ta.value = text;
@@ -104,13 +152,14 @@
       ta.style.position = 'fixed';
       ta.style.top = '-9999px';
       document.body.appendChild(ta);
+      ta.focus();
       ta.select();
-      document.execCommand('copy');
+      ok = Boolean(document.execCommand && document.execCommand('copy'));
       document.body.removeChild(ta);
-      if (onDone) onDone();
     } catch (e) {
-      // ignore
+      ok = false;
     }
+    if (onDone) onDone(ok);
   }
 
   // ==================== TAB NAVIGATION ====================

@@ -60,9 +60,30 @@
     return box;
   }
 
-  function renderNoteRow(item, linkPrefix) {
+  let savedArchiveState = {
+    cat: '',
+    query: '',
+    scrollY: 0,
+    fromArchive: false
+  };
+
+  function renderNoteRow(item, linkPrefix, extraParams) {
     const link = el('a', undefined, 'note-row');
-    link.href = `${linkPrefix}#note=${encodeURIComponent(item.id)}`;
+    const hp = new URLSearchParams();
+    hp.set('note', item.id);
+    if (extraParams && extraParams.cat) hp.set('cat', extraParams.cat);
+    if (extraParams && extraParams.q) hp.set('q', extraParams.q);
+    link.href = `${linkPrefix}#${hp.toString()}`;
+    if (extraParams && extraParams.trackArchive) {
+      link.addEventListener('click', () => {
+        savedArchiveState = {
+          cat: getSelectedCategory(),
+          query: (document.getElementById('note-search')?.value || '').trim(),
+          scrollY: window.scrollY || 0,
+          fromArchive: true
+        };
+      });
+    }
     link.append(
       el('p', `${item.date || ''} · ${item.category || '笔记'}`, 'note-row-meta'),
       el('h3', item.title || '未命名笔记'),
@@ -121,7 +142,8 @@
       return;
     }
     const ledger = el('div', undefined, 'notes-ledger');
-    filtered.forEach(item => ledger.append(renderNoteRow(item, 'notes.html')));
+    const rawQ = (document.getElementById('note-search')?.value || '').trim();
+    filtered.forEach(item => ledger.append(renderNoteRow(item, 'notes.html', { cat: category, q: rawQ, trackArchive: true })));
     listMount.append(ledger);
   }
 
@@ -205,7 +227,7 @@
     }
   }
 
-  function renderReader(noteId) {
+  function renderReader(noteId, catParam, qParam) {
     const target = notes.find(item => item.id === noteId);
     if (!target || !readerView) {
       if (readerView) readerView.hidden = true;
@@ -219,12 +241,22 @@
     readerView.replaceChildren();
     document.title = `${target.title || '实务笔记'}｜冯瑞智`;
 
+    const returnCat = catParam || (savedArchiveState.fromArchive ? savedArchiveState.cat : '');
+    const returnQuery = qParam || (savedArchiveState.fromArchive ? savedArchiveState.query : '');
+    const backHp = new URLSearchParams();
+    if (returnCat) backHp.set('cat', returnCat);
+    if (returnQuery) backHp.set('q', returnQuery);
+    const backHash = backHp.toString() ? `#${backHp.toString()}` : '';
+
     const back = el('a', '← 返回笔记列表', 'reader-back');
-    back.href = '#';
+    back.href = backHash || (window.location.pathname + window.location.search);
     back.addEventListener('click', event => {
       event.preventDefault();
-      history.pushState('', defaultTitle, window.location.pathname + window.location.search);
-      syncRoute();
+      const restoreY = savedArchiveState.fromArchive ? savedArchiveState.scrollY : 0;
+      const shouldRestoreScroll = savedArchiveState.fromArchive;
+      savedArchiveState.fromArchive = false;
+      history.pushState('', defaultTitle, window.location.pathname + window.location.search + backHash);
+      syncRoute(shouldRestoreScroll ? restoreY : null);
     });
 
     const meta = el('p', `${target.date || ''} · ${target.category || '笔记'}`, 'reader-meta');
@@ -237,38 +269,53 @@
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
-  function syncRoute() {
+  function syncRoute(restoreScrollY) {
     const rawHash = (window.location.hash || '').replace(/^#/, '');
     let noteId = '';
     let catParam = '';
+    let qParam = '';
     if (rawHash) {
       try {
         const hp = new URLSearchParams(rawHash);
         noteId = (hp.get('note') || '').trim();
         catParam = (hp.get('cat') || '').trim();
+        qParam = (hp.get('q') || '').trim();
       } catch {
         const match = rawHash.match(/(?:^|&)note=([^&]+)/);
         noteId = match ? decodeURIComponent(match[1]).trim() : '';
         const cMatch = rawHash.match(/(?:^|&)cat=([^&]+)/);
         catParam = cMatch ? decodeURIComponent(cMatch[1]).trim() : '';
+        const qMatch = rawHash.match(/(?:^|&)q=([^&]+)/);
+        qParam = qMatch ? decodeURIComponent(qMatch[1]).trim() : '';
       }
     }
     if (noteId) {
-      renderReader(noteId);
+      renderReader(noteId, catParam, qParam);
     } else {
       document.querySelectorAll('input[name="note-category"]').forEach(r => {
         r.checked = catParam ? (r.value === catParam) : (r.value === '');
       });
+      const searchInp = document.getElementById('note-search');
+      if (searchInp && (qParam || !rawHash)) {
+        searchInp.value = qParam;
+      }
       if (readerView) readerView.hidden = true;
       archiveView.hidden = false;
       document.title = defaultTitle;
       renderArchive();
+      if (typeof restoreScrollY === 'number' && restoreScrollY > 0) {
+        requestAnimationFrame(() => window.scrollTo({ top: restoreScrollY, behavior: 'auto' }));
+      }
     }
   }
 
   function syncCategoryHash() {
     const category = getSelectedCategory();
-    const nextHash = category ? `#cat=${encodeURIComponent(category)}` : '';
+    const q = (document.getElementById('note-search')?.value || '').trim();
+    const hp = new URLSearchParams();
+    if (category) hp.set('cat', category);
+    if (q) hp.set('q', q);
+    const nextHash = hp.toString() ? `#${hp.toString()}` : '';
     const nextUrl = window.location.pathname + window.location.search + nextHash;
     if (window.location.hash !== nextHash) {
       try {
@@ -283,8 +330,11 @@
       renderArchive();
     });
   });
-  document.getElementById('note-search')?.addEventListener('input', renderArchive);
-  window.addEventListener('hashchange', syncRoute);
+  document.getElementById('note-search')?.addEventListener('input', () => {
+    syncCategoryHash();
+    renderArchive();
+  });
+  window.addEventListener('hashchange', () => syncRoute(null));
 
   function syncSiteNavCenter() {
     const nav = document.querySelector('.site-nav');
