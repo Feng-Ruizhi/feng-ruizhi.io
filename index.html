@@ -22,8 +22,23 @@
     .home-network-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 10px 16px; border-top: 1px solid var(--line); background-color: var(--surface); font-size: 0.8125rem; color: var(--muted); }
     .home-network-legend i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background-color: var(--accent); }
     .home-network-legend i.is-dim { opacity: 0.45; }
+    .home-dn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .home-dn-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 15px 16px 14px 20px; border: 1px solid var(--line); border-radius: 12px; background-color: var(--surface); transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
+    .home-dn-card:hover { border-color: var(--line-strong); box-shadow: 0 4px 12px rgba(15, 28, 46, 0.05); color: var(--ink); }
+    .home-dn-card::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 0 3px 3px 0; background-color: var(--accent); }
+    .home-dn-card[data-alert="1"]::before { background-color: #D97706; }
+    .home-dn-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.75rem; color: var(--muted); }
+    .home-dn-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .home-dn-tag { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 5px; background-color: var(--surface-tint); color: var(--accent); font-weight: 650; }
+    .home-dn-status { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 5px; background-color: var(--status-ok-bg); color: var(--status-ok); font-weight: 650; }
+    .home-dn-status.is-warn { background-color: var(--status-warn-bg); color: var(--status-warn); }
+    .home-dn-card h3 { margin: 0; font-size: 0.98rem; line-height: 1.45; font-weight: 700; color: var(--ink); }
+    .home-dn-card p { margin: 0; font-size: 0.85rem; line-height: 1.6; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .home-dn-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.75rem; color: var(--muted); padding-top: 8px; border-top: 1px dashed var(--line); }
+    .home-dn-cta { color: var(--accent); font-weight: 600; white-space: nowrap; }
     @media (max-width: 720px) {
       .home-network-card img { height: 240px; aspect-ratio: auto; object-fit: cover; object-position: 26% 50%; }
+      .home-dn-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -35,6 +50,7 @@
       <a class="brand" href="index.html">冯瑞智</a>
       <nav class="site-nav" aria-label="主导航">
         <a href="index.html" aria-current="page">首页</a>
+        <a href="daily-news.html">每日动态</a>
         <a href="notes.html">笔记</a>
         <a href="routes.html">航线库</a>
         <a href="calculator.html">学习工具</a>
@@ -130,6 +146,49 @@
           <span><i class="is-dim"></i>海外航点</span>
         </span>
       </a>
+    </section>
+
+    <!-- 1.8 空运每日动态 · 全球实时巡检精选 -->
+    <section class="home-section" aria-labelledby="home-daily-news-heading">
+      <div class="home-section-head">
+        <div>
+          <h2 id="home-daily-news-heading">空运每日动态</h2>
+          <p>云端每日定时汇总全球航线运力、航司机队、机场口岸、GHA 货站与海关合规新闻，多源自动去重归并。</p>
+        </div>
+        <div class="home-topic-links" aria-label="每日动态板块直达">
+          <a class="topic-pill" href="daily-news.html#cat=%E8%88%AA%E7%BA%BF%E4%B8%8E%E8%BF%90%E5%8A%9B">航线与运力</a>
+          <a class="topic-pill" href="daily-news.html#cat=%E8%88%AA%E5%8F%B8%E4%B8%8E%E6%9C%BA%E9%98%9F">航司与机队</a>
+          <a class="topic-pill" href="daily-news.html#cat=GHA+%E4%B8%8E%E8%B4%A7%E7%AB%99">GHA 与货站</a>
+          <a class="inline-link" href="daily-news.html">全部每日动态 →</a>
+        </div>
+      </div>
+
+      <div id="home-daily-news-grid" class="home-dn-grid">
+        <a class="home-dn-card" href="daily-news.html">
+          <div class="home-dn-meta">
+            <span class="home-dn-badges"><span class="home-dn-tag">航司与机队</span><span class="home-dn-status">机队/基建</span></span>
+            <time datetime="2026-12-18">2026-12-18</time>
+          </div>
+          <h3>UPS 首次订购波音 B777F 与 B777-8F 共 20 架宽体机队</h3>
+          <p>包含 8 架现款 B777F 与 12 架新一代 B777-8F，并附 8 架增购选择权，强化远程洲际主舱运力。</p>
+          <div class="home-dn-foot">
+            <span>北美 · 航司 5X</span>
+            <span class="home-dn-cta">查看详情与出处 →</span>
+          </div>
+        </a>
+        <a class="home-dn-card" href="daily-news.html">
+          <div class="home-dn-meta">
+            <span class="home-dn-badges"><span class="home-dn-tag">GHA 与货站</span><span class="home-dn-status">机队/基建</span></span>
+            <time datetime="2026-12-17">2026-12-17</time>
+          </div>
+          <h3>PVG 主力货站 PACTL 与 PACTL WEST 获中国大陆首批 IATA SeMS 安保认证</h3>
+          <p>成为中国大陆首批通过国际航协安保管理体系认证的航空货站运营商。</p>
+          <div class="home-dn-foot">
+            <span>中国与亚太 · 口岸 PVG · GHA PACTL</span>
+            <span class="home-dn-cta">查看详情与出处 →</span>
+          </div>
+        </a>
+      </div>
     </section>
 
     <!-- 2. 精选实务笔记专栏 -->
@@ -352,6 +411,7 @@
     <div class="footer-inner">
       <span>© 2026 冯瑞智 · 深圳大运国际航空货运</span>
       <div class="footer-links">
+        <a href="daily-news.html">空运每日动态</a>
         <a href="notes.html">实务笔记</a>
         <a href="routes.html">全球航线库</a>
         <a href="calculator.html">分泡计算器</a>
@@ -367,10 +427,93 @@
     </div>
   </footer>
 
+  <script src="daily-news-data.js?v=20261218-1522" defer></script>
   <script src="notes-data.js?v=20261217-5" defer></script>
   <script src="profile-modal.js?v=20261216-2" defer></script>
   <script>
     (function () {
+      function hydrateDailyNews() {
+        var payload = window.DAILY_CARGO_NEWS || {};
+        var items = Array.isArray(payload.items) ? payload.items.slice() : [];
+        var grid = document.getElementById("home-daily-news-grid");
+        if (!grid || !items.length) return;
+        // 首页精选：优先挑选最近 36 小时内多源印证、运行预警或航线/GHA/机队代表性动态，保持板块多样
+        var maxTs = items.reduce(function (m, x) { return Math.max(m, x.pubTs || 0); }, 0);
+        var recent = items.filter(function (x) { return (x.pubTs || 0) >= maxTs - 36 * 3600; });
+        var pool = recent.length >= 6 ? recent : items.slice(0, 12);
+        pool.sort(function (a, b) {
+          var scoreA = (a.sourceCount >= 2 ? 4 : 0) + (a.statusTag === "运行预警" ? 3 : 0) + ((a.airports && a.airports.length) ? 2 : 0);
+          var scoreB = (b.sourceCount >= 2 ? 4 : 0) + (b.statusTag === "运行预警" ? 3 : 0) + ((b.airports && b.airports.length) ? 2 : 0);
+          if (scoreB !== scoreA) return scoreB - scoreA;
+          return (b.pubTs || 0) - (a.pubTs || 0);
+        });
+        var picked = [];
+        var catCount = {};
+        pool.forEach(function (it) {
+          if (picked.length >= 4) return;
+          var c = it.category || "";
+          if ((catCount[c] || 0) < 2) {
+            picked.push(it);
+            catCount[c] = (catCount[c] || 0) + 1;
+          }
+        });
+        if (picked.length < 4) {
+          pool.forEach(function (it) {
+            if (picked.length < 4 && picked.indexOf(it) === -1) picked.push(it);
+          });
+        }
+        grid.textContent = "";
+        picked.forEach(function (it) {
+          var card = document.createElement("a");
+          card.className = "home-dn-card";
+          card.href = "daily-news.html#id=" + encodeURIComponent(it.id);
+          if (it.statusTag === "运行预警") card.dataset.alert = "1";
+
+          var meta = document.createElement("div");
+          meta.className = "home-dn-meta";
+          var badges = document.createElement("span");
+          badges.className = "home-dn-badges";
+
+          var cat = document.createElement("span");
+          cat.className = "home-dn-tag";
+          cat.textContent = it.category || "行业动态";
+          badges.appendChild(cat);
+
+          var st = document.createElement("span");
+          st.className = "home-dn-status" + (it.statusTag === "运行预警" ? " is-warn" : "");
+          st.textContent = it.statusTag || "实飞";
+          badges.appendChild(st);
+
+          var tm = document.createElement("time");
+          tm.setAttribute("datetime", it.publishedDate || "");
+          tm.textContent = it.publishedDate || "";
+          meta.append(badges, tm);
+
+          var h3 = document.createElement("h3");
+          h3.textContent = it.title || "";
+
+          var p = document.createElement("p");
+          p.textContent = it.summary || "";
+
+          var foot = document.createElement("div");
+          foot.className = "home-dn-foot";
+          var scopeParts = [];
+          if (it.region) scopeParts.push(it.region);
+          if (Array.isArray(it.airports) && it.airports.length) scopeParts.push("口岸 " + it.airports.slice(0, 3).join(" · "));
+          else if (Array.isArray(it.carriers) && it.carriers.length) scopeParts.push("航司 " + it.carriers.slice(0, 2).join(" · "));
+          else if (Array.isArray(it.ghas) && it.ghas.length) scopeParts.push("GHA " + it.ghas.join(" · "));
+
+          var left = document.createElement("span");
+          left.textContent = scopeParts.join(" · ") || "全球空运动态";
+          var right = document.createElement("span");
+          right.className = "home-dn-cta";
+          right.textContent = "查看原文出处 →";
+          foot.append(left, right);
+
+          card.append(meta, h3, p, foot);
+          grid.appendChild(card);
+        });
+      }
       var routeForm = document.getElementById("home-route-form");
       var routeInput = document.getElementById("home-route-q");
       if (routeForm && routeInput) {
@@ -461,8 +604,12 @@
       }
 
       if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", hydrateFeaturedNotes);
+        document.addEventListener("DOMContentLoaded", function () {
+          hydrateDailyNews();
+          hydrateFeaturedNotes();
+        });
       } else {
+        hydrateDailyNews();
         hydrateFeaturedNotes();
       }
     })();

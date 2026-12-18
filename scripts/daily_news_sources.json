@@ -1,0 +1,141 @@
+{
+  "version": "1.0.0",
+  "description": "全球空运每日动态云端采集信源矩阵（覆盖全球航线、航司、机队、机场、GHA货站、海关合规与市场动态）",
+  "feeds": [
+    {
+      "id": "aircargonews",
+      "name": "Air Cargo News",
+      "url": "https://www.aircargonews.net/feed/",
+      "mode": "dedicated",
+      "tier": 2,
+      "lang": "en",
+      "defaultRegion": "全球"
+    },
+    {
+      "id": "aircargoweek",
+      "name": "Air Cargo Week",
+      "url": "https://www.aircargoweek.com/feed/",
+      "mode": "dedicated",
+      "tier": 2,
+      "lang": "en",
+      "defaultRegion": "全球"
+    },
+    {
+      "id": "payloadasia",
+      "name": "Payload Asia",
+      "url": "https://payloadasia.com/feed/",
+      "mode": "dedicated",
+      "tier": 2,
+      "lang": "en",
+      "defaultRegion": "中国与亚太"
+    },
+    {
+      "id": "cargoforwarder",
+      "name": "CargoForwarder Global",
+      "url": "https://www.cargoforwarder.eu/feed/",
+      "mode": "dedicated",
+      "tier": 2,
+      "lang": "en",
+      "defaultRegion": "欧洲"
+    },
+    {
+      "id": "stattimes",
+      "name": "STAT Times",
+      "url": "https://www.stattimes.com/feed",
+      "mode": "filtered",
+      "tier": 2,
+      "lang": "en",
+      "defaultRegion": "全球"
+    },
+    {
+      "id": "theloadstar",
+      "name": "The Loadstar",
+      "url": "https://theloadstar.com/feed/",
+      "mode": "filtered",
+      "tier": 2,
+      "lang": "en",
+      "defaultRegion": "全球"
+    },
+    {
+      "id": "freightwaves",
+      "name": "FreightWaves",
+      "url": "https://www.freightwaves.com/feed",
+      "mode": "filtered",
+      "tier": 3,
+      "lang": "en",
+      "defaultRegion": "北美"
+    },
+    {
+      "id": "supplychaindive",
+      "name": "Supply Chain Dive",
+      "url": "https://www.supplychaindive.com/feeds/news/",
+      "mode": "filtered",
+      "tier": 3,
+      "lang": "en",
+      "defaultRegion": "北美"
+    },
+    {
+      "id": "aerotime",
+      "name": "AeroTime",
+      "url": "https://www.aerotime.aero/feed",
+      "mode": "filtered",
+      "tier": 3,
+      "lang": "en",
+      "defaultRegion": "全球"
+    },
+    {
+      "id": "gn_trade_press",
+      "name": "Trade Press Aggregator",
+      "url": "https://news.google.com/rss/search?q=(site:cargofacts.com+OR+site:caasint.com+OR+site:aircargoupdate.com+OR+site:asiacargonews.com+OR+site:aviationbusinessnews.com/cargo)+when:4d&hl=en-US&gl=US&ceid=US:en",
+      "mode": "google_rss",
+      "tier": 2,
+      "lang": "en",
+      "defaultRegion": "全球"
+    },
+    {
+      "id": "gn_aeroroutes_cargo",
+      "name": "AeroRoutes Cargo",
+      "url": "https://news.google.com/rss/search?q=site:aeroroutes.com+(cargo+OR+freighter+OR+777F+OR+747+OR+767F+OR+A330)+when:5d&hl=en-US&gl=US&ceid=US:en",
+      "mode": "google_rss",
+      "tier": 1,
+      "lang": "en",
+      "defaultRegion": "全球"
+    },
+    {
+      "id": "gn_global_aircargo",
+      "name": "Global Air Cargo Wire",
+      "url": "https://news.google.com/rss/search?q=(%22air+cargo%22+OR+%22air+freight%22+OR+%22freighter%22+OR+%22cargo+airline%22+OR+%22P2F%22)+when:3d&hl=en-US&gl=US&ceid=US:en",
+      "mode": "google_rss",
+      "tier": 3,
+      "lang": "en",
+      "defaultRegion": "全球"
+    },
+    {
+      "id": "gn_global_gha",
+      "name": "Global GHA & Terminal Wire",
+      "url": "https://news.google.com/rss/search?q=(%22cargo+terminal%22+OR+%22cargo+handling%22+OR+Swissport+OR+dnata+OR+%22Worldwide+Flight+Services%22+OR+%22Menzies+Aviation%22+OR+SATS+OR+Hactl+OR+Celebi+OR+PACTL)+(cargo+OR+freight+OR+airport)+when:4d&hl=en-US&gl=US&ceid=US:en",
+      "mode": "google_rss",
+      "tier": 2,
+      "lang": "en",
+      "defaultRegion": "全球"
+    },
+    {
+      "id": "gn_emerging_regions",
+      "name": "Emerging Regions Air Cargo",
+      "url": "https://news.google.com/rss/search?q=(%22air+cargo%22+OR+freighter+OR+%22cargo+flights%22)+(Africa+OR+%22Latin+America%22+OR+Brazil+OR+Mexico+OR+%22Middle+East%22+OR+%22Central+Asia%22+OR+India)+when:4d&hl=en-US&gl=US&ceid=US:en",
+      "mode": "google_rss",
+      "tier": 3,
+      "lang": "en",
+      "defaultRegion": "全球"
+    },
+    {
+      "id": "gn_cn_aircargo",
+      "name": "中国与亚太口岸货运动态",
+      "url": "https://news.google.com/rss/search?q=(%22%E5%85%A8%E8%B4%A7%E6%9C%BA%22+OR+%22%E8%B4%A7%E8%BF%90%E8%88%AA%E7%BA%BF%22+OR+%22%E8%88%AA%E7%A9%BA%E8%B4%A7%E8%BF%90%22+OR+%22%E5%9B%BD%E9%99%85%E8%B4%A7%E7%AB%99%22+OR+%22%E9%84%82%E5%B7%9E%E8%8A%B1%E6%B9%96%22)+-site:weibo.com+-site:sohu.com+-site:163.com+when:4d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "mode": "google_rss_zh",
+      "tier": 2,
+      "lang": "zh",
+      "defaultRegion": "中国与亚太"
+    }
+  ]
+}

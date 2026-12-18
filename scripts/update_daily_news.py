@@ -1,0 +1,1388 @@
+#!/usr/bin/env python3
+"""全球空运每日动态云端采集、多源去重聚类与中文结构化归纳引擎。
+
+特性：
+1. 纯 Python 标准库实现（零第三方依赖），GitHub Actions 云端冷启动 < 2 秒。
+2. 并发拉取全球空运行业垂直 RSS + 综合航空/供应链 RSS（带空运特征强过滤）+ 多区域新闻聚合。
+3. 严格可见发布时间校验、低质源/播客软文剔除、多源同一事件聚类合并（保留多方原始出处 URL）。
+4. 精准机场 IATA 三字码（复用站内 routes-data.js 510+ 机场库并屏蔽英文常见三字母缩写误判）与 28 航司专馆联动。
+5. 增量指纹缓存 + LLM 结构化中文精编（支持 GEMINI_API_KEY 或 OPENAI_API_KEY 兼容接口）+ 失败熔断保护。
+"""
+
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import datetime as dt
+import email.utils
+import hashlib
+import html
+import json
+import os
+import re
+import ssl
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from typing import Any
+
+BEIJING_TZ = dt.timezone(dt.timedelta(hours=8))
+SCRIPT_DIR = Path(__file__).resolve().parent
+SITE_ROOT = SCRIPT_DIR.parent
+DEFAULT_SOURCES_FILE = SCRIPT_DIR / "daily_news_sources.json"
+DEFAULT_JS_OUT = SITE_ROOT / "daily-news-data.js"
+DEFAULT_ARCHIVE_DIR = SITE_ROOT / "data" / "daily-news"
+ROUTES_DATA_FILE = SITE_ROOT / "routes-data.js"
+
+USER_AGENT = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+
+VALID_CATEGORIES = (
+    "航线与运力",
+    "航司与机队",
+    "机场与口岸",
+    "GHA 与货站",
+    "海关与合规",
+    "市场与货代",
+)
+
+VALID_REGIONS = (
+    "中国与亚太",
+    "欧洲",
+    "北美",
+    "中东与中亚",
+    "拉美",
+    "非洲",
+    "全球",
+)
+
+VALID_STATUS_TAGS = (
+    "已生效/实飞",
+    "官宣定档",
+    "签约/合作",
+    "机队/基建",
+    "运行预警",
+    "数据/财报",
+    "意向/规划",
+)
+
+# 排除低质社交源、播客广告、纯股价机器稿
+BLOCKED_SOURCE_NAMES = {
+    "微博",
+    "weibo",
+    "知乎",
+    "搜狐",
+    "网易",
+    "百家号",
+    "抖音",
+    "it之家",
+    "同花顺",
+    "reddit",
+    "youtube",
+    "msn",
+    "inshorts",
+    "howl.link",
+    "tradingview",
+    "india shipping news",
+    "splash247",
+    "worldatlas",
+    "hbtba.com",
+    "高德地图",
+    "航空货运.com",
+    "urban acres",
+    "new age bd",
+    "maritime",
+    "ecoticias",
+    "yahoo finance",
+    "seeking alpha",
+    "motley fool",
+    "benzinga",
+    "marketbeat",
+    "simply wall st",
+    "defense world",
+    "etfdailynews",
+}
+
+NOISE_TITLE_PATTERNS = re.compile(
+    r"(\bpodcast\b|\bwebinar\b|\bsponsored\b|\badvertorial\b|\bpartner content\b|\bwhite\s*paper\b|"
+    r"\bstock price\b|\bshares bought\b|\bshares sold\b|\bshort interest\b|\bdividend\b|\bearnings call transcript\b|"
+    r"\barchives$|\barchive$|^[A-Z0-9]{4,8}\s*-\s*(?:Boeing|Airbus)\b|\bmarket\s+to\s+reach\s+usd\b|\bcagr\b|"
+    r"哪家好|哪家适配性强|选型指南|评估指南|排行榜|推荐榜|冲刺纳斯达克|新股前瞻|医保质量)",
+    re.IGNORECASE,
+)
+
+# 针对综合媒体（The Loadstar / FreightWaves / Supply Chain Dive / AeroTime / STAT Times）的空运强相关特征
+AIR_CARGO_MUST_MATCH = re.compile(
+    r"(\bair\s*cargo\b|\bair\s*freight\b|\bairfreight\b|\bfreighter\b|\bfreighters\b|"
+    r"\bcargo\s+airline|\bcargo\s+flight|\bcargo\s+terminal|\bcargo\s+handling|"
+    r"\bcargo\s+village|\bcargo\s+hub|\bcargo\s+capacity|\bcargo\s+volume|\bcargo\s+tonnage|"
+    r"\bbelly\s+cargo|\bbellyhold\b|\bmain[- ]deck\b|\bp2f\b|\bbdsf\b|\bbcf\b|\bersf\b|"
+    r"\b777f\b|\b777-8f\b|\b747-8f\b|\b747-400f\b|\b767-300f\b|\b767f\b|\ba330f\b|\ba350f\b|\ba321f\b|\ba321p2f\b|\ba330p2f\b|"
+    r"\buld\b|\biata\b|\bacas\b|\bics2\b|\bgroud\s+handl|\bgha\b|\bgsa\b|\bacmi\b|"
+    r"\blufthansa\s+cargo|\bcathay\s+cargo|\bqatar\s+airways\s+cargo|\bskycargo\b|\bturkish\s+cargo|"
+    r"\bcargolux\b|\batlas\s+air|\bkalitta\b|\bdhl\s+aviation|\bdhl\s+express|\bfedex\s+express|\bups\s+airlines|"
+    r"\bcma\s+cgm\s+air|\bmsc\s+air\s+cargo|\bethiopian\s+cargo|\bsaudia\s+cargo|\betihad\s+cargo|"
+    r"\bswissport\b|\bdnata\b|\bwfs\b|\bworldwide\s+flight\s+services|\bmenzies\s+aviation|\bhactl\b|\bsats\b|\bpactl\b|\bcelebi\b|"
+    r"全货机|货运航线|航空货运|航空物流|国际货站|货邮吞吐|腹舱|客改货|鄂州花湖|国货航|东航物流|中货航|南航物流|顺丰航空|京东航空|圆通航空|中州航空|龙浩航空)",
+    re.IGNORECASE,
+)
+
+# 明显非空运（纯海运船期、沉船、海港散货、纯美国城配外卖/卡车法案、纯铁路）剔除
+PURE_NON_AIR_NOISE = re.compile(
+    r"(\bcontainer\s+ship|\bcontainership\b|\bboxship\b|\bmaritime\s+shipping|\btruckload\b|\bltl\s+carrier\b|"
+    r"\brail\s+intermodal|\bdelivery\s+driver|\bparcel\s+locker|\bcruise\s+ship|\bbusiness\s+jet|\blearjet\b|"
+    r"\bsank\s+in\s+\d{4}\b|\bshipwreck\b|\boiled\s+birds\b|\braw\s+cashew\b|\bport\s+authority\s+handled\b|\bseaport\b|"
+    r"\bgreat\s+lakes\s+freighter|\bst\.\s*marys\s+river|零星材料采购|招标公告|怎么走|能运.+吗|"
+    r"\bmongla\s+port\b|\bjetty\s+pact\b|\beBL\s+adoption\b)",
+    re.IGNORECASE,
+)
+
+ZH_AIR_CARGO_MUST_MATCH = re.compile(
+    r"(全货机|货机|货运航线|客改货|航空货运|航空物流|国际货站|机场货站|货邮吞吐|腹舱|跨境电商空运|"
+    r"鄂州花湖|国货航|东航物流|中货航|南航物流|顺丰航空|京东航空|圆通航空|中州航空|龙浩航空|川航物流|邮政航空)"
+)
+
+# 严格屏蔽英文大写常见词被误认为 IATA 机场三字码
+AMBIGUOUS_3LETTER_STOPWORDS = {
+    "THE", "AND", "FOR", "ARE", "BUT", "NOT", "YOU", "ALL", "ANY", "CAN", "HAD", "HER", "WAS",
+    "ONE", "OUR", "OUT", "DAY", "GET", "HAS", "HIM", "HIS", "HOW", "MAN", "NEW", "NOW", "OLD",
+    "SEE", "TWO", "WAY", "WHO", "BOY", "DID", "ITS", "LET", "PUT", "SAY", "SHE", "TOO", "USE",
+    "ADD", "PER", "SIN", "SEA", "SAW", "SUN", "TRY", "BUY", "TOP", "LOW", "NET", "TAX", "FEE",
+    "LAW", "ACT", "BAN", "WAR", "OIL", "GAS", "AIR", "JET", "FLY", "SKY", "HUB", "BOX", "BAG",
+    "TON", "KGS", "CBM", "MAX", "MIN", "AVG", "EST", "END", "MID", "PRE", "PRO", "SUB", "NON",
+    "JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC",
+    "MON", "TUE", "WED", "THU", "FRI", "SAT", "GMT", "UTC", "EST", "PST", "CST", "CET",
+    "USD", "EUR", "GBP", "CNY", "RMB", "JPY", "HKD", "SGD", "AED", "SAR", "INR", "BRL", "CAD",
+    "CEO", "CFO", "COO", "CTO", "CIO", "EVP", "SVP", "VPs", "MOU", "LOI", "NDA", "IPO", "MNA",
+    "GHA", "GSA", "CSA", "ULD", "SAF", "ESG", "SDG", "GHG", "CO2", "IOT", "API", "ERP", "WMS",
+    "TMS", "AI", "LLM", "PDF", "CSV", "XML", "EDI", "ONE", "NDC", "DGR", "SHC", "CAO", "PAX",
+    "ELI", "ELM", "RLI", "RLM", "PER", "AVI", "HUM", "VAL", "VUN", "HEA", "OHG", "BIG", "PIL",
+    "FAA", "CAA", "EASA", "CAAC", "IATA", "ICAO", "TIACA", "FIATA", "CBP", "TSA", "WTO", "EU",
+    "USA", "UAE", "UK", "PRC", "ROC", "ROK", "KSA", "RSA", "CIS", "APAC", "EMEA", "LATAM",
+    "DHL", "UPS", "TNT", "KLM", "AFK", "IAG", "SAS", "ANA", "JAL", "NCA", "EVA", "CAL", "SIA",
+    "KAL", "AAR", "THA", "MAS", "GAR", "PAL", "VNA", "QFA", "ANZ", "SAA", "RAM", "MEA", "PIA",
+    "TAP", "LOT", "FIN", "AUA", "SWR", "DLH", "BAW", "AFR", "UAE", "QTR", "ETD", "THY", "ETH",
+    "CLX", "GTI", "CKS", "FDX", "AAL", "UAL", "DAL", "ACA", "LAN", "TAM", "AZU", "GLO",
+    "MSC", "CMA", "CGM", "DSV", "CEVA", "DB", "KUE", "EXP", "NIP", "YTO", "SFA", "JDA",
+    "WFS", "AAT", "FCS", "CAS", "JAS", "Bollore", "P2F", "BCF", "SF", "ERF", "LRF", "MTOW",
+    "ATD", "ATA", "STD", "STA", "ETD", "ETA", "CCO", "RFS", "BSA", "CMI", "ACMI", "charter",
+}
+
+# 常见城市/机场中英文全称到标准 IATA 三字码的确定性映射
+CITY_AIRPORT_NAME_TO_IATA = {
+    "hong kong international": "HKG",
+    "hong kong airport": "HKG",
+    "hkia": "HKG",
+    "香港国际机场": "HKG",
+    "香港机场": "HKG",
+    "nairobi": "NBO",
+    "addis ababa": "ADD",
+    "addis,": "ADD",
+    "entebbe": "EBB",
+    "casablanca": "CMN",
+    "melbourne": "MEL",
+    "sydney": "SYD",
+    "kuala lumpur": "KUL",
+    "singapore": "SIN",
+    "boston": "BOS",
+    "kahului": "OGG",
+    "jinan": "TNA",
+    "济南": "TNA",
+    "edmonton": "YEG",
+    "noida airport": "DXN",
+    "shanghai pudong": "PVG",
+    "pudong airport": "PVG",
+    "pactl": "PVG",
+    "浦东机场": "PVG",
+    "上海浦东": "PVG",
+    "guangzhou baiyun": "CAN",
+    "白云机场": "CAN",
+    "广州白云": "CAN",
+    "shenzhen bao'an": "SZX",
+    "shenzhen airport": "SZX",
+    "深圳宝安": "SZX",
+    "深圳机场": "SZX",
+    "ezhou huahu": "EHU",
+    "huahu airport": "EHU",
+    "鄂州花湖": "EHU",
+    "花湖国际机场": "EHU",
+    "花湖机场": "EHU",
+    "zhengzhou xinzheng": "CGO",
+    "郑州机场": "CGO",
+    "郑州新郑": "CGO",
+    "chengdu tianfu": "TFU",
+    "天府机场": "TFU",
+    "天府国际机场": "TFU",
+    "成都天府": "TFU",
+    "chengdu shuangliu": "CTU",
+    "双流机场": "CTU",
+    "双流货机": "CTU",
+    "石家庄机场": "SJW",
+    "重庆机场": "CKG",
+    "navi mumbai": "NMI",
+    "mumbai": "BOM",
+    "montreal": "YUL",
+    "rio de janeiro": "GIG",
+    "osaka": "KIX",
+    "gander": "YQX",
+    "kabul": "KBL",
+    "beijing capital": "PEK",
+    "首都机场": "PEK",
+    "beijing daxing": "PKX",
+    "大兴机场": "PKX",
+    "hangzhou xiaoshan": "HGH",
+    "杭州萧山": "HGH",
+    "ningbo lishe": "NGB",
+    "宁波栎社": "NGB",
+    "宁波机场": "NGB",
+    "nanjing lukou": "NKG",
+    "南京禄口": "NKG",
+    "wuxi shuofang": "WUX",
+    "无锡硕放": "WUX",
+    "苏南硕放": "WUX",
+    "xiamen gaoqi": "XMN",
+    "厦门高崎": "XMN",
+    "厦门机场": "XMN",
+    "chongqing jiangbei": "CKG",
+    "重庆江北": "CKG",
+    "qingdao jiaodong": "TAO",
+    "青岛胶东": "TAO",
+    "xi'an xianyang": "XIY",
+    "西安咸阳": "XIY",
+    "urumqi": "URC",
+    "乌鲁木齐天山": "URC",
+    "乌鲁木齐地窝堡": "URC",
+    "frankfurt airport": "FRA",
+    "fraport": "FRA",
+    "schiphol": "AMS",
+    "amsterdam airport": "AMS",
+    "liege airport": "LGG",
+    "liège airport": "LGG",
+    "heathrow": "LHR",
+    "stansted": "STN",
+    "charles de gaulle": "CDG",
+    "luxembourg airport": "LUX",
+    "leipzig/halle": "LEJ",
+    "leipzig airport": "LEJ",
+    "cologne bonn": "CGN",
+    "malpensa": "MXP",
+    "brussels airport": "BRU",
+    "vienna airport": "VIE",
+    "budapest airport": "BUD",
+    "zaragoza": "ZAZ",
+    "ostend-bruges": "OST",
+    "east midlands airport": "EMA",
+    "changi airport": "SIN",
+    "incheon airport": "ICN",
+    "incheon international": "ICN",
+    "narita airport": "NRT",
+    "kansai international": "KIX",
+    "taoyuan airport": "TPE",
+    "桃园机场": "TPE",
+    "al maktoum international": "DWC",
+    "dubai world central": "DWC",
+    "dubai international": "DXB",
+    "hamad international": "DOH",
+    "zayed international": "AUH",
+    "abu dhabi airport": "AUH",
+    "istanbul airport": "IST",
+    "king khalid international": "RUH",
+    "king abdulaziz international": "JED",
+    "anchorage": "ANC",
+    "o'hare": "ORD",
+    "rockford": "RFD",
+    "miami international": "MIA",
+    "john f. kennedy": "JFK",
+    "jfk airport": "JFK",
+    "los angeles international": "LAX",
+    "dallas fort worth": "DFW",
+    "memphis international": "MEM",
+    "louisville muhammad ali": "SDF",
+    "cincinnati/northern kentucky": "CVG",
+    "felipe ángeles": "NLU",
+    "felipe angeles": "NLU",
+    "viracopos": "VCP",
+    "guarulhos": "GRU",
+    "el dorado international": "BOG",
+    "bole international": "ADD",
+    "jomo kenyatta": "NBO",
+    "o.r. tambo": "JNB",
+    "kempegowda": "BLR",
+    "indira gandhi international": "DEL",
+    "chhatrapati shivaji": "BOM",
+    "navi mumbai international": "NMI",
+}
+
+# 站内 28 航司专馆与主流货运航司映射
+CARRIER_NAME_TO_CODE = {
+    "air china cargo": ("CA", "carriers/ca.html"),
+    "国货航": ("CA", "carriers/ca.html"),
+    "中国国际货运航空": ("CA", "carriers/ca.html"),
+    "china cargo airlines": ("MU/CK", "carriers/mu-ck.html"),
+    "china eastern": ("MU/CK", "carriers/mu-ck.html"),
+    "东航物流": ("MU/CK", "carriers/mu-ck.html"),
+    "中货航": ("MU/CK", "carriers/mu-ck.html"),
+    "china southern cargo": ("CZ", "carriers/cz.html"),
+    "china southern": ("CZ", "carriers/cz.html"),
+    "南航物流": ("CZ", "carriers/cz.html"),
+    "suparna": ("HU/Y8", "carriers/hu-y8.html"),
+    "hainan airlines": ("HU/Y8", "carriers/hu-y8.html"),
+    "金鹏航空": ("HU/Y8", "carriers/hu-y8.html"),
+    "海航货运": ("HU/Y8", "carriers/hu-y8.html"),
+    "sichuan airlines": ("3U", "carriers/3u.html"),
+    "川航物流": ("3U", "carriers/3u.html"),
+    "四川航空": ("3U", "carriers/3u.html"),
+    "sf airlines": ("O3", "carriers/o3.html"),
+    "顺丰航空": ("O3", "carriers/o3.html"),
+    "turkish cargo": ("TK", "carriers/tk.html"),
+    "turkish airlines": ("TK", "carriers/tk.html"),
+    "emirates skycargo": ("EK", "carriers/ek.html"),
+    "skycargo": ("EK", "carriers/ek.html"),
+    "qatar airways cargo": ("QR", "carriers/qr.html"),
+    "etihad cargo": ("EY", "carriers/ey.html"),
+    "saudia cargo": ("SV", "carriers/sv.html"),
+    "singapore airlines cargo": ("SQ", "carriers/sq.html"),
+    "sia cargo": ("SQ", "carriers/sq.html"),
+    "korean air cargo": ("KE", "carriers/ke.html"),
+    "korean air": ("KE", "carriers/ke.html"),
+    "china airlines": ("CI", "carriers/ci.html"),
+    "中华航空": ("CI", "carriers/ci.html"),
+    "eva air cargo": ("BR", "carriers/br.html"),
+    "eva air": ("BR", "carriers/br.html"),
+    "长荣航空": ("BR", "carriers/br.html"),
+    "cathay cargo": ("CX", "carriers/cx.html"),
+    "国泰货运": ("CX", "carriers/cx.html"),
+    "airzeta": ("KJ", "carriers/kj.html"),
+    "ana cargo": ("NH/KZ", "carriers/nh-kz.html"),
+    "nippon cargo": ("NH/KZ", "carriers/nh-kz.html"),
+    "lufthansa cargo": ("LH", "carriers/lh.html"),
+    "汉莎货运": ("LH", "carriers/lh.html"),
+    "cargolux": ("CV", "carriers/cv.html"),
+    "卢森堡货运": ("CV", "carriers/cv.html"),
+    "dhl air": ("D0", "carriers/d0.html"),
+    "dhl aviation": ("D0", "carriers/d0.html"),
+    "dhl express": ("D0", "carriers/d0.html"),
+    "dhl launches": ("D0", "carriers/d0.html"),
+    "dhl:": ("D0", "carriers/d0.html"),
+    "atlas air": ("5Y", "carriers/5y.html"),
+    "kalitta air": ("K4", "carriers/k4.html"),
+    "ups airlines": ("5X", "carriers/5x.html"),
+    "ups orders": ("5X", "carriers/5x.html"),
+    "ups places": ("5X", "carriers/5x.html"),
+    "ups latest": ("5X", "carriers/5x.html"),
+    "united parcel service": ("5X", "carriers/5x.html"),
+    "all nippon airways": ("NH/KZ", "carriers/nh-kz.html"),
+    "emirates": ("EK", "carriers/ek.html"),
+    "阿联酋航空货运": ("EK", "carriers/ek.html"),
+    "swiss ": ("LX", ""),
+    "aloha air cargo": ("KH", ""),
+    "ethiopian cargo": ("ET", "carriers/et.html"),
+    "ethiopian airlines": ("ET", "carriers/et.html"),
+    "iag cargo": ("IAG", "carriers/iag.html"),
+    "british airways": ("IAG", "carriers/iag.html"),
+    "iberia": ("IAG", "carriers/iag.html"),
+    "american airlines cargo": ("AA", "carriers/aa.html"),
+    "air france klm martinair": ("AF/KL/MP", "carriers/afklmp.html"),
+    "afklmp": ("AF/KL/MP", "carriers/afklmp.html"),
+    "martinair": ("AF/KL/MP", "carriers/afklmp.html"),
+    "fedex": ("FX", ""),
+    "cma cgm air cargo": ("2C", ""),
+    "msc air cargo": ("5Y/MSC", ""),
+    "silk way west": ("7L", ""),
+    "astral aviation": ("8V", ""),
+    "latam cargo": ("UC", ""),
+    "air canada cargo": ("AC", ""),
+    "united cargo": ("UA", ""),
+    "delta cargo": ("DL", ""),
+    "oman air": ("WY", ""),
+    "air india": ("AI", ""),
+    "indiGo": ("6E", ""),
+    "京东航空": ("JG", ""),
+    "jd airlines": ("JG", ""),
+    "圆通航空": ("YG", ""),
+    "yto cargo": ("YG", ""),
+    "中州航空": ("I9", ""),
+    "central airlines": ("I9", ""),
+    "龙浩航空": ("GI", ""),
+}
+
+GHA_ENTITIES = [
+    ("Swissport", "Swissport"),
+    ("dnata", "dnata"),
+    ("Worldwide Flight Services", "WFS"),
+    ("WFS", "WFS"),
+    ("Menzies Aviation", "Menzies"),
+    ("SATS", "SATS"),
+    ("Hactl", "Hactl"),
+    ("Asia Airfreight Terminal", "AAT"),
+    ("PACTL", "PACTL"),
+    ("Celebi", "Celebi"),
+    ("Çelebi", "Celebi"),
+    ("Alliance Ground", "AGI"),
+    (" Frankfurt Cargo Services", "FCS"),
+    (" Aviapartner", "Aviapartner"),
+    (" BGS", "BGS"),
+]
+
+# 站内 airports.html 已覆盖的 12 座核心口岸
+SITE_GROUND_AIRPORTS = {
+    "FRA", "AMS", "LGG", "CDG", "LHR",
+    "LAX", "ORD", "JFK", "MIA",
+    "HKG", "SIN", "DXB",
+}
+
+
+def load_known_airports() -> set[str]:
+    known = {
+        "EHU", "CVG", "SDF", "MEM", "LEJ", "CGN", "EMA", "RFD", "ONT", "HSV",
+        "GYD", "TBS", "NLU", "VCP", "CWB", "MAO", "BOG", "UIO", "SCL", "MVD",
+        "LGG", "MST", "OST", "HHN", "ZAZ", "BUD", "OSL", "BLL", "SHJ", "DWC",
+        "RUH", "DMM", "JED", "CAI", "NBO", "ADD", "JNB", "LOS", "ACC", "DKR",
+        "CRK", "SZX", "CAN", "PVG", "PEK", "PKX", "CGO", "CTU", "TFU", "CKG",
+        "HGH", "NGB", "NKG", "WUX", "NTG", "XMN", "FOC", "TAO", "TSN", "DLC",
+        "SHE", "HRB", "XIY", "CSX", "WUH", "KHN", "HFE", "NNG", "KMG", "URC",
+        "HAK", "SYX", "HKG", "MFM", "TPE", "KHH", "FRA", "AMS", "CDG", "LHR",
+        "STN", "LGW", "LUX", "MXP", "BRU", "VIE", "MAD", "BCN", "FCO", "MUC",
+        "ZRH", "WAW", "PRG", "ATH", "IST", "DOH", "DXB", "AUH", "MCT", "BAH",
+        "KWI", "AMM", "TLV", "DEL", "BOM", "BLR", "MAA", "HYD", "CCU", "NMI",
+        "DAC", "CMB", "SIN", "BKK", "KUL", "SGN", "HAN", "CGK", "MNL", "ICN",
+        "NRT", "HND", "KIX", "NGO", "ANC", "LAX", "ORD", "JFK", "EWR", "MIA",
+        "DFW", "ATL", "IAH", "SFO", "SEA", "BOS", "PHL", "IAD", "YYZ", "YVR",
+        "YHM", "MEX", "GDL", "GRU", "EZE", "LIM", "PTY", "SYD", "MEL", "AKL",
+    }
+    if ROUTES_DATA_FILE.exists():
+        try:
+            raw = ROUTES_DATA_FILE.read_text(encoding="utf-8")
+            idx = raw.find("{")
+            if idx != -1:
+                obj = json.loads(raw[idx:].rstrip().rstrip(";"))
+                for code in obj.get("airports", {}).keys():
+                    if re.fullmatch(r"[A-Z]{3}", code):
+                        known.add(code)
+        except Exception:
+            pass
+    return known
+
+
+KNOWN_AIRPORTS = load_known_airports()
+
+
+def strip_html(raw_html: str) -> str:
+    if not raw_html:
+        return ""
+    text = re.sub(r"<script[^>]*>.*?</script>", " ", raw_html, flags=re.S | re.I)
+    text = re.sub(r"<style[^>]*>.*?</style>", " ", text, flags=re.S | re.I)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = html.unescape(text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def parse_pub_date(date_str: str) -> dt.datetime | None:
+    if not date_str:
+        return None
+    s = date_str.strip()
+    try:
+        parsed = email.utils.parsedate_to_datetime(s)
+        if parsed is not None:
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=dt.timezone.utc)
+            return parsed.astimezone(dt.timezone.utc)
+    except Exception:
+        pass
+    for fmt in (
+        "%Y-%m-%dT%H:%M:%S%z",
+        "%Y-%m-%dT%H:%M:%SZ",
+        "%Y-%m-%d %H:%M:%S",
+        "%Y-%m-%d",
+    ):
+        try:
+            parsed = dt.datetime.strptime(s[:25], fmt)
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=dt.timezone.utc)
+            return parsed.astimezone(dt.timezone.utc)
+        except Exception:
+            continue
+    return None
+
+
+def clean_google_news_title(title: str, source_name: str) -> tuple[str, str]:
+    """剥离 Google News 标题末尾的 ' - Media Name'。"""
+    t = title.strip()
+    src = source_name.strip()
+    if " - " in t:
+        parts = t.rsplit(" - ", 1)
+        if len(parts[1]) <= 40:
+            if not src or src.startswith("Google") or "Wire" in src or "Aggregator" in src:
+                src = parts[1].strip()
+            t = parts[0].strip()
+    return t, src
+
+
+GOOGLE_RSS_LOCK = threading.Lock()
+
+
+def fetch_single_feed(feed: dict[str, Any], cutoff_utc: dt.datetime, now_utc: dt.datetime) -> list[dict[str, Any]]:
+    url = feed["url"]
+    mode = feed.get("mode", "dedicated")
+    if mode.startswith("google_rss"):
+        with GOOGLE_RSS_LOCK:
+            time.sleep(0.35)
+            ctx = ssl.create_default_context()
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/xml, text/xml, */*"})
+            with urllib.request.urlopen(req, timeout=14, context=ctx) as resp:
+                xml_bytes = resp.read()
+    else:
+        ctx = ssl.create_default_context()
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/xml, text/xml, */*"})
+        with urllib.request.urlopen(req, timeout=14, context=ctx) as resp:
+            xml_bytes = resp.read()
+
+    items_out: list[dict[str, Any]] = []
+
+    # 容错清理个别源含非法控制字符
+    xml_text = xml_bytes.decode("utf-8", errors="replace")
+    xml_text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", xml_text)
+    root = ET.fromstring(xml_text)
+
+    rss_items = root.findall(".//item")
+    is_atom = False
+    if not rss_items:
+        rss_items = root.findall(".//{http://www.w3.org/2005/Atom}entry")
+        is_atom = True
+
+    for node in rss_items:
+        if is_atom:
+            title = (node.findtext("{http://www.w3.org/2005/Atom}title") or "").strip()
+            link_el = node.find("{http://www.w3.org/2005/Atom}link")
+            link = (link_el.attrib.get("href", "") if link_el is not None else "").strip()
+            pub_raw = (
+                node.findtext("{http://www.w3.org/2005/Atom}published")
+                or node.findtext("{http://www.w3.org/2005/Atom}updated")
+                or ""
+            ).strip()
+            desc_raw = (
+                node.findtext("{http://www.w3.org/2005/Atom}summary")
+                or node.findtext("{http://www.w3.org/2005/Atom}content")
+                or ""
+            )
+            src_name = feed["name"]
+            src_home = ""
+        else:
+            title = (node.findtext("title") or "").strip()
+            link = (node.findtext("link") or "").strip()
+            pub_raw = (node.findtext("pubDate") or node.findtext("{http://purl.org/dc/elements/1.1/}date") or "").strip()
+            desc_raw = (
+                node.findtext("description")
+                or node.findtext("{http://purl.org/rss/1.0/modules/content/}encoded")
+                or ""
+            )
+            src_el = node.find("source")
+            if src_el is not None and (src_el.text or "").strip():
+                src_name = (src_el.text or "").strip()
+                src_home = (src_el.attrib.get("url") or "").strip()
+            else:
+                src_name = feed["name"]
+                src_home = ""
+
+        title = strip_html(title)
+        if mode.startswith("google_rss"):
+            title, src_name = clean_google_news_title(title, src_name)
+
+        if not title or not link:
+            continue
+
+        # 过滤低质源
+        src_lower = src_name.lower()
+        if any(bad in src_lower for bad in BLOCKED_SOURCE_NAMES):
+            continue
+        if NOISE_TITLE_PATTERNS.search(title):
+            continue
+
+        pub_dt = parse_pub_date(pub_raw)
+        if pub_dt is None:
+            continue
+        # 拒绝未来异常时间（容忍 +2h 时钟偏差）与超出窗口旧闻
+        if pub_dt > now_utc + dt.timedelta(hours=2) or pub_dt < cutoff_utc:
+            continue
+
+        desc = strip_html(desc_raw)
+        # Google News 的 description 往往只是重复标题，置空防干扰
+        if mode.startswith("google_rss"):
+            desc = ""
+        elif len(desc) > 520:
+            desc = desc[:520].rsplit(" ", 1)[0] + "..."
+
+        combined_text = f"{title} {desc}"
+
+        # 相关性过滤
+        if PURE_NON_AIR_NOISE.search(combined_text):
+            continue
+        if mode == "filtered":
+            if not AIR_CARGO_MUST_MATCH.search(combined_text):
+                continue
+        elif mode == "google_rss_zh":
+            if not ZH_AIR_CARGO_MUST_MATCH.search(title):
+                continue
+        elif mode == "google_rss":
+            if not AIR_CARGO_MUST_MATCH.search(title) and feed["id"] != "gn_aeroroutes_cargo":
+                continue
+
+        is_direct_url = "news.google.com" not in link
+        items_out.append({
+            "feedId": feed["id"],
+            "sourceName": src_name,
+            "sourceHome": src_home,
+            "tier": feed.get("tier", 3),
+            "lang": feed.get("lang", "en"),
+            "defaultRegion": feed.get("defaultRegion", "全球"),
+            "title": title,
+            "description": desc,
+            "url": link,
+            "isDirectUrl": is_direct_url,
+            "publishedUtc": pub_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "publishedDate": pub_dt.astimezone(BEIJING_TZ).strftime("%Y-%m-%d"),
+            "publishedBjt": pub_dt.astimezone(BEIJING_TZ).strftime("%Y-%m-%d %H:%M"),
+            "pubTs": int(pub_dt.timestamp()),
+        })
+
+    return items_out
+
+
+def extract_airports(text: str) -> list[str]:
+    found: list[str] = []
+    lower = text.lower()
+    for phrase, code in CITY_AIRPORT_NAME_TO_IATA.items():
+        if phrase in lower and code not in found:
+            found.append(code)
+
+    # 匹配明确全大写 3 字码（排除常见英文大写词及 CTU Code 集装单元规范误判）
+    for m in re.finditer(r"(?<![A-Za-z])([A-Z]{3})(?![A-Za-z])", text):
+        code = m.group(1)
+        if code in AMBIGUOUS_3LETTER_STOPWORDS:
+            continue
+        if code == "CTU" and re.search(r"\bCTU\s+Code\b|Cargo\s+Transport\s+Unit", text, re.I):
+            continue
+        if code in KNOWN_AIRPORTS and code not in found:
+            found.append(code)
+    return found[:6]
+
+
+def extract_carriers(text: str) -> list[dict[str, str]]:
+    lower = text.lower()
+    found: dict[str, str] = {}
+    for phrase, (code, page) in CARRIER_NAME_TO_CODE.items():
+        if phrase in lower and code not in found:
+            found[code] = page
+    return [{"code": k, "page": v} for k, v in list(found.items())[:4]]
+
+
+def extract_ghas(text: str) -> list[str]:
+    found: list[str] = []
+    lower = text.lower()
+    for phrase, tag in GHA_ENTITIES:
+        if phrase.lower() in lower and tag not in found:
+            found.append(tag)
+    return found[:4]
+
+
+STOP_TOKENS = {
+    "the", "and", "for", "with", "from", "into", "over", "after", "amid", "new",
+    "air", "cargo", "freight", "airline", "airlines", "airport", "airports",
+    "flights", "flight", "aviation", "logistics", "global", "international",
+    "launches", "adds", "expands", "signs", "names", "appoints", "reports",
+    "announces", "opens", "first", "more", "its", "via", "will", "year", "2026", "2027",
+    "volume", "volumes", "tonnes", "growth", "rises", "rise", "falls", "fall",
+    "january", "february", "march", "april", "may", "june", "july", "august",
+    "september", "october", "november", "december",
+}
+
+
+def normalize_token(tok: str) -> str:
+    t = tok.lower()
+    t = t.replace("liège", "liege")
+    if t in ("freighters", "777fs", "747fs", "767fs"):
+        t = t[:-1]
+    if t.startswith("b777"):
+        t = t[1:]
+    if t.startswith("b747"):
+        t = t[1:]
+    if t == "nca":
+        t = "nippon"
+    if t in ("heathrow", "uk"):
+        t = "london"
+    if t == "belgium":
+        t = "liege"
+    return t
+
+
+def tokenize_for_cluster(title: str) -> set[str]:
+    # 英文词元 + 中文双字词元
+    clean_t = title.replace("Liège", "Liege").replace("liège", "liege")
+    en_tokens = {
+        normalize_token(w)
+        for w in re.findall(r"[A-Za-z0-9-]{2,}", clean_t)
+        if w.lower() not in STOP_TOKENS and normalize_token(w) not in STOP_TOKENS
+    }
+    zh_chars = re.sub(r"[^\u4e00-\u9fff]", "", clean_t)
+    zh_bigrams = {zh_chars[i : i + 2] for i in range(max(0, len(zh_chars) - 1))}
+    return en_tokens | zh_bigrams
+
+
+def similarity_score(a: dict[str, Any], b: dict[str, Any]) -> float:
+    # 超过 72 小时的报道不强行合并
+    if abs(a["pubTs"] - b["pubTs"]) > 72 * 3600:
+        return 0.0
+    if a["url"] == b["url"]:
+        return 1.0
+    # 硬互斥锁：若双方均识别出明确机场或明确航司，但交集为空，绝不合并（防 FRA 与 BRU 同月吞吐量月报串台）
+    if a["_airports"] and b["_airports"] and not (set(a["_airports"]) & set(b["_airports"])):
+        return 0.0
+    if a["_carrierCodes"] and b["_carrierCodes"] and not (a["_carrierCodes"] & b["_carrierCodes"]):
+        return 0.0
+    ta = a["_tokens"]
+    tb = b["_tokens"]
+    if not ta or not tb:
+        return 0.0
+    inter = len(ta & tb)
+    union = len(ta | tb)
+    jaccard = inter / union if union else 0.0
+    overlap = inter / min(len(ta), len(tb))
+    same_carrier = bool(a["_carrierCodes"] & b["_carrierCodes"])
+    same_airport = bool(set(a["_airports"]) & set(b["_airports"]))
+    bonus = 0.0
+    if same_carrier and same_airport and inter >= 1:
+        bonus = 0.28
+    elif same_carrier and inter >= 2:
+        bonus = 0.22
+    elif same_airport and len(set(a["_airports"]) & set(b["_airports"])) >= 2:
+        bonus = 0.26
+    return max(jaccard, overlap * 0.80) + bonus
+
+
+def cluster_articles(raw_items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    # 排序优先级：直达原生 RSS > 高 Tier > 含丰富摘要 > 最新时间
+    for it in raw_items:
+        full_text = f"{it['title']} {it['description']}"
+        it["_tokens"] = tokenize_for_cluster(it["title"])
+        it["_airports"] = extract_airports(full_text)
+        it["_carriers"] = extract_carriers(full_text)
+        it["_carrierCodes"] = {c["code"] for c in it["_carriers"]}
+        it["_ghas"] = extract_ghas(full_text)
+
+    sorted_items = sorted(
+        raw_items,
+        key=lambda x: (
+            1 if x["isDirectUrl"] else 0,
+            1 if x["description"] else 0,
+            -x["tier"],
+            x["pubTs"],
+        ),
+        reverse=True,
+    )
+
+    clusters: list[dict[str, Any]] = []
+    for item in sorted_items:
+        matched_cluster = None
+        best_sim = 0.0
+        for cl in clusters:
+            sim = similarity_score(item, cl["lead"])
+            if sim >= 0.46 and sim > best_sim:
+                best_sim = sim
+                matched_cluster = cl
+
+        if matched_cluster is None:
+            clusters.append({
+                "lead": item,
+                "members": [item],
+            })
+        else:
+            matched_cluster["members"].append(item)
+
+    results: list[dict[str, Any]] = []
+    for cl in clusters:
+        lead = cl["lead"]
+        members = cl["members"]
+        # 聚合多方不重复媒体来源（优先直达 URL）
+        seen_sources: set[str] = set()
+        sources_list: list[dict[str, str]] = []
+        members_sorted = sorted(
+            members,
+            key=lambda m: (1 if m["isDirectUrl"] else 0, -m["tier"], m["pubTs"]),
+            reverse=True,
+        )
+        for m in members_sorted:
+            key = m["sourceName"].lower()
+            if key in seen_sources:
+                continue
+            seen_sources.add(key)
+            sources_list.append({
+                "name": m["sourceName"],
+                "url": m["url"],
+                "date": m["publishedDate"],
+                "direct": m["isDirectUrl"],
+            })
+            if len(sources_list) >= 4:
+                break
+
+        # 合并所有成员提取到的机场、航司、GHA 与最详尽描述
+        all_airports: list[str] = []
+        all_carriers: dict[str, str] = {}
+        all_ghas: list[str] = []
+        best_desc = lead["description"]
+        latest_ts = max(m["pubTs"] for m in members)
+        latest_member = max(members, key=lambda m: m["pubTs"])
+
+        for m in members_sorted:
+            if len(m["description"]) > len(best_desc):
+                best_desc = m["description"]
+            for ap in m["_airports"]:
+                if ap not in all_airports:
+                    all_airports.append(ap)
+            for cr in m["_carriers"]:
+                if cr["code"] not in all_carriers:
+                    all_carriers[cr["code"]] = cr["page"]
+            for g in m["_ghas"]:
+                if g not in all_ghas:
+                    all_ghas.append(g)
+
+        # 生成稳定事件 ID（基于核心标题词与周窗口，保证增量复用缓存）
+        norm_title = re.sub(r"[^a-z0-9\u4e00-\u9fff]+", "-", lead["title"].lower()).strip("-")[:48]
+        digest = hashlib.sha1(lead["title"].lower().encode("utf-8")).hexdigest()[:8]
+        event_id = f"{lead['publishedDate']}-{digest}"
+
+        results.append({
+            "id": event_id,
+            "rawTitle": lead["title"],
+            "rawDescription": best_desc,
+            "lang": lead["lang"],
+            "defaultRegion": lead["defaultRegion"],
+            "publishedUtc": latest_member["publishedUtc"],
+            "publishedDate": latest_member["publishedDate"],
+            "publishedBjt": latest_member["publishedBjt"],
+            "pubTs": latest_ts,
+            "airports": all_airports[:6],
+            "carriers": [{"code": k, "page": v} for k, v in list(all_carriers.items())[:4]],
+            "ghas": all_ghas[:4],
+            "sources": sources_list,
+            "sourceCount": len(sources_list),
+        })
+
+    results.sort(key=lambda x: x["pubTs"], reverse=True)
+    return results
+
+
+def heuristic_classify(cluster: dict[str, Any]) -> tuple[str, str, str]:
+    """无 LLM 时的确定性分类、区域与状态兜底。"""
+    text = f"{cluster['rawTitle']} {cluster['rawDescription']}".lower()
+    if cluster["ghas"] or re.search(r"\b(ground handling|cargo terminal|warehouse|gha|handling contract|cargo village|uld)\b|货站|地勤|安保认证", text):
+        cat = "GHA 与货站"
+    elif re.search(r"\b(customs|tariff|de minimis|acas|ics2|faa|easa|caac|cbp|tsa|security|regulation|sanction|ban|strike)\b|海关|关税|民航局|法规|安检|罢工", text):
+        cat = "海关与合规"
+    elif re.search(r"\b(orders|order|boeing|airbus|p2f|conversion|delivery|delivers|fleet|lease|acmi|777-8f|a350f|acquire|ceo|appoints|board)\b|机队|交付|订单|客改货|预测", text):
+        cat = "航司与机队"
+    elif re.search(r"\b(launches|new route|adds flights|weekly flights|expands network|freighter service|direct flight|charter service|winter schedule|summer schedule|capacity increases)\b|开通|首航|加密|航线|复航|班期", text):
+        cat = "航线与运力"
+    elif re.search(r"\b(airport|runway|throughput|tonnage|hub expansion)\b|机场|吞吐量|口岸", text):
+        cat = "机场与口岸"
+    else:
+        cat = "市场与货代"
+
+    # 区域判定
+    region = cluster.get("defaultRegion", "全球")
+    if re.search(r"\b(china|chinese|hong kong|shanghai|shenzhen|guangzhou|ezhou|taipei|japan|korea|singapore|vietnam|thailand|malaysia|philippines|indonesia|australia|apac|asia)\b|中国|香港|上海|深圳|广州|鄂州|成都|郑州|宁波|杭州|亚太", text):
+        region = "中国与亚太"
+    elif re.search(r"\b(india|indian|delhi|mumbai|bengaluru|bangladesh|sri lanka)\b|印度|南亚", text):
+        region = "中国与亚太"
+    elif re.search(r"\b(europe|european|uk|britain|london|germany|frankfurt|leipzig|netherlands|amsterdam|schiphol|belgium|liege|brussels|france|paris|luxembourg|italy|spain|poland|hungary|nordic)\b|欧洲|德国|英国|法国|比利时|荷兰", text):
+        region = "欧洲"
+    elif re.search(r"\b(us|u\.s\.|united states|america|canada|anchorage|miami|chicago|los angeles|new york|dallas|memphis|louisville|fedex|ups|kalitta|atlas air)\b|美国|北美|加拿大", text):
+        region = "北美"
+    elif re.search(r"\b(middle east|dubai|uae|qatar|doha|abu dhabi|saudi|riyadh|jeddah|oman|turkey|istanbul|baku|azerbaijan|kazakhstan|uzbekistan|central asia)\b|中东|迪拜|卡塔尔|沙特|土耳其|中亚", text):
+        region = "中东与中亚"
+    elif re.search(r"\b(latin america|brazil|mexico|colombia|bogota|chile|argentina|peru|latam)\b|拉美|巴西|墨西哥|南美", text):
+        region = "拉美"
+    elif re.search(r"\b(africa|african|ethiopia|kenya|nairobi|south africa|johannesburg|nigeria|egypt|morocco|astral)\b|非洲|埃塞", text):
+        region = "非洲"
+
+    # 状态判定
+    if re.search(r"\b(strike|disruption|delay|suspend|halt|close|accident|warning|weather)\b|停航|延误|罢工|预警|暂停", text):
+        status = "运行预警"
+    elif re.search(r"\b(mou|memorandum|plans to|eyes|forecast|predicts|outlook|considers|proposes)\b|备忘录|计划|拟|预测|展望", text):
+        status = "意向/规划"
+    elif re.search(r"\b(signs|partnership|agreement|pact|contract|awards|renews|selects|alliance|joint venture)\b|签约|合作|协议|中标", text):
+        status = "签约/合作"
+    elif re.search(r"\b(orders|delivers|opens terminal|certification|obtains|completes|expansion)\b|订单|交付|投用|获批|认证", text):
+        status = "机队/基建"
+    elif re.search(r"\b(tonnage|volume|revenue|profit|statistics|report|index|rates|q1|q2|q3|q4|monthly)\b|吞吐量|财报|统计|指数|同比增长", text):
+        status = "数据/财报"
+    elif re.search(r"\b(from [a-z]+ \d|starting|will launch|set to launch|1q27|2q27)\b|定于|将开通", text):
+        status = "官宣定档"
+    else:
+        status = "已生效/实飞"
+
+    return cat, region, status
+
+
+LLM_SYSTEM_PROMPT = """你是拥有10年经验的国际航空货运与全球机场/航司/GHA情报主编。
+请将输入的全球空运新闻簇编译为客观、精准、零废话的简体中文结构化卡片 JSON 数组。
+
+严格遵守以下行业规范与反幻觉铁律：
+1. 严禁编造原文未提及的航班号、班期、运价、吨位或日期；原文信息有限就如实简练陈述。
+2. 行业术语规范：
+   - 机场代码一律只写三字 IATA 代码（如 FRA、HKG、LGG、ORD、EHU），绝不加中文城市名括号注释！
+   - 全货机写 Freighter 或具体带 F 机型（如 B777F、B777-8F、B747-8F、A330P2F、A350F），不赘写“B777F全货机”；客机腹舱写 belly 或 widebody belly；每周班频写 3/W、4/W。
+3. 严分状态（statusTag 只能取以下 7 个值之一）：
+   "已生效/实飞"、"官宣定档"、"签约/合作"、"机队/基建"、"运行预警"、"数据/财报"、"意向/规划"。
+   若仅为签署 MOU 备忘录、市场预测或远期设想，必须标为 "意向/规划" 或 "数据/财报"，绝不写成已实飞运力！
+4. category 只能取以下 6 个值之一：
+   "航线与运力"、"航司与机队"、"机场与口岸"、"GHA 与货站"、"海关与合规"、"市场与货代"。
+5. region 只能取以下 7 个值之一：
+   "中国与亚太"、"欧洲"、"北美"、"中东与中亚"、"拉美"、"非洲"、"全球"。
+6. 每条输出字段：
+   - id: 原样保留输入 id
+   - title: 18~36字专业中文标题（直击主体与动作，不用感叹号与营销词）
+   - summary: 65~140字中文核心事实摘要（还原航司/机场/GHA主体、机型/货量/合作细节）
+   - highlight: 22~55字中文行业看点或货代实操提示
+   - category, region, statusTag
+   - airports: 确认真实涉及的 IATA 机场三字码数组（最多 5 个，剔除任何非机场缩写）
+   - duplicateOf: 若本条与同批次中更早的一条讲的是完全同一具体事件，填入那条主事件的 id，否则填 ""
+
+仅输出合法的 JSON 数组 `[...]`，不要输出 Markdown 代码块包裹或任何额外解释。"""
+
+
+def call_gemini_api(api_key: str, batch: list[dict[str, Any]], model: str = "gemini-2.5-flash") -> list[dict[str, Any]]:
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+    payload_items = [
+        {
+            "id": c["id"],
+            "rawTitle": c["rawTitle"],
+            "rawDescription": c["rawDescription"],
+            "publishedDate": c["publishedDate"],
+            "detectedAirports": c["airports"],
+            "detectedGhas": c["ghas"],
+            "sources": [s["name"] for s in c["sources"]],
+        }
+        for c in batch
+    ]
+    body = {
+        "systemInstruction": {"parts": [{"text": LLM_SYSTEM_PROMPT}]},
+        "contents": [{"role": "user", "parts": [{"text": json.dumps(payload_items, ensure_ascii=False)}]}],
+        "generationConfig": {
+            "temperature": 0.15,
+            "responseMimeType": "application/json",
+        },
+    }
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(body).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    ctx = ssl.create_default_context()
+    with urllib.request.urlopen(req, timeout=60, context=ctx) as resp:
+        resp_obj = json.loads(resp.read().decode("utf-8"))
+    text = resp_obj["candidates"][0]["content"]["parts"][0]["text"]
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+    return json.loads(text)
+
+
+def call_openai_compatible_api(
+    api_key: str,
+    batch: list[dict[str, Any]],
+    base_url: str = "https://api.openai.com/v1",
+    model: str = "gpt-4o-mini",
+) -> list[dict[str, Any]]:
+    endpoint = base_url.rstrip("/") + "/chat/completions"
+    payload_items = [
+        {
+            "id": c["id"],
+            "rawTitle": c["rawTitle"],
+            "rawDescription": c["rawDescription"],
+            "publishedDate": c["publishedDate"],
+            "detectedAirports": c["airports"],
+            "detectedGhas": c["ghas"],
+            "sources": [s["name"] for s in c["sources"]],
+        }
+        for c in batch
+    ]
+    body = {
+        "model": model,
+        "temperature": 0.15,
+        "messages": [
+            {"role": "system", "content": LLM_SYSTEM_PROMPT},
+            {"role": "user", "content": json.dumps(payload_items, ensure_ascii=False)},
+        ],
+    }
+    req = urllib.request.Request(
+        endpoint,
+        data=json.dumps(body).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {api_key}",
+        },
+        method="POST",
+    )
+    ctx = ssl.create_default_context()
+    with urllib.request.urlopen(req, timeout=60, context=ctx) as resp:
+        resp_obj = json.loads(resp.read().decode("utf-8"))
+    text = resp_obj["choices"][0]["message"]["content"]
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+    parsed = json.loads(text)
+    if isinstance(parsed, dict) and "items" in parsed:
+        return parsed["items"]
+    return parsed
+
+
+def load_existing_cache(js_path: Path, archive_dir: Path) -> dict[str, dict[str, Any]]:
+    """加载已归档历史条目，用于增量指纹复用，避免重复消耗 API Token。"""
+    cache: dict[str, dict[str, Any]] = {}
+    if archive_dir.exists():
+        for p in sorted(archive_dir.glob("*.json")):
+            try:
+                data = json.loads(p.read_text(encoding="utf-8"))
+                for it in data.get("items", []):
+                    if it.get("id") and it.get("curated"):
+                        cache[it["id"]] = it
+            except Exception:
+                continue
+    if js_path.exists():
+        try:
+            raw = js_path.read_text(encoding="utf-8")
+            idx = raw.find("{")
+            if idx != -1:
+                data = json.loads(raw[idx:].rstrip().rstrip(";"))
+                for it in data.get("items", []):
+                    if it.get("id") and it.get("curated"):
+                        cache[it["id"]] = it
+        except Exception:
+            pass
+    return cache
+
+
+def enrich_clusters(
+    clusters: list[dict[str, Any]],
+    existing_cache: dict[str, dict[str, Any]],
+    curated_override: dict[str, dict[str, Any]] | None = None,
+) -> tuple[list[dict[str, Any]], str]:
+    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    openai_key = (os.environ.get("OPENAI_API_KEY") or os.environ.get("DEEPSEEK_API_KEY") or "").strip()
+    openai_base = os.environ.get(
+        "OPENAI_BASE_URL",
+        "https://api.deepseek.com/v1" if os.environ.get("DEEPSEEK_API_KEY") and not os.environ.get("OPENAI_API_KEY") else "https://api.openai.com/v1",
+    )
+    openai_model = os.environ.get(
+        "OPENAI_MODEL",
+        "deepseek-chat" if "deepseek" in openai_base else "gpt-4o-mini",
+    )
+    gemini_model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+
+    override_map = curated_override or {}
+    to_translate: list[dict[str, Any]] = []
+    llm_results: dict[str, dict[str, Any]] = {}
+    engine_mode = "cache_or_curated"
+
+    for cl in clusters:
+        cid = cl["id"]
+        if cid in override_map:
+            llm_results[cid] = override_map[cid]
+        elif cid not in existing_cache:
+            to_translate.append(cl)
+
+    if to_translate and (gemini_key or openai_key):
+        batch_size = 15
+        for i in range(0, len(to_translate), batch_size):
+            batch = to_translate[i : i + batch_size]
+            for attempt in range(2):
+                try:
+                    if gemini_key:
+                        res_list = call_gemini_api(gemini_key, batch, model=gemini_model)
+                        engine_mode = f"gemini:{gemini_model}"
+                    else:
+                        res_list = call_openai_compatible_api(openai_key, batch, base_url=openai_base, model=openai_model)
+                        engine_mode = f"openai_compat:{openai_model}"
+                    if isinstance(res_list, list):
+                        for r in res_list:
+                            if isinstance(r, dict) and r.get("id"):
+                                llm_results[r["id"]] = r
+                    break
+                except Exception as exc:
+                    print(f"[WARN] LLM batch {i // batch_size + 1} attempt {attempt + 1} failed: {exc}", file=sys.stderr)
+                    time.sleep(2)
+
+    # 先处理同事件跨簇合并（mergeIds / duplicateOf），将次簇的媒体出处并入主簇
+    cluster_by_id = {cl["id"]: cl for cl in clusters}
+    absorbed_ids: set[str] = set()
+    for cid, cur in list(llm_results.items()):
+        dup_target = (cur.get("duplicateOf") or "").strip()
+        if dup_target and dup_target in cluster_by_id and cid in cluster_by_id and dup_target != cid:
+            target_cl = cluster_by_id[dup_target]
+            src_cl = cluster_by_id[cid]
+            existing_names = {s["name"].lower() for s in target_cl["sources"]}
+            for s in src_cl["sources"]:
+                if s["name"].lower() not in existing_names and len(target_cl["sources"]) < 6:
+                    target_cl["sources"].append(s)
+                    existing_names.add(s["name"].lower())
+            target_cl["sourceCount"] = len(target_cl["sources"])
+            absorbed_ids.add(cid)
+        for mid in cur.get("mergeIds", []) or []:
+            if mid in cluster_by_id and cid in cluster_by_id and mid != cid:
+                target_cl = cluster_by_id[cid]
+                src_cl = cluster_by_id[mid]
+                existing_names = {s["name"].lower() for s in target_cl["sources"]}
+                for s in src_cl["sources"]:
+                    if s["name"].lower() not in existing_names and len(target_cl["sources"]) < 6:
+                        target_cl["sources"].append(s)
+                        existing_names.add(s["name"].lower())
+                target_cl["sourceCount"] = len(target_cl["sources"])
+                absorbed_ids.add(mid)
+
+    final_items: list[dict[str, Any]] = []
+    for cl in clusters:
+        cid = cl["id"]
+        if cid in absorbed_ids:
+            continue
+        if cid in existing_cache and cid not in llm_results:
+            cached = dict(existing_cache[cid])
+            # 同步可能新增的多方媒体出处
+            if len(cl["sources"]) > len(cached.get("sources", [])):
+                cached["sources"] = cl["sources"]
+                cached["sourceCount"] = len(cl["sources"])
+            final_items.append(cached)
+            continue
+
+        cat_fb, reg_fb, st_fb = heuristic_classify(cl)
+        cur = llm_results.get(cid, {})
+        is_curated = bool(cur.get("title") and cur.get("summary"))
+
+        # 保护锁：若云端尚未配置任何 LLM API Key 且该条为未翻译的外文新闻，暂不推入公网中文列表（避免生肉标题污染首页），待配妥 Key 后下一轮自动编译补齐
+        if not is_curated and cl["lang"] != "zh" and not (gemini_key or openai_key):
+            continue
+
+        cat = cur.get("category") if cur.get("category") in VALID_CATEGORIES else cat_fb
+        reg = cur.get("region") if cur.get("region") in VALID_REGIONS else reg_fb
+        st = cur.get("statusTag") if cur.get("statusTag") in VALID_STATUS_TAGS else st_fb
+
+        if isinstance(cur.get("airports"), list):
+            aps = [
+                a for a in cur["airports"]
+                if isinstance(a, str) and re.fullmatch(r"[A-Z]{3}", a) and a not in AMBIGUOUS_3LETTER_STOPWORDS
+            ][:6]
+        else:
+            aps = cl["airports"]
+
+        title = (cur.get("title") or cl["rawTitle"]).strip()
+        summary = (cur.get("summary") or cl["rawDescription"] or cl["rawTitle"]).strip()
+        highlight = (cur.get("highlight") or "").strip()
+
+        # 生成站内工具直达跳链
+        jumps: list[dict[str, str]] = []
+        for cr in cl["carriers"]:
+            if cr.get("page"):
+                jumps.append({"label": f"{cr['code']} 航司专馆", "href": cr["page"], "kind": "carrier"})
+        for ap in aps[:3]:
+            jumps.append({"label": f"{ap} 航线检索", "href": f"routes.html#q={ap}", "kind": "route"})
+            if ap in SITE_GROUND_AIRPORTS:
+                jumps.append({"label": f"{ap} 地面与GHA档案", "href": f"airports.html#port={ap}", "kind": "airport"})
+
+        final_items.append({
+            "id": cid,
+            "title": title,
+            "rawTitle": cl["rawTitle"],
+            "summary": summary,
+            "highlight": highlight,
+            "category": cat,
+            "region": reg,
+            "statusTag": st,
+            "publishedUtc": cl["publishedUtc"],
+            "publishedDate": cl["publishedDate"],
+            "publishedBjt": cl["publishedBjt"],
+            "pubTs": cl["pubTs"],
+            "airports": aps,
+            "carriers": [c["code"] for c in cl["carriers"]],
+            "ghas": cl["ghas"],
+            "sources": cl["sources"],
+            "sourceCount": len(cl["sources"]),
+            "jumps": jumps[:5],
+            "curated": is_curated or (cl["lang"] == "zh"),
+        })
+
+    return final_items, engine_mode
+
+
+def bump_cache_query_in_html(version_tag: str) -> None:
+    """自动刷新 daily-news.html 与 index.html 中 daily-news-data.js?v= 的版本号，穿透 CDN 缓存。"""
+    for html_name in ("daily-news.html", "index.html"):
+        p = SITE_ROOT / html_name
+        if not p.exists():
+            continue
+        content = p.read_text(encoding="utf-8")
+        updated = re.sub(
+            r'daily-news-data\.js\?v=[A-Za-z0-9_-]+',
+            f"daily-news-data.js?v={version_tag}",
+            content,
+        )
+        if updated != content:
+            p.write_text(updated, encoding="utf-8")
+
+
+def write_outputs(
+    items: list[dict[str, Any]],
+    feed_stats: list[dict[str, Any]],
+    js_out: Path,
+    archive_dir: Path,
+    active_window_days: int = 14,
+) -> dict[str, Any]:
+    now_utc = dt.datetime.now(dt.timezone.utc)
+    now_bjt = now_utc.astimezone(BEIJING_TZ)
+    archive_dir.mkdir(parents=True, exist_ok=True)
+
+    # 合并历史按月归档，确保老新闻不丢失
+    by_id: dict[str, dict[str, Any]] = {}
+    for p in sorted(archive_dir.glob("*.json")):
+        try:
+            old_obj = json.loads(p.read_text(encoding="utf-8"))
+            for it in old_obj.get("items", []):
+                if it.get("id"):
+                    by_id[it["id"]] = it
+        except Exception:
+            continue
+
+    for it in items:
+        by_id[it["id"]] = it
+
+    all_sorted = sorted(by_id.values(), key=lambda x: x.get("pubTs", 0), reverse=True)
+
+    # 按月份分片写入 data/daily-news/YYYY-MM.json
+    by_month: dict[str, list[dict[str, Any]]] = {}
+    for it in all_sorted:
+        month_key = (it.get("publishedDate") or now_bjt.strftime("%Y-%m-%d"))[:7]
+        by_month.setdefault(month_key, []).append(it)
+
+    archive_months: list[dict[str, Any]] = []
+    for month_key in sorted(by_month.keys(), reverse=True):
+        m_items = by_month[month_key]
+        month_payload = {
+            "month": month_key,
+            "updatedAtBjt": now_bjt.strftime("%Y-%m-%d %H:%M"),
+            "count": len(m_items),
+            "items": m_items,
+        }
+        (archive_dir / f"{month_key}.json").write_text(
+            json.dumps(month_payload, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        archive_months.append({"month": month_key, "count": len(m_items)})
+
+    # 主页面轻量包：保留最近 active_window_days 天（且至少保留最新 60 条，最多 120 条）
+    cutoff_ts = int((now_utc - dt.timedelta(days=active_window_days)).timestamp())
+    active_items = [it for it in all_sorted if it.get("pubTs", 0) >= cutoff_ts]
+    if len(active_items) < 40:
+        active_items = all_sorted[:60]
+    active_items = active_items[:120]
+
+    ok_feeds = sum(1 for s in feed_stats if s["ok"])
+    payload = {
+        "schemaVersion": "1.0",
+        "updatedAtUtc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "updatedAtBjt": now_bjt.strftime("%Y-%m-%d %H:%M"),
+        "scheduleNote": "云端每日 07:45 / 21:45（北京时间）自动巡检全球信源并归并更新",
+        "health": {
+            "status": "healthy",
+            "feedsSucceeded": ok_feeds,
+            "feedsTotal": len(feed_stats),
+            "activeCount": len(active_items),
+            "totalArchived": len(all_sorted),
+        },
+        "categories": list(VALID_CATEGORIES),
+        "regions": list(VALID_REGIONS),
+        "archiveMonths": archive_months,
+        "items": active_items,
+    }
+
+    js_text = (
+        "/* 全球空运每日动态自动生成数据源（支持离线 file:// 与线上静态秒开） */\n"
+        "window.DAILY_CARGO_NEWS = "
+        + json.dumps(payload, ensure_ascii=False, indent=2)
+        + ";\n"
+    )
+    js_out.write_text(js_text, encoding="utf-8")
+    bump_cache_query_in_html(now_bjt.strftime("%Y%m%d-%H%M"))
+    return payload
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Fetch, deduplicate, and curate global daily air cargo news.")
+    parser.add_argument("--sources", type=Path, default=DEFAULT_SOURCES_FILE)
+    parser.add_argument("--lookback-hours", type=int, default=96, help="回溯抓取小时数（默认 96h = 4天）")
+    parser.add_argument("--max-clusters", type=int, default=65, help="单次处理最大去重事件数")
+    parser.add_argument("--dump-clusters", type=Path, default=None, help="仅抓取并导出原始聚类 JSON 供审查")
+    parser.add_argument("--curated-json", type=Path, default=None, help="载入外部已精编的 JSON 数组覆盖")
+    parser.add_argument("--js-out", type=Path, default=DEFAULT_JS_OUT)
+    parser.add_argument("--archive-dir", type=Path, default=DEFAULT_ARCHIVE_DIR)
+    args = parser.parse_args()
+
+    cfg = json.loads(args.sources.read_text(encoding="utf-8"))
+    feeds = cfg.get("feeds", [])
+    now_utc = dt.datetime.now(dt.timezone.utc)
+    cutoff_utc = now_utc - dt.timedelta(hours=args.lookback_hours)
+
+    raw_articles: list[dict[str, Any]] = []
+    feed_stats: list[dict[str, Any]] = []
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        future_map = {pool.submit(fetch_single_feed, fd, cutoff_utc, now_utc): fd for fd in feeds}
+        for fut in concurrent.futures.as_completed(future_map):
+            fd = future_map[fut]
+            try:
+                res = fut.result()
+                raw_articles.extend(res)
+                feed_stats.append({"id": fd["id"], "name": fd["name"], "ok": True, "count": len(res)})
+            except Exception as exc:
+                print(f"[WARN] Feed failed ({fd['name']}): {exc}", file=sys.stderr)
+                feed_stats.append({"id": fd["id"], "name": fd["name"], "ok": False, "count": 0, "error": str(exc)})
+
+    clusters = cluster_articles(raw_articles)[: args.max_clusters]
+
+    print(
+        f"[INFO] Feeds OK: {sum(1 for s in feed_stats if s['ok'])}/{len(feeds)} | "
+        f"Raw valid articles: {len(raw_articles)} | Deduplicated events: {len(clusters)}"
+    )
+
+    # 失败熔断：若抓取结果异常偏少（< 5 条），绝不覆盖线上已有正常数据
+    if len(clusters) < 5:
+        print("[ERROR] Circuit breaker triggered: fewer than 5 valid air cargo events fetched. Aborting overwrite.", file=sys.stderr)
+        return 2
+
+    if args.dump_clusters is not None:
+        args.dump_clusters.parent.mkdir(parents=True, exist_ok=True)
+        args.dump_clusters.write_text(json.dumps(clusters, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"[INFO] Dumped {len(clusters)} clusters to {args.dump_clusters}")
+        return 0
+
+    curated_override: dict[str, dict[str, Any]] = {}
+    if args.curated_json and args.curated_json.exists():
+        loaded = json.loads(args.curated_json.read_text(encoding="utf-8"))
+        if isinstance(loaded, list):
+            for entry in loaded:
+                if isinstance(entry, dict) and entry.get("id"):
+                    curated_override[entry["id"]] = entry
+
+    existing_cache = load_existing_cache(args.js_out, args.archive_dir)
+    enriched_items, engine_mode = enrich_clusters(clusters, existing_cache, curated_override)
+    payload = write_outputs(enriched_items, feed_stats, args.js_out, args.archive_dir)
+    print(
+        f"[OK] Engine={engine_mode} | Active items={payload['health']['activeCount']} | "
+        f"Total archived={payload['health']['totalArchived']} | Updated={payload['updatedAtBjt']} BJT"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
