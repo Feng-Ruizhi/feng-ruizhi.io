@@ -1,6 +1,40 @@
 {
-  "version": "1.0.0",
-  "description": "全球空运每日动态云端采集信源矩阵（覆盖全球航线、航司、机队、机场、GHA货站、海关合规与市场动态）",
+  "version": "1.1.0",
+  "description": "全球空运每日动态云端采集信源矩阵（15路主流权威RSS/聚合源 + 24个硬核白名单官方X账号突发线索补充层）",
+  "xWhitelist": {
+    "enabled": true,
+    "note": "仅作突发线索与预警补充；无主流媒体交叉印证的纯X推文强制标记为『社媒线索/待核』，后续主流媒体跟进后自动合并转正",
+    "groups": [
+      {
+        "id": "x_ops_regulators",
+        "label": "空域空管、航线时刻与工会预警",
+        "handles": ["aeroroutes", "flightradar24", "eurocontrol", "FAANews", "EASA", "VCockpit", "RadarBoxCom"],
+        "mustMatchCargoOrOps": true,
+        "defaultRegion": "全球"
+      },
+      {
+        "id": "x_cargo_press",
+        "label": "全球空运垂直媒体快讯",
+        "handles": ["TheLoadstar", "AirCargoNews", "CargoFacts", "AirCargoWeek", "PayloadAsia", "stat_times"],
+        "mustMatchCargoOrOps": true,
+        "defaultRegion": "全球"
+      },
+      {
+        "id": "x_cargo_airlines",
+        "label": "全球主力货运航司官方号",
+        "handles": ["Lufthansa_Cargo", "QR_Cargo", "Cargolux_Intl", "IAG_Cargo", "AtlasAirWW", "TurkishCargo"],
+        "mustMatchCargoOrOps": false,
+        "defaultRegion": "全球"
+      },
+      {
+        "id": "x_hubs_gha",
+        "label": "核心货运枢纽机场、GHA与IATA",
+        "handles": ["IATA", "BrusselsAirport", "LiegeAirport", "Fraport", "Schiphol", "dnata"],
+        "mustMatchCargoOrOps": true,
+        "defaultRegion": "欧洲"
+      }
+    ]
+  },
   "feeds": [
     {
       "id": "aircargonews",

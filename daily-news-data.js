@@ -1,15 +1,16 @@
 /* 全球空运每日动态自动生成数据源（支持离线 file:// 与线上静态秒开） */
 window.DAILY_CARGO_NEWS = {
-  "schemaVersion": "1.0",
-  "updatedAtUtc": "2026-12-18T07:39:56Z",
-  "updatedAtBjt": "2026-12-18 15:39",
+  "schemaVersion": "1.1",
+  "updatedAtUtc": "2026-12-18T08:36:38Z",
+  "updatedAtBjt": "2026-12-18 16:36",
   "scheduleNote": "云端每日 07:45 / 21:45（北京时间）自动巡检全球信源并归并更新",
   "health": {
     "status": "healthy",
-    "feedsSucceeded": 14,
+    "feedsSucceeded": 15,
     "feedsTotal": 15,
-    "activeCount": 77,
-    "totalArchived": 77
+    "activeCount": 84,
+    "socialLeadCount": 3,
+    "totalArchived": 84
   },
   "categories": [
     "航线与运力",
@@ -31,7 +32,7 @@ window.DAILY_CARGO_NEWS = {
   "archiveMonths": [
     {
       "month": "2026-12",
-      "count": 77
+      "count": 84
     }
   ],
   "items": [
@@ -99,6 +100,36 @@ window.DAILY_CARGO_NEWS = {
           "kind": "airport"
         }
       ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-fb54203c",
+      "title": "美国空运货代协会（AfA）选举 Kuehne+Nagel 与 Aeronet 高管进入董事会",
+      "rawTitle": "The Airforwarders Association (AfA) has elected Lisley Davenport of Aeronet Worldwide and Tom Paciello of Kuehne+Nagel to...",
+      "summary": "据行业媒体官方 X 快讯披露，经会员投票表决，美国航空货运代理协会（AfA）选举 Aeronet Worldwide 的 Lisley Davenport 与德迅（Kuehne+Nagel）的 Tom Paciello 加入协会新一届董事会。",
+      "highlight": "源自官方社媒快讯线索，待协会官网公报进一步核实；北美空运货代行业组织正加强针对海关 ACAS 申报与机场地面拥堵的政企沟通。",
+      "category": "市场与货代",
+      "region": "北美",
+      "statusTag": "社媒线索/待核",
+      "publishedUtc": "2026-12-18T06:57:42Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 14:57",
+      "pubTs": 1797577062,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "X @stat_times",
+          "url": "https://x.com/stat_times/status/2133818975725482392",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": true
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": true,
+      "jumps": [],
       "curated": true
     },
     {
@@ -323,9 +354,9 @@ window.DAILY_CARGO_NEWS = {
     },
     {
       "id": "2026-12-18-986cd3b5",
-      "title": "Mammoth Freighters 将在 TNA 设立中国第二座 B777 P2F 客改货基地",
+      "title": "Mammoth Freighters 继 TAO 后将在 TNA 设立中国第二座 B777 P2F 改装基地",
       "rawTitle": "Mammoth to open second Chinese P2F conversion site in Jinan",
-      "summary": "波音 777 客改货改装商 Mammoth Freighters 宣布将在TNA 落地其在中国境内的第二座 P2F 宽体客改货改装基地，进一步扩大 B777-200LRMF 与 B777-300ERMF 的全球改装槽位供给。",
+      "summary": "波音 777 客改货改装商 Mammoth Freighters 宣布扩大亚太改装版图，继数月前在 TAO 投运首条中国改装线后，将在 TNA 落地其中国境内第二座 P2F 宽体客改货基地，扩充大双发改装槽位供给。",
       "highlight": "国内宽体客改货 MRO 产能继续扩容，有助于缓解全球大双发改装货机交付排期瓶颈。",
       "category": "航司与机队",
       "region": "中国与亚太",
@@ -335,7 +366,8 @@ window.DAILY_CARGO_NEWS = {
       "publishedBjt": "2026-12-18 11:17",
       "pubTs": 1797563847,
       "airports": [
-        "TNA"
+        "TNA",
+        "TAO"
       ],
       "carriers": [],
       "ghas": [],
@@ -344,14 +376,28 @@ window.DAILY_CARGO_NEWS = {
           "name": "Cargo Facts",
           "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQbURsT0tHY21LLUxURE9pZ0E5S2tZWFhhUTNkQkFWY01qOEZuSzVqZUwzaG5fNGJMakpOamFMNDA2WnhaWHRWWi1kRWVuLWlGbXVlUFBnU00zVlQ0a3k3ZDA5U1oxWlNxRTk0LTV2X2kzZVZnWjBER1VnOFBwMzhqV25FVnoxWjdGeXZmR2t1aWxHRHgxa3BTR1lqanBJdE16anJEOE80RVUtOHk1Z1V2Mw?oc=5",
           "date": "2026-12-18",
-          "direct": false
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "X @CargoFacts",
+          "url": "https://x.com/CargoFacts/status/2133763802411749453",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": true
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
+      "isSocialLead": false,
       "jumps": [
         {
           "label": "TNA 航线检索",
           "href": "routes.html#q=TNA",
+          "kind": "route"
+        },
+        {
+          "label": "TAO 航线检索",
+          "href": "routes.html#q=TAO",
           "kind": "route"
         }
       ],
@@ -1082,6 +1128,44 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
+      "id": "2026-12-17-ca750200",
+      "title": "阿联酋航空货运公司将于12月21日起开通货运航线，以迪拜为枢纽，串联亚的斯亚贝巴和恩德培。",
+      "rawTitle": "阿联酋航空货运公司将于12月21日起开通货运航线，以迪拜为枢纽，串联亚的斯亚贝巴和恩德培。",
+      "summary": "阿联酋航空货运公司将于12月21日起开通货运航线，以迪拜为枢纽，串联亚的斯亚贝巴和恩德培。",
+      "highlight": "",
+      "category": "航线与运力",
+      "region": "中东与中亚",
+      "statusTag": "已生效/实飞",
+      "publishedUtc": "2026-12-17T14:42:19Z",
+      "publishedDate": "2026-12-17",
+      "publishedBjt": "2026-12-17 22:42",
+      "pubTs": 1797518539,
+      "airports": [],
+      "carriers": [
+        "EK"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "新浪网",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1JR0tUdkhPMF9USXl1T1ZZUmVPbkZJSU5NWXhhQUFqUlgtZ1F1X29YNkxNaWpFRnNseHlORUR6Nko4TlpmSjdLS0dRVEwyTlZRX3V3NVdOa29WWk9vQTJFeE1NZTFwelJoSkRGM1hjY291WG9fcTY4R1FqaFhnY0E?oc=5",
+          "date": "2026-12-17",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "EK 航司专馆",
+          "href": "carriers/ek.html",
+          "kind": "carrier"
+        }
+      ],
+      "curated": true
+    },
+    {
       "id": "2026-12-17-4f4379f3",
       "title": "ANA 整合集团货机运营：NCA 将额外 2 架 B747-400F 转交 Atlas Air 代飞",
       "rawTitle": "Atlas Air to operate two more 747-400 freighters for Nippon Cargo",
@@ -1107,22 +1191,32 @@ window.DAILY_CARGO_NEWS = {
           "name": "STAT Times",
           "url": "https://www.stattimes.com/air-cargo/atlas-air-to-operate-two-more-747-400-freighters-for-nippon-cargo-12919273",
           "date": "2026-12-17",
-          "direct": true
+          "direct": true,
+          "social": false
         },
         {
           "name": "The STAT Trade Times",
           "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQQ090R250R09CZWF4eWo5aVk5TnVMcURKSFR6dFlYeGRPUlYzbHA0cFhjVm9iTUFGZ1o3bnYyM0hyTm9VblZfQjBTeE1EdDdCaDhlYWlwOVRfNEF4WDRfS01BRVJod2JKVjgteEIwMFF1SURNMzlHaUZ3eW52Z3dNTEVGRWpEOUdTeHNGZ1RxOWQ4djFYN0JfS21HSnc3a0Q5eDhNeWNEUEdrM2RTRWZJ0gG0AUFVX3lxTFBpcWNkUjV5dTNaU2VqOHBsd2xuZk9Jb1VMTld4ekpsSERHTENvQjB6SU50RGY3a2R6emN6RUNRUm5abC1fZnYxSzR1MGtSa01rN1E5VktaTWU1bUNPdmVjM3ZaZGN6QXdlN01DakstaDhzdTRfMS12MDUzNmhuUWlncXRSM2VCMHVjc1ZTS0J3dFlwVFRzOVVHNnVEaS1YWmg2R2FKSGFIbWNuc3ZSY3hqV2puZQ?oc=5",
           "date": "2026-12-17",
-          "direct": false
+          "direct": false,
+          "social": false
         },
         {
-          "name": "FreightWaves",
-          "url": "https://www.freightwaves.com/news/all-nippon-airways-bringing-freighter-operations-under-one-roof",
-          "date": "2026-12-18",
-          "direct": true
+          "name": "X @stat_times",
+          "url": "https://x.com/stat_times/status/2133575671385567352",
+          "date": "2026-12-17",
+          "direct": true,
+          "social": true
+        },
+        {
+          "name": "X @AtlasAirWW",
+          "url": "https://x.com/AtlasAirWW/status/2133562895506047117",
+          "date": "2026-12-17",
+          "direct": true,
+          "social": true
         }
       ],
-      "sourceCount": 3,
+      "sourceCount": 4,
       "jumps": [
         {
           "label": "NH/KZ 航司专馆",
@@ -1337,6 +1431,36 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
+      "id": "2026-12-17-c7ff7e43",
+      "title": "2045 年将有3460 架货机翱翔，其中四分之一将加入中国机队|IATA|中国民航|空客|A350F|货机|航空货运_新浪新闻",
+      "rawTitle": "2045 年将有3460 架货机翱翔，其中四分之一将加入中国机队|IATA|中国民航|空客|A350F|货机|航空货运_新浪新闻",
+      "summary": "2045 年将有3460 架货机翱翔，其中四分之一将加入中国机队|IATA|中国民航|空客|A350F|货机|航空货运_新浪新闻",
+      "highlight": "",
+      "category": "航司与机队",
+      "region": "中国与亚太",
+      "statusTag": "已生效/实飞",
+      "publishedUtc": "2026-12-17T12:20:00Z",
+      "publishedDate": "2026-12-17",
+      "publishedBjt": "2026-12-17 20:20",
+      "pubTs": 1797510000,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "手机新浪网",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA0M3JNQ3k2ZHctRjhrXzFxWThEQmdocTlKLXUydzc5aWE5X3BCbWs0MkFaOWhzUGlQbDdpTUhFR0NBRnNNa1JKTmd0WUxkOXNpcVRwdTdVSVR5NlNnZFlrMzJ3WQ?oc=5",
+          "date": "2026-12-17",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
       "id": "2026-12-17-c67e4fca",
       "title": "HKG 11 月航空货运吞吐量在年底旺季同比出现回落",
       "rawTitle": "Cargo volumes fall at Hong Kong airport in November",
@@ -1458,28 +1582,39 @@ window.DAILY_CARGO_NEWS = {
           "name": "Cargo Facts",
           "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOeHJvUGlWMUhaLUpWUDBENDM2YXpmWlBjRkZQdWM3eWY1Qy1zX1lvZWdyV0JoRFk4T00tWGlfUkROLVI0dVFuM2NEZ1RrRmZLakdYazJjQXJ5N2RXXy1OcThHTkhpOXpxQmlfX3lydnhQR2U2Z2hXWHlxNTZGQjNXMlJiUzdOWE9CVmsyZHBtQQ?oc=5",
           "date": "2026-12-15",
-          "direct": false
+          "direct": false,
+          "social": false
         },
         {
           "name": "Airport Industry-News",
           "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNa1NkOVJWWlZ0cEVOMUJWV1U2Sk1SVE9tRXEybmZzX2JIaG90QjFhYVU5ekxZVV9VNnY2cEJ6WHpqZHFkb050dldkcTFwYnAtT1NHVENtOVp2RFNNWWd3aU10dWRoM1dhNzV2RkQyZnNYcDZLT01CY0NOeWFISGwtWFFueU9UaXdyTldKa1B1ejNmOUk?oc=5",
           "date": "2026-12-17",
-          "direct": false
+          "direct": false,
+          "social": false
         },
         {
           "name": "ch-aviation",
           "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNbFFFTm15aTh5NlpvT3RaRXU4bVoxZXQtZnY5NTdWSW5xVEpjY2JIM1l5TEEyQlpQMGJqcjRLa0VyRmFEWHNGc3ZuQWdTUkJUbXZkS2pRMVhaaExlaVoySGZ0bGlhQVc3dTl4SnZTOWY3R3RNWjhWU1ZUX3VSQ2pHTHJpZmZmbVpGT0lfTnpiT2dncTVxQVE?oc=5",
           "date": "2026-12-16",
-          "direct": false
+          "direct": false,
+          "social": false
         },
         {
           "name": "Breakbulk.News",
           "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOSHdkUkY0MmY0b3p6ZUJ1X2Zoa1VweG5qM1ktQjZVcXdwQVlOSWNTUGNLSW92SmhvTUpfYTJIdlp2d1o4ZG5DRXVMTkhsalMxLTJPOXh4N2hiVkFxTEhtb0NWeXdhTlo0WnlzRHNueC1fbTZUMXFFUkc4MndCSThFZkZaOXNyeUltUkx1OWJJQ1BWREM4ZHo0VDU0aFRmSU93?oc=5",
           "date": "2026-12-15",
-          "direct": false
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "MiGFlug",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNdlVXZ3ZUUGxOMXEyWTB2NzlLbHJDQUVSV1oya1ViWGZCRGZQUG1Uc3BqOVlCNGdsdkFmdFJVODFVRTdzZ0xXQVVXSS1QZXczd1p4M3k4MlUzNUxoVTR4RUJyUjVYRHc5MkF6NjljRDdUX2ducE4yeWNGUWVPV3h0ZHRWZk5wN2hIdG9qVXFwYWNJRWFYdUE?oc=5",
+          "date": "2026-12-15",
+          "direct": false,
+          "social": false
         }
       ],
-      "sourceCount": 4,
+      "sourceCount": 5,
       "jumps": [],
       "curated": true
     },
@@ -1920,6 +2055,50 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
+      "id": "2026-12-17-fc26fe5f",
+      "title": "空客：未来20年中国市场的全货机机队规模将增长超过一倍_7x24快讯_新浪财经",
+      "rawTitle": "空客：未来20年中国市场的全货机机队规模将增长超过一倍_7x24快讯_新浪财经",
+      "summary": "空客：未来20年中国市场的全货机机队规模将增长超过一倍_7x24快讯_新浪财经",
+      "highlight": "",
+      "category": "航司与机队",
+      "region": "中国与亚太",
+      "statusTag": "已生效/实飞",
+      "publishedUtc": "2026-12-17T09:59:20Z",
+      "publishedDate": "2026-12-17",
+      "publishedBjt": "2026-12-17 17:59",
+      "pubTs": 1797501560,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "手机新浪网",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1HYThFNUxqVDFLUVV3akkxZWZaZDhMd0IzWi13Umk1a2lGbG9Tbjk2VXNaaldJbWR0WUFDbnBkYXVPV3B4NXk5eWRoSQ?oc=5",
+          "date": "2026-12-17",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "凤凰网",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE05LUZqYXlPeWkyX3VvM3FiR3JHR0pQZkphMmRmWU1YejJNOU8tTFFJbVZYWFBTUFdiUDd4Q2FlMFRBRWlqUXZaT0lKWjY?oc=5",
+          "date": "2026-12-17",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "财联社",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9iUE9Qa21Hb1F5emZ0OGRxdldoclVialpDbkFxemhwa1hHT1BFaDEzZGNqZmNYVUJrQ0FycXJmRklFRFBIYnBXRw?oc=5",
+          "date": "2026-12-17",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 3,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
       "id": "2026-12-17-a24c9b9a",
       "title": "AI 硬件运输成为航空货运新增长极驱动竞争逻辑迭代",
       "rawTitle": "AI硬件运输成新增长极 航空货运竞争逻辑迭代",
@@ -1940,28 +2119,39 @@ window.DAILY_CARGO_NEWS = {
           "name": "中青在线",
           "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1hc0c3Q1ZZT3ZWc05jLUFPbGw4R3NfaGppYk01LVRnRWg3bmNDU0RxRE50QXk4ZVVVRW8tdzJjVEI3WDdQWF9IS0hqdm13YndKS1dyUFFDX1NkeFBqUmoyMVdRcVhreExReGNoekhlcDRyaDdhTTF2ZA?oc=5",
           "date": "2026-12-17",
-          "direct": false
+          "direct": false,
+          "social": false
         },
         {
           "name": "腾讯新闻",
           "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE44UFpnUTkwa0Q0Zl9EcHprNHZ6bjVCRHp5VERqQmQ0SjN5RDVBVEQ4Y3NOTWdoaHNsVl81R3Vmb3FtWnkycThkODhYUnU0TjJZTmNLNG1R?oc=5",
           "date": "2026-12-17",
-          "direct": false
-        },
-        {
-          "name": "36kr",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFB5YUtiTmVnT3V2QlFiTkpUV29ra1NmbmRVTHIxSXBaM3l6YjdKTVZtSmw4eWhFUkhfY2h0T083cG05ZG43NHRlN1p0c1QwSmlEeTJtUmdseFpuX0NYTEE?oc=5",
-          "date": "2026-12-17",
-          "direct": false
+          "direct": false,
+          "social": false
         },
         {
           "name": "证券时报",
           "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5YNU9yQmdMb0tIZmhjRjhqdkpLSU9vMTRpdGpBNlExb1dyZ3pGaGc4V1psZTVULU53THFVMm5MSjM4emZJSzQ4RGFtbjRTblV2bV9OUG81WUhpUVpn?oc=5",
           "date": "2026-12-17",
-          "direct": false
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "手机新浪网",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1PZkJYa2NRNEJIMHA4N0dYeEVKX3EzTHJFbXBjWGhGS3FDYUMwQjRUaFl2MmZpZ0JVajFhRlpfYUNVR3RkaC1tR1pNUQ?oc=5",
+          "date": "2026-12-17",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "CAIJING.COM.CN",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1sYUROVzVnWk5rSGJZQ2hLN1ZTNDJRY0ItZF9nZlFFaGh4T3I3ZUwwRkNVLUtKMGlXMFl6ZWdDVzdxQWVNLUdyMTM0WDJrVXNyU2QwMzFpVklHWTNSRTBkcQ?oc=5",
+          "date": "2026-12-17",
+          "direct": false,
+          "social": false
         }
       ],
-      "sourceCount": 4,
+      "sourceCount": 5,
       "jumps": [],
       "curated": true
     },
@@ -2446,21 +2636,75 @@ window.DAILY_CARGO_NEWS = {
           "name": "STAT Times",
           "url": "https://www.stattimes.com/air-cargo/titan-aviation-leasing-appoints-eamonn-forbes-as-president-12917353",
           "date": "2026-12-17",
-          "direct": true
+          "direct": true,
+          "social": false
         },
         {
           "name": "Air Cargo News",
           "url": "https://www.aircargonews.net/people/2026/12/titan-aviation-leasing-promotes-eamonn-forbes-to-president/",
           "date": "2026-12-17",
-          "direct": true
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "X @AtlasAirWW",
+          "url": "https://x.com/AtlasAirWW/status/2133558527977275644",
+          "date": "2026-12-17",
+          "direct": true,
+          "social": true
         }
       ],
-      "sourceCount": 2,
+      "sourceCount": 3,
       "jumps": [
         {
           "label": "5Y 航司专馆",
           "href": "carriers/5y.html",
           "kind": "carrier"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-17-4b0e3b2a",
+      "title": "韩国独立货航 AirZeta 承接原韩亚货机后传出创始人纠纷及警方调查线索",
+      "rawTitle": ".@KoreanAir_KE sells all freight under one banner from 17 December. Asiana's freighters went to rival AirZeta, now facing...",
+      "summary": "据行业媒体官方 X 快讯线索，在大韩航空（KE）自 12 月 17 日起整合统一货运品牌销售之际，承接原韩亚航空货机业务的竞争对手 AirZeta（KJ）正面临创始人层面的内部纠纷并涉及警方调查。",
+      "highlight": "源自官方社媒突发线索，待韩国监管部门或航司正式公告进一步核实；近期签发 994 主单经 ICN 中转大货建议持续关注其航班稳定性。",
+      "category": "航司与机队",
+      "region": "中国与亚太",
+      "statusTag": "社媒线索/待核",
+      "publishedUtc": "2026-12-17T04:45:20Z",
+      "publishedDate": "2026-12-17",
+      "publishedBjt": "2026-12-17 12:45",
+      "pubTs": 1797482720,
+      "airports": [
+        "ICN"
+      ],
+      "carriers": [
+        "KJ"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "X @stat_times",
+          "url": "https://x.com/stat_times/status/2133423276697477181",
+          "date": "2026-12-17",
+          "direct": true,
+          "social": true
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": true,
+      "jumps": [
+        {
+          "label": "KJ 航司专馆",
+          "href": "carriers/kj.html",
+          "kind": "carrier"
+        },
+        {
+          "label": "ICN 航线检索",
+          "href": "routes.html#q=ICN",
+          "kind": "route"
         }
       ],
       "curated": true
@@ -2532,13 +2776,51 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
-      "id": "2026-12-17-e6d4fd3b",
-      "title": "FlyUnity 首架 A321F 窄体改装货机完成首飞",
-      "rawTitle": "FlyUnity’s first A321F takes off",
-      "summary": "据 Cargo Facts 报道，货运运营商 FlyUnity 旗下首架空客 A321F 窄体改装货机顺利完成首飞测试，准备投入区域干支线航空货运市场。",
-      "highlight": "A321F 持续替代老旧 B757-200F 与 B737 经典型货机，成为区域快递与电商支线标准主力机型。",
+      "id": "2026-12-17-04a3c192",
+      "title": "波兰初创货航 Warsaw Cargo 从 CAM 增租第 2 架 A321-200PCF 改装货机",
+      "rawTitle": "Poland-based startup Warsaw Cargo is adding a second aircraft to its fleet, another A321-200PCF leased from Cargo...",
+      "summary": "据航空机队媒体官方 X 快讯线索，总部位于波兰的新锐货运航司 Warsaw Cargo 正扩充其窄体货机机队，从租赁商 Cargo Aircraft Management（CAM）引进第 2 架 A321-200PCF 客改货飞机。",
+      "highlight": "源自官方社媒快讯线索，待航司或租赁商正式交付公告核实；中东欧 WAW 区域窄体电商与快件包机运力持续升温。",
       "category": "航司与机队",
-      "region": "全球",
+      "region": "欧洲",
+      "statusTag": "社媒线索/待核",
+      "publishedUtc": "2026-12-16T22:52:23Z",
+      "publishedDate": "2026-12-17",
+      "publishedBjt": "2026-12-17 06:52",
+      "pubTs": 1797461543,
+      "airports": [
+        "WAW"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "X @CargoFacts",
+          "url": "https://x.com/CargoFacts/status/2133334452273045572",
+          "date": "2026-12-17",
+          "direct": true,
+          "social": true
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": true,
+      "jumps": [
+        {
+          "label": "WAW 航线检索",
+          "href": "routes.html#q=WAW",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-17-e6d4fd3b",
+      "title": "圣马力诺包机运营商 FlyUnity 首架 A321-200PCF 窄体货机投入飞行",
+      "rawTitle": "FlyUnity’s first A321F takes off",
+      "summary": "综合机队媒体与官方 X 快讯印证，在圣马力诺注册的包机运营商 FlyUnity 旗下首架 A321-200PCF 窄体改装货机已完成首飞并开始投入商业飞行，切入欧洲及周边区域干支线包机市场。",
+      "highlight": "A321F / PCF 持续替代老旧 B757-200F 与 B737 经典型货机，成为欧洲区域快件与ACM包机主力机型。",
+      "category": "航司与机队",
+      "region": "欧洲",
       "statusTag": "机队/基建",
       "publishedUtc": "2026-12-16T22:26:33Z",
       "publishedDate": "2026-12-17",
@@ -2552,10 +2834,19 @@ window.DAILY_CARGO_NEWS = {
           "name": "Cargo Facts",
           "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBvV2doRmhkV040clBMWjhyLWVqb3FZUGhqTHRRcURxR1BzaXVCOUJFVGJKS01Mck9nT3dQcVVjejRSYWg5VzRjMnFYbXVqdlIxVWlKeWVsTklZVC1qeV9IWjlrMlZsQlZEeDRnbTBITlFTNmxvYWdBbHV3SQ?oc=5",
           "date": "2026-12-17",
-          "direct": false
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "X @CargoFacts",
+          "url": "https://x.com/CargoFacts/status/2133327562092748948",
+          "date": "2026-12-17",
+          "direct": true,
+          "social": true
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
+      "isSocialLead": false,
       "jumps": [],
       "curated": true
     },
@@ -2785,28 +3076,39 @@ window.DAILY_CARGO_NEWS = {
           "name": "STAT Times",
           "url": "https://www.stattimes.com/air-cargo/atlas-vietnam-airlines-explore-cargo-tie-up-12913351",
           "date": "2026-12-16",
-          "direct": true
+          "direct": true,
+          "social": false
         },
         {
           "name": "FreightWaves",
           "url": "https://www.freightwaves.com/news/fedex-atlas-air-to-help-vietnam-airlines-develop-air-cargo-business",
           "date": "2026-12-16",
-          "direct": true
+          "direct": true,
+          "social": false
         },
         {
           "name": "Cargo Airports & Airline Services",
           "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQT3gzdlZlOC1yMFZZdG9tQk9hMndydnZRMTNoNFNYVU9lQVFzU2NhQlBITFRYUUZac0xRQjU5R2VnWjVIaWJ0OTBDNHNic24yU3ZZOWhHb0hwTTA2cGFOZzhrazdqSVZEeExqdXlGc1loeWNOdnIxOW5scVAzT25ULUdib2prcW5ZUVBBNEZpWUhGSzJWZ05md0o1OE9fREhDSmlhSlYxY3NDeWxEaGpIS3dxbGw?oc=5",
           "date": "2026-12-16",
-          "direct": false
+          "direct": false,
+          "social": false
         },
         {
           "name": "Air Cargo News",
           "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQMF9aYUtYVFRJQjJhdjl0RW5rZ1UtT3ZnT09aSHBwZWRHSWQ3U0EzT3gwTWRTSndDcUJRNVB5QUFfRF9FeHllVkVQVEh6VXpEYkxOSWdNNjVWX2dBOUhrbGdOc0xSREZsaXFkdmNKRmFWT2N5RldNclpDdDZXVlR5cWJiU3dEekRvMk5ESko0bDhvTmM4SlV6OUlHSm9FNkhZWDZwZWQ0bzdCYzE4M2Ezd2QzVXplbGlpVDZyd1p3?oc=5",
           "date": "2026-12-16",
-          "direct": false
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "Aviation Business News",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPOTFhcEtGSVk4ZldjSExxSGdWdDZteTZjbGt6dkNZS3FVSzJueVVrYlVFZHJaekVxZm55RzU5THVQQXFkLTJNb1JPLWpFMkVLUEFQRG05NldKUjFFdWI2aXdRdzU3N3VCWmpsQUlnWUJUWFRuRG9mQ1A4SXpzUklIZDk1Q19RNmZPREg1elFrbEh4WjFsUXVGMVZJT0xNMVM2REVCa0lOdTV6RHNQUVlOeVkzWXpDbGMt?oc=5",
+          "date": "2026-12-16",
+          "direct": false,
+          "social": false
         }
       ],
-      "sourceCount": 4,
+      "sourceCount": 5,
       "jumps": [
         {
           "label": "5Y 航司专馆",
@@ -2847,22 +3149,32 @@ window.DAILY_CARGO_NEWS = {
           "name": "Air Cargo News",
           "url": "https://www.aircargonews.net/freighter-conversions-mro/2026/12/efw-gains-approval-for-additional-a321-freighter-fuel-tanks/",
           "date": "2026-12-16",
-          "direct": true
+          "direct": true,
+          "social": false
         },
         {
           "name": "STAT Times",
           "url": "https://www.stattimes.com/air-cargo/efw-secures-easa-approval-for-additional-a321-freighter-fuel-tanks-12915988",
           "date": "2026-12-16",
-          "direct": true
+          "direct": true,
+          "social": false
         },
         {
           "name": "The STAT Trade Times",
           "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQNXVxVU1vOXAyY29USjJVZ2ZZLW5JbktMZWhTVV9CTmhSZ1E4VE9mX2hDZXpPeEpJLVVEZWZ1SUUzYmx1Nk9qc3pwSDBZcjBzcGF5WGFZUEhQLVFtSDkzZlhwVWJxSEIzV1kyRmhIX3BENzh2SzlWOXlSVEpiQ0NKenRxTTZyQnBtLTZsaldLcl9henJ1Y1lUUjZ0aGdKY0lRUzlUNFM5RU9QU2VWQXk5SNIBtgFBVV95cUxPZWpPV0w2MnVadUxuNmlNM2hQTFp3V0p0aF8wdFpQbEZLMDJzZFVPVkZiLUFzcDlzR1RpYmVpd09Sb3NneWdWVVU0RnVOaVlkMnlJcnJLbHNhbEpCRkdzSlNyLUFIdlJrR3ZOdVZJREtSZEY3Q0lfN1UxeUVlRW1TM0drQjVSQmNldHBCaW9XTU55TUdtbUJJYkpmVjZmazdSc3FubHlaRTU1VlYyQWwwcm1Za1NtQQ?oc=5",
           "date": "2026-12-16",
-          "direct": false
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "X @stat_times",
+          "url": "https://x.com/stat_times/status/2133202429294637111",
+          "date": "2026-12-16",
+          "direct": true,
+          "social": true
         }
       ],
-      "sourceCount": 3,
+      "sourceCount": 4,
       "jumps": [],
       "curated": true
     },
@@ -3411,6 +3723,44 @@ window.DAILY_CARGO_NEWS = {
           "label": "SAN 航线检索",
           "href": "routes.html#q=SAN",
           "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-16-bd552160",
+      "title": "云端“落马”：国货航副总裁王洪岩被查，航空货运反腐风暴再起",
+      "rawTitle": "云端“落马”：国货航副总裁王洪岩被查，航空货运反腐风暴再起",
+      "summary": "云端“落马”：国货航副总裁王洪岩被查，航空货运反腐风暴再起",
+      "highlight": "",
+      "category": "市场与货代",
+      "region": "中国与亚太",
+      "statusTag": "已生效/实飞",
+      "publishedUtc": "2026-12-16T09:42:19Z",
+      "publishedDate": "2026-12-16",
+      "publishedBjt": "2026-12-16 17:42",
+      "pubTs": 1797414139,
+      "airports": [],
+      "carriers": [
+        "CA"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "新浪财经_金融信息服务商",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPd3R4WkdTN0d3aG9UcHFhc0FudGdPYkhEZUdDYU55NS1HLWt4M2JDaVZJWXVZeExDaVMtdmpnb1BDeUlOUWNaTGVVMzByVXlISDRTam1JcEl0VlJqNmoyY1RFYUstemtfbGN6Y1pJU0RzVVlnQjgzZENWZXhXa1pXbVloYkI?oc=5",
+          "date": "2026-12-16",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "CA 航司专馆",
+          "href": "carriers/ca.html",
+          "kind": "carrier"
         }
       ],
       "curated": true

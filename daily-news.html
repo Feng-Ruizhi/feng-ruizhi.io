@@ -390,6 +390,14 @@
     .dn-card[data-cat="海关与合规"]::before { background-color: #B45309; }
     .dn-card[data-cat="市场与货代"]::before { background-color: #4F46E5; }
     .dn-card[data-alert="1"]::before { background-color: #D97706; }
+    .dn-card[data-social-lead="1"] {
+      border-style: dashed;
+      border-color: #A5B4FC;
+      background-color: #FCFDFF;
+    }
+    .dn-card[data-social-lead="1"]::before {
+      background-color: #6366F1;
+    }
 
     .dn-card-top {
       display: flex;
@@ -439,6 +447,11 @@
       background-color: #EEF2FF;
       color: #3730A3;
     }
+    .dn-badge.is-status[data-tone="social"] {
+      background-color: #EEF2FF;
+      border: 1px solid #C7D2FE;
+      color: #4338CA;
+    }
     .dn-time {
       font-size: 0.78rem;
       color: var(--muted);
@@ -479,6 +492,14 @@
     }
     .dn-card[data-alert="1"] .dn-highlight strong {
       color: var(--status-warn);
+    }
+    .dn-card[data-social-lead="1"] .dn-highlight {
+      background-color: #EEF2FF;
+      border-color: #C7D2FE;
+      color: #3730A3;
+    }
+    .dn-card[data-social-lead="1"] .dn-highlight strong {
+      color: #312E81;
     }
 
     .dn-card-foot {
@@ -543,6 +564,11 @@
     .dn-src-link:hover {
       color: var(--accent);
       border-bottom-color: var(--accent);
+    }
+    .dn-src-link.is-social-src {
+      color: #4338CA;
+      border-bottom-color: #A5B4FC;
+      font-weight: 600;
     }
 
     .dn-empty {
@@ -675,6 +701,7 @@
             <option value="已生效/实飞">已生效/实飞</option>
             <option value="官宣定档">官宣定档</option>
             <option value="运行预警">运行预警（罢工/受阻/合规）</option>
+            <option value="社媒线索/待核">社媒线索/待核</option>
             <option value="机队/基建">机队/基建</option>
             <option value="签约/合作">签约/合作</option>
             <option value="数据/财报">数据/财报</option>
@@ -714,7 +741,7 @@
     </div>
 
     <div class="dn-disclaimer">
-      说明与免责：本页由云端定时任务每日自动巡检全球主流空运媒体、航司、机场、GHA 货站与监管机构公开信息并去重编译，保留原始报道外链供交叉核验；标注为“意向/规划”或“数据/财报”的条目不代表当期已开飞商业舱位。示意数字以航司确认为准，具体航班时刻、舱位及口岸收运政策请以航司与当地 GHA 当日确认为准。
+      说明与免责：本页由云端定时任务每日自动巡检全球主流空运媒体、航司、机场、GHA 货站与监管机构公开信息，并结合行业官方社媒快讯作为突发线索补充；尚未经主流媒体或官方公报交叉印证的社媒快讯统一以虚线框标注为“社媒线索/待核”，待正式报道跟进后自动合并转正。标注为“意向/规划”或“数据/财报”的条目不代表当期已开飞商业舱位；示意数字以航司确认为准，具体航班时刻、舱位及口岸收运政策请以航司与当地 GHA 当日确认为准。
     </div>
   </main>
 
@@ -738,8 +765,8 @@
     </div>
   </footer>
 
-  <script src="daily-news-data.js?v=20261218-1539" defer></script>
-  <script src="daily-news.js?v=20261218-1" defer></script>
+  <script src="daily-news-data.js?v=20261218-1636" defer></script>
+  <script src="daily-news.js?v=20261218-4" defer></script>
   <script src="feedback-board.js?v=20261217-1" defer></script>
 </body>
 </html>

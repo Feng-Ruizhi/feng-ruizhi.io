@@ -21,10 +21,12 @@ import json
 import os
 import re
 import ssl
+import subprocess
 import sys
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -70,6 +72,23 @@ VALID_STATUS_TAGS = (
     "运行预警",
     "数据/财报",
     "意向/规划",
+    "社媒线索/待核",
+)
+
+X_PROMO_NOISE = re.compile(
+    r"(\battendee\s+list\b|\bregister\s+now\b|\bearly\s+bird\b|\bvisit\s+our\s+booth\b|\bbooth\s+#?\d+|"
+    r"\bjoin\s+us\b|\bhost\s+airline\s+partner\b|\bdiscover\s+how\b|\bwrightbrothersday\b|\bhonor\s+the\s+flight\b|"
+    r"\bschengen\s+entry\b|\bfully\s+supports\s+this\s+decision\b|"
+    r"\bhappy\s+holidays\b|\bmerry\s+christmas\b|\bseason'?s\s+greetings\b|\bgiveaway\b|\bwebinar\b|"
+    r"\bpodcast\b|\bsubscribe\s+now\b|\bonly\s+available\s+with\s+a\b|\bhiring\b|\bcareer\b)",
+    re.IGNORECASE,
+)
+
+X_OPS_DISRUPTION_MATCH = re.compile(
+    r"(\bground\s+stop\b|\bstrike\b|\bwarning\s+strike\b|\bairspace\b|\bczib\b|\bfreezing\s+fog\b|"
+    r"\bdivert(?:ed|ing|s)?\b|\brunway\s+closed\b|\bairport\s+closed\b|\bcurfew\b|\bholding\s+pattern\b|"
+    r"\btemporary\s+flight\s+restriction|\bnotam\b|\bcargo\b|\bfreighter\b|\b777f\b|\b747\b|\ba350f\b|\ba330\b|\b767f\b|\bp2f\b)",
+    re.IGNORECASE,
 )
 
 # 排除低质社交源、播客广告、纯股价机器稿
@@ -646,6 +665,7 @@ def fetch_single_feed(feed: dict[str, Any], cutoff_utc: dt.datetime, now_utc: dt
             "description": desc,
             "url": link,
             "isDirectUrl": is_direct_url,
+            "isSocial": False,
             "publishedUtc": pub_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "publishedDate": pub_dt.astimezone(BEIJING_TZ).strftime("%Y-%m-%d"),
             "publishedBjt": pub_dt.astimezone(BEIJING_TZ).strftime("%Y-%m-%d %H:%M"),
@@ -653,6 +673,184 @@ def fetch_single_feed(feed: dict[str, Any], cutoff_utc: dt.datetime, now_utc: dt
         })
 
     return items_out
+
+
+def clean_tweet_text(raw_text: str) -> str:
+    txt = strip_html(raw_text)
+    txt = re.sub(r"https?://t\.co/[A-Za-z0-9]+", "", txt)
+    txt = re.sub(r"\s+", " ", txt).strip()
+    return txt
+
+
+def fetch_x_whitelist_leads(
+    x_cfg: dict[str, Any],
+    cutoff_utc: dt.datetime,
+    now_utc: dt.datetime,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """拉取 X（Twitter）白名单官方账号突发快讯，仅作线索/预警补充。
+    优先走云端官方 X API v2 (X_BEARER_TOKEN)；若未配置或 402 额度耗尽，在本机环境自动回退至 twitter-cli。
+    """
+    if not x_cfg or not x_cfg.get("enabled"):
+        return [], {"id": "x_whitelist", "name": "X Whitelist Leads", "ok": True, "count": 0, "mode": "disabled"}
+
+    groups = x_cfg.get("groups") or []
+    x_bearer = os.environ.get("X_BEARER_TOKEN", "").strip()
+    local_cli = Path("/Users/fengruizhi/.local/bin/twitter")
+    in_github_actions = os.environ.get("GITHUB_ACTIONS", "").lower() == "true"
+
+    raw_tweets: list[dict[str, Any]] = []
+    used_mode = "none"
+
+    # 通道 1：官方 X API v2 (/2/tweets/search/recent)
+    if x_bearer:
+        api_ok = True
+        ctx = ssl.create_default_context()
+        start_iso = max(cutoff_utc, now_utc - dt.timedelta(days=6, hours=22)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        for grp in groups:
+            handles = [h.strip().lstrip("@") for h in grp.get("handles", []) if h.strip()]
+            if not handles:
+                continue
+            from_clause = " OR ".join(f"from:{h}" for h in handles)
+            q_str = f"({from_clause}) -is:retweet -is:reply"
+            params = urllib.parse.urlencode({
+                "query": q_str,
+                "start_time": start_iso,
+                "max_results": "25",
+                "tweet.fields": "created_at,lang",
+                "expansions": "author_id",
+                "user.fields": "username,name",
+            })
+            api_url = f"https://api.x.com/2/tweets/search/recent?{params}"
+            req = urllib.request.Request(
+                api_url,
+                headers={"Authorization": f"Bearer {x_bearer}", "User-Agent": "AirCargoDailyRadar/1.1"},
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=15, context=ctx) as resp:
+                    payload = json.loads(resp.read().decode("utf-8"))
+                users_map = {
+                    u["id"]: u.get("username", "x_user")
+                    for u in payload.get("includes", {}).get("users", [])
+                    if isinstance(u, dict) and u.get("id")
+                }
+                for tw in payload.get("data", []) or []:
+                    handle = users_map.get(tw.get("author_id"), "i")
+                    raw_tweets.append({
+                        "id": str(tw.get("id") or ""),
+                        "handle": handle,
+                        "text": tw.get("text") or "",
+                        "createdRaw": tw.get("created_at") or "",
+                        "group": grp,
+                    })
+                used_mode = "x_official_api_v2"
+            except urllib.error.HTTPError as exc:
+                print(f"[WARN] X Official API HTTP {exc.code} on group {grp.get('id')} (skipping official API).", file=sys.stderr)
+                api_ok = False
+                break
+            except Exception as exc:
+                print(f"[WARN] X Official API error on group {grp.get('id')}: {type(exc).__name__}", file=sys.stderr)
+                api_ok = False
+                break
+        if not api_ok:
+            raw_tweets = []
+
+    # 通道 2：本机已认证 twitter-cli 补采（仅本地运行且官方 API 未激活时）
+    if not raw_tweets and not in_github_actions and local_cli.exists():
+        since_date = cutoff_utc.strftime("%Y-%m-%d")
+        for grp in groups:
+            handles = [h.strip().lstrip("@") for h in grp.get("handles", []) if h.strip()]
+            if not handles:
+                continue
+            from_clause = " OR ".join(f"from:{h}" for h in handles)
+            cmd = [
+                str(local_cli), "search", f"({from_clause})",
+                "-t", "latest",
+                "--since", since_date,
+                "--exclude", "retweets",
+                "--exclude", "replies",
+                "-n", "18",
+                "--json",
+            ]
+            try:
+                proc = subprocess.run(cmd, capture_output=True, text=True, timeout=22)
+                if proc.returncode != 0 or not proc.stdout.strip():
+                    continue
+                parsed = json.loads(proc.stdout)
+                tw_list = parsed.get("data", parsed) if isinstance(parsed, dict) else parsed
+                if not isinstance(tw_list, list):
+                    continue
+                for tw in tw_list:
+                    author = tw.get("author") or tw.get("user") or {}
+                    handle = author.get("screenName") or author.get("username") or "i"
+                    raw_tweets.append({
+                        "id": str(tw.get("id") or ""),
+                        "handle": handle,
+                        "text": tw.get("text") or tw.get("full_text") or "",
+                        "createdRaw": tw.get("createdAtISO") or tw.get("createdAt") or "",
+                        "group": grp,
+                    })
+                used_mode = "local_twitter_cli"
+            except Exception as exc:
+                print(f"[WARN] local twitter-cli group {grp.get('id')} error: {type(exc).__name__}", file=sys.stderr)
+
+    leads_out: list[dict[str, Any]] = []
+    seen_tids: set[str] = set()
+    for tw in raw_tweets:
+        tid = tw["id"]
+        if not tid or tid in seen_tids:
+            continue
+        seen_tids.add(tid)
+
+        clean_txt = clean_tweet_text(tw["text"])
+        if len(clean_txt) < 42:
+            continue
+        if X_PROMO_NOISE.search(clean_txt) or NOISE_TITLE_PATTERNS.search(clean_txt) or PURE_NON_AIR_NOISE.search(clean_txt):
+            continue
+
+        grp = tw["group"]
+        if grp.get("mustMatchCargoOrOps", True):
+            if not (AIR_CARGO_MUST_MATCH.search(clean_txt) or X_OPS_DISRUPTION_MATCH.search(clean_txt)):
+                continue
+
+        pub_dt = parse_pub_date(tw["createdRaw"])
+        if pub_dt is None:
+            # 兼容 Twitter Ruby/JS 格式: 'Thu Dec 17 09:24:22 +0000 2026'
+            try:
+                pub_dt = dt.datetime.strptime(tw["createdRaw"], "%a %b %d %H:%M:%S %z %Y").astimezone(dt.timezone.utc)
+            except Exception:
+                continue
+        if pub_dt > now_utc + dt.timedelta(hours=2) or pub_dt < cutoff_utc:
+            continue
+
+        handle = tw["handle"]
+        # 截取前 130 字符作为标题线索，全文作为 rawDescription
+        short_title = clean_txt if len(clean_txt) <= 125 else (clean_txt[:122].rsplit(" ", 1)[0] + "...")
+        leads_out.append({
+            "feedId": grp.get("id", "x_whitelist"),
+            "sourceName": f"X @{handle}",
+            "sourceHome": f"https://x.com/{handle}",
+            "tier": 5,
+            "lang": "zh" if has_cjk(clean_txt) else "en",
+            "defaultRegion": grp.get("defaultRegion", "全球"),
+            "title": short_title,
+            "description": clean_txt,
+            "url": f"https://x.com/{handle}/status/{tid}",
+            "isDirectUrl": True,
+            "isSocial": True,
+            "publishedUtc": pub_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "publishedDate": pub_dt.astimezone(BEIJING_TZ).strftime("%Y-%m-%d"),
+            "publishedBjt": pub_dt.astimezone(BEIJING_TZ).strftime("%Y-%m-%d %H:%M"),
+            "pubTs": int(pub_dt.timestamp()),
+        })
+
+    stat = {
+        "id": "x_whitelist",
+        "name": f"X Whitelist ({used_mode})",
+        "ok": True,
+        "count": len(leads_out),
+        "mode": used_mode,
+    }
+    return leads_out, stat
 
 
 def extract_airports(text: str) -> list[str]:
@@ -779,6 +977,7 @@ def cluster_articles(raw_items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     sorted_items = sorted(
         raw_items,
         key=lambda x: (
+            0 if x.get("isSocial") else 1,
             1 if x["isDirectUrl"] else 0,
             1 if x["description"] else 0,
             -x["tier"],
@@ -814,7 +1013,7 @@ def cluster_articles(raw_items: list[dict[str, Any]]) -> list[dict[str, Any]]:
         sources_list: list[dict[str, str]] = []
         members_sorted = sorted(
             members,
-            key=lambda m: (1 if m["isDirectUrl"] else 0, -m["tier"], m["pubTs"]),
+            key=lambda m: (0 if m.get("isSocial") else 1, 1 if m["isDirectUrl"] else 0, -m["tier"], m["pubTs"]),
             reverse=True,
         )
         for m in members_sorted:
@@ -827,8 +1026,9 @@ def cluster_articles(raw_items: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "url": m["url"],
                 "date": m["publishedDate"],
                 "direct": m["isDirectUrl"],
+                "social": bool(m.get("isSocial")),
             })
-            if len(sources_list) >= 4:
+            if len(sources_list) >= 5:
                 break
 
         # 合并所有成员提取到的机场、航司、GHA 与最详尽描述
@@ -857,6 +1057,8 @@ def cluster_articles(raw_items: list[dict[str, Any]]) -> list[dict[str, Any]]:
         digest = hashlib.sha1(lead["title"].lower().encode("utf-8")).hexdigest()[:8]
         event_id = f"{lead['publishedDate']}-{digest}"
 
+        is_social_only = all(bool(m.get("isSocial")) for m in members)
+
         results.append({
             "id": event_id,
             "rawTitle": lead["title"],
@@ -872,6 +1074,7 @@ def cluster_articles(raw_items: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "ghas": all_ghas[:4],
             "sources": sources_list,
             "sourceCount": len(sources_list),
+            "isSocialOnly": is_social_only,
         })
 
     results.sort(key=lambda x: x["pubTs"], reverse=True)
@@ -1210,6 +1413,8 @@ def enrich_clusters(
                         target_cl["sources"].append(s)
                         existing_names.add(s["name"].lower())
                 target_cl["sourceCount"] = len(target_cl["sources"])
+                if not src_cl.get("isSocialOnly", True):
+                    target_cl["isSocialOnly"] = False
                 absorbed_ids.add(mid)
 
     final_items: list[dict[str, Any]] = []
@@ -1217,12 +1422,17 @@ def enrich_clusters(
         cid = cl["id"]
         if cid in absorbed_ids:
             continue
+        is_social_only = all(bool(s.get("social")) for s in cl["sources"])
         if cid in existing_cache and cid not in llm_results:
             cached = dict(existing_cache[cid])
-            # 同步可能新增的多方媒体出处
-            if len(cl["sources"]) > len(cached.get("sources", [])):
+            # 同步可能新增的多方媒体出处；若原本是纯 X 线索、本轮已有主流媒体跟进，则自动升级转正
+            if len(cl["sources"]) > len(cached.get("sources", [])) or (cached.get("isSocialLead") and not is_social_only):
                 cached["sources"] = cl["sources"]
                 cached["sourceCount"] = len(cl["sources"])
+                if cached.get("isSocialLead") and not is_social_only:
+                    cached["isSocialLead"] = False
+                    _, _, upgraded_st = heuristic_classify(cl)
+                    cached["statusTag"] = upgraded_st
             final_items.append(cached)
             continue
 
@@ -1240,6 +1450,10 @@ def enrich_clusters(
         reg = cur.get("region") if cur.get("region") in VALID_REGIONS else reg_fb
         st = cur.get("statusTag") if cur.get("statusTag") in VALID_STATUS_TAGS else st_fb
 
+        # 硬隔离规则：凡仅来自 X 社媒白名单、尚无主流媒体交叉印证的条目，强制打标为『社媒线索/待核』
+        if is_social_only:
+            st = "社媒线索/待核"
+
         if isinstance(cur.get("airports"), list):
             aps = [
                 a for a in cur["airports"]
@@ -1251,6 +1465,8 @@ def enrich_clusters(
         title = (cur.get("title") or cl["rawTitle"]).strip()
         summary = (cur.get("summary") or cl["rawDescription"] or cl["rawTitle"]).strip()
         highlight = (cur.get("highlight") or "").strip()
+        if is_social_only and "待核" not in highlight and "线索" not in highlight:
+            highlight = ("源自官方社媒快讯线索，待航司或口岸官方公告进一步核实。" + (" " + highlight if highlight else "")).strip()
 
         # 生成站内工具直达跳链
         jumps: list[dict[str, str]] = []
@@ -1280,6 +1496,7 @@ def enrich_clusters(
             "ghas": cl["ghas"],
             "sources": cl["sources"],
             "sourceCount": len(cl["sources"]),
+            "isSocialLead": is_social_only,
             "jumps": jumps[:5],
             "curated": is_curated or (cl["lang"] == "zh"),
         })
@@ -1359,8 +1576,9 @@ def write_outputs(
     active_items = active_items[:120]
 
     ok_feeds = sum(1 for s in feed_stats if s["ok"])
+    social_lead_count = sum(1 for it in active_items if it.get("isSocialLead") or it.get("statusTag") == "社媒线索/待核")
     payload = {
-        "schemaVersion": "1.0",
+        "schemaVersion": "1.1",
         "updatedAtUtc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "updatedAtBjt": now_bjt.strftime("%Y-%m-%d %H:%M"),
         "scheduleNote": "云端每日 07:45 / 21:45（北京时间）自动巡检全球信源并归并更新",
@@ -1369,6 +1587,7 @@ def write_outputs(
             "feedsSucceeded": ok_feeds,
             "feedsTotal": len(feed_stats),
             "activeCount": len(active_items),
+            "socialLeadCount": social_lead_count,
             "totalArchived": len(all_sorted),
         },
         "categories": list(VALID_CATEGORIES),
@@ -1418,6 +1637,12 @@ def main() -> int:
             except Exception as exc:
                 print(f"[WARN] Feed failed ({fd['name']}): {exc}", file=sys.stderr)
                 feed_stats.append({"id": fd["id"], "name": fd["name"], "ok": False, "count": 0, "error": str(exc)})
+
+    # 采集 24 个白名单官方 X 账号突发快讯（仅作线索/预警补充）
+    x_leads, x_stat = fetch_x_whitelist_leads(cfg.get("xWhitelist", {}), cutoff_utc, now_utc)
+    if x_leads:
+        raw_articles.extend(x_leads)
+    print(f"[INFO] X Whitelist channel ({x_stat.get('mode')}): fetched {len(x_leads)} candidate leads")
 
     clusters = cluster_articles(raw_articles)[: args.max_clusters]
 

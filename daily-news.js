@@ -41,6 +41,7 @@
   }
 
   function statusTone(statusTag) {
+    if (statusTag === "社媒线索/待核") return "social";
     if (statusTag === "运行预警") return "warn";
     if (statusTag === "意向/规划") return "plan";
     if (statusTag === "数据/财报") return "data";
@@ -191,7 +192,10 @@
     card.className = "dn-card" + (state.focusId && state.focusId === item.id ? " is-target-flash" : "");
     card.id = "news-" + item.id;
     card.dataset.cat = item.category || "市场与货代";
-    if (item.statusTag === "运行预警") {
+    var isSocialLead = Boolean(item.isSocialLead || item.statusTag === "社媒线索/待核");
+    if (isSocialLead) {
+      card.dataset.socialLead = "1";
+    } else if (item.statusTag === "运行预警") {
       card.dataset.alert = "1";
     }
 
@@ -240,7 +244,7 @@
       var hl = document.createElement("p");
       hl.className = "dn-highlight";
       var strong = document.createElement("strong");
-      strong.textContent = item.statusTag === "运行预警" ? "运行提示：" : "实务看点：";
+      strong.textContent = isSocialLead ? "线索待核：" : (item.statusTag === "运行预警" ? "运行提示：" : "实务看点：");
       hl.append(strong, document.createTextNode(item.highlight));
       card.appendChild(hl);
     }
@@ -284,13 +288,13 @@
     rightSrcs.className = "dn-sources";
     if (Array.isArray(item.sources) && item.sources.length) {
       var srcLead = document.createElement("span");
-      srcLead.textContent = item.sources.length > 1 ? ("多源(" + item.sources.length + ")：") : "来源：";
+      srcLead.textContent = isSocialLead ? "社媒线索源：" : (item.sources.length > 1 ? ("多源(" + item.sources.length + ")：") : "来源：");
       rightSrcs.appendChild(srcLead);
 
       item.sources.forEach(function (src) {
         if (!src || !src.url) return;
         var sa = document.createElement("a");
-        sa.className = "dn-src-link";
+        sa.className = "dn-src-link" + (src.social ? " is-social-src" : "");
         sa.href = src.url;
         sa.target = "_blank";
         sa.rel = "noopener noreferrer";
