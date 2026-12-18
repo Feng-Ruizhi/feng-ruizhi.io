@@ -86,7 +86,7 @@
     {
       "id": "gn_trade_press",
       "name": "Trade Press Aggregator",
-      "url": "https://news.google.com/rss/search?q=(site:cargofacts.com+OR+site:caasint.com+OR+site:aircargoupdate.com+OR+site:asiacargonews.com+OR+site:aviationbusinessnews.com/cargo)+when:4d&hl=en-US&gl=US&ceid=US:en",
+      "url": "https://news.google.com/rss/search?q=(site:aircargonews.net+OR+site:cargofacts.com+OR+site:caasint.com+OR+site:aircargoupdate.com+OR+site:asiacargonews.com+OR+site:aviationbusinessnews.com/cargo)+when:4d&hl=en-US&gl=US&ceid=US:en",
       "mode": "google_rss",
       "tier": 2,
       "lang": "en",

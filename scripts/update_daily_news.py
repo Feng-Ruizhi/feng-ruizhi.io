@@ -957,8 +957,70 @@ LLM_SYSTEM_PROMPT = """你是拥有10年经验的国际航空货运与全球机�
 仅输出合法的 JSON 数组 `[...]`，不要输出 Markdown 代码块包裹或任何额外解释。"""
 
 
-def call_gemini_api(api_key: str, batch: list[dict[str, Any]], model: str = "gemini-2.5-flash") -> list[dict[str, Any]]:
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+_RESOLVED_GEMINI_MODEL: str | None = None
+
+
+def resolve_gemini_model(api_key: str, preferred: str = "") -> str:
+    """动态查询当前 API Key 支持 generateContent 的最新可用 Gemini Flash 模型，避免模型换代导致 404。"""
+    global _RESOLVED_GEMINI_MODEL
+    if preferred:
+        return preferred
+    if _RESOLVED_GEMINI_MODEL:
+        return _RESOLVED_GEMINI_MODEL
+
+    list_url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
+    ctx = ssl.create_default_context()
+    candidates: list[str] = []
+    try:
+        req = urllib.request.Request(list_url, headers={"Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=15, context=ctx) as resp:
+            obj = json.loads(resp.read().decode("utf-8"))
+        for m in obj.get("models", []):
+            methods = m.get("supportedGenerationMethods") or []
+            if "generateContent" not in methods:
+                continue
+            name = (m.get("name") or "").replace("models/", "")
+            low = name.lower()
+            if not low.startswith("gemini-"):
+                continue
+            if any(skip in low for skip in ("tts", "image", "embedding", "audio", "vision", "robotics", "computer-use", "veo", "imagen", "aqa", "learnlm")):
+                continue
+            candidates.append(name)
+    except Exception as exc:
+        print(f"[WARN] ListModels failed, falling back to default candidates: {exc}", file=sys.stderr)
+
+    # 优先选标准 flash 模型（非 lite 优先，保证中文编译质量），其次 flash-lite，其次 pro
+    priority_exact = [
+        "gemini-3-flash-preview",
+        "gemini-3.0-flash",
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-preview",
+        "gemini-2.0-flash",
+        "gemini-flash-latest",
+    ]
+    for p in priority_exact:
+        if p in candidates:
+            _RESOLVED_GEMINI_MODEL = p
+            print(f"[INFO] Resolved Gemini model: {p}")
+            return p
+
+    flash_models = sorted([c for c in candidates if "flash" in c and "lite" not in c], reverse=True)
+    if flash_models:
+        _RESOLVED_GEMINI_MODEL = flash_models[0]
+        print(f"[INFO] Resolved Gemini flash model: {_RESOLVED_GEMINI_MODEL}")
+        return _RESOLVED_GEMINI_MODEL
+
+    if candidates:
+        _RESOLVED_GEMINI_MODEL = sorted(candidates, reverse=True)[0]
+        print(f"[INFO] Resolved Gemini fallback model: {_RESOLVED_GEMINI_MODEL}")
+        return _RESOLVED_GEMINI_MODEL
+
+    return "gemini-flash-latest"
+
+
+def call_gemini_api(api_key: str, batch: list[dict[str, Any]], model: str = "") -> tuple[list[dict[str, Any]], str]:
+    resolved_model = resolve_gemini_model(api_key, preferred=model)
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{resolved_model}:generateContent?key={api_key}"
     payload_items = [
         {
             "id": c["id"],
@@ -986,11 +1048,14 @@ def call_gemini_api(api_key: str, batch: list[dict[str, Any]], model: str = "gem
         method="POST",
     )
     ctx = ssl.create_default_context()
-    with urllib.request.urlopen(req, timeout=60, context=ctx) as resp:
+    with urllib.request.urlopen(req, timeout=75, context=ctx) as resp:
         resp_obj = json.loads(resp.read().decode("utf-8"))
     text = resp_obj["candidates"][0]["content"]["parts"][0]["text"]
     text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
-    return json.loads(text)
+    parsed = json.loads(text)
+    if isinstance(parsed, dict) and "items" in parsed:
+        parsed = parsed["items"]
+    return parsed, resolved_model
 
 
 def call_openai_compatible_api(
@@ -1040,15 +1105,19 @@ def call_openai_compatible_api(
     return parsed
 
 
+def has_cjk(s: str) -> bool:
+    return any("\u4e00" <= ch <= "\u9fff" for ch in (s or ""))
+
+
 def load_existing_cache(js_path: Path, archive_dir: Path) -> dict[str, dict[str, Any]]:
-    """加载已归档历史条目，用于增量指纹复用，避免重复消耗 API Token。"""
+    """加载已归档且已真正完成中文编译的历史条目，用于增量指纹复用。"""
     cache: dict[str, dict[str, Any]] = {}
     if archive_dir.exists():
         for p in sorted(archive_dir.glob("*.json")):
             try:
                 data = json.loads(p.read_text(encoding="utf-8"))
                 for it in data.get("items", []):
-                    if it.get("id") and it.get("curated"):
+                    if it.get("id") and it.get("curated") and has_cjk(it.get("title", "")):
                         cache[it["id"]] = it
             except Exception:
                 continue
@@ -1059,7 +1128,7 @@ def load_existing_cache(js_path: Path, archive_dir: Path) -> dict[str, dict[str,
             if idx != -1:
                 data = json.loads(raw[idx:].rstrip().rstrip(";"))
                 for it in data.get("items", []):
-                    if it.get("id") and it.get("curated"):
+                    if it.get("id") and it.get("curated") and has_cjk(it.get("title", "")):
                         cache[it["id"]] = it
         except Exception:
             pass
@@ -1081,7 +1150,7 @@ def enrich_clusters(
         "OPENAI_MODEL",
         "deepseek-chat" if "deepseek" in openai_base else "gpt-4o-mini",
     )
-    gemini_model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    gemini_model = os.environ.get("GEMINI_MODEL", "").strip()
 
     override_map = curated_override or {}
     to_translate: list[dict[str, Any]] = []
@@ -1102,8 +1171,8 @@ def enrich_clusters(
             for attempt in range(2):
                 try:
                     if gemini_key:
-                        res_list = call_gemini_api(gemini_key, batch, model=gemini_model)
-                        engine_mode = f"gemini:{gemini_model}"
+                        res_list, used_m = call_gemini_api(gemini_key, batch, model=gemini_model)
+                        engine_mode = f"gemini:{used_m}"
                     else:
                         res_list = call_openai_compatible_api(openai_key, batch, base_url=openai_base, model=openai_model)
                         engine_mode = f"openai_compat:{openai_model}"
@@ -1159,10 +1228,12 @@ def enrich_clusters(
 
         cat_fb, reg_fb, st_fb = heuristic_classify(cl)
         cur = llm_results.get(cid, {})
-        is_curated = bool(cur.get("title") and cur.get("summary"))
+        title_cand = (cur.get("title") or "").strip()
+        summary_cand = (cur.get("summary") or "").strip()
+        is_curated = bool(title_cand and summary_cand and has_cjk(title_cand))
 
-        # 保护锁：若云端尚未配置任何 LLM API Key 且该条为未翻译的外文新闻，暂不推入公网中文列表（避免生肉标题污染首页），待配妥 Key 后下一轮自动编译补齐
-        if not is_curated and cl["lang"] != "zh" and not (gemini_key or openai_key):
+        # 硬保护锁：无论因未配 Key 还是单次 API 波动未拿到中文编译结果，绝不将纯英文生肉推入公网中文页面
+        if not is_curated and cl["lang"] != "zh":
             continue
 
         cat = cur.get("category") if cur.get("category") in VALID_CATEGORIES else cat_fb
@@ -1243,13 +1314,13 @@ def write_outputs(
     now_bjt = now_utc.astimezone(BEIJING_TZ)
     archive_dir.mkdir(parents=True, exist_ok=True)
 
-    # 合并历史按月归档，确保老新闻不丢失
+    # 合并历史按月归档（仅保留真正含中文标题的已精编条目，自动剔除任何异常未翻译生肉）
     by_id: dict[str, dict[str, Any]] = {}
     for p in sorted(archive_dir.glob("*.json")):
         try:
             old_obj = json.loads(p.read_text(encoding="utf-8"))
             for it in old_obj.get("items", []):
-                if it.get("id"):
+                if it.get("id") and has_cjk(it.get("title", "")):
                     by_id[it["id"]] = it
         except Exception:
             continue
