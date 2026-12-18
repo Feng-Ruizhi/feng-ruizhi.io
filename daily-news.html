@@ -251,20 +251,6 @@
       background-color: rgba(255, 255, 255, 0.22);
       color: #FFFFFF;
     }
-    .dn-cat-chip[data-cat="突发与异常"]:not(.is-active) {
-      border-color: #FDBA74;
-      background-color: #FFF7ED;
-      color: #9A3412;
-    }
-    .dn-cat-chip[data-cat="突发与异常"]:not(.is-active) .dn-cat-count {
-      background-color: rgba(180, 83, 9, 0.14);
-      color: #9A3412;
-    }
-    .dn-cat-chip[data-cat="突发与异常"].is-active {
-      background-color: #B45309;
-      border-color: #B45309;
-      color: #FFFFFF;
-    }
 
     /* 区域与时间过滤行 */
     .dn-sub-filters {
@@ -417,7 +403,7 @@
       border-radius: 0 3px 3px 0;
       background-color: var(--accent);
     }
-    .dn-card[data-cat="突发与异常"]::before { background-color: #D97706; }
+    .dn-card[data-cat="突发与异常"]::before { background-color: var(--accent); }
     .dn-card[data-cat="航司与机队"]::before { background-color: #1E3A8A; }
     .dn-card[data-cat="机场与口岸"]::before { background-color: #0284C7; }
     .dn-card[data-cat="GHA 与货站"]::before { background-color: #0F766E; }
