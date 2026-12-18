@@ -1,8 +1,873 @@
 {
   "month": "2026-12",
-  "updatedAtBjt": "2026-12-18 17:28",
-  "count": 70,
+  "updatedAtBjt": "2026-12-19 02:26",
+  "count": 94,
   "items": [
+    {
+      "id": "2026-12-18-49f63b6b",
+      "title": "ATR 任命 Cécile Vion-Lanctuit 为品牌与传播负责人",
+      "rawTitle": "Cécile Vion-Lanctuit joins ATR as Head of Communications and Corporate Branding",
+      "summary": "支线飞机制造商 ATR 宣布任命 Cécile Vion-Lanctuit 为传播与企业品牌主管，自 2027 年 1 月 1 日起生效。她将加入执行委员会，直接向首席执行官汇报，负责提升 ATR 在全球市场的品牌影响力。",
+      "highlight": "ATR 持续优化管理层架构，以应对支线货机（P2F）市场的竞争。",
+      "category": "航司与机队",
+      "region": "欧洲",
+      "statusTag": "已生效/实飞",
+      "publishedUtc": "2026-12-18T15:22:14Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 23:22",
+      "pubTs": 1797607334,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/cecile-vion-lanctuit-joins-atr-as-head-of-communications-and-corporate-branding/",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-1923cb0a",
+      "title": "Montana Aerospace 股东选举 Kai Arndt 进入董事会",
+      "rawTitle": "Montana Aerospace shareholders elect Kai Arndt to the Board of Directors",
+      "summary": "在 Montana Aerospace AG 的特别股东大会上，Kai Arndt 被选为董事会成员。该公司作为航空航天领域的重要供应商，此项人事变动旨在强化其在航空结构件及物流供应链领域的战略决策能力。",
+      "highlight": "航空制造上游的人事变动往往预示着企业战略重心的调整。",
+      "category": "市场与货代",
+      "region": "欧洲",
+      "statusTag": "已生效/实飞",
+      "publishedUtc": "2026-12-18T15:02:10Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 23:02",
+      "pubTs": 1797606130,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/montana-aerospace-shareholders-elect-kai-arndt-to-the-board-of-directors/",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-17e7fd9e",
+      "title": "AerCap 向大韩航空租赁全货机并定于 2027 年交付",
+      "rawTitle": "AerCap Adds Korean Air Freighter Leases With 2027 Deliveries Ahead",
+      "summary": "全球领先的航空租赁公司 AerCap 宣布与大韩航空达成协议，将向其租赁多架 Freighter，预计于 2027 年开始陆续交付。此举旨在支持大韩航空进一步扩张其全球货运网络，并利用新一代货机提升运营效率。",
+      "highlight": "2027 年的交付排期反映了航司对中长期航空货运市场需求的持续信心。",
+      "category": "航司与机队",
+      "region": "中国与亚太",
+      "statusTag": "签约/合作",
+      "publishedUtc": "2026-12-18T14:52:00Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 22:52",
+      "pubTs": 1797605520,
+      "airports": [
+        "ICN"
+      ],
+      "carriers": [
+        "KE"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Yahoo! Finance Canada",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQSVNEV0tHb0dCb3UwbUo2Z0xtSXZ4OG5xWlRyV1RpYmluRHlmZnhENFFWc0FLVTc4OWp6X3JiaUNFTnNOclc1bVZOVGk3WkJMNE5qVFlmNi1EamRlVjg1c19RbmNBaFB5MlB3MlRrT3dJVkQtWWlCSGUxT3ZGalBxMDNuZkNtUmlp?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "KE 航司专馆",
+          "href": "carriers/ke.html",
+          "kind": "carrier"
+        },
+        {
+          "label": "ICN 航线检索",
+          "href": "routes.html#q=ICN",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-7314c26a",
+      "title": "Logistics UK 响应英国政府物流十年发展规划",
+      "rawTitle": "Logistics UK responds to UK Prime Minister Burnham’s 10-year plan",
+      "summary": "针对英国政府发布的“Hope for Britain”十年计划，Logistics UK 强调了基础设施投资对提升英国物流竞争力的重要性，并呼吁政府在空运及多式联运政策上提供更多确定性。",
+      "highlight": "关注英国脱欧后物流政策的长期走向及对跨境货运效率的影响。",
+      "category": "市场与货代",
+      "region": "欧洲",
+      "statusTag": "意向/规划",
+      "publishedUtc": "2026-12-18T14:42:05Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 22:42",
+      "pubTs": 1797604925,
+      "airports": [
+        "LHR"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/logistics-uk-responds-to-uk-prime-minister-burnhams-10-year-plan/",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "LHR 航线检索",
+          "href": "routes.html#q=LHR",
+          "kind": "route"
+        },
+        {
+          "label": "LHR 地面与GHA档案",
+          "href": "airports.html#airport=LHR",
+          "kind": "airport"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-dbe27b56",
+      "title": "SATS 签署澳门机场货运站 10 年期运营特许权合同",
+      "rawTitle": "SATS enters Macau market with 10-year contract to operate airport cargo terminal",
+      "summary": "新加坡新翔集团（SATS）正式进入澳门市场，签署为期 10 年的合同负责运营 MFM 的机场货运站。SATS 将引入先进的处理技术，旨在提升澳门作为大湾区重要货运门户的地面保障能力与冷链效率。",
+      "highlight": "SATS 在大湾区的进一步扩张，强化了其在亚洲核心货运枢纽的地面处理网络。",
+      "category": "GHA 与货站",
+      "region": "中国与亚太",
+      "statusTag": "签约/合作",
+      "publishedUtc": "2026-12-18T14:34:37Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 22:34",
+      "pubTs": 1797604477,
+      "airports": [
+        "MFM"
+      ],
+      "carriers": [],
+      "ghas": [
+        "SATS"
+      ],
+      "sources": [
+        {
+          "name": "联合早报",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNbDZjNzBTRVBKTC1PcWNDemdTS2RNcjc4dzA2cktKT2tpaW1scGVrbm5pU20yTnpEdDd4N2dBdVVJb3RleGlZUmdxQ3ZSc3FSZWh6MDllbkFOWjJXN05aU0xVeHBSWHktcFYxZklKMzRGb2o1RmRacGF5aXhuakpSSDkxT0V4cl82Ql9MbDhIaVl3aVZXR2xNVDN2R1ZjOEVUVUUxZE45UExtY0cwNTB4dFVMUDI0Q1VGdGNj?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "The Business Times",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeVV5WHJZZnVLZGJIRkhYQ0c4YVd6LUg1NDlQdWxLbzRud0FLVzkxOHV0RzJLZU5lYThWc2NVQXpRRDUyNVo0TmQ0X3RHR3RrSjNWWmFrUl90dWJZN1ZRWkt1MU5vMjB3YVVyZF9qcWQwZlJqT1hoS1dsYTFjRUt5NW1zdHpESU9ydlh1aWluaUVZMkNCdXB1WFRR?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 2,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "MFM 航线检索",
+          "href": "routes.html#q=MFM",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-e1584e38",
+      "title": "埃塞俄比亚计划通过空运扩大对英国及欧盟草莓出口",
+      "rawTitle": "Ethiopia targets UK and EU strawberry exports through air freight",
+      "summary": "埃塞俄比亚政府正制定专项计划，利用空运优势将高价值生鲜草莓出口至英国和欧盟市场。该计划重点在于优化从产地到 ADD 机场的冷链衔接，提升农产品出口的国际竞争力。",
+      "highlight": "非洲生鲜冷链空运市场潜力释放，对航司的温控保障能力提出更高要求。",
+      "category": "市场与货代",
+      "region": "非洲",
+      "statusTag": "意向/规划",
+      "publishedUtc": "2026-12-18T14:20:59Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 22:20",
+      "pubTs": 1797603659,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "FreshPlaza",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNSHBfRGJQOEhNLWJ6SHF1R3M1Y0tLX3pESmVuaGhQV3U0MjFnaUZDYTVlTnNtTXA0QWh5SHVOaVc0QVZ2S3l3cm5TMXZPQ0lRYXVwamZ1VXYyaUJzSmQtUGlfZlRaV0J1b05ER1pYMDhaSUlMdk01X2tSSWNoUnA1S3c0LUtLc2tCUXY5NkJTQjZ2XzZxY1c5MU9LQjhJWm5QRkYyZW56MjJuZmRrazI4SFJ4VHVFdkU?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-8806668d",
+      "title": "TALMA 为加拿大航空在基多机场提供地面保障服务",
+      "rawTitle": "TALMA to provide Air Canada services at Quito’s Mariscal Sucre International Airport",
+      "summary": "拉美机场服务巨头 TALMA 通过其厄瓜多尔子公司，开始在 UIO 为加拿大航空提供全面的地面处理服务。TALMA 隶属于 Grupo Sandoval，此次合作将提升加航在南美航线的货运及地面履约稳定性。",
+      "highlight": "加航在拉美市场的地面保障链条得到整合，有助于提升其 widebody belly 货运效率。",
+      "category": "GHA 与货站",
+      "region": "拉美",
+      "statusTag": "已生效/实飞",
+      "publishedUtc": "2026-12-18T12:58:09Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 20:58",
+      "pubTs": 1797598689,
+      "airports": [
+        "UIO"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/talma-to-provide-air-canada-services-at-quitos-mariscal-sucre-international-airport/",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "UIO 航线检索",
+          "href": "routes.html#q=UIO",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-1c96e058",
+      "title": "欧盟与印度贸易协定有望提振双边航空货运需求",
+      "rawTitle": "Air cargo set to benefit from EU-India trade deal",
+      "summary": "随着欧盟与印度贸易谈判的深入，预计双方在电子产品、制药及高科技零部件领域的空运往来将显著增加。贸易壁垒的降低将直接刺激中欧与南亚间的货运流量增长。",
+      "highlight": "印度作为全球制造中心地位上升，其与欧洲间的货运航线价值将进一步凸显。",
+      "category": "市场与货代",
+      "region": "全球",
+      "statusTag": "意向/规划",
+      "publishedUtc": "2026-12-18T12:50:23Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 20:50",
+      "pubTs": 1797598223,
+      "airports": [
+        "DEL",
+        "BOM",
+        "FRA"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo News",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVGNadXM5UkVLMXptY3V0VHdsQk9acWJaN0lOcjVZekhZNkFCWEtVYmQ5bFhWeXRjRms2UlVIWWN1TWdYM05pUFNhV1A5dGduYU5BaWEtU0pCT2RmYlY2SXM0czVoRm9aeVBrbTZTeV91NmtuS1VDTUw4VzJQT3BNdHlRZHNpZlpienpBUkE2MlJLZGxMNXBvenFUam9yTThlaXFz?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "DEL 航线检索",
+          "href": "routes.html#q=DEL",
+          "kind": "route"
+        },
+        {
+          "label": "BOM 航线检索",
+          "href": "routes.html#q=BOM",
+          "kind": "route"
+        },
+        {
+          "label": "FRA 航线检索",
+          "href": "routes.html#q=FRA",
+          "kind": "route"
+        },
+        {
+          "label": "FRA 地面与GHA档案",
+          "href": "airports.html#airport=FRA",
+          "kind": "airport"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-3eb8a942",
+      "title": "Repsol 与 DHL 签署 SAF 供应协议推动西班牙货运脱碳",
+      "rawTitle": "Repsol, DHL Strike SAF Deal to Decarbonize Spain's Air Cargo",
+      "summary": "能源巨头 Repsol 与 DHL 达成可持续航空燃料（SAF）供应协议，旨在减少 DHL 在西班牙境内及国际货运航班的碳排放。双方将共同推进航空燃料转型，以符合欧盟日益严格的环保法规要求。",
+      "highlight": "货运巨头通过锁定 SAF 供应，积极应对航空业脱碳压力并提升 ESG 表现。",
+      "category": "航司与机队",
+      "region": "欧洲",
+      "statusTag": "签约/合作",
+      "publishedUtc": "2026-12-18T12:22:42Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 20:22",
+      "pubTs": 1797596562,
+      "airports": [
+        "MAD",
+        "BCN"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "ChemAnalyst",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQUEROckFfUmlhNHVjcGJ4U1E5RkNEc2ZKdG9ZbDhFYllRY0x6MjFWaVlMcXYtQkFtOW9ZYk9CSnh4bGZuMm0xUGtZbmFjMldjTFFDWFkxbEloTVV4RkxwV0hPNG5NMkNrbmVQQmpQTUdhRUp4ekFjOVZ5X19wOTZLOThBbF9VRkRLNWppdEhQaUZ0Q1g1Z3NWdDlDbURXMHcwMV9kVjAyX1Zwb1U?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "MAD 航线检索",
+          "href": "routes.html#q=MAD",
+          "kind": "route"
+        },
+        {
+          "label": "BCN 航线检索",
+          "href": "routes.html#q=BCN",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-1c2983e7",
+      "title": "WFS 首席执行官 Eric Malitzke 探讨全球航空货运挑战",
+      "rawTitle": "Eric Malitzke discusses air freight challenges at WFS",
+      "summary": "全球货站运营商 WFS 负责人 Eric Malitzke 在行业会议上就当前空运市场的运力波动、数字化转型及劳动力短缺等核心挑战发表见解，强调了 GHA 在提升供应链韧性中的关键作用。",
+      "highlight": "数字化与自动化货站建设被视为应对未来劳动力成本上升的核心手段。",
+      "category": "GHA 与货站",
+      "region": "全球",
+      "statusTag": "数据/财报",
+      "publishedUtc": "2026-12-18T11:57:07Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 19:57",
+      "pubTs": 1797595027,
+      "airports": [],
+      "carriers": [],
+      "ghas": [
+        "WFS"
+      ],
+      "sources": [
+        {
+          "name": "Loginfo24",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOQ3NsRUYxNGtHc0hwTXFuSEp2aFkwLTBrdHh5WlNselFKRFJDSHhJMUZzQUw2SXh6SllWTG1mSXk0VmpTRHlmcFRBOW1wS2hmdHVubi1weHNOdUU2cXNZNllxY19YcGtrb1A4clJWQU1EVV9XY243bkFaeUtXbUx5R1VJZDRHdi1DTnlxUlFwdDNwUjRX?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-54073d44",
+      "title": "美国海关 CBP 推迟 ACAS 强制执行日期至 2027 年 5 月",
+      "rawTitle": "CBP delays ACAS enforcement to May 2027",
+      "summary": "美国海关及边境保护局（CBP）宣布，将增强版航空货物预先筛选（ACAS）规则的强制执行宽限期从 2026 年 11 月延长至 2027 年 5 月 1 日。该规则要求申报 5 个新增强制性数据项，延期旨在给货代及航司更多系统集成时间。",
+      "highlight": "货代需利用延长期优化数据质量，确保符合美国海关对进口空运货物的严苛监管。",
+      "category": "海关与合规",
+      "region": "北美",
+      "statusTag": "已生效/实飞",
+      "publishedUtc": "2026-12-18T11:23:01Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 19:23",
+      "pubTs": 1797592981,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/cbp-delays-acas-enforcement-to-may-2027/",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-f6dda31d",
+      "title": "国泰货运11月受半导体与汽车需求驱动实现增长",
+      "rawTitle": "Semiconductor and automotive demand supports marginal November growth for Cathay Cargo",
+      "summary": "国泰货运（Cathay Cargo）公布11月运营数据，受益于半导体和汽车零部件的强劲需求，货运量实现边际增长。尽管全球贸易环境波动，高价值电子产品和汽车供应链的物流需求仍为航司提供了核心业务支撑。",
+      "highlight": "电子产品与汽车供应链仍是当前亚太航空货运市场的关键增长引擎。",
+      "category": "航司与机队",
+      "region": "中国与亚太",
+      "statusTag": "数据/财报",
+      "publishedUtc": "2026-12-18T11:19:50Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 19:19",
+      "pubTs": 1797592790,
+      "airports": [
+        "HKG"
+      ],
+      "carriers": [
+        "CX"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo News",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOSVNRWXF0Qm5DSmFaNEdGZ255d0dXbURnYzJJSEJQLXFjQ09QMjVQSXFwRUczei1xcnk3TDZ3YVlpNkJSYmJZTUpWTWZHVFJWaHlTMV9jNV9iUHZ5YXA1M2FrWnNSNzRhZWRhLURqOHI0N1Rvbk5GcnVmemdJaXZDaW1BT0JBYVh2ZXJhSi1hUHVpdlN0MHh5dzhHdnIzdDFtdVcyd1BmMVItbU01VXEtQ3ZYNE9yenZqa2pSUU5LbVpheWJIMzA5YUU2Q3RKMFU?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "CX 航司专馆",
+          "href": "carriers/cx.html",
+          "kind": "carrier"
+        },
+        {
+          "label": "HKG 航线检索",
+          "href": "routes.html#q=HKG",
+          "kind": "route"
+        },
+        {
+          "label": "HKG 地面与GHA档案",
+          "href": "airports.html#airport=HKG",
+          "kind": "airport"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-39e411fe",
+      "title": "沙特 AviLease 循环信贷额度翻倍至30亿美元",
+      "rawTitle": "Avilease doubles revolving credit to US $3 billion",
+      "summary": "总部位于沙特的全球飞机租赁商 AviLease 宣布将其无抵押循环信贷额度（RCF）从15亿美元增加至30亿美元。该四年期贷款吸引了来自欧洲和北美的26家国际银行参与，显示出资本市场对其扩张计划的支持。",
+      "highlight": "充足的资金储备将加速该租赁商在全球范围内的机队扩张与资产配置。",
+      "category": "航司与机队",
+      "region": "中东与中亚",
+      "statusTag": "签约/合作",
+      "publishedUtc": "2026-12-18T11:18:53Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 19:18",
+      "pubTs": 1797592733,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/avilease-doubles-revolving-credit-to-us-3-billion/",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-7f78ae25",
+      "title": "首届非洲全球航空展 GAA 2027 将于摩洛哥举办",
+      "rawTitle": "Inaugural edition of Global Aviation Africa (GAA 2027) Morocco bound",
+      "summary": "摩洛哥筹备举办首届非洲全球航空展（GAA 2027），计划于2027年3月24日至26日在卡萨布兰卡举行。会议将聚焦非洲大陆的航空运输发展、机场基础设施建设、航空技术及投资机会。",
+      "highlight": "摩洛哥正通过加强民航基础设施建设，力争成为连接欧洲与非洲的航空枢纽。",
+      "category": "市场与货代",
+      "region": "非洲",
+      "statusTag": "意向/规划",
+      "publishedUtc": "2026-12-18T11:01:10Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 19:01",
+      "pubTs": 1797591670,
+      "airports": [
+        "CMN"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/inaugural-edition-of-global-aviation-africa-gaa-2027-morocco-bound/",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "CMN 航线检索",
+          "href": "routes.html#q=CMN",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-2c9b54fb",
+      "title": "摩洛哥皇家航空北京至卡萨布兰卡航线货量翻倍",
+      "rawTitle": "GAC China secures continued success for Royal Air Maroc",
+      "summary": "ECS Group 旗下 GAC China 助力摩洛哥皇家航空（RAM）PEK-CMN 航线货运量自2025年初开航以来接近翻倍。该航线今年飞行时间缩短2小时，并增至 4/W，运力提升显著，预计2027年将再创新高。",
+      "highlight": "航程优化与班次增加直接带动了中非跨境电商及贸易物流的履约效率。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "statusTag": "已生效/实飞",
+      "publishedUtc": "2026-12-18T10:34:31Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 18:34",
+      "pubTs": 1797590071,
+      "airports": [
+        "PEK",
+        "CMN"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Payload Asia",
+          "url": "https://payloadasia.com/2026/12/gac-china-secures-continued-success-royal-air-maroc/",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "STAT Times",
+          "url": "https://www.stattimes.com/air-cargo/gac-china-boosts-royal-air-maroc-cargo-volumes-12911784",
+          "date": "2026-12-15",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 2,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "PEK 航线检索",
+          "href": "routes.html#q=PEK",
+          "kind": "route"
+        },
+        {
+          "label": "CMN 航线检索",
+          "href": "routes.html#q=CMN",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-8cd57a0b",
+      "title": "LP AERO 完成意大利至美国270吨超限设备包机运输",
+      "rawTitle": "LP AERO successfully completes major air charter project delivering 270 tonnes of oversized industrial equipment from Italy to the United States",
+      "summary": "Logistics Plus 旗下英国分支 LP AERO 成功执行一项大型国际包机项目，将18台总重270吨的超限冷却分配装置从意大利运抵美国。该项目涉及复杂的超大件货物装载与多架次包机协调。",
+      "highlight": "超大件包机市场对专业货代在复杂装载方案设计方面的能力要求极高。",
+      "category": "市场与货代",
+      "region": "欧洲",
+      "statusTag": "已生效/实飞",
+      "publishedUtc": "2026-12-18T10:31:59Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 18:31",
+      "pubTs": 1797589919,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Payload Asia",
+          "url": "https://payloadasia.com/2026/12/lp-aero-completes-major-air-charter-project-delivering-oversized-industrial-equipment-italy-united-states/",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-72f16d18",
+      "title": "ATSG 任命 Kirsten de Bruijn 为首席商业战略官",
+      "rawTitle": "Kirsten de Bruijn’s next adventure: in conversation with ATSG’s incoming Chief Commercial Strategy Officer",
+      "summary": "航空运输服务集团（ATSG）任命 Kirsten de Bruijn 为新任首席商业战略官。ATSG 是全球领先的飞机租赁及航空运输服务商，此次高管变动旨在强化其在全球货运租赁市场的商业布局。",
+      "highlight": "资深行业高管的加入预示着 ATSG 将在未来一年加大商业扩张力度。",
+      "category": "航司与机队",
+      "region": "北美",
+      "statusTag": "签约/合作",
+      "publishedUtc": "2026-12-18T10:20:43Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 18:20",
+      "pubTs": 1797589243,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/kirsten-de-bruijns-next-adventure-in-conversation-with-atsgs-incoming-chief-commercial-strategy-officer/",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-483a4bee",
+      "title": "库雷克港旺季货运处理量实现28%增长",
+      "rawTitle": "Kuryk Port Sees 28% Growth in Cargo Handling During Peak Season",
+      "summary": "位于哈萨克斯坦的库雷克港（Kuryk Port）在货运旺季期间货运处理量增长了28%。作为跨里海国际运输路线（TITR）的重要节点，该港口在区域多式联运中发挥着关键作用。",
+      "highlight": "中亚地区多式联运能力的提升正持续改变欧亚货运物流格局。",
+      "category": "市场与货代",
+      "region": "中东与中亚",
+      "statusTag": "数据/财报",
+      "publishedUtc": "2026-12-18T10:15:21Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 18:15",
+      "pubTs": 1797588921,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "The Astana Times",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPN3ZvQm5Ib2hUZ2xSSGFpZWxOaVRydlViRWxPUDUyUERkWjc0ZzRzYVpMZGZIYVVmSEFBekhHczNRZE96N3hJOEotUk1BUXlIalJJblpXYmo5U2RnbV8ySTRGYTJXVkJZN1p3bVphdDVjOEJYeTNnRXZOSjFkTlNTSFB3QkR6eGkzWHhQVGxyeUxJb3d3bml1ZHJoUQ?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-bc0822a2",
+      "title": "STAT Times 联合 HACTL 发布12月18日货运简报",
+      "rawTitle": "Cargo Shots by The STAT Trade Times presented by HACTL - 18 December 2026",
+      "summary": "由 STAT Trade Times 制作、香港空运货站（HACTL）赞助的 Cargo Shots 简报于12月18日发布。该简报汇总了当日全球航空货运市场的核心动态与视觉新闻。",
+      "highlight": "行业简报是货代及物流从业者快速获取全球市场动态的高效渠道。",
+      "category": "市场与货代",
+      "region": "全球",
+      "statusTag": "数据/财报",
+      "publishedUtc": "2026-12-18T09:53:18Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 17:53",
+      "pubTs": 1797587598,
+      "airports": [],
+      "carriers": [],
+      "ghas": [
+        "Hactl"
+      ],
+      "sources": [
+        {
+          "name": "STAT Times",
+          "url": "https://www.stattimes.com/videos/cargo-shots-by-the-stat-trade-times-presented-by-hactl-18-december-2026-12921531",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "The STAT Trade Times",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTEFWaXA1TDY1VGtJZmd4amY3bGU3S3YtcHhmTUlEekdJbDVzRWhqeVA5N05tM1FkYi0zYlRnWDFsVUM4aXpDbFpYanI2Y25fdnBUM1dMSU9vR3JodUdhNHRWUXhBZ2VjVzNaRVNRTnUyaDBkNlNOdE90R2Mtc3BNN1lpMnhKXzdab0RfMXp0UzVLMkN1WXZYTVBSRGlGeTZLMUNKNFFVWWtDdjBNQ1M3MFMzd9IBuAFBVV95cUxOT1hsSGQxTkhGZzRLTFNxRFpvbEN0andxZHRhbmhDbkV4QlpCOGtOMjFmMy1kVWk0OXNtQi03Mk5PQVBHR2xFWXJzcC16RkEyc3pNQXlVanNxOEJ1SFVBdkJZQXI3Sk9yLVJXcFM0NHBNNlJqZGR1UHBMVFlLaTIxUjJZbnduMTVEZHJseHJhVjRJN1FYQzVNSVA1RkhDZWFPNnFzQ0o0bmZuZU9SdGM1c25QbVVPTHdm?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 2,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-560ef228",
+      "title": "达美货运第三季度收入增长29%至3.01亿美元",
+      "rawTitle": "Delta Cargo widens its reach",
+      "summary": "达美货运（Delta Cargo）2026年第三季度收入达3.01亿美元，同比增长29%。增长得益于国际航线网络扩张及 85 架宽体机订单支撑，航司计划利用 A350、A330 及 B787 的 belly 运力满足需求。",
+      "highlight": "宽体机腹舱运力与全球航司联盟合作是达美货运收入增长的核心逻辑。",
+      "category": "航司与机队",
+      "region": "北美",
+      "statusTag": "数据/财报",
+      "publishedUtc": "2026-12-18T09:35:37Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 17:35",
+      "pubTs": 1797586537,
+      "airports": [],
+      "carriers": [
+        "DL"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/delta-cargo-widens-its-reach/",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-9adf6aa7",
+      "title": "HKG 刷新单件货重记录：84吨发电机运往加拿大",
+      "rawTitle": "Hong Kong Breaks Air Cargo Record with 84-Ton Generator Bound for Canada",
+      "summary": "香港国际机场（HKG）成功处理并装载一台重达84吨的发电机，目的地为加拿大。该操作刷新了机场单件空运货物的重量记录，展示了其在处理超重、超限特种货物方面的卓越保障能力。",
+      "highlight": "特种货物处理能力是衡量国际航空货运枢纽竞争力的重要指标。",
+      "category": "GHA 与货站",
+      "region": "中国与亚太",
+      "statusTag": "已生效/实飞",
+      "publishedUtc": "2026-12-18T09:14:17Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 17:14",
+      "pubTs": 1797585257,
+      "airports": [
+        "HKG"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Breakbulk.News",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQTXZ1eFY3eHlxc1ZVejR2N0tDSHcwLWdXVVVqdlZlZGRiemgwRnNDTVFlOHlkaFpxTkxiSjBQZWt1MG9tS2tUaWhPQ1lJWkVGZ2hWR09mTmJmbWE1ck1LUElVeERyYXBxNVEzZkdPWllmWVQtdHc2TGZZS084Y0wyU0NlWjlzaUhZVm0zc1ZheTJNcVpkTUwySkxvYm0?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "HKG 航线检索",
+          "href": "routes.html#q=HKG",
+          "kind": "route"
+        },
+        {
+          "label": "HKG 地面与GHA档案",
+          "href": "airports.html#airport=HKG",
+          "kind": "airport"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-eeaa7357",
+      "title": "济南机场新增25条国际航线且全货机数创新高",
+      "rawTitle": "2024年至今，济南新增国际客货运航线25条，全货机航线数量创下历史新高",
+      "summary": "济南机场（TNA）自2024年以来累计新增国际客货运航线25条，全货机航线数量创历史新高。机场通过优化航线布局，显著提升了山东地区的跨境物流通达性。",
+      "highlight": "TNA 正加速构建区域性航空货运枢纽，全货机运力占比持续提升。",
+      "category": "机场与口岸",
+      "region": "中国与亚太",
+      "statusTag": "数据/财报",
+      "publishedUtc": "2026-12-18T09:12:23Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 17:12",
+      "pubTs": 1797585143,
+      "airports": [
+        "TNA"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "ThePaper.cn",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9OMHFPckVkbWlkakpraWJkR3V2VU9CSmdmNUJNUkNvWHlHb3lURzdIM3NSRFVTLVhfTllwVEJaNlRvQ3EyOWdCR0VoQlI0STh1SUNvN3hIZG5kTXhDMUZ0QQ?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "TNA 航线检索",
+          "href": "routes.html#q=TNA",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-54ddc1af",
+      "title": "Martin Kingwell 重返 ACW 担任业务发展总监",
+      "rawTitle": "Martin Kingwell returns to ACW as Business Development Director",
+      "summary": "Martin Kingwell 回归 Air Cargo Week (ACW) 担任业务发展总监，他在国际航空媒体和会展领域拥有超过十年的经验。此前他曾在 ACW 担任高级商业职位。",
+      "highlight": "资深媒体人的回归反映了航空货运专业媒体在行业交流中的影响力。",
+      "category": "市场与货代",
+      "region": "全球",
+      "statusTag": "签约/合作",
+      "publishedUtc": "2026-12-18T08:42:43Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 16:42",
+      "pubTs": 1797583363,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/martin-kingwell-returns-acw-business-development/",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
     {
       "id": "2026-12-15-70d9edb6",
       "title": "DHL全球货运开通NBO至LGG周班货运航线",
@@ -694,10 +1559,18 @@
       "ghas": [],
       "sources": [
         {
+          "name": "STAT Times",
+          "url": "https://www.stattimes.com/air-cargo/chapman-freeborn-promotes-renee-graves-to-svp-cargo-americas-12921146",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": false
+        },
+        {
           "name": "Air Cargo Week",
           "url": "https://aircargoweek.com/renee-graves-takes-over-senior-vice-president-cargo-for-the-americas-at-chapman-freeborn/",
           "date": "2026-12-18",
-          "direct": true
+          "direct": true,
+          "social": false
         },
         {
           "name": "Air Cargo News",
@@ -706,7 +1579,7 @@
           "direct": true
         }
       ],
-      "sourceCount": 2,
+      "sourceCount": 3,
       "jumps": [],
       "curated": true,
       "isSocialLead": false
@@ -826,9 +1699,23 @@
           "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPX1RvLWlVSENIZWxFSGI3ei1UazBuUmZfeXpZWE1JeTRuMzZwZ0l2a1llZWx3LS1TQUo3eWZqR2dCenB5elY4SU1vQ0VpUVF5N0N0UjF3dlN5dVY3d0J0U1BKX2RsSnprVHNnR1owdXVWdWlWM1JLQVN3RkJoSGJoMmVpbG9jbWthTW5n?oc=5",
           "date": "2026-12-17",
           "direct": false
+        },
+        {
+          "name": "Air Cargo News",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE10bzhFd1FzWGF3TTlreTZRYmM4RTZrNE1xU3Q3TmhtMlVXTnVkeWp2bG9IYVlacWpEbWMzcFhvVktxR1NicTFXV0FscjcwRElH?oc=5",
+          "date": "2026-12-17",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "The Loadstar",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZGJvVEhmTi1DM25YaDVWOXpOTmZaZGNTZGl2a2RrVU9KaDRSdTBYdXU3MHlpcXhZLTYzUWlqRFZPV1NIY3lobEV0Ui1QS0NLTGktNkhNTEx0ZG5jUmFmOW9XanpZVUJybDluemVpQXdwT1hZT2J0X0xLZmVGRXAzaEFfWWotMlNrRXdpY2xoZ2dvRmo5VzRjcA?oc=5",
+          "date": "2026-12-17",
+          "direct": false,
+          "social": false
         }
       ],
-      "sourceCount": 4,
+      "sourceCount": 6,
       "jumps": [
         {
           "label": "HNL 航线检索",
@@ -1030,6 +1917,92 @@
       "jumps": [],
       "curated": true,
       "isSocialLead": false
+    },
+    {
+      "id": "2026-12-17-eebe388e",
+      "title": "全球航空业步入微利时代背景下粤港澳大湾区货运潜力凸显",
+      "rawTitle": "全球航空业步入微利时代，大湾区航空货运潜力凸显",
+      "summary": "行业分析显示全球航空业正面临利润空间收窄的挑战，但粤港澳大湾区凭借完善的供应链集群与跨境电商增量，展现出强劲的航空货运增长潜力，成为全球物流链中的关键增长极。",
+      "highlight": "货代需关注 HKG、CAN、SZX 联动带来的集货优势，应对全球航空业整体利润下滑的宏观风险。",
+      "category": "市场与货代",
+      "region": "中国与亚太",
+      "statusTag": "数据/财报",
+      "publishedUtc": "2026-12-17T14:08:18Z",
+      "publishedDate": "2026-12-17",
+      "publishedBjt": "2026-12-17 22:08",
+      "pubTs": 1797516498,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "QQ News",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1ERWdFdDVoX1FFM2RJVTNlclBoNEJ0dmVCTFU2WXB6ZGxhRmtwSjJRLWVNOVN5RGVPTDI4OTZRazJRUUJrdnhNdXItak82TVRhN1I5dExn?oc=5",
+          "date": "2026-12-17",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-17-ca750200",
+      "title": "阿联酋航空货运定于12月21日开通 DXB-ADD-EBB 货运航线",
+      "rawTitle": "阿联酋航空货运公司将于12月21日起开通货运航线，以迪拜为枢纽，串联亚的斯亚贝巴和恩德培。",
+      "summary": "阿联酋航空货运（Emirates SkyCargo）宣布将于12月21日起开通新货运航线。该航线以 DXB 为枢纽，串联亚的斯亚贝巴（ADD）和恩德培（EBB），旨在加强中东与东非地区的贸易往来。",
+      "highlight": "迪拜枢纽进一步强化对非辐射力，ADD 与 EBB 的货运连接将提升非洲生鲜及电子产品的转运效率。",
+      "category": "航线与运力",
+      "region": "中东与中亚",
+      "statusTag": "官宣定档",
+      "publishedUtc": "2026-12-17T13:39:37Z",
+      "publishedDate": "2026-12-17",
+      "publishedBjt": "2026-12-17 21:39",
+      "pubTs": 1797514777,
+      "airports": [
+        "DXB",
+        "EBB"
+      ],
+      "carriers": [
+        "EK"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "新浪财经",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBXTVdCNlRyYWRkNnp3cUk0UFMwMFk2NWdhNFlLY1BKQmJLTVpkZVNKN3FjaFZ0eEdhSnl3SWI5X1ppWUdzbElHT3JHZWJsQzlOV3o3TU8wNmtCODkwZ0ZodzVIdlBlQ3RWMEF4U0M2dU5fTF9lNnFzN25RVk54dw?oc=5",
+          "date": "2026-12-17",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "EK 航司专馆",
+          "href": "carriers/ek.html",
+          "kind": "carrier"
+        },
+        {
+          "label": "DXB 航线检索",
+          "href": "routes.html#q=DXB",
+          "kind": "route"
+        },
+        {
+          "label": "DXB 地面与GHA档案",
+          "href": "airports.html#airport=DXB",
+          "kind": "airport"
+        },
+        {
+          "label": "EBB 航线检索",
+          "href": "routes.html#q=EBB",
+          "kind": "route"
+        }
+      ],
+      "curated": true
     },
     {
       "id": "2026-12-17-d44f6a8c",
@@ -2117,6 +3090,13 @@
       "ghas": [],
       "sources": [
         {
+          "name": "Payload Asia",
+          "url": "https://payloadasia.com/2026/12/titan-aviation-leasing-names-eamonn-forbes-president/",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": false
+        },
+        {
           "name": "STAT Times",
           "url": "https://www.stattimes.com/air-cargo/titan-aviation-leasing-appoints-eamonn-forbes-as-president-12917353",
           "date": "2026-12-17",
@@ -2138,7 +3118,7 @@
           "social": true
         }
       ],
-      "sourceCount": 3,
+      "sourceCount": 4,
       "jumps": [
         {
           "label": "5Y 航司专馆",
@@ -2789,35 +3769,6 @@
           "kind": "route"
         }
       ],
-      "curated": true,
-      "isSocialLead": false
-    },
-    {
-      "id": "2026-12-16-04df4545",
-      "title": "苏伊士运河海运航线若逐步恢复常态，亚欧海转空外溢货量或面临回流分流",
-      "rawTitle": "News Return to ocean services, post Suez, a threat to air cargo",
-      "summary": "The Loadstar 评估指出，随着航运公司讨论后红海危机时代逐步恢复经苏伊士运河的亚欧集装箱航线，过去两年因好望角绕航时效拉长而被迫转向空运或海空联运的部分服装与工业补库货源，在 2027 年可能重新回流海运。",
-      "highlight": "中欧线对交期不太敏感的普货与海空联运货量需盯防苏伊士复航节奏带来的运价引力变化。",
-      "category": "市场与货代",
-      "region": "欧洲",
-      "statusTag": "意向/规划",
-      "publishedUtc": "2026-12-16T13:39:26Z",
-      "publishedDate": "2026-12-16",
-      "publishedBjt": "2026-12-16 21:39",
-      "pubTs": 1797428366,
-      "airports": [],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "The Loadstar",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNaVpqcHJhMVkzN0JPclJ0OXlkendDbFYzVktUdnNaY0JHVE9GWlVRdG9CZkUyMVlTODc3X0ZYRlAxY0x4cnFtZVJSR0tXYWN6a0ZWZnNXVVV2UXRKUXFMZDZrMnczN3V1TVpjRmJsdFVXV21zbTQ4SzJyd2ZRQjZpV0tkdFVkX3pi?oc=5",
-          "date": "2026-12-16",
-          "direct": false
-        }
-      ],
-      "sourceCount": 1,
-      "jumps": [],
       "curated": true,
       "isSocialLead": false
     },
