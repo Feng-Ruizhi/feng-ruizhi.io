@@ -1,16 +1,16 @@
 /* 全球空运每日动态自动生成数据源（支持离线 file:// 与线上静态秒开） */
 window.DAILY_CARGO_NEWS = {
   "schemaVersion": "1.1",
-  "updatedAtUtc": "2026-12-19T02:43:20Z",
-  "updatedAtBjt": "2026-12-19 10:43",
+  "updatedAtUtc": "2026-12-19T17:57:45Z",
+  "updatedAtBjt": "2026-12-20 01:57",
   "scheduleNote": "云端每日 07:45 / 21:45（北京时间）自动巡检全球信源并归并更新",
   "health": {
     "status": "healthy",
-    "feedsSucceeded": 15,
+    "feedsSucceeded": 8,
     "feedsTotal": 16,
-    "activeCount": 100,
+    "activeCount": 109,
     "socialLeadCount": 3,
-    "totalArchived": 100
+    "totalArchived": 109
   },
   "categories": [
     "突发与异常",
@@ -33,10 +33,40 @@ window.DAILY_CARGO_NEWS = {
   "archiveMonths": [
     {
       "month": "2026-12",
-      "count": 100
+      "count": 109
     }
   ],
   "items": [
+    {
+      "id": "2026-12-19-87d52004",
+      "title": "UPS 订购 20 架 Boeing 宽体货机发力机队更新",
+      "rawTitle": "UPS order puts B777-8F neck and neck with Airbus A350F",
+      "summary": "UPS 确认订购 12 架 B777-8F 和 8 架现款 B777F，并保留 8 架 B777-8F 的选购权。此次订单使 Boeing 新一代货机 B777-8F 的确认订单量突破 100 架，与 Airbus A350F 在全球宽体货机市场的竞争趋于白热化。",
+      "highlight": "UPS 继 FedEx 后下单 B777-8F，标志着北美快递巨头加速向新一代高效能货机转型。",
+      "category": "航司与机队",
+      "region": "北美",
+      "statusTag": "官宣定档",
+      "publishedUtc": "2026-12-19T13:58:48Z",
+      "publishedDate": "2026-12-19",
+      "publishedBjt": "2026-12-19 21:58",
+      "pubTs": 1797688728,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "STAT Times",
+          "url": "https://www.stattimes.com/air-cargo/ups-order-puts-b777-8f-neck-and-neck-with-airbus-a350f-12928463",
+          "date": "2026-12-19",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
     {
       "id": "2026-12-19-c33c1f69",
       "title": "dnata 部署迪拜双机场资源应对节日货运高峰",
@@ -116,6 +146,44 @@ window.DAILY_CARGO_NEWS = {
       "sourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-19-37d4ac5c",
+      "title": "PIK 加入空中丝绸之路货运联盟深化对华合作",
+      "rawTitle": "Glasgow Prestwick joins Air Silk Road Partnership Cargo Alliance",
+      "summary": "PIK 在河南举行的 2026 空中丝绸之路国际合作论坛上正式加入“空中丝绸之路货运联盟”。此举旨在通过联盟机制加强苏格兰与中国之间的物流业务往来，提升机场在跨境电商及普货领域的竞争力。",
+      "highlight": "PIK 成为该联盟新成员，货代可关注苏格兰至中国二线城市的新增包机或联运机会。",
+      "category": "机场与口岸",
+      "region": "欧洲",
+      "statusTag": "签约/合作",
+      "publishedUtc": "2026-12-18T16:51:37Z",
+      "publishedDate": "2026-12-19",
+      "publishedBjt": "2026-12-19 00:51",
+      "pubTs": 1797612697,
+      "airports": [
+        "PIK"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo News",
+          "url": "https://www.aircargonews.net/cargo-airport/2026/12/glasgow-prestwick-joins-air-silk-road-partnership-cargo-alliance/",
+          "date": "2026-12-19",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "PIK 航线检索",
+          "href": "routes.html#q=PIK",
+          "kind": "route"
+        }
+      ],
       "curated": true
     },
     {
@@ -344,6 +412,36 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
+      "id": "2026-12-18-ce422f7e",
+      "title": "美国航空货运代理协会 AfA 宣布董事会成员更替",
+      "rawTitle": "Airforwarders Association adds new board directors",
+      "summary": "美国航空货运代理协会（AfA）经会员投票，任命 Aeronet Worldwide 的 Lisley Davenport 和 Kuehne+Nagel 的 Tom Paciello 为新任董事会成员。两人均拥有超过 20 年的行业资深背景。",
+      "highlight": "行业协会领导层变动通常预示着其在合规推动与承运人网络协调方面的政策连续性。",
+      "category": "市场与货代",
+      "region": "北美",
+      "statusTag": "已生效/实飞",
+      "publishedUtc": "2026-12-18T14:32:17Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 22:32",
+      "pubTs": 1797604337,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo News",
+          "url": "https://www.aircargonews.net/people/2026/12/airforwarders-association-adds-new-board-directors/",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
       "id": "2026-12-18-e1584e38",
       "title": "埃塞俄比亚计划通过空运扩大对英国及欧盟草莓出口",
       "rawTitle": "Ethiopia targets UK and EU strawberry exports through air freight",
@@ -464,6 +562,36 @@ window.DAILY_CARGO_NEWS = {
           "kind": "airport"
         }
       ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-6895210a",
+      "title": "行业科普：道路交通安全标线的历史起源",
+      "rawTitle": "Spilled milk and safer roads – did you know?",
+      "summary": "1911 年密歇根州 River Road 因牛奶运输车泄漏留下的白迹启发了 Edward N. Hines 绘制道路中心线。此后，加州 Dr. June McCarroll 等人进一步推动了道路安全标线的标准化应用。",
+      "highlight": "物流运输安全史小知识，反映了早期陆运安全意识对现代物流基础设施的影响。",
+      "category": "市场与货代",
+      "region": "全球",
+      "statusTag": "数据/财报",
+      "publishedUtc": "2026-12-18T12:25:33Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 20:25",
+      "pubTs": 1797596733,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/spilled-milk-and-safer-roads-did-you-know/",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
       "curated": true
     },
     {
@@ -1682,6 +1810,13 @@ window.DAILY_CARGO_NEWS = {
       "ghas": [],
       "sources": [
         {
+          "name": "Air Cargo News",
+          "url": "https://www.aircargonews.net/airlines/2026/12/atlas-air-and-nippon-cargo-airlines-expand-partnership-with-extra-freighters/",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": false
+        },
+        {
           "name": "STAT Times",
           "url": "https://www.stattimes.com/air-cargo/atlas-air-to-operate-two-more-747-400-freighters-for-nippon-cargo-12919273",
           "date": "2026-12-17",
@@ -1692,7 +1827,8 @@ window.DAILY_CARGO_NEWS = {
           "name": "FreightWaves",
           "url": "https://www.freightwaves.com/news/all-nippon-airways-bringing-freighter-operations-under-one-roof",
           "date": "2026-12-18",
-          "direct": true
+          "direct": true,
+          "social": false
         },
         {
           "name": "The STAT Trade Times",
@@ -1716,7 +1852,7 @@ window.DAILY_CARGO_NEWS = {
           "social": true
         }
       ],
-      "sourceCount": 5,
+      "sourceCount": 6,
       "jumps": [
         {
           "label": "NH/KZ 航司专馆",
@@ -2575,6 +2711,36 @@ window.DAILY_CARGO_NEWS = {
       ],
       "curated": true,
       "isSocialLead": false
+    },
+    {
+      "id": "2026-12-17-e3d5bdc5",
+      "title": "医药冷链物流趋向高可靠性与 AI 预测化管理",
+      "rawTitle": "Pharmaceutical airfreight puts reliability front and centre",
+      "summary": "医药制造商正加强供应链韧性，重点转向预测性 AI、设备可用性及温度完整性。随着细胞与基因疗法等先进疗法增加，空运服务商面临更高的温控操作规范与专业基础设施建设压力。",
+      "highlight": "货代需关注高价值医药货物的全流程数字化监控与专业货站的 GHA 交付能力。",
+      "category": "市场与货代",
+      "region": "全球",
+      "statusTag": "数据/财报",
+      "publishedUtc": "2026-12-17T11:45:03Z",
+      "publishedDate": "2026-12-17",
+      "publishedBjt": "2026-12-17 19:45",
+      "pubTs": 1797507903,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/pharmaceutical-airfreight-reliability-front-centre/",
+          "date": "2026-12-17",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
     },
     {
       "id": "2026-12-17-e1ef1d8a",
@@ -4335,6 +4501,134 @@ window.DAILY_CARGO_NEWS = {
       ],
       "curated": true,
       "isSocialLead": false
+    },
+    {
+      "id": "2026-12-16-d2994dee",
+      "title": "BRU 机场 11 月货运量增长 9.3% 快递表现强劲",
+      "rawTitle": "Brussels Airport cargo volumes rise 9.3% in November",
+      "summary": "BRU 11 月处理货量 7.55 万吨，同比增长 9.3%。其中 Flown cargo 增长 9%，主要由集成商业务（+18%）和全货机（+4%）带动；widebody belly 货量微降 0.3%。亚洲、北美和南美为主要进口来源区。",
+      "highlight": "快递集成商业务是 BRU 增长的主引擎，反映了跨境电商在欧洲市场的持续活跃。",
+      "category": "机场与口岸",
+      "region": "欧洲",
+      "statusTag": "数据/财报",
+      "publishedUtc": "2026-12-16T09:46:20Z",
+      "publishedDate": "2026-12-16",
+      "publishedBjt": "2026-12-16 17:46",
+      "pubTs": 1797414380,
+      "airports": [
+        "BRU"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "STAT Times",
+          "url": "https://www.stattimes.com/air-cargo/brussels-airport-cargo-volumes-rise-93-in-november-12914932",
+          "date": "2026-12-16",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "BRU 航线检索",
+          "href": "routes.html#q=BRU",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-16-41fc77f5",
+      "title": "DHL Supply Chain 宣布亚太区高层人事调整",
+      "rawTitle": "DHL Supply Chain announces leadership changes in Asia Pacific",
+      "summary": "DHL Supply Chain 宣布多项亚太区高级领导层任命，自 2027 年 1 月 1 日起生效。此次调整旨在应对两名资深高管退休后的管理平稳过渡，持续强化亚太市场布局。",
+      "highlight": "管理层更替通常伴随业务战略微调，货代需关注其在亚太区仓储与配送的投入方向。",
+      "category": "市场与货代",
+      "region": "中国与亚太",
+      "statusTag": "官宣定档",
+      "publishedUtc": "2026-12-16T08:12:32Z",
+      "publishedDate": "2026-12-16",
+      "publishedBjt": "2026-12-16 16:12",
+      "pubTs": 1797408752,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Payload Asia",
+          "url": "https://payloadasia.com/2026/12/dhl-supply-chain-announces-leadership-changes-asia-pacific/",
+          "date": "2026-12-16",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-16-e3aa5a08",
+      "title": "Röhlig Logistics 整合数字化团队至 cargonerds",
+      "rawTitle": "Röhlig Logistics strengthens technology and AI capabilities by bringing together digital and technology teams under cargonerds",
+      "summary": "Röhlig Logistics 宣布将其 Röhlig Digital 团队与 cargonerds 部门合并，统一归于 cargonerds 组织下管理。此举旨在整合集团 IT、数字产品、数据及 AI 资源，加速数字化转型。",
+      "highlight": "货代巨头通过整合技术部门提升内部效率，反映了行业向数字化集成发展的趋势。",
+      "category": "市场与货代",
+      "region": "欧洲",
+      "statusTag": "已生效/实飞",
+      "publishedUtc": "2026-12-16T08:04:57Z",
+      "publishedDate": "2026-12-16",
+      "publishedBjt": "2026-12-16 16:04",
+      "pubTs": 1797408297,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Payload Asia",
+          "url": "https://payloadasia.com/2026/12/rohlig-logistics-strengthens-technology-ai-capabilities-bringing-together-digital-technology-teams-cargonerds/",
+          "date": "2026-12-16",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-16-72800783",
+      "title": "Virgin Atlantic Cargo 与 TCE 深化欧洲市场合作",
+      "rawTitle": "TCE and Virgin Atlantic Cargo: Connecting European customers to more opportunities",
+      "summary": "Virgin Atlantic Cargo 与 TCE 继续加强合作伙伴关系，利用 TCE 在欧洲大陆的本地市场知识，为客户提供更广泛的连接服务。双方致力于提升欧洲至全球航线的履约效率。",
+      "highlight": "通过 GSA 或本地代理合作，航司可有效提升在非枢纽地区的货源组织能力。",
+      "category": "市场与货代",
+      "region": "欧洲",
+      "statusTag": "签约/合作",
+      "publishedUtc": "2026-12-16T08:02:16Z",
+      "publishedDate": "2026-12-16",
+      "publishedBjt": "2026-12-16 16:02",
+      "pubTs": 1797408136,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Payload Asia",
+          "url": "https://payloadasia.com/2026/12/tce-virgin-atlantic-cargo-connecting-european-customers-more-opportunities/",
+          "date": "2026-12-16",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
     }
   ]
 };
