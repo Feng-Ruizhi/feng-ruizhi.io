@@ -6,7 +6,7 @@
   <title>空运主单起飞通知｜学习工具｜冯瑞智 · 深圳大运</title>
   <meta name="description" content="国际空运主单（172 CV / 176 EK / 235 TK / 297 CI / 936 D0）起飞通知：只需提交 11 位主单号与接收邮箱，单邮箱每日限 10 票，航班起飞、分批与拉货异常结果通过邮件送达。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261216-3">
+  <link rel="stylesheet" href="style.css?v=20261219-2">
   <link rel="canonical" href="https://fengruizhi.cc/track.html">
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="空运主单起飞通知｜冯瑞智 · 深圳大运">
@@ -688,7 +688,7 @@
                   placeholder="每行或空格分隔粘贴 11 位主单号，例如：&#10;172-48291036&#10;176-62048151 / 936-41205835"
                 ></textarea>
                 <div id="tk-token-feedback" class="tk-token-feedback" aria-live="polite">
-                  <span style="color:var(--muted);">输入单号后自动识别航司前缀（支持 172 · 176 · 235 · 297 · 936）并核验第 11 位 Mod 7 校验码，但是<strong style="color:var(--status-err);font-weight:700;">目前暂时不支持中国大陆航司</strong>。</span>
+                  <span style="color:var(--muted);">输入单号后自动识别航司前缀（支持 172 · 176 · 235 · 297 · 936 等等航司）并核验第 11 位 Mod 7 校验码，但是<strong style="color:var(--status-err);font-weight:700;">目前暂时不支持中国大陆航司</strong>。</span>
                 </div>
               </div>
 
@@ -748,7 +748,7 @@
                     class="tk-input"
                     autocomplete="organization"
                     maxlength="60"
-                    placeholder="如：深圳某物流 / 外贸李工"
+                    placeholder="如：深圳某物流"
                   >
                 </div>
 
@@ -809,9 +809,20 @@
     </section>
 
     <nav class="tools-switcher" aria-label="更多学习工具切换" style="margin-top: 28px;">
+      <div class="tool-card is-current" aria-current="true">
+        <div>
+          <h2><span class="tool-seq-badge">1、</span>空运主单起飞通知</h2>
+          <p>提交 11 位主单号与邮箱（支持 172 · 176 · 235 · 297 · 936 等等航司），单邮箱每日 10 票，起飞、分批与拉货状态邮件送达。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>正在上方工作台展开 ↑</span>
+          <span>航司 × 邮件通知</span>
+        </div>
+      </div>
+
       <a class="tool-card" href="calculator.html">
         <div>
-          <h2>空运分泡、阶梯靠级与双渠道比价计算器</h2>
+          <h2><span class="tool-seq-badge">2、</span>空运分泡、阶梯靠级与双渠道比价计算器</h2>
           <p>支持多规箱单秒贴、1:167 与 ÷6000 主单切换、分 8 成至不分泡单调总价测算、+45～+1000kg 自动靠级比选与 A/B 渠道 PK。</p>
         </div>
         <div class="tool-card-foot">
@@ -822,7 +833,7 @@
 
       <a class="tool-card" href="uld.html">
         <div>
-          <h2>空运 ULD 板型 3D 与客/货机舱门限重看板</h2>
+          <h2><span class="tool-seq-badge">3、</span>空运 ULD 板型 3D 与客/货机舱门限重看板</h2>
           <p>8 种常规集装板 360° 模型与实拍图、15 款主流机型 1:1 舱门过门模拟、不可叠放占板数与算垫木工作台。</p>
         </div>
         <div class="tool-card-foot">
@@ -833,7 +844,7 @@
 
       <a class="tool-card" href="routes.html">
         <div>
-          <h2>全球航司运力与航点检索引擎</h2>
+          <h2><span class="tool-seq-badge">4、</span>全球航司运力与航点检索引擎</h2>
           <p>融合 28 家航司集团时刻表与航线网络，支持航点反查、货带 O-D 比选与 main-deck 舱门反向筛线。</p>
         </div>
         <div class="tool-card-foot">
@@ -844,7 +855,7 @@
 
       <a class="tool-card" href="winds.html">
         <div>
-          <h2>中国出港四季高空风向与 MTOW 载量看板</h2>
+          <h2><span class="tool-seq-badge">5、</span>中国出港四季高空风向与 MTOW 载量看板</h2>
           <p>动态可视化五大洲际货运走廊西风急流季节规律，以及欧线冬季顶风增油挤占商业 payload 算账模拟器。</p>
         </div>
         <div class="tool-card-foot">
@@ -855,7 +866,7 @@
 
       <a class="tool-card" href="flight-check.html">
         <div>
-          <h2>当日航班起降动态与延误批量核查台</h2>
+          <h2><span class="tool-seq-badge">6、</span>当日航班起降动态与延误批量核查台</h2>
           <p>支持 Excel 航班列秒贴、3 字 ICAO 航司码自动转换、跨夜红眼 Freighter 回溯及一键生成交接简报。</p>
         </div>
         <div class="tool-card-foot">
@@ -866,7 +877,7 @@
 
       <a class="tool-card" href="battery-check.html">
         <div>
-          <h2>带电空运 PAX / CAO 合规自检台</h2>
+          <h2><span class="tool-seq-badge">7、</span>带电空运 PAX / CAO 合规自检台</h2>
           <p>覆盖锂离子（PI965–967）、锂金属（PI968–970）与钠离子（PI976–978），含单箱净重反算与 2026 SoC 红线校验。</p>
         </div>
         <div class="tool-card-foot">
@@ -877,7 +888,7 @@
 
       <a class="tool-card" href="awb.html">
         <div>
-          <h2>空运主单（AWB）反查校验与 SHC / 实务术语词典</h2>
+          <h2><span class="tool-seq-badge">8、</span>空运主单（AWB）反查校验与 SHC / 实务术语词典</h2>
           <p>3 位前缀反查全球 143 家航司、11 位主单 Mod 7 校验位查错，内置 54 个 SHC 特货代码与 79 条实务术语词典。</p>
         </div>
         <div class="tool-card-foot">
@@ -888,7 +899,7 @@
 
       <a class="tool-card" href="airports.html">
         <div>
-          <h2>全球货运机场地面实操档案与滞仓试算台</h2>
+          <h2><span class="tool-seq-badge">9、</span>全球货运机场地面实操档案与滞仓试算台</h2>
           <p>拆解 12 座核心货运口岸的货站拆板、RFS 卡转替代、旺季拉货、清关红线与滞仓费风险试算，支持多口岸同屏对比。</p>
         </div>
         <div class="tool-card-foot">
@@ -896,16 +907,6 @@
           <span>12 口岸 × 6 维骨架</span>
         </div>
       </a>
-      <div class="tool-card is-current" aria-current="true">
-        <div>
-          <h2>空运主单起飞通知</h2>
-          <p>只需提交 11 位主单号与接收邮箱（支持 172 · 176 · 235 · 297 · 936），单邮箱每日 10 票，起飞、分批与拉货状态通过邮件送达。</p>
-        </div>
-        <div class="tool-card-foot">
-          <span>正在上方工作台展开 ↑</span>
-          <span>5 航司 × 邮件通知</span>
-        </div>
-      </div>
     </nav>
   </main>
 
@@ -946,7 +947,7 @@
     </div>
   </footer>
 
-  <script src="track.js?v=20261219-9" defer></script>
+  <script src="track.js?v=20261219-10" defer></script>
   <script src="feedback-board.js?v=20261218-1" defer></script>
 </body>
 </html>

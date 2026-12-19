@@ -6,7 +6,7 @@
   <title>航班动态与起降时刻批量核查｜学习工具｜冯瑞智 · 深圳大运</title>
   <meta name="description" content="国际空运航班动态批量核查工作台：支持 Excel 与微信航班号整列粘贴、3字ICAO航司码自动转2字IATA码、跨夜红眼货机回溯，一键核查当天航班飞没飞、延误时长及实际起降时刻（ATD / ATA）。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261216-3">
+  <link rel="stylesheet" href="style.css?v=20261219-2">
   <link rel="canonical" href="https://fengruizhi.cc/flight-check.html">
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="航班动态与起降时刻批量核查｜冯瑞智 · 深圳大运">
@@ -589,9 +589,20 @@
     </div>
 
     <nav class="tools-switcher" aria-label="学习工具列表">
+      <a class="tool-card" href="track.html">
+        <div>
+          <h2><span class="tool-seq-badge">1、</span>空运主单起飞通知</h2>
+          <p>提交 11 位主单号与邮箱（支持 172 · 176 · 235 · 297 · 936 等等航司），单邮箱每日 10 票，起飞、分批与拉货状态邮件送达。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入主单起飞通知 →</span>
+          <span>航司 × 邮件通知</span>
+        </div>
+      </a>
+
       <a class="tool-card" href="calculator.html">
         <div>
-          <h2>空运分泡、阶梯靠级与双渠道比价计算器</h2>
+          <h2><span class="tool-seq-badge">2、</span>空运分泡、阶梯靠级与双渠道比价计算器</h2>
           <p>支持多规箱单秒贴、1:167 与 ÷6000 主单切换、分 8 成至不分泡单调总价测算、+45～+1000kg 自动靠级比选与 A/B 渠道 PK。</p>
         </div>
         <div class="tool-card-foot">
@@ -602,7 +613,7 @@
 
       <a class="tool-card" href="uld.html">
         <div>
-          <h2>空运 ULD 板型 3D 与客/货机舱门限重看板</h2>
+          <h2><span class="tool-seq-badge">3、</span>空运 ULD 板型 3D 与客/货机舱门限重看板</h2>
           <p>8 种常规集装板 360° 模型与实拍图、15 款主流机型 1:1 舱门过门模拟、不可叠放占板数与算垫木工作台。</p>
         </div>
         <div class="tool-card-foot">
@@ -613,7 +624,7 @@
 
       <a class="tool-card" href="routes.html">
         <div>
-          <h2>全球航司运力与航点检索引擎</h2>
+          <h2><span class="tool-seq-badge">4、</span>全球航司运力与航点检索引擎</h2>
           <p>融合 28 家航司集团时刻表与航线网络，支持航点反查、货带 O-D 比选与 main-deck 舱门反向筛线。</p>
         </div>
         <div class="tool-card-foot">
@@ -624,7 +635,7 @@
 
       <a class="tool-card" href="winds.html">
         <div>
-          <h2>中国出港四季高空风向与 MTOW 载量看板</h2>
+          <h2><span class="tool-seq-badge">5、</span>中国出港四季高空风向与 MTOW 载量看板</h2>
           <p>动态可视化五大洲际货运走廊西风急流季节规律，以及欧线冬季顶风增油挤占商业 payload 算账模拟器。</p>
         </div>
         <div class="tool-card-foot">
@@ -635,8 +646,8 @@
 
       <div class="tool-card is-current" aria-current="true">
         <div>
-          <h2>当日航班起降动态与延误批量核查台</h2>
-          <p>接入飞常准实时航空动态接口，支持 Excel 航班列秒贴、3 字 ICAO 航司码自动转换、跨夜红眼 Freighter 回溯及一键生成交接简报。</p>
+          <h2><span class="tool-seq-badge">6、</span>当日航班起降动态与延误批量核查台</h2>
+          <p>支持 Excel 航班列秒贴、3 字 ICAO 航司码自动转换、跨夜红眼 Freighter 回溯及一键生成交接简报。</p>
         </div>
         <div class="tool-card-foot">
           <span>正在下方工作台展开 ↓</span>
@@ -646,7 +657,7 @@
 
       <a class="tool-card" href="battery-check.html">
         <div>
-          <h2>带电空运 PAX / CAO 合规自检台</h2>
+          <h2><span class="tool-seq-badge">7、</span>带电空运 PAX / CAO 合规自检台</h2>
           <p>覆盖锂离子（PI965–967）、锂金属（PI968–970）与钠离子（PI976–978），含单箱净重反算与 2026 SoC 红线校验。</p>
         </div>
         <div class="tool-card-foot">
@@ -657,7 +668,7 @@
 
       <a class="tool-card" href="awb.html">
         <div>
-          <h2>空运主单（AWB）反查校验与 SHC / 实务术语词典</h2>
+          <h2><span class="tool-seq-badge">8、</span>空运主单（AWB）反查校验与 SHC / 实务术语词典</h2>
           <p>3 位前缀反查全球 143 家航司、11 位主单 Mod 7 校验位查错，内置 54 个 SHC 特货代码与 79 条实务术语词典。</p>
         </div>
         <div class="tool-card-foot">
@@ -668,22 +679,12 @@
 
       <a class="tool-card" href="airports.html">
         <div>
-          <h2>全球货运机场地面实操档案与滞仓试算台</h2>
+          <h2><span class="tool-seq-badge">9、</span>全球货运机场地面实操档案与滞仓试算台</h2>
           <p>拆解 12 座核心货运口岸的货站拆板、RFS 卡转替代、旺季拉货、清关红线与滞仓费风险试算，支持多口岸同屏对比。</p>
         </div>
         <div class="tool-card-foot">
           <span>进入机场地面档案 →</span>
           <span>12 口岸 × 6 维骨架</span>
-        </div>
-      </a>
-      <a class="tool-card" href="track.html">
-        <div>
-          <h2>空运主单起飞通知</h2>
-          <p>只需提交 11 位主单号与接收邮箱（支持 172 · 176 · 235 · 297 · 936），单邮箱每日 10 票，起飞、分批与拉货状态通过邮件送达。</p>
-        </div>
-        <div class="tool-card-foot">
-          <span>进入主单起飞通知 →</span>
-          <span>5 航司 × 邮件通知</span>
         </div>
       </a>
     </nav>

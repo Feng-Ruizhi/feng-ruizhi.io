@@ -228,7 +228,7 @@
         carrier: null,
         otherCarrierName: nonGreenName,
         reason: nonGreenName
-          ? nonGreenName + '（当前支持 172 · 176 · 235 · 297 · 936）'
+          ? nonGreenName + '（当前支持 172 · 176 · 235 · 297 · 936 等等航司）'
           : '前缀 ' + prefix + ' 暂不在当前支持范围（172 / 176 / 235 / 297 / 936）'
       };
     }
@@ -704,7 +704,7 @@
       els.validCount.textContent = '已通过校验 ' + res.validItems.length + ' 票';
 
       if (res.tokens.length === 0) {
-        els.tokenFeedback.innerHTML = '<span style="color:var(--muted);">输入单号后自动识别航司前缀（支持 172 · 176 · 235 · 297 · 936）并核验第 11 位 Mod 7 校验码，但是<strong style="color:var(--status-err);font-weight:700;">目前暂时不支持中国大陆航司</strong>。</span>';
+        els.tokenFeedback.innerHTML = '<span style="color:var(--muted);">输入单号后自动识别航司前缀（支持 172 · 176 · 235 · 297 · 936 等等航司）并核验第 11 位 Mod 7 校验码，但是<strong style="color:var(--status-err);font-weight:700;">目前暂时不支持中国大陆航司</strong>。</span>';
         return res;
       }
 
