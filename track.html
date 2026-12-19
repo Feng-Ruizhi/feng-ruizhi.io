@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>空运主单起飞通知｜学习工具｜冯瑞智 · 深圳大运</title>
+  <meta name="description" content="国际空运主单（172 CV / 176 EK / 235 TK / 297 CI / 936 D0）起飞通知：只需提交 11 位主单号与接收邮箱，单邮箱每日限 10 票，航班起飞、分批与拉货异常结果通过邮件送达。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=20261216-3">
+  <link rel="canonical" href="https://fengruizhi.cc/track.html">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="空运主单起飞通知｜冯瑞智 · 深圳大运">
+  <meta property="og:description" content="只需提交 11 位主单号 + 接收邮箱，单邮箱每日 10 票额度，起飞与异常结果通过邮件送达。">
+  <meta property="og:image" content="https://fengruizhi.cc/og-cover.png">
+  <meta property="og:url" content="https://fengruizhi.cc/track.html">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"空运主单起飞通知","url":"https://fengruizhi.cc/track.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"zh-CN","description":"只需提交 11 位航司主单号与接收邮箱，单邮箱每日限 10 票，航班起飞与运单装机状态通过邮件送达。","author":{"@type":"Person","name":"冯瑞智","url":"https://fengruizhi.cc/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"提交主单起飞通知需要填写航班号吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。只需提交 11 位主单号与接收邮箱，系统自动从航司官网提取预订航班号并核对实际起飞时刻（ATD）。"}},{"@type":"Question","name":"单个邮箱每天可以提交多少票主单？","acceptedAnswer":{"@type":"Answer","text":"每个经验证的工作邮箱每自然日（东八区 00:00 重置）最多可提交 10 票主单，状态更新通过邮件送达。"}}]}]}</script>
+  <style>
+    :root {
+      --bg: #F3F6F9;
+      --surface: #FFFFFF;
+      --surface-subtle: #E6ECF2;
+      --surface-tint: #EBF2FC;
+      --ink: #0F1C2E;
+      --muted: #46586B;
+      --line: #CFD9E3;
+      --line-strong: #9FB0C2;
+      --accent: #0052CC;
+      --accent-hover: #003E9C;
+      --status-ok: #046C4E;
+      --status-ok-bg: #ECFDF5;
+      --status-ok-bd: #A7F3D0;
+      --status-warn: #9A3412;
+      --status-warn-bg: #FFF7ED;
+      --status-warn-bd: #FDBA74;
+      --status-err: #B42318;
+      --status-err-bg: #FEF2F2;
+      --status-err-bd: #FCA5A5;
+      --status-info: #0052CC;
+      --status-info-bg: #EBF2FC;
+      --status-info-bd: #93C5FD;
+    }
+
+    .page-head h1 {
+      text-wrap: balance;
+    }
+
+    /* Top Bar: Daily 10 Quota Pill */
+    .tk-top-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      padding: 12px 24px;
+      background-color: var(--surface-tint);
+      border-bottom: 1px solid var(--line);
+    }
+    .tk-quota-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tk-quota-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      border: 1px solid var(--status-info-bd);
+      background-color: var(--surface);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .tk-quota-badge.is-verified {
+      border-color: var(--status-ok-bd);
+      background-color: var(--status-ok-bg);
+      color: var(--status-ok);
+    }
+    .tk-quota-badge.is-full {
+      border-color: var(--status-err-bd);
+      background-color: var(--status-err-bg);
+      color: var(--status-err);
+    }
+
+    .tk-body {
+      padding: 22px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Buttons */
+    .tk-btn-primary {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 42px;
+      transition: background-color 150ms ease;
+    }
+    .tk-btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+    .tk-btn-secondary {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 34px;
+      transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+    }
+    .tk-btn-secondary:hover {
+      border-color: var(--accent);
+      background-color: var(--surface-tint);
+      color: var(--accent);
+    }
+    .tk-btn-ghost {
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px dashed var(--accent);
+      background-color: var(--surface);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 34px;
+    }
+    .tk-btn-ghost:hover {
+      background-color: var(--surface-tint);
+    }
+
+    /* Streamlined 2-Field Delegation Form */
+    .tk-delegate-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(270px, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .tk-awb-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tk-field-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.875rem;
+      font-weight: 650;
+      color: var(--ink);
+    }
+    .tk-count-tag {
+      font-size: 0.8125rem;
+      font-weight: 650;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .tk-textarea,
+    .tk-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+    .tk-textarea {
+      min-height: 106px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      resize: vertical;
+    }
+    .tk-input:is(:user-invalid, .user-invalid-fallback) {
+      border-color: var(--status-err);
+      background-color: var(--status-err-bg);
+    }
+    .tk-error-msg {
+      display: none;
+      font-size: 0.8125rem;
+      color: var(--status-err);
+      font-weight: 600;
+    }
+    .tk-input:is(:user-invalid, .user-invalid-fallback) + .tk-error-msg {
+      display: block;
+    }
+
+    /* Live Per-AWB Validation Token List */
+    .tk-token-feedback {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+      font-size: 0.8125rem;
+      min-height: 40px;
+      justify-content: center;
+    }
+    .tk-token-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+    }
+    .tk-token-item code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 750;
+      font-size: 0.84375rem;
+    }
+    .tk-tok-ok {
+      color: var(--status-ok);
+      font-weight: 650;
+    }
+    .tk-tok-err {
+      color: var(--status-err);
+      font-weight: 650;
+    }
+
+    /* Right Side Email & Submit Card */
+    .tk-mail-submit-card {
+      padding: 16px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .tk-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tk-field label {
+      font-size: 0.875rem;
+      font-weight: 650;
+      color: var(--ink);
+    }
+    .tk-email-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .tk-email-row .tk-input {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .tk-otp-btn {
+      padding: 0 13px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background-color: var(--surface);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.84375rem;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 42px;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+    .tk-otp-btn:hover:not(:disabled) {
+      background-color: var(--surface-tint);
+    }
+    .tk-otp-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      border-color: var(--line-strong);
+      color: var(--muted);
+    }
+    .tk-verified-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--status-ok-bd);
+      background-color: var(--status-ok-bg);
+      color: var(--status-ok);
+      font-size: 0.8125rem;
+      font-weight: 650;
+    }
+    .tk-submit-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Receipt Banner */
+    .tk-receipt-box {
+      position: relative;
+      padding: 14px 16px 14px 20px;
+      border-radius: 9px;
+      border: 1px solid var(--status-ok-bd);
+      background-color: var(--status-ok-bg);
+      color: var(--ink);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tk-receipt-box::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 4px;
+      border-radius: 0 3px 3px 0;
+      background-color: var(--status-ok);
+    }
+    .tk-receipt-box.is-err {
+      border-color: var(--status-err-bd);
+      background-color: var(--status-err-bg);
+      color: var(--status-err);
+    }
+    .tk-receipt-box.is-err::before {
+      background-color: var(--status-err);
+    }
+
+    /* Static 3 Email Report Templates Showcase */
+    .tk-showcase-wrap {
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tk-showcase-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+    }
+    .tk-showcase-head h2 {
+      margin: 0;
+      font-size: 1.0625rem;
+      font-weight: 750;
+      color: var(--ink);
+    }
+    .tk-showcase-sub {
+      margin: 3px 0 0;
+      font-size: 0.84375rem;
+      color: var(--muted);
+    }
+    .tk-sample-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .tk-sample-tab {
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+    .tk-sample-tab:hover {
+      border-color: var(--accent);
+      background-color: var(--surface-tint);
+    }
+    .tk-sample-tab.is-active {
+      border-color: var(--accent);
+      background-color: var(--surface-tint);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .tk-sample-tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-height: 24px;
+    }
+    .tk-sample-tab strong {
+      font-size: 0.875rem;
+      font-weight: 750;
+    }
+    .tk-sample-tab span.tk-tab-desc {
+      font-size: 0.8125rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .tk-state-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      border: 1px solid var(--status-info-bd);
+      background-color: var(--status-info-bg);
+      color: var(--status-info);
+      white-space: nowrap;
+    }
+    .tk-state-badge.tone-ok {
+      border-color: var(--status-ok-bd);
+      background-color: var(--status-ok-bg);
+      color: var(--status-ok);
+    }
+    .tk-state-badge.tone-warn {
+      border-color: var(--status-warn-bd);
+      background-color: var(--status-warn-bg);
+      color: var(--status-warn);
+    }
+    .tk-state-badge.tone-err {
+      border-color: var(--status-err-bd);
+      background-color: var(--status-err-bg);
+      color: var(--status-err);
+    }
+
+    /* Static Email Mock Frame */
+    .tk-mail-window {
+      border: 1px solid var(--line-strong);
+      border-radius: 11px;
+      background-color: var(--surface);
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 28, 46, 0.05);
+    }
+    .tk-mail-header {
+      padding: 13px 18px;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.84375rem;
+    }
+    .tk-mail-meta-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      color: var(--muted);
+      font-size: 0.8125rem;
+    }
+    .tk-mail-subject {
+      font-size: 0.96875rem;
+      font-weight: 750;
+      color: var(--ink);
+    }
+    .tk-mail-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tk-mail-dual-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.28fr);
+      gap: 12px;
+      padding: 14px;
+      border-radius: 9px;
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+    }
+    .tk-mail-col {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .tk-mail-col + .tk-mail-col {
+      padding-left: 14px;
+      border-left: 1px solid var(--line);
+    }
+    .tk-mail-col-label {
+      font-size: 0.8125rem;
+      font-weight: 650;
+      color: var(--muted);
+    }
+    .tk-mail-col-val {
+      font-size: 0.9375rem;
+      font-weight: 750;
+      color: var(--ink);
+    }
+    .tk-mail-col-val.tone-ok { color: var(--status-ok); }
+    .tk-mail-col-val.tone-warn { color: var(--status-warn); }
+    .tk-mail-col-val.tone-err { color: var(--status-err); }
+    .tk-mail-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84375rem;
+    }
+    .tk-mail-table th,
+    .tk-mail-table td {
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .tk-mail-table th {
+      width: 28%;
+      background-color: var(--bg);
+      color: var(--muted);
+      font-weight: 650;
+    }
+    .tk-mail-pure-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 0.8125rem;
+    }
+    .tk-mail-pure-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .tk-mail-pure-links a {
+      color: var(--accent);
+      font-weight: 650;
+    }
+
+    /* Native Modal Dialog for Baseline Acceptance Email Preview */
+    dialog.tk-dialog {
+      width: min(620px, calc(100vw - 28px));
+      max-height: calc(100dvh - 36px);
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background-color: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 20px 50px rgba(15, 28, 46, 0.24);
+    }
+    dialog.tk-dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+    dialog.tk-dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog.tk-dialog::backdrop {
+      background-color: rgba(15, 28, 46, 0.52);
+      backdrop-filter: blur(2px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    .tk-dialog-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .tk-dialog-head h1 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 750;
+    }
+    .tk-dialog-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.875rem;
+    }
+    .tk-dialog-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    @media (max-width: 820px) {
+      .tk-delegate-grid,
+      .tk-mail-dual-grid {
+        grid-template-columns: 1fr;
+      }
+      .tk-mail-col + .tk-mail-col {
+        padding-left: 0;
+        padding-top: 10px;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+      .tk-sample-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .tk-top-strip,
+      .tk-body {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .tk-submit-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .tk-tab-desc {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">冯瑞智</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="daily-news.html">每日新闻动态</a>
+        <a href="notes.html">笔记</a>
+        <a href="routes.html">航线库</a>
+        <a href="calculator.html" aria-current="page">学习工具</a>
+        <a href="wechat.html">关于联系</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <div class="page-head">
+      <h1>空运主单起飞通知</h1>
+      <p>只需提交 11 位主单号 + 接收邮箱，起飞与异常状态通过邮件送达。</p>
+    </div>
+
+    <section class="workbench-section is-standalone" aria-label="空运主单起飞邮件通知">
+      <div class="workbench-sheet">
+        <!-- Top Strip: Daily 10 AWB Quota -->
+        <div class="tk-top-strip">
+          <div class="tk-quota-group">
+            <span id="tk-quota-badge" class="tk-quota-badge">单邮箱每日限 10 票 · 今日剩余 10 / 10 票</span>
+            <button type="button" id="tk-reset-daily" class="tk-btn-secondary" hidden>重置今日额度</button>
+          </div>
+        </div>
+
+        <div class="tk-body">
+          <!-- Minimalist 2-Field Form: MAWB List + Receiver Email -->
+          <form id="tk-delegate-form" action="#delegate" method="POST" novalidate>
+            <div class="tk-delegate-grid">
+              <div class="tk-awb-box">
+                <div class="tk-field-head">
+                  <label for="tk-awb-textarea">1. 11 位航司主单号（免填航班号，支持一次粘贴多票） <span aria-hidden="true">*</span></label>
+                  <span id="tk-valid-count" class="tk-count-tag">已通过校验 0 票</span>
+                </div>
+                <textarea
+                  id="tk-awb-textarea"
+                  name="mawb_list"
+                  class="tk-textarea"
+                  required
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  placeholder="每行或空格分隔粘贴 11 位主单号，例如：&#10;172-48291036&#10;176-62048151 / 936-41205835"
+                ></textarea>
+                <div id="tk-token-feedback" class="tk-token-feedback" aria-live="polite">
+                  <span style="color:var(--muted);">输入单号后自动识别航司前缀（支持 172 · 176 · 235 · 297 · 936）并核验第 11 位 Mod 7 校验码，但是<strong style="color:var(--status-err);font-weight:700;">目前暂时不支持中国大陆航司</strong>。</span>
+                </div>
+              </div>
+
+              <div class="tk-mail-submit-card">
+                <div class="tk-field">
+                  <label for="tk-email-input">2. 接收通知的邮箱 <span aria-hidden="true">*</span></label>
+                  <div class="tk-email-row">
+                    <input
+                      type="email"
+                      id="tk-email-input"
+                      name="receiver_email"
+                      class="tk-input"
+                      required
+                      autocomplete="email"
+                      autocorrect="off"
+                      autocapitalize="none"
+                      spellcheck="false"
+                      placeholder="例如 ops@company.com"
+                      data-error="tk-email-err"
+                    >
+                    <button type="button" id="tk-send-otp-btn" class="tk-otp-btn">获取验证码</button>
+                  </div>
+                  <div id="tk-email-err" class="tk-error-msg">错误：请输入有效的邮箱地址（如 you@company.com）。</div>
+                </div>
+
+                <div class="tk-field" id="tk-otp-field-wrap">
+                  <div class="tk-field-head">
+                    <label for="tk-otp-input">3. 邮箱 6 位验证码 <span aria-hidden="true">*</span></label>
+                    <span id="tk-otp-hint" class="tk-count-tag" style="font-weight:550;color:var(--muted);">首次订阅需验证</span>
+                  </div>
+                  <input
+                    type="text"
+                    id="tk-otp-input"
+                    name="otp_code"
+                    class="tk-input"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    maxlength="6"
+                    placeholder="输入邮件收到的 6 位验证码"
+                  >
+                </div>
+
+                <div id="tk-verified-pill" class="tk-verified-pill" hidden>
+                  <span id="tk-verified-text">该邮箱已完成订阅验证，今日可直接提交</span>
+                  <button type="button" id="tk-switch-email-btn" class="tk-btn-secondary" style="min-height:28px;padding:2px 9px;">换邮箱</button>
+                </div>
+
+                <div class="tk-field">
+                  <label for="tk-company-input">公司简称 / 称呼（选填）</label>
+                  <input
+                    type="text"
+                    id="tk-company-input"
+                    name="company_note"
+                    class="tk-input"
+                    autocomplete="organization"
+                    maxlength="60"
+                    placeholder="如：深圳某物流 / 外贸李工"
+                  >
+                </div>
+
+                <!-- Honeypot trap -->
+                <input type="text" name="_hp" tabindex="-1" autocomplete="off" hidden>
+
+                <div class="tk-submit-row">
+                  <button type="submit" id="tk-submit-btn" class="tk-btn-primary" style="flex:1;">开启起飞通知（发至邮箱）→</button>
+                  <button type="button" id="tk-clear-btn" class="tk-btn-secondary" style="min-height:42px;">清空</button>
+                </div>
+              </div>
+            </div>
+          </form>
+
+          <!-- Submission Receipt Box -->
+          <div id="tk-receipt-box" class="tk-receipt-box" role="status" hidden></div>
+
+          <!-- Lower Half: 3 Static Email Report Templates Showcase -->
+          <div class="tk-showcase-wrap">
+            <div class="tk-showcase-head">
+              <div>
+                <h2>邮件通知示例</h2>
+                <p class="tk-showcase-sub">后台每 15 分钟自动核对航班动态与官网运单记录，状态变化时发送邮件：</p>
+              </div>
+            </div>
+
+            <div class="tk-sample-tabs" role="tablist" aria-label="切换预览 3 种邮件通知示例">
+              <button type="button" id="sample-tab-ok" class="tk-sample-tab is-active" role="tab" aria-selected="true" data-mail-sample="departed">
+                <div class="tk-sample-tab-top">
+                  <strong>示例 1：起飞通知</strong>
+                  <span class="tk-state-badge tone-ok">已起飞</span>
+                </div>
+                <span class="tk-tab-desc">航班实际起飞 + 官网已出同航班足额件数 DEP</span>
+              </button>
+
+              <button type="button" id="sample-tab-split" class="tk-sample-tab" role="tab" aria-selected="false" data-mail-sample="split">
+                <div class="tk-sample-tab-top">
+                  <strong>示例 2：分批提醒</strong>
+                  <span class="tk-state-badge tone-warn">分批起飞</span>
+                </div>
+                <span class="tk-tab-desc">总单收货 10 件但当班仅飞 6 件，余 4 件待配</span>
+              </button>
+
+              <button type="button" id="sample-tab-offload" class="tk-sample-tab" role="tab" aria-selected="false" data-mail-sample="offloaded">
+                <div class="tk-sample-tab-top">
+                  <strong>示例 3：拉货提醒</strong>
+                  <span class="tk-state-badge tone-err">疑似拉货</span>
+                </div>
+                <span class="tk-tab-desc">航班起飞满 2 小时官网仍未出装机离港记录</span>
+              </button>
+            </div>
+
+            <!-- Static Email Rendering Frame -->
+            <div id="tk-static-mail-window" class="tk-mail-window" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tools-switcher" aria-label="更多学习工具切换" style="margin-top: 28px;">
+      <a class="tool-card" href="calculator.html">
+        <div>
+          <h2>空运分泡、阶梯靠级与双渠道比价计算器</h2>
+          <p>支持多规箱单秒贴、1:167 与 ÷6000 主单切换、分 8 成至不分泡单调总价测算、+45～+1000kg 自动靠级比选与 A/B 渠道 PK。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入分泡计算器 →</span>
+          <span>1:167 / ÷6000</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="uld.html">
+        <div>
+          <h2>空运 ULD 板型 3D 与客/货机舱门限重看板</h2>
+          <p>8 种常规集装板 360° 模型与实拍图、15 款主流机型 1:1 舱门过门模拟、不可叠放占板数与算垫木工作台。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入宽屏交互看板 →</span>
+          <span>8 板型 × 15 机型</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="routes.html">
+        <div>
+          <h2>全球航司运力与航点检索引擎</h2>
+          <p>融合 28 家航司集团时刻表与航线网络，支持航点反查、货带 O-D 比选与 main-deck 舱门反向筛线。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入全球航线库 →</span>
+          <span>28 航司 × 510 站</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="winds.html">
+        <div>
+          <h2>中国出港四季高空风向与 MTOW 载量看板</h2>
+          <p>动态可视化五大洲际货运走廊西风急流季节规律，以及欧线冬季顶风增油挤占商业 payload 算账模拟器。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入风向与载量看板 →</span>
+          <span>四季风场 × 载损模拟</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="flight-check.html">
+        <div>
+          <h2>当日航班起降动态与延误批量核查台</h2>
+          <p>支持 Excel 航班列秒贴、3 字 ICAO 航司码自动转换、跨夜红眼 Freighter 回溯及一键生成交接简报。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入航班起降核查台 →</span>
+          <span>STD / ETD / ATD · ATA</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="battery-check.html">
+        <div>
+          <h2>带电空运 PAX / CAO 合规自检台</h2>
+          <p>覆盖锂离子（PI965–967）、锂金属（PI968–970）与钠离子（PI976–978），含单箱净重反算与 2026 SoC 红线校验。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入带电合规自检台 →</span>
+          <span>PI965–970 / 976–978</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="awb.html">
+        <div>
+          <h2>空运主单（AWB）反查校验与 SHC / 实务术语词典</h2>
+          <p>3 位前缀反查全球 143 家航司、11 位主单 Mod 7 校验位查错，内置 54 个 SHC 特货代码与 79 条实务术语词典。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入 AWB 与术语速查台 →</span>
+          <span>143 前缀 × Mod 7 × SHC</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="airports.html">
+        <div>
+          <h2>全球货运机场地面实操档案与滞仓试算台</h2>
+          <p>拆解 12 座核心货运口岸的货站拆板、RFS 卡转替代、旺季拉货、清关红线与滞仓费风险试算，支持多口岸同屏对比。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入机场地面档案 →</span>
+          <span>12 口岸 × 6 维骨架</span>
+        </div>
+      </a>
+      <div class="tool-card is-current" aria-current="true">
+        <div>
+          <h2>空运主单起飞通知</h2>
+          <p>只需提交 11 位主单号与接收邮箱（支持 172 · 176 · 235 · 297 · 936），单邮箱每日 10 票，起飞、分批与拉货状态通过邮件送达。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>正在上方工作台展开 ↑</span>
+          <span>5 航司 × 邮件通知</span>
+        </div>
+      </div>
+    </nav>
+  </main>
+
+  <!-- Native Dialog: Preview the Immediate Baseline Acceptance Email -->
+  <dialog id="tk-baseline-dialog" class="tk-dialog" closedby="any" aria-labelledby="tk-baseline-title">
+    <div class="tk-dialog-head">
+      <h1 id="tk-baseline-title">《运单跟进已开启》确认邮件示例</h1>
+      <form method="dialog">
+        <button type="submit" class="tk-btn-secondary" style="min-height:30px;padding:3px 10px;">关闭 (Esc)</button>
+      </form>
+    </div>
+    <div id="tk-baseline-body" class="tk-dialog-body"></div>
+    <div class="tk-dialog-foot">
+      <form method="dialog">
+        <button type="submit" class="tk-btn-primary" style="min-height:36px;padding:6px 14px;" autofocus>知道了</button>
+      </form>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 冯瑞智 · 深圳大运国际航空货运（示意数字以航司确认为准）</span>
+      <div class="footer-links">
+        <a href="index.html">返回首页</a>
+        <a href="daily-news.html">空运每日动态</a>
+        <a href="notes.html">实务笔记</a>
+        <a href="routes.html">全球航线库</a>
+        <a href="calculator.html">分泡计算器</a>
+        <a href="uld.html">ULD 舱门看板</a>
+        <a href="winds.html">高空风场看板</a>
+        <a href="flight-check.html">航班起降核查</a>
+        <a href="battery-check.html">带电 PAX/CAO 自检</a>
+        <a href="awb.html">AWB 反查与词典</a>
+        <a href="airports.html">机场地面档案</a>
+        <a href="track.html">主单起飞通知</a>
+        <a href="wechat.html">关于与联系</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="track.js?v=20261219-9" defer></script>
+  <script src="feedback-board.js?v=20261218-1" defer></script>
+</body>
+</html>
