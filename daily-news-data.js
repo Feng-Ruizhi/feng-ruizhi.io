@@ -1,16 +1,16 @@
 /* 全球空运每日动态自动生成数据源（支持离线 file:// 与线上静态秒开） */
 window.DAILY_CARGO_NEWS = {
   "schemaVersion": "1.1",
-  "updatedAtUtc": "2026-12-18T18:26:32Z",
-  "updatedAtBjt": "2026-12-19 02:26",
+  "updatedAtUtc": "2026-12-19T02:43:20Z",
+  "updatedAtBjt": "2026-12-19 10:43",
   "scheduleNote": "云端每日 07:45 / 21:45（北京时间）自动巡检全球信源并归并更新",
   "health": {
     "status": "healthy",
-    "feedsSucceeded": 14,
+    "feedsSucceeded": 15,
     "feedsTotal": 16,
-    "activeCount": 94,
+    "activeCount": 100,
     "socialLeadCount": 3,
-    "totalArchived": 94
+    "totalArchived": 100
   },
   "categories": [
     "突发与异常",
@@ -33,10 +33,121 @@ window.DAILY_CARGO_NEWS = {
   "archiveMonths": [
     {
       "month": "2026-12",
-      "count": 94
+      "count": 100
     }
   ],
   "items": [
+    {
+      "id": "2026-12-19-c33c1f69",
+      "title": "dnata 部署迪拜双机场资源应对节日货运高峰",
+      "rawTitle": "Dnata prepares for Dubai’s festive travel surge",
+      "summary": "全球地面代理服务商 dnata 宣布在 DXB 和 DWC 增加人力与设备投入，以应对年底节日期间激增的货运与旅客流量。公司通过优化货站处理流程和地面支持设备（GSE）周转，确保高负荷期间的物流履约效率。",
+      "highlight": "货代需关注 DXB 货站高峰期的入仓时效，建议提前预留地面处理时间。",
+      "category": "GHA 与货站",
+      "region": "中东与中亚",
+      "statusTag": "已生效/实飞",
+      "publishedUtc": "2026-12-18T23:02:54Z",
+      "publishedDate": "2026-12-19",
+      "publishedBjt": "2026-12-19 07:02",
+      "pubTs": 1797634974,
+      "airports": [
+        "DXB",
+        "DWC"
+      ],
+      "carriers": [],
+      "ghas": [
+        "dnata"
+      ],
+      "sources": [
+        {
+          "name": "Travel Daily Media",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOdkZZX2hLR3B5SkVaamNsSzYtb0FxdXdnb1JDNEVNUlkzc0NDWkFaYkRjenR1cEIyRi0zS0VfNFFrTURSLTFhZkVUMzhRTFFzMmt0cXZHT3FEWldadmFOV0duMWQxbWYzZzlHWi1iUzlOMkh4bVZjbGZhYjVkekVfejdrZWF6RVU?oc=5",
+          "date": "2026-12-19",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "DXB 航线检索",
+          "href": "routes.html#q=DXB",
+          "kind": "route"
+        },
+        {
+          "label": "DXB 地面与GHA档案",
+          "href": "airports.html#airport=DXB",
+          "kind": "airport"
+        },
+        {
+          "label": "DWC 航线检索",
+          "href": "routes.html#q=DWC",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-19-94df633d",
+      "title": "经典机型 Bristol 170 Freighter 历史技术回顾",
+      "rawTitle": "Bristol 170 Freighter — History, Specs & Stories",
+      "summary": "行业媒体回顾了 Bristol 170 Freighter 的服役历史与技术规格。该机型作为早期专业货机的代表，其独特的机头开启设计为现代全货机的装载逻辑奠定了基础。",
+      "highlight": "航空史回顾，非现役运力变动。",
+      "category": "航司与机队",
+      "region": "全球",
+      "statusTag": "数据/财报",
+      "publishedUtc": "2026-12-18T22:22:40Z",
+      "publishedDate": "2026-12-19",
+      "publishedBjt": "2026-12-19 06:22",
+      "pubTs": 1797632560,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "MiGFlug",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5YU0VfUFE2LVlpSjZEcGdVc01fUmk4eHlld1FQelhLZS1mSDZBTEQ1R0V1bXV4bkxMaUhzWUUxR2lISExKWGhVSnNlS2lBZGhleVNIWDN0a3VKTHc?oc=5",
+          "date": "2026-12-19",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-5b58cb48",
+      "title": "航空货运时效优势与成本结构深度解析",
+      "rawTitle": "Why is air freight usually faster but more expensive than other freight transportation modes?",
+      "summary": "大英百科全书发布报告，对比了航空货运与其他运输模式的差异。报告指出，尽管空运成本较高，但其在处理高价值、易腐败及紧急物资方面的时效优势不可替代，是全球供应链的关键环节。",
+      "highlight": "基础行业研究，适用于供应链成本优化参考。",
+      "category": "市场与货代",
+      "region": "全球",
+      "statusTag": "数据/财报",
+      "publishedUtc": "2026-12-18T15:39:46Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 23:39",
+      "pubTs": 1797608386,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Britannica",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNX3EtLTBBMUZwQmZOUm9hNXcxUU9LZXZjbk1YaXJxTGJWZ2N6VjB5NHlMcW5iTVY3aGxNOWZXTUE5cVQweXBRMkRkQzNpTURGYWZ0NzFZRFkyVDAzTFMyN0xVSk5KWUtzWUlURGswTW9SSWFXQ2VfOFAzRUM2Tmp2UTMzQ3lndHcxLXVSb2pmSkRFODFrSTVKZnphbXNfaHRCaGcwX0tZZ25wa1BlV0pkQmZxRG5mNjJ3YlEwOGh5dExNRVRPWXFjUTRR?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
     {
       "id": "2026-12-18-49f63b6b",
       "title": "ATR 任命 Cécile Vion-Lanctuit 为品牌与传播负责人",
@@ -903,6 +1014,36 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
+      "id": "2026-12-18-b7e2a7bc",
+      "title": "资深航空媒体人 Martin Kingwell 行业经验分享",
+      "rawTitle": "60 Seconds With … Martin Kingwell",
+      "summary": "航空货运周刊采访了拥有十年以上行业经验的 Martin Kingwell。他分享了在全球航空媒体与商务合作领域的见解，强调了在国际货运社区建立长期合作伙伴关系的重要性。",
+      "highlight": "行业人物动态。",
+      "category": "市场与货代",
+      "region": "全球",
+      "statusTag": "数据/财报",
+      "publishedUtc": "2026-12-18T08:40:10Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 16:40",
+      "pubTs": 1797583210,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/martin-kingwell-60-seconds-business-development/",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
       "id": "2026-12-15-70d9edb6",
       "title": "DHL全球货运开通NBO至LGG周班货运航线",
       "rawTitle": "DHL GF adds Nairobi-Liege airfreight service supporting perishables",
@@ -1269,6 +1410,56 @@ window.DAILY_CARGO_NEWS = {
       ],
       "curated": true,
       "isSocialLead": false
+    },
+    {
+      "id": "2026-12-18-4aaf5c06",
+      "title": "海南三机场前11月国际全货机执飞量增长254%",
+      "rawTitle": "海南封关满一年 三机场前11个月国际全货机执飞增254.72%",
+      "summary": "海南封关运作一周年之际，HAK、SYX 及 BAR 三大机场国际货运表现强劲。今年前11个月，国际全货机执飞架次同比增长 254.72%，显示出自由贸易港政策对跨境电商及国际供应链的显著拉动作用。",
+      "highlight": "海南离岛免税与跨境物流协同效应增强，HAK 国际货运枢纽地位进一步巩固。",
+      "category": "机场与口岸",
+      "region": "中国与亚太",
+      "statusTag": "数据/财报",
+      "publishedUtc": "2026-12-18T01:09:18Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 09:09",
+      "pubTs": 1797556158,
+      "airports": [
+        "HAK",
+        "SYX",
+        "BAR"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "QQ News",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5sNGlXTEFyek5BRlZsbHRYTkVPVXBiMjdHR1p6eEtpTWlXVHg3NEk2SU1rWnBHa0JLTW4yaXhiQ25qQkZoR2xlaGQtTjlVMmRERXlYS3B3?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "HAK 航线检索",
+          "href": "routes.html#q=HAK",
+          "kind": "route"
+        },
+        {
+          "label": "SYX 航线检索",
+          "href": "routes.html#q=SYX",
+          "kind": "route"
+        },
+        {
+          "label": "BAR 航线检索",
+          "href": "routes.html#q=BAR",
+          "kind": "route"
+        }
+      ],
+      "curated": true
     },
     {
       "id": "2026-12-17-f7fa6948",
@@ -2005,6 +2196,13 @@ window.DAILY_CARGO_NEWS = {
       "ghas": [],
       "sources": [
         {
+          "name": "澳門特別行政區政府法務局",
+          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBsT25DQWlXakRJY3d5YWtIMFM5b0M3dklfWjdESndmTTNjQUgwQVpBMWx3Rm1ra2dPTHNrcE5wNFNHRVBpTVdLU0o3YmRlUQ?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        },
+        {
           "name": "新浪财经",
           "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBXTVdCNlRyYWRkNnp3cUk0UFMwMFk2NWdhNFlLY1BKQmJLTVpkZVNKN3FjaFZ0eEdhSnl3SWI5X1ppWUdzbElHT3JHZWJsQzlOV3o3TU8wNmtCODkwZ0ZodzVIdlBlQ3RWMEF4U0M2dU5fTF9lNnFzN25RVk54dw?oc=5",
           "date": "2026-12-17",
@@ -2012,7 +2210,7 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
       "isSocialLead": false,
       "jumps": [
         {
@@ -2034,6 +2232,51 @@ window.DAILY_CARGO_NEWS = {
           "label": "EBB 航线检索",
           "href": "routes.html#q=EBB",
           "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-17-83a02a04",
+      "title": "埃塞俄比亚航空增订 5 架 B777F 扩充货运机队",
+      "rawTitle": "Ethiopian Airlines orders 5 more Boeing 777 freighters",
+      "summary": "埃塞俄比亚航空确认向波音增订 5 架 B777F。作为非洲最大的航空货运运营商，该航司正通过持续扩充远程全货机机队，强化其以 ADD 为枢纽连接亚非欧三大洲的物流骨干网。",
+      "highlight": "B777F 的加入将显著提升 ADD 枢纽的超长程货运载力与燃油效率。",
+      "category": "航司与机队",
+      "region": "非洲",
+      "statusTag": "官宣定档",
+      "publishedUtc": "2026-12-17T13:03:15Z",
+      "publishedDate": "2026-12-17",
+      "publishedBjt": "2026-12-17 21:03",
+      "pubTs": 1797512595,
+      "airports": [],
+      "carriers": [
+        "ET"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "The Bangladesh Monitor",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNUkM0eG56V3VyVXo4NnprWGZsVWt2OW82eUtMaFVXNE1oRjVjTnI1WmtIRDZWSzNjVV9jUzBOS3pVNC1fQnVFc3ZnTEh2VVpTVFNUbHdzaVVOdTdrZU8xWFEzdnE5YnBsRUhCb2VHZWdkUWdaT2I3ODJ1ZGRGY0djc1ZPNnBhUTdJb0tzcU9GRDBTelg2?oc=5",
+          "date": "2026-12-17",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "https://safariindia.com/",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5lRUhQLWI5b2pvQS1xa0dQMElUbTc2UWpHUFFmQk10RFBkVGo1b2lpaE5nX0NpM2E5djlYQklXRVB3S2dvNGZFQzNpanZENzBXSVR1c3d0S3A2WjlpdDVSaHZkYkVCUEpvU0IzZE1xOVhkdnRkaXZNSnlPSQ?oc=5",
+          "date": "2026-12-15",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 2,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "ET 航司专馆",
+          "href": "carriers/et.html",
+          "kind": "carrier"
         }
       ],
       "curated": true
@@ -2804,13 +3047,21 @@ window.DAILY_CARGO_NEWS = {
       ],
       "sources": [
         {
+          "name": "Dubai Week",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPbXhGNjNtTDJwbEF0U0xZMUtyQ3hKVkVjdmZvV1lKRk9aZWpuaUp4ckUyakpLM1RLbkpIV1BoYUlRczhkbDVEMUJmdjhnZEdSenlJMkFIWjVXMHYyU1BMdWlwVk5Gdk16UlpydE96eFk2Uy1kRjV0ZWlYRlhLSGtBNVZxQ3U?oc=5",
+          "date": "2026-12-17",
+          "direct": false,
+          "social": false
+        },
+        {
           "name": "www.wam.ae",
           "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQeGVad1FFaW9DRWdTajdUVVVaRUREcVN1dFNQckRyUFFiX29zVnh2T0FvUldxdlZVNkZwczlRc2NCOW9LUm9xMHB5Y2lYdHhUNG1RTzYteDZ0WlI0UThiQW9pTnJBbXlOQnJxbDVUQ2tzZFdfMElqbXU0bFNobWVhQzNWeFN1ekNSVm1LTg?oc=5",
           "date": "2026-12-17",
-          "direct": false
+          "direct": false,
+          "social": false
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
       "jumps": [
         {
           "label": "DXB 航线检索",
