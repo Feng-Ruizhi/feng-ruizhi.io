@@ -14,7 +14,7 @@
   ];
 
   const ADDON_BASIS_LABELS = {
-    volume: '按 100% 体积重',
+    volume: '按不分泡计费重（实重与体积重取大）',
     shared: '同分泡计费重',
     gross: '按实重'
   };
@@ -35,7 +35,7 @@
 
   function cleanNum(v) {
     const n = Number(v);
-    return Number.isFinite(n) ? Number(n.toFixed(4)) : 0;
+    return Number.isFinite(n) ? Number(n.toFixed(12)) : 0;
   }
 
   const presets = {
@@ -269,7 +269,8 @@
   // Parse multi-line WeChat / Excel packing list strings with strict weight-exclusion, header-aware tab-column support, same-line multi-spec splitting, and unparsed line tracking
   function parsePackingListDetailed(rawText, defaultUnit) {
     const defScale = defaultUnit === 'mm' ? 0.1 : (defaultUnit === 'inch' ? 2.54 : 1);
-    const cleaned = String(rawText || '').replace(/(\d),(?=\d{3}(?:\D|$))/g, '$1');
+    const cleaned = String(rawText || '').normalize('NFKC')
+      .replace(/(\d),(?=\d{3}(?:,\d{3})*(?:\.\d+)?\s*(?:kgs?|公斤|千克|吨|lbs?|t)(?![a-z]))/gi, '$1');
     const rawLines = cleaned.split(/[\r\n;；]+/);
     const parsedRows = [];
     const unparsed = [];
@@ -289,6 +290,14 @@
       const m = stripped.match(tripleRe);
       if (!m) {
         unparsed.push({ lineNo, raw: segLine });
+        return false;
+      }
+      const tail = stripped.slice(m.index + m[0].length);
+      const counts = Array.from(stripped.matchAll(new RegExp(pcsTokenRe.source, 'gi')), match => Number(match[1]));
+      if (m[7] || m[8]) counts.push(Number(m[7] || m[8]));
+      if (/^\s*[x×*]\s*\d/i.test(tail) || /\d+\.\d+\s*(?:件|箱|托|板|pcs?|ctns?|plts?)/i.test(stripped) ||
+          counts.some(n => !Number.isSafeInteger(n) || n < 1 || n !== counts[0])) {
+        unparsed.push({lineNo, raw: segLine, reason: '件数冲突或格式不明确，请写成 2件 100×100×100cm'});
         return false;
       }
       const rawL = Number(m[1]);
@@ -412,6 +421,10 @@
       }
 
       const lineNo = idx + 1;
+      if (/(?:^|[\s:*×xX\/=,])[-−]\s*\d/.test(line) || /[-−]\s*\d+(?:\.\d+)?\s*(?:kgs?|公斤|千克|吨|cm|mm|米)/i.test(line)) {
+        unparsed.push({lineNo, raw: line, reason: '存在负值，请检查箱规和重量'});
+        return;
+      }
       const rowDefaultScale = (headerSpec && headerSpec.sharedScale) ? headerSpec.sharedScale : defScale;
 
       // 1. Header-mapped Excel Tab-delimited row (highest accuracy: never misreads 毛重 as 件数, applies header mm/cm/inch units!)
@@ -471,7 +484,7 @@
         const cells = line.split('\t').map(c => c.trim());
         const dimCell = cells[headerSpec.dimsIdx] || '';
         const dm = stripWeightAndVolumeTokens(dimCell).match(tripleRe);
-        if (!dm) {
+        if (!dm || /^\s*[x×*]\s*\d/i.test(dimCell.slice(dm.index + dm[0].length))) {
           unparsed.push({ lineNo, raw: line, reason: '「尺寸」列未能识别有效长×宽×高，请核对格式' });
           return;
         }
@@ -496,6 +509,14 @@
           if (inlinePcs <= 0) {
             unparsed.push({ lineNo, raw: line, reason: '件数为 0，请修正为大于 0 的整数件数' });
             return;
+          }
+          if (headerSpec.pcsIdx !== -1) {
+            const cell = cells[headerSpec.pcsIdx] || '';
+            const found = cell.match(pcsCellRe) || cell.match(/^(\d+)$/);
+            if (!found || Number(found[1]) !== inlinePcs) {
+              unparsed.push({lineNo, raw: line, reason: '尺寸内件数和件数列不一致'});
+              return;
+            }
           }
           pcsVal = inlinePcs;
         } else if (headerSpec.pcsIdx !== -1) {
@@ -844,9 +865,7 @@
 
   function formatCbmDisplay(cbm) {
     if (!Number.isFinite(cbm) || cbm <= 0) return 0;
-    if (cbm < 0.001) return Number(cbm.toFixed(6));
-    if (cbm < 0.01) return Number(cbm.toFixed(5));
-    return Number(cbm.toFixed(3));
+    return cleanNum(cbm);
   }
 
   function getSelectedRadio(name, fallback) {
@@ -1114,7 +1133,7 @@
       return;
     }
     const cbmDisplay = formatCbmDisplay(totalCbm);
-    const tinyPrecisionNote = (totalCbm > 0 && totalCbm < 0.001) ? '（极小体积保留 6 位小数精度）' : '';
+    const tinyPrecisionNote = (totalCbm > 0 && totalCbm < 0.001) ? '（保留箱规计算精度）' : '';
     if (readout) {
       readout.textContent = `已汇总 ${valid.length} 组箱规 · 共 ${totalPcs} 件 · 合计 ${cbmDisplay} CBM${tinyPrecisionNote}`;
     }
@@ -1383,7 +1402,7 @@
       result.bubble
         ? `计费方案：${row.name}（计费重 ${fmt(row.weight)} kg）`
         : `计费方案：重货按实重计费（计费重 ${fmt(result.fullWeight)} kg）`,
-      `单价明细：空运单价 ${fmt(result.rate)}/kg${result.bubble && !row.isBaseline ? `（折合全泡等效 ${fmt(row.converted)}/kg）` : ''}${result.addon > 0 ? ` + 附加费 ${fmt(result.addon)}/kg（${result.addonBasisLabel}）` : ''}`,
+      `单价明细：空运单价 ${fmt(result.rate)}/kg${result.bubble && !row.isBaseline ? `（折合全泡等效 ${fmt(row.converted)}/kg）` : ''}${result.addon > 0 ? ` + 附加费 ${fmt(result.addon)}/kg（${result.addonBasisLabel}，基数 ${fmt(row.addonWeight)} kg）` : ''}`,
       `预计总运费：${fmtMoney(row.totalCost)}${result.bubble && !row.isBaseline && row.savedCost > 0.004 ? `（较 100% 不分泡省 ${fmtMoney(row.savedCost)}，折合${basis}全包 ${fmt(row.total)}/kg）` : ''}`,
       '注：未含最低收费及报关/提单等单票固定杂费，实际舱位与结算口径以正式订舱确认为准。'
     ];
@@ -1534,7 +1553,7 @@
         '重货计费与配泡空间测算（不替代渠道正式报价）',
         `实重 ${fmt(result.gross)} kg｜体积 ${result.cbm} CBM｜体积重 ${fmt(result.volume)} kg（${result.volStandardLabel}）`,
         `实测比重 1:${Math.round(hm.densityKgPerCbm)}（${hm.densityKgPerCbm.toFixed(1)} kg/CBM）｜计费重 ${fmt(baseRow.weight)} kg（重货按实重）`,
-        `单价 ${fmt(result.rate)}/kg + 附加单价 ${fmt(result.addon)}/kg → 预计总运费 ${fmtMoney(baseRow.totalCost)}`,
+        `单价 ${fmt(result.rate)}/kg + 附加单价 ${fmt(result.addon)}/kg（${result.addonBasisLabel}，基数 ${fmt(baseRow.addonWeight)} kg） → 预计总运费 ${fmtMoney(baseRow.totalCost)}`,
         `配泡空间：平货临界总体积 ${hm.maxFlatCbm.toFixed(2)} CBM，可免费混拼 +${hm.freeBubbleCbm.toFixed(2)} CBM 净泡空间（折合 ${fmt(hm.freeBubbleWeightKg)} kg 泡重余量）而不增加主单计费重。`
       ].join('\n');
     } else {
@@ -1889,7 +1908,7 @@
     };
 
     const curAddonBasis = getSelectedAddonBasis();
-    const curAddonLbl = ADDON_BASIS_LABELS[curAddonBasis] || '按 100% 体积重';
+    const curAddonLbl = ADDON_BASIS_LABELS[curAddonBasis] || '按不分泡计费重（实重与体积重取大）';
     if ($('ab-a-addon-lbl')) $('ab-a-addon-lbl').textContent = `附加单价 (/kg, ${curAddonLbl})`;
     if ($('ab-b-addon-lbl')) $('ab-b-addon-lbl').textContent = `附加单价 (/kg, ${curAddonLbl})`;
 
@@ -2073,10 +2092,8 @@
     r.addEventListener('change', () => renderPackRows());
   });
   $('btn-add-pack-row')?.addEventListener('click', () => {
-    lastUnparsedLines = [];
-    unparsedConfirmed = true;
-    hidePackParseAlert();
-    packRowsCm.push({ L: 60, W: 40, H: 50, pcs: 10 });
+    packRowsCm.push({ L: 0, W: 0, H: 0, pcs: 0 });
+    renderPackParseAlert();
     renderPackRows();
     syncPackingSummary(true);
   });
@@ -2108,7 +2125,6 @@
     }
   });
   $('btn-apply-pack')?.addEventListener('click', () => {
-    unparsedConfirmed = true;
     renderPackParseAlert();
     syncPackingSummary(true);
   });
@@ -2277,13 +2293,18 @@
           const W = cleanNum(toks[1]);
           const H = cleanNum(toks[2]);
           const kg = toks.length >= 4 && Number(toks[3]) > 0 ? cleanNum(toks[3]) : 0;
-          const pcs = toks.length >= 5 ? Math.max(1, Math.round(Number(toks[4]) || 1)) : 1;
+          const pcs = toks.length >= 5 ? Number(toks[4]) : 1;
           const stackable = toks.length >= 6 ? Number(toks[5]) !== 0 : true;
-          if (L > 0 && W > 0 && H > 0) {
+          if (L > 0 && W > 0 && H > 0 && Number.isSafeInteger(pcs) && pcs >= 1) {
             parsedFromRows.push({ L, W, H, kg, pcs, stackable });
           }
         }
       });
+      if (parsedFromRows.length !== rowsP.split(';').length) {
+        lastUnparsedLines = [{lineNo: 1, raw: rowsP, reason: '带入的箱规中有无效尺寸或件数，请重新核对'}];
+        unparsedConfirmed = false;
+        renderPackParseAlert();
+      }
       if (parsedFromRows.length) {
         packRowsCm = parsedFromRows;
         if ($('pack-paste-input')) {
@@ -2295,7 +2316,10 @@
         syncPackingSummary(!cbmP);
       }
     } else if (dimsP) {
-      const rows = parsePackingListText(dimsP, 'cm');
+      const {rows, unparsed} = parsePackingListDetailed(dimsP, 'cm');
+      lastUnparsedLines = unparsed;
+      unparsedConfirmed = unparsed.length === 0;
+      renderPackParseAlert();
       if (rows.length) {
         packRowsCm = rows;
         if ($('pack-paste-input')) $('pack-paste-input').value = dimsP.replace(/;\s*/g, '\n');

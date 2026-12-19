@@ -464,6 +464,11 @@
       margin-bottom: 12px;
       font-size: var(--text-sm);
     }
+    .tier-target-row label, .tier-target-row select {
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
     .tier-target-row select,
     .ab-card select {
       padding: 7px 10px;
@@ -845,7 +850,7 @@
             <div class="segmented" role="radiogroup" aria-label="附加费计费基数">
               <label>
                 <input type="radio" name="addon-basis" value="volume" checked>
-                <span>按 100% 体积重</span>
+                <span>按不分泡计费重（实重与体积重取大）</span>
               </label>
               <label>
                 <input type="radio" name="addon-basis" value="shared">
@@ -1057,10 +1062,10 @@
                     <option value="0.6">分 4 成（收泡 60%）</option>
                     <option value="0.7">分 3 成（收泡 70%）</option>
                     <option value="custom_ratio">按上方自定义收泡比例</option>
-                    <option value="1">不分泡（100% 体积重）</option>
+                    <option value="1">不分泡（实重与体积重取大）</option>
                   </select>
                 </label>
-                <label class="field"><span id="ab-a-addon-lbl">附加单价 (/kg, 按 100% 体积重)</span><input id="ab-a-addon" type="number" min="0" step="any" value="0"></label>
+                <label class="field"><span id="ab-a-addon-lbl">附加单价 (/kg, 按不分泡计费重（实重与体积重取大）)</span><input id="ab-a-addon" type="number" min="0" step="any" value="0"></label>
                 <label class="field"><span>单票杂费 (报关/提单等)</span><input id="ab-a-flat" type="number" min="0" step="any" value="300"></label>
               </div>
               <div class="ab-readout">
@@ -1079,7 +1084,7 @@
                 <label class="field">
                   <span>分泡政策</span>
                   <select id="ab-b-ratio">
-                    <option value="1" selected>不分泡（100% 体积重）</option>
+                    <option value="1" selected>不分泡（实重与体积重取大）</option>
                     <option value="0.7">分 3 成（收泡 70%）</option>
                     <option value="0.6">分 4 成（收泡 60%）</option>
                     <option value="0.5">分 1/2 VOL（收泡 50%）</option>
@@ -1090,7 +1095,7 @@
                     <option value="custom_ratio">按上方自定义收泡比例</option>
                   </select>
                 </label>
-                <label class="field"><span id="ab-b-addon-lbl">附加单价 (/kg, 按 100% 体积重)</span><input id="ab-b-addon" type="number" min="0" step="any" value="2.0"></label>
+                <label class="field"><span id="ab-b-addon-lbl">附加单价 (/kg, 按不分泡计费重（实重与体积重取大）)</span><input id="ab-b-addon" type="number" min="0" step="any" value="2.0"></label>
                 <label class="field"><span>单票杂费 (报关/提单等)</span><input id="ab-b-flat" type="number" min="0" step="any" value="200"></label>
               </div>
               <div class="ab-readout">
@@ -1147,7 +1152,7 @@
     </div>
   </footer>
 
-  <script src="calculator.js?v=20261218-1" defer></script>
+  <script src="calculator.js?v=20261220-1" defer></script>
   <script src="feedback-board.js?v=20261218-1" defer></script>
 </body>
 </html>

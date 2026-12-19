@@ -1728,7 +1728,7 @@
     .carrier-gallery {
       padding: 18px 20px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
       gap: 14px;
     }
     .carrier-card {
@@ -1746,6 +1746,7 @@
       transform: translateY(-1px);
     }
     .carrier-card-head {
+      flex-wrap: wrap;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1777,12 +1778,14 @@
       margin-bottom: 8px;
     }
     .carrier-card-desc {
+      overflow-wrap: anywhere;
       margin: 0 0 12px;
       font-size: 13.5px;
       color: var(--ink-sec);
       flex: 1;
     }
     .carrier-card-foot {
+      flex-wrap: wrap;
       padding-top: 10px;
       border-top: 1px solid var(--line);
       display: flex;

@@ -1821,6 +1821,21 @@ def bump_cache_query_in_html(version_tag: str) -> None:
             p.write_text(updated, encoding="utf-8")
 
 
+def guard_future_status(item: dict[str, Any], today: dt.date) -> None:
+    """仅纠正明确的未来生效日期，不凭日期自动认定已实飞。"""
+    if item.get("statusTag") != "已生效/实飞":
+        return
+    text = " ".join(str(item.get(key) or "") for key in ("title", "summary"))
+    for m in re.finditer(r"(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日\s*(?:起|开始)?\s*(?:正式)?生效", text):
+        try:
+            effective = dt.date(*map(int, m.groups()))
+        except ValueError:
+            continue
+        if effective > today:
+            item["statusTag"] = "官宣定档"
+            return
+
+
 def write_outputs(
     items: list[dict[str, Any]],
     feed_stats: list[dict[str, Any]],
@@ -1852,6 +1867,7 @@ def write_outputs(
     # 按月份分片写入 data/daily-news/YYYY-MM.json
     by_month: dict[str, list[dict[str, Any]]] = {}
     for it in all_sorted:
+        guard_future_status(it, now_bjt.date())
         month_key = (it.get("publishedDate") or now_bjt.strftime("%Y-%m-%d"))[:7]
         by_month.setdefault(month_key, []).append(it)
 

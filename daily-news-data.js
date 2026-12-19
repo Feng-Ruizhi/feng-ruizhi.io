@@ -156,7 +156,7 @@ window.DAILY_CARGO_NEWS = {
       "highlight": "ATR 持续优化管理层架构，以应对支线货机（P2F）市场的竞争。",
       "category": "航司与机队",
       "region": "欧洲",
-      "statusTag": "已生效/实飞",
+      "statusTag": "官宣定档",
       "publishedUtc": "2026-12-18T15:22:14Z",
       "publishedDate": "2026-12-18",
       "publishedBjt": "2026-12-18 23:22",

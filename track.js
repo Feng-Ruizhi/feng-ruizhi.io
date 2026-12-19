@@ -183,7 +183,11 @@
   }
 
   function validateMawb(raw) {
-    var digits = String(raw || '').replace(/\D/g, '');
+    var token = String(raw || '').trim();
+    if (!/^(?:\d+|\d{3}[ \t]*-[ \t]*\d+)$/.test(token)) {
+      return {rawToken: token, validFormat: false, reason: '格式错误，请输入 11 位数字，仅允许在 3 位前缀后加横线。'};
+    }
+    var digits = token.replace(/[ \t-]/g, '');
     if (digits.length < 3) {
       return {
         rawToken: String(raw || '').trim(),
@@ -269,7 +273,7 @@
     if (!text) return { tokens: [], validItems: [], invalidItems: [] };
 
     var rough = text
-      .replace(/(\d{3})\s*-\s*(\d{8})/g, '$1-$2')
+      .replace(/(\d{3})[ \t]*-[ \t]*(\d{8})/g, '$1-$2')
       .split(/[\n,;/|，；、\s]+/)
       .map(function (s) { return s.trim(); })
       .filter(Boolean);
@@ -736,7 +740,14 @@
       if (!btn) return;
       var fromRaw = btn.getAttribute('data-fix-from');
       var toFixed = btn.getAttribute('data-fix-to');
-      els.awbTextarea.value = els.awbTextarea.value.replace(fromRaw, toFixed);
+      // 以完整单号为单位替换，保留原有分隔符，同时更新重复的不同写法。
+      var from = validateMawb(fromRaw);
+      els.awbTextarea.value = els.awbTextarea.value.replace(
+        /(^|[\n,;\/|，；、\s])(\d{3}(?:[ \t]*-[ \t]*)?\d{8})(?=$|[\n,;\/|，；、\s])/g,
+        function (whole, sep, token) {
+          return validateMawb(token).formatted === from.formatted ? sep + toFixed : whole;
+        }
+      );
       renderLiveTokens();
     });
 

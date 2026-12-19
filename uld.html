@@ -815,9 +815,9 @@
     <div class="tool-breadcrumb-trail">
       <a href="calculator.html">学习工具</a>
       <span aria-hidden="true">/</span>
-      <span>工具 02 · 空运 ULD 板型 3D 与客/货机舱门限重看板</span>
+      <span>空运 ULD 板型 3D 与客/货机舱门限重看板</span>
     </div>
-    <a class="tool-switch-link" href="calculator.html">← 切换至工具 01：空运五档分泡计算器</a>
+    <a class="tool-switch-link" href="calculator.html">← 返回空运分泡与靠级计算器</a>
   </div>
   <!-- Header -->
   <header class="header">
@@ -14168,7 +14168,7 @@ function renderFuselageSvg(p, contour) {
 /* ===================== MODE B: 1:1 REAL-SCALE CARGO DOOR CANVAS ===================== */
 function cleanUldNum(v) {
   const n = Number(v);
-  return Number.isFinite(n) && n > 0 ? Number(n.toFixed(4)) : 0;
+  return Number.isFinite(n) && n > 0 ? Number(n.toFixed(12)) : 0;
 }
 
 function fmtPressureVal(rawP) {
@@ -15556,7 +15556,7 @@ function formatRowInputDisplay(row, field, factor) {
     return row.raw_kg !== undefined ? row.raw_kg : '';
   }
   if (Number.isFinite(v) && v > 0) {
-    return String(Number((v * factor).toFixed(4)));
+    return String(Number((v * factor).toFixed(9)));
   }
   const rk = 'raw_' + field;
   return row[rk] !== undefined ? row[rk] : '';
@@ -15887,7 +15887,7 @@ function evaluateAndRenderWorkbench() {
   const totalCbmFmt = fmtWbCbm(totalCbm);
 
   const calcParams = new URLSearchParams();
-  calcParams.set('gross', String(cleanUldNum(totalKg)));
+  calcParams.set('gross', String(Number(totalKg.toFixed(9))));
   calcParams.set('cbm', String(cleanUldNum(totalCbm)));
   calcParams.set('dims', rows.map(r => `${cleanUldNum(r.L)}x${cleanUldNum(r.W)}x${cleanUldNum(r.H)}cm*${r.pcs}pcs`).join('; '));
   calcParams.set('rows', rows.map(r => `${cleanUldNum(r.L)}x${cleanUldNum(r.W)}x${cleanUldNum(r.H)}x${cleanUldNum(r.kg)}x${r.pcs}x${r.stackable === false ? 0 : 1}`).join(';'));

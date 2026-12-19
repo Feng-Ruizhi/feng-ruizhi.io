@@ -796,7 +796,14 @@
     }
     @media (max-width: 920px) {
       .ct-workbench-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .ct-card, .ct-input-cell, .ct-card-title > * {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .ct-card-title {
+        flex-wrap: wrap;
       }
     }
     @media (max-width: 720px) {
@@ -932,7 +939,7 @@
 
         <div class="ct-paste-box">
           <div class="ct-paste-row">
-            <input id="ct-quick-paste" type="text" placeholder="如 245*185*215cm 3200kg" aria-label="快速粘贴箱单尺寸与重量">
+            <input id="ct-quick-paste" type="text" placeholder="如 80×60×50 20kg" aria-label="快速粘贴箱单尺寸与重量">
             <button id="ct-parse-btn" type="button" class="ct-btn-sm is-primary">识别填入</button>
           </div>
           <div id="ct-parse-msg" class="ct-parse-msg" hidden></div>
@@ -951,11 +958,11 @@
             <div class="ct-mini-grid-3">
               <div class="ct-input-cell">
                 <label for="ct-pad-lw">长宽外箱余量 (cm)</label>
-                <input id="ct-pad-lw" type="number" min="0" max="80" step="1" value="8">
+                <input id="ct-pad-lw" type="number" min="0" max="80" step="any" value="8">
               </div>
               <div class="ct-input-cell">
                 <label for="ct-pad-h">木托/垫木增高 (cm)</label>
-                <input id="ct-pad-h" type="number" min="0" max="60" step="1" value="12">
+                <input id="ct-pad-h" type="number" min="0" max="60" step="any" value="12">
               </div>
               <div class="ct-input-cell">
                 <label for="ct-pad-kg">包装/垫木增重 (kg)</label>
@@ -1000,7 +1007,7 @@
           <div class="ct-wt-pcs-grid">
             <div class="ct-input-cell">
               <label id="ct-kg-label" for="ct-kg">单件含包装毛重 (kg)</label>
-              <input id="ct-kg" type="number" min="0" max="50000" step="1" value="3200">
+              <input id="ct-kg" type="number" min="0" max="50000" step="any" value="3200">
             </div>
             <div class="ct-input-cell">
               <label for="ct-pcs">同规件数</label>
@@ -1199,7 +1206,7 @@
     </div>
   </footer>
 
-  <script src="szx-iccs-ct.js?v=20261218-1" defer></script>
+  <script src="szx-iccs-ct.js?v=20261220-1" defer></script>
   <script src="feedback-board.js?v=20261218-1" defer></script>
 </body>
 </html>
