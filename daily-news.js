@@ -131,7 +131,13 @@
 
     if (!ignoreCat && state.cat && item.category !== state.cat) return false;
     if (state.region && item.region !== state.region) return false;
-    if (state.status && item.statusTag !== state.status) return false;
+    if (state.status) {
+      if (state.status.indexOf("svc:") === 0) {
+        if ((item.serviceType || "") !== state.status.slice(4)) return false;
+      } else if (item.statusTag !== state.status) {
+        return false;
+      }
+    }
 
     if (state.q) {
       var tokens = state.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -143,6 +149,7 @@
         item.category || "",
         item.region || "",
         item.statusTag || "",
+        item.serviceType || "",
         (item.airports || []).join(" "),
         (item.carriers || []).join(" "),
         (item.ghas || []).join(" "),
@@ -242,6 +249,14 @@
     bStatus.textContent = item.statusTag || "已生效/实飞";
     badges.appendChild(bStatus);
 
+    if (item.serviceType === "定期正班" || item.serviceType === "包机/加班") {
+      var bSvc = document.createElement("span");
+      bSvc.className = "dn-badge is-service";
+      bSvc.dataset.svc = item.serviceType === "包机/加班" ? "charter" : "scheduled";
+      bSvc.textContent = item.serviceType;
+      badges.appendChild(bSvc);
+    }
+
     if (item.region) {
       var bReg = document.createElement("span");
       bReg.className = "dn-badge is-region";
@@ -314,7 +329,19 @@
     rightSrcs.className = "dn-sources";
     if (Array.isArray(item.sources) && item.sources.length) {
       var srcLead = document.createElement("span");
-      srcLead.textContent = isSocialLead ? "社媒线索源：" : (item.sources.length > 1 ? ("多源(" + item.sources.length + ")：") : "来源：");
+      var totalSrc = item.sources.length;
+      var indepSrc = item.independentSourceCount || totalSrc;
+      if (isSocialLead) {
+        srcLead.textContent = "社媒线索源：";
+      } else if (indepSrc >= 2) {
+        srcLead.textContent = "多源印证(" + totalSrc + ")：";
+      } else if (totalSrc >= 2) {
+        srcLead.className = "dn-src-lead-repost";
+        srcLead.title = "多平台同源电报或门户转载，计为 1 个独立信源";
+        srcLead.textContent = "同源转载(" + totalSrc + ")：";
+      } else {
+        srcLead.textContent = "来源：";
+      }
       rightSrcs.appendChild(srcLead);
 
       item.sources.forEach(function (src) {
@@ -351,7 +378,7 @@
     var filterParts = [];
     if (state.cat) filterParts.push(state.cat);
     if (state.region) filterParts.push(state.region);
-    if (state.status) filterParts.push(state.status);
+    if (state.status) filterParts.push(state.status.indexOf("svc:") === 0 ? ("班型：" + state.status.slice(4)) : state.status);
     if (state.q) filterParts.push("关键词“" + state.q + "”");
 
     if (summaryEl) {
@@ -455,7 +482,7 @@
     var scope = [];
     if (state.cat) scope.push(state.cat);
     if (state.region) scope.push(state.region);
-    if (state.status) scope.push(state.status);
+    if (state.status) scope.push(state.status.indexOf("svc:") === 0 ? ("班型：" + state.status.slice(4)) : state.status);
     if (state.q) scope.push("检索：" + state.q);
     if (scope.length) {
       header += "｜范围：" + scope.join(" / ");
@@ -463,7 +490,8 @@
 
     var lines = [header, ""];
     topList.forEach(function (it, idx) {
-      var meta = "[" + (it.category || "动态") + " · " + (it.statusTag || "实飞") + "]";
+      var svcPart = it.serviceType ? (" · " + it.serviceType) : "";
+      var meta = "[" + (it.category || "动态") + " · " + (it.statusTag || "实飞") + svcPart + "]";
       var codes = (it.airports && it.airports.length) ? ("（口岸 " + it.airports.join("/") + "）") : "";
       lines.push((idx + 1) + ". " + meta + " " + it.title + codes);
       lines.push("   摘要：" + it.summary);
@@ -555,17 +583,39 @@
     var nowSec = Math.floor(Date.now() / 1000);
     var refTs = getReferenceNowTs();
     var healthObj = data.health || {};
-    var isStale = !state.updatedTs || (nowSec - state.updatedTs > 36 * 3600) || (healthObj.status && healthObj.status !== "healthy");
+    var maxShiftSec = ((healthObj.maxShiftIntervalHours || 18) * 3600);
+    var ageSec = state.updatedTs ? Math.max(0, nowSec - state.updatedTs) : Infinity;
+    var ageHours = isFinite(ageSec) ? Math.floor(ageSec / 3600) : 0;
+    var feedsOk = Number(healthObj.feedsSucceeded || 0);
+    var feedsTot = Number(healthObj.feedsTotal || 0);
+    var isStale = !state.updatedTs || (ageSec > maxShiftSec);
+    var isDegradedFeeds = !isStale && ((feedsTot > 0 && feedsOk < Math.ceil(feedsTot * 0.75)) || (healthObj.status && healthObj.status !== "healthy"));
+    var showWarn = isStale || isDegradedFeeds;
     if (elHealthPill && elHealthText) {
-      elHealthPill.classList.toggle("is-warn", isStale);
-      if (elLiveDot) elLiveDot.classList.toggle("is-warn", isStale);
-      elHealthText.textContent = !state.activeItems.length
-        ? "数据源待加载"
-        : (isStale ? "同步延迟 · 请留意最近更新时间" : "云端定时运行正常");
+      elHealthPill.classList.toggle("is-warn", showWarn);
+      if (elLiveDot) elLiveDot.classList.toggle("is-warn", showWarn);
+      if (!state.activeItems.length) {
+        elHealthText.textContent = "数据源待加载";
+      } else if (isStale) {
+        elHealthText.textContent = state.updatedTs
+          ? ("班次同步延迟（距今 " + ageHours + "h 未更新）")
+          : "同步状态待核查";
+      } else if (isDegradedFeeds) {
+        elHealthText.textContent = feedsTot
+          ? ("部分信源受限（" + feedsOk + "/" + feedsTot + " 源接通）")
+          : "部分信源受限 · 请留意更新";
+      } else {
+        elHealthText.textContent = feedsTot
+          ? ("云端巡检正常 · " + feedsOk + "/" + feedsTot + " 源畅通")
+          : "云端定时运行正常";
+      }
     }
 
     var cnt24h = state.activeItems.filter(function (it) { return (it.pubTs || 0) >= refTs - 24 * 3600; }).length;
-    var cntMulti = state.activeItems.filter(function (it) { return (it.sourceCount || 1) >= 2; }).length;
+    var cntMulti = state.activeItems.filter(function (it) {
+      var indep = it.independentSourceCount !== undefined ? it.independentSourceCount : (it.sourceCount || 1);
+      return indep >= 2;
+    }).length;
 
     if (elUpdated) elUpdated.textContent = (data.updatedAtBjt || "--") + " BJT";
     if (elTotal) elTotal.textContent = state.activeItems.length + " 条";

@@ -480,6 +480,21 @@
       border: 1px solid #C7D2FE;
       color: #4338CA;
     }
+    .dn-badge.is-service {
+      background-color: #ECFEFF;
+      border: 1px solid #A5F3FC;
+      color: #0E7490;
+    }
+    .dn-badge.is-service[data-svc="charter"] {
+      background-color: #FFFBEB;
+      border: 1px dashed #F59E0B;
+      color: #B45309;
+    }
+    .dn-src-lead-repost {
+      color: var(--muted);
+      font-style: normal;
+      opacity: 0.88;
+    }
     .dn-time {
       font-size: 0.78rem;
       color: var(--muted);
@@ -763,10 +778,12 @@
         </div>
 
         <div class="dn-field">
-          <label for="dn-status-select">动态性质标签</label>
+          <label for="dn-status-select">动态性质与班型</label>
           <select id="dn-status-select" class="dn-select">
-            <option value="">全部状态</option>
+            <option value="">全部状态与班型</option>
             <option value="已生效/实飞">已生效/实飞</option>
+            <option value="svc:定期正班">航线班型 · 定期正班</option>
+            <option value="svc:包机/加班">航线班型 · 包机/加班</option>
             <option value="官宣定档">官宣定档</option>
             <option value="运行预警">运行预警（罢工/受阻/合规）</option>
             <option value="社媒线索/待核">社媒线索/待核</option>
@@ -834,8 +851,8 @@
     </div>
   </footer>
 
-  <script src="daily-news-data.js?v=20261220-1531" defer></script>
-  <script src="daily-news.js?v=20261220-1" defer></script>
+  <script src="daily-news-data.js?v=20261220-1610" defer></script>
+  <script src="daily-news.js?v=20261220-2" defer></script>
   <script src="feedback-board.js?v=20261218-1" defer></script>
 </body>
 </html>

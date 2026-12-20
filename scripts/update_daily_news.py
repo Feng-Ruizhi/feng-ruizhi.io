@@ -78,6 +78,25 @@ VALID_STATUS_TAGS = (
     "社媒线索/待核",
 )
 
+VALID_SERVICE_TYPES = (
+    "定期正班",
+    "包机/加班",
+    "",
+)
+
+CHINA_GATEWAY_CODES = {
+    "PVG", "SHA", "SZX", "CAN", "HKG", "MFM", "TPE", "KHH", "EHU", "PEK", "PKX",
+    "TFU", "CTU", "CGO", "NGB", "HGH", "XMN", "URC", "WUX", "NKG", "TAO", "CKG",
+    "XIY", "TNA", "SJW", "FOC", "KMG", "CSX", "WUH", "DLC", "SHE", "TSN", "HAK",
+    "SYX", "NNG", "KHN", "HFE", "CGQ", "HRB", "TYN", "LHW", "KWE", "WNZ", "NTG",
+}
+
+CN_WIRE_PORTAL_POOL = {
+    "财联社", "财联社电报", "新浪", "新浪网", "新浪财经", "新浪新闻",
+    "腾讯", "腾讯网", "腾讯新闻", "搜狐", "网易", "东方财富", "东方财富网",
+    "同花顺", "界面新闻", "金融界", "证券时报", "第一财经", "每经网", "每日经济新闻",
+}
+
 X_PROMO_NOISE = re.compile(
     r"(\battendee\s+list\b|\bregister\s+now\b|\bearly\s+bird\b|\bvisit\s+our\s+booth\b|\bbooth\s+#?\d+|"
     r"\bjoin\s+us\b|\bhost\s+airline\s+partner\b|\bdiscover\s+how\b|\bwrightbrothersday\b|\bhonor\s+the\s+flight\b|"
@@ -299,8 +318,14 @@ CITY_AIRPORT_NAME_TO_IATA = {
     "xi'an xianyang": "XIY",
     "西安咸阳": "XIY",
     "urumqi": "URC",
+    "urumqi tianshan": "URC",
     "乌鲁木齐天山": "URC",
     "乌鲁木齐地窝堡": "URC",
+    "cairo": "CAI",
+    "cairo international": "CAI",
+    "subic bay": "SFS",
+    "subic bay international": "SFS",
+    "sbia": "SFS",
     "frankfurt airport": "FRA",
     "fraport": "FRA",
     "schiphol": "AMS",
@@ -1330,11 +1355,292 @@ def cluster_articles(raw_items: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "ghas": all_ghas[:4],
             "sources": sources_list,
             "sourceCount": len(sources_list),
+            "independentSourceCount": compute_independent_source_count(sources_list, f"{lead['title']} {best_desc}"),
             "isSocialOnly": is_social_only,
         })
 
     results.sort(key=lambda x: x["pubTs"], reverse=True)
     return results
+
+
+def compute_independent_source_count(sources: list[dict[str, Any]], text_hint: str = "") -> int:
+    """识别门户转载与同源电报（如财联社电报被新浪/腾讯同步转载），计算真实独立信源数。"""
+    if not sources:
+        return 0
+    non_social = [s for s in sources if not s.get("social")]
+    if not non_social:
+        return 1
+
+    has_cn_wire_marker = bool(re.search(r"(财联社\s*\d+\s*月\s*\d+\s*日电|新华社.+?电|央视新闻)", text_hint or ""))
+    origins: set[str] = set()
+    for s in non_social:
+        nm = (s.get("name") or "").strip()
+        low = nm.lower()
+        url = (s.get("url") or "").strip().lower()
+        # 国内财经电报与门户转载池合并计为 1 个独立通讯源
+        if nm in CN_WIRE_PORTAL_POOL or any(p in low for p in ("财联社", "新浪", "腾讯", "东方财富", "同花顺")):
+            origins.add("cn_wire_repost_pool")
+            continue
+        if has_cn_wire_marker and has_cjk(nm):
+            origins.add("cn_wire_repost_pool")
+            continue
+        # 优先按真实直达主域名归一（防止同一媒体不同栏目名重复计数）
+        host = ""
+        if url and "news.google.com" not in url and "bing.com" not in url:
+            try:
+                host = urllib.parse.urlparse(url).netloc.lower()
+                if host.startswith("www."):
+                    host = host[4:]
+            except Exception:
+                host = ""
+        norm_brand = re.sub(r"\s+(news|online|global|international|weekly|daily|media|press)$", "", low).strip()
+        origins.add(host or norm_brand or low or "unknown")
+    return max(1, len(origins))
+
+
+def select_top_clusters(clusters: list[dict[str, Any]], max_clusters: int, now_ts: int) -> list[dict[str, Any]]:
+    """按行业重要性打分遴选 Top N 事件簇（防突发罢工/中国口岸新航线被边缘软文挤出 65 条窗口），输出仍按时间倒序。"""
+    if len(clusters) <= max_clusters:
+        return sorted(clusters, key=lambda x: x["pubTs"], reverse=True)
+
+    core_carrier_codes = {code for code, page in CARRIER_NAME_TO_CODE.values() if page}
+
+    def _importance(cl: dict[str, Any]) -> tuple[float, int]:
+        txt = f"{cl.get('rawTitle', '')} {cl.get('rawDescription', '')}"
+        score = 0.0
+        # 1. 突发罢工/空域封锁/暴雪除冰最高优先级
+        if OPS_ALERT_MUST_MATCH.search(txt) or re.search(r"(罢工|空域关闭|禁飞|暴雪|除冰|大雪|台风|封航|停摆|停航)", txt):
+            score += 52.0
+        # 2. 涉及中国口岸或站内 28 家核心航司
+        aps = set(cl.get("airports") or [])
+        crs = {c["code"] if isinstance(c, dict) else str(c) for c in (cl.get("carriers") or [])}
+        if (aps & CHINA_GATEWAY_CODES) or (crs & core_carrier_codes) or re.search(r"(中国|香港|鄂州|浦东|白云|深圳|天府|郑州)", txt):
+            score += 28.0
+        # 3. 涉及全货机/航线开航/货站核心运力动作
+        if re.search(r"\b(freighter|777f|777-8f|747-8f|a350f|p2f|launches|new route|cargo terminal)\b|全货机|新开|首航|开通|货站", txt, re.I):
+            score += 16.0
+        # 4. 独立多源交叉印证加分
+        indep = cl.get("independentSourceCount") or compute_independent_source_count(cl.get("sources") or [], txt)
+        score += min(24.0, max(0, indep - 1) * 8.0)
+        # 5. 96 小时内新鲜度线性分（0~24 分）
+        age_hours = max(0.0, (now_ts - (cl.get("pubTs") or now_ts)) / 3600.0)
+        score += max(0.0, 24.0 * (1.0 - min(age_hours, 96.0) / 96.0))
+        return (score, cl.get("pubTs") or 0)
+
+    picked = sorted(clusters, key=_importance, reverse=True)[:max_clusters]
+    picked.sort(key=lambda x: x["pubTs"], reverse=True)
+    return picked
+
+
+def _decode_google_news_url(gn_url: str) -> str:
+    """纯标准库解包 Google News 加密跳转链接 (AU_yqL...)，还原媒体原始直达 URL。"""
+    if "news.google.com" not in (gn_url or ""):
+        return ""
+    m = re.search(r"/articles/([A-Za-z0-9_-]+)", gn_url)
+    if not m:
+        return ""
+    art_id = m.group(1)
+    ctx = ssl.create_default_context()
+    try:
+        page_req = urllib.request.Request(
+            f"https://news.google.com/rss/articles/{art_id}?oc=5",
+            headers={
+                "User-Agent": USER_AGENT,
+                "Cookie": "CONSENT=YES+cb.20230531-04-p0.en+FX+999",
+            },
+        )
+        with urllib.request.urlopen(page_req, timeout=12, context=ctx) as resp:
+            page_html = resp.read().decode("utf-8", errors="replace")
+        sg_m = re.search(r'data-n-a-sg="([^"]+)"', page_html)
+        ts_m = re.search(r'data-n-a-ts="([^"]+)"', page_html)
+        if not sg_m or not ts_m:
+            return ""
+        inner = (
+            f'["garturlreq",[["X","X",["X","X"],null,null,1,1,"US:en",null,1,null,null,null,null,null,0,1],'
+            f'"X","X",1,[1,1,1],1,1,null,0,0,null,0],"{art_id}",{ts_m.group(1)},"{sg_m.group(1)}"]'
+        )
+        f_req = json.dumps([[["Fbv4je", inner, None, "generic"]]])
+        post_req = urllib.request.Request(
+            "https://news.google.com/_/DotsSplashUi/data/batchexecute",
+            data=urllib.parse.urlencode({"f.req": f_req}).encode("utf-8"),
+            headers={
+                "User-Agent": USER_AGENT,
+                "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+                "Referer": "https://news.google.com/",
+                "Cookie": "CONSENT=YES+cb.20230531-04-p0.en+FX+999",
+            },
+            method="POST",
+        )
+        with urllib.request.urlopen(post_req, timeout=12, context=ctx) as resp:
+            resp_txt = resp.read().decode("utf-8", errors="replace")
+        um = re.search(r'\\"garturlres\\",\\"(https?://[^\\"]+)\\"', resp_txt)
+        if um and "news.google.com" not in um.group(1):
+            return um.group(1)
+    except Exception:
+        return ""
+    return ""
+
+
+def _extract_jsonld_article_body(raw_html: str) -> str:
+    for m in re.finditer(r'(?is)<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', raw_html):
+        block = m.group(1).strip()
+        if "articleBody" not in block:
+            continue
+        try:
+            parsed = json.loads(block)
+        except Exception:
+            continue
+        candidates = parsed if isinstance(parsed, list) else ([parsed] + (parsed.get("@graph", []) if isinstance(parsed, dict) and isinstance(parsed.get("@graph"), list) else []))
+        for node in candidates:
+            if isinstance(node, dict) and isinstance(node.get("articleBody"), str):
+                txt = strip_html(node["articleBody"])
+                if len(txt) >= 90:
+                    return txt
+    return ""
+
+
+def _extract_article_excerpt(url: str, max_chars: int = 1600) -> str:
+    """定向拉取单篇新闻原文首段/核心正文（优先 JSON-LD articleBody，其次 og:description + <article>/<p>）。"""
+    if not url or "news.google.com" in url:
+        return ""
+    raw_html = ""
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9,zh-CN;q=0.8",
+    }
+    try:
+        ctx = ssl.create_default_context()
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=10, context=ctx) as resp:
+            ctype = (resp.headers.get("Content-Type") or "").lower()
+            if "pdf" in ctype or "image" in ctype:
+                return ""
+            raw_html = resp.read(450_000).decode("utf-8", errors="replace")
+    except Exception:
+        curl_bin = shutil.which("curl")
+        if curl_bin:
+            try:
+                proc = subprocess.run(
+                    [curl_bin, "-sSL", "--compressed", "--max-time", "11", "-A", USER_AGENT, url],
+                    capture_output=True,
+                    timeout=14,
+                )
+                if proc.returncode == 0 and proc.stdout:
+                    raw_html = proc.stdout[:450_000].decode("utf-8", errors="replace")
+            except Exception:
+                raw_html = ""
+    if not raw_html:
+        return ""
+
+    # 1. 优先提取结构化 JSON-LD articleBody
+    ld_body = _extract_jsonld_article_body(raw_html)
+    if ld_body:
+        return (ld_body[:max_chars].rsplit(" ", 1)[0] + "...") if len(ld_body) > max_chars else ld_body
+
+    # 2. 提取 meta description + 正文前段 <p>
+    meta_desc = ""
+    for pat in (
+        r'(?i)<meta[^>]+property=["\']og:description["\'][^>]+content=["\']([^"\']{25,})["\']',
+        r'(?i)<meta[^>]+content=["\']([^"\']{25,})["\'][^>]+property=["\']og:description["\']',
+        r'(?i)<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']{25,})["\']',
+        r'(?i)<meta[^>]+content=["\']([^"\']{25,})["\'][^>]+name=["\']description["\']',
+    ):
+        mm = re.search(pat, raw_html)
+        if mm:
+            meta_desc = strip_html(mm.group(1))
+            break
+
+    cleaned = re.sub(r"(?is)<(script|style|noscript|svg|nav|footer|header|aside|form)\b[^>]*>.*?</\1>", " ", raw_html)
+    art_m = re.search(r"(?is)<article\b[^>]*>(.*?)</article>", cleaned)
+    scope = art_m.group(1) if (art_m and len(art_m.group(1)) > 350) else cleaned
+
+    paras: list[str] = []
+    for pm in re.finditer(r"(?is)<p\b[^>]*>(.*?)</p>", scope):
+        ptxt = strip_html(pm.group(1))
+        if len(ptxt) < 42:
+            continue
+        if re.search(
+            r"(?i)(cookie|privacy policy|all rights reserved|subscribe to our|sign up for|copyright ©|terms of use|advertisement|read more:)",
+            ptxt,
+        ):
+            continue
+        if ptxt not in paras:
+            paras.append(ptxt)
+        if sum(len(x) for x in paras) >= max_chars:
+            break
+
+    pieces: list[str] = []
+    if meta_desc and (not paras or meta_desc[:36] not in paras[0]):
+        pieces.append(meta_desc)
+    pieces.extend(paras)
+    combined = " ".join(pieces).strip()
+    if len(combined) > max_chars:
+        combined = combined[:max_chars].rsplit(" ", 1)[0] + "..."
+    return combined
+
+
+def hydrate_missing_article_context(clusters_to_translate: list[dict[str, Any]], max_fetch: int = 10) -> int:
+    """仅针对本轮新增待精编且缺少正文摘要（< 160 字符）的条目，并发解包主链接并定向补抓原文前段。"""
+    targets: list[dict[str, Any]] = []
+    for cl in clusters_to_translate:
+        if cl.get("isSocialOnly"):
+            continue
+        cur_desc = (cl.get("rawDescription") or "").strip()
+        if len(cur_desc) >= 160:
+            continue
+        targets.append(cl)
+        if len(targets) >= max_fetch:
+            break
+
+    if not targets:
+        return 0
+
+    def _hydrate_one(cl: dict[str, Any]) -> bool:
+        cur_desc = (cl.get("rawDescription") or "").strip()
+        sources = cl.get("sources") or []
+        target_url = ""
+        for s in sources:
+            if s.get("direct") and not s.get("social") and s.get("url"):
+                target_url = s["url"]
+                break
+        if not target_url:
+            for s in sources[:2]:
+                u = s.get("url") or ""
+                if "news.google.com" in u:
+                    real_u = _decode_google_news_url(u)
+                    if real_u:
+                        s["url"] = real_u
+                        s["direct"] = True
+                        target_url = real_u
+                        break
+        if not target_url:
+            return False
+        excerpt = _extract_article_excerpt(target_url, max_chars=1600)
+        if len(excerpt) > len(cur_desc) and len(excerpt) >= 70:
+            cl["rawDescription"] = excerpt
+            full_text = f"{cl['rawTitle']} {excerpt}"
+            for ap in extract_airports(full_text):
+                if ap not in cl["airports"] and len(cl["airports"]) < 6:
+                    cl["airports"].append(ap)
+            existing_codes = {c["code"] for c in cl["carriers"]}
+            for cr in extract_carriers(cl["rawTitle"], excerpt):
+                if cr["code"] not in existing_codes and len(cl["carriers"]) < 4:
+                    cl["carriers"].append(cr)
+                    existing_codes.add(cr["code"])
+            for g in extract_ghas(full_text):
+                if g not in cl["ghas"] and len(cl["ghas"]) < 4:
+                    cl["ghas"].append(g)
+            cl["independentSourceCount"] = compute_independent_source_count(sources, full_text)
+            return True
+        return False
+
+    enriched_count = 0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        for ok in pool.map(_hydrate_one, targets):
+            if ok:
+                enriched_count += 1
+    return enriched_count
 
 
 def heuristic_classify(cluster: dict[str, Any]) -> tuple[str, str, str]:
@@ -1419,10 +1725,64 @@ LLM_SYSTEM_PROMPT = """你是拥有10年经验的国际航空货运与全球机�
    - summary: 65~140字中文核心事实摘要（还原航司/机场/GHA主体、机型/货量/合作细节）
    - highlight: 22~55字中文行业看点或货代实操提示
    - category, region, statusTag
+   - serviceType: 航线班型细分（仅取 "定期正班"、"包机/加班" 或 "" 之一）：
+     * 仅当新闻明确报道具体航线开航、复航、增班或航班执飞时填写；
+     * 原文明确为定期航班、常规航线或固定周班频（如 regular、scheduled、weekly、3/W、定期、正班）填 "定期正班"；
+     * 原文明确为货运包机、临时加班、旺季加班或测试班（如 charter、extra flights、ad-hoc、seasonal extra、包机、加班、临时班）填 "包机/加班"；
+     * 若属于机队购机/租赁、机场吞吐量、GHA货站合同、海关政策、宏观运价报告或原文未指明班型，一律填 ""；严禁输出“可售”“有舱位”等商业销售状态！
    - airports: 确认真实涉及的 IATA 机场三字码数组（最多 5 个，剔除任何非机场缩写）
    - duplicateOf: 若本条与同批次中更早的一条讲的是完全同一具体事件，填入那条主事件的 id，否则填 ""
 
 仅输出合法的 JSON 数组 `[...]`，不要输出 Markdown 代码块包裹或任何额外解释。"""
+
+
+def infer_or_validate_service_type(
+    raw_cand: str,
+    category: str,
+    status_tag: str,
+    title: str,
+    raw_title: str,
+    summary: str,
+) -> str:
+    """校验或为历史航线动态回填『定期正班』vs『包机/加班』班型（严格限于航线航班执飞场景，绝不输出可售标签）。"""
+    cand = (raw_cand or "").strip()
+    if cand not in ("定期正班", "包机/加班"):
+        cand = ""
+
+    # 仅针对具体航线开航/增班与实际包机运输业务打班型标；排除人事任命、行业指南、机队交付及宏观财报
+    if category in ("海关与合规", "GHA 与货站", "机场与口岸", "航司与机队") or status_tag in ("数据/财报", "意向/规划", "机队/基建", "签约/合作"):
+        return ""
+    if re.search(r"(任命|出任|获任|辞任|指南|白皮书|呼吁|论坛|峰会|\bappoints?\b|\btakes\s+over\b|\bvice\s+president\b|\bhow\s+.+\bcan\s+plan\b)", f"{title} {raw_title}", re.I):
+        return ""
+    if category != "航线与运力" and not re.search(r"(包机运输|包机空运|air\s+charter\s+project|arranges\s+charter)", f"{title} {raw_title}", re.I):
+        return ""
+
+    combined = f"{title} {raw_title} {summary}"
+    # 明确包机/临时加班信号优先（防止“开通货运包机航线”被误判为定期正班）
+    is_charter = bool(
+        re.search(
+            r"\b(charters?|charter\s+flights?|charter\s+service|extra\s+flights?|ad[- ]hoc|seasonal\s+flights?)\b|包机|临时加班|增班.*加班|加班航班|测试班",
+            combined,
+            re.I,
+        )
+    )
+    if is_charter:
+        return "包机/加班"
+
+    if cand:
+        return cand
+
+    if category == "航线与运力":
+        if re.search(
+            r"\b(regular\s+(?:air\s+)?cargo|scheduled\s+(?:air\s+)?(?:cargo|freighter|flights?|service)|weekly\s+(?:flights?|freighter|service)|\d+\s*/\s*w|twice[- ]weekly|three\s+times\s+a\s+week|daily\s+(?:cargo|freighter|flights?))\b|"
+            r"定期(?:全货机|全货运|货运|航空货运)?航线|正班|每周\s*[一二三四五六七两\d]+\s*班|\b[1-7]/W\b",
+            combined,
+            re.I,
+        ):
+            return "定期正班"
+        if re.search(r"\bextra\b.+\bflights?\b|增班", f"{title} {raw_title}", re.I):
+            return "包机/加班"
+    return ""
 
 
 _RESOLVED_GEMINI_MODEL: str | None = None
@@ -1797,6 +2157,7 @@ def consolidate_historical_items(items_list: list[dict[str, Any]]) -> list[dict[
 
         canon["sources"] = merged_srcs
         canon["sourceCount"] = len(merged_srcs)
+        canon["independentSourceCount"] = compute_independent_source_count(merged_srcs, f"{all_titles} {all_descs}")
         canon["airports"] = merged_aps[:5]
         canon["carriers"] = [c["code"] for c in clean_carrier_objs]
         canon["ghas"] = merged_ghas[:4]
@@ -1811,6 +2172,16 @@ def consolidate_historical_items(items_list: list[dict[str, Any]]) -> list[dict[
             canon["statusTag"] = upgraded_st
         elif is_social_only:
             canon["statusTag"] = "社媒线索/待核"
+
+        existing_svc = next((m.get("serviceType") for m in members if m.get("serviceType") in ("定期正班", "包机/加班")), "")
+        canon["serviceType"] = infer_or_validate_service_type(
+            existing_svc,
+            canon.get("category") or "",
+            canon.get("statusTag") or "",
+            canon.get("title") or "",
+            canon.get("rawTitle") or "",
+            canon.get("summary") or "",
+        )
 
         canon["pubTs"] = latest_m.get("pubTs") or canon.get("pubTs") or 0
         canon["publishedUtc"] = latest_m.get("publishedUtc") or canon.get("publishedUtc") or ""
@@ -1913,6 +2284,9 @@ def enrich_clusters(
             to_translate.append(cl)
 
     if to_translate and (gemini_key or openai_key):
+        enriched_bodies = hydrate_missing_article_context(to_translate, max_fetch=10)
+        if enriched_bodies:
+            print(f"[INFO] Hydrated full-text excerpts for {enriched_bodies}/{len(to_translate)} headline-only items")
         gemini_ladder = resolve_gemini_model_ladder(gemini_key, preferred=gemini_model) if gemini_key else []
         # 控制单批条数（4 条/批），兼顾思考模型推理深度与单次 HTTP 响应速度
         batch_size = 4
@@ -2046,6 +2420,15 @@ def enrich_clusters(
 
         clean_carriers = extract_carriers(f"{title} {cl['rawTitle']}", summary)
         jumps = build_item_jumps(clean_carriers, aps)
+        svc_type = infer_or_validate_service_type(
+            str(cur.get("serviceType") or ""),
+            cat,
+            st,
+            title,
+            cl["rawTitle"],
+            summary,
+        )
+        indep_cnt = compute_independent_source_count(cl["sources"], f"{title} {cl['rawTitle']} {summary}")
 
         final_items.append({
             "id": cid,
@@ -2056,6 +2439,7 @@ def enrich_clusters(
             "category": cat,
             "region": reg,
             "statusTag": st,
+            "serviceType": svc_type,
             "publishedUtc": cl["publishedUtc"],
             "publishedDate": cl["publishedDate"],
             "publishedBjt": cl["publishedBjt"],
@@ -2065,6 +2449,7 @@ def enrich_clusters(
             "ghas": cl["ghas"],
             "sources": cl["sources"],
             "sourceCount": len(cl["sources"]),
+            "independentSourceCount": indep_cnt,
             "isSocialLead": is_social_only,
             "jumps": jumps,
             "curated": True,
@@ -2172,16 +2557,19 @@ def write_outputs(
 
     ok_feeds = sum(1 for s in feed_stats if s["ok"])
     social_lead_count = sum(1 for it in active_items if it.get("isSocialLead") or it.get("statusTag") == "社媒线索/待核")
+    indep_multi_count = sum(1 for it in active_items if (it.get("independentSourceCount") or 1) >= 2)
     payload = {
-        "schemaVersion": "1.1",
+        "schemaVersion": "1.2",
         "updatedAtUtc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "updatedAtBjt": now_bjt.strftime("%Y-%m-%d %H:%M"),
         "scheduleNote": "云端每日 07:45 / 21:45（北京时间）自动巡检全球信源并归并更新",
         "health": {
-            "status": "healthy",
+            "status": "healthy" if ok_feeds >= max(1, int(len(feed_stats) * 0.75)) else "degraded",
+            "maxShiftIntervalHours": 18,
             "feedsSucceeded": ok_feeds,
             "feedsTotal": len(feed_stats),
             "activeCount": len(active_items),
+            "independentMultiCount": indep_multi_count,
             "socialLeadCount": social_lead_count,
             "totalArchived": len(all_sorted),
         },
@@ -2240,11 +2628,12 @@ def main() -> int:
         raw_articles.extend(x_leads)
     print(f"[INFO] X Whitelist channel ({x_stat.get('mode')}): fetched {len(x_leads)} candidate leads")
 
-    clusters = cluster_articles(raw_articles)[: args.max_clusters]
+    all_clusters = cluster_articles(raw_articles)
+    clusters = select_top_clusters(all_clusters, args.max_clusters, int(now_utc.timestamp()))
 
     print(
         f"[INFO] Feeds OK: {sum(1 for s in feed_stats if s['ok'])}/{len(feeds)} | "
-        f"Raw valid articles: {len(raw_articles)} | Deduplicated events: {len(clusters)}"
+        f"Raw valid articles: {len(raw_articles)} | All clusters: {len(all_clusters)} -> Selected top: {len(clusters)}"
     )
 
     # 失败熔断：若抓取结果异常偏少（< 5 条），绝不覆盖线上已有正常数据

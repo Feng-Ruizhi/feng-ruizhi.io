@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: daily-cargo-news-updater
@@ -68,3 +69,28 @@ jobs:
           git commit -m "chore(daily-news): auto-update global air cargo news (${STAMP})"
           git pull --rebase origin main
           git push origin HEAD:main
+
+      - name: Auto-close open health alert issue on recovery
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          OPEN_IDS="$(gh issue list --repo "${{ github.repository }}" --state open --search 'in:title "[云端巡检告警] 每日空运动态"' --json number --jq '.[].number' || true)"
+          for id in ${OPEN_IDS}; do
+            gh issue close "${id}" --repo "${{ github.repository }}" --comment "本轮云端定时巡检（Run #${{ github.run_number }}）已恢复正常并成功同步数据，自动关闭告警。" || true
+          done
+
+      - name: Notify owner via GitHub Issue alert on workflow failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          STAMP="$(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M BJT')"
+          RUN_URL="https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          EXISTING="$(gh issue list --repo "${{ github.repository }}" --state open --search 'in:title "[云端巡检告警] 每日空运动态"' --json number --jq '.[0].number // empty' || true)"
+          BODY="每日空运动态云端巡检任务于 **${STAMP}** 执行失败，线上数据未更新。请查看运行日志排查：[Actions Run #${{ github.run_number }}](${RUN_URL})"
+          if [ -n "${EXISTING}" ]; then
+            gh issue comment "${EXISTING}" --repo "${{ github.repository }}" --body "${BODY}" || true
+          else
+            gh issue create --repo "${{ github.repository }}" --title "[云端巡检告警] 每日空运动态定时任务执行异常" --body "${BODY}" || true
+          fi

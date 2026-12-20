@@ -1,17 +1,18 @@
 {
   "month": "2026-12",
-  "updatedAtBjt": "2026-12-20 15:31",
-  "count": 120,
+  "updatedAtBjt": "2026-12-20 16:10",
+  "count": 127,
   "items": [
     {
       "id": "2026-12-17-f7fa6948",
-      "title": "阿联酋航空货运新增多地Freighter航线，通航点增至68个",
-      "rawTitle": "Emirates SkyCargo expands freighter network to 68 destinations",
-      "summary": "阿联酋航空货运12月在亚欧非拓展Freighter航网，通航点由2026年3月的40余个扩至68个。3月以来新接收8架B777F及2架B777-300ERSF，至12月共运营21架B777 Freighter，涉及非洲航点ADD、EBB、CMN。",
-      "highlight": "新运力集中投向亚欧非三地，货代可关注12月新增Freighter直飞舱位与中转衔接变化。",
+      "title": "阿联酋航空货运2026年货机网络扩张60%至68个航点",
+      "rawTitle": "Emirates SkyCargo grows freighter network by 60% in 2026",
+      "summary": "阿联酋航空货运12月在非洲、欧洲及亚洲新增航线，网络覆盖从2026年3月的40余个航点增至68个。自3月起航司接收10架Freighter，含8架新造B777F和2架改装B777-300ERSF。截至12月，其B777系列Freighter机队规模达21架。",
+      "highlight": "运力投放带动亚欧非航点加密，货代可关注其新增直达航点及经枢纽中转的舱位衔接动态。",
       "category": "航线与运力",
       "region": "全球",
-      "statusTag": "官宣定档",
+      "statusTag": "已生效/实飞",
+      "serviceType": "",
       "publishedUtc": "2026-12-20T06:10:00Z",
       "publishedDate": "2026-12-20",
       "publishedBjt": "2026-12-20 14:10",
@@ -26,6 +27,13 @@
       "ghas": [],
       "sources": [
         {
+          "name": "Air Cargo News",
+          "url": "https://www.aircargonews.net/airlines/2026/12/emirates-skycargo-grows-freighter-network-by-60-in-2026/",
+          "date": "2026-12-17",
+          "direct": true,
+          "social": false
+        },
+        {
           "name": "STAT Times",
           "url": "https://www.stattimes.com/air-cargo/emirates-skycargo-expands-freighter-network-to-68-destinations-12918861",
           "date": "2026-12-17",
@@ -35,13 +43,6 @@
         {
           "name": "Air Cargo Week",
           "url": "https://aircargoweek.com/how-is-emirates-skycargos-freighter-network-expansion-shaping-up-ahead-of-2027/",
-          "date": "2026-12-17",
-          "direct": true,
-          "social": false
-        },
-        {
-          "name": "Air Cargo News",
-          "url": "https://www.aircargonews.net/airlines/2026/12/emirates-skycargo-grows-freighter-network-by-60-in-2026/",
           "date": "2026-12-17",
           "direct": true,
           "social": false
@@ -59,15 +60,10 @@
           "date": "2026-12-20",
           "direct": false,
           "social": false
-        },
-        {
-          "name": "新浪网",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1JR0tUdkhPMF9USXl1T1ZZUmVPbkZJSU5NWXhhQUFqUlgtZ1F1X29YNkxNaWpFRnNseHlORUR6Nko4TlpmSjdLS0dRVEwyTlZRX3V3NVdOa29WWk9vQTJFeE1NZTFwelJoSkRGM1hjY291WG9fcTY4R1FqaFhnY0E?oc=5",
-          "date": "2026-12-17",
-          "direct": false
         }
       ],
-      "sourceCount": 6,
+      "sourceCount": 5,
+      "independentSourceCount": 5,
       "isSocialLead": false,
       "jumps": [
         {
@@ -90,13 +86,14 @@
     },
     {
       "id": "2026-12-20-670b85e1",
-      "title": "Cerberus达成70亿比索交易，布局SBIA商业空运及物流枢纽",
+      "title": "Cerberus获70亿比索SFS机场运营权打造空运枢纽",
       "rawTitle": "Cerberus' P7B deal positions SBIA as commercial air cargo, logistics hub",
-      "summary": "据《Daily Tribune》报道，Cerberus达成一项价值70亿比索（P7B）的交易，将SBIA定位为商业航空货运与物流枢纽。当前原文信息有限，未披露具体交割时间、交易对方明细、基础设施改造方案及后续航线与运力规划。",
-      "highlight": "原文未披露交割及投运时间表，建议持续关注SBIA后续基建进展与口岸招商动态。",
+      "summary": "苏比克湾大都会管理局（SBMA）已将一项70亿比索的SFS机场运营计划授予Cerberus Asia Pacific Investments LLC。该交易依托苏比克湾自由港条件，将SFS定位为商业航空货运与物流枢纽。",
+      "highlight": "私营资本介入SFS运营有望强化东南亚备用货运节点功能，货代可关注后续货站及航线引入。",
       "category": "机场与口岸",
       "region": "中国与亚太",
       "statusTag": "签约/合作",
+      "serviceType": "",
       "publishedUtc": "2026-12-20T04:06:56Z",
       "publishedDate": "2026-12-20",
       "publishedBjt": "2026-12-20 12:06",
@@ -107,26 +104,28 @@
       "sources": [
         {
           "name": "Daily Tribune",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNb211WV8teFhDcmg1bE01MVlMQTZpMThpUkRQbm5QS1hOUDFseEpQZ1lYMG1PcXdibHpBUURhQ3ZLS2N1SEhaVTliUHRoZG56MlJCUUNDcm1sQ1ZZZW1iUTFCdGhScVd3MldYYWJ6N29VVmNKWFdaQVRuZFZYZjNzMzFYZ00xRWFRR010Mm81UG5Dc2RGMFE0QUVDNkdqZldlcjBZbFZIMA?oc=5",
+          "url": "https://tribune.net.ph/2026/12/20/cerberus-p7b-deal-positions-sbia-as-commercial-air-cargo-logistics-hub",
           "date": "2026-12-20",
-          "direct": false,
+          "direct": true,
           "social": false
         }
       ],
       "sourceCount": 1,
+      "independentSourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
       "curated": true
     },
     {
       "id": "2026-12-20-d5e9a5e7",
-      "title": "空运运价同比上涨27%，非洲航空货运量同比下降7%",
+      "title": "空运运价同比高出27%且非洲货量下滑7%",
       "rawTitle": "Air cargo rates 27% above last year as African volumes fall 7%",
-      "summary": "据《NewsGhana》报道，当前航空货运运价较去年同期高出27%，非洲地区航空货运量则同比下滑7%。由于原文仅提供核心标题信息，相关统计口径、时间区间、涉及的细分航线以及运价上涨与货量下滑的具体成因尚未披露。",
-      "highlight": "非洲市场呈现货量下降但运价维持高位特征，货代报价前宜核实具体航线实时运价。",
+      "summary": "据NewsGhana报道，空运运价较去年同期高出27%，与此同时非洲航空货运量同比下降7%。原文未提供具体统计周期、货量基数、航线拆分及运价上涨驱动因素等补充信息。",
+      "highlight": "运价高企与非洲货量回落并存，涉非货代在订舱与报价时需结合实际舱位供需动态控制成本。",
       "category": "市场与货代",
       "region": "非洲",
       "statusTag": "数据/财报",
+      "serviceType": "",
       "publishedUtc": "2026-12-19T22:55:17Z",
       "publishedDate": "2026-12-20",
       "publishedBjt": "2026-12-20 06:55",
@@ -137,31 +136,36 @@
       "sources": [
         {
           "name": "NewsGhana",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQUkprcDNUZ3NkSXpMd2xQYU0yLV9tbVBpdWwtREx6d2wzZVZkbXBJUDFPblNoNFE2b2dMRm5nMHhLblFBQkRjMGxlamZHYkJvc1BUODI4QVlTbEs3X0xZLWFMdGJHbUtsdEl5Y20tUGhabjh5a0oySmVCYmJHZkMxc3BDQlZXNjhoTUlXY181QQ?oc=5",
+          "url": "https://newsghana.com.gh/air-cargo-rates-27-above-last-year-as-african-volumes-fall-7/",
           "date": "2026-12-20",
-          "direct": false,
+          "direct": true,
           "social": false
         }
       ],
       "sourceCount": 1,
+      "independentSourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
       "curated": true
     },
     {
       "id": "2026-12-20-42b3540b",
-      "title": "埃及航空开通首条飞往中国的定期航空货运航线",
+      "title": "埃及航空开通首条飞往中国的URC-CAI定期货运航线",
       "rawTitle": "EgyptAir launches 1st regular air cargo route to China",
-      "summary": "据《Egyptian Gazette》报道，埃及航空（EgyptAir）已开通其首条飞往中国的定期航空货运航线。由于原文信息有限，目前尚未披露该航线的具体起降机场代码、执飞机型、班期频率、货舱运力配置及首航具体日期。",
-      "highlight": "中非间新增定期货运通道，涉及埃及方向货代可向航司核实具体起降航点与班期。",
+      "summary": "埃及航空开通连接URC与CAI的定期货运航线，系该航司首条中埃定期正班航线。首班由注册号SU-GCG的A330 Freighter执飞，搭载54吨普货自URC飞往CAI。航司称此举旨在扩大中国市场布局，并强化CAI的航空货运枢纽地位。",
+      "highlight": "西北及中亚出口至北非新增定期正班运力，货代可关注URC集货经CAI中转服务，具体周班频待核实。",
       "category": "航线与运力",
-      "region": "非洲",
+      "region": "中国与亚太",
       "statusTag": "已生效/实飞",
+      "serviceType": "定期正班",
       "publishedUtc": "2026-12-19T22:55:00Z",
       "publishedDate": "2026-12-20",
       "publishedBjt": "2026-12-20 06:55",
       "pubTs": 1797720900,
-      "airports": [],
+      "airports": [
+        "URC",
+        "CAI"
+      ],
       "carriers": [
         "MS"
       ],
@@ -169,26 +173,39 @@
       "sources": [
         {
           "name": "Egyptian Gazette",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNaEtVNEEyU2oyM1lqdFlSVzVFSlFGcEl2OEUwbE4zY0trTTJHZjluQ1lZd0x5dFh0aXZVTTRmVGUwWEt2Z21Uc3p3b1FEQUo4TXpZYlE4MDhmbUQ0MWg1NHZVbXVpT1c5dHVNLUw2R3ludGRleWF3SkxjVkNoWTFONjZrOTFyLVlXeFJIMTRfWER0X29JNGZN?oc=5",
+          "url": "https://egyptian-gazette.com/skyward/egyptair-launches-1st-regular-air-cargo-route-to-china/",
           "date": "2026-12-20",
-          "direct": false,
+          "direct": true,
           "social": false
         }
       ],
       "sourceCount": 1,
+      "independentSourceCount": 1,
       "isSocialLead": false,
-      "jumps": [],
+      "jumps": [
+        {
+          "label": "URC 航线检索",
+          "href": "routes.html#q=URC",
+          "kind": "route"
+        },
+        {
+          "label": "CAI 航线检索",
+          "href": "routes.html#q=CAI",
+          "kind": "route"
+        }
+      ],
       "curated": true
     },
     {
       "id": "2026-12-17-8160e0ff",
-      "title": "TIACA主席回顾2026年全球空运：AI硬件支撑需求韧性",
+      "title": "TIACA主席回顾2026年空运韧性并呼吁强化供应链协作",
       "rawTitle": "Air cargo’s resilience and fragility: TIACA Chair Roos Bakker’s 2026 reflection",
-      "summary": "TIACA主席Roos Bakker回顾2026年全球航空货运市场称，尽管面临海湾空域关闭、燃油成本上升、运力受限及地缘政治干扰，行业仍展现较强韧性，AI相关硬件等高价值货物支撑了需求。她呼吁供应链各方加强协作、提升运行韧性并扩大行业代表性。",
-      "highlight": "高价值AI硬件支撑跨区空运需求，货代需重点关注地缘冲突与油价波动下的航路绕飞及运力保障。",
+      "summary": "TIACA主席Roos Bakker回顾2026年全球空运市场称，尽管遭遇海湾空域关闭、燃油成本上涨、运力受限及地缘政治扰动，行业仍展现出较强韧性，AI相关硬件等高价值货物持续支撑货运需求。她呼吁供应链加强协作、提升运行韧性并扩大行业代表性。",
+      "highlight": "AI硬件支撑高价值空运需求，在地缘与空域扰动常态化下，货代需强化替代航路与多通道运力备份。",
       "category": "市场与货代",
       "region": "全球",
       "statusTag": "意向/规划",
+      "serviceType": "",
       "publishedUtc": "2026-12-19T22:04:50Z",
       "publishedDate": "2026-12-20",
       "publishedBjt": "2026-12-20 06:04",
@@ -206,38 +223,49 @@
         }
       ],
       "sourceCount": 1,
+      "independentSourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
       "curated": true
     },
     {
       "id": "2026-12-20-fc954960",
-      "title": "菲律宾出口增长带动航空货运在当地外贸中作用提升",
+      "title": "阿联酋航空货运4至8月菲律宾出港货量同比增95%",
       "rawTitle": "Air cargo takes on bigger role as PH exports grow",
-      "summary": "据《马尼拉时报》报道，随着菲律宾出口增长，航空货运在当地对外贸易中正承担更大作用。原文未附具体正文，未披露出口增幅、主力空运货物品类、涉及机场口岸、执飞航司及运价走势等信息，仅体现出当地出口需求对航空货运渠道的依赖与作用上升。",
-      "highlight": "菲律宾出口增长或支撑区域空运需求，货代需关注当地口岸运力供给、腹舱配置及旺季仓位变化。",
+      "summary": "2026年上半年菲律宾商品出口达467.2亿美元。Emirates SkyCargo于4至8月承运菲律宾出港货物9,000吨，同比增95%，涵盖电子产品、生鲜、工业品与电商货；6月还承运100公斤地理标志芒果首次直出口比利时并分销德法西荷。",
+      "highlight": "菲律宾出口多元化及欧盟与阿联酋贸易框架演进，正持续拉动生鲜冷链、电子及电商空运出港需求。",
       "category": "市场与货代",
       "region": "中国与亚太",
       "statusTag": "数据/财报",
+      "serviceType": "",
       "publishedUtc": "2026-12-19T16:03:00Z",
       "publishedDate": "2026-12-20",
       "publishedBjt": "2026-12-20 00:03",
       "pubTs": 1797696180,
       "airports": [],
-      "carriers": [],
+      "carriers": [
+        "EK"
+      ],
       "ghas": [],
       "sources": [
         {
           "name": "The Manila Times",
-          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPUk9JWTVQTWZIbndHa0NZRU1fREJkc2FqM291aHBvWHFRTGVrSlZoRS1fVDlsWHluUDZoQjNnMXNBTjc2dUFCVndkanl6SDZzRDBNZzREdWd2MVlsNUVCb1BhRVdnbVNZNE9YcVpKMk9GQnFIbzNUam9JcGk3MGRfUjZUQmVja2JoUXV0LUVHN1pwUGFocU5mMG9nZGdKQTlBRkNhRVpUeWJVdEk2dktVWlpscVZ5aHVCdjJBT1dnTG5QUdIBxwFBVV95cUxQVU9NbVY5SjdWUFg3aTU5azVpdGNtVnl4MnhHTDhQUUtOcWxXRkoxc3FjRHBJVjF5UkxJdHhRQndQQjhaWnNkOWk4UGJFNllTS0NyR2ZxdXF5QUlrMVNUQ2dvTnhJckVpM0tJLWlVT05lUzNHaVRwY3FFTGl6Xy1NU0NCaF85TnQ1VVVNNlI1X01kSE9ITzB3c1hWNDFBbXVPTll2X2k0YUVFUHo5MVhiMS1zTTRkQ3JVdHBKY19aWjRmY1JqaDZV?oc=5",
+          "url": "https://www.manilatimes.net/2026/12/20/business/sunday-business-it/air-cargo-takes-on-bigger-role-as-ph-exports-grow/2494739",
           "date": "2026-12-20",
-          "direct": false,
+          "direct": true,
           "social": false
         }
       ],
       "sourceCount": 1,
+      "independentSourceCount": 1,
       "isSocialLead": false,
-      "jumps": [],
+      "jumps": [
+        {
+          "label": "EK 航司专馆",
+          "href": "carriers/ek.html",
+          "kind": "carrier"
+        }
+      ],
       "curated": true
     },
     {
@@ -275,7 +303,9 @@
       "sourceCount": 2,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 2,
+      "serviceType": ""
     },
     {
       "id": "2026-12-19-d76c43a6",
@@ -320,7 +350,9 @@
           "kind": "route"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-19-9f52a1fd",
@@ -371,7 +403,9 @@
           "kind": "route"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": "包机/加班"
     },
     {
       "id": "2026-12-19-4f3d61f4",
@@ -415,7 +449,9 @@
           "kind": "route"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-19-6d245bf9",
@@ -453,7 +489,9 @@
           "kind": "route"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-19-c33c1f69",
@@ -504,7 +542,9 @@
           "kind": "route"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-19-37d4ac5c",
@@ -542,7 +582,9 @@
           "kind": "route"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-5b58cb48",
@@ -572,7 +614,9 @@
       "sourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-17e7fd9e",
@@ -624,7 +668,9 @@
           "kind": "route"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 2,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-7314c26a",
@@ -667,7 +713,9 @@
           "kind": "airport"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-dbe27b56",
@@ -714,7 +762,9 @@
           "kind": "route"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 2,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-ce422f7e",
@@ -744,7 +794,9 @@
       "sourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-e1584e38",
@@ -774,7 +826,9 @@
       "sourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-4aa7fd12",
@@ -804,7 +858,9 @@
       "sourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-8806668d",
@@ -842,7 +898,9 @@
           "kind": "route"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-1c96e058",
@@ -897,7 +955,9 @@
           "kind": "airport"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-a8a2af07",
@@ -927,7 +987,9 @@
       "sourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-6895210a",
@@ -957,7 +1019,9 @@
       "sourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-3eb8a942",
@@ -1001,7 +1065,9 @@
           "kind": "route"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-1c2983e7",
@@ -1033,7 +1099,9 @@
       "sourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-54073d44",
@@ -1063,7 +1131,9 @@
       "sourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-f6dda31d",
@@ -1113,7 +1183,9 @@
           "kind": "airport"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-39e411fe",
@@ -1143,7 +1215,9 @@
       "sourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-7f78ae25",
@@ -1181,7 +1255,9 @@
           "kind": "route"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-c4ae7987",
@@ -1219,7 +1295,9 @@
           "kind": "route"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-2c9b54fb",
@@ -1270,7 +1348,9 @@
           "kind": "route"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 2,
+      "serviceType": "定期正班"
     },
     {
       "id": "2026-12-18-8cd57a0b",
@@ -1300,7 +1380,9 @@
       "sourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": "包机/加班"
     },
     {
       "id": "2026-12-18-72f16d18",
@@ -1330,7 +1412,9 @@
       "sourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-483a4bee",
@@ -1360,7 +1444,9 @@
       "sourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-bc0822a2",
@@ -1399,7 +1485,9 @@
       "sourceCount": 2,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 2,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-5a2c86f2",
@@ -1437,7 +1525,9 @@
           "kind": "route"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-560ef228",
@@ -1469,7 +1559,9 @@
       "sourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-9adf6aa7",
@@ -1512,7 +1604,9 @@
           "kind": "airport"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-eeaa7357",
@@ -1550,7 +1644,9 @@
           "kind": "route"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-54ddc1af",
@@ -1580,7 +1676,9 @@
       "sourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-b7e2a7bc",
@@ -1610,7 +1708,9 @@
       "sourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-15-70d9edb6",
@@ -1676,7 +1776,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 4,
+      "serviceType": "定期正班"
     },
     {
       "id": "2026-12-18-2004ff3f",
@@ -1706,7 +1808,9 @@
       "sourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-fb54203c",
@@ -1736,7 +1840,9 @@
       "sourceCount": 1,
       "isSocialLead": true,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-deafbf26",
@@ -1756,6 +1862,13 @@
       "ghas": [],
       "sources": [
         {
+          "name": "中新经纬",
+          "url": "https://www.jwview.com/jingwei/html/m/12-17/701067.shtml",
+          "date": "2026-12-17",
+          "direct": true,
+          "social": false
+        },
+        {
           "name": "中国交通新闻网",
           "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE45dGVBZUNweGJlTWlVc1BzV081SnNCdFRSRW9faFFCMGFSak1zYVRobm15VEV4Unk1YWFnZ3l2TVZOTFhVVEgwc0xmS19acHBnai1OTlcteXRVc1Fta0pZR2ln?oc=5",
           "date": "2026-12-18",
@@ -1764,12 +1877,6 @@
         {
           "name": "粤TV",
           "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5wQ3NSSmkzRWVrRExYcUhZeGRkZFI3ZlN4SmFCaWVlUHowREhrc3dhM1pBbmdJdFptYVQ5eVNSOHhDZzhVMHM2TkMyRlpEOEdIS3g0ekgxc2ozbzBVM3RnNzYwQ1VUQjlDNC1Wb09BYw?oc=5",
-          "date": "2026-12-17",
-          "direct": false
-        },
-        {
-          "name": "中新经纬",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1xLTVJYmdCbGdfX0xkNlgwdnhaY3E3U1hISFhBQ1hYV2dvSEthVng3bmJhNzNoNHBKcGR3YjVUaDYtcGVmdEVZM3N4SFdtX1V3dWY2dzFZcXhsNFg5LXRvbUdmRk5EMjg?oc=5",
           "date": "2026-12-17",
           "direct": false
         },
@@ -1795,7 +1902,49 @@
       "sourceCount": 6,
       "jumps": [],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 6,
+      "serviceType": ""
+    },
+    {
+      "id": "2026-12-18-8c31d50c",
+      "title": "DHL开通NBO至比利时每周定期货运航线",
+      "rawTitle": "DHL launches weekly Nairobi-Belgium cargo flights to boost exports",
+      "summary": "据Capital FM Africa报道，DHL已开通由NBO飞往比利时的每周定期货运航班，以助力当地出口贸易。原文未披露该航线的执飞机型、具体周班频次、比利时目的机场、货量及开航细则等信息，后续需以官方正式时刻公布为准。",
+      "highlight": "东非出口货源新增NBO直连比利时欧洲枢纽的定期运力，货代可跟进具体落地机场、机型与衔接时刻。",
+      "category": "航线与运力",
+      "region": "非洲",
+      "statusTag": "已生效/实飞",
+      "serviceType": "定期正班",
+      "publishedUtc": "2026-12-18T05:41:33Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 13:41",
+      "pubTs": 1797572493,
+      "airports": [
+        "NBO"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Capital FM Africa",
+          "url": "https://capitalfm.africa/dhl-launches-weekly-nairobi-belgium-cargo-flights-to-boost-exports/",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "NBO 航线检索",
+          "href": "routes.html#q=NBO",
+          "kind": "route"
+        }
+      ],
+      "curated": true
     },
     {
       "id": "2026-12-18-71aa882d",
@@ -1845,7 +1994,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 2,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-20e60fbd",
@@ -1919,7 +2070,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 6,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-986cd3b5",
@@ -1970,7 +2123,9 @@
           "kind": "route"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-5e403908",
@@ -2015,7 +2170,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 2,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-c7cbea10",
@@ -2045,7 +2202,9 @@
       "sourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-4aaf5c06",
@@ -2095,7 +2254,9 @@
           "kind": "route"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-c159b0c7",
@@ -2140,7 +2301,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-15-fbcc0cc9",
@@ -2201,7 +2364,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 2,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-4f4379f3",
@@ -2287,7 +2452,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 4,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-8a65950b",
@@ -2316,7 +2483,9 @@
       "sourceCount": 1,
       "jumps": [],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-901b8f32",
@@ -2359,7 +2528,9 @@
       "sourceCount": 3,
       "jumps": [],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 3,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-fa10630e",
@@ -2388,7 +2559,9 @@
       "sourceCount": 1,
       "jumps": [],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-4c3f5321",
@@ -2430,7 +2603,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-18-8b19df20",
@@ -2453,6 +2628,13 @@
       ],
       "ghas": [],
       "sources": [
+        {
+          "name": "Air Cargo News",
+          "url": "https://www.aircargonews.net/wp-admin/*",
+          "date": "2026-12-17",
+          "direct": true,
+          "social": false
+        },
         {
           "name": "Maui Now",
           "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOMFJ5aURseFBZWFd2OUVLWTNHS2hTOURzQmEteWFtOEoyN3RnWTBreElveUMyOWxOQ3ltcklxTDBNNHBSU2N4bG91Zkp1RElpaHg2OHNFTFlVdjJiZ1BZc0dSYmk1YjRGQUs3a2kzY2ZEWFVmcEZ5bFYxS3FVREE4U2dCbEtEYndPUVJIRWs5V2t0MDhsMl9jeWh4RDAwNko5NHdRTFQ1bkFrODl2b2FUZUN3NXdKSUxQTklmNzZMSGk?oc=5",
@@ -2478,13 +2660,6 @@
           "direct": false
         },
         {
-          "name": "Air Cargo News",
-          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE10bzhFd1FzWGF3TTlreTZRYmM4RTZrNE1xU3Q3TmhtMlVXTnVkeWp2bG9IYVlacWpEbWMzcFhvVktxR1NicTFXV0FscjcwRElH?oc=5",
-          "date": "2026-12-17",
-          "direct": false,
-          "social": false
-        },
-        {
           "name": "The Loadstar",
           "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZGJvVEhmTi1DM25YaDVWOXpOTmZaZGNTZGl2a2RrVU9KaDRSdTBYdXU3MHlpcXhZLTYzUWlqRFZPV1NIY3lobEV0Ui1QS0NLTGktNkhNTEx0ZG5jUmFmOW9XanpZVUJybDluemVpQXdwT1hZT2J0X0xLZmVGRXAzaEFfWWotMlNrRXdpY2xoZ2dvRmo5VzRjcA?oc=5",
           "date": "2026-12-17",
@@ -2501,7 +2676,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 6,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-eac3b7f0",
@@ -2538,7 +2715,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-a8009be6",
@@ -2596,7 +2775,9 @@
       "sourceCount": 5,
       "jumps": [],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 5,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-c8fbb433",
@@ -2664,7 +2845,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 2,
+      "serviceType": "定期正班"
     },
     {
       "id": "2026-12-17-78db3f9f",
@@ -2693,7 +2876,9 @@
       "sourceCount": 1,
       "jumps": [],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-eebe388e",
@@ -2723,7 +2908,9 @@
       "sourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-ca750200",
@@ -2786,7 +2973,9 @@
           "kind": "route"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 2,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-83a02a04",
@@ -2831,7 +3020,9 @@
           "kind": "carrier"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 2,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-d44f6a8c",
@@ -2868,7 +3059,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-e31c41c0",
@@ -2897,7 +3090,9 @@
       "sourceCount": 1,
       "jumps": [],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-61304468",
@@ -2927,7 +3122,9 @@
       "sourceCount": 1,
       "jumps": [],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-4a4fdb1e",
@@ -2956,7 +3153,9 @@
       "sourceCount": 1,
       "jumps": [],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-0d908c6a",
@@ -2985,7 +3184,9 @@
       "sourceCount": 1,
       "jumps": [],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-c67e4fca",
@@ -3027,7 +3228,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-15-75ae0271",
@@ -3097,7 +3300,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 6,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-e3d5bdc5",
@@ -3127,7 +3332,9 @@
       "sourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-e1ef1d8a",
@@ -3186,7 +3393,9 @@
       "sourceCount": 6,
       "jumps": [],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 6,
+      "serviceType": ""
     },
     {
       "id": "2026-12-16-831f258a",
@@ -3245,7 +3454,9 @@
       "sourceCount": 6,
       "jumps": [],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 4,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-d4cb5f99",
@@ -3290,7 +3501,49 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 2,
+      "serviceType": ""
+    },
+    {
+      "id": "2026-12-17-ba2381a6",
+      "title": "飞行员工会宣布对DHL旗下航司EAT发起警告性罢工",
+      "rawTitle": "Pilot union announces warning strike at DHL airline EAT",
+      "summary": "据Air Cargo News报道，飞行员工会宣布针对DHL旗下航司EAT发起警告性罢工。当前原文未附带正文细节，未披露罢工具体起止时间、持续时长、涉及机场及受影响航班范围，对其航空货运网络履约的实际冲击仍待后续通报确认。",
+      "highlight": "DHL旗下EAT面临罢工预警，建议货代密切跟进相关快件及货运航班动态并提前评估备选运力。",
+      "category": "突发与异常",
+      "region": "欧洲",
+      "statusTag": "运行预警",
+      "serviceType": "",
+      "publishedUtc": "2026-12-17T10:29:48Z",
+      "publishedDate": "2026-12-17",
+      "publishedBjt": "2026-12-17 18:29",
+      "pubTs": 1797503388,
+      "airports": [],
+      "carriers": [
+        "D0"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo News",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUVI5QkhSMzBlY3h0bktpMlVWOEJrTzA2QklRRjU5bHRzb28zU1lKc3FDaVpjeDBLc2ZSTHVGQXdRUVZ2UDhwRmJjZ3Zxby1OQldBaW1mTzhwRXBNY3J3UC1qbUNnUXlnN2RSRkhBeUtKYk1VcXE1RGYySFM2YVJHSG81Z2pLOUdMN2lmRVNnVV9Yd0N5bVhCUVpYdHo4NEFNUWkzX093dVhQQ0xKdGRJekxR?oc=5",
+          "date": "2026-12-17",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "D0 航司专馆",
+          "href": "carriers/d0.html",
+          "kind": "carrier"
+        }
+      ],
+      "curated": true
     },
     {
       "id": "2026-12-17-464c12a1",
@@ -3338,7 +3591,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 2,
+      "serviceType": "包机/加班"
     },
     {
       "id": "2026-12-17-9e2df083",
@@ -3395,7 +3650,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 4,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-404aaee8",
@@ -3438,7 +3695,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-3e36cccc",
@@ -3481,7 +3740,48 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
+    },
+    {
+      "id": "2026-12-17-fc26fe5f",
+      "title": "空客预测未来20年中国Freighter机队规模将翻倍以上",
+      "rawTitle": "空客：未来20年中国市场的全货机机队规模将增长超过一倍_7x24快讯_新浪财经",
+      "summary": "据财联社及新浪财经援引消息报道，空客预计未来20年内中国市场的Freighter机队规模将增长超过一倍。当前快讯未提供原文正文，未披露具体当前基数、预测绝对架次、细分机型构成（如宽体或窄体改装）及年均复合增长率等明细数据。",
+      "highlight": "该预测属长期市场展望而非实际订单或运力投放，可供从业者评估中国航空货运中长期机队扩容趋势。",
+      "category": "航司与机队",
+      "region": "中国与亚太",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-17T09:59:20Z",
+      "publishedDate": "2026-12-17",
+      "publishedBjt": "2026-12-17 17:59",
+      "pubTs": 1797501560,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "手机新浪网",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1HYThFNUxqVDFLUVV3akkxZWZaZDhMd0IzWi13Umk1a2lGbG9Tbjk2VXNaaldJbWR0WUFDbnBkYXVPV3B4NXk5eWRoSQ?oc=5",
+          "date": "2026-12-17",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "财联社",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9iUE9Qa21Hb1F5emZ0OGRxdldoclVialpDbkFxemhwa1hHT1BFaDEzZGNqZmNYVUJrQ0FycXJmRklFRFBIYnBXRw?oc=5",
+          "date": "2026-12-17",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 2,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
     },
     {
       "id": "2026-12-17-24a52ad5",
@@ -3510,7 +3810,9 @@
       "sourceCount": 1,
       "jumps": [],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-50da0bfc",
@@ -3547,7 +3849,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-16ae69d4",
@@ -3576,7 +3880,41 @@
       "sourceCount": 1,
       "jumps": [],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
+    },
+    {
+      "id": "2026-12-17-48e42464",
+      "title": "空客 A350F 完成首飞并正式启动逾九个月试飞验证",
+      "rawTitle": "Airbus A350F Freighter Takes First Flight",
+      "summary": "空客 A350F 测试机 MSN 700 完成4小时10分钟首飞，达25,000英尺，启动逾九个月试飞；MSN 701 正总装。该机航程8,700公里、业载111吨，搭载 Trent XWB-97，空客称最多降耗减排40%。",
+      "highlight": "新一代远程宽体 Freighter 迈出适航取证关键一步，后续关注试飞进度与首批交付排期。",
+      "category": "航司与机队",
+      "region": "全球",
+      "statusTag": "机队/基建",
+      "serviceType": "",
+      "publishedUtc": "2026-12-17T08:45:12Z",
+      "publishedDate": "2026-12-17",
+      "publishedBjt": "2026-12-17 16:45",
+      "pubTs": 1797497112,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "https://safariindia.com/",
+          "url": "https://safariindia.com/airbus-a350f-freighter-takes-first-flight/",
+          "date": "2026-12-17",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
     },
     {
       "id": "2026-12-17-c2ea946e",
@@ -3628,7 +3966,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 2,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-ba4440ba",
@@ -3689,7 +4029,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-7bcf5ad3",
@@ -3718,7 +4060,9 @@
       "sourceCount": 1,
       "jumps": [],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-8428cd0e",
@@ -3745,9 +4089,16 @@
           "date": "2026-12-17",
           "direct": false,
           "social": false
+        },
+        {
+          "name": "The Eastleigh Voice",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPZ1JvWmlvU1o0ZE9VNXpQUGpWbzNQa3NreUZjLXlpaXAyeWt1cVBlUy1nSWphR2pWVWpqczVWeExqUE1vaGVVQ3pqcFlSLWpITVRYdGZOVXl1elFxZ09oR2V0MFczdU1WSC1ZSTZnUDV6V0RIUGJsQ2RVTVpDZnUzNEwtSFVOcTR0SC1nWVJxaDlmNjJCUEliOU5aMGlGMEZPajJYeklvRHI5MkNFeldHYWQ5WHVxcTI2UHZJcTEyaWdLRmpnOWRYa1F3LWJ0dw?oc=5",
+          "date": "2026-12-16",
+          "direct": false,
+          "social": false
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
       "jumps": [
         {
           "label": "NBO 航线检索",
@@ -3756,7 +4107,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 2,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-1fe27013",
@@ -3785,7 +4138,9 @@
       "sourceCount": 1,
       "jumps": [],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-37298467",
@@ -3822,7 +4177,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-c11194ff",
@@ -3869,7 +4226,49 @@
       "sourceCount": 4,
       "jumps": [],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 4,
+      "serviceType": ""
+    },
+    {
+      "id": "2026-12-17-838fbca0",
+      "title": "KWI 机场恢复开放与中转航班，严格空域规则仍限制运行",
+      "rawTitle": "Kuwait International Airport Open Today As Transit Flights Return, But Strict Airspace Rules Still Limit Trips",
+      "summary": "据 International Business Times Australia 2026年12月17日报道，KWI 当日开放且中转航班回归，但严格空域规则仍限制行程。原文未披露受限范围、受影响航司及限制解除时间。",
+      "highlight": "经 KWI 中转或涉及相关空域的货代需实时核实航司最新动态与改航安排，防范时效延误及中转积压风险。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "statusTag": "运行预警",
+      "serviceType": "",
+      "publishedUtc": "2026-12-17T06:43:57Z",
+      "publishedDate": "2026-12-17",
+      "publishedBjt": "2026-12-17 14:43",
+      "pubTs": 1797489837,
+      "airports": [
+        "KWI"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "International Business Times Australia",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQcFlKVmdDdWpIbURwOUVZZG4xdWQwYzhkdERoS0ZnbHhZdWZFVDVGblRwWmljQUt0OXppQ3g2aHdrQTA2SU5YYjlvRGd2OWFBbTRXZWY1VFRZalFyZTd0bGFfMC1MdDlXVE9hT1FsQ24xUkF2bXc3VldZTVZpLXAwRjdJZ1dCVm5PeFl5d1RCbzBWUQ?oc=5",
+          "date": "2026-12-17",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "KWI 航线检索",
+          "href": "routes.html#q=KWI",
+          "kind": "route"
+        }
+      ],
+      "curated": true
     },
     {
       "id": "2026-12-17-fbb568aa",
@@ -3906,7 +4305,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-eb6df386",
@@ -3965,7 +4366,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 3,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-4b0e3b2a",
@@ -4010,7 +4413,9 @@
           "kind": "route"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-34291a48",
@@ -4047,7 +4452,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-04a3c192",
@@ -4087,7 +4494,9 @@
           "kind": "route"
         }
       ],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-e6d4fd3b",
@@ -4124,7 +4533,9 @@
       "sourceCount": 2,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-51799e6d",
@@ -4153,7 +4564,9 @@
       "sourceCount": 1,
       "jumps": [],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-e1a74766",
@@ -4196,7 +4609,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-17-2ae87b19",
@@ -4249,7 +4664,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-16-49624867",
@@ -4278,7 +4695,9 @@
       "sourceCount": 1,
       "jumps": [],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-16-b088cf89",
@@ -4328,7 +4747,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-16-574a73d6",
@@ -4408,7 +4829,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 5,
+      "serviceType": ""
     },
     {
       "id": "2026-12-16-58730a44",
@@ -4459,7 +4882,9 @@
       "sourceCount": 4,
       "jumps": [],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 3,
+      "serviceType": ""
     },
     {
       "id": "2026-12-16-ba11afd7",
@@ -4488,7 +4913,9 @@
       "sourceCount": 1,
       "jumps": [],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-16-555329fb",
@@ -4517,7 +4944,9 @@
       "sourceCount": 1,
       "jumps": [],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-16-97c6251a",
@@ -4559,7 +4988,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-16-6bec2bc5",
@@ -4608,7 +5039,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-16-bf671010",
@@ -4651,7 +5084,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-16-333ac09e",
@@ -4680,7 +5115,9 @@
       "sourceCount": 1,
       "jumps": [],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-16-8f77a4f4",
@@ -4709,7 +5146,9 @@
       "sourceCount": 1,
       "jumps": [],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": "包机/加班"
     },
     {
       "id": "2026-12-16-9d7ced55",
@@ -4752,7 +5191,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 2,
+      "serviceType": ""
     },
     {
       "id": "2026-12-16-9f12b13c",
@@ -4789,7 +5230,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-16-2b0f99d5",
@@ -4838,7 +5281,9 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-16-dcc6d431",
@@ -4887,7 +5332,41 @@
         }
       ],
       "curated": true,
-      "isSocialLead": false
+      "isSocialLead": false,
+      "independentSourceCount": 2,
+      "serviceType": ""
+    },
+    {
+      "id": "2026-12-16-0c087a9c",
+      "title": "斯里兰卡航空规划五年机队更新、新航线及 Freighter 试点",
+      "rawTitle": "Sri Lankan plans 5-year fleet overhaul, new routes, dedicated freighter pilot",
+      "summary": "据 EconomyNext 2026年12月16日报道，斯里兰卡航空规划实施五年机队更新方案，并同步推进新航线筹划与专职 Freighter 试点项目。原文未披露涉及机型、目标航线、试点班期、运力规模及资本开支等细节。",
+      "highlight": "目前仍处于战略规划阶段，并未形成既定运力投放，后续可关注其 Freighter 试点进展与航线衔接情况。",
+      "category": "航司与机队",
+      "region": "中国与亚太",
+      "statusTag": "意向/规划",
+      "serviceType": "",
+      "publishedUtc": "2026-12-16T09:58:55Z",
+      "publishedDate": "2026-12-16",
+      "publishedBjt": "2026-12-16 17:58",
+      "pubTs": 1797415135,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "EconomyNext",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNUXNJMDhCVDdhS1IyVm9FNHdDS0VLLWU1SkhycDRXcklMcmFSQUJBUnkxQm1mRHhKa0RUNTNSMEgyQnE3VVM0S2c0YnJCcFhjNjZfS195YVNscFc3ZFVXVXh5Q2hfaHBSSEhaNm9Pb2pIb3VvYkdhcmFoWFpGRm5Wb1YxMDF2VEZGRWktOC1ma0gzY3A2d3BpdS1Cd0x5TklnSU03djRDUkVZSWs?oc=5",
+          "date": "2026-12-16",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
     },
     {
       "id": "2026-12-16-d2994dee",
@@ -4925,6 +5404,40 @@
           "kind": "route"
         }
       ],
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
+    },
+    {
+      "id": "2026-12-16-71dd4767",
+      "title": "斯里兰卡航空就专职 Freighter 运营方案发出提案征集",
+      "rawTitle": "SriLankan Airlines invites proposals for dedicated freighter operations",
+      "summary": "据 Aviation Business News 2026年12月16日报道，斯里兰卡航空已发出提案征集，寻求专职 Freighter 运营方案。原文未披露征集截止日期、目标航线、合作模式、拟用机型及预计运力投入规模等具体条件。",
+      "highlight": "征集提案表明其有意布局专职货运运力，但方案与落地时间未定，相关货运运营商可关注后续采购进展。",
+      "category": "航司与机队",
+      "region": "中国与亚太",
+      "statusTag": "意向/规划",
+      "serviceType": "",
+      "publishedUtc": "2026-12-16T09:32:00Z",
+      "publishedDate": "2026-12-16",
+      "publishedBjt": "2026-12-16 17:32",
+      "pubTs": 1797413520,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Aviation Business News",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQWDJyYzM2cTVGTWJmREpkeTJqRUdsRkN0MGFJWW0xT1dtYzNXZmFNMExpTExiZ3VTYUNRNXFXeUwxRWVmZHN0YU9TLUJkbktBLUcxOXI2b3RpYXBHa0dUZUxFQTlXZFV4bFZLQWhkWjlMTXoyUHZicXZQc3k4b21ycjhIM1VHYkdjU3FIN3ZtNkEzbGRLYnJ6ZmVPbW0zNnZpS1FFcjJwY1I2M3J2YUxXZjNwanhEMUpVUklaUFlrcDhnWkk?oc=5",
+          "date": "2026-12-16",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
       "curated": true
     },
     {
@@ -4955,7 +5468,9 @@
       "sourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-16-e3aa5a08",
@@ -4985,7 +5500,9 @@
       "sourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     },
     {
       "id": "2026-12-16-72800783",
@@ -5015,7 +5532,9 @@
       "sourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
+      "curated": true,
+      "independentSourceCount": 1,
+      "serviceType": ""
     }
   ]
 }
