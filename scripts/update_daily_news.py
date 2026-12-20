@@ -19,7 +19,9 @@ import hashlib
 import html
 import json
 import os
+import random
 import re
+import shutil
 import ssl
 import subprocess
 import sys
@@ -127,15 +129,22 @@ BLOCKED_SOURCE_NAMES = {
     "simply wall st",
     "defense world",
     "etfdailynews",
+    "container news",
+    "national fisherman",
+    "国聘",
+    "智联招聘",
+    "前程无忧",
+    "猎聘",
+    "boss直聘",
 }
 
 NOISE_TITLE_PATTERNS = re.compile(
     r"(\bpodcast\b|\bwebinar\b|\bsponsored\b|\badvertorial\b|\bpartner content\b|\bwhite\s*paper\b|"
     r"\bstock price\b|\bshares bought\b|\bshares sold\b|\bshort interest\b|\bdividend\b|\bearnings call transcript\b|"
     r"\barchives$|\barchive$|^[A-Z0-9-]{4,8}\s*-\s*(?:Boeing|Airbus)\b|^log\s+in\s*-|\bmarket\s+to\s+reach\s+usd\b|\bcagr\b|"
-    r"哪家好|哪家适配性强|选型指南|评估指南|排行榜|推荐榜|冲刺纳斯达克|新股前瞻|医保质量|"
+    r"哪家好|哪家适配性强|选型指南|评估指南|排行榜|推荐榜|冲刺纳斯达克|新股前瞻|医保质量|操作客服专员|招聘简章|校园招聘|社会招聘|"
     r"\bhistory,\s*specs\s*&\s*stories\b|\bvintage\s+freighter\b|历史技术回顾|"
-    r"\bhead\s+of\s+communications\b|\bcorporate\s+branding\b|\belect\b.{0,40}\bboard\s+of\s+directors\b),
+    r"\bhead\s+of\s+communications\b|\bcorporate\s+branding\b|\belect\b.{0,40}\bboard\s+of\s+directors\b)",
     re.IGNORECASE,
 )
 
@@ -162,6 +171,7 @@ PURE_NON_AIR_NOISE = re.compile(
     r"\bsank\s+in\s+\d{4}\b|\bshipwreck\b|\boiled\s+birds\b|\braw\s+cashew\b|\bport\s+authority\s+handled\b|\bseaport\b|"
     r"\bgreat\s+lakes\s+freighter|\bst\.\s*marys\s+river|零星材料采购|招标公告|怎么走|能运.+吗|"
     r"\bmongla\s+port\b|\bjetty\s+pact\b|\beBL\s+adoption\b|\bbird\s+strike\b|\blightning\s+strike\b|"
+    r"\bport\s+of\s+(?:los\s+angeles|long\s+beach|rotterdam|antwerp|hamburg|savannah|felixstowe)\b|"
     r"\bsanta\s+monica\s+airport\b|\bdrone\s+incursion|\blng\s+cargo\s+handling\b)",
     re.IGNORECASE,
 )
@@ -564,23 +574,266 @@ def clean_google_news_title(title: str, source_name: str) -> tuple[str, str]:
 
 
 GOOGLE_RSS_LOCK = threading.Lock()
+BING_RSS_LOCK = threading.Lock()
+
+# 云端节点遇到 Google News 503 限流或个别直连源 Cloudflare 403 时的已验证 Bing News RSS 兜底查询
+BING_FALLBACK_QUERIES: dict[str, tuple[str, dict[str, str]]] = {
+    "aircargonews": ("site:aircargonews.net", {}),
+    "gn_trade_press": ("site:aircargonews.net OR site:cargofacts.com OR site:aircargoupdate.com OR site:asiacargonews.com", {}),
+    "gn_aeroroutes_cargo": ("site:aeroroutes.com cargo OR freighter OR 777F OR 747", {}),
+    "gn_global_aircargo": ("air cargo freighter airline", {}),
+    "gn_global_gha": ("airport cargo terminal Swissport dnata WFS Menzies SATS Hactl", {}),
+    "gn_emerging_regions": ("air cargo freighter Middle East Africa Latin America India", {}),
+    "gn_cn_aircargo": ("全货机 货运航线 航空货运 鄂州花湖", {"cc": "HK", "setlang": "zh-Hans"}),
+    "gn_disruption_airspace": ("airport cargo strike airspace disruption snowstorm", {}),
+}
+
+
+def _curl_fetch_bytes(url: str, headers: dict[str, str], timeout: int = 16) -> bytes:
+    curl_bin = shutil.which("curl")
+    if not curl_bin:
+        raise RuntimeError("curl binary unavailable")
+    cmd = [curl_bin, "-sSL", "--compressed", "-f", "--max-time", str(timeout)]
+    for k, v in headers.items():
+        cmd.extend(["-H", f"{k}: {v}"])
+    cmd.append(url)
+    proc = subprocess.run(cmd, capture_output=True, timeout=timeout + 4)
+    if proc.returncode != 0 or not proc.stdout:
+        err_msg = proc.stderr.decode("utf-8", errors="replace").strip() or f"curl exit {proc.returncode}"
+        raise RuntimeError(err_msg)
+    return proc.stdout
+
+
+def _http_fetch_with_retry(
+    url: str,
+    *,
+    lang: str = "en",
+    is_google: bool = False,
+    accept: str = "text/html,application/xhtml+xml,application/xml;q=0.9,application/rss+xml;q=0.8,*/*;q=0.7",
+    timeout: int = 15,
+    retries: int = 2,
+) -> bytes:
+    accept_lang = "zh-CN,zh;q=0.9,en;q=0.7" if lang == "zh" else "en-US,en;q=0.9"
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": accept,
+        "Accept-Language": accept_lang,
+        "Cache-Control": "no-cache",
+    }
+    if is_google:
+        headers["Cookie"] = "CONSENT=YES+cb.20230531-04-p0.en+FX+999"
+
+    last_exc: Exception | None = None
+    for attempt in range(retries + 1):
+        if attempt > 0:
+            time.sleep(1.6 * attempt + random.uniform(0.15, 0.55))
+        try:
+            # 首轮走标准库 urllib；重试轮次优先切换 curl（绕过部分 WAF / LiteSpeed 415 / Cloudflare TLS 指纹拦截）
+            if attempt > 0 and shutil.which("curl"):
+                return _curl_fetch_bytes(url, headers, timeout=timeout)
+            ctx = ssl.create_default_context()
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+                return resp.read()
+        except Exception as exc:
+            last_exc = exc
+            # 若首轮即遭遇 403/415，立即尝试一次 curl 无需等到下轮长睡眠
+            if attempt == 0 and isinstance(exc, urllib.error.HTTPError) and exc.code in (403, 415) and shutil.which("curl"):
+                try:
+                    return _curl_fetch_bytes(url, headers, timeout=timeout)
+                except Exception as curl_exc:
+                    last_exc = curl_exc
+    assert last_exc is not None
+    raise last_exc
+
+
+def _unwrap_bing_link(link: str) -> str:
+    if "bing.com/news/apiclick.aspx" not in link:
+        return link
+    try:
+        qs = urllib.parse.parse_qs(urllib.parse.urlparse(link).query)
+        real = (qs.get("url") or [""])[0].strip()
+        if real.startswith(("http://", "https://")):
+            return real
+    except Exception:
+        pass
+    return link
+
+
+def _filter_and_pack_item(
+    *,
+    feed: dict[str, Any],
+    mode: str,
+    title_raw: str,
+    desc_raw: str,
+    link_raw: str,
+    pub_raw: str,
+    src_name_raw: str,
+    src_home: str,
+    cutoff_utc: dt.datetime,
+    now_utc: dt.datetime,
+    used_bing_fallback: bool = False,
+) -> dict[str, Any] | None:
+    title = strip_html(title_raw)
+    link = _unwrap_bing_link(link_raw.strip())
+    src_name = src_name_raw.strip() or feed["name"]
+    if mode.startswith("google_rss") and not used_bing_fallback:
+        title, src_name = clean_google_news_title(title, src_name)
+    elif used_bing_fallback and (not src_name or "Wire" in src_name or "Aggregator" in src_name):
+        title, src_name = clean_google_news_title(title, src_name)
+
+    if not title or not link:
+        return None
+
+    src_lower = src_name.lower()
+    if any(bad in src_lower for bad in BLOCKED_SOURCE_NAMES):
+        return None
+    if NOISE_TITLE_PATTERNS.search(title):
+        return None
+
+    pub_dt = parse_pub_date(pub_raw)
+    if pub_dt is None:
+        return None
+    if pub_dt > now_utc + dt.timedelta(hours=2) or pub_dt < cutoff_utc:
+        return None
+
+    desc = strip_html(desc_raw)
+    if mode.startswith("google_rss") and not used_bing_fallback:
+        desc = ""
+    elif len(desc) > 520:
+        desc = desc[:520].rsplit(" ", 1)[0] + "..."
+
+    combined_text = f"{title} {desc}".strip()
+    match_target = combined_text if used_bing_fallback else title
+
+    if PURE_NON_AIR_NOISE.search(combined_text):
+        return None
+    if mode == "filtered":
+        if not AIR_CARGO_MUST_MATCH.search(combined_text):
+            return None
+    elif mode == "google_rss_zh":
+        if not ZH_AIR_CARGO_MUST_MATCH.search(match_target):
+            return None
+    elif mode == "google_rss_ops":
+        if not OPS_ALERT_MUST_MATCH.search(match_target):
+            return None
+    elif mode == "google_rss":
+        if not AIR_CARGO_MUST_MATCH.search(match_target) and feed["id"] != "gn_aeroroutes_cargo":
+            return None
+
+    is_direct_url = ("news.google.com" not in link) and ("bing.com/news/apiclick.aspx" not in link)
+    return {
+        "feedId": feed["id"],
+        "sourceName": src_name,
+        "sourceHome": src_home,
+        "tier": feed.get("tier", 3),
+        "lang": feed.get("lang", "en"),
+        "defaultRegion": feed.get("defaultRegion", "全球"),
+        "title": title,
+        "description": desc,
+        "url": link,
+        "isDirectUrl": is_direct_url,
+        "isSocial": False,
+        "publishedUtc": pub_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "publishedDate": pub_dt.astimezone(BEIJING_TZ).strftime("%Y-%m-%d"),
+        "publishedBjt": pub_dt.astimezone(BEIJING_TZ).strftime("%Y-%m-%d %H:%M"),
+        "pubTs": int(pub_dt.timestamp()),
+    }
+
+
+def _fetch_wp_json_fallback(feed: dict[str, Any], cutoff_utc: dt.datetime, now_utc: dt.datetime) -> list[dict[str, Any]] | None:
+    url = feed["url"].rstrip("/")
+    if not url.endswith("/feed"):
+        return None
+    wp_api_url = url[: -len("/feed")] + "/wp-json/wp/v2/posts?per_page=15"
+    raw = _http_fetch_with_retry(
+        wp_api_url,
+        lang=feed.get("lang", "en"),
+        accept="application/json,text/plain,*/*",
+        timeout=15,
+        retries=1,
+    )
+    posts = json.loads(raw.decode("utf-8", errors="replace"))
+    if not isinstance(posts, list):
+        return None
+    mode = feed.get("mode", "dedicated")
+    out: list[dict[str, Any]] = []
+    for p in posts:
+        if not isinstance(p, dict):
+            continue
+        t_obj = p.get("title")
+        e_obj = p.get("excerpt")
+        title_raw = t_obj.get("rendered", "") if isinstance(t_obj, dict) else str(t_obj or "")
+        desc_raw = e_obj.get("rendered", "") if isinstance(e_obj, dict) else str(e_obj or "")
+        pub_raw = (p.get("date_gmt") or p.get("date") or "").strip()
+        if pub_raw and not pub_raw.endswith("Z") and "+" not in pub_raw[10:]:
+            pub_raw += "Z"
+        packed = _filter_and_pack_item(
+            feed=feed,
+            mode=mode,
+            title_raw=title_raw,
+            desc_raw=desc_raw,
+            link_raw=str(p.get("link") or ""),
+            pub_raw=pub_raw,
+            src_name_raw=feed["name"],
+            src_home="",
+            cutoff_utc=cutoff_utc,
+            now_utc=now_utc,
+        )
+        if packed:
+            out.append(packed)
+    return out
 
 
 def fetch_single_feed(feed: dict[str, Any], cutoff_utc: dt.datetime, now_utc: dt.datetime) -> list[dict[str, Any]]:
     url = feed["url"]
     mode = feed.get("mode", "dedicated")
-    if mode.startswith("google_rss"):
-        with GOOGLE_RSS_LOCK:
-            time.sleep(0.35)
-            ctx = ssl.create_default_context()
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/xml, text/xml, */*"})
-            with urllib.request.urlopen(req, timeout=14, context=ctx) as resp:
-                xml_bytes = resp.read()
-    else:
-        ctx = ssl.create_default_context()
-        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/xml, text/xml, */*"})
-        with urllib.request.urlopen(req, timeout=14, context=ctx) as resp:
-            xml_bytes = resp.read()
+    lang = feed.get("lang", "en")
+    feed_id = feed["id"]
+    used_bing_fallback = False
+    xml_bytes: bytes | None = None
+    primary_err: Exception | None = None
+
+    try:
+        if mode.startswith("google_rss"):
+            with GOOGLE_RSS_LOCK:
+                time.sleep(0.95 + random.uniform(0.15, 0.5))
+                xml_bytes = _http_fetch_with_retry(url, lang=lang, is_google=True, timeout=15, retries=2)
+        else:
+            xml_bytes = _http_fetch_with_retry(url, lang=lang, is_google=False, timeout=15, retries=1)
+    except Exception as exc:
+        primary_err = exc
+
+    # 兜底通道 A：WordPress 站点（如 CargoForwarder Global 在云端偶发 415/403）自动切换 /wp-json/wp/v2/posts
+    if xml_bytes is None and not mode.startswith("google_rss") and url.rstrip("/").endswith("/feed"):
+        try:
+            wp_items = _fetch_wp_json_fallback(feed, cutoff_utc, now_utc)
+            if wp_items is not None:
+                print(f"[INFO] Feed recovered via WP REST API fallback ({feed['name']}): {len(wp_items)} items")
+                return wp_items
+        except Exception:
+            pass
+
+    # 兜底通道 B：Google News RSS 云端 503 限流或直连源 Cloudflare 403 时，自动切换已验证的 Bing News RSS
+    if xml_bytes is None and feed_id in BING_FALLBACK_QUERIES:
+        q_str, extra_params = BING_FALLBACK_QUERIES[feed_id]
+        params = {"q": q_str, "format": "rss", **extra_params}
+        bing_url = "https://www.bing.com/news/search?" + urllib.parse.urlencode(params)
+        try:
+            with BING_RSS_LOCK:
+                time.sleep(0.6 + random.uniform(0.1, 0.35))
+                candidate_bytes = _http_fetch_with_retry(bing_url, lang=lang, is_google=False, timeout=15, retries=1)
+            probe_txt = candidate_bytes[:260].decode("utf-8", errors="replace").lstrip()
+            if probe_txt.startswith("<?xml") or "<rss" in probe_txt:
+                xml_bytes = candidate_bytes
+                used_bing_fallback = True
+                print(f"[INFO] Feed recovered via Bing News RSS fallback ({feed['name']})")
+        except Exception:
+            pass
+
+    if xml_bytes is None:
+        assert primary_err is not None
+        raise primary_err
 
     items_out: list[dict[str, Any]] = []
 
@@ -622,6 +875,11 @@ def fetch_single_feed(feed: dict[str, Any], cutoff_utc: dt.datetime, now_utc: dt
                 or ""
             )
             src_el = node.find("source")
+            if src_el is None:
+                for child in node:
+                    if child.tag.endswith("}Source") or child.tag == "Source":
+                        src_el = child
+                        break
             if src_el is not None and (src_el.text or "").strip():
                 src_name = (src_el.text or "").strip()
                 src_home = (src_el.attrib.get("url") or "").strip()
@@ -629,70 +887,21 @@ def fetch_single_feed(feed: dict[str, Any], cutoff_utc: dt.datetime, now_utc: dt
                 src_name = feed["name"]
                 src_home = ""
 
-        title = strip_html(title)
-        if mode.startswith("google_rss"):
-            title, src_name = clean_google_news_title(title, src_name)
-
-        if not title or not link:
-            continue
-
-        # 过滤低质源
-        src_lower = src_name.lower()
-        if any(bad in src_lower for bad in BLOCKED_SOURCE_NAMES):
-            continue
-        if NOISE_TITLE_PATTERNS.search(title):
-            continue
-
-        pub_dt = parse_pub_date(pub_raw)
-        if pub_dt is None:
-            continue
-        # 拒绝未来异常时间（容忍 +2h 时钟偏差）与超出窗口旧闻
-        if pub_dt > now_utc + dt.timedelta(hours=2) or pub_dt < cutoff_utc:
-            continue
-
-        desc = strip_html(desc_raw)
-        # Google News 的 description 往往只是重复标题，置空防干扰
-        if mode.startswith("google_rss"):
-            desc = ""
-        elif len(desc) > 520:
-            desc = desc[:520].rsplit(" ", 1)[0] + "..."
-
-        combined_text = f"{title} {desc}"
-
-        # 相关性过滤
-        if PURE_NON_AIR_NOISE.search(combined_text):
-            continue
-        if mode == "filtered":
-            if not AIR_CARGO_MUST_MATCH.search(combined_text):
-                continue
-        elif mode == "google_rss_zh":
-            if not ZH_AIR_CARGO_MUST_MATCH.search(title):
-                continue
-        elif mode == "google_rss_ops":
-            if not OPS_ALERT_MUST_MATCH.search(title):
-                continue
-        elif mode == "google_rss":
-            if not AIR_CARGO_MUST_MATCH.search(title) and feed["id"] != "gn_aeroroutes_cargo":
-                continue
-
-        is_direct_url = "news.google.com" not in link
-        items_out.append({
-            "feedId": feed["id"],
-            "sourceName": src_name,
-            "sourceHome": src_home,
-            "tier": feed.get("tier", 3),
-            "lang": feed.get("lang", "en"),
-            "defaultRegion": feed.get("defaultRegion", "全球"),
-            "title": title,
-            "description": desc,
-            "url": link,
-            "isDirectUrl": is_direct_url,
-            "isSocial": False,
-            "publishedUtc": pub_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "publishedDate": pub_dt.astimezone(BEIJING_TZ).strftime("%Y-%m-%d"),
-            "publishedBjt": pub_dt.astimezone(BEIJING_TZ).strftime("%Y-%m-%d %H:%M"),
-            "pubTs": int(pub_dt.timestamp()),
-        })
+        packed = _filter_and_pack_item(
+            feed=feed,
+            mode=mode,
+            title_raw=title,
+            desc_raw=desc_raw,
+            link_raw=link,
+            pub_raw=pub_raw,
+            src_name_raw=src_name,
+            src_home=src_home,
+            cutoff_utc=cutoff_utc,
+            now_utc=now_utc,
+            used_bing_fallback=used_bing_fallback,
+        )
+        if packed:
+            items_out.append(packed)
 
     return items_out
 
