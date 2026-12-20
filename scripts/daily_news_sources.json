@@ -1,21 +1,21 @@
 {
-  "version": "1.1.0",
-  "description": "全球空运每日动态云端采集信源矩阵（15路主流权威RSS/聚合源 + 24个硬核白名单官方X账号突发线索补充层）",
+  "version": "1.2.0",
+  "description": "全球空运每日动态云端采集信源矩阵（24路主流权威RSS/定向聚合源 + 32个官方白名单X账号突发线索补充层）",
   "xWhitelist": {
     "enabled": true,
     "note": "仅作突发线索与预警补充；无主流媒体交叉印证的纯X推文强制标记为『社媒线索/待核』，后续主流媒体跟进后自动合并转正",
     "groups": [
       {
         "id": "x_ops_regulators",
-        "label": "空域空管、航线时刻与工会预警",
-        "handles": ["aeroroutes", "flightradar24", "eurocontrol", "FAANews", "EASA", "VCockpit", "RadarBoxCom"],
+        "label": "空域空管、海关监管、航线时刻与工会预警",
+        "handles": ["aeroroutes", "flightradar24", "eurocontrol", "FAANews", "EASA", "VCockpit", "RadarBoxCom", "CBP"],
         "mustMatchCargoOrOps": true,
         "defaultRegion": "全球"
       },
       {
         "id": "x_cargo_press",
-        "label": "全球空运垂直媒体快讯",
-        "handles": ["TheLoadstar", "AirCargoNews", "CargoFacts", "AirCargoWeek", "PayloadAsia", "stat_times"],
+        "label": "全球空运垂直媒体与运价数据机构",
+        "handles": ["TheLoadstar", "AirCargoNews", "CargoFacts", "AirCargoWeek", "PayloadAsia", "stat_times", "WorldACD", "joinxeneta"],
         "mustMatchCargoOrOps": true,
         "defaultRegion": "全球"
       },
@@ -28,10 +28,17 @@
       },
       {
         "id": "x_hubs_gha",
-        "label": "核心货运枢纽机场、GHA与IATA",
+        "label": "欧洲核心货运枢纽机场、GHA与IATA",
         "handles": ["IATA", "BrusselsAirport", "LiegeAirport", "Fraport", "Schiphol", "dnata"],
         "mustMatchCargoOrOps": true,
         "defaultRegion": "欧洲"
+      },
+      {
+        "id": "x_global_carriers_hubs",
+        "label": "亚太中东主力航司、香港枢纽与全球GHA",
+        "handles": ["cathaypacific", "etihad", "HKAirport", "Swissport"],
+        "mustMatchCargoOrOps": true,
+        "defaultRegion": "全球"
       }
     ]
   },
@@ -73,6 +80,15 @@
       "defaultRegion": "欧洲"
     },
     {
+      "id": "worldacd",
+      "name": "WorldACD Market Data",
+      "url": "https://www.worldacd.com/feed/",
+      "mode": "dedicated",
+      "tier": 1,
+      "lang": "en",
+      "defaultRegion": "全球"
+    },
+    {
       "id": "stattimes",
       "name": "STAT Times",
       "url": "https://www.stattimes.com/feed",
@@ -85,6 +101,15 @@
       "id": "theloadstar",
       "name": "The Loadstar",
       "url": "https://theloadstar.com/feed/",
+      "mode": "filtered",
+      "tier": 2,
+      "lang": "en",
+      "defaultRegion": "全球"
+    },
+    {
+      "id": "flightglobal",
+      "name": "FlightGlobal",
+      "url": "https://www.flightglobal.com/rss",
       "mode": "filtered",
       "tier": 2,
       "lang": "en",
@@ -118,6 +143,15 @@
       "defaultRegion": "全球"
     },
     {
+      "id": "cbp_trade",
+      "name": "U.S. CBP Trade Official",
+      "url": "https://www.cbp.gov/rss/trade",
+      "mode": "customs_filtered",
+      "tier": 1,
+      "lang": "en",
+      "defaultRegion": "北美"
+    },
+    {
       "id": "gn_trade_press",
       "name": "Trade Press Aggregator",
       "url": "https://news.google.com/rss/search?q=(site:aircargonews.net+OR+site:cargofacts.com+OR+site:caasint.com+OR+site:aircargoupdate.com+OR+site:asiacargonews.com+OR+site:aviationbusinessnews.com/cargo)+when:4d&hl=en-US&gl=US&ceid=US:en",
@@ -145,6 +179,24 @@
       "defaultRegion": "全球"
     },
     {
+      "id": "gn_rates_benchmarks",
+      "name": "Air Freight Rate & Forwarder Reports",
+      "url": "https://news.google.com/rss/search?q=(WorldACD+OR+%22TAC+Index%22+OR+%22Baltic+Air+Freight%22+OR+Xeneta+OR+Freightos+OR+Rotate+OR+%22DHL+Global+Forwarding%22+OR+%22Kuehne%2BNagel%22+OR+DSV)+(%22air+cargo%22+OR+%22air+freight%22+OR+airfreight+OR+tonnage+OR+%22spot+rates%22+OR+capacity)+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "mode": "google_rss",
+      "tier": 2,
+      "lang": "en",
+      "defaultRegion": "全球"
+    },
+    {
+      "id": "gn_carrier_hub_releases",
+      "name": "Carrier & Hub Official Releases",
+      "url": "https://news.google.com/rss/search?q=(%22Cathay+Cargo%22+OR+%22Lufthansa+Cargo%22+OR+%22Qatar+Airways+Cargo%22+OR+%22Emirates+SkyCargo%22+OR+Cargolux+OR+%22Turkish+Cargo%22+OR+%22Etihad+Cargo%22+OR+%22Atlas+Air%22+OR+%22DHL+Aviation%22+OR+%22DHL+Express%22+OR+%22FedEx+Express%22+OR+%22UPS+Airlines%22+OR+Fraport+OR+Schiphol+OR+%22Liege+Airport%22+OR+HKIA)+(%22air+cargo%22+OR+freighter+OR+cargo+OR+route+OR+tonnage)+when:5d&hl=en-US&gl=US&ceid=US:en",
+      "mode": "google_rss",
+      "tier": 2,
+      "lang": "en",
+      "defaultRegion": "全球"
+    },
+    {
       "id": "gn_global_gha",
       "name": "Global GHA & Terminal Wire",
       "url": "https://news.google.com/rss/search?q=(%22cargo+terminal%22+OR+%22cargo+handling%22+OR+Swissport+OR+dnata+OR+%22Worldwide+Flight+Services%22+OR+%22Menzies+Aviation%22+OR+SATS+OR+Hactl+OR+Celebi+OR+PACTL)+(cargo+OR+freight+OR+airport)+when:4d&hl=en-US&gl=US&ceid=US:en",
@@ -163,9 +215,36 @@
       "defaultRegion": "全球"
     },
     {
+      "id": "gn_customs_airspace",
+      "name": "Customs Compliance & Airspace Alerts",
+      "url": "https://news.google.com/rss/search?q=(CBP+OR+%22de+minimis%22+OR+%22Section+321%22+OR+%22Entry+Type+86%22+OR+ICS2+OR+ACAS+OR+EASA+OR+FAA+OR+EUROCONTROL+OR+CZIB+OR+%22airspace+closure%22)+(%22air+cargo%22+OR+%22air+freight%22+OR+freighter+OR+%22e-commerce%22+OR+customs+OR+airspace+OR+overflight)+when:5d&hl=en-US&gl=US&ceid=US:en",
+      "mode": "google_rss_customs_ops",
+      "tier": 1,
+      "lang": "en",
+      "defaultRegion": "全球"
+    },
+    {
       "id": "gn_cn_aircargo",
       "name": "中国与亚太口岸货运动态",
       "url": "https://news.google.com/rss/search?q=(%22%E5%85%A8%E8%B4%A7%E6%9C%BA%22+OR+%22%E8%B4%A7%E8%BF%90%E8%88%AA%E7%BA%BF%22+OR+%22%E8%88%AA%E7%A9%BA%E8%B4%A7%E8%BF%90%22+OR+%22%E5%9B%BD%E9%99%85%E8%B4%A7%E7%AB%99%22+OR+%22%E9%84%82%E5%B7%9E%E8%8A%B1%E6%B9%96%22)+-site:weibo.com+-site:sohu.com+-site:163.com+when:4d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "mode": "google_rss_zh",
+      "tier": 2,
+      "lang": "zh",
+      "defaultRegion": "中国与亚太"
+    },
+    {
+      "id": "gn_cn_carriers",
+      "name": "中国主力货运航司与包机专线",
+      "url": "https://news.google.com/rss/search?q=(%22%E5%9B%BD%E8%B4%A7%E8%88%AA%22+OR+%22%E4%B8%9C%E8%88%AA%E7%89%A9%E6%B5%81%22+OR+%22%E4%B8%AD%E8%B4%A7%E8%88%AA%22+OR+%22%E5%8D%97%E8%88%AA%E7%89%A9%E6%B5%81%22+OR+%22%E9%A1%BA%E4%B8%B0%E8%88%AA%E7%A9%BA%22+OR+%22%E4%BA%AC%E4%B8%9C%E8%88%AA%E7%A9%BA%22+OR+%22%E5%9C%86%E9%80%9A%E8%88%AA%E7%A9%BA%22+OR+%22%E4%B8%AD%E5%B7%9E%E8%88%AA%E7%A9%BA%22+OR+%22%E9%BE%99%E6%B5%A9%E8%88%AA%E7%A9%BA%22+OR+%22%E9%87%91%E9%B9%8F%E8%88%AA%E7%A9%BA%22+OR+%22%E5%9B%BD%E6%B3%B0%E8%B4%A7%E8%BF%90%22)+(%E8%88%AA%E7%BA%BF+OR+%E5%85%A8%E8%B4%A7%E6%9C%BA+OR+%E5%8C%85%E6%9C%BA+OR+%E5%BC%80%E8%88%AA+OR+%E8%B4%A7%E8%BF%90+OR+%E8%BF%90%E5%8A%9B)+-site:weibo.com+-site:sohu.com+-site:163.com+when:5d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "mode": "google_rss_zh",
+      "tier": 2,
+      "lang": "zh",
+      "defaultRegion": "中国与亚太"
+    },
+    {
+      "id": "gn_cn_caac_hubs",
+      "name": "中国民航监管与核心口岸专线",
+      "url": "https://news.google.com/rss/search?q=(site:caacnews.com.cn+OR+site:carnoc.com+OR+%22%E6%B0%91%E8%88%AA%E5%B1%80%22+OR+%22%E6%B5%B7%E5%85%B3%E6%80%BB%E7%BD%B2%22+OR+%22%E6%B5%A6%E4%B8%9C%E6%9C%BA%E5%9C%BA%22+OR+%22%E7%99%BD%E4%BA%91%E6%9C%BA%E5%9C%BA%22+OR+%22%E6%B7%B1%E5%9C%B3%E6%9C%BA%E5%9C%BA%22+OR+%22%E9%84%82%E5%B7%9E%E8%8A%B1%E6%B9%96%22+OR+%22%E9%83%91%E5%B7%9E%E6%9C%BA%E5%9C%BA%22+OR+%22%E9%A6%99%E6%B8%AF%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA%22)+(%E8%B4%A7%E8%BF%90+OR+%E5%85%A8%E8%B4%A7%E6%9C%BA+OR+%E8%B4%A7%E9%82%AE+OR+%E5%9B%BD%E9%99%85%E8%B4%A7%E7%AB%99+OR+%E8%B7%A8%E5%A2%83%E7%94%B5%E5%95%86)+-site:weibo.com+-site:sohu.com+-site:163.com+when:5d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
       "mode": "google_rss_zh",
       "tier": 2,
       "lang": "zh",

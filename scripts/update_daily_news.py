@@ -119,8 +119,16 @@ BLOCKED_SOURCE_NAMES = {
     "weibo",
     "知乎",
     "搜狐",
+    "sohu",
     "网易",
+    "163.com",
     "百家号",
+    "百度",
+    "证券之星",
+    "webull",
+    "运输人网",
+    "国家大学生就业服务平台",
+    "afloat",
     "抖音",
     "it之家",
     "同花顺",
@@ -161,7 +169,8 @@ NOISE_TITLE_PATTERNS = re.compile(
     r"(\bpodcast\b|\bwebinar\b|\bsponsored\b|\badvertorial\b|\bpartner content\b|\bwhite\s*paper\b|"
     r"\bstock price\b|\bshares bought\b|\bshares sold\b|\bshort interest\b|\bdividend\b|\bearnings call transcript\b|"
     r"\barchives$|\barchive$|^[A-Z0-9-]{4,8}\s*-\s*(?:Boeing|Airbus)\b|^log\s+in\s*-|\bmarket\s+to\s+reach\s+usd\b|\bcagr\b|"
-    r"哪家好|哪家适配性强|选型指南|评估指南|排行榜|推荐榜|冲刺纳斯达克|新股前瞻|医保质量|操作客服专员|招聘简章|校园招聘|社会招聘|"
+    r"哪家好|哪家适配性强|选型指南|评估指南|排行榜|推荐榜|冲刺纳斯达克|新股前瞻|医保质量|操作客服专员|招聘简章|校园招聘|社会招聘|校招|管培|"
+    r"股票行情|主力资金|股吧|股票怎么查|^公司名片_|Cargo\s+Shots\s+by\s+The\s+STAT|"
     r"\bhistory,\s*specs\s*&\s*stories\b|\bvintage\s+freighter\b|历史技术回顾|"
     r"\bhead\s+of\s+communications\b|\bcorporate\s+branding\b|\belect\b.{0,40}\bboard\s+of\s+directors\b)",
     re.IGNORECASE,
@@ -173,8 +182,9 @@ AIR_CARGO_MUST_MATCH = re.compile(
     r"\bcargo\s+airline|\bcargo\s+flight|\bcargo\s+terminal|\bcargo\s+handling|"
     r"\bcargo\s+village|\bcargo\s+hub|\bcargo\s+capacity|\bcargo\s+volume|\bcargo\s+tonnage|"
     r"\bbelly\s+cargo|\bbellyhold\b|\bmain[- ]deck\b|\bp2f\b|\bbdsf\b|\bbcf\b|\bersf\b|"
-    r"\b777f\b|\b777-8f\b|\b747-8f\b|\b747-400f\b|\b767-300f\b|\b767f\b|\ba330f\b|\ba350f\b|\ba321f\b|\ba321p2f\b|\ba330p2f\b|"
+    r"\b777f\b|\b777-8f\b|\b747-8f\b|\b747-400f\b|\b767-300f\b|\b767f\b|\bmd-11f\b|\b757-200pf\b|\b737-800bcf\b|\ba330f\b|\ba350f\b|\ba321f\b|\ba321p2f\b|\ba330p2f\b|"
     r"\buld\b|\biata\b|\bacas\b|\bics2\b|\bgroud\s+handl|\bgha\b|\bgsa\b|\bacmi\b|"
+    r"\bworldacd\b|\btac\s+index\b|\bbaltic\s+air\b|\bfreightos\s+air\b|"
     r"\blufthansa\s+cargo|\bcathay\s+cargo|\bqatar\s+airways\s+cargo|\bskycargo\b|\bturkish\s+cargo|"
     r"\bcargolux\b|\batlas\s+air|\bkalitta\b|\bdhl\s+aviation|\bdhl\s+express|\bfedex\s+express|\bups\s+airlines|"
     r"\bcma\s+cgm\s+air|\bmsc\s+air\s+cargo|\bethiopian\s+cargo|\bsaudia\s+cargo|\betihad\s+cargo|"
@@ -191,20 +201,32 @@ PURE_NON_AIR_NOISE = re.compile(
     r"\bgreat\s+lakes\s+freighter|\bst\.\s*marys\s+river|\btug(?:boat)?\b|\bbulk\s+carrier\b|零星材料采购|招标公告|怎么走|能运.+吗|"
     r"\bmongla\s+port\b|\bjetty\s+pact\b|\beBL\s+adoption\b|\bbird\s+strike\b|\blightning\s+strike\b|"
     r"\bport\s+of\s+(?:los\s+angeles|long\s+beach|rotterdam|antwerp|hamburg|savannah|felixstowe)\b|"
-    r"\bsanta\s+monica\s+airport\b|\bdrone\s+incursion|\blng\s+cargo\s+handling\b)",
+    r"\bsanta\s+monica\s+airport\b|\bdrone\s+incursion|\blng\s+cargo\s+handling\b|"
+    r"\bmaiden\s+call\b.{0,35}\bport\b|\bfestive\s+travel\s+surge\b|\bmillion\s+passengers\s+and\s+[\d.]+\s+million\s+bags\b|"
+    r"\bfedex\s+air\s+player\b|\bmarijuana\b|\bcocaine\b|\bmethamphetamine\b|\bheroin\b|\bkhat\b)",
     re.IGNORECASE,
 )
 
 OPS_ALERT_MUST_MATCH = re.compile(
     r"(\bstrike\b|\bwalkout\b|\bindustrial\s+action\b|\bairspace\b|\bconflict\s+zone\b|\bczib\b|"
     r"\bsnowstorm\b|\bblizzard\b|\btyphoon\b|\bhurricane\b|\bvolcanic\s+ash\b|\bde-icing\b|"
-    r"\bsingle\s+runway\b|\brunway\s+clos|\bairport\s+clos|\batc\s+outage\b|\bground\s+stop\b)",
+    r"\bsingle\s+runway\b|\brunway\s+clos|\bairport\s+clos|\batc\s+outage\b|\bground\s+stop\b|"
+    r"\boverflight\b|\bnotam\b)",
+    re.IGNORECASE,
+)
+
+CUSTOMS_COMPLIANCE_MUST_MATCH = re.compile(
+    r"(\bde\s+minimis\b|\bsection\s+321\b|\bentry\s+type\s+86\b|\btype\s+86\b|\bacas\b|"
+    r"\bair\s+cargo\s+advance\s+screening\b|\bics2\b|\bimport\s+control\s+system\s+2\b|"
+    r"\bsection\s+301\b|\buflpa\b|\bwithhold\s+release\s+order\b|\bforced\s+labor\b|"
+    r"\btariff(?:s)?\b.{0,45}\b(?:air|cargo|freight|e-commerce|parcel|express|china|import)\b|"
+    r"\b(?:air\s+cargo|air\s+freight|e-commerce|parcel|express\s+consignment)\b.{0,45}\b(?:customs|cbp|tariff|clearance|compliance|screening)\b)",
     re.IGNORECASE,
 )
 
 ZH_AIR_CARGO_MUST_MATCH = re.compile(
-    r"(全货机|货机|货运航线|客改货|航空货运|航空物流|国际货站|机场货站|货邮吞吐|腹舱|跨境电商空运|"
-    r"鄂州花湖|国货航|东航物流|中货航|南航物流|顺丰航空|京东航空|圆通航空|中州航空|龙浩航空|川航物流|邮政航空)"
+    r"(全货机|货机|货运航线|货运包机|定班包机|客改货|航空货运|航空物流|国际货站|机场货站|货邮吞吐|货邮量|腹舱|跨境电商空运|航空口岸|空港口岸|"
+    r"鄂州花湖|国货航|东航物流|中货航|南航物流|南货航|顺丰航空|京东航空|圆通航空|中州航空|龙浩航空|金鹏航空|川航物流|邮政航空|国泰货运)"
 )
 
 # 严格屏蔽英文大写常见词被误认为 IATA 机场三字码
@@ -606,12 +628,20 @@ BING_RSS_LOCK = threading.Lock()
 # 云端节点遇到 Google News 503 限流或个别直连源 Cloudflare 403 时的已验证 Bing News RSS 兜底查询
 BING_FALLBACK_QUERIES: dict[str, tuple[str, dict[str, str]]] = {
     "aircargonews": ("site:aircargonews.net", {}),
+    "worldacd": ("site:worldacd.com air cargo rates tonnage", {}),
+    "flightglobal": ("site:flightglobal.com air cargo OR freighter OR P2F", {}),
+    "cbp_trade": ("site:cbp.gov air cargo OR de minimis OR Section 321 OR tariff OR Withhold Release Order", {}),
     "gn_trade_press": ("site:aircargonews.net OR site:cargofacts.com OR site:aircargoupdate.com OR site:asiacargonews.com", {}),
     "gn_aeroroutes_cargo": ("site:aeroroutes.com cargo OR freighter OR 777F OR 747", {}),
     "gn_global_aircargo": ("air cargo freighter airline", {}),
+    "gn_rates_benchmarks": ("WorldACD OR TAC Index OR Xeneta OR Freightos air cargo rates tonnage", {}),
+    "gn_carrier_hub_releases": ("Cathay Cargo OR Lufthansa Cargo OR Qatar Airways Cargo OR Emirates SkyCargo OR Cargolux OR Atlas Air freighter", {}),
     "gn_global_gha": ("airport cargo terminal Swissport dnata WFS Menzies SATS Hactl", {}),
     "gn_emerging_regions": ("air cargo freighter Middle East Africa Latin America India", {}),
+    "gn_customs_airspace": ("CBP de minimis Section 321 ICS2 EASA FAA air cargo airspace", {}),
     "gn_cn_aircargo": ("全货机 货运航线 航空货运 鄂州花湖", {"cc": "HK", "setlang": "zh-Hans"}),
+    "gn_cn_carriers": ("国货航 东航物流 南航物流 顺丰航空 京东航空 圆通航空 全货机 航线", {"cc": "HK", "setlang": "zh-Hans"}),
+    "gn_cn_caac_hubs": ("中国民航网 民航局 海关总署 浦东机场 白云机场 深圳机场 鄂州花湖 货运", {"cc": "HK", "setlang": "zh-Hans"}),
     "gn_disruption_airspace": ("airport cargo strike airspace disruption snowstorm", {}),
 }
 
@@ -738,11 +768,21 @@ def _filter_and_pack_item(
     if mode == "filtered":
         if not AIR_CARGO_MUST_MATCH.search(combined_text):
             return None
+    elif mode == "customs_filtered":
+        if not (AIR_CARGO_MUST_MATCH.search(combined_text) or CUSTOMS_COMPLIANCE_MUST_MATCH.search(combined_text)):
+            return None
     elif mode == "google_rss_zh":
         if not ZH_AIR_CARGO_MUST_MATCH.search(match_target):
             return None
     elif mode == "google_rss_ops":
         if not OPS_ALERT_MUST_MATCH.search(match_target):
+            return None
+    elif mode == "google_rss_customs_ops":
+        if not (
+            AIR_CARGO_MUST_MATCH.search(match_target)
+            or OPS_ALERT_MUST_MATCH.search(match_target)
+            or CUSTOMS_COMPLIANCE_MUST_MATCH.search(match_target)
+        ):
             return None
     elif mode == "google_rss":
         if not AIR_CARGO_MUST_MATCH.search(match_target) and feed["id"] != "gn_aeroroutes_cargo":
@@ -1067,7 +1107,11 @@ def fetch_x_whitelist_leads(
 
         grp = tw["group"]
         if grp.get("mustMatchCargoOrOps", True):
-            if not (AIR_CARGO_MUST_MATCH.search(clean_txt) or X_OPS_DISRUPTION_MATCH.search(clean_txt)):
+            if not (
+                AIR_CARGO_MUST_MATCH.search(clean_txt)
+                or X_OPS_DISRUPTION_MATCH.search(clean_txt)
+                or CUSTOMS_COMPLIANCE_MUST_MATCH.search(clean_txt)
+            ):
                 continue
 
         pub_dt = parse_pub_date(tw["createdRaw"])
