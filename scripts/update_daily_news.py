@@ -2459,8 +2459,8 @@ def enrich_clusters(
 
 
 def bump_cache_query_in_html(version_tag: str) -> None:
-    """自动刷新 daily-news.html 与 index.html 中 daily-news-data.js?v= 的版本号，穿透 CDN 缓存。"""
-    for html_name in ("daily-news.html", "index.html"):
+    """自动刷新 daily-news.html、index.html 与 bot-intel.html 中 daily-news-data.js?v= 的版本号，穿透 CDN 缓存并保持实时去重联动。"""
+    for html_name in ("daily-news.html", "index.html", "bot-intel.html"):
         p = SITE_ROOT / html_name
         if not p.exists():
             continue

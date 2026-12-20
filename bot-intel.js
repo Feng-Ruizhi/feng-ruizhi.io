@@ -1,39 +1,37 @@
-/* Bot 增量快讯前端交互（纯静态零依赖，URL Hash 双向状态恢复，与 daily-news.js 完全独立） */
+/* FRZ- Bot 增量快讯前端交互（纯静态零依赖，实时联动 daily-news-data.js 动态隐藏重复项，URL Hash 双向同步） */
 (function () {
   "use strict";
 
-  var CATEGORY_ORDER = [
-    "突发与异常",
-    "航线与运力",
-    "航司与机队",
-    "机场与口岸",
-    "GHA 与货站",
-    "海关与合规",
-    "市场与货代"
+  var CATEGORIES = [
+    { key: "", label: "全部板块" },
+    { key: "突发与异常", label: "突发与异常" },
+    { key: "航线与运力", label: "航线与运力" },
+    { key: "航司与机队", label: "航司与机队" },
+    { key: "机场与口岸", label: "机场与口岸" },
+    { key: "GHA 与货站", label: "GHA 与货站" },
+    { key: "海关与合规", label: "海关与合规" },
+    { key: "市场与货代", label: "市场与货代" }
   ];
 
-  var REGION_ORDER = [
-    "中国与亚太",
-    "欧洲",
-    "北美",
-    "中东与中亚",
-    "拉美",
-    "非洲",
-    "全球"
-  ];
-
-  var VERIFICATION_ORDER = ["官方证实", "媒体报道"];
   var PUBLISHABLE_VERIFICATION = { "官方证实": true, "媒体报道": true };
+  var STOP_WORDS = {
+    "the": 1, "and": 1, "for": 1, "with": 1, "from": 1, "into": 1, "air": 1, "cargo": 1,
+    "freight": 1, "airline": 1, "airlines": 1, "airport": 1, "flights": 1, "flight": 1,
+    "2026": 1, "2027": 1, "12": 1
+  };
 
   var state = {
     q: "",
     cat: "",
     region: "",
     ver: "",
+    win: "all",
     focusId: "",
     items: [],
     stats: {},
-    updatedAtBjt: ""
+    updatedAtBjt: "",
+    updatedTs: 0,
+    liveAutoHidden: 0
   };
 
   function syncMobileNavMask() {
@@ -53,12 +51,99 @@
     window.addEventListener("resize", updateEnd);
   }
 
-  function parseBjtTs(text) {
+  function parseBjtSec(text) {
     var m = String(text || "").match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/);
     if (!m) return 0;
     var iso = m[1] + "-" + m[2] + "-" + m[3] + "T" + (m[4] || "00") + ":" + (m[5] || "00") + ":00+08:00";
-    var ts = Date.parse(iso);
-    return isFinite(ts) ? ts : 0;
+    var ms = Date.parse(iso);
+    return isFinite(ms) ? Math.floor(ms / 1000) : 0;
+  }
+
+  function normalizeUrl(u) {
+    var s = String(u || "").trim().toLowerCase();
+    if (!s) return "";
+    s = s.replace(/^https?:\/\/(www\.)?/, "");
+    s = s.replace(/[?&](oc=5|utm_[a-z_]+=[^&]+)/g, "");
+    return s.replace(/[?&/]+$/, "");
+  }
+
+  function tokenizeEventText(text) {
+    var raw = String(text || "").toLowerCase().replace(/(\d),(\d{3})/g, "$1$2");
+    var map = {};
+    var en = raw.match(/[a-z0-9-]{2,}/g) || [];
+    for (var i = 0; i < en.length; i++) {
+      var w = en[i];
+      if (/^b?777/.test(w)) w = "777f";
+      if (/^b?747/.test(w)) w = "747f";
+      if (!STOP_WORDS[w]) map[w] = true;
+    }
+    var zh = raw.replace(/[^\u4e00-\u9fff]/g, "");
+    for (var j = 0; j < zh.length - 1; j++) {
+      var bg = zh.slice(j, j + 2);
+      if (bg !== "航空" && bg !== "货运" && bg !== "空运" && bg !== "机场" && bg !== "航司" && bg !== "宣布" && bg !== "报道") {
+        map[bg] = true;
+      }
+    }
+    return Object.keys(map);
+  }
+
+  function intersectCount(arrA, arrB) {
+    if (!arrA.length || !arrB.length) return 0;
+    var setB = {};
+    for (var i = 0; i < arrB.length; i++) setB[arrB[i]] = true;
+    var c = 0;
+    for (var j = 0; j < arrA.length; j++) {
+      if (setB[arrA[j]]) c++;
+    }
+    return c;
+  }
+
+  function isDuplicatedInDailyNews(botItem, dailyPool) {
+    if (!dailyPool || !dailyPool.length) return false;
+    var bUrls = {};
+    var hasBUrl = false;
+    (botItem.sources || []).forEach(function (s) {
+      var nu = normalizeUrl(s && s.url);
+      if (nu && nu.indexOf("x.com/") !== 0) {
+        bUrls[nu] = true;
+        hasBUrl = true;
+      }
+    });
+
+    var bTs = botItem._ts || 0;
+    var bAps = botItem.airports || [];
+    var bCrs = botItem.carriers || [];
+    var bTitleToks = tokenizeEventText(botItem.title || "");
+
+    for (var i = 0; i < dailyPool.length; i++) {
+      var d = dailyPool[i];
+      if (!d) continue;
+      // 1. 同一原始报道 URL 直接判定为已收录重复
+      if (hasBUrl && Array.isArray(d.sources)) {
+        for (var k = 0; k < d.sources.length; k++) {
+          var du = normalizeUrl(d.sources[k] && d.sources[k].url);
+          if (du && bUrls[du]) return true;
+        }
+      }
+      // 2. 96h 内同实体 + 标题核心事件特征高度重合判定
+      var dTs = d.pubTs || parseBjtSec(d.publishedBjt || d.publishedDate);
+      if (bTs && dTs && Math.abs(bTs - dTs) > 96 * 3600) continue;
+
+      var dAps = d.airports || [];
+      var dCrs = d.carriers || [];
+      if (bAps.length && dAps.length && intersectCount(bAps, dAps) === 0) continue;
+      if (bCrs.length && dCrs.length && intersectCount(bCrs, dCrs) === 0) continue;
+
+      var dTitleToks = d._dedupTitleToks || (d._dedupTitleToks = tokenizeEventText(d.title || ""));
+      if (!bTitleToks.length || !dTitleToks.length) continue;
+      var inter = intersectCount(bTitleToks, dTitleToks);
+      if (inter < 4) continue;
+      var union = bTitleToks.length + dTitleToks.length - inter;
+      var jaccard = union > 0 ? (inter / union) : 0;
+      var overlap = inter / Math.min(bTitleToks.length, dTitleToks.length);
+      if (jaccard >= 0.34 || overlap >= 0.50) return true;
+    }
+    return false;
   }
 
   function isPublishableItem(item) {
@@ -66,8 +151,15 @@
   }
 
   function verificationTone(ver) {
-    if (ver === "媒体报道") return "media";
-    return "ok";
+    return ver === "媒体报道" ? "media" : "ok";
+  }
+
+  function getReferenceNowSec() {
+    var nowSec = Math.floor(Date.now() / 1000);
+    if (state.updatedTs && nowSec < state.updatedTs - 3600) {
+      return state.updatedTs;
+    }
+    return nowSec;
   }
 
   function parseHashToState() {
@@ -77,6 +169,7 @@
       state.cat = "";
       state.region = "";
       state.ver = "";
+      state.win = "all";
       state.focusId = "";
       return true;
     }
@@ -89,6 +182,7 @@
     state.region = (params.get("region") || "").trim();
     state.ver = (params.get("ver") || "").trim();
     if (state.ver && !PUBLISHABLE_VERIFICATION[state.ver]) state.ver = "";
+    state.win = (params.get("win") || "all").trim() || "all";
     state.focusId = (params.get("id") || "").trim();
     return true;
   }
@@ -99,6 +193,7 @@
     if (state.cat) params.set("cat", state.cat);
     if (state.region) params.set("region", state.region);
     if (state.ver) params.set("ver", state.ver);
+    if (state.win && state.win !== "all") params.set("win", state.win);
     if (state.focusId) params.set("id", state.focusId);
 
     var nextStr = params.toString();
@@ -115,21 +210,28 @@
     }
   }
 
-  function matchesBaseFilters(item, ignore) {
-    ignore = ignore || {};
-    if (!ignore.cat && state.cat && item.category !== state.cat) return false;
-    if (!ignore.region && state.region && item.region !== state.region) return false;
-    if (!ignore.ver && state.ver && item.verification !== state.ver) return false;
+  function matchesBaseFilters(item, ignoreCat) {
+    var refSec = getReferenceNowSec();
+    if (state.win === "24h" && (item._ts || 0) < refSec - 24 * 3600) return false;
+    if (state.win === "3d" && (item._ts || 0) < refSec - 72 * 3600) return false;
+    if (state.win === "7d" && (item._ts || 0) < refSec - 7 * 24 * 3600) return false;
+
+    if (!ignoreCat && state.cat && item.category !== state.cat) return false;
+    if (state.region && item.region !== state.region) return false;
+    if (state.ver && item.verification !== state.ver) return false;
 
     if (state.q) {
       var tokens = state.q.toLowerCase().split(/\s+/).filter(Boolean);
       var hay = [
         item.title || "",
         item.summary || "",
+        item.highlight || "",
         item.category || "",
         item.region || "",
         item.verification || "",
-        (item.bots || []).join(" "),
+        item.serviceType || "",
+        (item.airports || []).join(" "),
+        (item.carriers || []).join(" "),
         (item.sources || []).map(function (s) { return s.name || ""; }).join(" ")
       ].join(" ").toLowerCase();
       for (var t = 0; t < tokens.length; t++) {
@@ -139,90 +241,53 @@
     return true;
   }
 
-  function uniqueOrdered(values, preferred) {
-    var seen = {};
-    var out = [];
-    (preferred || []).forEach(function (v) {
-      if (values.indexOf(v) !== -1 && !seen[v]) {
-        seen[v] = true;
-        out.push(v);
-      }
-    });
-    values.forEach(function (v) {
-      if (v && !seen[v]) {
-        seen[v] = true;
-        out.push(v);
-      }
-    });
-    return out;
-  }
-
-  function fillSelect(selectEl, allLabel, values, current) {
-    if (!selectEl) return;
-    var keep = current || "";
-    selectEl.textContent = "";
-    var allOpt = document.createElement("option");
-    allOpt.value = "";
-    allOpt.textContent = allLabel;
-    selectEl.appendChild(allOpt);
-    values.forEach(function (v) {
-      var opt = document.createElement("option");
-      opt.value = v;
-      opt.textContent = v;
-      selectEl.appendChild(opt);
-    });
-    var has = Array.prototype.some.call(selectEl.options, function (o) { return o.value === keep; });
-    selectEl.value = has ? keep : "";
-    return selectEl.value;
-  }
-
-  function renderChipBar(barId, entries, activeKey, onPick) {
-    var bar = document.getElementById(barId);
-    if (!bar) return;
-    bar.textContent = "";
-    entries.forEach(function (entry) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "bi-chip" + (activeKey === entry.key ? " is-active" : "");
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", activeKey === entry.key ? "true" : "false");
-      btn.dataset.key = entry.key;
-
-      var lbl = document.createElement("span");
-      lbl.textContent = entry.label;
-      var badge = document.createElement("span");
-      badge.className = "bi-chip-count";
-      badge.textContent = String(entry.count || 0);
-      btn.append(lbl, badge);
-      btn.addEventListener("click", function () {
-        onPick(entry.key);
-      });
-      bar.appendChild(btn);
-    });
+  function showToast(msg) {
+    var toast = document.getElementById("bi-toast");
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.hidden = false;
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(function () {
+      toast.hidden = true;
+    }, 3200);
   }
 
   function renderCategoryBar() {
-    var present = [];
-    state.items.forEach(function (it) {
-      if (it.category && present.indexOf(it.category) === -1) present.push(it.category);
-    });
-    var cats = uniqueOrdered(present, CATEGORY_ORDER);
+    var bar = document.getElementById("bi-cat-bar");
+    if (!bar) return;
+    bar.textContent = "";
+
     var counts = { "": 0 };
-    cats.forEach(function (c) { counts[c] = 0; });
+    CATEGORIES.forEach(function (c) {
+      if (c.key) counts[c.key] = 0;
+    });
     state.items.forEach(function (it) {
-      if (!matchesBaseFilters(it, { cat: true })) return;
+      if (!matchesBaseFilters(it, true)) return;
       counts[""] += 1;
       if (counts[it.category] !== undefined) counts[it.category] += 1;
     });
-    var entries = [{ key: "", label: "全部板块", count: counts[""] || 0 }];
-    cats.forEach(function (c) {
-      entries.push({ key: c, label: c, count: counts[c] || 0 });
-    });
-    renderChipBar("bi-cat-bar", entries, state.cat, function (key) {
-      state.cat = key;
-      state.focusId = "";
-      syncStateToHash();
-      renderAll();
+
+    CATEGORIES.forEach(function (c) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "bi-chip" + (state.cat === c.key ? " is-active" : "");
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", state.cat === c.key ? "true" : "false");
+      btn.dataset.cat = c.key;
+
+      var lbl = document.createElement("span");
+      lbl.textContent = c.label;
+      var badge = document.createElement("span");
+      badge.className = "bi-chip-count";
+      badge.textContent = String(counts[c.key] || 0);
+      btn.append(lbl, badge);
+      btn.addEventListener("click", function () {
+        state.cat = c.key;
+        state.focusId = "";
+        syncStateToHash();
+        renderAll();
+      });
+      bar.appendChild(btn);
     });
   }
 
@@ -239,25 +304,11 @@
     var badges = document.createElement("div");
     badges.className = "bi-badges";
 
-    (item.bots || []).forEach(function (name) {
-      var bBot = document.createElement("span");
-      bBot.className = "bi-badge is-bot";
-      bBot.textContent = name;
-      badges.appendChild(bBot);
-    });
-
     if (item.category) {
       var bCat = document.createElement("span");
       bCat.className = "bi-badge is-cat";
       bCat.textContent = item.category;
       badges.appendChild(bCat);
-    }
-
-    if (item.region) {
-      var bReg = document.createElement("span");
-      bReg.className = "bi-badge is-region";
-      bReg.textContent = item.region;
-      badges.appendChild(bReg);
     }
 
     if (ver) {
@@ -268,11 +319,26 @@
       badges.appendChild(bVer);
     }
 
+    if (item.serviceType === "定期正班" || item.serviceType === "包机/加班") {
+      var bSvc = document.createElement("span");
+      bSvc.className = "bi-badge is-service";
+      bSvc.dataset.svc = item.serviceType === "包机/加班" ? "charter" : "scheduled";
+      bSvc.textContent = item.serviceType;
+      badges.appendChild(bSvc);
+    }
+
+    if (item.region) {
+      var bReg = document.createElement("span");
+      bReg.className = "bi-badge is-region";
+      bReg.textContent = item.region;
+      badges.appendChild(bReg);
+    }
+
     var timeEl = document.createElement("time");
     timeEl.className = "bi-time";
     var stamp = item.publishedBjt || item.date || "";
     timeEl.setAttribute("datetime", stamp ? stamp.replace(" ", "T") + "+08:00" : "");
-    timeEl.textContent = stamp ? (stamp + " 北京时间") : "北京时间待补";
+    timeEl.textContent = stamp ? (stamp + " BJT") : "--";
 
     top.append(badges, timeEl);
 
@@ -286,13 +352,49 @@
 
     card.append(top, h3, sum);
 
+    if (item.highlight) {
+      var hl = document.createElement("p");
+      hl.className = "bi-highlight";
+      var strong = document.createElement("strong");
+      strong.textContent = item.category === "突发与异常" ? "运行提示：" : "实务看点：";
+      hl.append(strong, document.createTextNode(item.highlight));
+      card.appendChild(hl);
+    }
+
     var foot = document.createElement("div");
     foot.className = "bi-card-foot";
+
+    var leftTags = document.createElement("div");
+    leftTags.className = "bi-tags-jumps";
+    var codeTokens = [];
+    if (Array.isArray(item.airports) && item.airports.length) {
+      codeTokens.push("口岸 " + item.airports.join(" · "));
+    }
+    if (Array.isArray(item.carriers) && item.carriers.length) {
+      codeTokens.push("航司 " + item.carriers.join(" · "));
+    }
+    codeTokens.forEach(function (txt) {
+      var sp = document.createElement("span");
+      sp.className = "bi-code-tag";
+      sp.textContent = txt;
+      leftTags.appendChild(sp);
+    });
+    if (Array.isArray(item.jumps) && item.jumps.length) {
+      item.jumps.forEach(function (jp) {
+        if (!jp || !jp.href || !jp.label) return;
+        var ja = document.createElement("a");
+        ja.className = "bi-jump-link";
+        ja.href = jp.href;
+        ja.textContent = jp.label + " →";
+        leftTags.appendChild(ja);
+      });
+    }
+
     var srcs = document.createElement("div");
     srcs.className = "bi-sources";
     if (Array.isArray(item.sources) && item.sources.length) {
       var lead = document.createElement("span");
-      lead.textContent = item.sources.length > 1 ? ("出处（" + item.sources.length + "）：") : "出处：";
+      lead.textContent = item.sources.length > 1 ? ("多源(" + item.sources.length + ")：") : "来源：";
       srcs.appendChild(lead);
       item.sources.forEach(function (src) {
         if (!src || !src.url) return;
@@ -305,25 +407,48 @@
         srcs.appendChild(a);
       });
     }
-    foot.appendChild(srcs);
+    foot.append(leftTags, srcs);
     card.appendChild(foot);
     return card;
   }
 
   function getFilteredItems() {
     return state.items.filter(function (it) {
-      return matchesBaseFilters(it, {});
+      return matchesBaseFilters(it, false);
     });
   }
 
-  function emptyMessage(filtered) {
-    if (filtered.length) return "";
-    return "当前筛选条件下没有匹配的增量快讯，可点击“重置”查看全部已证实增量。";
+  function buildPlainBriefText(filtered) {
+    var topList = filtered.slice(0, 15);
+    var header = "【FRZ- Bot 空运增量快讯简报】整理于 " + (state.updatedAtBjt || "") + "（北京时间）";
+    var scope = [];
+    if (state.cat) scope.push(state.cat);
+    if (state.region) scope.push(state.region);
+    if (state.ver) scope.push(state.ver);
+    if (state.q) scope.push("检索：" + state.q);
+    if (scope.length) {
+      header += "｜范围：" + scope.join(" / ");
+    }
+    var lines = [header, ""];
+    topList.forEach(function (it, idx) {
+      var svcPart = it.serviceType ? (" · " + it.serviceType) : "";
+      var meta = "[" + (it.category || "增量") + " · " + (it.verification || "已核实") + svcPart + "]";
+      var codes = (it.airports && it.airports.length) ? ("（口岸 " + it.airports.join("/") + "）") : "";
+      lines.push((idx + 1) + ". " + meta + " " + it.title + codes);
+      lines.push("   摘要：" + it.summary);
+      if (it.highlight) {
+        lines.push("   看点：" + it.highlight);
+      }
+    });
+    lines.push("");
+    lines.push("在线检索与原始出处核验：https://fengruizhi.cc/bot-intel.html" + (window.location.hash || ""));
+    return lines.join("\n");
   }
 
   function renderFeedList(filtered) {
     var container = document.getElementById("bi-feed-container");
     var summaryEl = document.getElementById("bi-result-summary");
+    var copyBtn = document.getElementById("bi-btn-copy");
     if (!container) return;
     container.textContent = "";
 
@@ -331,6 +456,7 @@
     if (state.cat) filterParts.push(state.cat);
     if (state.region) filterParts.push(state.region);
     if (state.ver) filterParts.push(state.ver);
+    if (state.win && state.win !== "all") filterParts.push("时间：" + state.win);
     if (state.q) filterParts.push("关键词“" + state.q + "”");
 
     if (summaryEl) {
@@ -338,13 +464,17 @@
       var prefix = filterParts.length ? ("筛选条件 [" + filterParts.join(" · ") + "] 下共命中 ") : "当前视图共展示 ";
       var strong = document.createElement("strong");
       strong.textContent = filtered.length + " 条";
-      summaryEl.append(document.createTextNode(prefix), strong, document.createTextNode(" 增量快讯（按北京时间倒序）"));
+      summaryEl.append(document.createTextNode(prefix), strong, document.createTextNode(" 已核实空运增量快讯（按发布时间倒序）"));
+    }
+
+    if (copyBtn) {
+      copyBtn.disabled = filtered.length === 0;
     }
 
     if (!filtered.length) {
       var empty = document.createElement("div");
       empty.className = "bi-empty";
-      empty.textContent = emptyMessage(filtered);
+      empty.textContent = "当前筛选条件下未命中增量快讯，可点击右上角“重置”查看全部已核实增量，或前往“每日新闻动态”检索全量主库。";
       container.appendChild(empty);
       return;
     }
@@ -352,7 +482,8 @@
     var groups = [];
     var groupMap = {};
     filtered.forEach(function (it) {
-      var d = it.date || (it.publishedBjt || "").slice(0, 10) || "近期";
+      // 严格以实际发布时间的日期前缀归组，杜绝跨天归组错位
+      var d = (it.publishedBjt || "").slice(0, 10) || it.date || "近期";
       if (!groupMap[d]) {
         groupMap[d] = { date: d, list: [] };
         groups.push(groupMap[d]);
@@ -390,23 +521,24 @@
 
   function renderAll() {
     var qInput = document.getElementById("bi-search-input");
-    var catSel = document.getElementById("bi-cat-select");
     var regSel = document.getElementById("bi-region-select");
     var verSel = document.getElementById("bi-ver-select");
+    var winSel = document.getElementById("bi-window-select");
 
     if (qInput && qInput.value !== state.q) qInput.value = state.q;
-    if (catSel) state.cat = fillSelect(catSel, "全部板块", uniqueOrdered(
-      state.items.map(function (it) { return it.category; }).filter(Boolean),
-      CATEGORY_ORDER
-    ), state.cat);
-    if (regSel) state.region = fillSelect(regSel, "全部区域", uniqueOrdered(
-      state.items.map(function (it) { return it.region; }).filter(Boolean),
-      REGION_ORDER
-    ), state.region);
-    if (verSel) state.ver = fillSelect(verSel, "全部核验状态", uniqueOrdered(
-      state.items.map(function (it) { return it.verification; }).filter(Boolean),
-      VERIFICATION_ORDER
-    ), state.ver);
+    if (regSel) {
+      var hasReg = Array.prototype.some.call(regSel.options, function (o) { return o.value === state.region; });
+      regSel.value = hasReg ? state.region : "";
+    }
+    if (verSel) {
+      var hasVer = Array.prototype.some.call(verSel.options, function (o) { return o.value === state.ver; });
+      verSel.value = hasVer ? state.ver : "";
+    }
+    if (winSel) {
+      var hasWin = Array.prototype.some.call(winSel.options, function (o) { return o.value === state.win; });
+      if (!hasWin) state.win = "all";
+      winSel.value = state.win;
+    }
 
     renderCategoryBar();
     var filtered = getFilteredItems();
@@ -425,53 +557,83 @@
     syncMobileNavMask();
 
     var data = window.BOT_NEWS_DATA || {};
-    state.items = Array.isArray(data.items) ? data.items.filter(isPublishableItem) : [];
-    state.items.forEach(function (it) {
-      it._ts = parseBjtTs(it.publishedBjt || it.date);
+    var dailyData = window.DAILY_CARGO_NEWS || {};
+    var dailyItems = Array.isArray(dailyData.items) ? dailyData.items : [];
+
+    var rawItems = Array.isArray(data.items) ? data.items.filter(isPublishableItem) : [];
+    rawItems.forEach(function (it) {
+      it._ts = parseBjtSec(it.publishedBjt || it.date);
+    });
+
+    // 前端实时动态去重：一旦某条增量已被每日新闻主库收录，打开页面即自动隐藏
+    var liveAutoHidden = 0;
+    state.items = rawItems.filter(function (it) {
+      if (isDuplicatedInDailyNews(it, dailyItems)) {
+        liveAutoHidden += 1;
+        return false;
+      }
+      return true;
     });
     state.items.sort(function (a, b) { return (b._ts || 0) - (a._ts || 0); });
+
     state.stats = data.stats || {};
     state.updatedAtBjt = data.updatedAtBjt || "";
+    state.liveAutoHidden = liveAutoHidden;
+    var parsedUtc = data.updatedAtUtc ? Date.parse(data.updatedAtUtc) : NaN;
+    state.updatedTs = isFinite(parsedUtc) ? Math.floor(parsedUtc / 1000) : parseBjtSec(state.updatedAtBjt);
 
     var kept = state.items.length;
-    var hidden = state.stats.hiddenAsDuplicate != null ? state.stats.hiddenAsDuplicate : 0;
-    var unverified = state.stats.filteredUnverified != null ? state.stats.filteredUnverified : 0;
+    var baseHidden = state.stats.baselineDedupHidden != null
+      ? state.stats.baselineDedupHidden
+      : (state.stats.hiddenAsDuplicate || 0);
+    var totalHidden = baseHidden + liveAutoHidden;
 
+    var elHealthPill = document.getElementById("bi-kpi-health");
+    var elHealthText = document.getElementById("bi-kpi-health-text");
+    var elLiveDot = document.getElementById("bi-live-dot");
     var elUpdated = document.getElementById("bi-kpi-updated");
     var elShown = document.getElementById("bi-kpi-shown");
     var elHidden = document.getElementById("bi-kpi-hidden");
-    var elUnverified = document.getElementById("bi-kpi-unverified");
-    var elNote = document.getElementById("bi-dedup-note");
-    if (elUpdated) elUpdated.textContent = (state.updatedAtBjt || "--") + " 北京时间";
-    if (elShown) elShown.textContent = kept + " 条增量";
-    if (elHidden) elHidden.textContent = hidden + " 条重复";
-    if (elUnverified) elUnverified.textContent = unverified + " 条未核实";
-    if (elNote) {
-      elNote.textContent = "当前展示 " + kept + " 条经官方或主流媒体证实的增量，已自动隐藏 " + hidden + " 条与每日新闻重复条目，并剔除 " + unverified + " 条未核实线索。未核实线索不上站。";
+
+    var nowSec = Math.floor(Date.now() / 1000);
+    var maxFreshSec = ((data.maxFreshnessHours || 36) * 3600);
+    var ageSec = state.updatedTs ? Math.max(0, nowSec - state.updatedTs) : Infinity;
+    var isStale = !state.updatedTs || (ageSec > maxFreshSec);
+    if (elHealthPill && elHealthText) {
+      elHealthPill.classList.toggle("is-warn", isStale);
+      if (elLiveDot) elLiveDot.classList.toggle("is-warn", isStale);
+      if (isStale) {
+        var ageH = isFinite(ageSec) ? Math.floor(ageSec / 3600) : 0;
+        elHealthText.textContent = state.updatedTs ? ("增量快照待刷新（距今 " + ageH + "h）") : "状态待核查";
+      } else {
+        elHealthText.textContent = dailyItems.length
+          ? "已核实增量 · 主库实时去重"
+          : "已核实增量快照";
+      }
     }
 
+    if (elUpdated) elUpdated.textContent = (state.updatedAtBjt || "--") + " BJT";
+    if (elShown) elShown.textContent = kept + " 条";
+    if (elHidden) elHidden.textContent = totalHidden + " 条" + (liveAutoHidden > 0 ? ("（含实时隐藏 " + liveAutoHidden + "）") : "");
+
     parseHashToState();
-    syncStateToHash();
 
     var qInput = document.getElementById("bi-search-input");
-    var catSel = document.getElementById("bi-cat-select");
     var regSel = document.getElementById("bi-region-select");
     var verSel = document.getElementById("bi-ver-select");
+    var winSel = document.getElementById("bi-window-select");
     var resetBtn = document.getElementById("bi-btn-reset");
     var shareBtn = document.getElementById("bi-btn-share");
+    var copyBtn = document.getElementById("bi-btn-copy");
+    var drawer = document.getElementById("bi-copy-drawer");
+    var drawerClose = document.getElementById("bi-copy-close");
+    var textarea = document.getElementById("bi-copy-textarea");
 
     if (qInput) {
       qInput.addEventListener("input", function () {
         state.q = qInput.value.trim();
         state.focusId = "";
-        syncStateToHash();
-        renderAll();
-      });
-    }
-    if (catSel) {
-      catSel.addEventListener("change", function () {
-        state.cat = catSel.value;
-        state.focusId = "";
+        if (drawer) drawer.hidden = true;
         syncStateToHash();
         renderAll();
       });
@@ -480,6 +642,7 @@
       regSel.addEventListener("change", function () {
         state.region = regSel.value;
         state.focusId = "";
+        if (drawer) drawer.hidden = true;
         syncStateToHash();
         renderAll();
       });
@@ -488,6 +651,16 @@
       verSel.addEventListener("change", function () {
         state.ver = verSel.value;
         state.focusId = "";
+        if (drawer) drawer.hidden = true;
+        syncStateToHash();
+        renderAll();
+      });
+    }
+    if (winSel) {
+      winSel.addEventListener("change", function () {
+        state.win = winSel.value;
+        state.focusId = "";
+        if (drawer) drawer.hidden = true;
         syncStateToHash();
         renderAll();
       });
@@ -498,7 +671,9 @@
         state.cat = "";
         state.region = "";
         state.ver = "";
+        state.win = "all";
         state.focusId = "";
+        if (drawer) drawer.hidden = true;
         syncStateToHash();
         renderAll();
       });
@@ -506,24 +681,48 @@
     if (shareBtn) {
       shareBtn.addEventListener("click", function () {
         syncStateToHash();
-        var shareUrl = window.location.href.split("#")[0] + (window.location.hash || "");
-        var toast = document.getElementById("bi-toast");
-        function show(msg) {
-          if (!toast) return;
-          toast.textContent = msg;
-          toast.hidden = false;
-          clearTimeout(show._timer);
-          show._timer = setTimeout(function () { toast.hidden = true; }, 2800);
-        }
+        var shareUrl = "https://fengruizhi.cc/bot-intel.html" + (window.location.hash || "");
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(shareUrl).then(function () {
-            show("已复制当前筛选分享链接");
+            showToast("已复制当前筛选分享链接");
           }).catch(function () {
-            show("请手动复制地址栏链接");
+            if (textarea && drawer) {
+              textarea.value = shareUrl;
+              drawer.hidden = false;
+              textarea.select();
+            }
           });
-        } else {
-          show("请手动复制地址栏链接");
+        } else if (textarea && drawer) {
+          textarea.value = shareUrl;
+          drawer.hidden = false;
+          textarea.select();
         }
+      });
+    }
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var filtered = getFilteredItems();
+        if (!filtered.length) return;
+        var text = buildPlainBriefText(filtered);
+        if (textarea) textarea.value = text;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast("已复制 " + Math.min(15, filtered.length) + " 条纯文本增量简报");
+          }).catch(function () {
+            if (drawer) {
+              drawer.hidden = false;
+              if (textarea) textarea.select();
+            }
+          });
+        } else if (drawer) {
+          drawer.hidden = false;
+          if (textarea) textarea.select();
+        }
+      });
+    }
+    if (drawerClose && drawer) {
+      drawerClose.addEventListener("click", function () {
+        drawer.hidden = true;
       });
     }
 
@@ -551,7 +750,6 @@
 
     window.addEventListener("hashchange", function () {
       parseHashToState();
-      syncStateToHash();
       renderAll();
     });
 

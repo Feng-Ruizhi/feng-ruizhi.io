@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FRZ- Bot 增量快讯｜每日空运增量情报｜冯瑞智</title>
-  <meta name="description" content="冯瑞智 FRZ- Bot 的空运与物流增量情报看板：只保留尚未出现在每日新闻中的快讯，按板块、区域与核验状态筛选，时间均为北京时间。">
+  <meta name="description" content="冯瑞智 FRZ- Bot 空运、空域与海关合规增量快讯看板：仅收录经官方或主流行业媒体证实的增量情报，前端实时联动每日新闻主库自动隐藏重复事件，时间均为北京时间。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=20261220-1">
   <link rel="canonical" href="https://fengruizhi.cc/bot-intel.html">
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="FRZ- Bot 增量快讯｜每日空运增量情报｜冯瑞智">
-  <meta property="og:description" content="FRZ- Bot 整理的空运与物流增量情报，已隐藏与每日新闻重复的条目，时间均为北京时间。">
+  <meta property="og:description" content="FRZ- Bot 整理的空运、空域与海关合规已核实增量情报，实时比对并隐藏每日新闻主库已收录条目。">
   <meta property="og:image" content="https://fengruizhi.cc/og-cover.png">
   <meta property="og:url" content="https://fengruizhi.cc/bot-intel.html">
   <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
     "@type": "CollectionPage",
     "name": "FRZ- Bot 增量快讯｜每日空运增量情报",
     "url": "https://fengruizhi.cc/bot-intel.html",
-    "description": "汇总 FRZ- Bot 的空运与物流增量情报，隐藏已出现在每日新闻中的重复条目。",
+    "description": "汇总 FRZ- Bot 经官方或行业媒体证实的空运、空域与海关合规增量情报，实时隐藏每日新闻主库已收录事件。",
     "inLanguage": "zh-CN",
     "author": {
       "@type": "Person",
@@ -29,6 +29,45 @@
   }
   </script>
   <style>
+    /* 顶部兄弟视图二级切换栏（保持全站一级顶栏 6 项零裁切） */
+    .intel-subtabs {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin: 0 0 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .intel-subtab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 2px 11px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 150ms var(--ease-out);
+    }
+    .intel-subtab:hover {
+      color: var(--ink);
+    }
+    .intel-subtab[aria-current="page"] {
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .intel-subtab[aria-current="page"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2.5px;
+      border-radius: 2px 2px 0 0;
+      background-color: var(--accent);
+    }
+
     .bi-head { margin-bottom: 18px; }
     .bi-kicker {
       display: inline-flex;
@@ -52,6 +91,10 @@
       box-shadow: 0 0 0 3px rgba(4, 108, 78, 0.16);
       flex-shrink: 0;
     }
+    .bi-live-dot.is-warn {
+      background-color: var(--status-warn);
+      box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.18);
+    }
     .bi-head h1 {
       margin: 0 0 8px;
       font-size: clamp(1.65rem, 3vw, 2.15rem);
@@ -61,33 +104,10 @@
       text-wrap: balance;
     }
     .bi-head p {
-      margin: 0 0 10px;
+      margin: 0;
       max-width: 74ch;
       color: var(--muted);
       font-size: 0.95rem;
-    }
-    .bi-switch {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 12px;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-    .bi-switch a {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background-color: var(--surface-tint);
-      border: 1px solid #BDD2F2;
-      color: var(--accent);
-      font-weight: 650;
-    }
-    .bi-switch a:hover {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
     }
 
     .bi-kpi-strip {
@@ -112,10 +132,18 @@
       flex-shrink: 0;
     }
     .bi-kpi-pill strong { color: var(--ink); font-weight: 650; }
-    .bi-kpi-pill.is-note {
-      white-space: normal;
-      max-width: 100%;
+    .bi-kpi-pill.is-health {
+      background-color: var(--status-ok-bg);
+      border-color: #A7F3D0;
+      color: var(--status-ok);
     }
+    .bi-kpi-pill.is-health strong { color: var(--status-ok); }
+    .bi-kpi-pill.is-health.is-warn {
+      background-color: var(--status-warn-bg);
+      border-color: #FED7AA;
+      color: var(--status-warn);
+    }
+    .bi-kpi-pill.is-health.is-warn strong { color: var(--status-warn); }
 
     .bi-console {
       background-color: var(--surface);
@@ -148,7 +176,7 @@
       background-color: var(--surface);
       border-color: var(--accent);
     }
-    .bi-action-btns { display: flex; align-items: center; gap: 8px; }
+    .bi-action-btns { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
     .bi-btn {
       height: 40px;
       padding: 0 13px;
@@ -163,19 +191,22 @@
       white-space: nowrap;
     }
     .bi-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .bi-btn.is-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .bi-btn.is-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #FFFFFF;
+    }
     .bi-btn.is-tinted {
       background-color: var(--surface-tint);
       border-color: #BDD2F2;
       color: var(--accent);
     }
 
-    .bi-filter-label {
-      margin: 0 0 8px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--muted);
-      letter-spacing: 0.02em;
-    }
     .bi-chip-bar {
       display: flex;
       flex-wrap: nowrap;
@@ -191,8 +222,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex: 1 1 auto;
       gap: 4px;
-      padding: 6px 10px;
+      padding: 6px 8px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background-color: var(--bg);
@@ -251,6 +283,37 @@
       color: var(--ink);
       font-family: inherit;
       font-size: 0.8125rem;
+    }
+
+    .bi-copy-drawer {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+    }
+    .bi-copy-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .bi-copy-textarea {
+      width: 100%;
+      min-height: 150px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      resize: vertical;
     }
 
     .bi-summary-bar {
@@ -316,12 +379,13 @@
       border-radius: 0 3px 3px 0;
       background-color: var(--accent);
     }
-    .bi-card[data-cat="突发与异常"]::before { background-color: var(--accent); }
+    .bi-card[data-cat="突发与异常"]::before { background-color: #D97706; }
     .bi-card[data-cat="航司与机队"]::before { background-color: #1E3A8A; }
     .bi-card[data-cat="机场与口岸"]::before { background-color: #0284C7; }
+    .bi-card[data-cat="GHA 与货站"]::before { background-color: #0F766E; }
     .bi-card[data-cat="海关与合规"]::before { background-color: #B45309; }
     .bi-card[data-cat="市场与货代"]::before { background-color: #4F46E5; }
-    .bi-card[data-cat="航线与运力"]::before { background-color: #0F766E; }
+    .bi-card[data-cat="航线与运力"]::before { background-color: var(--accent); }
 
     .bi-card-top {
       display: flex;
@@ -339,10 +403,7 @@
       font-size: 0.75rem;
       font-weight: 650;
       line-height: 1.4;
-    }
-    .bi-badge.is-bot {
-      background-color: #EEF2FF;
-      color: #3730A3;
+      white-space: nowrap;
     }
     .bi-badge.is-cat { background-color: var(--surface-tint); color: var(--accent); }
     .bi-badge.is-region {
@@ -352,6 +413,16 @@
     }
     .bi-badge.is-ver { background-color: var(--status-ok-bg); color: var(--status-ok); }
     .bi-badge.is-ver[data-tone="media"] { background-color: #F1F5F9; color: #334155; }
+    .bi-badge.is-service {
+      background-color: #ECFEFF;
+      border: 1px solid #A5F3FC;
+      color: #0E7490;
+    }
+    .bi-badge.is-service[data-svc="charter"] {
+      background-color: #FFFBEB;
+      border: 1px dashed #F59E0B;
+      color: #B45309;
+    }
     .bi-time {
       font-size: 0.78rem;
       color: var(--muted);
@@ -371,6 +442,24 @@
       line-height: 1.68;
       color: var(--ink);
     }
+    .bi-highlight {
+      margin: 0 0 12px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      font-size: 0.835rem;
+      line-height: 1.58;
+      color: var(--muted);
+    }
+    .bi-highlight strong { color: var(--ink); }
+    .bi-card[data-cat="突发与异常"] .bi-highlight {
+      background-color: var(--status-warn-bg);
+      border-color: #FED7AA;
+      color: var(--status-warn);
+    }
+    .bi-card[data-cat="突发与异常"] .bi-highlight strong { color: var(--status-warn); }
+
     .bi-card-foot {
       display: flex;
       align-items: center;
@@ -379,6 +468,42 @@
       gap: 8px 14px;
       padding-top: 10px;
       border-top: 1px dashed var(--line);
+    }
+    .bi-tags-jumps {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .bi-code-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+      font-size: 0.75rem;
+      font-weight: 650;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .bi-jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background-color: var(--surface-tint);
+      border: 1px solid #BDD2F2;
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .bi-jump-link:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
     }
     .bi-sources {
       display: flex;
@@ -391,6 +516,7 @@
     .bi-src-link {
       color: var(--muted);
       border-bottom: 1px dotted var(--line-strong);
+      white-space: nowrap;
     }
     .bi-src-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
     .bi-empty {
@@ -413,8 +539,11 @@
     }
 
     @media (max-width: 720px) {
-      .bi-kpi-strip { flex-wrap: wrap; gap: 6px; }
-      .bi-kpi-pill { white-space: normal; }
+      .intel-subtabs { gap: 18px; margin-bottom: 12px; }
+      .intel-subtab { font-size: 0.875rem; padding: 4px 2px 8px; }
+      .bi-head { margin-bottom: 12px; }
+      .bi-head p { font-size: 0.875rem; line-height: 1.55; }
+      .bi-kpi-strip { flex-wrap: wrap; gap: 6px; margin-bottom: 13px; }
       .bi-chip-bar {
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -425,7 +554,9 @@
         mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 26px), transparent 100%);
       }
       .bi-chip-bar.is-at-end { -webkit-mask-image: none; mask-image: none; }
+      .bi-chip { flex: 0 0 auto; padding: 6px 11px; font-size: 0.8125rem; }
       .bi-console { padding: 13px 14px; }
+      .bi-search-row { margin-bottom: 10px; }
       .bi-search-wrap { flex: 1 1 100%; }
       .bi-action-btns { width: 100%; }
       .bi-action-btns .bi-btn { flex: 1 1 0; padding: 0 8px; text-align: center; }
@@ -448,7 +579,6 @@
       .bi-sub-filters.is-mobile-collapsed { display: none; }
       .bi-card { padding: 14px 14px 13px 18px; }
       .bi-card-top { flex-direction: column; gap: 6px; }
-      .bi-time { white-space: normal; }
     }
   </style>
 </head>
@@ -460,8 +590,7 @@
       <a class="brand" href="index.html">冯瑞智</a>
       <nav class="site-nav" aria-label="主导航">
         <a href="index.html">首页</a>
-        <a href="daily-news.html">每日新闻动态</a>
-        <a href="bot-intel.html" aria-current="page">FRZ- Bot 增量快讯</a>
+        <a href="daily-news.html" aria-current="page">每日新闻动态</a>
         <a href="notes.html">笔记</a>
         <a href="routes.html">航线库</a>
         <a href="calculator.html">学习工具</a>
@@ -471,57 +600,58 @@
   </header>
 
   <main id="main" class="page-shell">
+    <nav class="intel-subtabs" aria-label="空运动态视图切换">
+      <a class="intel-subtab" href="daily-news.html">每日新闻动态</a>
+      <a class="intel-subtab" href="bot-intel.html" aria-current="page">FRZ- Bot 增量快讯</a>
+    </nav>
+
     <section class="bi-head" aria-label="页面说明">
       <div class="bi-kicker">
-        <span class="bi-live-dot" aria-hidden="true"></span>
-        <span>BOT INTEL · 每日空运增量情报</span>
+        <span id="bi-live-dot" class="bi-live-dot" aria-hidden="true"></span>
+        <span>FRZ- BOT INTEL · 空运与合规增量情报</span>
       </div>
       <h1>FRZ- Bot 增量快讯</h1>
-      <p>汇总 FRZ- Bot 推送的空运、空域与物流情报。仅收录经官方或主流媒体证实的增量情报，未核实线索不上站；已出现在每日新闻中的重复条目自动隐藏。</p>
-      <div class="bi-switch">
-        <span>需要查看云端每日巡检全量动态？</span>
-        <a href="daily-news.html">打开每日新闻 →</a>
-      </div>
+      <p>补充收录 FRZ- Bot 捕捉到的空运机队、中东空域、航线复航及欧美海关制裁合规快讯；仅保留经官方或主流媒体证实的条目，实时比对并自动隐藏「每日新闻动态」主库已收录事件。</p>
     </section>
 
     <div class="bi-kpi-strip" aria-label="更新状态与收录统计">
-      <span class="bi-kpi-pill">最近更新：<strong id="bi-kpi-updated">--</strong></span>
+      <span id="bi-kpi-health" class="bi-kpi-pill is-health"><strong id="bi-kpi-health-text">已核实增量 · 实时去重联动</strong></span>
+      <span class="bi-kpi-pill">最近整理：<strong id="bi-kpi-updated">--</strong></span>
       <span class="bi-kpi-pill">当前展示：<strong id="bi-kpi-shown">--</strong></span>
-      <span class="bi-kpi-pill">已隐藏重复：<strong id="bi-kpi-hidden">--</strong></span>
-      <span class="bi-kpi-pill">已剔除未核实：<strong id="bi-kpi-unverified">--</strong></span>
-      <span class="bi-kpi-pill is-note" id="bi-dedup-note">当前展示 10 条经官方或主流媒体证实的增量，已自动隐藏 28 条与每日新闻重复条目，并剔除 11 条未核实线索。未核实线索不上站。</span>
+      <span class="bi-kpi-pill">与主库去重：<strong id="bi-kpi-hidden">--</strong></span>
     </div>
 
     <section class="bi-console" aria-label="增量快讯检索与多维筛选">
       <div class="bi-search-row">
         <div class="bi-search-wrap">
-          <input id="bi-search-input" class="bi-search-input" type="search" maxlength="48" placeholder="搜标题、机场、航司或关键词" aria-label="搜索 FRZ- Bot 增量快讯">
+          <input id="bi-search-input" class="bi-search-input" type="search" maxlength="48" placeholder="搜三字码、航司、政策或关键词" aria-label="搜索 FRZ- Bot 增量快讯">
         </div>
         <div class="bi-action-btns">
+          <button type="button" class="bi-btn is-primary" id="bi-btn-copy">复制简报</button>
           <button type="button" class="bi-btn is-tinted" id="bi-btn-share">分享链接</button>
           <button type="button" class="bi-btn" id="bi-btn-reset">重置</button>
         </div>
       </div>
 
-      <p class="bi-filter-label">按业务板块筛选</p>
       <div class="bi-chip-bar" id="bi-cat-bar" role="tablist" aria-label="按业务板块筛选"></div>
 
       <button type="button" id="bi-mobile-filter-toggle" class="bi-mobile-filter-toggle" aria-expanded="false" aria-controls="bi-sub-filters">
-        <span>更多筛选（板块 / 区域 / 核验）</span>
+        <span>更多筛选（区域 / 核验 / 时间）</span>
         <span id="bi-mobile-filter-arrow">展开 ▾</span>
       </button>
 
       <div class="bi-sub-filters is-mobile-collapsed" id="bi-sub-filters">
         <div class="bi-field">
-          <label for="bi-cat-select">业务板块</label>
-          <select id="bi-cat-select" class="bi-select">
-            <option value="">全部板块</option>
-          </select>
-        </div>
-        <div class="bi-field">
           <label for="bi-region-select">大洲与区域</label>
           <select id="bi-region-select" class="bi-select">
-            <option value="">全部区域</option>
+            <option value="">全部区域（全球全收）</option>
+            <option value="中国与亚太">中国与亚太</option>
+            <option value="欧洲">欧洲</option>
+            <option value="北美">北美</option>
+            <option value="中东与中亚">中东与中亚</option>
+            <option value="拉美">拉美</option>
+            <option value="非洲">非洲</option>
+            <option value="全球">全球跨区</option>
           </select>
         </div>
         <div class="bi-field">
@@ -532,6 +662,23 @@
             <option value="媒体报道">媒体报道</option>
           </select>
         </div>
+        <div class="bi-field">
+          <label for="bi-window-select">时间范围</label>
+          <select id="bi-window-select" class="bi-select">
+            <option value="all">当期全部增量</option>
+            <option value="24h">最近 24 小时</option>
+            <option value="3d">最近 3 天</option>
+            <option value="7d">最近 7 天</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="bi-copy-drawer" class="bi-copy-drawer" hidden>
+        <div class="bi-copy-drawer-head">
+          <span id="bi-copy-drawer-title">当前筛选增量简报文本（可直接全选复制）</span>
+          <button type="button" class="bi-btn" id="bi-copy-close" style="height:28px;padding:0 10px;font-size:0.75rem;">收起</button>
+        </div>
+        <textarea id="bi-copy-textarea" class="bi-copy-textarea" readonly aria-label="增量简报复制文本框"></textarea>
       </div>
     </section>
 
@@ -547,7 +694,7 @@
     </div>
 
     <div class="bi-disclaimer">
-      说明与免责：本页情报来自 FRZ- Bot 的增量整理，时间一律按北京时间（Asia/Shanghai）标注。仅收录经官方或主流媒体证实的增量情报，未核实线索不上站。具体航班时刻、机场运行与口岸政策请以航司、机场及监管机构当日公告为准。已收录进 <a href="daily-news.html">每日新闻</a> 的重复事件不会在本页重复展示。
+      说明与免责：本页为 FRZ- Bot 增量情报看板，仅收录经官方或主流行业媒体证实的空运、空域安全及海关贸易合规动态（未核实线索与纯海事船期不上站），时间戳均按事件/报道发布的北京时间（BJT）标注。页面加载时会自动比对 <a href="daily-news.html">每日新闻动态</a> 主库，一旦某事件已被主库正式收录即自动隐藏。示意数字以航司确认为准，具体航班时刻与口岸合规要求请以航司、海关及监管机构当日正式公告为准。
     </div>
   </main>
 
@@ -574,8 +721,9 @@
     </div>
   </footer>
 
-  <script src="bot-news-data.js?v=20261220-1642" defer></script>
-  <script src="bot-intel.js?v=20261220-5" defer></script>
+  <script src="daily-news-data.js?v=20261220-1610" defer></script>
+  <script src="bot-news-data.js?v=20261220-1710" defer></script>
+  <script src="bot-intel.js?v=20261220-6" defer></script>
   <script src="feedback-board.js?v=20261218-1" defer></script>
 </body>
 </html>

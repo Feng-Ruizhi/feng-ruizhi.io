@@ -29,6 +29,45 @@
   }
   </script>
   <style>
+    /* 顶部兄弟视图二级切换栏（保持全站一级顶栏 6 项零裁切） */
+    .intel-subtabs {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin: 0 0 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .intel-subtab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 2px 11px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 150ms var(--ease-out);
+    }
+    .intel-subtab:hover {
+      color: var(--ink);
+    }
+    .intel-subtab[aria-current="page"] {
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .intel-subtab[aria-current="page"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2.5px;
+      border-radius: 2px 2px 0 0;
+      background-color: var(--accent);
+    }
+
     .dn-head {
       margin-bottom: 18px;
     }
@@ -72,31 +111,6 @@
       color: var(--muted);
       font-size: 0.95rem;
     }
-    .dn-switch {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 12px;
-      margin-top: 10px;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-    .dn-switch a {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background-color: var(--surface-tint);
-      border: 1px solid #BDD2F2;
-      color: var(--accent);
-      font-weight: 650;
-    }
-    .dn-switch a:hover {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-    }
-
     /* 紧凑首屏指标胶囊条（手机端单行横滑不挤占首屏） */
     .dn-kpi-strip {
       display: flex;
@@ -658,6 +672,9 @@
     }
 
     @media (max-width: 720px) {
+      .intel-subtabs { gap: 18px; margin-bottom: 12px; }
+      .intel-subtab { font-size: 0.875rem; padding: 4px 2px 8px; }
+      .dn-head { margin-bottom: 12px; }
       .dn-kpi-strip {
         flex-wrap: wrap;
         gap: 6px;
@@ -741,7 +758,6 @@
       <nav class="site-nav" aria-label="主导航">
         <a href="index.html">首页</a>
         <a href="daily-news.html" aria-current="page">每日新闻动态</a>
-        <a href="bot-intel.html">FRZ- Bot 增量快讯</a>
         <a href="notes.html">笔记</a>
         <a href="routes.html">航线库</a>
         <a href="calculator.html">学习工具</a>
@@ -751,6 +767,11 @@
   </header>
 
   <main id="main" class="page-shell">
+    <nav class="intel-subtabs" aria-label="空运动态视图切换">
+      <a class="intel-subtab" href="daily-news.html" aria-current="page">每日新闻动态</a>
+      <a class="intel-subtab" href="bot-intel.html">FRZ- Bot 增量快讯</a>
+    </nav>
+
     <section class="dn-head" aria-label="页面说明">
       <div class="dn-kicker">
         <span id="dn-live-dot" class="dn-live-dot" aria-hidden="true"></span>
@@ -758,10 +779,6 @@
       </div>
       <h1>空运每日动态</h1>
       <p>每日定时汇总全球极端天气与战事空域异常、货运航线开航加密、航司机队与客改货、机场口岸吞吐、GHA 货站作业、海关合规及市场动态；多源自动去重归并，一键联动站内航线库与机场地面档案。</p>
-      <div class="dn-switch">
-        <span>FRZ- Bot 去重后的增量线索见</span>
-        <a href="bot-intel.html">FRZ- Bot 增量快讯 →</a>
-      </div>
     </section>
 
     <div class="dn-kpi-strip" id="dn-kpi-strip" aria-label="更新状态与收录统计">
