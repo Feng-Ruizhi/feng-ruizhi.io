@@ -329,7 +329,7 @@ module.exports = async function handler(req, res) {
     if (action !== 'send_otp') {
       const preBatch = TrackCore.parseBatchAwbInput(String(body.mawbText || ''));
       if (preBatch.tokens.length === 0 || preBatch.invalidItems.length > 0) {
-        return res.status(400).json({ ok: false, error: '请确认所有主单均为支持的外资或港澳台航司前缀（目前暂时不支持中国大陆航司）且通过第 11 位 Mod 7 校验。' });
+        return res.status(400).json({ ok: false, error: '请确认所有主单均为当前支持的航司前缀（含外资/港澳台航司及大陆 999 · 112 · 880 · 871 · 921 五家航司）且通过第 11 位 Mod 7 校验。' });
       }
       if (!hasValidSession && !String(body.otpCode || '').trim()) {
         return res.status(401).json({
@@ -391,7 +391,7 @@ module.exports = async function handler(req, res) {
     // 动作 2：提交主单（必须具备有效 24h 签名 Cookie，或提交有效 6 位验证码并签发 24h Cookie）
     const batch = TrackCore.parseBatchAwbInput(String(body.mawbText || ''));
     if (batch.tokens.length === 0 || batch.invalidItems.length > 0) {
-      return res.status(400).json({ ok: false, error: '请确认所有主单均为支持的外资或港澳台航司前缀（目前暂时不支持中国大陆航司）且通过第 11 位 Mod 7 校验。' });
+      return res.status(400).json({ ok: false, error: '请确认所有主单均为当前支持的航司前缀（含外资/港澳台航司及大陆 999 · 112 · 880 · 871 · 921 五家航司）且通过第 11 位 Mod 7 校验。' });
     }
 
     const otpInput = String(body.otpCode || '').trim();

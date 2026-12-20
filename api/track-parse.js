@@ -66,7 +66,7 @@ function checkOriginGuard(req) {
 
 async function parseWithServerGemini(rawText, apiKey) {
   const prompt = [
-    '你是国际空运主单(MAWB) FSU报文结构化提取器。请仅针对一期5家直连航司(172 CV / 176 EK / 235 TK / 297 CI / 936 D0)原始运单流水与物理航班状态提取 JSON。',
+    '你是国际空运主单(MAWB) FSU报文结构化提取器。请针对本站支持的122家航司（含外航/港澳台及大陆 999 CA / 112 CK / 880 HU / 871 Y8 / 921 O3）原始运单流水与物理航班状态提取 JSON。',
     '严格约束：1) 严禁编造未出现的时刻或航班号；2) 机场一律只输出3字IATA代码（严禁加中文城市名括号）；3) summaryCn 为一句简明中文业务摘要，明确件数分母是否闭合、是否分批滞留及二程衔接状态，严禁使用任何无序列表圆点符号。',
     'JSON 字段：mawb, carrierCode, route(数组), totalPieces(整数), weightKg(数字), firstFlight, secondFlight, secondStatus, physicalDeparted(布尔), physicalAtd, physicalEtd, elapsedSinceAtdMin(整数), hasRcs(布尔), hasDep(布尔), depFlight, depPieces(整数), isSplitShipment(布尔), summaryCn。',
     '待解析原始报文：\n' + rawText
@@ -109,7 +109,7 @@ async function parseWithServerGemini(rawText, apiKey) {
   const parsed = JSON.parse(rawJson);
   const mawbCheck = TrackCore.validateMawb(parsed.mawb || '');
   if (!mawbCheck.validFormat || !mawbCheck.isGreenLight) {
-    throw new Error('INVALID_CARRIER:' + (mawbCheck.reason || '非一期 5 家直连航司主单'));
+    throw new Error('INVALID_CARRIER:' + (mawbCheck.reason || '非当前支持航司主单'));
   }
   return {
     parsed,

@@ -1179,6 +1179,61 @@
       "page": "awb.html#q=259",
       "portalUrl": "https://fengruizhi.cc/awb.html#q=259",
       "portalName": "Magma Aviation 运单查询参考"
+    },
+    "999": {
+      "prefix": "999",
+      "iata": "CA",
+      "icao": "CAO",
+      "cn": "中国国际航空 / 国货航",
+      "en": "Air China / Air China Cargo",
+      "page": "carriers/ca.html",
+      "portalUrl": "https://www.airchinacargo.com/",
+      "portalName": "国货航官方运单查询",
+      "channel": "aggregator_51"
+    },
+    "112": {
+      "prefix": "112",
+      "iata": "CK",
+      "icao": "CKK",
+      "cn": "中国货运航空（中货航）",
+      "en": "China Cargo Airlines",
+      "page": "carriers/mu-ck.html",
+      "portalUrl": "https://eal-ceair.com/",
+      "portalName": "东航物流 / 中货航官方查询",
+      "channel": "aggregator_51"
+    },
+    "880": {
+      "prefix": "880",
+      "iata": "HU",
+      "icao": "CHH",
+      "cn": "海南航空 / 海航货运",
+      "en": "Hainan Airlines Cargo",
+      "page": "carriers/hu-y8.html",
+      "portalUrl": "http://www.hnacargo.com/Portal/AwbSearch.aspx",
+      "portalName": "海航货运官方运单查询",
+      "channel": "aggregator_51"
+    },
+    "871": {
+      "prefix": "871",
+      "iata": "Y8",
+      "icao": "YZR",
+      "cn": "金鹏航空",
+      "en": "Suparna Airlines",
+      "page": "carriers/hu-y8.html",
+      "portalUrl": "http://www.yzr.com.cn/",
+      "portalName": "金鹏航空官方运单查询",
+      "channel": "aggregator_51"
+    },
+    "921": {
+      "prefix": "921",
+      "iata": "O3",
+      "icao": "CSS",
+      "cn": "顺丰航空",
+      "en": "SF Airlines",
+      "page": "carriers/o3.html",
+      "portalUrl": "https://www.sf-airlines.com/track/index.html",
+      "portalName": "顺丰航空官方运单查询",
+      "channel": "aggregator_51"
     }
   };
 
@@ -2352,17 +2407,67 @@
       "page": "awb.html#q=259",
       "portalUrl": "https://fengruizhi.cc/awb.html#q=259",
       "portalName": "Magma Aviation 运单查询参考"
+    },
+    "CA": {
+      "prefix": "999",
+      "iata": "CA",
+      "icao": "CAO",
+      "cn": "中国国际航空 / 国货航",
+      "en": "Air China / Air China Cargo",
+      "page": "carriers/ca.html",
+      "portalUrl": "https://www.airchinacargo.com/",
+      "portalName": "国货航官方运单查询",
+      "channel": "aggregator_51"
+    },
+    "CK": {
+      "prefix": "112",
+      "iata": "CK",
+      "icao": "CKK",
+      "cn": "中国货运航空（中货航）",
+      "en": "China Cargo Airlines",
+      "page": "carriers/mu-ck.html",
+      "portalUrl": "https://eal-ceair.com/",
+      "portalName": "东航物流 / 中货航官方查询",
+      "channel": "aggregator_51"
+    },
+    "HU": {
+      "prefix": "880",
+      "iata": "HU",
+      "icao": "CHH",
+      "cn": "海南航空 / 海航货运",
+      "en": "Hainan Airlines Cargo",
+      "page": "carriers/hu-y8.html",
+      "portalUrl": "http://www.hnacargo.com/Portal/AwbSearch.aspx",
+      "portalName": "海航货运官方运单查询",
+      "channel": "aggregator_51"
+    },
+    "Y8": {
+      "prefix": "871",
+      "iata": "Y8",
+      "icao": "YZR",
+      "cn": "金鹏航空",
+      "en": "Suparna Airlines",
+      "page": "carriers/hu-y8.html",
+      "portalUrl": "http://www.yzr.com.cn/",
+      "portalName": "金鹏航空官方运单查询",
+      "channel": "aggregator_51"
+    },
+    "O3": {
+      "prefix": "921",
+      "iata": "O3",
+      "icao": "CSS",
+      "cn": "顺丰航空",
+      "en": "SF Airlines",
+      "page": "carriers/o3.html",
+      "portalUrl": "https://www.sf-airlines.com/track/index.html",
+      "portalName": "顺丰航空官方运单查询",
+      "channel": "aggregator_51"
     }
   };
 
   var KNOWN_NON_GREEN_PREFIXES = {
-    "999": "CA 中国国际航空 / 国货航",
-    "781": "MU 中国东方航空（客机腹舱）",
-    "112": "CK 中国货运航空（中货航）",
+    "781": "MU 中国东方航空（781 客机前缀暂未开放，东航物流主单 112 已支持）",
     "784": "CZ 中国南方航空 / 南航物流",
-    "921": "O3 顺丰航空",
-    "880": "HU 海南航空 / 海航货运",
-    "871": "Y8 金鹏航空",
     "876": "3U 四川航空 / 川航物流",
     "619": "JI 京东航空",
     "860": "YG 圆通航空",
@@ -2668,6 +2773,11 @@
     var mod7Ok = checkDigit === expectedCheck;
 
     if (!green) {
+      var rejectMsg = nonGreenName
+        ? (nonGreenName.indexOf('（') !== -1 && nonGreenName.indexOf('暂未开放') !== -1
+            ? nonGreenName
+            : nonGreenName + '（因航司接口限制暂未开放；大陆航司目前已开放 999 · 112 · 880 · 871 · 921）')
+        : '未识别前缀 ' + prefix + '（目前支持 117 家外资/港澳台航司及大陆 999 · 112 · 880 · 871 · 921 五家航司）';
       return {
         rawToken: token,
         validFormat: true,
@@ -2679,9 +2789,7 @@
         isGreenLight: false,
         carrier: null,
         otherCarrierName: nonGreenName,
-        reason: nonGreenName
-          ? nonGreenName + '（目前暂时不支持中国大陆航司）'
-          : '未识别前缀 ' + prefix + '（目前支持外资及港澳台航司，暂不支持中国大陆航司）'
+        reason: rejectMsg
       };
     }
 
@@ -2839,7 +2947,7 @@
         var chk = validateMawb(anyMawb[1] + anyMawb[2]);
         throw new Error(chk.reason || '该主单前缀暂不在支持范围内。');
       }
-      throw new Error('未识别到支持的外资或港澳台航司 11 位主单号（目前暂时不支持中国大陆航司）。');
+      throw new Error('未识别到当前支持的 11 位航司主单号（支持外资/港澳台航司及大陆 999 · 112 · 880 · 871 · 921 五家航司）。');
     }
 
     var fullDigits = mawbMatch[1] + mawbMatch[2];
@@ -3207,7 +3315,7 @@
       els.validCount.textContent = '已通过校验 ' + res.validItems.length + ' 票';
 
       if (res.tokens.length === 0) {
-        els.tokenFeedback.innerHTML = '<span style="color:var(--muted);">输入单号后自动识别航司前缀（支持 172 · 176 · 235 · 297 · 936 等等航司）并核验第 11 位 Mod 7 校验码，但是<strong style="color:var(--status-err);font-weight:700;">目前暂时不支持中国大陆航司</strong>。</span>';
+        els.tokenFeedback.innerHTML = '<span style="color:var(--muted);">输入单号自动识别航司并核验第 11 位 Mod 7 校验码：支持 117 家外资/港澳台航司，现已新增支持<strong style="color:var(--status-ok);font-weight:700;">国货航 999 · 中货航 112 · 海航 880 · 金鹏 871 · 顺丰 921</strong> 五家大陆航司（南航 784 · 东航 781 · 川航 876 暂未开放）。</span>';
         return res;
       }
 
@@ -3438,22 +3546,41 @@
     function openBaselineDialog(batch) {
       if (!batch || !batch.items || !batch.items.length) return;
       var first = batch.items[0];
+      var code = first.carrier.iata;
+      var demoRouteMap = {
+        CA: ['SZX', 'PEK', 'FRA'],
+        CK: ['PVG', 'FRA'],
+        HU: ['SZX', 'DUB'],
+        Y8: ['PVG', 'AMS'],
+        O3: ['SZX', 'SIN'],
+        CV: ['HKG', 'LUX'],
+        EK: ['HKG', 'DWC'],
+        TK: ['HKG', 'IST'],
+        CI: ['HKG', 'TPE']
+      };
+      var demoFltMap = {
+        CA: 'CA1398',
+        CK: 'CK211',
+        HU: 'HU751',
+        Y8: 'Y87453',
+        O3: 'O37159'
+      };
       var demoBaselineItem = {
         mawb: first.formatted,
-        carrierCode: first.carrier.iata,
-        route: ['HKG', first.carrier.iata === 'CV' ? 'LUX' : (first.carrier.iata === 'EK' ? 'DWC' : (first.carrier.iata === 'TK' ? 'IST' : (first.carrier.iata === 'CI' ? 'TPE' : 'LEJ')))],
+        carrierCode: code,
+        route: demoRouteMap[code] || ['HKG', 'LEJ'],
         totalPieces: 4,
         weightKg: 1250,
-        firstFlight: first.carrier.iata + '901',
-        secondFlight: '',
-        secondStatus: '',
+        firstFlight: demoFltMap[code] || (code + '901'),
+        secondFlight: code === 'CA' ? 'CA931' : '',
+        secondStatus: code === 'CA' ? '衔接待配' : '',
         physicalDeparted: false,
         physicalEtd: '今日排班待飞',
         elapsedSinceAtdMin: 0,
         hasRcs: true,
         hasDep: false,
         sentAt: '提交后约 1 分钟内送达',
-        summaryCn: '首封邮件已推送航司官网当前货物状态（本邮箱今日已提交 ' + batch.items.length + ' 票，剩余额度 ' + batch.remainAfter + '/' + DAILY_LIMIT_PER_EMAIL + ' 票）；后台每 15 分钟静默复查，等货物起飞或出现异常时再发第 2 封通知。'
+        summaryCn: '首封邮件已推送当前货物状态（本邮箱今日已提交 ' + batch.items.length + ' 票，剩余额度 ' + batch.remainAfter + '/' + DAILY_LIMIT_PER_EMAIL + ' 票）；后台每 15 分钟静默复查，等货物起飞或出现异常时再发第 2 封通知。'
       };
       els.baselineBody.innerHTML = '<div class="tk-mail-window">' + buildPureOperationalEmailHtml(demoBaselineItem, batch.email) + '</div>';
       if (typeof els.baselineDialog.showModal === 'function') {
