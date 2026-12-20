@@ -6,7 +6,7 @@
   <title>空运主单（AWB）反查校验与 SHC / 实务术语词典｜学习工具｜冯瑞智 · 深圳大运</title>
   <meta name="description" content="免费国际空运主单（AWB）3位航司前缀反查（覆盖全球 143 家航司，直达站内 28 家航司时刻专馆）、11 位主单号 Mod 7 校验位防录错检测，内置 54 个高频 IATA SHC 特货代码（ELI/ELM/DGR/CAO/PER/HEA/VAL）与 79 条空运实务术语缩写速查。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261219-2">
+  <link rel="stylesheet" href="style.css?v=20261220-1">
   <link rel="canonical" href="https://fengruizhi.cc/awb.html">
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="空运主单（AWB）反查校验与 SHC / 实务术语词典｜冯瑞智 · 深圳大运">
@@ -553,12 +553,12 @@
     .awb-kind-tag.is-freighter {
       background-color: var(--awb-warn-bg);
       color: var(--awb-warn);
-      border: 1px solid var(--awb-warn-bd);
+      border: 1px solid transparent;
     }
     .awb-kind-tag.is-both {
       background-color: var(--awb-info-bg);
       color: var(--accent);
-      border: 1px solid var(--awb-info-bd);
+      border: 1px solid transparent;
     }
     .awb-kind-tag.is-belly {
       background-color: var(--surface-subtle);
@@ -907,6 +907,7 @@
       .awb-tab-btn {
         padding: 9px 10px;
         align-items: center;
+        justify-content: center;
         text-align: center;
       }
       .awb-tab-num {
@@ -1017,13 +1018,13 @@
     <section id="panel-awb" class="workbench-sheet awb-panel" role="tabpanel" aria-labelledby="tab-btn-awb">
       <div class="awb-lookup-box">
         <form id="awb-form" class="awb-input-row" role="search">
-          <input id="awb-input" class="awb-main-input" type="search" autocomplete="off" spellcheck="false" maxlength="48" placeholder="输入 3 位前缀（如 020 / 176）、11 位主单号（如 020-12345675）、二字码（LH）或航司中文名" aria-label="输入空运主单前缀、11位主单号或航司名称">
+          <input id="awb-input" class="awb-main-input" type="search" autocomplete="off" spellcheck="false" maxlength="48" placeholder="输入 3 位前缀、11 位主单号、二字码或航司名" aria-label="输入空运主单前缀、11位主单号或航司名称">
           <button type="submit" class="awb-btn is-primary">立即查询 / 校验</button>
           <button type="button" id="awb-clear" class="awb-btn">清空</button>
         </form>
 
         <div class="awb-privacy-note">
-          <span>支持 3 位前缀、10 位自动补算校验码、11 位完整主单号（兼容横杠/空格）及中英文航司反查。</span>
+          <span>支持 3 位前缀、10 位自动补算校验码、11 位完整主单号（兼容横杠 / 空格）及中英文航司反查。</span>
           <span>纯本地浏览器运算，单号不上传服务器、不留存记录。</span>
         </div>
 
@@ -1044,13 +1045,13 @@
       <div class="awb-dir-head">
         <div class="awb-filter-pills" role="group" aria-label="航司区域筛选">
           <button type="button" class="awb-chip is-active" data-awb-filter="all">全部（143）</button>
-          <button type="button" class="awb-chip" data-awb-filter="featured">站内 28 专馆（35）</button>
+          <button type="button" class="awb-chip" data-awb-filter="featured">28 家专馆（35 前缀）</button>
           <button type="button" class="awb-chip" data-awb-filter="cn">中国及港澳台</button>
           <button type="button" class="awb-chip" data-awb-filter="apac">亚太</button>
           <button type="button" class="awb-chip" data-awb-filter="eu">欧洲</button>
           <button type="button" class="awb-chip" data-awb-filter="mea">中东与非洲</button>
           <button type="button" class="awb-chip" data-awb-filter="am">美洲</button>
-          <button type="button" class="awb-chip" data-awb-filter="freighter">全货机与集成商</button>
+          <button type="button" class="awb-chip" data-awb-filter="freighter">全货机 / 集成商</button>
         </div>
         <span id="awb-count-badge" class="awb-count-badge">显示 143 / 143 条</span>
       </div>
@@ -1448,7 +1449,7 @@
     <div class="awb-cta-strip">
       <div>
         <strong>查完主单或特货代码，下一步核航线、算运费还是看口岸与舱门？</strong>
-        <span>站内 8 套实务工具打通联动；如需确认具体口岸特货政策、主舱板位或实时航线方案，也可直接联系沟通。</span>
+        <span>站内 9 套实务工具打通联动；如需确认具体口岸特货政策、主舱板位或实时航线方案，也可直接联系沟通。</span>
       </div>
       <div class="awb-cta-btns">
         <a class="awb-btn" href="routes.html">查 28 家航司航线库 →</a>
@@ -1465,18 +1466,18 @@
       <a class="tool-card" href="track.html">
         <div>
           <h2><span class="tool-seq-badge">1、</span>空运主单起飞通知</h2>
-          <p>提交 11 位主单号与邮箱（支持 172 · 176 · 235 · 297 · 936 等等航司），单邮箱每日 10 票，起飞、分批与拉货状态邮件送达。</p>
+          <p>首批直连 172 CV · 176 EK · 235 TK · 297 CI · 936 D0 主单，单邮箱每日 10 票，起飞、分批与拉货状态邮件送达。</p>
         </div>
         <div class="tool-card-foot">
           <span>进入主单起飞通知 →</span>
-          <span>航司 × 邮件通知</span>
+          <span>5 航司 × 邮件通知</span>
         </div>
       </a>
 
       <a class="tool-card" href="calculator.html">
         <div>
           <h2><span class="tool-seq-badge">2、</span>空运分泡、阶梯靠级与双渠道比价计算器</h2>
-          <p>支持多规箱单秒贴、1:167 与 ÷6000 主单切换、分 8 成至不分泡单调总价测算、+45～+1000kg 自动靠级比选与 A/B 渠道 PK。</p>
+          <p>支持多规箱单秒贴、1:167 与 ÷6000 主单切换、分 8 成至不分泡全档总价测算、+45～+1000kg 自动靠级比选与 A/B 渠道 PK。</p>
         </div>
         <div class="tool-card-foot">
           <span>进入分泡计算器 →</span>
@@ -1531,7 +1532,7 @@
       <a class="tool-card" href="battery-check.html">
         <div>
           <h2><span class="tool-seq-badge">7、</span>带电空运 PAX / CAO 合规自检台</h2>
-          <p>覆盖锂离子（PI965–967）、锂金属（PI968–970）与钠离子（PI976–978），含单箱净重反算与 2026 SoC 红线校验。</p>
+          <p>覆盖锂离子、锂金属与钠离子（PI965–970 / 976–978），含单箱电池净重反算与 2026 SoC 红线校验。</p>
         </div>
         <div class="tool-card-foot">
           <span>进入带电合规自检台 →</span>
@@ -1542,7 +1543,7 @@
       <div class="tool-card is-current" aria-current="true">
         <div>
           <h2><span class="tool-seq-badge">8、</span>空运主单（AWB）反查校验与 SHC / 实务术语词典</h2>
-          <p>3 位前缀反查全球 143 家航司、11 位主单 Mod 7 校验位查错，内置 54 个 SHC 特货代码与 79 条实务术语词典。</p>
+          <p>3 位前缀反查全球 143 家航司、11 位主单 Mod 7 校验位查错，内置 54 个 SHC 特货代码与 79 条空运实务术语。</p>
         </div>
         <div class="tool-card-foot">
           <span>正在上方工作台展开 ↑</span>
@@ -1553,7 +1554,7 @@
       <a class="tool-card" href="airports.html">
         <div>
           <h2><span class="tool-seq-badge">9、</span>全球货运机场地面实操档案与滞仓试算台</h2>
-          <p>拆解 12 座核心货运口岸的货站拆板、RFS 卡转替代、旺季拉货、清关红线与滞仓费风险试算，支持多口岸同屏对比。</p>
+          <p>拆解 12 座核心货运口岸的口岸格局、货站拆板、RFS 卡转、旺季拉货与清关红线，内置滞仓费试算与多口岸对比。</p>
         </div>
         <div class="tool-card-foot">
           <span>进入机场地面档案 →</span>

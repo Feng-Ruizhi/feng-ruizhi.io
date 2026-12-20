@@ -6,7 +6,7 @@
   <title>机场地面实操档案｜货站拆板、RFS 卡转与仓储费避坑｜冯瑞智 · 深圳大运</title>
   <meta name="description" content="全球核心货运机场地面实操框架：覆盖当地货站（GHA）拆板与提货节奏、RFS 卡转覆盖半径与替代分流港、旺季拉货特征、清关预申报红线及免费仓期与仓储费试算。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261219-2">
+  <link rel="stylesheet" href="style.css?v=20261220-1">
   <link rel="canonical" href="https://fengruizhi.cc/airports.html">
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="全球货运机场地面实操档案｜货站拆板、RFS 卡转与滞仓试算｜冯瑞智 · 深圳大运">
@@ -98,7 +98,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      min-height: 20px;
+      min-height: 24px;
       line-height: 1;
     }
     .ag-tab-btn.is-active .ag-tab-num {
@@ -148,19 +148,34 @@
     .ag-search-input {
       flex: 1 1 280px;
       min-width: 220px;
-      padding: 9px 13px;
-      border: 1px solid var(--line-strong);
+      height: 40px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
       border-radius: 8px;
       background-color: var(--surface);
       color: var(--ink);
       font-family: inherit;
       font-size: 0.875rem;
     }
+    .ag-toolbar-row .segmented {
+      min-height: 40px;
+      align-items: center;
+    }
+    .ag-toolbar-row .segmented span {
+      padding: 6px 12px;
+      color: var(--ink);
+    }
     .ag-select {
-      padding: 8px 12px;
-      border: 1px solid var(--line-strong);
+      height: 40px;
+      padding: 0 32px 0 12px;
+      border: 1px solid var(--line);
       border-radius: 8px;
       background-color: var(--surface);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%235B6B7F' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 11px center;
+      -webkit-appearance: none;
+      appearance: none;
       color: var(--ink);
       font-family: inherit;
       font-size: 0.85rem;
@@ -1005,7 +1020,7 @@
   <main id="main" class="page-shell">
     <div class="page-head">
       <h1>全球货运机场地面实操档案</h1>
-      <p>补齐空中运力之外的另一半实务：按统一 6 维骨架拆解核心目的港的 GHA 货站拆板、RFS 卡转分流、旺季拉货拥堵、清关红线与滞仓费避坑。</p>
+      <p>补齐空中运力之外的另一半实务：按统一 6 维骨架拆解核心目的港的口岸格局、GHA 货站拆板、RFS 卡转分流、旺季拉货拥堵、清关红线与滞仓费避坑。</p>
     </div>
 
     <div class="ag-kpi-strip" aria-label="机场地面档案核验进度">
@@ -1220,18 +1235,18 @@
       <a class="tool-card" href="track.html">
         <div>
           <h2><span class="tool-seq-badge">1、</span>空运主单起飞通知</h2>
-          <p>提交 11 位主单号与邮箱（支持 172 · 176 · 235 · 297 · 936 等等航司），单邮箱每日 10 票，起飞、分批与拉货状态邮件送达。</p>
+          <p>首批直连 172 CV · 176 EK · 235 TK · 297 CI · 936 D0 主单，单邮箱每日 10 票，起飞、分批与拉货状态邮件送达。</p>
         </div>
         <div class="tool-card-foot">
           <span>进入主单起飞通知 →</span>
-          <span>航司 × 邮件通知</span>
+          <span>5 航司 × 邮件通知</span>
         </div>
       </a>
 
       <a class="tool-card" href="calculator.html">
         <div>
           <h2><span class="tool-seq-badge">2、</span>空运分泡、阶梯靠级与双渠道比价计算器</h2>
-          <p>支持多规箱单秒贴、1:167 与 ÷6000 主单切换、分 8 成至不分泡单调总价测算、+45～+1000kg 自动靠级比选与 A/B 渠道 PK。</p>
+          <p>支持多规箱单秒贴、1:167 与 ÷6000 主单切换、分 8 成至不分泡全档总价测算、+45～+1000kg 自动靠级比选与 A/B 渠道 PK。</p>
         </div>
         <div class="tool-card-foot">
           <span>进入分泡计算器 →</span>
@@ -1286,7 +1301,7 @@
       <a class="tool-card" href="battery-check.html">
         <div>
           <h2><span class="tool-seq-badge">7、</span>带电空运 PAX / CAO 合规自检台</h2>
-          <p>覆盖锂离子（PI965–967）、锂金属（PI968–970）与钠离子（PI976–978），含单箱净重反算与 2026 SoC 红线校验。</p>
+          <p>覆盖锂离子、锂金属与钠离子（PI965–970 / 976–978），含单箱电池净重反算与 2026 SoC 红线校验。</p>
         </div>
         <div class="tool-card-foot">
           <span>进入带电合规自检台 →</span>
@@ -1297,7 +1312,7 @@
       <a class="tool-card" href="awb.html">
         <div>
           <h2><span class="tool-seq-badge">8、</span>空运主单（AWB）反查校验与 SHC / 实务术语词典</h2>
-          <p>3 位前缀反查全球 143 家航司、11 位主单 Mod 7 校验位查错，内置 54 个 SHC 特货代码与 79 条实务术语词典。</p>
+          <p>3 位前缀反查全球 143 家航司、11 位主单 Mod 7 校验位查错，内置 54 个 SHC 特货代码与 79 条空运实务术语。</p>
         </div>
         <div class="tool-card-foot">
           <span>进入 AWB 与术语速查台 →</span>
@@ -1308,7 +1323,7 @@
       <div class="tool-card is-current" aria-current="true">
         <div>
           <h2><span class="tool-seq-badge">9、</span>全球货运机场地面实操档案与滞仓试算台</h2>
-          <p>拆解 12 座核心货运口岸的货站拆板、RFS 卡转替代、旺季拉货、清关红线与滞仓费风险试算，支持多口岸同屏对比。</p>
+          <p>拆解 12 座核心货运口岸的口岸格局、货站拆板、RFS 卡转、旺季拉货与清关红线，内置滞仓费试算与多口岸对比。</p>
         </div>
         <div class="tool-card-foot">
           <span>正在上方工作台展开 ↑</span>
@@ -1326,6 +1341,7 @@
         <a href="daily-news.html">空运每日动态</a>
         <a href="notes.html">实务笔记</a>
         <a href="routes.html">全球航线库</a>
+        <a href="track.html">主单起飞通知</a>
         <a href="calculator.html">分泡计算器</a>
         <a href="uld.html">ULD 舱门看板</a>
         <a href="winds.html">高空风场看板</a>
@@ -1333,12 +1349,13 @@
         <a href="battery-check.html">带电 PAX/CAO 自检</a>
         <a href="awb.html">AWB 反查与词典</a>
         <a href="wechat.html">关于与联系</a>
+        <a href="https://www.linkedin.com/in/%E7%91%9E%E6%99%BA-%E5%86%AF-088648386/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </div>
     </div>
   </footer>
 
   <script src="airports-data.js?v=20261216-1" defer></script>
-  <script src="airports.js?v=20261218-2" defer></script>
+  <script src="airports.js?v=20261220-1" defer></script>
   <script src="feedback-board.js?v=20261218-1" defer></script>
 </body>
 </html>

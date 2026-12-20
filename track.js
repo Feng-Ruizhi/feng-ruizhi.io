@@ -157,13 +157,18 @@
   };
 
   function getTodayUtc8Key() {
-    var now = new Date();
-    var utc8Ms = now.getTime() + (now.getTimezoneOffset() + 480) * 60000;
-    var d = new Date(utc8Ms);
-    var y = d.getFullYear();
-    var m = String(d.getMonth() + 1).padStart(2, '0');
-    var day = String(d.getDate()).padStart(2, '0');
+    var bj = new Date(Date.now() + 8 * 3600 * 1000);
+    var y = bj.getUTCFullYear();
+    var m = String(bj.getUTCMonth() + 1).padStart(2, '0');
+    var day = String(bj.getUTCDate()).padStart(2, '0');
     return y + '-' + m + '-' + day;
+  }
+
+  function normalizeFullwidthAwbText(raw) {
+    return String(raw || '')
+      .replace(/[０-９]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0); })
+      .replace(/[－—–−﹣]/g, '-')
+      .replace(/\u3000/g, ' ');
   }
 
   function maskMawbForWebReceipt(formatted) {
@@ -183,14 +188,14 @@
   }
 
   function validateMawb(raw) {
-    var token = String(raw || '').trim();
-    if (!/^(?:\d+|\d{3}[ \t]*-[ \t]*\d+)$/.test(token)) {
-      return {rawToken: token, validFormat: false, reason: '格式错误，请输入 11 位数字，仅允许在 3 位前缀后加横线。'};
+    var token = normalizeFullwidthAwbText(raw).trim();
+    if (!/^(?:\d+|\d{3}(?:[ \t]*-[ \t]*|[ \t]+)\d{4}(?:[ \t]+\d{4})?|\d{3}(?:[ \t]*-[ \t]*|[ \t]+)\d+)$/.test(token)) {
+      return { rawToken: token, validFormat: false, reason: '格式错误，请输入 11 位主单号（支持 172-48291036 / 172 48291036 / 172-4829 1036 / 17248291036）。' };
     }
     var digits = token.replace(/[ \t-]/g, '');
     if (digits.length < 3) {
       return {
-        rawToken: String(raw || '').trim(),
+        rawToken: token,
         validFormat: false,
         prefix: digits,
         reason: '位数不足（需 3 位前缀 + 8 位单号，共 11 位数字）'
@@ -202,7 +207,7 @@
 
     if (digits.length !== 11) {
       return {
-        rawToken: String(raw || '').trim(),
+        rawToken: token,
         validFormat: false,
         prefix: prefix,
         isGreenLight: Boolean(green),
@@ -221,7 +226,7 @@
 
     if (!green) {
       return {
-        rawToken: String(raw || '').trim(),
+        rawToken: token,
         validFormat: true,
         prefix: prefix,
         serial8: digits.slice(3),
@@ -232,14 +237,14 @@
         carrier: null,
         otherCarrierName: nonGreenName,
         reason: nonGreenName
-          ? nonGreenName + '（当前支持 172 · 176 · 235 · 297 · 936 等等航司）'
-          : '前缀 ' + prefix + ' 暂不在当前支持范围（172 / 176 / 235 / 297 / 936）'
+          ? nonGreenName + '（暂未接入，一期仅支持 172 CV · 176 EK · 235 TK · 297 CI · 936 D0）'
+          : '前缀 ' + prefix + ' 暂未接入（一期支持 172 CV · 176 EK · 235 TK · 297 CI · 936 D0）'
       };
     }
 
     if (!mod7Ok) {
       return {
-        rawToken: String(raw || '').trim(),
+        rawToken: token,
         validFormat: true,
         prefix: prefix,
         serial8: digits.slice(3),
@@ -254,7 +259,7 @@
     }
 
     return {
-      rawToken: String(raw || '').trim(),
+      rawToken: token,
       validFormat: true,
       prefix: prefix,
       serial8: digits.slice(3),
@@ -269,11 +274,15 @@
   }
 
   function parseBatchAwbInput(rawText) {
-    var text = String(rawText || '').trim();
+    var text = normalizeFullwidthAwbText(rawText).trim();
     if (!text) return { tokens: [], validItems: [], invalidItems: [] };
 
-    var rough = text
-      .replace(/(\d{3})[ \t]*-[ \t]*(\d{8})/g, '$1-$2')
+    // 兼容货代常见写法：172-48291036 / 172 - 48291036 / 172 48291036 / 172-4829 1036 / 172 4829 1036
+    var normalized = text
+      .replace(/(^|[\n,;/|，；、\s])(\d{3})(?:[ \t]*-[ \t]*|[ \t]+)(\d{4})[ \t]+(\d{4})(?=$|[\n,;/|，；、\s])/g, '$1$2-$3$4')
+      .replace(/(^|[\n,;/|，；、\s])(\d{3})(?:[ \t]*-[ \t]*|[ \t]+)(\d{8})(?=$|[\n,;/|，；、\s])/g, '$1$2-$3');
+
+    var rough = normalized
       .split(/[\n,;/|，；、\s]+/)
       .map(function (s) { return s.trim(); })
       .filter(Boolean);
@@ -564,6 +573,22 @@
       });
     }
 
+    var isLocalPreview = typeof window !== 'undefined' && window.location.protocol === 'file:';
+    var isHttpMode = typeof window !== 'undefined' && /^https?:$/i.test(window.location.protocol);
+
+    // 同步移动端导航右侧渐变遮罩
+    (function bindNavScrollMask() {
+      var nav = document.querySelector('.site-nav');
+      if (!nav) return;
+      var syncMask = function () {
+        var atEnd = nav.scrollWidth <= nav.clientWidth + 3 || nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 4;
+        nav.classList.toggle('is-at-end', atEnd);
+      };
+      nav.addEventListener('scroll', syncMask, { passive: true });
+      window.addEventListener('resize', syncMask);
+      syncMask();
+    })();
+
     var STORAGE_QUOTA_KEY = 'frz_track_daily_v2';
     var store = {
       dayKey: getTodayUtc8Key(),
@@ -579,13 +604,18 @@
           if (parsedStore.dayKey === getTodayUtc8Key()) {
             store = Object.assign(store, parsedStore);
           } else {
-            store.verifiedEmails = parsedStore.verifiedEmails || {};
+            store.verifiedEmails = {};
             store.lastEmail = parsedStore.lastEmail || '';
+            store.lastCompany = parsedStore.lastCompany || '';
           }
         }
       }
     } catch (e) {
       // Ignore private mode errors
+    }
+    // 生产 HTTP 模式下始终以服务端 24h HttpOnly 签名会话为准，不轻信旧 localStorage verified 缓存
+    if (isHttpMode) {
+      store.verifiedEmails = {};
     }
 
     var els = {
@@ -595,6 +625,7 @@
       validCount: document.getElementById('tk-valid-count'),
       tokenFeedback: document.getElementById('tk-token-feedback'),
       emailInput: document.getElementById('tk-email-input'),
+      emailErr: document.getElementById('tk-email-err'),
       sendOtpBtn: document.getElementById('tk-send-otp-btn'),
       otpFieldWrap: document.getElementById('tk-otp-field-wrap'),
       otpHint: document.getElementById('tk-otp-hint'),
@@ -603,6 +634,8 @@
       verifiedText: document.getElementById('tk-verified-text'),
       switchEmailBtn: document.getElementById('tk-switch-email-btn'),
       companyInput: document.getElementById('tk-company-input'),
+      hpInput: form.querySelector('input[name="_hp"]'),
+      submitBtn: document.getElementById('tk-submit-btn'),
       clearBtn: document.getElementById('tk-clear-btn'),
       receiptBox: document.getElementById('tk-receipt-box'),
       staticMailWindow: document.getElementById('tk-static-mail-window'),
@@ -621,6 +654,27 @@
     var otpCountdownTimer = null;
     var otpSentToEmail = '';
     var localDemoOtp = '618402';
+    var isSubmitting = false;
+
+    function syncEmailErrorState(showWhenInvalid) {
+      if (!els.emailInput || !els.emailErr) return;
+      var val = els.emailInput.value.trim();
+      var bad = Boolean(val) && !els.emailInput.checkValidity();
+      if (showWhenInvalid) {
+        els.emailInput.classList.toggle('user-invalid-fallback', bad);
+        els.emailErr.classList.toggle('is-visible', bad);
+      } else if (!bad) {
+        els.emailInput.classList.remove('user-invalid-fallback');
+        els.emailErr.classList.remove('is-visible');
+      }
+    }
+
+    function setSubmitLoading(loading) {
+      isSubmitting = Boolean(loading);
+      if (!els.submitBtn) return;
+      els.submitBtn.disabled = isSubmitting;
+      els.submitBtn.textContent = isSubmitting ? '正在提交主单…' : '开启起飞通知（发至邮箱）→';
+    }
 
     function clearOtpTimer() {
       if (otpCountdownTimer) {
@@ -672,7 +726,7 @@
         els.sendOtpBtn.hidden = true;
         els.emailInput.readOnly = true;
         els.verifiedPill.hidden = false;
-        els.verifiedText.textContent = '已验证订阅邮箱（今日剩余 ' + getRemainingForEmail(email) + '/' + DAILY_LIMIT_PER_EMAIL + ' 票，免重复输码）';
+        els.verifiedText.textContent = '当前浏览器已通过验证（24 小时免输码 · 今日剩余 ' + getRemainingForEmail(email) + '/' + DAILY_LIMIT_PER_EMAIL + ' 票）';
       } else {
         els.otpFieldWrap.hidden = false;
         els.sendOtpBtn.hidden = false;
@@ -686,7 +740,8 @@
       var remain = getRemainingForEmail(email);
       var isVerified = Boolean(email && store.verifiedEmails[email]);
       var usedAny = Object.keys(store.usageByEmail).some(function (k) { return store.usageByEmail[k] > 0; });
-      els.resetDaily.hidden = !usedAny;
+      // 仅本地 file:/// 离线预览允许显示「重置今日额度」演示按钮，线上生产环境永远隐藏
+      els.resetDaily.hidden = !(isLocalPreview && usedAny);
       syncEmailVerificationUi();
 
       if (!email) {
@@ -700,7 +755,7 @@
         return;
       }
       els.quotaBadge.className = 'tk-quota-badge' + (isVerified ? ' is-verified' : '');
-      els.quotaBadge.textContent = (isVerified ? '已验证邮箱 · ' : '待验证码确认 · ') + '今日剩余 ' + remain + ' / ' + DAILY_LIMIT_PER_EMAIL + ' 票';
+      els.quotaBadge.textContent = (isVerified ? '24h 已验证会话 · ' : '待验证码确认 · ') + '今日剩余 ' + remain + ' / ' + DAILY_LIMIT_PER_EMAIL + ' 票';
     }
 
     function renderLiveTokens() {
@@ -708,7 +763,7 @@
       els.validCount.textContent = '已通过校验 ' + res.validItems.length + ' 票';
 
       if (res.tokens.length === 0) {
-        els.tokenFeedback.innerHTML = '<span style="color:var(--muted);">输入单号后自动识别航司前缀（支持 172 · 176 · 235 · 297 · 936 等等航司）并核验第 11 位 Mod 7 校验码，但是<strong style="color:var(--status-err);font-weight:700;">目前暂时不支持中国大陆航司</strong>。</span>';
+        els.tokenFeedback.innerHTML = '<span style="color:var(--muted);">一期直连支持 5 家航司主单（<strong>172 CV · 176 EK · 235 TK · 297 CI · 936 D0</strong>），输入后自动核验第 11 位 Mod 7 校验码；其余航司及中国大陆航司暂未接入。</span>';
         return res;
       }
 
@@ -740,22 +795,31 @@
       if (!btn) return;
       var fromRaw = btn.getAttribute('data-fix-from');
       var toFixed = btn.getAttribute('data-fix-to');
-      // 以完整单号为单位替换，保留原有分隔符，同时更新重复的不同写法。
       var from = validateMawb(fromRaw);
-      els.awbTextarea.value = els.awbTextarea.value.replace(
-        /(^|[\n,;\/|，；、\s])(\d{3}(?:[ \t]*-[ \t]*)?\d{8})(?=$|[\n,;\/|，；、\s])/g,
+      var normalizedBox = normalizeFullwidthAwbText(els.awbTextarea.value);
+      els.awbTextarea.value = normalizedBox.replace(
+        /(^|[\n,;\/|，；、\s])(\d{3}(?:[ \t]*-[ \t]*|[ \t]+)\d{4}[ \t]+\d{4}|\d{3}(?:[ \t]*-[ \t]*|[ \t]+)\d{8}|\d{11})(?=$|[\n,;\/|，；、\s])/g,
         function (whole, sep, token) {
           return validateMawb(token).formatted === from.formatted ? sep + toFixed : whole;
         }
       );
+      els.receiptBox.hidden = true;
       renderLiveTokens();
     });
 
-    els.awbTextarea.addEventListener('input', renderLiveTokens);
+    els.awbTextarea.addEventListener('input', function () {
+      els.receiptBox.hidden = true;
+      renderLiveTokens();
+    });
     els.emailInput.addEventListener('input', function () {
-      els.otpHint.textContent = '首次订阅需验证';
+      els.otpHint.textContent = '验证后本机 24h 免输码';
       els.otpHint.style.color = 'var(--muted)';
+      els.receiptBox.hidden = true;
+      syncEmailErrorState(false);
       updateQuotaBadge();
+    });
+    els.emailInput.addEventListener('blur', function () {
+      syncEmailErrorState(true);
     });
 
     els.switchEmailBtn.addEventListener('click', function () {
@@ -766,8 +830,18 @@
       clearOtpTimer();
       els.emailInput.value = '';
       els.otpInput.value = '';
-      els.otpHint.textContent = '首次订阅需验证';
+      els.otpHint.textContent = '验证后本机 24h 免输码';
       els.otpHint.style.color = 'var(--muted)';
+      els.receiptBox.hidden = true;
+      syncEmailErrorState(false);
+      if (isHttpMode) {
+        fetch('/api/track-submit', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'X-FRZ-Client': 'track-web' },
+          body: JSON.stringify({ action: 'logout' })
+        }).catch(function () {});
+      }
       updateQuotaBadge();
       els.emailInput.focus();
     });
@@ -775,22 +849,24 @@
     els.sendOtpBtn.addEventListener('click', function () {
       var emailKey = els.emailInput.value.trim().toLowerCase();
       if (!els.emailInput.checkValidity() || !emailKey) {
+        syncEmailErrorState(true);
         showErrorReceipt('请先输入有效的邮箱地址，再点击「获取验证码」。');
         els.emailInput.focus();
         return;
       }
 
-      var isHttp = typeof window !== 'undefined' && /^https?:$/i.test(window.location.protocol);
-      if (isHttp) {
+      if (isHttpMode) {
         els.sendOtpBtn.disabled = true;
         els.sendOtpBtn.textContent = '发送中...';
         fetch('/api/track-submit', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'X-FRZ-Client': 'track-web' },
           body: JSON.stringify({
             action: 'send_otp',
             email: emailKey,
-            companyNote: els.companyInput ? els.companyInput.value.trim() : ''
+            companyNote: els.companyInput ? els.companyInput.value.trim() : '',
+            _hp: els.hpInput ? els.hpInput.value : ''
           })
         }).then(function (r) { return r.json(); })
           .then(function (d) {
@@ -802,11 +878,14 @@
             if (d.alreadyVerified) {
               store.verifiedEmails[emailKey] = true;
               store.lastEmail = emailKey;
+              if (typeof d.remainAfter === 'number') {
+                store.usageByEmail[emailKey] = Math.max(0, DAILY_LIMIT_PER_EMAIL - d.remainAfter);
+              }
               persistStore();
               clearOtpTimer();
               updateQuotaBadge();
               els.receiptBox.className = 'tk-receipt-box';
-              els.receiptBox.textContent = '该邮箱已完成过订阅验证，无需重复输入验证码，可直接提交主单。';
+              els.receiptBox.textContent = '当前浏览器 24 小时会话有效，无需重复输入验证码，可直接提交主单。';
               els.receiptBox.hidden = false;
               return;
             }
@@ -830,7 +909,7 @@
       els.otpHint.style.color = 'var(--accent)';
       els.otpInput.value = localDemoOtp;
       els.receiptBox.className = 'tk-receipt-box';
-      els.receiptBox.textContent = '本地离线预览：已模拟向 ' + emailKey + ' 发送 6 位验证码 ' + localDemoOtp + '（已自动填入），上线后将由 notify@track.fengruizhi.cc 真实发信并记入后台订阅邮箱总表。';
+      els.receiptBox.textContent = '本地离线预览：已模拟向 ' + emailKey + ' 发送 6 位验证码 ' + localDemoOtp + '（已自动填入），上线后将由 notify@track.fengruizhi.cc 真实发信并签发 24h 安全会话。';
       els.receiptBox.hidden = false;
     });
 
@@ -842,11 +921,12 @@
     });
 
     els.resetDaily.addEventListener('click', function () {
+      if (!isLocalPreview) return;
       store.usageByEmail = {};
       persistStore();
       updateQuotaBadge();
       els.receiptBox.className = 'tk-receipt-box';
-      els.receiptBox.textContent = '已重置今日单邮箱 10 票额度。';
+      els.receiptBox.textContent = '本地离线预览：已重置演示额度。';
       els.receiptBox.hidden = false;
     });
 
@@ -856,7 +936,7 @@
       els.receiptBox.hidden = false;
     }
 
-    function finalizeAcceptedDelegation(emailKey, validItems, serverRemain) {
+    function finalizeAcceptedDelegation(emailKey, validItems, serverRemain, newlyAcceptedCount, alreadyTrackedCount) {
       var usedBefore = Number(store.usageByEmail[emailKey]) || 0;
       if (typeof serverRemain === 'number') {
         store.usageByEmail[emailKey] = Math.max(0, DAILY_LIMIT_PER_EMAIL - serverRemain);
@@ -887,10 +967,19 @@
       els.otpInput.value = '';
       renderLiveTokens();
 
+      var countLead = '已提交 ' + validItems.length + ' 票运单';
+      if (typeof alreadyTrackedCount === 'number' && alreadyTrackedCount > 0) {
+        if (newlyAcceptedCount === 0) {
+          countLead = '该 ' + validItems.length + ' 票运单今日已在跟进队列中（未重复扣减额度）';
+        } else {
+          countLead = '本次新增 ' + newlyAcceptedCount + ' 票运单（另 ' + alreadyTrackedCount + ' 票今日已在队列中）';
+        }
+      }
+
       els.receiptBox.className = 'tk-receipt-box';
       els.receiptBox.innerHTML =
-        '<div><strong>已提交 ' + validItems.length + ' 票运单：</strong><code>' + escapeHtml(maskedList) + '</code></div>' +
-        '<div>接收邮箱 <strong>' + escapeHtml(emailKey) + '</strong> 今日剩余额度 <strong>' + remainAfter + ' / ' + DAILY_LIMIT_PER_EMAIL + ' 票</strong>，起飞或异常时将发送邮件通知。</div>' +
+        '<div><strong>' + escapeHtml(countLead) + '：</strong><code>' + escapeHtml(maskedList) + '</code></div>' +
+        '<div>接收邮箱 <strong>' + escapeHtml(emailKey) + '</strong> 今日剩余额度 <strong>' + remainAfter + ' / ' + DAILY_LIMIT_PER_EMAIL + ' 票</strong>（本机 24 小时内免重输验证码），起飞或异常时将发送邮件通知。</div>' +
         '<div><button type="button" id="tk-open-baseline-mail" class="tk-btn-secondary">查看《运单跟进已开启》邮件示例 →</button></div>';
       els.receiptBox.hidden = false;
 
@@ -930,6 +1019,8 @@
 
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
+      if (isSubmitting) return;
+
       var parsed = renderLiveTokens();
       if (parsed.tokens.length === 0) {
         showErrorReceipt('请先输入至少 1 票 11 位主单号。');
@@ -943,6 +1034,7 @@
       }
       var emailKey = els.emailInput.value.trim().toLowerCase();
       if (!els.emailInput.checkValidity() || !emailKey) {
+        syncEmailErrorState(true);
         showErrorReceipt('请输入有效的邮箱地址以接收通知。');
         els.emailInput.focus();
         return;
@@ -952,41 +1044,51 @@
       var otpVal = els.otpInput.value.trim();
 
       if (!isAlreadyVerified && !/^\d{6}$/.test(otpVal)) {
-        showErrorReceipt('首次使用该邮箱，请先点击「获取验证码」并输入收到的 6 位数字验证码。');
+        showErrorReceipt('请先点击「获取验证码」并输入邮箱收到的 6 位数字验证码（验证后本机 24h 免重输）。');
         els.otpInput.focus();
         return;
       }
 
       var remain = getRemainingForEmail(emailKey);
-      if (parsed.validItems.length > remain) {
+      if (isLocalPreview && parsed.validItems.length > remain) {
         showErrorReceipt('超出单邮箱每日 10 票限额：该邮箱今日剩余 ' + remain + ' / ' + DAILY_LIMIT_PER_EMAIL + ' 票，本次提交了 ' + parsed.validItems.length + ' 票。');
         return;
       }
 
-      if (typeof window !== 'undefined' && /^https?:$/i.test(window.location.protocol)) {
+      if (isHttpMode) {
+        setSubmitLoading(true);
         fetch('/api/track-submit', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'X-FRZ-Client': 'track-web' },
           body: JSON.stringify({
             action: 'submit',
             email: emailKey,
             companyNote: els.companyInput ? els.companyInput.value.trim() : '',
             mawbText: els.awbTextarea.value,
-            otpCode: isAlreadyVerified ? '' : otpVal
+            otpCode: isAlreadyVerified ? '' : otpVal,
+            _hp: els.hpInput ? els.hpInput.value : ''
           })
         }).then(function (r) { return r.json(); })
           .then(function (d) {
+            setSubmitLoading(false);
             if (!d || !d.ok) {
               if (d && d.requireOtp) {
                 delete store.verifiedEmails[emailKey];
                 persistStore();
                 updateQuotaBadge();
               }
+              if (d && typeof d.remainAfter === 'number') {
+                store.usageByEmail[emailKey] = Math.max(0, DAILY_LIMIT_PER_EMAIL - d.remainAfter);
+                persistStore();
+                updateQuotaBadge();
+              }
               showErrorReceipt((d && d.error) || '提交未成功，请稍后重试。');
               return;
             }
-            finalizeAcceptedDelegation(emailKey, parsed.validItems, d.remainAfter);
+            finalizeAcceptedDelegation(emailKey, parsed.validItems, d.remainAfter, d.newlyAcceptedCount, d.alreadyTrackedCount);
           }).catch(function () {
+            setSubmitLoading(false);
             showErrorReceipt('连接收单服务失败，请检查网络后重试。');
           });
         return;
@@ -1008,6 +1110,28 @@
 
       finalizeAcceptedDelegation(emailKey, parsed.validItems);
     });
+
+    // 页面初始化：HTTP 环境下静默校验本机是否持有有效 24h HttpOnly 签名 Cookie
+    if (isHttpMode) {
+      fetch('/api/track-submit', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'X-FRZ-Client': 'track-web' },
+        body: JSON.stringify({ action: 'session' })
+      }).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (d && d.ok && d.authenticated && d.email) {
+            store.verifiedEmails[d.email] = true;
+            store.lastEmail = d.email;
+            if (typeof d.remainAfter === 'number') {
+              store.usageByEmail[d.email] = Math.max(0, DAILY_LIMIT_PER_EMAIL - d.remainAfter);
+            }
+            els.emailInput.value = d.email;
+            persistStore();
+            updateQuotaBadge();
+          }
+        }).catch(function () {});
+    }
 
     function renderStaticSampleEmail(sampleKey) {
       var tpl = STATIC_MAIL_TEMPLATES[sampleKey] || STATIC_MAIL_TEMPLATES.departed;

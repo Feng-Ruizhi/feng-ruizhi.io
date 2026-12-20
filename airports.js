@@ -5,6 +5,7 @@
   var AIRPORTS = Array.isArray(window.AIRPORTS_GROUND_DATA) ? window.AIRPORTS_GROUND_DATA : [];
 
   var RATING_META = [
+    { key: 'facility', label: '格局' },
     { key: 'breakdown', label: '拆板' },
     { key: 'rfs', label: 'RFS' },
     { key: 'peak', label: '旺季' },
@@ -345,7 +346,7 @@
         : '') +
 
       '<div class="ag-detail-lights-bar">' +
-        '<span class="ag-bar-lbl">五维地面评估：</span>' +
+        '<span class="ag-bar-lbl">六维地面评估：</span>' +
         '<div class="ag-lights-row">' + lightsHtml + '</div>' +
       '</div>' +
 

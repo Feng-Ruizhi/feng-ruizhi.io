@@ -242,12 +242,13 @@
    */
   function normalizeFullwidthForCargo(str) {
     return String(str || "")
-      .replace(/[０-９]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0); })
+      .replace(/[０-９Ａ-Ｚａ-ｚ]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0); })
       .replace(/．/g, ".")
       .replace(/／/g, "/")
       .replace(/＊/g, "*")
       .replace(/：/g, ":")
-      .replace(/＝/g, "=");
+      .replace(/＝/g, "=")
+      .replace(/\u3000/g, " ");
   }
 
   function parseCargoQuickText(rawText) {

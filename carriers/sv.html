@@ -477,29 +477,31 @@ tr.total-row td { background: #e8f1ec; font-weight: 700; border-top: 2px solid #
       top: auto !important;
     }
     .frz-site-inner {
-      flex-direction: row;
+      flex-direction: column;
       flex-wrap: nowrap;
-      align-items: center;
-      padding: 7px 12px;
-      gap: 10px;
-      min-height: 44px;
+      align-items: flex-start;
+      padding: 6px 14px 5px;
+      gap: 2px;
+      min-height: auto;
     }
     .frz-site-brand {
       font-size: 15px;
       flex-shrink: 0;
     }
     .frz-site-nav {
-      flex: 1;
-      min-width: 0;
-      width: auto;
+      width: 100%;
       flex-wrap: nowrap;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      gap: 13px !important;
-      padding-right: 18px;
-      -webkit-mask-image: linear-gradient(to right, #000 84%, transparent 100%);
-      mask-image: linear-gradient(to right, #000 84%, transparent 100%);
+      gap: 10px !important;
+      padding-right: 0;
+      -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    }
+    .frz-site-nav a {
+      font-size: 12.5px;
+      padding: 3px 0;
     }
     .frz-site-nav.is-at-end {
       -webkit-mask-image: none;
@@ -514,10 +516,26 @@ tr.total-row td { background: #e8f1ec; font-weight: 700; border-top: 2px solid #
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       padding-right: 22px;
-      -webkit-mask-image: linear-gradient(to right, #000 84%, transparent 100%);
-      mask-image: linear-gradient(to right, #000 84%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 88%, transparent 100%);
+    }
+    .frz-carrier-pills.is-at-start {
+      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
     }
     .frz-carrier-pills.is-at-end {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 100%);
+    }
+    .frz-carrier-pills.is-at-start.is-at-end {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    body .nav .links {
+      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+    }
+    body .nav .links.is-at-end {
       -webkit-mask-image: none;
       mask-image: none;
     }
@@ -1709,6 +1727,7 @@ renderTables();
       <a href="../daily-news.html">空运每日动态</a>
       <a href="../routes.html">全球航线库总台</a>
       <a href="../notes.html">实务笔记</a>
+      <a href="../track.html">主单起飞通知</a>
       <a href="../uld.html">ULD 舱门速查</a>
       <a href="../calculator.html">分泡测算工具</a>
       <button type="button" class="frz-footer-fb-btn" data-open-feedback data-fb-tab="board" data-fb-carrier="SV (065)">校准看板 · 纠错反馈</button>
@@ -1721,7 +1740,9 @@ renderTables();
   function bindHorizontalCenterAndFade(scroller, activeSel) {
     if (!scroller) return;
     function updateEndState() {
+      var atStart = scroller.scrollLeft <= 4;
       var atEnd = scroller.scrollWidth - scroller.clientWidth - scroller.scrollLeft <= 6;
+      scroller.classList.toggle('is-at-start', atStart);
       scroller.classList.toggle('is-at-end', atEnd);
     }
     var active = scroller.querySelector(activeSel);
@@ -1736,6 +1757,7 @@ renderTables();
   function initChromeEnhancements() {
     bindHorizontalCenterAndFade(document.querySelector('.frz-site-nav'), '[aria-current="page"]');
     bindHorizontalCenterAndFade(document.querySelector('.frz-carrier-pills'), '.frz-carrier-pill.is-active');
+    bindHorizontalCenterAndFade(document.querySelector('.nav .links'), '.active');
     /* 专馆地图双指 Pointer 捏合缩放 + 1.0x 单指纵向滚屏释放 */
     document.querySelectorAll('.mapscroll').forEach(function(wrap) {
       var svg = wrap.querySelector('svg');

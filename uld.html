@@ -641,8 +641,8 @@
     border-bottom-color: #1e293b;
   }
   .site-top-inner, .site-bottom-inner {
-    width: 100%; max-width: 1040px; margin: 0 auto;
-    padding-left: 36px; padding-right: 36px;
+    width: 100%; max-width: 1400px; margin: 0 auto;
+    padding-left: 24px; padding-right: 24px;
   }
   .site-top-inner {
     min-height: 72px; display: flex; align-items: center;
@@ -733,9 +733,10 @@
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      gap: 16px !important;
+      gap: 10px !important;
+      font-size: 0.8125rem;
       padding-bottom: 2px;
-      padding-right: 18px;
+      padding-right: 0;
       -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
       mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
     }
@@ -859,7 +860,7 @@
       <span class="badge badge-green">机型视角</span>
     </button>
     <button type="button" class="jump-calc-btn" id="jumpWorkbenchBtn">
-      ⚡ 直达审单与算垫木工作台
+      ⚡ 直达审单与算垫木工作台 →
     </button>
   </nav>
 
@@ -13935,8 +13936,8 @@ function drawCanvas3D() {
     const outerPt = projectPoint3D(rotatePoint3D([0, dims.H * 0.82, -dims.hW + 18], state.yaw, state.pitch), cx, cy, focal, camDist);
     const innerPt = projectPoint3D(rotatePoint3D([0, dims.H * 0.82, dims.hW], state.yaw, state.pitch), cx, cy, focal, camDist);
     ctx.save(); ctx.font = '700 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif'; ctx.textAlign = 'center';
-    ctx.fillStyle = isDark ? '#7dd3fc' : '#0369a1'; ctx.fillText('↙ 靠舱壁弧度收口侧', outerPt[0], outerPt[1] - 8);
-    ctx.fillStyle = isDark ? '#86efac' : '#166534'; ctx.fillText('靠中线平齐侧 ↘', innerPt[0], innerPt[1] - 8);
+    drawCanvasLabelPill(ctx, '↙ 靠舱壁弧度收口侧', outerPt[0], outerPt[1] - 10, isDark ? '#7dd3fc' : '#0369a1', isDark);
+    drawCanvasLabelPill(ctx, '靠中线平齐侧 ↘', innerPt[0], innerPt[1] - 10, isDark ? '#86efac' : '#166534', isDark);
     ctx.restore();
   }
 
@@ -13948,8 +13949,26 @@ function drawCanvas3D() {
   }
 
   const hp = projectPoint3D(rotatePoint3D([-dims.hL - 46, 190, 0], state.yaw, state.pitch), cx, cy, focal, camDist);
+  drawCanvasLabelPill(ctx, '175 cm 参照', hp[0], hp[1], isDark ? '#e2e8f0' : '#1e293b', isDark);
+}
+
+function drawCanvasLabelPill(ctx, text, x, y, textColor, isDark) {
+  ctx.save();
   ctx.font = '700 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-  ctx.fillStyle = isDark ? '#cbd5e1' : '#334155'; ctx.textAlign = 'center'; ctx.fillText('175 cm 参照', hp[0], hp[1]);
+  const tw = ctx.measureText(text).width;
+  const padX = 7, h = 19, rx = x - tw / 2 - padX, ry = y - 13;
+  ctx.fillStyle = isDark ? 'rgba(15, 23, 42, 0.86)' : 'rgba(255, 255, 255, 0.92)';
+  ctx.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.35)' : 'rgba(148, 163, 184, 0.45)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  if (typeof ctx.roundRect === 'function') { ctx.roundRect(rx, ry, tw + padX * 2, h, 5); }
+  else { ctx.rect(rx, ry, tw + padX * 2, h); }
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = textColor;
+  ctx.textAlign = 'center';
+  ctx.fillText(text, x, y);
+  ctx.restore();
 }
 
 function startOrStopSpin() {
@@ -14365,7 +14384,11 @@ function renderSidebar() {
   const items = PALLETS.filter(p => state.filter === 'all' || p.category === state.filter);
   listEl.innerHTML = items.map(p => {
     const idx = p.code.indexOf(p.keyLetter);
-    const codeHtml = idx >= 0 ? `${p.code.slice(0, idx)}<span class="key-letter">${p.keyLetter}</span>${p.code.slice(idx + 1)}` : p.code;
+    const codeHtml = p.code.split(/(\s*\/\s*)/).map(seg => {
+      if (/^\s*\/\s*$/.test(seg)) return seg;
+      const si = seg.indexOf(p.keyLetter);
+      return si >= 0 ? `${seg.slice(0, si)}<span class="key-letter">${p.keyLetter}</span>${seg.slice(si + 1)}` : seg;
+    }).join('');
     const hVals = p.contours.map(c => state.unit === 'cm' ? c.heightCm : c.heightIn);
     const minH = Math.min(...hVals), maxH = Math.max(...hVals);
     const uSuffix = state.unit === 'cm' ? ' cm' : '"';

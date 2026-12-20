@@ -1,17 +1,72 @@
 // Vercel Serverless / Boston VPS Worker Reference Endpoint: /api/track-parse
-// 用于服务端安全持有 GEMINI_API_KEY 调用 Google Gemini 2.5 Flash 解析 5 家绿灯航司 (CV/EK/TK/CI/D0) 原始运单报文，
-// 并在缺省 GEMINI_API_KEY 时无缝回退至 track.js 的确定性 FSU 解析与双锁状态机。
+// 用于服务端安全持有 GEMINI_API_KEY 调用 Google Gemini 2.5 Flash 解析 5 家直连航司 (CV/EK/TK/CI/D0) 原始运单报文，
+// 并在缺省 GEMINI_API_KEY 时回退至 track.js 的确定性 FSU 解析与双锁状态机。
+// 访问鉴权：仅放行持有有效 Bearer TRACK_PARSE_SECRET 的服务端 Worker，或携带合法来源域与 X-FRZ-Client 头的本站请求（限频）。
 
+const crypto = require('crypto');
 const TrackCore = require('../track.js');
 
 const ALLOWED_ORIGIN_RE =
   /^https:\/\/(?:(?:www\.)?fengruizhi\.cc|feng-ruizhi-io(?:-[a-z0-9-]+)?\.vercel\.app)$|^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/i;
 
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const IP_WINDOW_MS = 10 * 60 * 1000;
+const IP_MAX_REQ = 20;
+const IP_MAP = new Map();
+
+function checkIpLimit(ip) {
+  const now = Date.now();
+  let rec = IP_MAP.get(ip);
+  if (!rec || now - rec.start > IP_WINDOW_MS) {
+    rec = { start: now, count: 0 };
+  }
+  rec.count += 1;
+  IP_MAP.set(ip, rec);
+  return rec.count <= IP_MAX_REQ;
+}
+
+function hasValidWorkerBearer(req) {
+  const secret = (process.env.TRACK_PARSE_SECRET || '').trim();
+  if (!secret) return false;
+  const auth = String((req.headers && req.headers.authorization) || '').trim();
+  if (!auth.startsWith('Bearer ')) return false;
+  const token = auth.slice(7).trim();
+  const a = Buffer.from(token, 'utf8');
+  const b = Buffer.from(secret, 'utf8');
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+function checkOriginGuard(req) {
+  const origin = String((req.headers && req.headers.origin) || '').trim();
+  const referer = String((req.headers && req.headers.referer) || '').trim();
+  const clientHdr = String((req.headers && req.headers['x-frz-client']) || '').trim();
+
+  if (origin) {
+    if (!ALLOWED_ORIGIN_RE.test(origin)) {
+      return { ok: false, error: '非法来源域名请求已拦截。' };
+    }
+  } else if (referer) {
+    try {
+      const refOrigin = new URL(referer).origin;
+      if (!ALLOWED_ORIGIN_RE.test(refOrigin)) {
+        return { ok: false, error: '非法页面来源请求已拦截。' };
+      }
+    } catch (e) {
+      return { ok: false, error: '页面来源格式无效，请求已拦截。' };
+    }
+  } else {
+    return { ok: false, error: '未授权访问，请通过本站或合法服务端凭证调用。' };
+  }
+
+  if (clientHdr !== 'track-web') {
+    return { ok: false, error: '缺少合法客户端标识，请求已拦截。' };
+  }
+  return { ok: true };
+}
 
 async function parseWithServerGemini(rawText, apiKey) {
   const prompt = [
-    '你是国际空运主单(MAWB) FSU报文结构化提取器。请仅针对一期5家绿灯航司(172 CV / 176 EK / 235 TK / 297 CI / 936 D0)原始运单流水与物理航班状态提取 JSON。',
+    '你是国际空运主单(MAWB) FSU报文结构化提取器。请仅针对一期5家直连航司(172 CV / 176 EK / 235 TK / 297 CI / 936 D0)原始运单流水与物理航班状态提取 JSON。',
     '严格约束：1) 严禁编造未出现的时刻或航班号；2) 机场一律只输出3字IATA代码（严禁加中文城市名括号）；3) summaryCn 为一句简明中文业务摘要，明确件数分母是否闭合、是否分批滞留及二程衔接状态，严禁使用任何无序列表圆点符号。',
     'JSON 字段：mawb, carrierCode, route(数组), totalPieces(整数), weightKg(数字), firstFlight, secondFlight, secondStatus, physicalDeparted(布尔), physicalAtd, physicalEtd, elapsedSinceAtdMin(整数), hasRcs(布尔), hasDep(布尔), depFlight, depPieces(整数), isSplitShipment(布尔), summaryCn。',
     '待解析原始报文：\n' + rawText
@@ -36,7 +91,7 @@ async function parseWithServerGemini(rawText, apiKey) {
   });
 
   if (!resp.ok) {
-    throw new Error('Upstream Gemini API HTTP ' + resp.status);
+    throw new Error('UPSTREAM_GEMINI_' + resp.status);
   }
   const payload = await resp.json();
   const rawJson =
@@ -49,12 +104,12 @@ async function parseWithServerGemini(rawText, apiKey) {
     payload.candidates[0].content.parts[0].text;
 
   if (!rawJson) {
-    throw new Error('Empty JSON response from Gemini');
+    throw new Error('EMPTY_GEMINI_RESPONSE');
   }
   const parsed = JSON.parse(rawJson);
   const mawbCheck = TrackCore.validateMawb(parsed.mawb || '');
   if (!mawbCheck.validFormat || !mawbCheck.isGreenLight) {
-    throw new Error(mawbCheck.reason || '非一期 5 家直连绿灯航司主单');
+    throw new Error('INVALID_CARRIER:' + (mawbCheck.reason || '非一期 5 家直连航司主单'));
   }
   return {
     parsed,
@@ -64,18 +119,38 @@ async function parseWithServerGemini(rawText, apiKey) {
 }
 
 module.exports = async function handler(req, res) {
-  const origin = req.headers && req.headers.origin;
+  const origin = String((req.headers && req.headers.origin) || '').trim();
   if (origin && ALLOWED_ORIGIN_RE.test(origin)) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
   }
+  res.setHeader('Cache-Control', 'no-store');
+
   if (req.method === 'OPTIONS') {
+    if (origin && !ALLOWED_ORIGIN_RE.test(origin)) {
+      return res.status(403).json({ ok: false, error: '非法来源域名请求已拦截。' });
+    }
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-FRZ-Client, Authorization');
     return res.status(204).end();
   }
   if (req.method !== 'POST') {
     return res.status(405).json({ ok: false, error: 'Method Not Allowed' });
+  }
+
+  const isWorker = hasValidWorkerBearer(req);
+  if (!isWorker) {
+    const guard = checkOriginGuard(req);
+    if (!guard.ok) {
+      return res.status(403).json({ ok: false, error: guard.error });
+    }
+    const ip =
+      String((req.headers && (req.headers['x-real-ip'] || req.headers['x-forwarded-for'])) || '')
+        .split(',')[0]
+        .trim() || 'unknown';
+    if (!checkIpLimit(ip)) {
+      return res.status(429).json({ ok: false, error: '解析请求过于频繁，请 10 分钟后再试。' });
+    }
   }
 
   try {
@@ -85,16 +160,21 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ ok: false, error: '请输入 1–12000 字符以内的航司原始运单报文文本。' });
     }
 
-    const serverKey = process.env.GEMINI_API_KEY || '';
+    const serverKey = isWorker ? (process.env.GEMINI_API_KEY || '') : '';
     const result = serverKey
       ? await parseWithServerGemini(rawText, serverKey)
       : TrackCore.parseRawCargoPayloadDeterministic(rawText);
 
     return res.status(200).json({ ok: true, ...result });
   } catch (err) {
+    console.error('[track-parse] error:', err && err.message);
+    const msg = String((err && err.message) || '');
+    if (msg.startsWith('INVALID_CARRIER:')) {
+      return res.status(422).json({ ok: false, error: msg.slice('INVALID_CARRIER:'.length) });
+    }
     return res.status(422).json({
       ok: false,
-      error: (err && err.message) || '报文解析异常'
+      error: '报文解析异常，请核对运单文本格式。'
     });
   }
 };

@@ -33,7 +33,7 @@ window.DAILY_CARGO_NEWS = {
   "archiveMonths": [
     {
       "month": "2026-12",
-      "count": 109
+      "count": 106
     }
   ],
   "items": [
@@ -119,36 +119,6 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
-      "id": "2026-12-19-94df633d",
-      "title": "经典机型 Bristol 170 Freighter 历史技术回顾",
-      "rawTitle": "Bristol 170 Freighter — History, Specs & Stories",
-      "summary": "行业媒体回顾了 Bristol 170 Freighter 的服役历史与技术规格。该机型作为早期专业货机的代表，其独特的机头开启设计为现代全货机的装载逻辑奠定了基础。",
-      "highlight": "航空史回顾，非现役运力变动。",
-      "category": "航司与机队",
-      "region": "全球",
-      "statusTag": "数据/财报",
-      "publishedUtc": "2026-12-18T22:22:40Z",
-      "publishedDate": "2026-12-19",
-      "publishedBjt": "2026-12-19 06:22",
-      "pubTs": 1797632560,
-      "airports": [],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "MiGFlug",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5YU0VfUFE2LVlpSjZEcGdVc01fUmk4eHlld1FQelhLZS1mSDZBTEQ1R0V1bXV4bkxMaUhzWUUxR2lISExKWGhVSnNlS2lBZGhleVNIWDN0a3VKTHc?oc=5",
-          "date": "2026-12-19",
-          "direct": false,
-          "social": false
-        }
-      ],
-      "sourceCount": 1,
-      "isSocialLead": false,
-      "jumps": [],
-      "curated": true
-    },
-    {
       "id": "2026-12-19-37d4ac5c",
       "title": "PIK 加入空中丝绸之路货运联盟深化对华合作",
       "rawTitle": "Glasgow Prestwick joins Air Silk Road Partnership Cargo Alliance",
@@ -208,66 +178,6 @@ window.DAILY_CARGO_NEWS = {
           "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNX3EtLTBBMUZwQmZOUm9hNXcxUU9LZXZjbk1YaXJxTGJWZ2N6VjB5NHlMcW5iTVY3aGxNOWZXTUE5cVQweXBRMkRkQzNpTURGYWZ0NzFZRFkyVDAzTFMyN0xVSk5KWUtzWUlURGswTW9SSWFXQ2VfOFAzRUM2Tmp2UTMzQ3lndHcxLXVSb2pmSkRFODFrSTVKZnphbXNfaHRCaGcwX0tZZ25wa1BlV0pkQmZxRG5mNjJ3YlEwOGh5dExNRVRPWXFjUTRR?oc=5",
           "date": "2026-12-18",
           "direct": false,
-          "social": false
-        }
-      ],
-      "sourceCount": 1,
-      "isSocialLead": false,
-      "jumps": [],
-      "curated": true
-    },
-    {
-      "id": "2026-12-18-49f63b6b",
-      "title": "ATR 任命 Cécile Vion-Lanctuit 为品牌与传播负责人",
-      "rawTitle": "Cécile Vion-Lanctuit joins ATR as Head of Communications and Corporate Branding",
-      "summary": "支线飞机制造商 ATR 宣布任命 Cécile Vion-Lanctuit 为传播与企业品牌主管，自 2027 年 1 月 1 日起生效。她将加入执行委员会，直接向首席执行官汇报，负责提升 ATR 在全球市场的品牌影响力。",
-      "highlight": "ATR 持续优化管理层架构，以应对支线货机（P2F）市场的竞争。",
-      "category": "航司与机队",
-      "region": "欧洲",
-      "statusTag": "官宣定档",
-      "publishedUtc": "2026-12-18T15:22:14Z",
-      "publishedDate": "2026-12-18",
-      "publishedBjt": "2026-12-18 23:22",
-      "pubTs": 1797607334,
-      "airports": [],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Air Cargo Week",
-          "url": "https://aircargoweek.com/cecile-vion-lanctuit-joins-atr-as-head-of-communications-and-corporate-branding/",
-          "date": "2026-12-18",
-          "direct": true,
-          "social": false
-        }
-      ],
-      "sourceCount": 1,
-      "isSocialLead": false,
-      "jumps": [],
-      "curated": true
-    },
-    {
-      "id": "2026-12-18-1923cb0a",
-      "title": "Montana Aerospace 股东选举 Kai Arndt 进入董事会",
-      "rawTitle": "Montana Aerospace shareholders elect Kai Arndt to the Board of Directors",
-      "summary": "在 Montana Aerospace AG 的特别股东大会上，Kai Arndt 被选为董事会成员。该公司作为航空航天领域的重要供应商，此项人事变动旨在强化其在航空结构件及物流供应链领域的战略决策能力。",
-      "highlight": "航空制造上游的人事变动往往预示着企业战略重心的调整。",
-      "category": "市场与货代",
-      "region": "欧洲",
-      "statusTag": "已生效/实飞",
-      "publishedUtc": "2026-12-18T15:02:10Z",
-      "publishedDate": "2026-12-18",
-      "publishedBjt": "2026-12-18 23:02",
-      "pubTs": 1797606130,
-      "airports": [],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Air Cargo Week",
-          "url": "https://aircargoweek.com/montana-aerospace-shareholders-elect-kai-arndt-to-the-board-of-directors/",
-          "date": "2026-12-18",
-          "direct": true,
           "social": false
         }
       ],
@@ -2137,7 +2047,9 @@ window.DAILY_CARGO_NEWS = {
       "publishedDate": "2026-12-17",
       "publishedBjt": "2026-12-17 23:32",
       "pubTs": 1797521567,
-      "airports": [],
+      "airports": [
+        "LBA"
+      ],
       "carriers": [],
       "ghas": [],
       "sources": [

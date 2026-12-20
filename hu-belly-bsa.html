@@ -60,7 +60,7 @@ body {
 .site-skip { position: absolute; left: 12px; top: -48px; z-index: 100; padding: 8px 14px; border-radius: 8px; background: var(--brand); color: #fff; text-decoration: none; }
 .site-skip:focus { top: 12px; }
 .site-top-header { background-color: var(--paper); border-bottom: 1px solid var(--line); }
-.site-top-inner, .site-bottom-inner { width: 100%; max-width: 1040px; margin: 0 auto; padding-left: 36px; padding-right: 36px; }
+.site-top-inner, .site-bottom-inner { width: 100%; max-width: 1360px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
 .site-top-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .site-brand { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .site-nav-links { display: flex; align-items: center; gap: 24px; font-size: 0.875rem; font-weight: 500; color: var(--ink-muted); flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
@@ -195,7 +195,7 @@ body {
 .tac-card.tac-2 { border-top: 3px solid #D97706; }
 .tac-card.tac-3 { border-top: 3px solid #6D28D9; }
 .tac-kicker { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: var(--sz-sm); font-weight: 700; color: var(--ink-muted); }
-.tac-title { font-size: 1.02rem; font-weight: 800; color: var(--ink); line-height: 1.38; }
+.tac-title code { font-family: inherit; font-weight: 800; padding: 1px 5px; border-radius: 4px; background: var(--surface-alt, #F1F5F9); } .tac-title { font-size: 1.02rem; font-weight: 800; color: var(--ink); line-height: 1.38; }
 .tac-diagram { background: var(--surface-alt); border: 1px solid var(--line-soft); border-radius: 6px; padding: 10px; }
 .slot-bar { display: flex; width: 100%; min-height: 44px; border-radius: 6px; overflow: hidden; font-size: 0.8125rem; font-weight: 700; }
 .slot-seg { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px; text-align: center; line-height: 1.2; }
@@ -381,9 +381,9 @@ tbody tr:hover { background: #F8FAFC; }
 }
 @media (max-width: 720px) {
   .site-top-inner, .site-bottom-inner { padding-left: 16px; padding-right: 16px; }
-  .site-top-inner { min-height: 58px; gap: 12px; }
+  .site-top-inner { min-height: auto; flex-direction: column; align-items: flex-start; padding-top: 10px; padding-bottom: 8px; gap: 4px; }
   .site-brand { font-size: 1.15rem; }
-  .site-nav-links { gap: 16px; font-size: 0.84rem; }
+  .site-nav-links { width: 100%; gap: 10px; font-size: 0.8125rem; }
   .subnav { position: static; }
   .subnav .wrap { flex-wrap: wrap; }
   .wrap { padding: 0 14px; }
@@ -463,7 +463,7 @@ tbody tr:hover { background: #F8FAFC; }
     <div class="notice-strip">
       <div>
         <span class="badge-tag badge-blue" style="margin-right:6px;">核算口径</span>
-        周板数、周基准 payload 与起拍基准规模按「计划周班频 × 每班 2 块闭口板 × 单板基重/起拍底价」严格折算（不含竞价溢价及暑期无闭口月份核减）；42 条双席线单席锁定 <code>1板/班</code>，3 条 <code>7/W</code> 四席干线（<code>PEK-MEX / PEK-MAN / PEK-BRU</code>）总计 <code>14板/W</code>，单席选 <code>3/W</code> 或 <code>4/W</code>。
+        周板数、周基准 payload 与起拍基准规模按「计划周班频 × 每班 2 块闭口板 × 单板基重/起拍底价」严格折算（不含竞价溢价及暑期无闭口月份核减）；42 条双席线单席锁定 <code>1板/班</code>，3 条 <code>7/W</code> 四席干线（<code>PEK-MEX / PEK-MAN / PEK-BRU</code>）每线 <code>14 板/W</code>（3 线共 <code>42 板/W</code>），单席选 <code>3/W</code> 或 <code>4/W</code>。
       </div>
       <div style="color:#93C5FD;font-weight:600;">示意数字以航司确认为准</div>
     </div>
@@ -1140,11 +1140,11 @@ tbody tr:hover { background: #F8FAFC; }
 
     const cards = [
       { lbl: 'BSA 航线与航点覆盖', val: sub.length + ' 条 / ' + destCnt + ' 站', sub: origCnt + ' 座国内口岸直发国际' },
-      { lbl: '每周闭口整板运力', val: totalPallets + ' 板/W', sub: '另配 1:1 开口优先 ' + totalPallets + ' 板 = ' + (totalPallets * 2) + ' 板' },
+      { lbl: '每周闭口整板运力', val: totalPallets + ' 板/W', sub: '另配 1:1 开口 ' + totalPallets + ' 板（共 ' + (totalPallets * 2) + ' 板）' },
       { lbl: '每周闭口基准 payload', val: totalTons.toFixed(1) + ' t/W', sub: '重板 ' + heavyCnt + ' 条 · 平板 ' + flatCnt + ' 条' },
       { lbl: '每周起拍基准规模 (示意)', val: totalWan.toFixed(1) + ' 万/W', sub: '折全年52周基准约 ' + ((totalWan * 52) / 10000).toFixed(2) + ' 亿元' },
-      { lbl: '起拍公斤净底价区间', val: minRate.toFixed(1) + '–' + maxRate.toFixed(1), sub: '基重加权 ' + wAvgRate.toFixed(2) + ' 元/kg (不含附加)' },
-      { lbl: '席位切分与双轨 EQ', val: totalSeats + ' 席', sub: '闭口半月通算 · 1:1开口单班独立' }
+      { lbl: '起拍公斤净底价区间', val: minRate.toFixed(1) + '–' + maxRate.toFixed(1) + ' <small style="font-size:12px;font-weight:600">元/kg</small>', sub: '基重加权 ' + wAvgRate.toFixed(2) + ' 元/kg · 不含附加' },
+      { lbl: '席位切分与双轨 EQ', val: totalSeats + ' 席', sub: '闭口半月算 · 开口单班独立' }
     ];
     document.getElementById('kpiGrid').innerHTML = cards.map(c => (
       '<div class="kpi-card"><div class="kpi-lbl">' + c.lbl + '</div>' +

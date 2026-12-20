@@ -1,4 +1,4 @@
-/* 全球空运每日动态前端交互脚本（纯静态零依赖，支持 URL Hash 双向状态恢复、按月异步归档与无黑点简报复制） */
+/* 全球空运每日动态前端交互脚本（纯静态零依赖，支持 URL Hash 双向状态恢复、按月异步归档与纯文本简报复制） */
 (function () {
   "use strict";
 
@@ -680,7 +680,7 @@
         if (textarea) textarea.value = text;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(function () {
-            showToast("已复制 " + Math.min(15, filtered.length) + " 条无黑点动态简报");
+            showToast("已复制 " + Math.min(15, filtered.length) + " 条纯文本动态简报");
           }).catch(function () {
             if (drawer) {
               drawer.hidden = false;
@@ -697,6 +697,28 @@
     if (drawerClose && drawer) {
       drawerClose.addEventListener("click", function () {
         drawer.hidden = true;
+      });
+    }
+
+    var catBarEl = document.getElementById("dn-cat-bar");
+    if (catBarEl) {
+      var syncCatMask = function () {
+        var atEnd = catBarEl.scrollWidth <= catBarEl.clientWidth + 3 || catBarEl.scrollLeft + catBarEl.clientWidth >= catBarEl.scrollWidth - 4;
+        catBarEl.classList.toggle("is-at-end", atEnd);
+      };
+      catBarEl.addEventListener("scroll", syncCatMask, { passive: true });
+      window.addEventListener("resize", syncCatMask);
+      setTimeout(syncCatMask, 60);
+    }
+
+    var mobileToggle = document.getElementById("dn-mobile-filter-toggle");
+    var subFilters = document.getElementById("dn-sub-filters");
+    var mobileArrow = document.getElementById("dn-mobile-filter-arrow");
+    if (mobileToggle && subFilters) {
+      mobileToggle.addEventListener("click", function () {
+        var collapsed = subFilters.classList.toggle("is-mobile-collapsed");
+        mobileToggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        if (mobileArrow) mobileArrow.textContent = collapsed ? "展开 ▾" : "收起 ▴";
       });
     }
 

@@ -7,7 +7,7 @@
   <meta name="description" content="冯瑞智（深圳大运国际航空货运）个人学习与实务分享站：沉淀国际空运航线与运力笔记，提供28家主力航司运力检索引擎、空运分泡与阶梯靠级计算器、ULD 板型 3D 与舱门限重看板、四季高空风向模拟器、航班动态核查、带电合规自检、AWB 词典及机场地面实操档案。">
   <meta name="google-site-verification" content="57x6zQO3ju52dWBPM4M5QUCH7kzMkn6P5f5mj-TvhgM">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261219-2">
+  <link rel="stylesheet" href="style.css?v=20261220-1">
   <link rel="canonical" href="https://fengruizhi.cc/">
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="冯瑞智｜国际航空货运实务笔记与学习工具箱">
@@ -23,7 +23,7 @@
     .home-network-legend i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background-color: var(--accent); }
     .home-network-legend i.is-dim { opacity: 0.45; }
     .home-dn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .home-dn-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 15px 16px 14px 20px; border: 1px solid var(--line); border-radius: 12px; background-color: var(--surface); transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
+    .home-dn-card { position: relative; display: flex; flex-direction: column; justify-content: flex-start; gap: 10px; padding: 15px 16px 14px 20px; border: 1px solid var(--line); border-radius: 12px; background-color: var(--surface); transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
     .home-dn-card:hover { border-color: var(--line-strong); box-shadow: 0 4px 12px rgba(15, 28, 46, 0.05); color: var(--ink); }
     .home-dn-card::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 0 3px 3px 0; background-color: var(--accent); }
     .home-dn-card[data-alert="1"]::before { background-color: #D97706; }
@@ -39,11 +39,16 @@
     .home-dn-status.is-social { background-color: #EEF2FF; border: 1px solid #C7D2FE; color: #4338CA; }
     .home-dn-card h3 { margin: 0; font-size: 0.98rem; line-height: 1.45; font-weight: 700; color: var(--ink); }
     .home-dn-card p { margin: 0; font-size: 0.85rem; line-height: 1.6; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .home-dn-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.75rem; color: var(--muted); padding-top: 8px; border-top: 1px dashed var(--line); }
+    .home-dn-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.75rem; color: var(--muted); padding-top: 8px; border-top: 1px dashed var(--line); }
     .home-dn-cta { color: var(--accent); font-weight: 600; white-space: nowrap; }
+    .home-kicker .kicker-seg { display: inline-block; }
+    .bento-tool-card code { white-space: nowrap; }
+    .home-tools-sub { max-width: 58rem; text-wrap: pretty; }
     @media (max-width: 720px) {
       .home-network-card img { width: 100%; height: auto; aspect-ratio: 3140 / 1208; }
       .home-dn-grid { grid-template-columns: 1fr; }
+      .home-kicker .kicker-dot { display: none; }
+      .home-kicker { display: flex; flex-direction: column; gap: 2px; line-height: 1.35; }
     }
   </style>
 </head>
@@ -69,7 +74,7 @@
     <section class="home-hero-section" aria-label="个人简介与航线快查">
       <div class="home-hero-grid">
         <div class="home-identity">
-          <div class="home-kicker">AIR CARGO KNOWLEDGE &amp; WORKBENCH · 空运实务学习分享</div>
+          <div class="home-kicker"><span class="kicker-seg">AIR CARGO KNOWLEDGE &amp; WORKBENCH</span><span class="kicker-dot" aria-hidden="true"> · </span><span class="kicker-seg">空运实务学习分享</span></div>
           <h1>冯瑞智</h1>
           <p class="home-role">
             <a class="affil-link" href="lucky-way-profile.pdf" target="_blank" rel="noopener" data-open-profile aria-haspopup="dialog" title="点击查看深圳市大运国际货运有限公司企业画册（PDF）">深圳大运</a>
@@ -84,7 +89,7 @@
               <span>点击查看企业简介</span>
             </a>
           </p>
-          <p class="home-bio">十年一线经验，专注全球航司运力拆解、ULD 舱门配载规则与口岸实操经验分享，把复杂的国际空运知识整理成可检索、可验算的公开笔记与交互工具。</p>
+          <p class="home-bio" style="text-wrap:pretty;">十年一线经验，专注全球航司运力拆解、ULD 舱门配载与口岸实操，将国际空运知识沉淀为可检索、可验算的公开笔记与实用工具。</p>
 
           <div class="home-trust-strip" aria-label="深圳大运核心实力">
             <span class="trust-badge"><strong>2004 年</strong>成立 · 深圳大运平台</span>
@@ -241,7 +246,7 @@
       <div class="home-section-head">
         <div>
           <h2 id="home-tools-heading">九大交互学习与实务工具箱</h2>
-          <p>覆盖航线排舱比选、计费靠级测算、集装板过门审单、气象载损原理、航班动态核查、带电合规自检、主单 AWB 词典、机场地面实操档案与主单起飞邮件通知。</p>
+          <p class="home-tools-sub">覆盖主单起飞邮件通知、分泡靠级测算、ULD 过门审单、航线排舱比选、气象载损原理、航班动态核查、带电合规自检、AWB 词典与机场地面档案。</p>
         </div>
         <a class="inline-link" href="calculator.html">进入学习工具总台 →</a>
       </div>
@@ -250,10 +255,10 @@
         <a class="bento-tool-card" href="track.html">
           <div class="bento-tool-top">
             <span class="bento-tool-num">TOOL 01 · 主单起飞邮件通知</span>
-            <span class="bento-tool-spec">航司 × 邮件通知</span>
+            <span class="bento-tool-spec">5 航司 × 邮件通知</span>
           </div>
           <h3><span style="color:var(--accent);font-weight:900;">1、</span>空运主单起飞通知</h3>
-          <p>支持 <code>172 CV · 176 EK · 235 TK · 297 CI · 936 D0</code> 等等航司主单免填航班号提交，后台每 15 分钟自动核对航班动态与官网 <code>DEP</code> 装机记录，起飞、分批与拉货异常直接发至邮箱。</p>
+          <p>首批直连 <code>172 CV · 176 EK · 235 TK · 297 CI · 936 D0</code> 主单免填航班号提交，后台每 15 分钟自动核对航班动态与官网 <code>DEP</code> 装机记录，起飞、分批与拉货异常直发邮箱。</p>
           <div class="bento-tool-foot">
             <span>邮箱验证码订阅 · 单邮箱每日 10 票额度</span>
             <span class="bento-tool-cta">开启主单起飞通知 →</span>
@@ -305,7 +310,7 @@
             <span class="bento-tool-spec">四季风场 × 载损模拟</span>
           </div>
           <h3><span style="color:var(--accent);font-weight:900;">5、</span>中国出港四季高空风向与 MTOW 载量看板</h3>
-          <p>基于真实全球矢量底图动态演示五大洲际货运走廊西风急流季节规律，直观量化欧线冬季顶风增油挤占商业可用 <code>payload</code> 与北美顺风返程晚点的底层逻辑。</p>
+          <p>基于真实全球矢量底图动态演示五大洲际货运走廊西风急流季节规律，直观量化欧线冬季顶风增油挤占商业可用 <code>payload</code> 与北美去程顺风、返程顶风晚点的底层逻辑。</p>
           <div class="bento-tool-foot">
             <span>含欧线顶风增油与载损推演器</span>
             <span class="bento-tool-cta">打开高空风向看板 →</span>
@@ -320,7 +325,7 @@
           <h3><span style="color:var(--accent);font-weight:900;">6、</span>当日航班起降动态与延误批量核查台</h3>
           <p>面向出港交接复核：粘贴一批航班号一键核查当天飞没飞、延误时长及实际起降时刻（<code>ATD / ATA</code>），支持多经停航段展开与跨夜红眼航班自动回溯。</p>
           <div class="bento-tool-foot">
-            <span>支持整列秒贴与无黑点简报复制</span>
+            <span>支持整列秒贴与一键生成交接简报</span>
             <span class="bento-tool-cta">进入航班动态核查 →</span>
           </div>
         </a>
@@ -344,9 +349,9 @@
             <span class="bento-tool-spec">143 前缀 × Mod 7 × SHC</span>
           </div>
           <h3><span style="color:var(--accent);font-weight:900;">8、</span>空运主单（AWB）反查校验与 SHC / 实务术语词典</h3>
-          <p>输入 3 位前缀秒查全球 143 家航司并直达站内专馆，输入 11 位主单号自动核验 <code>Mod 7</code> 校验位防录错，配套 54 个高频 SHC 特货代码与 79 条空运实务术语词典。</p>
+          <p>输入 3 位前缀秒查全球 143 家航司并直达站内专馆，输入 11 位主单号自动核验 <code>Mod 7</code> 校验位防录错，配套 54 个高频 SHC 特货代码与 79 条空运实务术语。</p>
           <div class="bento-tool-foot">
-            <span>三合一速查 · 支持分享直达哈希</span>
+            <span>三合一速查 · 支持生成分享直达链接</span>
             <span class="bento-tool-cta">打开 AWB 与词典 →</span>
           </div>
         </a>
@@ -357,7 +362,7 @@
             <span class="bento-tool-spec">12 口岸 × 6 维骨架</span>
           </div>
           <h3><span style="color:var(--accent);font-weight:900;">9、</span>全球货运机场地面实操档案与滞仓试算台</h3>
-          <p>按统一 6 维骨架拆解欧美及亚太中东 12 座核心口岸的 <code>GHA</code> 拆板提货节奏、<code>RFS</code> 卡转替代、旺季拉货、清关红线与滞仓费风险试算，支持 2–3 口岸同屏对比。</p>
+          <p>按统一 6 维骨架拆解欧美及亚太中东 12 座核心口岸的口岸格局、<code>GHA</code> 拆板、<code>RFS</code> 卡转、旺季拉货与清关红线，内置滞仓费试算与多口岸对比。</p>
           <div class="bento-tool-foot">
             <span>含滞仓试算与核验进度 · 联动全球航线库</span>
             <span class="bento-tool-cta">进入机场地面档案 →</span>
@@ -447,7 +452,7 @@
     </div>
   </footer>
 
-  <script src="daily-news-data.js?v=20261220-0157" defer></script>
+  <script src="daily-news-data.js?v=20261220-0205" defer></script>
   <script src="notes-data.js?v=20261217-5" defer></script>
   <script src="profile-modal.js?v=20261216-2" defer></script>
   <script>

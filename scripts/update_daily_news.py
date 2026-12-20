@@ -133,7 +133,9 @@ NOISE_TITLE_PATTERNS = re.compile(
     r"(\bpodcast\b|\bwebinar\b|\bsponsored\b|\badvertorial\b|\bpartner content\b|\bwhite\s*paper\b|"
     r"\bstock price\b|\bshares bought\b|\bshares sold\b|\bshort interest\b|\bdividend\b|\bearnings call transcript\b|"
     r"\barchives$|\barchive$|^[A-Z0-9-]{4,8}\s*-\s*(?:Boeing|Airbus)\b|^log\s+in\s*-|\bmarket\s+to\s+reach\s+usd\b|\bcagr\b|"
-    r"哪家好|哪家适配性强|选型指南|评估指南|排行榜|推荐榜|冲刺纳斯达克|新股前瞻|医保质量)",
+    r"哪家好|哪家适配性强|选型指南|评估指南|排行榜|推荐榜|冲刺纳斯达克|新股前瞻|医保质量|"
+    r"\bhistory,\s*specs\s*&\s*stories\b|\bvintage\s+freighter\b|历史技术回顾|"
+    r"\bhead\s+of\s+communications\b|\bcorporate\s+branding\b|\belect\b.{0,40}\bboard\s+of\s+directors\b),
     re.IGNORECASE,
 )
 
@@ -206,6 +208,8 @@ AMBIGUOUS_3LETTER_STOPWORDS = {
 CITY_AIRPORT_NAME_TO_IATA = {
     "hong kong international": "HKG",
     "kuwait international": "KWI",
+    "leeds bradford": "LBA",
+    "leeds bradford airport": "LBA",
     "hong kong airport": "HKG",
     "hkia": "HKG",
     "香港国际机场": "HKG",

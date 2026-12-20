@@ -152,6 +152,9 @@
     if (typeof limitKg === "number" && Math.abs(exact - limitKg) > 0 && Math.abs(exact - limitKg) < 0.05) {
       return exact.toString() + " kg";
     }
+    if (Math.abs(exact - Number(exact.toFixed(2))) > 1e-6) {
+      return fmtNum(exact, 4) + " kg";
+    }
     return fmtNum(exact, 2) + " kg";
   }
 

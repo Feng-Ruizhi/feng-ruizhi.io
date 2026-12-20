@@ -111,7 +111,7 @@
   .site-skip { position: absolute; left: 12px; top: -48px; z-index: 100; padding: 8px 14px; border-radius: 8px; background: var(--primary); color: #fff; text-decoration: none; }
   .site-skip:focus { top: 12px; }
   .site-top-header { background-color: var(--bg); border-bottom: 1px solid var(--border); }
-  .site-top-inner, .site-bottom-inner { width: 100%; max-width: 1040px; margin: 0 auto; padding-left: 36px; padding-right: 36px; }
+  .site-top-inner, .site-bottom-inner { width: 100%; max-width: 1360px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
   .site-top-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
   .site-brand { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.03em; color: var(--text); text-decoration: none; white-space: nowrap; }
   .site-nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.875rem; font-weight: 500; color: var(--muted); }
@@ -476,6 +476,7 @@
       width: 100%; max-width: 100%; flex-wrap: nowrap; overflow-x: auto;
       -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 16px !important; padding-bottom: 2px;
     }
+    .site-nav-links.is-at-end { -webkit-mask-image: none; mask-image: none; }
     .site-nav-links::-webkit-scrollbar { display: none; }
     .site-nav-links[data-nav-fade="right"] {
       -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
@@ -521,7 +522,7 @@
     <span aria-hidden="true">/</span>
     <a href="notes.html#note=2026-12-fifth-sixth-freedom-cargo">航线与运力</a>
     <span aria-hidden="true">/</span>
-    <span>第五 / 第六航权交互图解看板</span>
+    <span>第五、六航权交互图解看板</span>
   </div>
   <a class="tool-switch-link" href="notes.html#note=2026-12-fifth-sixth-freedom-cargo">← 返回文字版笔记</a>
 </div>
@@ -1097,7 +1098,8 @@
       mover: svg.querySelector('.mover'),
       plane: svg.querySelector('.plane-g'),
       box: svg.querySelector('.box'),
-      statusText: statusText
+      statusText: statusText,
+      statusDot: document.querySelector('#' + cfg.statusId + ' .live-stage-dot')
     };
   }
 
@@ -1142,11 +1144,14 @@
     if (sc.statusText) {
       sc.statusText.textContent = sc.cfg.labels[s.phase];
     }
+    if (sc.statusDot) {
+      sc.statusDot.style.background = (sc.cfg.cargo[s.cargoIdx] === 'svg-box-own') ? '#64748B' : 'var(--cargo)';
+    }
   }
 
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let running = !prefersReduced;
-  let elapsed = 0;
+  let elapsed = 950;
   let lastTs = null;
   const animToggleBtn = document.getElementById('animToggleBtn');
 
@@ -1472,6 +1477,16 @@
   selectCase('sq5');
   renderChecker();
   updateQuizScore();
+})();
+</script>
+<script>
+(function(){
+  var nav = document.querySelector('.site-nav-links');
+  if (!nav) return;
+  function sync(){ nav.classList.toggle('is-at-end', nav.scrollWidth <= nav.clientWidth + 3 || nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 4); }
+  nav.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
 })();
 </script>
 </body>

@@ -286,7 +286,9 @@
   }
   .badge-good { background: var(--good-soft); color: var(--good); border-color: var(--good-border); }
   .badge-bad { background: var(--bad-soft); color: var(--bad); border-color: var(--bad-border); }
-  .badge-warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+  .badge-warn { background: var(--warn-soft); color: #b45309; border-color: var(--warn-border); }
+    [data-theme="dark"] .badge-warn { color: #fbbf24; }
+    .mini-stat-val { font-size: 13.5px; line-height: 1.45; }
   .badge-info { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
   .badge-purple { background: var(--purple-soft); color: var(--purple); border-color: var(--purple-border); }
 
@@ -838,7 +840,7 @@
   .site-skip { position: absolute; left: 12px; top: -48px; z-index: 100; padding: 8px 14px; border-radius: 8px; background: var(--primary); color: #fff; text-decoration: none; }
   .site-skip:focus { top: 12px; }
   .site-top-header { background-color: var(--bg); border-bottom: 1px solid var(--border); }
-  .site-top-inner, .site-bottom-inner { width: 100%; max-width: 1040px; margin: 0 auto; padding-left: 36px; padding-right: 36px; }
+  .site-top-inner, .site-bottom-inner { width: 100%; max-width: 1360px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
   .site-top-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
   .site-brand { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.03em; color: var(--text); text-decoration: none; white-space: nowrap; }
   .site-nav-links { display: flex; align-items: center; gap: 28px; font-size: 0.875rem; font-weight: 500; color: var(--muted); }
@@ -878,6 +880,7 @@
       gap: 16px !important;
       padding-bottom: 2px;
     }
+    .site-nav-links.is-at-end { -webkit-mask-image: none; mask-image: none; }
     .site-nav-links::-webkit-scrollbar { display: none; }
     .site-nav-links[data-nav-fade="right"] {
       -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
@@ -1130,7 +1133,7 @@
             </div>
             <div class="mini-stat">
               <div class="mini-stat-label">可用 Payload 冲击</div>
-              <div class="mini-stat-val" id="cdPayloadEffect">重度挤压（B777F 示意 -8~15 t）</div>
+              <div class="mini-stat-val" id="cdPayloadEffect">重度挤压（B777F 示意 -8–15&nbsp;t）</div>
             </div>
           </div>
 
@@ -1470,7 +1473,7 @@
 
   // Exact WGS-84 airport coordinates (lat, lon) aligned with routes-data.js
   const AIRPORT_GEO = {
-    LHR: { lat: 51.47163, lon: -0.46708,  corridor: 'eu_south', fill: '#ef4444', r: 12.5, dx: -16, dy:  -8, anchor: 'end',    leader: false },
+    LHR: { lat: 51.47163, lon: -0.46708,  corridor: 'eu_south', fill: '#ef4444', r: 12.5, dx:  16, dy: -16, anchor: 'start',  leader: false },
     AMS: { lat: 52.30861, lon:  4.76389,  corridor: 'eu_north', fill: '#ef4444', r: 12.5, dx:   0, dy: -18, anchor: 'middle', leader: false },
     LGG: { lat: 50.63638, lon:  5.44278,  corridor: 'eu_north', fill: '#ef4444', r: 11.5, dx: -24, dy:  30, anchor: 'end',    leader: true  },
     FRA: { lat: 50.03780, lon:  8.55578,  corridor: 'eu_south', fill: '#ef4444', r: 14.5, dx:  18, dy:  -4, anchor: 'start',  leader: false },
@@ -1479,13 +1482,13 @@
     TAS: { lat: 41.25850, lon: 69.28230,  corridor: 'eu_south', fill: '#f59e0b', r: 11.5, dx: -14, dy:  30, anchor: 'end',    leader: false },
     ALA: { lat: 43.35475, lon: 77.04479,  corridor: 'eu_south', fill: '#f59e0b', r: 12.5, dx:   6, dy: -18, anchor: 'middle', leader: false },
     DOH: { lat: 25.27306, lon: 51.60806,  corridor: 'eu_south', fill: '#f59e0b', r: 11.5, dx: -16, dy:  12, anchor: 'end',    leader: false },
-    DXB: { lat: 25.25280, lon: 55.36440,  corridor: 'eu_south', fill: '#f59e0b', r: 13.5, dx:  18, dy:  -6, anchor: 'start',  leader: false },
-    DWC: { lat: 24.89617, lon: 55.16235,  corridor: 'eu_south', fill: '#f59e0b', r: 11.0, dx:  18, dy:  30, anchor: 'start',  leader: true  },
+    DXB: { lat: 25.25280, lon: 55.36440,  corridor: 'eu_south', fill: '#f59e0b', r: 13.5, dx:  20, dy: -18, anchor: 'start',  leader: false },
+    DWC: { lat: 24.89617, lon: 55.16235,  corridor: 'eu_south', fill: '#f59e0b', r: 11.0, dx:  22, dy:  44, anchor: 'start',  leader: true  },
     PEK: { lat: 40.08415, lon: 116.59274, corridor: '',         fill: '#0284c7', r: 14.0, dx: -16, dy: -12, anchor: 'end',    leader: false },
     CGO: { lat: 34.51967, lon: 113.84080, corridor: '',         fill: '#0284c7', r: 13.5, dx: -18, dy:   8, anchor: 'end',    leader: false },
-    PVG: { lat: 31.14337, lon: 121.80520, corridor: '',         fill: '#0284c7', r: 16.0, dx:  20, dy:   8, anchor: 'start',  leader: false },
+    PVG: { lat: 31.14337, lon: 121.80520, corridor: '',         fill: '#0284c7', r: 16.0, dx:  24, dy: -12, anchor: 'start',  leader: false },
     CAN: { lat: 23.39243, lon: 113.29870, corridor: '',         fill: '#0284c7', r: 14.5, dx: -18, dy:  -8, anchor: 'end',    leader: false },
-    SZX: { lat: 22.63877, lon: 113.80399, corridor: '',         fill: '#0284c7', r: 13.5, dx: -24, dy:  26, anchor: 'end',    leader: true  },
+    SZX: { lat: 22.63877, lon: 113.80399, corridor: '',         fill: '#0284c7', r: 13.5, dx: -30, dy:  34, anchor: 'end',    leader: true  },
     HKG: { lat: 22.30962, lon: 113.91624, corridor: '',         fill: '#0284c7', r: 15.0, dx:  20, dy:  18, anchor: 'start',  leader: false },
     NRT: { lat: 35.76472, lon: 140.38631, corridor: 'us_west',  fill: '#10b981', r: 12.0, dx:  18, dy:  10, anchor: 'start',  leader: false },
     ANC: { lat: 61.17436, lon: -149.9960, corridor: 'us_east',  fill: '#0ea5e9', r: 15.0, dx:   0, dy: -22, anchor: 'middle', leader: false },
@@ -1759,7 +1762,7 @@
           badge: ['冬季强顶风重灾区', 'badge-bad'],
           out: '强逆风 (+1.2~2 h)',
           inb: '强顺风 (-0.8~1.5 h)',
-          payload: '重度挤压（B777F 示意 -8~15 t）',
+          payload: '重度挤压（B777F 示意 -8–15&nbsp;t）',
           bullets: [
             '<strong>绕飞 + 顶风双重夹击：</strong>南走廊（中亚—里海/高加索—土耳其，或经中东）比大圆航线更长；华南始发天然偏南，欧美日等不能飞越俄领空的航司也只能走这里。冬季副热带急流南压到这一纬度带，耗油激增硬挤商业 payload。',
             '<strong>widebody belly 最易拉货：</strong>客机优先保旅客行李与长航时备份油，冬季腹舱剩余吨位大幅缩水，重板与晚交货 offload 风险最高。',
@@ -2609,5 +2612,15 @@
   requestAnimationFrame(animateLoop);
 </script>
 <script src="feedback-board.js?v=20261218-1" defer></script>
+<script>
+(function(){
+  var nav = document.querySelector('.site-nav-links');
+  if (!nav) return;
+  function sync(){ nav.classList.toggle('is-at-end', nav.scrollWidth <= nav.clientWidth + 3 || nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 4); }
+  nav.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
 </body>
 </html>

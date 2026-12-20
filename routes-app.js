@@ -1670,7 +1670,7 @@
     } else {
       const freqParts = [];
       if (directActSum > 0) freqParts.push('实飞核验 ' + directActSum + '/W');
-      if (directPlanOnlySum > 0) freqParts.push('时刻表计划 ' + directPlanOnlySum + '/W');
+      if (directPlanOnlySum > 0) freqParts.push('计划 ' + directPlanOnlySum + '/W');
       $('#kpiDirectSub').textContent = freqParts.length
         ? ('含货机直达 ' + directFGroupCount + ' 组 · ' + freqParts.join(' ＋ '))
         : '当前筛选下无直飞通道';

@@ -398,10 +398,12 @@
       flex: 1;
       min-width: 0;
       height: 44px;
-      padding: 0 10px;
+      padding: 0 32px 0 11px;
       border-radius: 8px;
       border: 1px solid var(--line-strong);
-      background: var(--surface-alt);
+      background: var(--surface-alt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%235B6B7F' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center;
+      -webkit-appearance: none;
+      appearance: none;
       color: var(--ink);
       font-weight: 600;
     }
@@ -421,24 +423,46 @@
     .btn-reset:hover { border-color: var(--accent); color: var(--accent); }
 
     .filter-group {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px 8px;
       flex-wrap: wrap;
+      padding-left: 82px;
+      min-height: 31px;
     }
     .filter-title {
+      position: absolute;
+      left: 0;
+      top: 5px;
       font-size: 13px;
       font-weight: 700;
       color: var(--ink-sec);
-      min-width: 74px;
+      width: 76px;
       white-space: nowrap;
+    }
+    @media (min-width: 721px) {
+      .console-card { display: flex; flex-direction: column; }
+      .mobile-console-bar {
+        order: 99;
+        margin-top: -36px !important;
+        justify-content: flex-end;
+        pointer-events: none;
+      }
+      .mobile-console-bar .btn-jump-results {
+        pointer-events: auto;
+      }
+    }
+    @media (max-width: 720px) {
+      .filter-group { padding-left: 0; }
+      .filter-title { position: static; width: auto; min-width: 74px; }
     }
     .chip {
       display: inline-flex;
       align-items: center;
       gap: 5px;
       padding: 5px 11px;
-      border-radius: 7px;
+      border-radius: 8px;
       border: 1px solid var(--line);
       background: var(--surface-alt);
       color: var(--ink-sec);
@@ -1092,7 +1116,7 @@
       align-items: center;
       gap: 6px;
       padding: 5px 11px;
-      border-radius: 999px;
+      border-radius: 8px;
       border: 1px solid var(--line-strong);
       background: var(--surface);
       color: var(--ink-sec);
@@ -1847,9 +1871,10 @@
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
-        gap: 15px !important;
+        gap: 10px !important;
+        font-size: 13px;
         padding-bottom: 2px;
-        padding-right: 18px;
+        padding-right: 0;
         -webkit-mask-image: linear-gradient(to right, #000 84%, transparent 100%);
         mask-image: linear-gradient(to right, #000 84%, transparent 100%);
       }
@@ -2368,6 +2393,7 @@
         <a href="index.html">返回首页</a>
         <a href="daily-news.html">空运每日动态</a>
         <a href="notes.html">实务笔记</a>
+        <a href="track.html">主单起飞通知</a>
         <a href="calculator.html">学习工具箱</a>
         <a href="uld.html">ULD 舱门看板</a>
         <a href="winds.html">四季风向看板</a>
@@ -2379,7 +2405,7 @@
 
   <script src="world-map-geo.js?v=20261216-4"></script>
   <script src="routes-data.js?v=20261218-1"></script>
-  <script src="routes-app.js?v=20261218-1"></script>
+  <script src="routes-app.js?v=20261220-1"></script>
   <script src="feedback-board.js?v=20261218-1" defer></script>
 </body>
 </html>
