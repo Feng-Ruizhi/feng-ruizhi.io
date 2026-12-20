@@ -65,7 +65,7 @@
       ]
     },
     {
-      "source": "/(world-map-geo|routes-data|routes-app|style|calculator|flight-check|battery-check|awb|airports|airports-data|notes|notes-data|daily-news|profile-modal|feedback-board|szx-iccs-ct|track)\\.(js|css)",
+      "source": "/(world-map-geo|routes-data|routes-app|style|calculator|flight-check|battery-check|awb|airports|airports-data|notes|notes-data|daily-news|bot-intel|profile-modal|feedback-board|szx-iccs-ct|track)\\.(js|css)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -74,7 +74,7 @@
       ]
     },
     {
-      "source": "/(daily-news-data\\.js|data/daily-news/.*\\.json)",
+      "source": "/(daily-news-data\\.js|bot-news-data\\.js|data/daily-news/.*\\.json|data/bot-news/.*\\.json)",
       "headers": [
         {
           "key": "Cache-Control",
