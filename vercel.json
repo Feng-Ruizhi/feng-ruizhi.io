@@ -1,4 +1,14 @@
 {
+  "rewrites": [
+    {
+      "source": "/_m/lib.js",
+      "destination": "https://cloud.umami.is/script.js"
+    },
+    {
+      "source": "/_m/api/send",
+      "destination": "https://gateway.umami.is/api/send"
+    }
+  ],
   "redirects": [
     {
       "source": "/carriers/ck.html",
@@ -65,7 +75,7 @@
       ]
     },
     {
-      "source": "/(world-map-geo|routes-data|routes-app|style|calculator|flight-check|battery-check|awb|airports|airports-data|notes|notes-data|daily-news|bot-intel|profile-modal|feedback-board|szx-iccs-ct|track)\\.(js|css)",
+      "source": "/(world-map-geo|routes-data|routes-app|style|calculator|flight-check|battery-check|awb|airports|airports-data|notes|notes-data|daily-news|bot-intel|profile-modal|feedback-board|site-analytics|szx-iccs-ct|track)\\.(js|css)",
       "headers": [
         {
           "key": "Cache-Control",

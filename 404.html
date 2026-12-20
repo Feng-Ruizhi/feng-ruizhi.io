@@ -68,5 +68,13 @@
       });
     })();
   </script>
+  <script>
+    (function () {
+      var s = document.createElement("script");
+      s.defer = true;
+      s.src = (window.location.protocol === "file:" ? "site-analytics.js" : "/site-analytics.js") + "?v=20261220-1";
+      document.head.appendChild(s);
+    })();
+  </script>
 </body>
 </html>
