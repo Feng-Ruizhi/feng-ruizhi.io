@@ -10,6 +10,10 @@ on:
         description: "回溯抓取小时窗口（默认 96 小时）"
         required: false
         default: "96"
+      recurate_date:
+        description: "可选：强制重编并替换指定日期新闻（如 2026-12-20）"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -44,7 +48,12 @@ jobs:
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
         run: |
           LOOKBACK="${{ github.event.inputs.lookback_hours || '96' }}"
-          python3 scripts/update_daily_news.py --lookback-hours "${LOOKBACK}" --max-clusters 65
+          RECURATE="${{ github.event.inputs.recurate_date || '' }}"
+          EXTRA_ARGS=()
+          if [ -n "${RECURATE}" ]; then
+            EXTRA_ARGS+=(--recurate-date "${RECURATE}")
+          fi
+          python3 scripts/update_daily_news.py --lookback-hours "${LOOKBACK}" --max-clusters 65 "${EXTRA_ARGS[@]}"
 
       - name: Commit and push updated news data (trigger Vercel auto-deploy)
         run: |

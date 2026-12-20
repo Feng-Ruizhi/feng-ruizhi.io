@@ -449,6 +449,8 @@ CARRIER_NAME_TO_CODE = {
     "united cargo": ("UA", ""),
     "delta cargo": ("DL", ""),
     "oman air": ("WY", ""),
+    "egyptair": ("MS", ""),
+    "埃及航空": ("MS", ""),
     "air india": ("AI", ""),
     "indiGo": ("6E", ""),
     "京东航空": ("JG", ""),
@@ -1424,15 +1426,18 @@ LLM_SYSTEM_PROMPT = """你是拥有10年经验的国际航空货运与全球机�
 
 
 _RESOLVED_GEMINI_MODEL: str | None = None
+_RESOLVED_GEMINI_LADDER: list[str] | None = None
 
 
-def resolve_gemini_model(api_key: str, preferred: str = "") -> str:
-    """动态查询当前 API Key 支持 generateContent 的最新可用 Gemini Flash 模型，避免模型换代导致 404。"""
-    global _RESOLVED_GEMINI_MODEL
-    if preferred:
-        return preferred
-    if _RESOLVED_GEMINI_MODEL:
-        return _RESOLVED_GEMINI_MODEL
+def resolve_gemini_model_ladder(api_key: str, preferred: str = "") -> list[str]:
+    """动态查询当前 API Key 可用模型，构建三级防挂选模梯队：
+    1. 第一顺位（主力）：gemini-4-helium（Gemini 4 高速主力思考模型，免费档可用，速度与推理兼具）
+    2. 第二顺位（次选降级）：gemini-3.8-flash（3 系最新正式版 Flash）
+    3. 第三顺位（极端保底）：gemini-flash-latest / gemini-3-flash-preview
+    """
+    global _RESOLVED_GEMINI_LADDER, _RESOLVED_GEMINI_MODEL
+    if _RESOLVED_GEMINI_LADDER and not preferred:
+        return list(_RESOLVED_GEMINI_LADDER)
 
     list_url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
     ctx = ssl.create_default_context()
@@ -1453,35 +1458,57 @@ def resolve_gemini_model(api_key: str, preferred: str = "") -> str:
                 continue
             candidates.append(name)
     except Exception as exc:
-        print(f"[WARN] ListModels failed, falling back to default candidates: {exc}", file=sys.stderr)
+        print(f"[WARN] ListModels failed, falling back to default ladder: {exc}", file=sys.stderr)
 
-    # 优先选标准 flash 模型（非 lite 优先，保证中文编译质量），其次 flash-lite，其次 pro
-    priority_exact = [
-        "gemini-3-flash-preview",
-        "gemini-3.0-flash",
-        "gemini-2.5-flash",
-        "gemini-2.5-flash-preview",
-        "gemini-2.0-flash",
-        "gemini-flash-latest",
-    ]
-    for p in priority_exact:
-        if p in candidates:
-            _RESOLVED_GEMINI_MODEL = p
-            print(f"[INFO] Resolved Gemini model: {p}")
-            return p
+    cand_set = set(candidates)
+    ladder: list[str] = []
 
-    flash_models = sorted([c for c in candidates if "flash" in c and "lite" not in c], reverse=True)
-    if flash_models:
-        _RESOLVED_GEMINI_MODEL = flash_models[0]
-        print(f"[INFO] Resolved Gemini flash model: {_RESOLVED_GEMINI_MODEL}")
-        return _RESOLVED_GEMINI_MODEL
+    if preferred:
+        ladder.append(preferred)
 
-    if candidates:
-        _RESOLVED_GEMINI_MODEL = sorted(candidates, reverse=True)[0]
-        print(f"[INFO] Resolved Gemini fallback model: {_RESOLVED_GEMINI_MODEL}")
-        return _RESOLVED_GEMINI_MODEL
+    # 第一梯队：Gemini 4 高速主力档（helium / flash，避开免费档锁死配额的 carbon/neon 与已下线的 argon）
+    g4_primary = sorted(
+        [c for c in candidates if c.startswith("gemini-4") and ("helium" in c or "flash" in c) and "lite" not in c],
+        reverse=True,
+    )
+    if "gemini-4-helium" in cand_set:
+        g4_primary = ["gemini-4-helium"] + [c for c in g4_primary if c != "gemini-4-helium"]
+    if g4_primary:
+        ladder.append(g4_primary[0])
 
-    return "gemini-flash-latest"
+    # 第二梯队：Gemini 3.x 最新正式版 Flash（如 gemini-3.8-flash）
+    g3_ga_flash = sorted(
+        [c for c in candidates if c.startswith("gemini-3.") and "flash" in c and "lite" not in c and "preview" not in c],
+        reverse=True,
+    )
+    if g3_ga_flash:
+        ladder.append(g3_ga_flash[0])
+
+    # 第三梯队：滚动别名与历史兼容保底
+    for fb in ("gemini-flash-latest", "gemini-3-flash-preview", "gemini-2.5-flash"):
+        if not cand_set or fb in cand_set:
+            ladder.append(fb)
+
+    dedup_ladder: list[str] = []
+    for m_name in ladder:
+        if m_name and m_name not in dedup_ladder:
+            dedup_ladder.append(m_name)
+
+    if not dedup_ladder:
+        dedup_ladder = ["gemini-4-helium", "gemini-3.8-flash", "gemini-flash-latest"]
+
+    if not preferred:
+        _RESOLVED_GEMINI_LADDER = dedup_ladder
+        _RESOLVED_GEMINI_MODEL = dedup_ladder[0]
+        print(f"[INFO] Resolved Gemini model ladder: {' -> '.join(dedup_ladder[:3])}")
+    return dedup_ladder
+
+
+def resolve_gemini_model(api_key: str, preferred: str = "") -> str:
+    """返回选模梯队的第一顺位主力模型。"""
+    if preferred:
+        return preferred
+    return resolve_gemini_model_ladder(api_key)[0]
 
 
 def call_gemini_api(api_key: str, batch: list[dict[str, Any]], model: str = "") -> tuple[list[dict[str, Any]], str]:
@@ -1827,6 +1854,7 @@ def enrich_clusters(
     clusters: list[dict[str, Any]],
     existing_cache: dict[str, dict[str, Any]],
     curated_override: dict[str, dict[str, Any]] | None = None,
+    recurate_dates: set[str] | None = None,
 ) -> tuple[list[dict[str, Any]], str]:
     gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
     openai_key = (os.environ.get("OPENAI_API_KEY") or os.environ.get("DEEPSEEK_API_KEY") or "").strip()
@@ -1875,26 +1903,30 @@ def enrich_clusters(
     for cl in clusters:
         cid = cl["id"]
         is_social_only = all(bool(s.get("social")) for s in cl["sources"])
+        force_recurate = bool(recurate_dates and (cl.get("publishedDate") or "") in recurate_dates)
         if cid in override_map:
             llm_results[cid] = override_map[cid]
-        elif cid not in existing_cache:
+        elif cid not in existing_cache or force_recurate:
             to_translate.append(cl)
         elif (existing_cache[cid].get("isSocialLead") or existing_cache[cid].get("statusTag") == "社媒线索/待核") and not is_social_only:
             # 原本仅是 X 社媒待核线索，本轮已有主流媒体报道并入：强制送入大模型按正式报道重新精编并原地升级转正
             to_translate.append(cl)
 
     if to_translate and (gemini_key or openai_key):
-        # 控制单批条数（4 条/批），避免 Gemini 3 Preview 默认深度思考模式下大包超过单次 HTTP 读超时导致整批最新动态漏编
+        gemini_ladder = resolve_gemini_model_ladder(gemini_key, preferred=gemini_model) if gemini_key else []
+        # 控制单批条数（4 条/批），兼顾思考模型推理深度与单次 HTTP 响应速度
         batch_size = 4
+        max_attempts = min(3, max(2, len(gemini_ladder))) if gemini_key else 2
         for i in range(0, len(to_translate), batch_size):
             batch = to_translate[i : i + batch_size]
             batch_ok = False
-            for attempt in range(2):
+            for attempt in range(max_attempts):
                 try:
                     if gemini_key:
-                        retry_model = gemini_model or ("gemini-flash-latest" if attempt > 0 else "")
-                        res_list, used_m = call_gemini_api(gemini_key, batch, model=retry_model)
-                        engine_mode = f"gemini:{used_m}"
+                        target_model = gemini_ladder[min(attempt, len(gemini_ladder) - 1)]
+                        res_list, used_m = call_gemini_api(gemini_key, batch, model=target_model)
+                        if attempt == 0 or engine_mode == "cache_or_curated":
+                            engine_mode = f"gemini:{used_m}"
                     else:
                         res_list = call_openai_compatible_api(openai_key, batch, base_url=openai_base, model=openai_model)
                         engine_mode = f"openai_compat:{openai_model}"
@@ -1905,15 +1937,18 @@ def enrich_clusters(
                     batch_ok = True
                     break
                 except Exception as exc:
-                    print(f"[WARN] LLM batch {i // batch_size + 1} attempt {attempt + 1} failed: {exc}", file=sys.stderr)
+                    failed_m = gemini_ladder[min(attempt, len(gemini_ladder) - 1)] if gemini_key else openai_model
+                    print(f"[WARN] LLM batch {i // batch_size + 1} attempt {attempt + 1} ({failed_m}) failed: {exc}", file=sys.stderr)
                     time.sleep(2)
-            # 若整批仍超时，自动拆分为 2 条微批兜底，确保最新日期新闻绝不因单批超时整包丢失
+            # 若三级梯队整批仍超时，自动拆分为 2 条微批兜底，确保最新日期新闻绝不因单批超时整包丢失
             if not batch_ok and len(batch) > 2 and gemini_key:
+                fallback_m = gemini_ladder[0]
                 for sub_idx in range(0, len(batch), 2):
                     sub_batch = batch[sub_idx : sub_idx + 2]
                     try:
-                        res_list, used_m = call_gemini_api(gemini_key, sub_batch, model=gemini_model)
-                        engine_mode = f"gemini:{used_m}"
+                        res_list, used_m = call_gemini_api(gemini_key, sub_batch, model=fallback_m)
+                        if engine_mode == "cache_or_curated":
+                            engine_mode = f"gemini:{used_m}"
                         if isinstance(res_list, list):
                             for r in res_list:
                                 if isinstance(r, dict) and r.get("id"):
@@ -2075,10 +2110,17 @@ def write_outputs(
     js_out: Path,
     archive_dir: Path,
     active_window_days: int = 14,
+    recurate_dates: set[str] | None = None,
 ) -> dict[str, Any]:
     now_utc = dt.datetime.now(dt.timezone.utc)
     now_bjt = now_utc.astimezone(BEIJING_TZ)
     archive_dir.mkdir(parents=True, exist_ok=True)
+
+    refreshed_dates = {
+        it.get("publishedDate")
+        for it in items
+        if it.get("id") and is_genuinely_curated(it) and recurate_dates and it.get("publishedDate") in recurate_dates
+    }
 
     # 合并历史按月归档（仅保留真正完成精编的条目，并执行跨轮次同事件去重归并）
     by_id: dict[str, dict[str, Any]] = {}
@@ -2087,6 +2129,8 @@ def write_outputs(
             old_obj = json.loads(p.read_text(encoding="utf-8"))
             for it in old_obj.get("items", []):
                 if it.get("id") and is_genuinely_curated(it):
+                    if it.get("publishedDate") in refreshed_dates:
+                        continue
                     by_id[it["id"]] = it
         except Exception:
             continue
@@ -2165,6 +2209,7 @@ def main() -> int:
     parser.add_argument("--max-clusters", type=int, default=65, help="单次处理最大去重事件数")
     parser.add_argument("--dump-clusters", type=Path, default=None, help="仅抓取并导出原始聚类 JSON 供审查")
     parser.add_argument("--curated-json", type=Path, default=None, help="载入外部已精编的 JSON 数组覆盖")
+    parser.add_argument("--recurate-date", type=str, default="", help="指定重新送入大模型精编并覆盖的日期（YYYY-MM-DD，多个用逗号分隔）")
     parser.add_argument("--js-out", type=Path, default=DEFAULT_JS_OUT)
     parser.add_argument("--archive-dir", type=Path, default=DEFAULT_ARCHIVE_DIR)
     args = parser.parse_args()
@@ -2221,9 +2266,21 @@ def main() -> int:
                 if isinstance(entry, dict) and entry.get("id"):
                     curated_override[entry["id"]] = entry
 
+    recurate_dates = {d.strip() for d in (args.recurate_date or "").split(",") if d.strip()}
     existing_cache = load_existing_cache(args.js_out, args.archive_dir)
-    enriched_items, engine_mode = enrich_clusters(clusters, existing_cache, curated_override)
-    payload = write_outputs(enriched_items, feed_stats, args.js_out, args.archive_dir)
+    enriched_items, engine_mode = enrich_clusters(
+        clusters,
+        existing_cache,
+        curated_override,
+        recurate_dates=recurate_dates,
+    )
+    payload = write_outputs(
+        enriched_items,
+        feed_stats,
+        args.js_out,
+        args.archive_dir,
+        recurate_dates=recurate_dates,
+    )
     print(
         f"[OK] Engine={engine_mode} | Active items={payload['health']['activeCount']} | "
         f"Total archived={payload['health']['totalArchived']} | Updated={payload['updatedAtBjt']} BJT"
