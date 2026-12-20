@@ -1,16 +1,16 @@
 /* 全球空运每日动态自动生成数据源（支持离线 file:// 与线上静态秒开） */
 window.DAILY_CARGO_NEWS = {
   "schemaVersion": "1.1",
-  "updatedAtUtc": "2026-12-20T06:30:53Z",
-  "updatedAtBjt": "2026-12-20 14:30",
+  "updatedAtUtc": "2026-12-20T06:38:31Z",
+  "updatedAtBjt": "2026-12-20 14:38",
   "scheduleNote": "云端每日 07:45 / 21:45（北京时间）自动巡检全球信源并归并更新",
   "health": {
     "status": "healthy",
     "feedsSucceeded": 16,
     "feedsTotal": 16,
-    "activeCount": 114,
+    "activeCount": 120,
     "socialLeadCount": 3,
-    "totalArchived": 114
+    "totalArchived": 121
   },
   "categories": [
     "突发与异常",
@@ -33,7 +33,7 @@ window.DAILY_CARGO_NEWS = {
   "archiveMonths": [
     {
       "month": "2026-12",
-      "count": 114
+      "count": 121
     }
   ],
   "items": [
@@ -326,6 +326,139 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
+      "id": "2026-12-19-9f52a1fd",
+      "title": "四川航空计划2027年2月增班TFU至MAD客运航线",
+      "rawTitle": "Sichuan Airlines Extra Chengdu – Madrid Flights in Feb 2027",
+      "summary": "四川航空宣布调整运力计划，将于2027年2月在TFU往返MAD航线上追加航班频次。增班后将进一步扩充中国西南至南欧走廊的widebody belly腹舱运力供给。",
+      "highlight": "赴欧腹舱散货舱位供给增加，货代可关注春节后中欧快件及一般贸易空运排期。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "statusTag": "官宣定档",
+      "publishedUtc": "2026-12-19T08:00:06Z",
+      "publishedDate": "2026-12-19",
+      "publishedBjt": "2026-12-19 16:00",
+      "pubTs": 1797667206,
+      "airports": [
+        "TFU",
+        "MAD"
+      ],
+      "carriers": [
+        "3U"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "AeroRoutes",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9yQ0tZanJvMjVtWmlqaE5OajBJaW5ubkFpZXlfVDBnbGdWc3FsUHpFN20wcHpOak5ydFJFaEVTVHpUNGV2SnItbF96M0gzWUFORmVQbnczbTNILUtF?oc=5",
+          "date": "2026-12-19",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "3U 航司专馆",
+          "href": "carriers/3u.html",
+          "kind": "carrier"
+        },
+        {
+          "label": "TFU 航线检索",
+          "href": "routes.html#q=TFU",
+          "kind": "route"
+        },
+        {
+          "label": "MAD 航线检索",
+          "href": "routes.html#q=MAD",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-19-4f3d61f4",
+      "title": "EHU迎大雪极端天气 飞往DEL首趟Freighter正常出港",
+      "rawTitle": "鄂州再迎大雪天气花湖机场今日首趟全货机飞向德里- 湖北日报新闻客户端",
+      "summary": "EHU再次遭遇大雪天气，机场启动除冰雪与特殊天气应急保障预案。当日首架飞往DEL的Freighter已按计划放行起飞，目前口岸全货机起降保持动态运行。",
+      "highlight": "强降雪对货机除冰及地面中转时效构成挑战，进出港航线可能出现间歇性流控延误。",
+      "category": "突发与异常",
+      "region": "中国与亚太",
+      "statusTag": "运行预警",
+      "publishedUtc": "2026-12-19T06:39:37Z",
+      "publishedDate": "2026-12-19",
+      "publishedBjt": "2026-12-19 14:39",
+      "pubTs": 1797662377,
+      "airports": [
+        "EHU",
+        "DEL"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "湖北日报传媒集团",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9EallXcVJraVp0bmp6dkk3RzJsSl9YQ1pFYWJxRlY0UWZKUTJyd21ab05JbjZPM2Noc3VSbUZodXZCdGhyZEVzQUxUUFhWMGo0ME5HWHpUYy0?oc=5",
+          "date": "2026-12-19",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "EHU 航线检索",
+          "href": "routes.html#q=EHU",
+          "kind": "route"
+        },
+        {
+          "label": "DEL 航线检索",
+          "href": "routes.html#q=DEL",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-19-6d245bf9",
+      "title": "TFU川航国际货站二期项目于12月18日正式启用",
+      "rawTitle": "成都天府国际机场川航国际货站二期项目正式启用12月18日",
+      "summary": "12月18日，TFU川航国际货站二期项目正式投入运营。新设施的投用大幅提升了川航在成都枢纽的跨境快件、冷链生鲜及一般国际货物的仓储分拣与地服保障能力。",
+      "highlight": "TFU国际货物保障通量与库区周转能级跃升，西南出海货代口岸作业效率将获改善。",
+      "category": "GHA 与货站",
+      "region": "中国与亚太",
+      "statusTag": "已生效/实飞",
+      "publishedUtc": "2026-12-19T06:36:00Z",
+      "publishedDate": "2026-12-19",
+      "publishedBjt": "2026-12-19 14:36",
+      "pubTs": 1797662160,
+      "airports": [
+        "TFU"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "手机新浪网",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5pNzlnSnZfekZpNkdJXzV3WC12SmdsMzVpR25MdGd4N2xGSHJJaktmQ3BtREJ5ekZIblY4MWNfUlRQOURUdzNHdGpMRE5nRkk4N0YtZHB6VHZOeks1dTBYS1Q3OA?oc=5",
+          "date": "2026-12-19",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "TFU 航线检索",
+          "href": "routes.html#q=TFU",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
       "id": "2026-12-19-c33c1f69",
       "title": "dnata 部署迪拜双机场资源应对节日货运高峰",
       "rawTitle": "Dnata prepares for Dubai’s festive travel surge",
@@ -374,6 +507,36 @@ window.DAILY_CARGO_NEWS = {
           "kind": "route"
         }
       ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-19-ee07167c",
+      "title": "北美五大湖区拖船协助货船Sam Laud脱困保障航道安全",
+      "rawTitle": "Tug Rebecca Lynn assists freighter Sam Laud",
+      "summary": "拖船Rebecca Lynn在北美五大湖区对自卸散货船Sam Laud展开拖带协助作业。该事件为水运船舶辅助操作，未涉及航空货运与民航机场运行体系。",
+      "highlight": "该情报主体实为内水大湖散货散运船舶，非空运Freighter，空运货代无需调整配载。",
+      "category": "突发与异常",
+      "region": "北美",
+      "statusTag": "运行预警",
+      "publishedUtc": "2026-12-18T22:26:35Z",
+      "publishedDate": "2026-12-19",
+      "publishedBjt": "2026-12-19 06:26",
+      "pubTs": 1797632795,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "MasonCountyPress.com",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPQy0tVWI5a0E5QjY1WWE0VmRlbkQ3XzR3TVhydVBjd2V2SWJHelZtNXlBZGktWEFFV2E5RHhkNFdXaXBxOUd0T1h4QVhfdFRKaDFnR0R5RURLdl9jbTZoMDZnTnIyVV8yRGJCZUd5LUhCMmx0dkwxQ3VMei1aUXNDUGVVUHUwaV8yZ2xSTm9KdVk4QQ?oc=5",
+          "date": "2026-12-19",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
       "curated": true
     },
     {
@@ -733,6 +896,36 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
+      "id": "2026-12-18-a8a2af07",
+      "title": "Nord Gas获1.2万方LNG加注船货物处理及供气系统订单",
+      "rawTitle": "Nord Gas Solutions to supply cargo handling and fuel gas systems for new 12k LNG bunkering vessel",
+      "summary": "Nord Gas Solutions签署供应协议，将为新建的1.2万立方米LNG加注船配备成套货物处理系统和燃气燃料系统，主要服务水面船域清洁燃料转运与加注作业。",
+      "highlight": "属于海事清洁能源加注设施配套，非航空货运供应链环节。",
+      "category": "市场与货代",
+      "region": "全球",
+      "statusTag": "签约/合作",
+      "publishedUtc": "2026-12-18T12:27:00Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 20:27",
+      "pubTs": 1797596820,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "American Journal of Transportation",
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOQmV6ZThuMjZWcXI5YnJkamVPWVcxY1lrcTRmQXhSTE5tNGFIRWVkaG15TG16TkgyMDhoLU5FNkxlaTJUd3FUZ2Z4dGJYeFh2eUZVWGR1VHh6aVpkYzU0ZEZscDhGUlJqMl91VVRRd2lyZjBOQmFnWnBwa2FfLWVxb2h1M0JVRmVVRkJoNFVzWnUtYk9iOTNrSHA0ZGtmSXNvc2huaEthYlNYNHBhNTZlMjRqaGV3SzRteF96eWlna3lydlViZkRpWXVlZUNTeGh1MTR0UWVtT01hOXM?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
       "id": "2026-12-18-6895210a",
       "title": "行业科普：道路交通安全标线的历史起源",
       "rawTitle": "Spilled milk and safer roads – did you know?",
@@ -987,6 +1180,44 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
+      "id": "2026-12-18-c4ae7987",
+      "title": "CKG货邮吞吐量突破70万吨 强化西南航空出海干线枢纽功能",
+      "rawTitle": "重庆江北机场货邮吞吐量突破70万吨 为“重庆造”搭建高效出海空中丝路",
+      "summary": "CKG年货邮吞吐量突破70万吨大关，依托密集的国际货运航线网络与货站口岸保障能力，持续支持电子信息、汽车制造及跨境电商货源的高效国际空运通道。",
+      "highlight": "CKG枢纽规模跃升，货代可关注其西南产业带包机及固定舱位供给。",
+      "category": "机场与口岸",
+      "region": "中国与亚太",
+      "statusTag": "数据/财报",
+      "publishedUtc": "2026-12-18T10:47:00Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 18:47",
+      "pubTs": 1797590820,
+      "airports": [
+        "CKG"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "中国民航网",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE00ZFdmOTZOM044TkFPdDJ5bzh4MU05elc1Z1BwVVdHNEJYeGx6Nmk4dWxtT0RPYk85NXRtRGxIallBaEU0UDZOZHZUcWlRNzB4cnJzMnZiUzVDWkNGQnlBSExnc3h6dVdjelJ2NA?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "CKG 航线检索",
+          "href": "routes.html#q=CKG",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
       "id": "2026-12-18-2c9b54fb",
       "title": "摩洛哥皇家航空北京至卡萨布兰卡航线货量翻倍",
       "rawTitle": "GAC China secures continued success for Royal Air Maroc",
@@ -1164,6 +1395,44 @@ window.DAILY_CARGO_NEWS = {
       "sourceCount": 2,
       "isSocialLead": false,
       "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-5a2c86f2",
+      "title": "KMG本地货代依托客机腹舱拓展国内门到门急件物流服务",
+      "rawTitle": "昆明机场空运当日达-长水机场航空货运门到门-乐腾机场空运",
+      "summary": "本土货代依托KMG密集客机belly腹舱网络，推广生鲜特色产品与应急普货的门到门当日达航空集运服务，重点提升区域航空快件分流与始发集散时效。",
+      "highlight": "善用KMG高频客机腹舱运力，适合鲜花与生鲜等时效敏感型散货配载。",
+      "category": "市场与货代",
+      "region": "中国与亚太",
+      "statusTag": "已生效/实飞",
+      "publishedUtc": "2026-12-18T09:51:24Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 17:51",
+      "pubTs": 1797587484,
+      "airports": [
+        "KMG"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "kunming.feijikongyun.cn",
+          "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE55WGJQYlFwdEJPMER4bWJTUkZUMHNXdDdQWDZRVEhnbl9NdGxWZ0l2M2Z5ajlEdTMzNjdWVXZSTEcyd0ZxTS1B?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "KMG 航线检索",
+          "href": "routes.html#q=KMG",
+          "kind": "route"
+        }
+      ],
       "curated": true
     },
     {
@@ -4825,36 +5094,6 @@ window.DAILY_CARGO_NEWS = {
         {
           "name": "Payload Asia",
           "url": "https://payloadasia.com/2026/12/rohlig-logistics-strengthens-technology-ai-capabilities-bringing-together-digital-technology-teams-cargonerds/",
-          "date": "2026-12-16",
-          "direct": true,
-          "social": false
-        }
-      ],
-      "sourceCount": 1,
-      "isSocialLead": false,
-      "jumps": [],
-      "curated": true
-    },
-    {
-      "id": "2026-12-16-72800783",
-      "title": "Virgin Atlantic Cargo 与 TCE 深化欧洲市场合作",
-      "rawTitle": "TCE and Virgin Atlantic Cargo: Connecting European customers to more opportunities",
-      "summary": "Virgin Atlantic Cargo 与 TCE 继续加强合作伙伴关系，利用 TCE 在欧洲大陆的本地市场知识，为客户提供更广泛的连接服务。双方致力于提升欧洲至全球航线的履约效率。",
-      "highlight": "通过 GSA 或本地代理合作，航司可有效提升在非枢纽地区的货源组织能力。",
-      "category": "市场与货代",
-      "region": "欧洲",
-      "statusTag": "签约/合作",
-      "publishedUtc": "2026-12-16T08:02:16Z",
-      "publishedDate": "2026-12-16",
-      "publishedBjt": "2026-12-16 16:02",
-      "pubTs": 1797408136,
-      "airports": [],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Payload Asia",
-          "url": "https://payloadasia.com/2026/12/tce-virgin-atlantic-cargo-connecting-european-customers-more-opportunities/",
           "date": "2026-12-16",
           "direct": true,
           "social": false
