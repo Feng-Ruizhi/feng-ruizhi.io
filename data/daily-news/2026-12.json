@@ -1,14 +1,99 @@
 {
   "month": "2026-12",
-  "updatedAtBjt": "2026-12-20 14:38",
+  "updatedAtBjt": "2026-12-20 15:31",
   "count": 120,
   "items": [
     {
+      "id": "2026-12-17-f7fa6948",
+      "title": "阿联酋航空货运新增多地Freighter航线，通航点增至68个",
+      "rawTitle": "Emirates SkyCargo expands freighter network to 68 destinations",
+      "summary": "阿联酋航空货运12月在亚欧非拓展Freighter航网，通航点由2026年3月的40余个扩至68个。3月以来新接收8架B777F及2架B777-300ERSF，至12月共运营21架B777 Freighter，涉及非洲航点ADD、EBB、CMN。",
+      "highlight": "新运力集中投向亚欧非三地，货代可关注12月新增Freighter直飞舱位与中转衔接变化。",
+      "category": "航线与运力",
+      "region": "全球",
+      "statusTag": "官宣定档",
+      "publishedUtc": "2026-12-20T06:10:00Z",
+      "publishedDate": "2026-12-20",
+      "publishedBjt": "2026-12-20 14:10",
+      "pubTs": 1797747000,
+      "airports": [
+        "EBB",
+        "CMN"
+      ],
+      "carriers": [
+        "EK"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "STAT Times",
+          "url": "https://www.stattimes.com/air-cargo/emirates-skycargo-expands-freighter-network-to-68-destinations-12918861",
+          "date": "2026-12-17",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/how-is-emirates-skycargos-freighter-network-expansion-shaping-up-ahead-of-2027/",
+          "date": "2026-12-17",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "Air Cargo News",
+          "url": "https://www.aircargonews.net/airlines/2026/12/emirates-skycargo-grows-freighter-network-by-60-in-2026/",
+          "date": "2026-12-17",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "Cargo Airports & Airline Services",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQUFVObU1idkZVa2h1VTZGelYtb05qQk9HS0ZjRHhzcnZQd1hKeUl4RDJfT1RLLW94bGJfTTJvNElZWElZcGJuNlNjNm9IT1FoMzRsc2xfMnNGcFVMZXJ2VEFGWklvdGt5c2NGMUlsRUl2bkN4RUlYTEtZUE9paElIX2ZJRDdsNF9GQkxv?oc=5",
+          "date": "2026-12-17",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "Aviation A2Z",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOVFpONjlLM1lxWDhEZFdFNURFVjFsLXF5YTNueVBRc205VTRQdmlqTXktVDZJcEw1Rm1iMDN2NHRjQUFJTTRmM1VuMVNaeVhwNlBzVndEOGxxXzltRmFIMGlTWDJicjY4RnNJT3FMdHh4bW5JOE5LMkt3MG9PYktFc3FsMXR0TWdWR084ZlEtcTJ4MUhBOUNVVnlOVFlTNWpUdlVJTlU4QkF3bTR5VXVxOXVYck9CYkpJbzZ1ZWRJTUtZQW5J?oc=5",
+          "date": "2026-12-20",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "新浪网",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1JR0tUdkhPMF9USXl1T1ZZUmVPbkZJSU5NWXhhQUFqUlgtZ1F1X29YNkxNaWpFRnNseHlORUR6Nko4TlpmSjdLS0dRVEwyTlZRX3V3NVdOa29WWk9vQTJFeE1NZTFwelJoSkRGM1hjY291WG9fcTY4R1FqaFhnY0E?oc=5",
+          "date": "2026-12-17",
+          "direct": false
+        }
+      ],
+      "sourceCount": 6,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "EK 航司专馆",
+          "href": "carriers/ek.html",
+          "kind": "carrier"
+        },
+        {
+          "label": "EBB 航线检索",
+          "href": "routes.html#q=EBB",
+          "kind": "route"
+        },
+        {
+          "label": "CMN 航线检索",
+          "href": "routes.html#q=CMN",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
       "id": "2026-12-20-670b85e1",
-      "title": "Cerberus签署P7B协议助力SFS机场转型货运物流枢纽",
+      "title": "Cerberus达成70亿比索交易，布局SBIA商业空运及物流枢纽",
       "rawTitle": "Cerberus' P7B deal positions SBIA as commercial air cargo, logistics hub",
-      "summary": "Cerberus与相关方签署P7B协议，旨在将苏比克湾国际机场（SFS）定位为商业航空货运与物流中心。该计划涉及基础设施升级，以吸引更多货运航司入驻，提升菲律宾在全球供应链中的中转地位。",
-      "highlight": "SFS具备深水港联动优势，此次注资将强化其作为MNL分流机场的货运处理能力。",
+      "summary": "据《Daily Tribune》报道，Cerberus达成一项价值70亿比索（P7B）的交易，将SBIA定位为商业航空货运与物流枢纽。当前原文信息有限，未披露具体交割时间、交易对方明细、基础设施改造方案及后续航线与运力规划。",
+      "highlight": "原文未披露交割及投运时间表，建议持续关注SBIA后续基建进展与口岸招商动态。",
       "category": "机场与口岸",
       "region": "中国与亚太",
       "statusTag": "签约/合作",
@@ -35,10 +120,10 @@
     },
     {
       "id": "2026-12-20-d5e9a5e7",
-      "title": "全球空运运价同比上涨27%且非洲货量下滑7%",
+      "title": "空运运价同比上涨27%，非洲航空货运量同比下降7%",
       "rawTitle": "Air cargo rates 27% above last year as African volumes fall 7%",
-      "summary": "最新市场数据显示，全球航空货运运价较去年同期增长27%。尽管运价高企，非洲地区的货运量却录得7%的同比跌幅，反映出该地区贸易需求疲软与高昂运输成本之间的矛盾。",
-      "highlight": "运价与货量走势背离，货代需关注非洲航线成本压力及潜在的运力调整。",
+      "summary": "据《NewsGhana》报道，当前航空货运运价较去年同期高出27%，非洲地区航空货运量则同比下滑7%。由于原文仅提供核心标题信息，相关统计口径、时间区间、涉及的细分航线以及运价上涨与货量下滑的具体成因尚未披露。",
+      "highlight": "非洲市场呈现货量下降但运价维持高位特征，货代报价前宜核实具体航线实时运价。",
       "category": "市场与货代",
       "region": "非洲",
       "statusTag": "数据/财报",
@@ -65,10 +150,10 @@
     },
     {
       "id": "2026-12-20-42b3540b",
-      "title": "埃及航空开通首条通往中国的定期全货运航线",
+      "title": "埃及航空开通首条飞往中国的定期航空货运航线",
       "rawTitle": "EgyptAir launches 1st regular air cargo route to China",
-      "summary": "埃及航空（MS）正式开通首条连接埃及与中国的定期货运航线。该航线的开通旨在加强中非经贸往来，利用其在CAI的枢纽地位，为中国商品进入非洲及地中海市场提供更高效的物流通道。",
-      "highlight": "标志着中埃航空货运从包机向定期班次转型，提升了北非门户的运力稳定性。",
+      "summary": "据《Egyptian Gazette》报道，埃及航空（EgyptAir）已开通其首条飞往中国的定期航空货运航线。由于原文信息有限，目前尚未披露该航线的具体起降机场代码、执飞机型、班期频率、货舱运力配置及首航具体日期。",
+      "highlight": "中非间新增定期货运通道，涉及埃及方向货代可向航司核实具体起降航点与班期。",
       "category": "航线与运力",
       "region": "非洲",
       "statusTag": "已生效/实飞",
@@ -76,10 +161,10 @@
       "publishedDate": "2026-12-20",
       "publishedBjt": "2026-12-20 06:55",
       "pubTs": 1797720900,
-      "airports": [
-        "CAI"
+      "airports": [],
+      "carriers": [
+        "MS"
       ],
-      "carriers": [],
       "ghas": [],
       "sources": [
         {
@@ -92,91 +177,45 @@
       ],
       "sourceCount": 1,
       "isSocialLead": false,
-      "jumps": [
-        {
-          "label": "CAI 航线检索",
-          "href": "routes.html#q=CAI",
-          "kind": "route"
-        }
-      ],
+      "jumps": [],
       "curated": true
     },
     {
-      "id": "2026-12-20-8d82a9fd",
-      "title": "阿联酋航空货运网络覆盖68个目的地并新增10架货机",
-      "rawTitle": "17:07:20 财联社12月18日电，阿联酋航空货运网络扩至68个目的地，2026年以来新增10架货机。",
-      "summary": "阿联酋航空（EK）宣布其货运网络已扩展至全球68个目的地。自2026年以来，该航司已累计接收10架新货机（含B777F等机型），持续扩大其在DXB与DWC枢纽的运力投放，以应对全球跨境电商及冷链需求。",
-      "highlight": "机队规模的快速扩张进一步巩固了其在中东至欧美、亚太航线上的运力霸主地位。",
-      "category": "航司与机队",
-      "region": "中东与中亚",
-      "statusTag": "机队/基建",
-      "publishedUtc": "2026-12-19T18:08:52Z",
+      "id": "2026-12-17-8160e0ff",
+      "title": "TIACA主席回顾2026年全球空运：AI硬件支撑需求韧性",
+      "rawTitle": "Air cargo’s resilience and fragility: TIACA Chair Roos Bakker’s 2026 reflection",
+      "summary": "TIACA主席Roos Bakker回顾2026年全球航空货运市场称，尽管面临海湾空域关闭、燃油成本上升、运力受限及地缘政治干扰，行业仍展现较强韧性，AI相关硬件等高价值货物支撑了需求。她呼吁供应链各方加强协作、提升运行韧性并扩大行业代表性。",
+      "highlight": "高价值AI硬件支撑跨区空运需求，货代需重点关注地缘冲突与油价波动下的航路绕飞及运力保障。",
+      "category": "市场与货代",
+      "region": "全球",
+      "statusTag": "意向/规划",
+      "publishedUtc": "2026-12-19T22:04:50Z",
       "publishedDate": "2026-12-20",
-      "publishedBjt": "2026-12-20 02:08",
-      "pubTs": 1797703732,
-      "airports": [
-        "DXB",
-        "DWC"
-      ],
-      "carriers": [
-        "EK"
-      ],
+      "publishedBjt": "2026-12-20 06:04",
+      "pubTs": 1797717890,
+      "airports": [],
+      "carriers": [],
       "ghas": [],
       "sources": [
         {
-          "name": "财联社",
-          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5DeEpqYzlVcWhYTmtROXFaMXlubmVYUldUdU9mMGdpLTBJc2pkZjRMX0tkV1U0Q3VWODlhQnhFZEQ3c09DSGdnUA?oc=5",
-          "date": "2026-12-20",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "腾讯新闻",
-          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE93SDZ0MFBtRURmNzBiUnZGTzdkTW5BVkVpVHkxT0IyelFlTHVXRGZMVkVMMDIxUklESjVaWjdXbHlMa2tQYnR5ZHV3NEtxM1ZzNmtNLTNR?oc=5",
-          "date": "2026-12-18",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "财联社电报",
-          "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5GNVVFSkZkbDR0Vk5NTzRHU1BPbm80cXNfLThKbFl4d3pqcXVCNnY4Y0xPMGlMOGQ1XzdJR0pwWUV4TldmelE?oc=5",
-          "date": "2026-12-18",
-          "direct": false,
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/resilience-fragility-tiaca-chair-roos-bakker-2026/",
+          "date": "2026-12-17",
+          "direct": true,
           "social": false
         }
       ],
-      "sourceCount": 3,
+      "sourceCount": 1,
       "isSocialLead": false,
-      "jumps": [
-        {
-          "label": "EK 航司专馆",
-          "href": "carriers/ek.html",
-          "kind": "carrier"
-        },
-        {
-          "label": "DXB 航线检索",
-          "href": "routes.html#q=DXB",
-          "kind": "route"
-        },
-        {
-          "label": "DXB 地面与GHA档案",
-          "href": "airports.html#airport=DXB",
-          "kind": "airport"
-        },
-        {
-          "label": "DWC 航线检索",
-          "href": "routes.html#q=DWC",
-          "kind": "route"
-        }
-      ],
+      "jumps": [],
       "curated": true
     },
     {
       "id": "2026-12-20-fc954960",
-      "title": "菲律宾出口增长推动航空货运发挥更大作用",
+      "title": "菲律宾出口增长带动航空货运在当地外贸中作用提升",
       "rawTitle": "Air cargo takes on bigger role as PH exports grow",
-      "summary": "随着菲律宾出口贸易的持续增长，航空货运在支撑该国高价值商品外销中扮演愈发重要的角色。政府与私营部门正加大对MNL等核心机场的物流设施投入，以优化电子产品及农产品的出口效率。",
-      "highlight": "菲律宾出口结构向高附加值转型，带动了对高时效空运服务的刚性需求。",
+      "summary": "据《马尼拉时报》报道，随着菲律宾出口增长，航空货运在当地对外贸易中正承担更大作用。原文未附具体正文，未披露出口增幅、主力空运货物品类、涉及机场口岸、执飞航司及运价走势等信息，仅体现出当地出口需求对航空货运渠道的依赖与作用上升。",
+      "highlight": "菲律宾出口增长或支撑区域空运需求，货代需关注当地口岸运力供给、腹舱配置及旺季仓位变化。",
       "category": "市场与货代",
       "region": "中国与亚太",
       "statusTag": "数据/财报",
@@ -184,9 +223,7 @@
       "publishedDate": "2026-12-20",
       "publishedBjt": "2026-12-20 00:03",
       "pubTs": 1797696180,
-      "airports": [
-        "MNL"
-      ],
+      "airports": [],
       "carriers": [],
       "ghas": [],
       "sources": [
@@ -200,13 +237,7 @@
       ],
       "sourceCount": 1,
       "isSocialLead": false,
-      "jumps": [
-        {
-          "label": "MNL 航线检索",
-          "href": "routes.html#q=MNL",
-          "kind": "route"
-        }
-      ],
+      "jumps": [],
       "curated": true
     },
     {
@@ -565,6 +596,13 @@
       "ghas": [],
       "sources": [
         {
+          "name": "Zacks Investment Research",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMk13WWdBT1dPOTZoOGNvWXdUWU5YTWxZUzE4VkJhTGdTVmtLa3R1Y2pHTlhwbUpDTUo1VWJpQ0xycW9hYlM4OHdwS01wZ2liVE1lUGcyR01YVExfQmFuX2FabzRJMGo0R0xTeE4zR2Z6cW1NandxdE10MVhOeWlPeVphUmVPX2RRbF9MMTVFcS0xb1NGZFlfcjdDMVozU1Y1RUE5bVl3dTZreDQ?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        },
+        {
           "name": "Yahoo! Finance Canada",
           "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQSVNEV0tHb0dCb3UwbUo2Z0xtSXZ4OG5xWlRyV1RpYmluRHlmZnhENFFWc0FLVTc4OWp6X3JiaUNFTnNOclc1bVZOVGk3WkJMNE5qVFlmNi1EamRlVjg1c19RbmNBaFB5MlB3MlRrT3dJVkQtWWlCSGUxT3ZGalBxMDNuZkNtUmlp?oc=5",
           "date": "2026-12-18",
@@ -572,7 +610,7 @@
           "social": false
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
       "isSocialLead": false,
       "jumps": [
         {
@@ -728,6 +766,36 @@
         {
           "name": "FreshPlaza",
           "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNSHBfRGJQOEhNLWJ6SHF1R3M1Y0tLX3pESmVuaGhQV3U0MjFnaUZDYTVlTnNtTXA0QWh5SHVOaVc0QVZ2S3l3cm5TMXZPQ0lRYXVwamZ1VXYyaUJzSmQtUGlfZlRaV0J1b05ER1pYMDhaSUlMdk01X2tSSWNoUnA1S3c0LUtLc2tCUXY5NkJTQjZ2XzZxY1c5MU9LQjhJWm5QRkYyZW56MjJuZmRrazI4SFJ4VHVFdkU?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-18-4aa7fd12",
+      "title": "郑州依托铁路与航空货运优势打造内陆开放枢纽经济",
+      "rawTitle": "中原郑州：铁路心脏，枢纽托起的内陆开放重镇郑州最鲜明的蜕变，是跳出“过路中转站”的固有标签，依托得天独厚的区位，将交通优势转化成人流、物流、产业流汇聚的强大枢纽经济。一边是高铁呼啸、航空货运飞驰、中欧班列向西驰骋，一边是商都文脉、黄河底蕴、老城",
+      "summary": "据新浪网报道，郑州正跳出过路中转站定位，依托区位优势推动人流、物流与产业流汇聚，统筹推进高铁、航空货运及中欧班列等通道协同发展。该文为城市枢纽经济综述，原文未披露具体货邮吞吐量、新建口岸基建、航线班期或合作协议等实务信息。",
+      "highlight": "郑州突出空铁及中欧班列多式联运属性，货代布局内陆集货时可跟踪其综合通道衔接与政策配套。",
+      "category": "机场与口岸",
+      "region": "中国与亚太",
+      "statusTag": "意向/规划",
+      "publishedUtc": "2026-12-18T13:36:00Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 21:36",
+      "pubTs": 1797600960,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "手机新浪网",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5wRk11UEQ1ZlNtRVRaaXdnV2FnOS1uNkR2QjBfTkFmZVozM0hvU0h2RGE1QVJvVzlldFNodnhJekhRLUxpS0RkZVNkUXAySWcySzR4V1d6VDg4NmpEWHkwVFh0dw?oc=5",
           "date": "2026-12-18",
           "direct": false,
           "social": false
@@ -2030,98 +2098,6 @@
       "curated": true
     },
     {
-      "id": "2026-12-17-f7fa6948",
-      "title": "Emirates SkyCargo 货机航点年内扩至 68 站，12 月 21 日新开 ADD 与 EBB 串飞线",
-      "rawTitle": "Emirates SkyCargo grows freighter network by 60% in 2026",
-      "summary": "Emirates SkyCargo 宣布其全球 Freighter 网络自 2026 年 3 月的 40 余站扩张逾 60% 至 68 个航点。年内已陆续引进 8 架原厂 B777F 与 2 架 B777-300ERSF，在役 B777 货机达 21 架；自 12 月 21 日起新增由DWC / DXB串联 ADD、EBB 及 CMN 等非洲货运航班。",
-      "highlight": "EK 在 DWC 主舱运力快速恢复并加密非洲方向串飞，经迪拜中转东非与北非的大宗普货及大板选择拓宽。",
-      "category": "航线与运力",
-      "region": "中东与中亚",
-      "statusTag": "官宣定档",
-      "publishedUtc": "2026-12-18T01:06:49Z",
-      "publishedDate": "2026-12-18",
-      "publishedBjt": "2026-12-18 09:06",
-      "pubTs": 1797556009,
-      "airports": [
-        "DWC",
-        "DXB",
-        "EBB",
-        "CMN"
-      ],
-      "carriers": [
-        "EK"
-      ],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Air Cargo News",
-          "url": "https://www.aircargonews.net/airlines/2026/12/emirates-skycargo-grows-freighter-network-by-60-in-2026/",
-          "date": "2026-12-17",
-          "direct": true
-        },
-        {
-          "name": "STAT Times",
-          "url": "https://www.stattimes.com/air-cargo/emirates-skycargo-expands-freighter-network-to-68-destinations-12918861",
-          "date": "2026-12-17",
-          "direct": true
-        },
-        {
-          "name": "Air Cargo Week",
-          "url": "https://aircargoweek.com/how-is-emirates-skycargos-freighter-network-expansion-shaping-up-ahead-of-2027/",
-          "date": "2026-12-17",
-          "direct": true
-        },
-        {
-          "name": "Cargo Airports & Airline Services",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQUFVObU1idkZVa2h1VTZGelYtb05qQk9HS0ZjRHhzcnZQd1hKeUl4RDJfT1RLLW94bGJfTTJvNElZWElZcGJuNlNjNm9IT1FoMzRsc2xfMnNGcFVMZXJ2VEFGWklvdGt5c2NGMUlsRUl2bkN4RUlYTEtZUE9paElIX2ZJRDdsNF9GQkxv?oc=5",
-          "date": "2026-12-17",
-          "direct": false
-        },
-        {
-          "name": "新浪网",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1JR0tUdkhPMF9USXl1T1ZZUmVPbkZJSU5NWXhhQUFqUlgtZ1F1X29YNkxNaWpFRnNseHlORUR6Nko4TlpmSjdLS0dRVEwyTlZRX3V3NVdOa29WWk9vQTJFeE1NZTFwelJoSkRGM1hjY291WG9fcTY4R1FqaFhnY0E?oc=5",
-          "date": "2026-12-17",
-          "direct": false
-        },
-        {
-          "name": "手机新浪网",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE43T19yd0tKYUJJSWRGX1lZakVwd1NscEYxR3NKdXpMWnI5Y0d6ZkZXV0FfZzBHdjh5X040N2VRMW9lakxwRUhPekwzYTdLQUU?oc=5",
-          "date": "2026-12-17",
-          "direct": false
-        }
-      ],
-      "sourceCount": 6,
-      "jumps": [
-        {
-          "label": "EK 航司专馆",
-          "href": "carriers/ek.html",
-          "kind": "carrier"
-        },
-        {
-          "label": "DWC 航线检索",
-          "href": "routes.html#q=DWC",
-          "kind": "route"
-        },
-        {
-          "label": "DXB 航线检索",
-          "href": "routes.html#q=DXB",
-          "kind": "route"
-        },
-        {
-          "label": "DXB 地面与GHA档案",
-          "href": "airports.html#airport=DXB",
-          "kind": "airport"
-        },
-        {
-          "label": "EBB 航线检索",
-          "href": "routes.html#q=EBB",
-          "kind": "route"
-        }
-      ],
-      "curated": true,
-      "isSocialLead": false
-    },
-    {
       "id": "2026-12-18-c159b0c7",
       "title": "瑞士国际航空（SWISS）调整 2027 夏秋航季 ZRH–BOS 航线宽体执飞机型",
       "rawTitle": "SWISS NS27 Boston Aircraft Changes",
@@ -2891,35 +2867,6 @@
           "kind": "route"
         }
       ],
-      "curated": true,
-      "isSocialLead": false
-    },
-    {
-      "id": "2026-12-17-8160e0ff",
-      "title": "TIACA 主席 2026 年度复盘：海湾空域扰动与高油价下 AI 硬件支撑全球空运韧性",
-      "rawTitle": "Air cargo’s resilience and fragility: TIACA Chair Roos Bakker’s 2026 reflection",
-      "summary": "国际航空货运协会（TIACA）主席 Roos Bakker 发表 2026 年度行业复盘指出，尽管年内遭遇海湾局部空域关闭、航油成本攀升及地缘冲突干扰，但在 AI 相关高价值硬件与跨洲紧急补库支撑下，全球空运展现出超预期韧性，并呼吁加强上下游数据协同。",
-      "highlight": "行业共识明确：地缘空域绕飞与突发口岸中断已成常态，多枢纽备选路径是货代核心护城河。",
-      "category": "市场与货代",
-      "region": "全球",
-      "statusTag": "数据/财报",
-      "publishedUtc": "2026-12-17T12:37:29Z",
-      "publishedDate": "2026-12-17",
-      "publishedBjt": "2026-12-17 20:37",
-      "pubTs": 1797511049,
-      "airports": [],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Air Cargo Week",
-          "url": "https://aircargoweek.com/resilience-fragility-tiaca-chair-roos-bakker-2026/",
-          "date": "2026-12-17",
-          "direct": true
-        }
-      ],
-      "sourceCount": 1,
-      "jumps": [],
       "curated": true,
       "isSocialLead": false
     },
