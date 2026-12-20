@@ -7,7 +7,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var DAILY_LIMIT_PER_EMAIL = 10;
+  var DAILY_LIMIT_PER_EMAIL = 30;
 
   var GREEN_CARRIERS = {
     "160": {
@@ -2818,10 +2818,10 @@
       state: 'rcs',
       tone: 'info',
       badgeText: '已进仓待飞',
-      mailTag: '[已开始跟进]',
+      mailTag: '[货物状态]',
       flightVerdict: firstFlt + ' 未起飞 · ' + (item.physicalEtd ? '预计 ETD ' + item.physicalEtd : '等待起飞'),
       cargoVerdict: (item.hasRcs ? '已收货进仓 (RCS)' : '已订舱') + ' · ' + firstFlt,
-      ruleNote: '起飞或异常时将自动发送邮件。'
+      ruleNote: '首封推送当前货物状态，后续等货物起飞或出现异常时再发通知。'
     };
   }
 
@@ -3170,7 +3170,7 @@
         els.sendOtpBtn.hidden = true;
         els.emailInput.readOnly = true;
         els.verifiedPill.hidden = false;
-        els.verifiedText.textContent = '当前浏览器已通过验证（24 小时免输码 · 今日剩余 ' + getRemainingForEmail(email) + '/' + DAILY_LIMIT_PER_EMAIL + ' 票）';
+        els.verifiedText.textContent = '已通过邮箱验证（24h 免输码 · 今日剩余 ' + getRemainingForEmail(email) + ' / ' + DAILY_LIMIT_PER_EMAIL + ' 票）';
       } else {
         els.otpFieldWrap.hidden = false;
         els.sendOtpBtn.hidden = false;
@@ -3423,8 +3423,8 @@
       els.receiptBox.className = 'tk-receipt-box';
       els.receiptBox.innerHTML =
         '<div><strong>' + escapeHtml(countLead) + '：</strong><code>' + escapeHtml(maskedList) + '</code></div>' +
-        '<div>接收邮箱 <strong>' + escapeHtml(emailKey) + '</strong> 今日剩余额度 <strong>' + remainAfter + ' / ' + DAILY_LIMIT_PER_EMAIL + ' 票</strong>（本机 24 小时内免重输验证码），起飞或异常时将发送邮件通知。</div>' +
-        '<div><button type="button" id="tk-open-baseline-mail" class="tk-btn-secondary">查看《运单跟进已开启》邮件示例 →</button></div>';
+        '<div>接收邮箱 <strong>' + escapeHtml(emailKey) + '</strong> 今日剩余额度 <strong>' + remainAfter + ' / ' + DAILY_LIMIT_PER_EMAIL + ' 票</strong>（24h 内免重输验证码）；首封《当前货物状态》邮件约 1 分钟内送达，后续等起飞或异常再通知。</div>' +
+        '<div><button type="button" id="tk-open-baseline-mail" class="tk-btn-secondary">查看首封《当前货物状态》邮件示例 →</button></div>';
       els.receiptBox.hidden = false;
 
       var openBtn = document.getElementById('tk-open-baseline-mail');
@@ -3452,8 +3452,8 @@
         elapsedSinceAtdMin: 0,
         hasRcs: true,
         hasDep: false,
-        sentAt: '受理后自动投递',
-        summaryCn: '已接入 15 分钟定时核查队列（本邮箱今日已提交 ' + batch.items.length + ' 票，剩余额度 ' + batch.remainAfter + '/10 票）。后续起飞或异常将自动发送邮件。'
+        sentAt: '提交后约 1 分钟内送达',
+        summaryCn: '首封邮件已推送航司官网当前货物状态（本邮箱今日已提交 ' + batch.items.length + ' 票，剩余额度 ' + batch.remainAfter + '/' + DAILY_LIMIT_PER_EMAIL + ' 票）；后台每 15 分钟静默复查，等货物起飞或出现异常时再发第 2 封通知。'
       };
       els.baselineBody.innerHTML = '<div class="tk-mail-window">' + buildPureOperationalEmailHtml(demoBaselineItem, batch.email) + '</div>';
       if (typeof els.baselineDialog.showModal === 'function') {
@@ -3495,7 +3495,7 @@
 
       var remain = getRemainingForEmail(emailKey);
       if (isLocalPreview && parsed.validItems.length > remain) {
-        showErrorReceipt('超出单邮箱每日 10 票限额：该邮箱今日剩余 ' + remain + ' / ' + DAILY_LIMIT_PER_EMAIL + ' 票，本次提交了 ' + parsed.validItems.length + ' 票。');
+        showErrorReceipt('超出单邮箱每日 ' + DAILY_LIMIT_PER_EMAIL + ' 票限额：该邮箱今日剩余 ' + remain + ' / ' + DAILY_LIMIT_PER_EMAIL + ' 票，本次提交了 ' + parsed.validItems.length + ' 票。');
         return;
       }
 

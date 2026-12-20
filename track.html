@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>空运主单起飞通知｜学习工具｜冯瑞智 · 深圳大运</title>
-  <meta name="description" content="国际空运主单（172 CV / 176 EK / 235 TK / 297 CI / 936 D0）起飞通知：只需提交 11 位主单号与接收邮箱，单邮箱每日限 10 票，航班起飞、分批与拉货异常结果通过邮件送达。">
+  <meta name="description" content="国际空运主单（支持 172 · 176 · 235 · 297 · 936 等外资及港澳台航司）起飞通知：只需提交 11 位主单号与接收邮箱，单邮箱每日限 30 票，首封推送当前货物状态，起飞、分批与拉货异常结果通过邮件送达。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=20261220-1">
   <link rel="canonical" href="https://fengruizhi.cc/track.html">
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="空运主单起飞通知｜冯瑞智 · 深圳大运">
-  <meta property="og:description" content="只需提交 11 位主单号 + 接收邮箱，单邮箱每日 10 票额度，起飞与异常结果通过邮件送达。">
+  <meta property="og:description" content="只需提交 11 位主单号 + 接收邮箱，单邮箱每日 30 票额度，首封推送当前货物状态，起飞与异常结果通过邮件送达。">
   <meta property="og:image" content="https://fengruizhi.cc/og-cover.png">
   <meta property="og:url" content="https://fengruizhi.cc/track.html">
   <meta property="og:type" content="website">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"空运主单起飞通知","url":"https://fengruizhi.cc/track.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"zh-CN","description":"只需提交 11 位航司主单号与接收邮箱，单邮箱每日限 10 票，航班起飞与运单装机状态通过邮件送达。","author":{"@type":"Person","name":"冯瑞智","url":"https://fengruizhi.cc/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"提交主单起飞通知需要填写航班号吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。只需提交 11 位主单号与接收邮箱，系统自动从航司官网提取预订航班号并核对实际起飞时刻（ATD）。"}},{"@type":"Question","name":"单个邮箱每天可以提交多少票主单？","acceptedAnswer":{"@type":"Answer","text":"每个经验证的工作邮箱每自然日（东八区 00:00 重置）最多可提交 10 票主单，状态更新通过邮件送达。"}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"空运主单起飞通知","url":"https://fengruizhi.cc/track.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"zh-CN","description":"只需提交 11 位航司主单号与接收邮箱，单邮箱每日限 30 票，首封推送当前货物状态，航班起飞与运单装机状态通过邮件送达。","author":{"@type":"Person","name":"冯瑞智","url":"https://fengruizhi.cc/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"提交主单起飞通知需要填写航班号吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。只需提交 11 位主单号与接收邮箱，系统自动从航司官网提取预订航班号并核对实际起飞时刻（ATD）。"}},{"@type":"Question","name":"单个邮箱每天可以提交多少票主单？","acceptedAnswer":{"@type":"Answer","text":"每个经验证的工作邮箱每自然日（东八区 00:00 重置）最多可提交 30 票主单，首封先推送当前货物状态，起飞或异常时再发通知。"}}]}]}</script>
   <style>
     :root {
       --bg: #F3F6F9;
@@ -668,7 +668,7 @@
         <!-- Top Strip: Daily 10 AWB Quota -->
         <div class="tk-top-strip">
           <div class="tk-quota-group">
-            <span id="tk-quota-badge" class="tk-quota-badge">单邮箱每日限 10 票 · 今日剩余 10 / 10 票</span>
+            <span id="tk-quota-badge" class="tk-quota-badge">单邮箱每日限 30 票 · 今日剩余 30 / 30 票</span>
             <button type="button" id="tk-reset-daily" class="tk-btn-secondary" hidden>重置今日额度</button>
           </div>
         </div>
@@ -776,7 +776,7 @@
             <div class="tk-showcase-head">
               <div>
                 <h2>邮件通知示例</h2>
-                <p class="tk-showcase-sub">后台每 15 分钟自动核对航班动态与官网运单记录，状态变化时发送邮件：</p>
+                <p class="tk-showcase-sub">提交后首封邮件先推送当前货物状态，后续每 15 分钟静默复查，待货物起飞或出现异常时再发通知：</p>
               </div>
             </div>
 
@@ -817,7 +817,7 @@
       <div class="tool-card is-current" aria-current="true">
         <div>
           <h2><span class="tool-seq-badge">1、</span>空运主单起飞通知</h2>
-          <p>提交 11 位主单号与邮箱（支持 172 · 176 · 235 · 297 · 936 等等航司），单邮箱每日 10 票，起飞、分批与拉货状态邮件送达。</p>
+          <p>提交 11 位主单号与邮箱（支持 172 · 176 · 235 · 297 · 936 等等航司），单邮箱每日 30 票，起飞、分批与拉货状态邮件送达。</p>
         </div>
         <div class="tool-card-foot">
           <span>正在上方工作台展开 ↑</span>
@@ -918,7 +918,7 @@
   <!-- Native Dialog: Preview the Immediate Baseline Acceptance Email -->
   <dialog id="tk-baseline-dialog" class="tk-dialog" closedby="any" aria-labelledby="tk-baseline-title">
     <div class="tk-dialog-head">
-      <h1 id="tk-baseline-title">《运单跟进已开启》确认邮件示例</h1>
+      <h1 id="tk-baseline-title">首封《当前货物状态》邮件示例</h1>
       <form method="dialog">
         <button type="submit" class="tk-btn-secondary" style="min-height:30px;padding:3px 10px;">关闭 (Esc)</button>
       </form>
@@ -952,7 +952,7 @@
     </div>
   </footer>
 
-  <script src="track.js?v=20261220-4" defer></script>
+  <script src="track.js?v=20261220-5" defer></script>
   <script src="feedback-board.js?v=20261218-1" defer></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 // 职责：1) 严格校验来源域与站内请求头，阻断跨站与脚本直调；
 //       2) action='session' / 'logout' 管理 24 小时 HMAC 签名 HttpOnly 会话 Cookie，避免他人凭已知邮箱冒名提交或探测额度；
 //       3) action='send_otp' 发送 6 位邮箱验证码（含 60 秒单邮箱防刷冷却）并将邮箱记入 Supabase track_subscribers；
-//       4) action='submit' 核验 24h 会话 Cookie 或 6 位验证码，校验 117 家外资及港澳台航司（拦截中国大陆航司）与 Mod 7，硬卡单邮箱自然日 10 票上限。
+//       4) action='submit' 核验 24h 会话 Cookie 或 6 位验证码，校验 117 家外资及港澳台航司（拦截中国大陆航司）与 Mod 7，硬卡单邮箱自然日 30 票上限。
 
 const crypto = require('crypto');
 const TrackCore = require('../track.js');
@@ -11,7 +11,7 @@ const ALLOWED_ORIGIN_RE =
   /^https:\/\/(?:(?:www\.)?fengruizhi\.cc|feng-ruizhi-io(?:-[a-z0-9-]+)?\.vercel\.app)$|^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/i;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const DAILY_LIMIT = TrackCore.DAILY_LIMIT_PER_EMAIL || 10;
+const DAILY_LIMIT = TrackCore.DAILY_LIMIT_PER_EMAIL || 30;
 
 const IP_WINDOW_MS = 10 * 60 * 1000;
 const IP_MAX_REQ = 30;
@@ -427,7 +427,7 @@ module.exports = async function handler(req, res) {
       await upsertSubscriberSafe({ company_note: companyNote }, true, email);
     }
 
-    // 核查单邮箱东八区当日已提交票数（硬上限 10 票）
+    // 核查单邮箱东八区当日已提交票数（硬上限 30 票）
     const todayRows = await supabaseFetch(
       'track_jobs?email=eq.' + encodeURIComponent(email) +
       '&day_utc8=eq.' + encodeURIComponent(dayKey) +
