@@ -1,16 +1,16 @@
 /* 全球空运每日动态自动生成数据源（支持离线 file:// 与线上静态秒开） */
 window.DAILY_CARGO_NEWS = {
   "schemaVersion": "1.1",
-  "updatedAtUtc": "2026-12-19T17:57:45Z",
-  "updatedAtBjt": "2026-12-20 01:57",
+  "updatedAtUtc": "2026-12-20T06:26:12Z",
+  "updatedAtBjt": "2026-12-20 14:26",
   "scheduleNote": "云端每日 07:45 / 21:45（北京时间）自动巡检全球信源并归并更新",
   "health": {
     "status": "healthy",
-    "feedsSucceeded": 8,
+    "feedsSucceeded": 16,
     "feedsTotal": 16,
-    "activeCount": 109,
+    "activeCount": 107,
     "socialLeadCount": 3,
-    "totalArchived": 109
+    "totalArchived": 107
   },
   "categories": [
     "突发与异常",
@@ -33,7 +33,7 @@ window.DAILY_CARGO_NEWS = {
   "archiveMonths": [
     {
       "month": "2026-12",
-      "count": 106
+      "count": 107
     }
   ],
   "items": [
@@ -60,9 +60,16 @@ window.DAILY_CARGO_NEWS = {
           "date": "2026-12-19",
           "direct": true,
           "social": false
+        },
+        {
+          "name": "The STAT Trade Times",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNdFhzRlItZzBsX09KVmgxX1BlRFZuRnFXWTVKay1GSFI2emhzeGxVOVc3OVNxNjZSLWlza3lac0oyR3pfY181OS13N3ptWHVhYld1VmxxRk51ck9MS1dNSF9CRWJ3b2hwWEpUcTFBbm5ETzRTTWlaZE9nU2NUUk82eVhDRG9qOV9mcFdYUDk1dDJVdUx2RktjaXdSQ2JGRTV40gGmAUFVX3lxTE1aTDBFQXNfdE50YnZEM3pfRk44ZG9YcXNfcktIVGthN1Z1UXdOSzVuZWpfeTR5WnZRUEtEUGNLcHdocDlTdGlyaTJNUjQydW9WZDlwek55Z1JxQVFEelg4c0ZZUzduN1ZhZ0ZBUGRRYUNfRDRxS2YxcGNPLWhMb0FsLWxKVVpUSFZEYVV6SmNTdW1PM2VDZU5hZ3pjcHpOSzNWQi1uRlE?oc=5",
+          "date": "2026-12-19",
+          "direct": false,
+          "social": false
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
       "isSocialLead": false,
       "jumps": [],
       "curated": true
@@ -1257,13 +1264,20 @@ window.DAILY_CARGO_NEWS = {
       "ghas": [],
       "sources": [
         {
+          "name": "ANI News",
+          "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxPNFNIQk1qVjBsY1dtTmxCTFlONTZWM3lxQS1aZXFMX1ByMVQ4SDBUbGxVYjRzeWhJTmhCX25UV0J4anZsQV9IemQ3UG5aQjdfdktmbk1UY21EZFEzd1JTaHRSbWZCZDJHbk10UlVQMkFuU0o3TWFTRVBJR1VwaS1kOEtzdXRILVg4ZkdZZVExMm52WTVKOE9ma0Nlck1DY05CQ0o3NFY0WHM1cUwwTHA4akh4TGNVU2pWSzJnVHFrZ2M0bGRXTXVqWThIUVVJRDFVSU9VZXhwVVJkMGdfYTUyUXhBZlBoN1NydzNfdlVPT21mYnNyMzBGWDNKVGZ6QWY4V0RxUkl3NjQxSGVvZy1KdG1BdHVmdzlMX3c?oc=5",
+          "date": "2026-12-19",
+          "direct": false,
+          "social": false
+        },
+        {
           "name": "The Tribune",
           "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQd2RoaGZkVFBzQ2RIWk5lYmxDTVNFWWhLalZxTnVLYS1EM0VGemJOTUttVlVaVVN5bVZUWXJZSVdGdmlTS3ZxNTJuX0cxTE1zVHNydmR0RlZBaUg4Yl9WX2FTQ3hMUWd2UXBFRmhrclN6VXZXdFlONjVsRkl0U2NvU1FoMmhxdTU0ZHFvQUpSWG9kbVFZN1V6c21WaHR5cjJFcktoM1BmSHBBaGQzYkVtaEs1T3JLdEl1X25aVHZBWHRPSzY3V0t4bFJQbS1ZWDNYLWNoSjdhV0wwUmk4RGZDZFMxN0pERkZLNEJyRGMxVUhtZzF3bXZ4LUt4cW9CSnfSAYMCQVVfeXFMUDdTN0xTYzdGNGhOMWo3SG1EYUVkSEtwdUt6M2JLTWpmX0RtTmZvcmhjOGJaRUlyUlFhbXNHSlZ4NzQyNDhUd05oSVpUcTk2eGNCX2xvdWVFelZBaG5PVElxMDNxZkNOUjRtblFzTlJDT1VwWDhYT3h2c0l1OXk1cmtRMnIwczFQMEx5OGxRWkh5MHNrQnNtc1ZfX3F4andMOXVLXzA2NkQ5NVJlNXNIOEpiZ0ZBNnMtaHZUQlA4emJoa0NMQ0R4dVA1cGVYNFduZnZ1a3Qxc2hxdTR5MjZqYklqTWswaXZSdzhZaDIwYWhsNEdtMXJORHkyWU1nQ000WXFaWQ?oc=5",
           "date": "2026-12-18",
           "direct": false
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
       "jumps": [
         {
           "label": "DEL 航线检索",
@@ -1448,6 +1462,36 @@ window.DAILY_CARGO_NEWS = {
       ],
       "curated": true,
       "isSocialLead": false
+    },
+    {
+      "id": "2026-12-18-c7cbea10",
+      "title": "美国军方增加飞往关塔那摩货运航班，加勒比地区空域或受军事行动影响",
+      "rawTitle": "After Venezuela, Is Cuba Next? US Military Plans Potential Operation As Cargo Flights To Guantanamo Surge",
+      "summary": "随着委内瑞拉局势演变，美国军方近期显著增加了飞往古巴关塔那摩（NBW）的货运航班频次。情报显示美军正筹备潜在的军事行动，导致该区域军用货运流量激增，可能对周边民航货运航路产生干扰。",
+      "highlight": "货代需关注加勒比海地区空域管制风险，军方行动可能导致民航货运航路受限、绕飞或地面处理延误。",
+      "category": "突发与异常",
+      "region": "拉美",
+      "statusTag": "运行预警",
+      "publishedUtc": "2026-12-18T02:09:10Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 10:09",
+      "pubTs": 1797559750,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "News18",
+          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQX01ZQnpCazF4LVV1S0RRWFRyTzU4WjFtZXhQalB4M05RQjlKbW9kYU5lQmswZjJtMGR2em5BNTVrOVRsUXZfLVJ4RjdDRk1aZEZlZTZocEU4RTZxalZyR05iWGdfZGg1OTF0c1RUa0JVa2dUMzNlalM2dGFpZ1pHTUxHX0l5WXl1UW84SW9lcTQ2WXE5UWlxbG5kNmk5MDZXV0t5RS12cEYxNHQ5U3JTdVYxLWFJbFlfYlhwel93Tm1zZ1pTOEV3TldYb1dhZC1pVUNpUWw4MlZ3OVRuT09ReGxZY0g3Z9IB6wFBVV95cUxPTzR6WW04R1RfWktnaHFZM2JKdmpaLUJROXNmdklpdjg4Mzk1YW9LVmg5UzJBUERKVVNFekhId3ZESG1UeU5wdXRvNjlfb2RUWllNLS1mZ21Ga2ozQXJfZDBBU3B6N0VmVFhtektua0JGRmdXcmstN0FDaFlwNnFyRmhLOHdpQlhDR1YxZFg1NnNjazFjTGdvNFItTlhra3g4WmRLSjVxV0hNTWtvU3F2blpYcXBnOV9ESlJqU0dVX2FENE9tYUQxeHJkTGVGWWVjaU41Y2dZZGxSRXlfZDF2dE1UOERlc0J0WUxF?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
     },
     {
       "id": "2026-12-18-4aaf5c06",
@@ -2047,9 +2091,7 @@ window.DAILY_CARGO_NEWS = {
       "publishedDate": "2026-12-17",
       "publishedBjt": "2026-12-17 23:32",
       "pubTs": 1797521567,
-      "airports": [
-        "LBA"
-      ],
+      "airports": [],
       "carriers": [],
       "ghas": [],
       "sources": [
