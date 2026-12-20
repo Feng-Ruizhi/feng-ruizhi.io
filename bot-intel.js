@@ -31,7 +31,8 @@
     "全球"
   ];
 
-  var VERIFICATION_ORDER = ["官方证实", "媒体报道", "社媒线索", "待核"];
+  var VERIFICATION_ORDER = ["官方证实", "媒体报道"];
+  var PUBLISHABLE_VERIFICATION = { "官方证实": true, "媒体报道": true };
 
   var state = {
     q: "",
@@ -72,9 +73,11 @@
     return isFinite(ts) ? ts : 0;
   }
 
+  function isPublishableItem(item) {
+    return Boolean(item && PUBLISHABLE_VERIFICATION[item.verification]);
+  }
+
   function verificationTone(ver) {
-    if (ver === "待核") return "pending";
-    if (ver === "社媒线索") return "social";
     if (ver === "媒体报道") return "media";
     return "ok";
   }
@@ -99,6 +102,7 @@
     state.cat = (params.get("cat") || "").trim();
     state.region = (params.get("region") || "").trim();
     state.ver = (params.get("ver") || "").trim();
+    if (state.ver && !PUBLISHABLE_VERIFICATION[state.ver]) state.ver = "";
     state.focusId = (params.get("id") || "").trim();
     return true;
   }
@@ -276,8 +280,6 @@
     card.className = "bi-card" + (state.focusId && state.focusId === item.id ? " is-target-flash" : "");
     card.id = "intel-" + item.id;
     card.dataset.cat = item.category || "市场与货代";
-    if (ver === "待核") card.dataset.pending = "1";
-    if (ver === "社媒线索") card.dataset.socialLead = "1";
 
     var top = document.createElement("div");
     top.className = "bi-card-top";
@@ -332,13 +334,6 @@
 
     card.append(top, h3, sum);
 
-    if (ver === "待核") {
-      var note = document.createElement("p");
-      note.className = "bi-pending-note";
-      note.textContent = "待核线索：尚未获得官方或主流媒体交叉证实，请以原始出处后续更新为准。";
-      card.appendChild(note);
-    }
-
     var foot = document.createElement("div");
     foot.className = "bi-card-foot";
     var srcs = document.createElement("div");
@@ -375,7 +370,7 @@
       var botName = state.botNameById[state.bot] || "该 Bot";
       var botTotal = state.items.filter(function (it) { return itemHasBot(it, state.bot); }).length;
       if (botTotal === 0) {
-        return "「" + botName + "」本期没有留下增量条目。与每日新闻重复的内容已自动隐藏，可切换其他 Bot 或点击“重置”查看全部增量。";
+        return "「" + botName + "」本期没有可上站的增量条目。未获官方或主流媒体证实的线索不会发布，可切换其他 Bot 或点击“重置”查看全部已证实增量。";
       }
     }
     return "当前筛选条件下没有匹配的增量快讯，可点击“重置”查看全部 Bot 增量情报。";
@@ -507,7 +502,7 @@
     syncMobileNavMask();
 
     var data = window.BOT_NEWS_DATA || {};
-    state.items = Array.isArray(data.items) ? data.items.slice() : [];
+    state.items = Array.isArray(data.items) ? data.items.filter(isPublishableItem) : [];
     state.items.forEach(function (it) {
       it._ts = parseBjtTs(it.publishedBjt || it.date);
     });
@@ -520,21 +515,25 @@
     state.stats = data.stats || {};
     state.updatedAtBjt = data.updatedAtBjt || "";
 
-    var kept = state.stats.keptIncremental != null ? state.stats.keptIncremental : state.items.length;
+    var kept = state.items.length;
     var hidden = state.stats.hiddenAsDuplicate != null ? state.stats.hiddenAsDuplicate : 0;
+    var unverified = state.stats.filteredUnverified != null ? state.stats.filteredUnverified : 0;
 
     var elUpdated = document.getElementById("bi-kpi-updated");
     var elShown = document.getElementById("bi-kpi-shown");
     var elHidden = document.getElementById("bi-kpi-hidden");
+    var elUnverified = document.getElementById("bi-kpi-unverified");
     var elNote = document.getElementById("bi-dedup-note");
     if (elUpdated) elUpdated.textContent = (state.updatedAtBjt || "--") + " 北京时间";
     if (elShown) elShown.textContent = kept + " 条增量";
     if (elHidden) elHidden.textContent = hidden + " 条重复";
+    if (elUnverified) elUnverified.textContent = unverified + " 条未核实";
     if (elNote) {
-      elNote.textContent = "当前展示 " + kept + " 条增量，已自动隐藏 " + hidden + " 条与每日新闻重复条目。只留增量，便于对照每日巡检之外的 Bot 快讯。";
+      elNote.textContent = "当前展示 " + kept + " 条经官方或主流媒体证实的增量，已自动隐藏 " + hidden + " 条与每日新闻重复条目，并剔除 " + unverified + " 条未核实线索。未核实线索不上站。";
     }
 
     parseHashToState();
+    syncStateToHash();
 
     var qInput = document.getElementById("bi-search-input");
     var catSel = document.getElementById("bi-cat-select");
@@ -636,6 +635,7 @@
 
     window.addEventListener("hashchange", function () {
       parseHashToState();
+      syncStateToHash();
       renderAll();
     });
 

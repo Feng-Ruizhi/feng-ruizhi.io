@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAtBjt": "2026-12-20 15:51",
+  "updatedAtBjt": "2026-12-20 16:42",
   "timezone": "Asia/Shanghai",
   "dedupAgainst": "data/daily-news/2026-12.json",
   "bots": [
@@ -32,10 +32,11 @@
   "stats": {
     "totalExtracted": 66,
     "hiddenAsDuplicate": 28,
-    "keptIncremental": 21,
+    "keptIncremental": 10,
     "droppedIrrelevantOrNonNews": 8,
     "mergedAcrossBotsOrBullets": 9,
-    "note": "计数口径：6个bot在2026-12-18至12-20推送正文中的新闻条目，跨bot合并前按条目计，共66条。hiddenAsDuplicate=28条与网站data/daily-news/2026-12.json为同一事件；droppedIrrelevantOrNonNews=8条，含与航空/空域/货运/海运物流无关的中东条目、油价、LinkedIn回顾帖，以及中东bot明确不作采信的迟报；mergedAcrossBotsOrBullets=9条为跨bot或同一事件的多条报道，已并入保留条目；keptIncremental=21。66=28+8+9+21。"
+    "note": "计数口径：6个bot在2026-12-18至12-20推送正文中的新闻条目，跨bot合并前按条目计，共66条。hiddenAsDuplicate=28条与网站data/daily-news/2026-12.json为同一事件；droppedIrrelevantOrNonNews=8条，含与航空/空域/货运/海运物流无关的中东条目、油价、LinkedIn回顾帖，以及中东bot明确不作采信的迟报；mergedAcrossBotsOrBullets=9条为跨bot或同一事件的多条报道，已并入保留条目；去重后增量原为21条。按上线规则剔除 verification 为待核/社媒线索、或仅有未核实社交帖支撑的条目 filteredUnverified=11；keptIncremental=10，仅保留官方证实或主流/行业媒体报道。66=28+8+9+21；21=11+10。",
+    "filteredUnverified": 11
   },
   "items": [
     {
@@ -61,36 +62,6 @@
         {
           "name": "《埃及公报》",
           "url": "https://egyptian-gazette.com/egypt/egyptair-cargo-expands-fleet-boosts-daily-capacity-by-60/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-20-riyadh-airport-pause-34min",
-      "date": "2026-12-20",
-      "publishedBjt": "2026-12-20 07:39",
-      "bots": [
-        "中东航空货运与空域快讯"
-      ],
-      "botIds": [
-        "me-airspace"
-      ],
-      "title": "利雅得机场12月20日凌晨再次短时暂停运行约34分钟，已恢复",
-      "summary": "沙特非官方航空资讯账号「صدى الطيران」通报，利雅得哈立德国王国际机场于北京时间12月20日01:04暂停运行，进港航班空中盘旋、未备降，01:38恢复运行，为连续第二天凌晨出现短时运行中断。沙特民航局或机场官方未宣布关闭。其余海湾枢纽（迪拜、阿布扎比、多哈、科威特）及EASA中东冲突区通告（CZIB有效至2027-01-31）过去24小时未见新增停航或关闭公告。",
-      "category": "突发与异常",
-      "region": "中东与中亚",
-      "verification": "待核",
-      "sources": [
-        {
-          "name": "صدى الطيران（利雅得暂停）",
-          "url": "https://x.com/sada_altayaran/status/2134334426012360967"
-        },
-        {
-          "name": "صدى الطيران（利雅得恢复）",
-          "url": "https://x.com/sada_altayaran/status/2134342700350509180"
-        },
-        {
-          "name": "EASA 冲突区通告",
-          "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs"
         }
       ]
     },
@@ -155,92 +126,6 @@
       ]
     },
     {
-      "id": "2026-12-20-irgc-claims-four-tankers-hormuz",
-      "date": "2026-12-20",
-      "publishedBjt": "2026-12-20 07:39",
-      "bots": [
-        "中东航空货运与空域快讯"
-      ],
-      "botIds": [
-        "me-airspace"
-      ],
-      "title": "伊朗革命卫队海军称霍尔木兹海峡周六累计4艘油轮爆炸起火，UKMTO无新增警告",
-      "summary": "伊朗迈赫尔通讯社12月19日援引革命卫队海军称，周六下午又有2艘在霍尔木兹海峡东部进行船对船原油过驳的油轮爆炸起火，周六以来累计4艘“违规油轮”爆炸。UKMTO过去24小时未发布新增袭击警告，主流媒体也未独立核实船名与伤亡。",
-      "category": "突发与异常",
-      "region": "中东与中亚",
-      "verification": "待核",
-      "sources": [
-        {
-          "name": "迈赫尔通讯社",
-          "url": "https://en.mehrnews.com/news/250224/Two-other-tankers-explode-in-Hormuz-Strait-IRGC-Navy"
-        },
-        {
-          "name": "半岛电视台",
-          "url": "https://www.aljazeera.com/news/2026/12/19/iran-targets-ship-to-ship-transfers-can-it-drive-down-hormuz-shipping"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-20-iata-industry-net-profit-outlook",
-      "date": "2026-12-20",
-      "publishedBjt": "2026-12-20 07:06",
-      "bots": [
-        "LinkedIn 监控员"
-      ],
-      "botIds": [
-        "linkedin"
-      ],
-      "title": "IATA图表：全球航空业净利润预计从2026年216亿美元降至2027年139亿美元",
-      "summary": "IATA发布的图表显示，全球航空业净利润预计从2025年的444亿美元降至2026年的216亿美元、2027年的139亿美元，净利率相应从4.1%降至1.8%、1.1%，原因归于能源成本上涨快于收入。该数据为包含客运在内的整个航空业利润，并非货运单独利润。",
-      "category": "市场与货代",
-      "region": "全球",
-      "verification": "社媒线索",
-      "sources": [
-        {
-          "name": "IATA 的 LinkedIn 帖",
-          "url": "https://www.linkedin.com/posts/weeklychart-share-7540003501532168192-LBve/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-19-saudi-three-airports-short-pauses",
-      "date": "2026-12-19",
-      "publishedBjt": "2026-12-19 07:37",
-      "bots": [
-        "中东航空货运与空域快讯"
-      ],
-      "botIds": [
-        "me-airspace"
-      ],
-      "title": "达曼、吉达、利雅得三大机场12月19日凌晨接连短时暂停运行，利雅得约1小时22分钟，均已恢复",
-      "summary": "沙特非官方航空资讯账号「صدى الطيران」通报：达曼机场12月19日01:33–01:46短时暂停；吉达01:56–02:30暂停、进港航班盘旋未备降，02:50提示机场出现严重拥堵；利雅得02:09–03:32暂停约1小时22分钟、进港盘旋未备降；03:34称沙特所有主要机场已恢复正常运行。未见民航局或机场官方宣布关闭。",
-      "category": "突发与异常",
-      "region": "中东与中亚",
-      "verification": "待核",
-      "sources": [
-        {
-          "name": "صدى الطيران（达曼暂停）",
-          "url": "https://x.com/sada_altayaran/status/2133978873922760829"
-        },
-        {
-          "name": "صدى الطيران（吉达暂停）",
-          "url": "https://x.com/sada_altayaran/status/2133984657716732369"
-        },
-        {
-          "name": "صدى الطيران（利雅得暂停）",
-          "url": "https://x.com/sada_altayaran/status/2133987955043713440"
-        },
-        {
-          "name": "صدى الطيران（利雅得恢复）",
-          "url": "https://x.com/sada_altayaran/status/2134008881135112493"
-        },
-        {
-          "name": "صدى الطيران（主要机场正常）",
-          "url": "https://x.com/sada_altayaran/status/2134009474771833217"
-        }
-      ]
-    },
-    {
       "id": "2026-12-19-egyptair-resume-cairo-riyadh",
       "date": "2026-12-19",
       "publishedBjt": "2026-12-19 07:37",
@@ -259,76 +144,6 @@
         {
           "name": "SEE News",
           "url": "https://see.news/egyptair-to-resume-daily-cairo-riyadh-flights-on-december-21"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-19-iran-navy-claims-tanker-mine-hormuz",
-      "date": "2026-12-19",
-      "publishedBjt": "2026-12-19 07:37",
-      "bots": [
-        "中东航空货运与空域快讯"
-      ],
-      "botIds": [
-        "me-airspace"
-      ],
-      "title": "伊朗海军单方面宣称一艘油轮在霍尔木兹海峡东部触雷起火，未获独立证实",
-      "summary": "伊朗海军12月18日单方面宣称，一艘违规油轮在霍尔木兹海峡东部触雷起火并失去动力。未见UKMTO或主流媒体独立证实，且不确定是否与此前已报事件重叠。UKMTO自12月18日254号警告以来仅发布例行每周综述，无新增商船遇袭警告。",
-      "category": "突发与异常",
-      "region": "中东与中亚",
-      "verification": "待核",
-      "sources": [
-        {
-          "name": "伊朗海军宣称转述",
-          "url": "https://x.com/SailorDF/status/2134015151355396312"
-        },
-        {
-          "name": "UKMTO 周报帖",
-          "url": "https://x.com/UK_MTO/status/2133880402318102818"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-19-tac-index-frankfurt-outbound-up",
-      "date": "2026-12-19",
-      "publishedBjt": "2026-12-19 07:11",
-      "bots": [
-        "LinkedIn 监控员"
-      ],
-      "botIds": [
-        "linkedin"
-      ],
-      "title": "TAC截至12月14日当周：全球空运指数BAI00周涨3.3%，法兰克福出港BAI20一周涨20.5%",
-      "summary": "TAC Index称，截至12月14日当周，全球空运指数BAI00周涨3.3%，同比涨19.7%；法兰克福出港BAI20在北美方向带动下单周涨20.5%，同比涨51.9%，超过前两年旺季高点；伦敦出港BAI40跌3.8%。这些是指数点位变化，不是美元/公斤的航线报价。",
-      "category": "市场与货代",
-      "region": "全球",
-      "verification": "社媒线索",
-      "sources": [
-        {
-          "name": "TAC Index 的 LinkedIn 帖",
-          "url": "https://www.linkedin.com/posts/tacindex-balticairfreightindex-globalaircargo-share-7539268163310534656-26YK/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-19-lithium-ion-soc-packed-with-equipment",
-      "date": "2026-12-19",
-      "publishedBjt": "2026-12-19 07:11",
-      "bots": [
-        "LinkedIn 监控员"
-      ],
-      "botIds": [
-        "linkedin"
-      ],
-      "title": "合规提醒：2026年IATA收紧与设备同箱包装的锂离子电池荷电状态要求",
-      "summary": "一条LinkedIn合规提醒帖称，2026年IATA收紧了与设备同箱包装的锂离子电池的荷电状态（SoC）要求，帖子未写出具体限值。",
-      "category": "海关与合规",
-      "region": "全球",
-      "verification": "待核",
-      "sources": [
-        {
-          "name": "Erik K. 的 LinkedIn 帖",
-          "url": "https://www.linkedin.com/posts/erik-koistinen_two-identical-power-tools-same-buyer-same-share-7539819795865591808-_c-2/"
         }
       ]
     },
@@ -465,148 +280,6 @@
         {
           "name": "Seatrade Maritime",
           "url": "https://www.seatrade-maritime.com/security/saudi-operated-tanker-sunk-in-attack-off-djibouti"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-18-riyadh-evening-pause-diversions",
-      "date": "2026-12-18",
-      "publishedBjt": "2026-12-18 07:30",
-      "bots": [
-        "中东航空货运与空域快讯",
-        "X-空运"
-      ],
-      "botIds": [
-        "me-airspace",
-        "x-aircargo"
-      ],
-      "title": "利雅得机场12月17日晚间短时停止运行，多班进港航班备降麦地那、哈伊勒",
-      "summary": "非官方航空资讯账号「صدى الطيران」北京时间12月17日21:58称利雅得机场运行暂时停止；22:30至23:23列出备降航班，包括flynas KNE150、沙特航空SVA1672、flyadeal FAD138等，备降麦地那或哈伊勒；23:12称利雅得开始恢复运行。同一账号也称12月17日11:27利雅得机场临时停止空中运行，约十几分钟后恢复。联军经沙特通讯社12月18日00:42通报拦截并摧毁两架射向利雅得地区的胡塞无人机。未见官方宣布机场关闭。",
-      "category": "突发与异常",
-      "region": "中东与中亚",
-      "verification": "待核",
-      "sources": [
-        {
-          "name": "صدى الطيران（利雅得停止）",
-          "url": "https://x.com/sada_altayaran/status/2133562491921670492"
-        },
-        {
-          "name": "صدى الطيران（备降名单）",
-          "url": "https://x.com/sada_altayaran/status/2133583759257538771"
-        },
-        {
-          "name": "صدى الطيران（利雅得恢复）",
-          "url": "https://x.com/sada_altayaran/status/2133581193962475925"
-        },
-        {
-          "name": "沙特通讯社（联军拦截无人机）",
-          "url": "https://x.com/Spa_Eng/status/2133603777777426627"
-        },
-        {
-          "name": "صدى الطيران（12/17日间利雅得恢复）",
-          "url": "https://x.com/sada_altayaran/status/2133407431862702113"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-18-dammam-short-pause",
-      "date": "2026-12-18",
-      "publishedBjt": "2026-12-18 07:30",
-      "bots": [
-        "中东航空货运与空域快讯",
-        "X-空运"
-      ],
-      "botIds": [
-        "me-airspace",
-        "x-aircargo"
-      ],
-      "title": "达曼机场12月18日凌晨一度停止运行，约10分钟后恢复",
-      "summary": "非官方航空资讯账号「صدى الطيران」北京时间12月18日01:09称达曼机场运行暂时停止，01:19称恢复；00:16该账号称沙特主要机场当时运行正常。未见机场官方公告。",
-      "category": "突发与异常",
-      "region": "中东与中亚",
-      "verification": "待核",
-      "sources": [
-        {
-          "name": "صدى الطيران（达曼停止）",
-          "url": "https://x.com/sada_altayaran/status/2133610577595629684"
-        },
-        {
-          "name": "صدى الطيران（达曼恢复）",
-          "url": "https://x.com/sada_altayaran/status/2133613174578696629"
-        },
-        {
-          "name": "صدى الطيران（主要机场正常）",
-          "url": "https://x.com/sada_altayaran/status/2133597222151598446"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-18-jeddah-riyadh-morning-holding",
-      "date": "2026-12-18",
-      "publishedBjt": "2026-12-18 07:30",
-      "bots": [
-        "中东航空货运与空域快讯"
-      ],
-      "botIds": [
-        "me-airspace"
-      ],
-      "title": "吉达、利雅得12月18日清晨进港航班盘旋，社交帖称“暂停航班”",
-      "summary": "社交账号北京时间12月18日03:57、06:03称吉达阿卜杜勒阿齐兹机场暂停航班，航班跟踪显示沙特航空SV228、SV120、SV302、SV126及沙特货运SV934阿姆斯特丹—吉达等在吉达以西盘旋；06:27称利雅得出现盘旋；06:37称开罗航空SM425赫尔格达—吉达改飞备降机场。非官方账号当日汇总称吉达未宣布全面关闭、利雅得持续运行但部分滑行道和停机位有关闭或限制。",
-      "category": "突发与异常",
-      "region": "中东与中亚",
-      "verification": "社媒线索",
-      "sources": [
-        {
-          "name": "社交帖（吉达 03:57）",
-          "url": "https://x.com/k_h_0o/status/2133652797795279329"
-        },
-        {
-          "name": "社交帖（吉达 06:03）",
-          "url": "https://x.com/k_h_0o/status/2133684556578594996"
-        },
-        {
-          "name": "社交帖（利雅得 06:27）",
-          "url": "https://x.com/k_h_0o/status/2133690663376163222"
-        },
-        {
-          "name": "社交帖（SM425 改航）",
-          "url": "https://x.com/k_h_0o/status/2133693108986773549"
-        },
-        {
-          "name": "صدى الطيران（当日机场汇总）",
-          "url": "https://x.com/sada_altayaran/status/2133669787842572785"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-18-najran-jizan-abha-notam-closures",
-      "date": "2026-12-18",
-      "publishedBjt": "2026-12-18 07:26",
-      "bots": [
-        "X-空运",
-        "中东航空货运与空域快讯"
-      ],
-      "botIds": [
-        "x-aircargo",
-        "me-airspace"
-      ],
-      "title": "航行通告：沙特奈季兰、吉赞机场关闭延至12月24日，艾卜哈每日夜间关闭",
-      "summary": "第三方航行通告汇总显示，奈季兰机场（NOTAM OENG A4272/26）自北京时间12月16日16:10关闭至12月24日23:00；吉赞机场（NOTAM OEGN A4271/26）自12月16日16:09起关闭，非官方汇总称关闭至12月24日；艾卜哈机场（NOTAM OEAB A4270/26）自12月16日起每天北京时间23:00至次日11:00关闭，至12月24日。这是沙特南部机场的关闭通告，不是利雅得、吉达、达曼关闭；汇总称沙特空域没有生效的全国关闭通告。",
-      "category": "机场与口岸",
-      "region": "中东与中亚",
-      "verification": "待核",
-      "sources": [
-        {
-          "name": "صدى الطيران（机场运行汇总）",
-          "url": "https://x.com/sada_altayaran/status/2133669714622570547"
-        },
-        {
-          "name": "sitmap 沙特空域状态",
-          "url": "https://sitmap.live/status/airspace/saudi-arabia"
-        },
-        {
-          "name": "صدى الطيران（当日机场汇总）",
-          "url": "https://x.com/sada_altayaran/status/2133669787842572785"
         }
       ]
     },

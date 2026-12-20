@@ -322,18 +322,6 @@
     .bi-card[data-cat="海关与合规"]::before { background-color: #B45309; }
     .bi-card[data-cat="市场与货代"]::before { background-color: #4F46E5; }
     .bi-card[data-cat="航线与运力"]::before { background-color: #0F766E; }
-    .bi-card[data-pending="1"] {
-      border-style: dashed;
-      border-color: #FDBA74;
-      background-color: #FFFCF8;
-    }
-    .bi-card[data-pending="1"]::before { background-color: #D97706; }
-    .bi-card[data-social-lead="1"] {
-      border-style: dashed;
-      border-color: #A5B4FC;
-      background-color: #FCFDFF;
-    }
-    .bi-card[data-social-lead="1"]::before { background-color: #6366F1; }
 
     .bi-card-top {
       display: flex;
@@ -364,15 +352,6 @@
     }
     .bi-badge.is-ver { background-color: var(--status-ok-bg); color: var(--status-ok); }
     .bi-badge.is-ver[data-tone="media"] { background-color: #F1F5F9; color: #334155; }
-    .bi-badge.is-ver[data-tone="social"] {
-      background-color: #EEF2FF;
-      border: 1px solid #C7D2FE;
-      color: #4338CA;
-    }
-    .bi-badge.is-ver[data-tone="pending"] {
-      background-color: var(--status-warn-bg);
-      color: var(--status-warn);
-    }
     .bi-time {
       font-size: 0.78rem;
       color: var(--muted);
@@ -391,16 +370,6 @@
       font-size: 0.915rem;
       line-height: 1.68;
       color: var(--ink);
-    }
-    .bi-pending-note {
-      margin: 0 0 12px;
-      padding: 8px 12px;
-      border-radius: 8px;
-      background-color: var(--status-warn-bg);
-      border: 1px solid #FED7AA;
-      font-size: 0.8rem;
-      line-height: 1.55;
-      color: var(--status-warn);
     }
     .bi-card-foot {
       display: flex;
@@ -508,7 +477,7 @@
         <span>BOT INTEL · 每日空运增量情报</span>
       </div>
       <h1>Bot 增量快讯</h1>
-      <p>汇总 6 个 Grok Bot 推送的空运、空域与物流情报。已出现在每日新闻中的重复条目自动隐藏，本页只留增量，便于对照巡检看板之外的新线索。</p>
+      <p>汇总 6 个 Grok Bot 推送的空运、空域与物流情报。仅收录经官方或主流媒体证实的增量情报，未核实线索不上站；已出现在每日新闻中的重复条目自动隐藏。</p>
       <div class="bi-switch">
         <span>需要查看云端每日巡检全量动态？</span>
         <a href="daily-news.html">打开每日新闻 →</a>
@@ -519,7 +488,8 @@
       <span class="bi-kpi-pill">最近更新：<strong id="bi-kpi-updated">--</strong></span>
       <span class="bi-kpi-pill">当前展示：<strong id="bi-kpi-shown">--</strong></span>
       <span class="bi-kpi-pill">已隐藏重复：<strong id="bi-kpi-hidden">--</strong></span>
-      <span class="bi-kpi-pill is-note" id="bi-dedup-note">当前展示 21 条增量，已自动隐藏 28 条与每日新闻重复条目。</span>
+      <span class="bi-kpi-pill">已剔除未核实：<strong id="bi-kpi-unverified">--</strong></span>
+      <span class="bi-kpi-pill is-note" id="bi-dedup-note">当前展示 10 条经官方或主流媒体证实的增量，已自动隐藏 28 条与每日新闻重复条目，并剔除 11 条未核实线索。未核实线索不上站。</span>
     </div>
 
     <section class="bi-console" aria-label="增量快讯检索与多维筛选">
@@ -563,8 +533,6 @@
             <option value="">全部核验状态</option>
             <option value="官方证实">官方证实</option>
             <option value="媒体报道">媒体报道</option>
-            <option value="社媒线索">社媒线索</option>
-            <option value="待核">待核</option>
           </select>
         </div>
       </div>
@@ -582,7 +550,7 @@
     </div>
 
     <div class="bi-disclaimer">
-      说明与免责：本页情报来自 6 个 Grok Bot 的增量整理，时间一律按北京时间（Asia/Shanghai）标注。标注为“待核”或“社媒线索”的条目尚未获得官方或主流媒体交叉证实，仅供盯梢参考；具体航班时刻、机场运行与口岸政策请以航司、机场及监管机构当日公告为准。已收录进 <a href="daily-news.html">每日新闻</a> 的重复事件不会在本页重复展示。
+      说明与免责：本页情报来自 6 个 Grok Bot 的增量整理，时间一律按北京时间（Asia/Shanghai）标注。仅收录经官方或主流媒体证实的增量情报，未核实线索不上站。具体航班时刻、机场运行与口岸政策请以航司、机场及监管机构当日公告为准。已收录进 <a href="daily-news.html">每日新闻</a> 的重复事件不会在本页重复展示。
     </div>
   </main>
 
@@ -609,8 +577,8 @@
     </div>
   </footer>
 
-  <script src="bot-news-data.js?v=20261220-1551" defer></script>
-  <script src="bot-intel.js?v=20261220-1" defer></script>
+  <script src="bot-news-data.js?v=20261220-1642" defer></script>
+  <script src="bot-intel.js?v=20261220-4" defer></script>
   <script src="feedback-board.js?v=20261218-1" defer></script>
 </body>
 </html>
