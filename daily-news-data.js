@@ -1,8 +1,8 @@
 /* 全球空运每日动态自动生成数据源（支持离线 file:// 与线上静态秒开） */
 window.DAILY_CARGO_NEWS = {
   "schemaVersion": "1.2",
-  "updatedAtUtc": "2026-12-20T12:21:48Z",
-  "updatedAtBjt": "2026-12-20 20:21",
+  "updatedAtUtc": "2026-12-20T17:57:56Z",
+  "updatedAtBjt": "2026-12-21 01:57",
   "scheduleNote": "云端每日 07:45 / 21:45（北京时间）自动巡检全球信源并归并更新",
   "health": {
     "status": "healthy",
@@ -12,7 +12,7 @@ window.DAILY_CARGO_NEWS = {
     "activeCount": 120,
     "independentMultiCount": 35,
     "socialLeadCount": 3,
-    "totalArchived": 134
+    "totalArchived": 137
   },
   "categories": [
     "突发与异常",
@@ -35,10 +35,136 @@ window.DAILY_CARGO_NEWS = {
   "archiveMonths": [
     {
       "month": "2026-12",
-      "count": 134
+      "count": 137
     }
   ],
   "items": [
+    {
+      "id": "2026-12-21-b33a73e0",
+      "title": "印度行业组织推动将CJB打造为南印区域航空货运门户",
+      "rawTitle": "Efforts initiated to strengthen air cargo infrastructure in Coimbatore",
+      "summary": "2026年12月19日，印度工业联合会哥印拜陀分会与Coimbatore NXT召开圆桌会议，联合海关、CJB机场管理方、AAI Cargo Logistics及航司代表，探讨强化CJB航空货运基础设施，以承接周边工业区目前分流至MAA、BLR与COK的出口货运需求。",
+      "highlight": "南印制造出口需求持续外溢至枢纽机场，若CJB设施升级落地，将优化区域直飞接驳与通关效率。",
+      "category": "机场与口岸",
+      "region": "中国与亚太",
+      "statusTag": "意向/规划",
+      "serviceType": "",
+      "publishedUtc": "2026-12-20T17:13:06Z",
+      "publishedDate": "2026-12-21",
+      "publishedBjt": "2026-12-21 01:13",
+      "pubTs": 1797786786,
+      "airports": [
+        "MAA",
+        "BLR",
+        "COK"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/cities/Coimbatore/efforts-initiated-to-strengthen-air-cargo-infrastructure-in-coimbatore/article71839040.ece",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "MAA 航线检索",
+          "href": "routes.html#q=MAA",
+          "kind": "route"
+        },
+        {
+          "label": "BLR 航线检索",
+          "href": "routes.html#q=BLR",
+          "kind": "route"
+        },
+        {
+          "label": "COK 航线检索",
+          "href": "routes.html#q=COK",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-20-6d81bb43",
+      "title": "EMA迎来圣诞快递高峰，日均进出港航班超50班",
+      "rawTitle": "East Midlands air cargo – making the Christmas magic happen",
+      "summary": "作为英国最大快递航空货运枢纽，EMA圣诞前夕日均进出港航班超50班，预计日均包裹约100万件。DHL、UPS和FedEx均在此设英国主要基地；皇家邮政等去年12月经EMA运送逾1600吨邮件，另有近5万公斤、货值230万英镑的圣诞灯饰经此运输。",
+      "highlight": "EMA凭借三大快递巨头驻场支撑英国次日达网络，圣诞旺季夜间槽位与陆侧分拨负荷显著攀升。",
+      "category": "机场与口岸",
+      "region": "欧洲",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-20T12:55:00Z",
+      "publishedDate": "2026-12-20",
+      "publishedBjt": "2026-12-20 20:55",
+      "pubTs": 1797771300,
+      "airports": [
+        "EMA"
+      ],
+      "carriers": [
+        "FX"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Derbyshire Times",
+          "url": "https://www.derbyshiretimes.co.uk/your-world/east-midlands-air-cargo-making-the-christmas-magic-happen-9510238",
+          "date": "2026-12-20",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "EMA 航线检索",
+          "href": "routes.html#q=EMA",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-20-69ba3770",
+      "title": "2026年前11个月全国新开国际航空货运航线156条",
+      "rawTitle": "今年前11个月全国新开国际航空货运航线156条",
+      "summary": "据东方财富2026年12月20日披露，2026年前11个月全国新开国际航空货运航线156条。原文摘要未提供具体执飞航司、涉及机场、机型、班频、主要流向及货量细分数据，后续运力结构变化仍需关注行业正式统计信息。",
+      "highlight": "原文仅披露总量数字，缺乏航点与机型明细，建议结合各枢纽机场与航司公告核实实际新增运力。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-20T11:36:39Z",
+      "publishedDate": "2026-12-20",
+      "publishedBjt": "2026-12-20 19:36",
+      "pubTs": 1797766599,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "东方财富",
+          "url": "https://wap.eastmoney.com/a/202612043947000427.html",
+          "date": "2026-12-20",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
     {
       "id": "2026-12-20-f89db3a5",
       "title": "海航控股拟增持海航货运30%股权并购入3架A330-300",
@@ -5292,112 +5418,6 @@ window.DAILY_CARGO_NEWS = {
       "curated": true,
       "isSocialLead": false,
       "independentSourceCount": 3,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-16-ba11afd7",
-      "title": "阿联酋投资机构 RMP Avia 收购 3 架安-124 切入全球超重件特种空运市场",
-      "rawTitle": "RMP Avia targets heavylift cargo with three Antonov An-124s",
-      "summary": "总部位于阿联酋的投资企业 RMP Avia Group 宣布从 Volga-Dnepr 集团荷兰关联实体收购 3 架安-124（An-124）超大型运输机，正式布局国际超大超重件（Heavylift）特种航空货运市场。",
-      "highlight": "全球商业可用 An-124 运力极度稀缺，若该批飞机顺利恢复适航商业运营，将显著缓解超重能源与工程设备包机瓶颈。",
-      "category": "航司与机队",
-      "region": "中东与中亚",
-      "statusTag": "签约/合作",
-      "publishedUtc": "2026-12-16T14:56:15Z",
-      "publishedDate": "2026-12-16",
-      "publishedBjt": "2026-12-16 22:56",
-      "pubTs": 1797432975,
-      "airports": [],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Air Cargo News",
-          "url": "https://www.aircargonews.net/freighter-operator/2026/12/rmp-avia-targets-heavylift-cargo-with-three-antonov-an-124s/",
-          "date": "2026-12-16",
-          "direct": true
-        }
-      ],
-      "sourceCount": 1,
-      "jumps": [],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 1,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-16-555329fb",
-      "title": "Infinity 360 Group 委任英国 AVICO 为官方合作伙伴推广航空地面与货运培训系统",
-      "rawTitle": "Infinity 360 Group appoints AVICO as Official Partner and Reseller",
-      "summary": "航空培训技术商 Infinity 360 Group 与英国 AVICO UK 签署官方合作与分销协议，向国际航司与地勤代理网络推广航空安保、危险品操作及地面人员行为评估数字化培训平台。",
-      "highlight": "欧洲 GHA 地勤与货站用工紧缺背景下，标准化线上合规培训采购需求稳步增加。",
-      "category": "GHA 与货站",
-      "region": "欧洲",
-      "statusTag": "签约/合作",
-      "publishedUtc": "2026-12-16T14:38:32Z",
-      "publishedDate": "2026-12-16",
-      "publishedBjt": "2026-12-16 22:38",
-      "pubTs": 1797431912,
-      "airports": [],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Air Cargo Week",
-          "url": "https://aircargoweek.com/infinity-360-avico-official-partner-reseller/",
-          "date": "2026-12-16",
-          "direct": true
-        }
-      ],
-      "sourceCount": 1,
-      "jumps": [],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 1,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-16-97c6251a",
-      "title": "FRA 公布 11 月货运吞吐量 18.03 万吨，受跨境电商下滑拖累同比微降 3.4%",
-      "rawTitle": "Frankfurt Airport cargo volumes take e-commerce hit in November",
-      "summary": "法兰克福机场集团（Fraport）发布 2026 年 11 月运行数据，当月 FRA 货邮吞吐量为 180,268 吨，同比下降 3.4%。机场方面指出，近期跨境电商包裹货量回落是拉低当月空运吞吐与航班架次的主要因素。",
-      "highlight": "欧盟小包新规与关税费用落地后，欧洲传统门户 FRA 的电商直发增量明显降温，普货与工业品占比回升。",
-      "category": "机场与口岸",
-      "region": "欧洲",
-      "statusTag": "数据/财报",
-      "publishedUtc": "2026-12-16T14:17:36Z",
-      "publishedDate": "2026-12-16",
-      "publishedBjt": "2026-12-16 22:17",
-      "pubTs": 1797430656,
-      "airports": [
-        "FRA"
-      ],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Air Cargo Week",
-          "url": "https://aircargoweek.com/frankfurt-airport-cargo-volumes-take-e-commerce-hit-in-november/",
-          "date": "2026-12-16",
-          "direct": true
-        }
-      ],
-      "sourceCount": 1,
-      "jumps": [
-        {
-          "label": "FRA 航线检索",
-          "href": "routes.html#q=FRA",
-          "kind": "route"
-        },
-        {
-          "label": "FRA 地面与GHA档案",
-          "href": "airports.html#airport=FRA",
-          "kind": "airport"
-        }
-      ],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 1,
       "serviceType": ""
     }
   ]
