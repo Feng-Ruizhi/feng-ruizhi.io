@@ -2867,84 +2867,113 @@
     };
   }
 
-  function evaluateDualLockState(item) {
-    var firstFlt = normalizeFlightNo(item.firstFlight);
-    var depFlt = normalizeFlightNo(item.depFlight || item.firstFlight);
-    var totalPcs = Math.max(1, Number(item.totalPieces) || 1);
-    var depPcs = Number(item.depPieces) || 0;
-    var elapsed = Number(item.elapsedSinceAtdMin) || 0;
+  function flightCode(value) {
+    var code = normalizeFlightNo(value);
+    return /^(?:[A-Z]{2,3}|[A-Z]\d|\d[A-Z])\d{1,4}[A-Z]?$/.test(code) ? code : '';
+  }
 
-    if (item.physicalDeparted) {
-      if (item.hasDep && depFlt === firstFlt) {
-        if (depPcs > 0 && depPcs < totalPcs) {
-          var leftPcs = totalPcs - depPcs;
-          return {
-            state: 'split',
-            tone: 'warn',
-            badgeText: '分批起飞 (' + depPcs + '/' + totalPcs + ' 件)',
-            mailTag: '[分批起飞]',
-            flightVerdict: firstFlt + ' 已起飞 · ATD ' + (item.physicalAtd || '已离港'),
-            cargoVerdict: '仅飞 ' + depPcs + '/' + totalPcs + ' 件（余 ' + leftPcs + ' 件待配）',
-            ruleNote: '当班装机件数少于总单收货件数。'
-          };
-        }
+  function pieceCount(value) {
+    if (typeof value !== 'number' && !(typeof value === 'string' && /^\d+$/.test(value.trim()))) return null;
+    var n = Number(value);
+    return Number.isSafeInteger(n) && n > 0 ? n : null;
+  }
+
+  function evaluateDualLockState(item) {
+    var firstFlt = flightCode(item.firstFlight);
+    var depFlt = flightCode(item.depFlight);
+    var totalPcs = pieceCount(item.totalPieces);
+    var depPcs = pieceCount(item.depPieces);
+    var elapsed = Number(item.elapsedSinceAtdMin);
+    var airborne = item.physicalDeparted === true && !!firstFlt;
+    var flightVerdict = airborne
+      ? firstFlt + ' 已起飞' + (item.physicalAtd ? ' · ATD ' + item.physicalAtd : '')
+      : (firstFlt ? firstFlt + ' · ' : '') + (item.physicalEtd ? '预计 ETD ' + item.physicalEtd : '实际起飞待核实');
+
+    function pending(reason) {
+      return {
+        state: airborne ? 'pending_dep' : 'pending',
+        tone: 'warn',
+        badgeText: '待核实',
+        mailTag: '[待确认]',
+        flightVerdict: flightVerdict,
+        cargoVerdict: reason,
+        ruleNote: '货物状态待核实。' + reason
+      };
+    }
+
+    if (item.mod7Valid === false) return pending('主单校验位有误，请核对原单。');
+    if (item.hasDep === true) {
+      if (!airborne) return pending('尚未核实首段航班及其实际起飞。');
+      if (!depFlt || depFlt !== firstFlt) return pending('DEP 航班缺失或与首段航班不符。');
+      if (!totalPcs || !depPcs || depPcs > totalPcs) return pending('总件数或 DEP 件数缺失、无效或互相矛盾。');
+      if (depPcs < totalPcs) {
         return {
-          state: 'departed',
-          tone: 'ok',
-          badgeText: '已起飞',
-          mailTag: '[起飞通知]',
-          flightVerdict: firstFlt + ' 已起飞 · ATD ' + (item.physicalAtd || '已离港'),
-          cargoVerdict: '已出 DEP · ' + firstFlt + '（' + totalPcs + '/' + totalPcs + ' 件已装机）',
-          ruleNote: '航班实际起飞且官网已出同航班足额 DEP。'
+          state: 'split',
+          tone: 'warn',
+          badgeText: '分批起飞 (' + depPcs + '/' + totalPcs + ' 件)',
+          mailTag: '[分批起飞]',
+          flightVerdict: flightVerdict,
+          cargoVerdict: '本班已确认 ' + depPcs + '/' + totalPcs + ' 件（余 ' + (totalPcs - depPcs) + ' 件待核）',
+          ruleNote: '同航班 DEP 件数少于总件数，剩余货物动态待核实。'
         };
       }
+      return {
+        state: 'departed',
+        tone: 'ok',
+        badgeText: '已起飞',
+        mailTag: '[起飞通知]',
+        flightVerdict: flightVerdict,
+        cargoVerdict: '已出 DEP · ' + firstFlt + '（' + depPcs + '/' + totalPcs + ' 件已装机）',
+        ruleNote: '航班实际起飞且官网已出同航班足额 DEP。'
+      };
+    }
 
-      if (elapsed >= 120) {
+    if (airborne) {
+      if (item.hasDep === false && item.hasRcs === true && Number.isFinite(elapsed) && elapsed >= 120) {
         return {
           state: 'offloaded',
           tone: 'err',
           badgeText: '疑似拉货',
           mailTag: '[拉货提醒]',
-          flightVerdict: firstFlt + ' 已起飞 ' + elapsed + ' 分钟 · ATD ' + (item.physicalAtd || '已离港'),
-          cargoVerdict: '起飞满 2 小时仍停留在 RCS（无 DEP）',
-          ruleNote: '航班起飞超 2 小时官网仍无离港记录，建议核查是否改配。'
+          flightVerdict: flightVerdict + ' · 已过 ' + elapsed + ' 分钟',
+          cargoVerdict: '已见 RCS，起飞满 2 小时仍未见 DEP',
+          ruleNote: '请核实离港报文是否延迟、货物是否改配。'
         };
       }
-
-      return {
-        state: 'pending_dep',
-        tone: 'warn',
-        badgeText: '待出 DEP',
-        mailTag: '[待确认]',
-        flightVerdict: firstFlt + ' 已起飞 ' + elapsed + ' 分钟 · ATD ' + (item.physicalAtd || '已离港'),
-        cargoVerdict: '已收货进仓 · 等待官网回传 DEP',
-        ruleNote: '起飞未满 2 小时，后台继续每 15 分钟复查。'
-      };
+      return pending('未核实同航班 DEP，无法确认货物离港。');
     }
-
+    if (item.hasRcs !== true) return pending('未核实收货或离港记录，请查询航司最新状态。');
     return {
       state: 'rcs',
       tone: 'info',
-      badgeText: '已进仓待飞',
+      badgeText: '已收货',
       mailTag: '[货物状态]',
-      flightVerdict: firstFlt + ' 未起飞 · ' + (item.physicalEtd ? '预计 ETD ' + item.physicalEtd : '等待起飞'),
-      cargoVerdict: (item.hasRcs ? '已收货进仓 (RCS)' : '已订舱') + ' · ' + firstFlt,
-      ruleNote: '首封推送当前货物状态，后续等货物起飞或出现异常时再发通知。'
+      flightVerdict: flightVerdict,
+      cargoVerdict: '已收货进仓 (RCS)' + (firstFlt ? ' · ' + firstFlt : ''),
+      ruleNote: '已见收货记录，尚未核实货物离港。'
     };
   }
 
   function parseRawCargoPayloadDeterministic(rawText) {
-    var text = String(rawText || '').trim();
+    var text = normalizeFullwidthAwbText(rawText).trim();
     if (!text) {
       throw new Error('请输入有效的航司原始运单报文文本。');
     }
 
-    var mawbMatch = text.match(/\b(\d{3})[-\s]?(\d{8})\b/);
-    if (mawbMatch && !GREEN_CARRIERS[mawbMatch[1]]) mawbMatch = null;
+    var mawbRe = /(?:^|\D)(\d{3})[-\s]?(\d{8})(?!\d)/g;
+    var mawbMatch = null;
+    var firstAnyMawb = null;
+    var mm;
+    while ((mm = mawbRe.exec(text)) !== null) {
+      if (!firstAnyMawb) firstAnyMawb = mm;
+      if (GREEN_CARRIERS[mm[1]]) {
+        mawbMatch = mm;
+        break;
+      }
+    }
     if (!mawbMatch) {
-      var anyMawb = text.match(/\b(\d{3})[-\s]?(\d{8})\b/);
-      if (anyMawb) {
-        var chk = validateMawb(anyMawb[1] + anyMawb[2]);
+      if (firstAnyMawb) {
+        var chk = validateMawb(firstAnyMawb[1] + firstAnyMawb[2]);
         throw new Error(chk.reason || '该主单前缀暂不在支持范围内。');
       }
       throw new Error('未识别到当前支持的 11 位航司主单号（支持外资/港澳台航司及大陆 999 · 112 · 880 · 871 · 921 五家航司）。');
@@ -2964,63 +2993,125 @@
       route.push(destMatch[1].toUpperCase());
     } else {
       var arrowRoute = text.match(/\b([A-Z]{3})\s*(?:->|→|-)\s*([A-Z]{3})(?:\s*(?:->|→|-)\s*([A-Z]{3}))?\b/);
-      route = arrowRoute ? [arrowRoute[1], arrowRoute[2]].concat(arrowRoute[3] ? [arrowRoute[3]] : []) : ['HKG', 'LUX'];
-    }
-
-    var totalMatch = text.match(/(?:Total Consignment|RCS[^:\n]*:[^,\n]*,)\s*(\d+)\s*PCS\s*\/\s*([\d.]+)\s*KG/i) ||
-      text.match(/(\d+)\s*PCS\s*\/\s*([\d.]+)\s*KG/i);
-    var totalPieces = totalMatch ? Number(totalMatch[1]) : 1;
-    var weightKg = totalMatch ? Number(totalMatch[2]) : 500;
-
-    var fltRegex = new RegExp('\\b(' + carrier.iata + '\\d{2,4})\\b', 'gi');
-    var fltHits = [];
-    var fm;
-    while ((fm = fltRegex.exec(text)) !== null) {
-      var fUp = fm[1].toUpperCase();
-      if (fltHits.indexOf(fUp) === -1) fltHits.push(fUp);
-    }
-    var firstFlight = fltHits[0] || (carrier.iata + '9001');
-    var secondFlight = fltHits[1] || '';
-    var secondStatus = /Queued/i.test(text) ? 'Queued' : (/Confirmed/i.test(text) && secondFlight ? 'Confirmed' : '');
-
-    var hasRcs = /\bRCS\b|Received from Shipper|Freight Accepted|Freight Received/i.test(text);
-    var depLineMatch = text.match(/\bDEP\b[^\n]*/i);
-    var hasDep = Boolean(depLineMatch) && !/No MAN or DEP/i.test(text);
-    var depPieces = 0;
-    var depFlight = '';
-    if (hasDep && depLineMatch) {
-      var depLine = depLineMatch[0];
-      var dpMatch = depLine.match(/(\d+)\s*PCS/i);
-      depPieces = dpMatch ? Number(dpMatch[1]) : totalPieces;
-      var dfMatch = depLine.match(/\b([A-Z0-9]{2}\d{2,4})\b/i);
-      depFlight = dfMatch ? dfMatch[1].toUpperCase() : firstFlight;
-    }
-
-    var physicalDeparted = /actual takeoff\s*\(ATD\)/i.test(text) && !/Not Departed/i.test(text);
-    var atdMatch = text.match(/ATD\)?\s*(\d{2}\/\d{2}\s+\d{2}:\d{2})/i);
-    var etdMatch = text.match(/ETD\s*(\d{2}\/\d{2}\s+\d{2}:\d{2})/i);
-    var elapsedMatch = text.match(/elapsed\s+(\d+)\s*min/i);
-    var elapsedSinceAtdMin = elapsedMatch ? Number(elapsedMatch[1]) : (physicalDeparted ? 60 : 0);
-
-    var isSplitShipment = hasDep && depPieces > 0 && depPieces < totalPieces;
-    var summaryParts = [];
-    if (hasRcs) {
-      summaryParts.push(route[0] + ' 货站已收运 ' + totalPieces + ' 件 / ' + weightKg + ' KG');
-    }
-    if (hasDep) {
-      if (isSplitShipment) {
-        summaryParts.push('首段 ' + depFlight + ' 仅刷出 ' + depPieces + ' 件 DEP 离港，余 ' + (totalPieces - depPieces) + ' 件滞留 ' + route[0] + ' 待改配');
+      if (arrowRoute) {
+        route = [arrowRoute[1], arrowRoute[2]].concat(arrowRoute[3] ? [arrowRoute[3]] : []);
       } else {
-        summaryParts.push('首段 ' + depFlight + ' 已刷出 ' + depPieces + '/' + totalPieces + ' 件足额 DEP 离港（件重分母闭合）');
+        var impRoute = text.match(/(?:^|\D)\d{3}[-\s]?\d{8}\s*([A-Z]{3})([A-Z]{3})(?=\/|\s|$)/);
+        if (impRoute) route = [impRoute[1], impRoute[2]];
       }
-    } else if (physicalDeparted) {
-      summaryParts.push('物理航班 ' + firstFlight + ' 已起飞 ' + elapsedSinceAtdMin + ' 分钟，官网暂未见 DEP 报文');
-    } else {
-      summaryParts.push('官网已返回预订首段航班 ' + firstFlight + '，正等待起飞');
     }
-    if (secondFlight) {
-      summaryParts.push('二程 ' + secondFlight + (secondStatus === 'Queued' ? ' 处于 Queued 排队中' : ' 已确认衔接'));
+
+    // 只从总单或收货记录取分母。DEP 行上的件重仅代表该次离港。
+    // 同行报文也要分开，例如 “... ATD 12/20 12:00 DEP CA1234 6 PCS”。
+    var lines = text.split(/[\r\n;；]+|(?<=\d{2}:\d{2})[ \t]+(?=DEP\b)/i);
+    var depLines = lines.filter(function (s) { return /\bDEP\b/i.test(s); });
+    var nonDepText = lines.filter(function (s) { return !/\bDEP\b/i.test(s); }).join('\n');
+
+    // 排除英文编号缩写（Flight No. / AWB No: / No.1），仅匹配真实否定与待定短语
+    function stripNumberAbbrev(line) {
+      return String(line || '')
+        .replace(/\b(?:Flight|Flt|AWB|MAWB|HAWB|Serial|Ref|Reference|Item|Line|Seq|Container|ULD|Seal|Doc|Document)\s+No\.?(?=\s|[:#-]|\d|[A-Z])/gi, ' ')
+        .replace(/\bNo\.(?=\s*(?:[:#-]|\d|[A-Z]{2}\d))/gi, ' ');
     }
+    var negativeRe = /\bno\s+(?:dep|departure|rcs|man|manifest|atd|record|records|data|flight|update|status|info)\b|^\s*no\s+dep\b|\bdep\s*[:=]?\s*(?:no|none|nil|false|0|n\/a|pending|missing)\b|\b(?:not|without|missing|cancelled|canceled|false|none|unavailable|unknown|denied|absent|rejected|reversed|revoked|nil)\b|\b(?:pending|awaiting)(?:\s+(?:dep|departure|rcs|atd|manifest|flight|confirmation))?\b|未见|无记录|未出|未收到|待确认|未查到|没有|暂无|取消|(?:无|未|待|否认)\s*(?:RCS|DEP|起飞|离港|收货)|(?:RCS|DEP)\s*[:：]?\s*(?:无|未|待)/i;
+    function negated(line) {
+      return negativeRe.test(stripNumberAbbrev(line));
+    }
+
+    var hasRcs = lines.some(function (line) {
+      return /\bRCS\b|Received from Shipper|Freight Accepted|Freight Received/i.test(line) && !negated(line);
+    });
+    var pcsUnitRe = '(?:PCS|PIECES?|PC|件)';
+    var totalRe = new RegExp('\\bTotal\\s+(?:Consignment|Pieces|Shipment)\\s*[:=]?\\s*(\\d+)\\s*' + pcsUnitRe + '(?![a-zA-Z])(?:\\s*\\/\\s*(\\d+(?:\\.\\d+)?)\\s*KGS?\\b)?', 'i');
+    var totalMatch = nonDepText.match(totalRe);
+    if (!totalMatch) {
+      var impHdr = nonDepText.match(/(?:^|\D)\d{3}[-\s]?\d{8}[A-Z]{6}\/T(\d+)K(\d+(?:\.\d+)?)\b/i);
+      if (impHdr) totalMatch = impHdr;
+    }
+    if (!totalMatch && hasRcs) {
+      var rcsLine = lines.find(function (s) {
+        return (/\bRCS\b|Received from Shipper|Freight Accepted|Freight Received/i.test(s)) && !negated(s) && !/\bDEP\b/i.test(s);
+      });
+      if (rcsLine) {
+        var rcsPcsRe = new RegExp('(?:^|[\\s,:])(\\d+)\\s*' + pcsUnitRe + '(?![a-zA-Z])(?:\\s*\\/\\s*(\\d+(?:\\.\\d+)?)\\s*KGS?\\b)?', 'i');
+        totalMatch = rcsLine.match(rcsPcsRe) || rcsLine.match(/\/T(\d+)K(\d+(?:\.\d+)?)\b/i);
+      }
+    }
+    var totalPieces = totalMatch ? pieceCount(totalMatch[1]) : null;
+    var weightKg = totalMatch && Number(totalMatch[2]) > 0 ? Number(totalMatch[2]) : null;
+
+    // DEP 不得反过来充当首段航班证据；先过滤掉否定行，再按首段航班归口核对。
+    var fltRegex = new RegExp('\\b' + carrier.iata + '\\d{1,4}[A-Z]?\\b', 'gi');
+    var fltHits = Array.from(new Set((nonDepText.match(fltRegex) || []).map(normalizeFlightNo)));
+    var firstFlight = fltHits[0] || '';
+    var secondFlight = fltHits[1] || '';
+    var secondStatus = secondFlight && /\bQueued\b/i.test(nonDepText) ? 'Queued' : '';
+
+    var activeDepLines = depLines.filter(function (line) { return !negated(line); });
+    var hasDep = activeDepLines.length > 0;
+    var depLine = '';
+    if (activeDepLines.length === 1) {
+      depLine = activeDepLines[0];
+    } else if (activeDepLines.length > 1 && firstFlight) {
+      // 中转联程报文可能同时含首段与二程 DEP（如 CA1398 与 CA931）；仅当命中首段航班的有效 DEP 行唯一时采用该行
+      var firstFltDepLines = activeDepLines.filter(function (line) {
+        var afterDep = line.split(/\bDEP\b/i)[1] || line;
+        var codes = (afterDep.match(/\b(?:[A-Z]{2,3}|[A-Z]\d|\d[A-Z])\d{1,4}[A-Z]?\b/gi) || []).map(normalizeFlightNo);
+        return codes.indexOf(firstFlight) !== -1;
+      });
+      if (firstFltDepLines.length === 1) {
+        depLine = firstFltDepLines[0];
+      }
+    }
+
+    var depMarkers = depLine ? (depLine.match(/\bDEP\b/gi) || []) : [];
+    var depPieces = null;
+    var depFlight = '';
+    if (hasDep && depLine && depMarkers.length === 1) {
+      var preDepText = depLine.split(/\bDEP\b/i)[0] || '';
+      var eventText = depLine.split(/\bDEP\b/i)[1] || '';
+      var depFlights = eventText.match(/\b(?:[A-Z]{2,3}|[A-Z]\d|\d[A-Z])\d{1,4}[A-Z]?\b/gi) || [];
+      if (!depFlights.length && preDepText) {
+        depFlights = preDepText.match(/\b(?:[A-Z]{2,3}|[A-Z]\d|\d[A-Z])\d{1,4}[A-Z]?\b/gi) || [];
+      }
+      var uniqDepFlights = Array.from(new Set(depFlights.map(flightCode).filter(Boolean)));
+      if (uniqDepFlights.length === 1) depFlight = uniqDepFlights[0];
+
+      // “6/10 PCS” 只取已离港的 6 件，分母必须与独立的总单记录一致。
+      var fracRe = new RegExp('(?:^|[\\s:/])(\\d+)\\s*(?:\\/|of)\\s*(\\d+)\\s*' + pcsUnitRe + '(?![a-zA-Z])', 'i');
+      var singleRe = new RegExp('(?:^|[\\s:,/])(\\d+)\\s*' + pcsUnitRe + '(?![a-zA-Z])', 'i');
+      var impDepMatch = eventText.match(/\/(?:T|P)(\d+)K\d+(?:\.\d+)?\b/i);
+      var pcsHits = eventText.match(new RegExp(pcsUnitRe + '(?![a-zA-Z])', 'gi')) || [];
+      var fraction = eventText.match(fracRe);
+      var single = eventText.match(singleRe);
+      var ambiguous = /\b(?:RCS|Total|MAN|ARR)\b/i.test(eventText) || (pcsHits.length > 1);
+      if (!ambiguous && fraction && Number(fraction[2]) === totalPieces) {
+        depPieces = pieceCount(fraction[1]);
+      } else if (!ambiguous && single && pcsHits.length === 1 && !new RegExp('(?:\\/|\\bof)\\s*\\d+\\s*' + pcsUnitRe + '(?![a-zA-Z])', 'i').test(eventText)) {
+        depPieces = pieceCount(single[1]);
+      } else if (!ambiguous && pcsHits.length === 0 && impDepMatch) {
+        depPieces = pieceCount(impDepMatch[1]);
+      }
+    }
+
+    var atdLines = nonDepText.split('\n').filter(function (line) { return /\bATD\b/i.test(line) && !negated(line); });
+    var atdLine = '';
+    if (atdLines.length === 1) {
+      atdLine = atdLines[0];
+    } else if (atdLines.length > 1 && firstFlight) {
+      var firstAtd = atdLines.filter(function (line) {
+        var codes = (line.match(/\b(?:[A-Z]{2,3}|[A-Z]\d|\d[A-Z])\d{1,4}[A-Z]?\b/gi) || []).map(normalizeFlightNo);
+        return codes.indexOf(firstFlight) !== -1;
+      });
+      if (firstAtd.length === 1) atdLine = firstAtd[0];
+    }
+    var atdFlights = (atdLine.match(/\b(?:[A-Z]{2,3}|[A-Z]\d|\d[A-Z])\d{1,4}[A-Z]?\b/gi) || []).map(normalizeFlightNo);
+    var atdMatch = atdLine.match(/\bATD\)?[ \t:]*((?:\d{4}-\d\d-\d\d|\d\d\/\d\d)[ T](?:[01]\d|2[0-3]):[0-5]\d)\b/i);
+    var etdMatch = nonDepText.match(/\bETD[ \t:]*([0-9]{2}\/[0-9]{2} [0-9]{2}:[0-9]{2})/i);
+    var elapsedMatch = nonDepText.match(/elapsed\s+(\d+)\s*min/i);
+    var atdForFirst = atdFlights.length ? atdFlights.every(function (code) { return code === firstFlight; }) : fltHits.length === 1;
+    var physicalDeparted = !!atdMatch && !!firstFlight && atdForFirst && !negated(atdLine) && !/Not Departed/i.test(nonDepText);
+    var elapsedSinceAtdMin = physicalDeparted && elapsedMatch ? Number(elapsedMatch[1]) : null;
 
     var parsed = {
       mawb: mawbCheck.formatted,
@@ -3033,23 +3124,23 @@
       secondFlight: secondFlight,
       secondStatus: secondStatus,
       physicalDeparted: physicalDeparted,
-      physicalAtd: atdMatch ? atdMatch[1] : '',
+      physicalAtd: physicalDeparted ? atdMatch[1] : '',
       physicalEtd: etdMatch ? etdMatch[1] : '',
       elapsedSinceAtdMin: elapsedSinceAtdMin,
       hasRcs: hasRcs,
       hasDep: hasDep,
       depFlight: depFlight,
       depPieces: depPieces,
-      isSplitShipment: isSplitShipment,
-      sentAt: '12/19 18:25 (东八区)',
-      summaryCn: summaryParts.join('；') + '。'
+      sentAt: ''
     };
+    return finalizeCargoStatus(parsed, 'deterministic-local-v4');
+  }
 
-    return {
-      parsed: parsed,
-      verdict: evaluateDualLockState(parsed),
-      engine: 'deterministic-local-v3'
-    };
+  function finalizeCargoStatus(parsed, engine) {
+    var verdict = evaluateDualLockState(parsed);
+    parsed.isSplitShipment = verdict.state === 'split';
+    parsed.summaryCn = verdict.flightVerdict + '。' + verdict.cargoVerdict;
+    return { parsed: parsed, verdict: verdict, engine: engine };
   }
 
   function escapeHtml(s) {
@@ -3063,16 +3154,19 @@
 
   function buildPureOperationalEmailHtml(item, toEmail) {
     var verdict = evaluateDualLockState(item);
-    var carrier = CARRIER_BY_IATA[item.carrierCode] || GREEN_CARRIERS['172'];
-    var routeStr = (item.route || []).join(' -> ');
+    var carrier = CARRIER_BY_IATA[item.carrierCode] || GREEN_CARRIERS[String(item.mawb || '').slice(0, 3)];
+    if (!carrier) throw new Error('航司信息待核实');
+    var routeStr = (item.route || []).join(' -> ') || '航线待核实';
     var recipient = toEmail || 'ops@forwarder.com';
-    var subject = verdict.mailTag + ' ' + item.mawb + ' (' + routeStr + ') ' + item.firstFlight + ' ' + verdict.badgeText;
+    var pending = verdict.state === 'pending' || verdict.state === 'pending_dep';
+    var subject = [verdict.mailTag, item.mawb, item.route && item.route.length ? '(' + routeStr + ')' : '',
+      item.firstFlight, verdict.badgeText].filter(Boolean).join(' ');
 
     return (
       '<div class="tk-mail-header">' +
         '<div class="tk-mail-meta-row">' +
           '<span><strong>发件人：</strong>空运起飞通知 &lt;notify@track.fengruizhi.cc&gt;</span>' +
-          '<span><strong>时间：</strong>' + escapeHtml(item.sentAt || '12/19 18:20 (东八区)') + '</span>' +
+          '<span><strong>时间：</strong>' + escapeHtml(item.sentAt || '未提供') + '</span>' +
         '</div>' +
         '<div class="tk-mail-meta-row">' +
           '<span><strong>收件人：</strong>' + escapeHtml(recipient) + '</span>' +
@@ -3094,8 +3188,8 @@
         '<table class="tk-mail-table" aria-label="运单状态明细">' +
           '<tbody>' +
             '<tr><th>主单号与航司</th><td><strong>' + escapeHtml(item.mawb) + '</strong> · ' + escapeHtml(carrier.cn) + ' (' + escapeHtml(carrier.iata) + ')</td></tr>' +
-            '<tr><th>航线与件重</th><td><code>' + escapeHtml(routeStr) + '</code> · 总单 ' + escapeHtml(item.totalPieces) + ' 件 / ' + escapeHtml(item.weightKg) + ' KG' + (item.secondFlight ? '（二程 <code>' + escapeHtml(item.secondFlight) + '</code> ' + escapeHtml(item.secondStatus || '衔接') + '）' : '') + '</td></tr>' +
-            '<tr><th>状态说明</th><td>' + escapeHtml(item.summaryCn || verdict.ruleNote) + '</td></tr>' +
+            '<tr><th>航线与件重</th><td><code>' + escapeHtml(routeStr) + '</code> · 总单 ' + escapeHtml(pieceCount(item.totalPieces) ? item.totalPieces + ' 件' : '件数待核实') + ' / ' + escapeHtml(item.weightKg > 0 ? item.weightKg + ' KG' : '重量待核实') + (item.secondFlight ? '（二程 <code>' + escapeHtml(item.secondFlight) + '</code> ' + escapeHtml(item.secondStatus || '待核实') + '）' : '') + '</td></tr>' +
+            '<tr><th>状态说明</th><td>' + escapeHtml(pending ? verdict.ruleNote : (item.summaryCn || verdict.ruleNote)) + '</td></tr>' +
           '</tbody>' +
         '</table>' +
         '<div class="tk-mail-pure-foot">' +
@@ -3520,18 +3614,21 @@
       renderLiveTokens();
 
       var countLead = '已提交 ' + validItems.length + ' 票运单';
+      var mailScheduleNote = '首封《当前货物状态》邮件通常约 1 分钟内提交投递（实际送达以邮件服务回执为准），后续等起飞或异常再通知。';
       if (typeof alreadyTrackedCount === 'number' && alreadyTrackedCount > 0) {
         if (newlyAcceptedCount === 0) {
           countLead = '该 ' + validItems.length + ' 票运单今日已在跟进队列中（未重复扣减额度）';
+          mailScheduleNote = '所提运单今日已在跟进队列中，本次不重复触发首封状态邮件；后台继续每 15 分钟复查，待货物起飞或出现异常时发送通知。';
         } else {
           countLead = '本次新增 ' + newlyAcceptedCount + ' 票运单（另 ' + alreadyTrackedCount + ' 票今日已在队列中）';
+          mailScheduleNote = '本次新增 ' + newlyAcceptedCount + ' 票的首封《当前货物状态》邮件通常约 1 分钟内提交投递（已在跟进中的 ' + alreadyTrackedCount + ' 票不重复发首封邮件），后续等起飞或异常再通知（实际送达以邮件服务回执为准）。';
         }
       }
 
       els.receiptBox.className = 'tk-receipt-box';
       els.receiptBox.innerHTML =
         '<div><strong>' + escapeHtml(countLead) + '：</strong><code>' + escapeHtml(maskedList) + '</code></div>' +
-        '<div>接收邮箱 <strong>' + escapeHtml(emailKey) + '</strong> 今日剩余额度 <strong>' + remainAfter + ' / ' + DAILY_LIMIT_PER_EMAIL + ' 票</strong>（24h 内免重输验证码）；首封《当前货物状态》邮件约 1 分钟内送达，后续等起飞或异常再通知。</div>' +
+        '<div>接收邮箱 <strong>' + escapeHtml(emailKey) + '</strong> 今日剩余额度 <strong>' + remainAfter + ' / ' + DAILY_LIMIT_PER_EMAIL + ' 票</strong>（24h 内免重输验证码）；' + escapeHtml(mailScheduleNote) + '</div>' +
         '<div><button type="button" id="tk-open-baseline-mail" class="tk-btn-secondary">查看首封《当前货物状态》邮件示例 →</button></div>';
       els.receiptBox.hidden = false;
 
@@ -3545,44 +3642,15 @@
 
     function openBaselineDialog(batch) {
       if (!batch || !batch.items || !batch.items.length) return;
+      // 演示收单后暂未收到航司流水的情形，不将真实单号与虚构数据拼接。
       var first = batch.items[0];
-      var code = first.carrier.iata;
-      var demoRouteMap = {
-        CA: ['SZX', 'PEK', 'FRA'],
-        CK: ['PVG', 'FRA'],
-        HU: ['SZX', 'DUB'],
-        Y8: ['PVG', 'AMS'],
-        O3: ['SZX', 'SIN'],
-        CV: ['HKG', 'LUX'],
-        EK: ['HKG', 'DWC'],
-        TK: ['HKG', 'IST'],
-        CI: ['HKG', 'TPE']
-      };
-      var demoFltMap = {
-        CA: 'CA1398',
-        CK: 'CK211',
-        HU: 'HU751',
-        Y8: 'Y87453',
-        O3: 'O37159'
-      };
       var demoBaselineItem = {
-        mawb: first.formatted,
-        carrierCode: code,
-        route: demoRouteMap[code] || ['HKG', 'LEJ'],
-        totalPieces: 4,
-        weightKg: 1250,
-        firstFlight: demoFltMap[code] || (code + '901'),
-        secondFlight: code === 'CA' ? 'CA931' : '',
-        secondStatus: code === 'CA' ? '衔接待配' : '',
-        physicalDeparted: false,
-        physicalEtd: '今日排班待飞',
-        elapsedSinceAtdMin: 0,
-        hasRcs: true,
-        hasDep: false,
-        sentAt: '提交后约 1 分钟内送达',
-        summaryCn: '首封邮件已推送当前货物状态（本邮箱今日已提交 ' + batch.items.length + ' 票，剩余额度 ' + batch.remainAfter + '/' + DAILY_LIMIT_PER_EMAIL + ' 票）；后台每 15 分钟静默复查，等货物起飞或出现异常时再发第 2 封通知。'
+        mawb: maskMawbForWebReceipt(first.formatted),
+        carrierCode: first.carrier.iata,
+        sentAt: '示例'
       };
-      els.baselineBody.innerHTML = '<div class="tk-mail-window">' + buildPureOperationalEmailHtml(demoBaselineItem, batch.email) + '</div>';
+      els.baselineBody.innerHTML = '<p>此处仅演示航司尚未返回记录时的邮件格式。实际进度请以收到的邮件及航司记录为准。</p>' +
+        '<div class="tk-mail-window">' + buildPureOperationalEmailHtml(demoBaselineItem, batch.email) + '</div>';
       if (typeof els.baselineDialog.showModal === 'function') {
         els.baselineDialog.showModal();
       }
@@ -3742,6 +3810,7 @@
     validateMawb: validateMawb,
     parseBatchAwbInput: parseBatchAwbInput,
     evaluateDualLockState: evaluateDualLockState,
+    finalizeCargoStatus: finalizeCargoStatus,
     parseRawCargoPayloadDeterministic: parseRawCargoPayloadDeterministic,
     buildPureOperationalEmailHtml: buildPureOperationalEmailHtml
   };

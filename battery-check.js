@@ -771,25 +771,12 @@
     $("out-total-net").textContent = (valid && Number.isFinite(totalNetKg)) ? (fmtNum(totalNetKg, 2) + " kg") : "—";
 
     var isExclude = state.chem === "exclude";
-    var maxPax = valid && perUnitKg > 0 ? Math.floor(5 / perUnitKg) : 0;
-    var ibLim = state.chem === "li_metal" ? 2.5 : (state.chem === "li_ion" ? 10 : null);
-    var maxIB = (valid && perUnitKg > 0 && ibLim) ? Math.floor(ibLim / perUnitKg) : null;
-    var maxCao = valid && perUnitKg > 0 ? Math.floor(35 / perUnitKg) : 0;
-
-    $("out-max-pax").textContent = !valid ? "—" : (isExclude ? "不适用（需另行归类）" : (maxPax > 0 ? (maxPax + " 台/盒（" + fmtNum(maxPax * perUnitKg, 2) + " kg）") : "单台已超 5 kg"));
-    $("out-max-ib-label").textContent = isExclude
-      ? "非标准锂/钠电池 PI"
-      : (state.chem === "li_metal"
-        ? "PI968 IB 单箱上限 (≤2.5kg)"
-        : (state.chem === "na_ion" ? "PI976 钠电纯电无 IB 分档" : "PI965 IB 单箱上限 (≤10kg)"));
-    $("out-max-ib").textContent = !valid
-      ? "—"
-      : (isExclude
-          ? "不适用（需另行归类）"
-          : (ibLim === null
-            ? "无 IB（直走 UN 箱 35kg）"
-            : (maxIB > 0 ? (maxIB + " 盒（" + fmtNum(maxIB * perUnitKg, 2) + " kg）") : "单盒已超 " + ibLim + " kg")));
-    $("out-max-cao").textContent = !valid ? "—" : (isExclude ? "不适用（需另行归类）" : (maxCao > 0 ? (maxCao + " 台/盒（" + fmtNum(maxCao * perUnitKg, 2) + " kg）") : "单台已超 35 kg"));
+    var meta = CHEM_META[state.chem];
+    var alone = state.pack === "alone";
+    var ibLim = alone && meta && meta.hasIB && state.rating !== "large" ? meta.ibLimit : null;
+    var maxPax = valid && !alone ? Math.floor(5 / perUnitKg) : 0;
+    var maxIB = valid && ibLim ? Math.floor(ibLim / perUnitKg) : 0;
+    var maxCao = valid ? Math.floor(35 / perUnitKg) : 0;
 
     // First sync netKg if autoSync is enabled so evaluateBattery inspects exact current weight
     if (state.autoSync) {
@@ -803,30 +790,92 @@
       }
     }
 
-    // Smart split box advice & blocking-rule pre-check (#01: never suggest PAX/Section II split when blocked by UN38.3 / damage / SoC>30% / spare-battery rule!)
+    // Smart split box advice & blocking-rule pre-check (#01 & #03: distinguish non-weight regulatory blocks from weight-only exceedance!)
     var adviceEl = $("calc-split-advice");
     var simEval = valid ? evaluateBattery(Object.assign({}, state, { netKg: Math.round(boxNetKg * 1e9) / 1e9 })) : null;
-    var isHardBlocked = Boolean(state.un383 === "no" || (simEval && simEval.level === "stop"));
-    var needsSocConfirm = Boolean(
-      state.soc === "unk" && (
+    var manual = !state.autoSync;
+    var socHardBlock = Boolean(
+      state.soc === "gt30" && (
         (state.chem === "li_ion" && state.pack === "alone") ||
         (state.chem === "na_ion" && state.pack === "alone") ||
         (state.chem === "li_ion" && state.pack === "with_eq" && state.rating !== "tiny")
       )
     );
+    var spareBlock = Boolean(state.pack === "with_eq" && !state.spareOk);
+    var isNonWeightBlocked = Boolean(state.un383 === "no" || spareBlock || socHardBlock);
+    var needsSocConfirm = Boolean(
+      state.soc === "unk" && (
+        (state.chem === "li_ion" && state.pack === "alone") ||
+        (state.chem === "na_ion" && state.pack === "alone") ||
+        (state.chem === "li_ion" && state.pack === "with_eq" && (state.rating !== "tiny" || state.netKg > 5))
+      )
+    );
+
+    // 顶部三档单箱台数卡：纯电池客机一律显式标禁运（不按 5kg 误算台数）；同时保留 IB 10/2.5kg 与全货机 CAO 35kg 各自独立天花板及超重拆箱推算。
+    var baseUnavailable = isExclude ? "需另行归类"
+      : !valid ? "—"
+      : state.un383 === "no" ? "无 UN38.3 禁运"
+      : spareBlock ? "备用超限不适用"
+      : socHardBlock ? "SoC > 30% 禁运"
+      : manual ? "手动净重，未换算数量" : "";
+
+    function capacityText(count, limitKg) {
+      if (baseUnavailable) return baseUnavailable;
+      return count > 0 ? (count + " 台/盒（" + fmtNum(count * perUnitKg, 2) + " kg）") : ("单台已超 " + limitKg + " kg");
+    }
+
+    if (isExclude || !valid || baseUnavailable) {
+      $("out-max-pax-label").textContent = alone ? "客机 PAX" : "客机 PAX 单箱上限 (≤5kg)";
+      $("out-max-pax").textContent = alone && !isExclude && state.un383 !== "no" ? "纯电池客机禁运" : (baseUnavailable || "—");
+    } else if (alone) {
+      $("out-max-pax-label").textContent = "客机 PAX";
+      $("out-max-pax").textContent = "纯电池客机禁运";
+    } else {
+      var paxSec1TinySocBlock = Boolean(state.chem === "li_ion" && state.pack === "with_eq" && state.rating === "tiny" && state.soc === "gt30");
+      $("out-max-pax-label").textContent = state.rating === "large"
+        ? "客机 PAX / Sec I 上限 (≤5kg)"
+        : "客机 PAX / Sec II 上限 (≤5kg)";
+      $("out-max-pax").textContent = paxSec1TinySocBlock && maxPax <= 0
+        ? "单台超 5kg 且 SoC>30%"
+        : capacityText(maxPax, 5);
+    }
+
+    if (isExclude) {
+      $("out-max-ib-label").textContent = "Section IB";
+      $("out-max-ib").textContent = "需另行归类";
+    } else if (!alone) {
+      $("out-max-ib-label").textContent = "Section IB（仅纯电池）";
+      $("out-max-ib").textContent = "不适用";
+    } else if (state.chem === "na_ion") {
+      $("out-max-ib-label").textContent = "PI976 钠电无 IB 分档";
+      $("out-max-ib").textContent = "不适用（直走 UN 箱 ≤35kg）";
+    } else if (state.rating === "large") {
+      $("out-max-ib-label").textContent = meta.piAlone + " Section IB";
+      $("out-max-ib").textContent = "超功率档须走 IA (≤35kg)";
+    } else {
+      $("out-max-ib-label").textContent = meta.piAlone + " IB 单箱上限 (≤" + ibLim + "kg)";
+      $("out-max-ib").textContent = capacityText(maxIB, ibLim);
+    }
+
+    $("out-max-cao-label").textContent = isExclude
+      ? "全货机 CAO"
+      : (alone ? "全货机 CAO / UN箱上限 (≤35kg)" : "全货机 CAO / Sec I 上限 (≤35kg)");
+    $("out-max-cao").textContent = (state.chem === "li_ion" && state.pack === "with_eq" && state.rating === "tiny" && state.soc === "gt30")
+      ? "Sec I 须 SoC ≤ 30%"
+      : capacityText(maxCao, 35);
 
     if (hasDiscreteDecimalErr) {
       adviceEl.classList.add("is-blocked");
       adviceEl.textContent = "输入提醒：每台含电池块数、每箱装机台数与总箱数均为离散数量，必须填写正整数（不可填 1.5 台或 2.5 箱等小数）；请修正后再核定重量与分档。";
       adviceEl.hidden = false;
-    } else if (!valid || isExclude) {
+    } else if (!valid || isExclude || manual) {
       adviceEl.classList.remove("is-blocked");
       adviceEl.hidden = true;
-    } else if (isHardBlocked) {
+    } else if (isNonWeightBlocked || (state.chem === "li_ion" && state.pack === "with_eq" && state.rating === "tiny" && state.soc === "gt30" && boxNetKg > 5 && maxPax <= 0)) {
       adviceEl.classList.add("is-blocked");
       if (state.un383 === "no") {
         adviceEl.textContent = "禁运阻断提示：当前处于「无合格 UN38.3 报告 / 疑似受损缺陷召回」禁运状态，常规客机与全货机均禁止收运，拆箱减重不可绕过此红线（已停用拆箱建议）。";
-      } else if (state.pack === "with_eq" && !state.spareOk) {
+      } else if (spareBlock) {
         adviceEl.textContent = "包装规则冲突提示：当前配套电池超过「驱动同箱设备所需 + 2 套备用」限制，不可按配套包装（PI966/969/977）分箱降级，须先把多余备用电池独立按纯电池 CAO 托运。";
       } else {
         adviceEl.textContent = "强制阻断提示：当前触发 2026 SoC > 30% 法定禁运红线，拆箱不能绕过电量上限；必须先将出厂荷电状态降至 SoC ≤ 30%（且持有合格 UN38.3），方可再评估拆箱方案。";
@@ -836,7 +885,20 @@
       adviceEl.classList.remove("is-blocked");
       var preCondSuffix = needsSocConfirm ? "（前提：须先核实出厂 SoC ≤ 30% 且持有合格 UN38.3）" : "";
       var msgs = [];
-      if ((state.pack === "with_eq" || state.pack === "in_eq") && boxNetKg > 5 && state.rating !== "large" && maxPax > 0) {
+      if (boxNetKg > 35) {
+        if (maxCao > 0) {
+          var totalUCao = totalBoxesValid ? unitsPerBox * totalBoxes : unitsPerBox;
+          var newBCao = Math.ceil(totalUCao / maxCao);
+          msgs.push(
+            "超限拆箱预警：当前单箱电池净重 " + fmtKgPrecise(boxNetKg, 35) + " 已超常规全货机 35 kg 上限。建议减装至每箱 ≤ " + maxCao + " 台/盒（" + fmtNum(maxCao * perUnitKg, 2) + " kg" +
+            (totalBoxesValid ? "，整票拆为 " + newBCao + " 箱" : "") +
+            "），避免办理 A99 当局特批" + preCondSuffix + "。"
+          );
+        } else {
+          adviceEl.classList.add("is-blocked");
+          msgs.push("单台超重提示：单台/单件电池净重 " + fmtKgPrecise(perUnitKg, 35) + " 已超过全货机常规 35 kg 上限，无法靠常规分箱降重，须申请始发国与运营人所在地当局 A99 书面特批。");
+        }
+      } else if ((state.pack === "with_eq" || state.pack === "in_eq") && boxNetKg > 5 && state.rating !== "large" && maxPax > 0) {
         var totalUnits = totalBoxesValid ? unitsPerBox * totalBoxes : unitsPerBox;
         var newBoxes = Math.ceil(totalUnits / maxPax);
         msgs.push(
@@ -848,13 +910,9 @@
         var totalU2 = totalBoxesValid ? unitsPerBox * totalBoxes : unitsPerBox;
         var newB2 = Math.ceil(totalU2 / maxIB);
         msgs.push(
-          "省 UN 规格箱建议：当前单箱纯电池 " + fmtKgPrecise(boxNetKg, ibLim) + "，超 " + (state.chem === "li_metal" ? "PI968" : "PI965") + " IB 上限（" + ibLim + " kg）被迫用 UN 规格箱。若改为每箱最多 " + maxIB + " 盒（" + fmtNum(maxIB * perUnitKg, 2) + " kg）" +
+          "省 UN 规格箱建议：当前单箱纯电池 " + fmtKgPrecise(boxNetKg, ibLim) + "，超 " + (state.chem === "li_metal" ? "PI968" : "PI965") + " IB 上限（" + ibLim + " kg）被迫用 UN 规格箱。若改为每箱最多 " + maxIB + " 台/盒（" + fmtNum(maxIB * perUnitKg, 2) + " kg）" +
           (totalBoxesValid ? "，总箱数调整为 " + newB2 + " 箱" : "") +
           "，可走 Section IB 免 UN 危包箱" + preCondSuffix + "。"
-        );
-      } else if (boxNetKg > 35 && maxCao > 0) {
-        msgs.push(
-          "超限预警：当前单箱电池净重 " + fmtKgPrecise(boxNetKg, 35) + " 已突破常规 35 kg 天花板。建议减装至每箱 ≤ " + maxCao + " 台/盒（" + fmtNum(maxCao * perUnitKg, 2) + " kg），避免办理 A99 政府特批。"
         );
       }
       if (msgs.length) {
@@ -1113,10 +1171,8 @@
 
     $("calc-auto-sync").addEventListener("change", function (e) {
       state.autoSync = e.target.checked;
-      if (state.autoSync) {
-        updateCalculator();
-        renderResult();
-      }
+      updateCalculator();
+      renderResult();
     });
 
     // Manual net kg input
@@ -1125,6 +1181,7 @@
       state.autoSync = false;
       $("calc-auto-sync").checked = false;
       state.netKg = val;
+      updateCalculator();
       renderResult();
     });
 
@@ -1136,6 +1193,7 @@
         $("calc-auto-sync").checked = false;
         state.netKg = kg;
         $("manual-net-kg").value = kg;
+        updateCalculator();
         renderResult();
       });
     });

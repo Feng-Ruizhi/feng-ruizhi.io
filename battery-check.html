@@ -6,7 +6,7 @@
   <title>带电空运 PAX / CAO 合规自检台｜学习工具｜冯瑞智 · 深圳大运</title>
   <meta name="description" content="依据 IATA DGR 第 67 版（2026）打造的全系带电货物空运自检工具：覆盖锂离子（PI965–967）、锂金属（PI968–970）、钠离子（PI976–978），内置单箱电池净重自动反算器、Wh 换算、2026 SoC≤30% 红线校验与拆箱降级客机方案。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261220-1">
+  <link rel="stylesheet" href="style.css?v=20261220-2">
   <link rel="canonical" href="https://fengruizhi.cc/battery-check.html">
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="带电空运 PAX / CAO 合规自检台｜冯瑞智 · 深圳大运">
@@ -837,7 +837,7 @@
                 <strong id="out-total-net" class="bc-kpi-val">—</strong>
               </div>
               <div class="bc-kpi">
-                <span class="bc-kpi-lbl">客机 PAX / Sec II 上限 (≤5kg)</span>
+                <span id="out-max-pax-label" class="bc-kpi-lbl">客机 PAX</span>
                 <strong id="out-max-pax" class="bc-kpi-val">—</strong>
               </div>
               <div class="bc-kpi">
@@ -845,7 +845,7 @@
                 <strong id="out-max-ib" class="bc-kpi-val">—</strong>
               </div>
               <div class="bc-kpi">
-                <span class="bc-kpi-lbl">常规 CAO 上限 (≤35kg)</span>
+                <span id="out-max-cao-label" class="bc-kpi-lbl">全货机 CAO</span>
                 <strong id="out-max-cao" class="bc-kpi-val">—</strong>
               </div>
             </div>
@@ -1361,7 +1361,7 @@
         </div>
         <div class="tool-card-foot">
           <span>进入全球航线库 →</span>
-          <span>28 航司 × 510 站</span>
+          <span>28 航司 × 467 目的站</span>
         </div>
       </a>
 
@@ -1442,7 +1442,7 @@
     </div>
   </footer>
 
-  <script src="battery-check.js?v=20261220-1" defer></script>
+  <script src="battery-check.js?v=20261220-2" defer></script>
   <script src="feedback-board.js?v=20261220-1" defer></script>
   <script src="site-analytics.js?v=20261220-2" defer></script>
 </body>

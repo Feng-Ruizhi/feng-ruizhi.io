@@ -267,10 +267,71 @@
   }
 
   // Parse multi-line WeChat / Excel packing list strings with strict weight-exclusion, header-aware tab-column support, same-line multi-spec splitting, and unparsed line tracking
+  function parseChinesePositiveInt(cnStr) {
+    const s = String(cnStr || '').trim();
+    if (!s) return null;
+    const digitMap = {
+      '零': 0, '〇': 0,
+      '一': 1, '壹': 1,
+      '二': 2, '贰': 2, '两': 2, '兩': 2,
+      '三': 3, '叁': 3,
+      '四': 4, '肆': 4,
+      '五': 5, '伍': 5,
+      '六': 6, '陆': 6,
+      '七': 7, '柒': 7,
+      '八': 8, '捌': 8,
+      '九': 9, '玖': 9
+    };
+    const unitMap = { '十': 10, '拾': 10, '百': 100, '佰': 100, '千': 1000, '仟': 1000, '万': 10000, '萬': 10000 };
+    // Pure digit sequence like "一五" -> 15
+    if (/^[零〇一二三四五六七八九壹贰叁肆伍陆柒捌玖]+$/.test(s) && s.length > 1) {
+      let seq = 0;
+      for (const ch of s) seq = seq * 10 + digitMap[ch];
+      return seq;
+    }
+    let total = 0;
+    let section = 0;
+    let cur = 0;
+    let hasUnitOrDigit = false;
+    for (const ch of s) {
+      if (Object.prototype.hasOwnProperty.call(digitMap, ch)) {
+        cur = digitMap[ch];
+        hasUnitOrDigit = true;
+      } else if (Object.prototype.hasOwnProperty.call(unitMap, ch)) {
+        const u = unitMap[ch];
+        hasUnitOrDigit = true;
+        if (u === 10000) {
+          section = (section + (cur || 1)) * u;
+          total += section;
+          section = 0;
+          cur = 0;
+        } else {
+          section += (cur === 0 ? 1 : cur) * u;
+          cur = 0;
+        }
+      } else {
+        return null;
+      }
+    }
+    return hasUnitOrDigit ? (total + section + cur) : null;
+  }
+
+  function normalizeChinesePieceTokens(str) {
+    return String(str || '').replace(
+      /([零〇一二两兩三四五六七八九十百千万壹贰叁肆伍陆柒捌玖拾佰仟萬]+)(?=\s*(?:ctns?|cartons?|pcs?|plts?|pallets?|pkgs?|boxes?|sets?|纸箱|木箱|铁箱|胶箱|塑料箱|木托|卡板|托盘|箱|件|托|板|包|捆)(?![a-zA-Z]))/gi,
+      (m) => {
+        const n = parseChinesePositiveInt(m);
+        return n !== null ? String(n) : m;
+      }
+    );
+  }
+
   function parsePackingListDetailed(rawText, defaultUnit) {
     const defScale = defaultUnit === 'mm' ? 0.1 : (defaultUnit === 'inch' ? 2.54 : 1);
-    const cleaned = String(rawText || '').normalize('NFKC')
-      .replace(/(\d),(?=\d{3}(?:,\d{3})*(?:\.\d+)?\s*(?:kgs?|公斤|千克|吨|lbs?|t)(?![a-z]))/gi, '$1');
+    const cleaned = normalizeChinesePieceTokens(
+      String(rawText || '').normalize('NFKC')
+        .replace(/(\d),(?=\d{3}(?:,\d{3})*(?:\.\d+)?\s*(?:kgs?|公斤|千克|吨|lbs?|t)(?![a-z]))/gi, '$1')
+    );
     const rawLines = cleaned.split(/[\r\n;；]+/);
     const parsedRows = [];
     const unparsed = [];
@@ -386,6 +447,13 @@
             }
             pcs = nPcs;
           } else {
+            const hasAmbiguousQty =
+              /(?:几|若干|多|数|半|待定|未知|[?？]+)\s*(?:ctns?|cartons?|pcs?|plts?|pallets?|pkgs?|boxes?|sets?|纸箱|木箱|铁箱|胶箱|塑料箱|木托|卡板|托盘|箱|件|托|板|包|捆)(?![a-zA-Z])/i.test(rest) ||
+              /(?:^|[\s,，\/／\-:：*×xX])(?!纸箱|木箱|铁箱|胶箱|塑料箱|航空箱|木托|胶托|塑料托|卡板|托盘|散装|裸装)[^\d\s,，\/／\-:：*×xX()（）]{1,4}\s*(?:箱|件|托|板|包|捆)(?![a-zA-Z])/i.test(rest);
+            if (hasAmbiguousQty) {
+              unparsed.push({ lineNo, raw: segLine, reason: '件数未明确识别，请填写具体整数件数（如 5箱 / 5件）' });
+              return false;
+            }
             pcs = 1;
           }
         }
@@ -401,8 +469,9 @@
     }
 
     rawLines.forEach((origLine, idx) => {
-      const line = origLine.trim();
-      if (!line) return;
+      // Excel 的行首、行尾制表符代表空单元格。先保留列位，再由各字段单独 trim。
+      if (!origLine.trim()) return;
+      const line = origLine.includes('\t') ? origLine : origLine.trim();
       const isFirst = !seenFirstNonEmpty;
       seenFirstNonEmpty = true;
 
@@ -655,7 +724,12 @@
 
   // Evaluate IATA Weight Break-point optimization (M / N / +45 / +100 / +300 / +500 / +1000kg)
   function evaluateTierBreakpoint(cw, tierRates) {
-    if (!Number.isFinite(cw) || cw <= 0) return null;
+    if (!Number.isFinite(cw) || cw <= 0 || !tierRates) return null;
+    const rateKeys = ['m', 'n', '45', '100', '300', '500', '1000'];
+    const negativeKeys = rateKeys.filter(k => Number.isFinite(tierRates[k]) && tierRates[k] < 0);
+    if (negativeKeys.length > 0) {
+      return { error: 'negative_rate', invalidKeys: negativeKeys };
+    }
     const minCharge = Number.isFinite(tierRates.m) && tierRates.m > 0 ? tierRates.m : 0;
     const activeTiers = TIER_BRACKETS
       .filter(t => Number.isFinite(tierRates[t.key]) && tierRates[t.key] > 0)
@@ -756,17 +830,23 @@
 
     const higherCandidates = [];
     for (const nextT of higherFilledTiers) {
-      const bumpCost = Math.max(minCharge, nextT.minKg * nextT.rate);
+      const rawBumpCost = nextT.minKg * nextT.rate;
+      const bumpCost = Math.max(minCharge, rawBumpCost);
+      const bumpMinTriggered = minCharge > 0 && rawBumpCost < minCharge;
       const breakPointKg = nextT.rate < naturalTier.rate
         ? (bumpCost / naturalTier.rate)
         : nextT.minKg;
+      const isTie = Math.abs(bumpCost - naturalCost) <= 1e-6;
       higherCandidates.push({
         tier: nextT,
         billedCw: nextT.minKg,
         rate: nextT.rate,
+        rawCost: rawBumpCost,
         cost: bumpCost,
         breakPointKg,
-        minConstrained: minCharge > 0 && nextT.minKg * nextT.rate <= minCharge
+        minTriggered: bumpMinTriggered,
+        minConstrained: minCharge > 0 && rawBumpCost <= minCharge,
+        isTie
       });
       if (bumpCost + 1e-6 < bestOption.cost) {
         bestOption = {
@@ -774,7 +854,9 @@
           tier: nextT,
           billedCw: nextT.minKg,
           rate: nextT.rate,
+          rawCost: rawBumpCost,
           cost: bumpCost,
+          minTriggered: bumpMinTriggered,
           breakPointKg,
           saved: naturalCost - bumpCost
         };
@@ -1754,15 +1836,43 @@
     }
 
     const cw = getEffectiveTierCw();
-    const tierRates = {
-      m: Number($('tier-m')?.value || 0),
-      n: Number($('tier-n')?.value || 0),
-      '45': Number($('tier-45')?.value || 0),
-      '100': Number($('tier-100')?.value || 0),
-      '300': Number($('tier-300')?.value || 0),
-      '500': Number($('tier-500')?.value || 0),
-      '1000': Number($('tier-1000')?.value || 0)
-    };
+    const tierFieldDefs = [
+      { key: 'm', id: 'tier-m', label: '最低收费 M', allowZero: true },
+      { key: 'n', id: 'tier-n', label: 'N (<45kg)', allowZero: false },
+      { key: '45', id: 'tier-45', label: '+45kg', allowZero: false },
+      { key: '100', id: 'tier-100', label: '+100kg', allowZero: false },
+      { key: '300', id: 'tier-300', label: '+300kg', allowZero: false },
+      { key: '500', id: 'tier-500', label: '+500kg', allowZero: false },
+      { key: '1000', id: 'tier-1000', label: '+1000kg', allowZero: false }
+    ];
+    const tierRates = {};
+    const badTierLabels = [];
+    for (const fd of tierFieldDefs) {
+      const el = $(fd.id);
+      const rawStr = el ? String(el.value || '').trim() : '';
+      if (!rawStr) {
+        if (el) el.classList.remove('is-invalid');
+        tierRates[fd.key] = 0;
+        continue;
+      }
+      const numVal = Number(rawStr);
+      const invalid = !Number.isFinite(numVal) || (fd.allowZero ? numVal < 0 : numVal <= 0);
+      if (el) el.classList.toggle('is-invalid', invalid);
+      if (invalid) {
+        badTierLabels.push(`${fd.label}（当前填 ${rawStr}）`);
+      }
+      tierRates[fd.key] = numVal;
+    }
+    if (badTierLabels.length > 0) {
+      verdictEl.className = 'verdict-banner is-warn';
+      verdictEl.setAttribute('role', 'alert');
+      verdictEl.innerHTML = `<strong>阶梯运价输入有误（已暂停靠级测算）：</strong>${badTierLabels.join('、')} 须为有效正数（最低收费 M 可留空或填 ≥ 0），请修正后再复制靠级结果。`;
+      if (copyBtn) copyBtn.disabled = true;
+      latestTierCopyText = '';
+      return;
+    }
+    verdictEl.removeAttribute('role');
+
     const filledCount = TIER_BRACKETS.filter(t => tierRates[t.key] > 0).length;
     if (!(cw > 0) || filledCount === 0) {
       verdictEl.className = 'verdict-banner';
@@ -1773,7 +1883,11 @@
     }
 
     const res = evaluateTierBreakpoint(cw, tierRates);
-    if (!res) return;
+    if (!res || res.error) {
+      if (copyBtn) copyBtn.disabled = true;
+      latestTierCopyText = '';
+      return;
+    }
 
     if (res.bestOption.type === 'missing_tier') {
       verdictEl.className = 'verdict-banner is-info';
@@ -1787,9 +1901,18 @@
 
     if (res.bestOption.type === 'bump') {
       verdictEl.className = 'verdict-banner is-win';
-      const baseDesc = `按本档 ${res.naturalTier.label} 实算需 ${fmt(res.inputCw)} × ${fmt(res.naturalTier.rate)} = ${fmtMoney(res.naturalCost)}`;
-      verdictEl.innerHTML = `<strong>触发自动靠级优惠（立省 ${fmtMoney(res.bestOption.saved)}）：</strong>当前计费重 <strong>${fmt(res.inputCw)} kg</strong> 已越过 <strong>${res.bestOption.tier.label}</strong> 靠级临界点（<strong>${fmt(res.bestOption.breakPointKg)} kg</strong>）——${baseDesc}；<strong>靠 ${res.bestOption.billedCw} kg 等级按 ${fmt(res.bestOption.rate)}/kg 计收仅需 ${fmtMoney(res.bestOption.cost)}</strong>！`;
-      latestTierCopyText = `【阶梯运价靠级测算】当前计费重 ${fmt(res.inputCw)} kg（超靠级临界点 ${fmt(res.bestOption.breakPointKg)} kg）：原档 ${res.naturalTier.label} 实算为 ${fmtMoney(res.naturalCost)}，靠 ${res.bestOption.tier.label}（${res.bestOption.billedCw} kg × ${fmt(res.bestOption.rate)}/kg）计收仅 ${fmtMoney(res.bestOption.cost)}，立省 ${fmtMoney(res.bestOption.saved)}。`;
+      const rawNaturalProd = res.inputCw * res.naturalTier.rate;
+      const baseDesc = res.minTriggered
+        ? `按本档 ${res.naturalTier.label} 实算 ${fmt(res.inputCw)} × ${fmt(res.naturalTier.rate)} = ${fmtMoney(rawNaturalProd)}（触发最低收费 M 实收 ${fmtMoney(res.naturalCost)}）`
+        : `按本档 ${res.naturalTier.label} 实算需 ${fmt(res.inputCw)} × ${fmt(res.naturalTier.rate)} = ${fmtMoney(res.naturalCost)}`;
+      const bumpHtmlDesc = res.bestOption.minTriggered
+        ? `靠 ${res.bestOption.tier.label}（${res.bestOption.billedCw} kg × ${fmt(res.bestOption.rate)}/kg = ${fmtMoney(res.bestOption.rawCost)}，触发最低收费 M = ${fmtMoney(res.minCharge)} → 实收 ${fmtMoney(res.bestOption.cost)}）`
+        : `靠 ${res.bestOption.billedCw} kg 等级按 ${fmt(res.bestOption.rate)}/kg 计收仅需 ${fmtMoney(res.bestOption.cost)}`;
+      const bumpPlainDesc = res.bestOption.minTriggered
+        ? `靠 ${res.bestOption.tier.label}（${res.bestOption.billedCw} kg × ${fmt(res.bestOption.rate)}/kg = ${fmtMoney(res.bestOption.rawCost)}，触发最低收费 M 实收 ${fmtMoney(res.bestOption.cost)}）`
+        : `靠 ${res.bestOption.tier.label}（${res.bestOption.billedCw} kg × ${fmt(res.bestOption.rate)}/kg）计收仅 ${fmtMoney(res.bestOption.cost)}`;
+      verdictEl.innerHTML = `<strong>触发自动靠级优惠（立省 ${fmtMoney(res.bestOption.saved)}）：</strong>当前计费重 <strong>${fmt(res.inputCw)} kg</strong> 已越过 <strong>${res.bestOption.tier.label}</strong> 靠级临界点（<strong>${fmt(res.bestOption.breakPointKg)} kg</strong>）——${baseDesc}；<strong>${bumpHtmlDesc}</strong>！`;
+      latestTierCopyText = `【阶梯运价靠级测算】当前计费重 ${fmt(res.inputCw)} kg（超靠级临界点 ${fmt(res.bestOption.breakPointKg)} kg）：原档 ${res.naturalTier.label} 实算为 ${fmtMoney(res.naturalCost)}，${bumpPlainDesc}，立省 ${fmtMoney(res.bestOption.saved)}。`;
     } else if (res.bestOption.type === 'threshold') {
       verdictEl.className = 'verdict-banner is-info';
       const missLbl = res.missingBracket ? res.missingBracket.label : '适用低档';
@@ -1817,16 +1940,25 @@
       const naturalExprPlain = res.minTriggered
         ? `原价 ${fmt(res.inputCw)} kg × ${fmt(res.naturalTier.rate)}/kg = ${fmtMoney(rawNaturalProd)}，触发最低收费 M 实收 ${fmtMoney(res.naturalCost)}`
         : `${fmt(res.inputCw)} kg × ${fmt(res.naturalTier.rate)}/kg = ${fmtMoney(res.naturalCost)}`;
-      let nextHint = '（已处最高填报重量档）';
-      if (res.nextCandidate) {
-        if (res.minTriggered && res.nextCandidate.minConstrained) {
-          nextHint = `；下一档 ${res.nextCandidate.tier.label} 门槛费亦受最低收费 M = ${fmtMoney(res.minCharge)} 约束，无需靠级`;
-        } else {
-          nextHint = `；下一档 ${res.nextCandidate.tier.label}（${fmt(res.nextCandidate.rate)}/kg）靠级临界点为 <strong>${fmt(res.nextCandidate.breakPointKg)} kg</strong>（还差 ${fmt(Math.max(0, res.nextCandidate.breakPointKg - res.inputCw))} kg 触发靠级，硬靠需 ${fmtMoney(res.nextCandidate.cost)} 不划算）`;
+      const tieCand = res.higherCandidates.find(c => c.isTie) || null;
+      if (tieCand) {
+        const tieDetail = tieCand.minTriggered
+          ? `${tieCand.billedCw} kg × ${fmt(tieCand.rate)}/kg = ${fmtMoney(tieCand.rawCost)}，同样触发最低收费 M = ${fmtMoney(res.minCharge)} 实收 ${fmtMoney(tieCand.cost)}`
+          : `${tieCand.billedCw} kg × ${fmt(tieCand.rate)}/kg = ${fmtMoney(tieCand.cost)}`;
+        verdictEl.innerHTML = `<strong>本档 ${res.naturalTier.label} 与靠 ${tieCand.tier.label} 计收持平（均为 ${fmtMoney(res.naturalCost)}）：</strong>${naturalExprHtml}；靠 ${tieCand.tier.label}（${tieDetail}）总价相同。`;
+        latestTierCopyText = `【阶梯运价靠级测算】当前计费重 ${fmt(res.inputCw)} kg：本档 ${res.naturalTier.label}（${naturalExprPlain}）与靠 ${tieCand.tier.label}（${tieDetail}）计收持平，均为 ${fmtMoney(res.naturalCost)}。`;
+      } else {
+        let nextHint = '（已处最高填报重量档）';
+        if (res.nextCandidate) {
+          if (res.minTriggered && res.nextCandidate.minConstrained) {
+            nextHint = `；下一档 ${res.nextCandidate.tier.label} 门槛费亦受最低收费 M = ${fmtMoney(res.minCharge)} 约束，无需靠级`;
+          } else {
+            nextHint = `；下一档 ${res.nextCandidate.tier.label}（${fmt(res.nextCandidate.rate)}/kg）靠级临界点为 <strong>${fmt(res.nextCandidate.breakPointKg)} kg</strong>（还差 ${fmt(Math.max(0, res.nextCandidate.breakPointKg - res.inputCw))} kg 触发靠级，硬靠需 ${fmtMoney(res.nextCandidate.cost)} 不划算）`;
+          }
         }
+        verdictEl.innerHTML = `<strong>按本档 ${res.naturalTier.label} 实算最优：</strong>${naturalExprHtml}${nextHint}。`;
+        latestTierCopyText = `【阶梯运价靠级测算】当前计费重 ${fmt(res.inputCw)} kg，按本档 ${res.naturalTier.label} 实算最优（${naturalExprPlain}）${res.nextCandidate ? `；下一档 ${res.nextCandidate.tier.label} 靠级临界点为 ${fmt(res.nextCandidate.breakPointKg)} kg` : ''}。`;
       }
-      verdictEl.innerHTML = `<strong>按本档 ${res.naturalTier.label} 实算最优：</strong>${naturalExprHtml}${nextHint}。`;
-      latestTierCopyText = `【阶梯运价靠级测算】当前计费重 ${fmt(res.inputCw)} kg，按本档 ${res.naturalTier.label} 实算最优（${naturalExprPlain}）${res.nextCandidate ? `；下一档 ${res.nextCandidate.tier.label} 靠级临界点为 ${fmt(res.nextCandidate.breakPointKg)} kg` : ''}。`;
     }
     if (copyBtn) copyBtn.disabled = false;
   }

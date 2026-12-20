@@ -253,11 +253,28 @@
     return { text: '准点', cls: 'is-ontime' };
   }
 
+  function doesPrevFlightCrossIntoDate(item) {
+    if (!item || !item.isPrevDayFallback) return false;
+    if (typeof item.isOvernightTouch === 'boolean') return item.isOvernightTouch;
+    var qDate = String(item.queriedDate || state.lastDate || '').trim();
+    var legs = item.legs || [];
+    return legs.some(function (l) {
+      var tsList = [l.ata, l.eta, l.sta, l.atd, l.etd, l.std];
+      for (var i = 0; i < tsList.length; i++) {
+        var m = String(tsList[i] || '').trim().match(/^(\d{4}-\d{2}-\d{2})/);
+        if (m && qDate && m[1] >= qDate) return true;
+      }
+      var st = String(l.state || '');
+      return Boolean(l.isDeparted && !l.isArrived && st !== '到达' && st !== '取消' && st !== '返航');
+    });
+  }
+
   function classifyFlightItem(item) {
     if (!item || !item.ok) {
       return 'error';
     }
-    if (!item.legs || item.legs.length === 0) {
+    // 前一日回溯仅作参考展示（所查基准日当天无出港计划），绝不混入所查基准日的已起飞/已落地统计！
+    if (!item.legs || item.legs.length === 0 || item.isPrevDayFallback) {
       return 'missing';
     }
     var hasCancelOrDivert = item.legs.some(function (l) {
@@ -344,6 +361,7 @@
     var cntArrived = 0;
     var cntAbnormal = 0;
     var cntMissing = 0;
+    var cntPrevRef = 0;
     var cntError = 0;
 
     results.forEach(function (item) {
@@ -352,6 +370,9 @@
         cntError++;
       } else if (c === 'missing') {
         cntMissing++;
+        if (item && item.isPrevDayFallback && item.legs && item.legs.length > 0) {
+          cntPrevRef++;
+        }
       } else {
         if (c.isDeparted) cntDeparted++;
         if (c.isArrived) cntArrived++;
@@ -370,9 +391,12 @@
       els.retryErrors.textContent = '仅重试异常航班（' + cntError + ' 班）';
     }
 
+    var missingNote = cntMissing > 0
+      ? (' · ' + cntMissing + ' 班未查到当日计划' + (cntPrevRef > 0 ? '（附 ' + cntPrevRef + ' 班前日参考）' : ''))
+      : '';
     var summaryTail = '（共 ' + results.length + ' 班' +
       (cntError > 0 ? ' · ' + cntError + ' 班查询异常' : '') +
-      (cntMissing > 0 ? ' · ' + cntMissing + ' 班未查到计划' : '') +
+      missingNote +
       '）';
     els.resultsTitle.textContent =
       (state.isDemo ? '【演示样板数据 · 零扣费预览】' : '核查基准日期：' + state.lastDate) +
@@ -482,9 +506,12 @@
           metaDiv.appendChild(regTag);
         }
         if (item.isPrevDayFallback) {
+          var isOvernight = doesPrevFlightCrossIntoDate(item);
           var prevTag = document.createElement('span');
-          prevTag.className = 'fc-mini-tag is-prevday';
-          prevTag.textContent = '跨夜回溯 ' + item.matchedDate.slice(5);
+          prevTag.className = 'fc-mini-tag' + (isOvernight ? ' is-prevday' : '');
+          prevTag.textContent = isOvernight
+            ? ('跨夜参考 ' + item.matchedDate.slice(5) + ' 起飞')
+            : ('前日参考 ' + item.matchedDate.slice(5) + '（未跨夜）');
           metaDiv.appendChild(prevTag);
         }
         if (totalLegs > 1) {
@@ -506,20 +533,34 @@
 
         // 3. 状态
         var td3 = document.createElement('td');
-        var stPill = document.createElement('span');
-        stPill.className = 'fc-state-pill ' + statePillClass(leg.state);
-        stPill.textContent = leg.state || '计划';
-        td3.appendChild(stPill);
+        if (item.isPrevDayFallback) {
+          var noPlanPill = document.createElement('span');
+          noPlanPill.className = 'fc-state-pill st-plan';
+          noPlanPill.textContent = '当日无计划';
+          td3.appendChild(noPlanPill);
+          var prevStateSub = document.createElement('div');
+          prevStateSub.style.fontSize = '0.75rem';
+          prevStateSub.style.color = 'var(--muted)';
+          prevStateSub.style.marginTop = '3px';
+          prevStateSub.textContent = item.matchedDate.slice(5) + '：' + (leg.state || '计划');
+          td3.appendChild(prevStateSub);
+        } else {
+          var stPill = document.createElement('span');
+          stPill.className = 'fc-state-pill ' + statePillClass(leg.state);
+          stPill.textContent = leg.state || '计划';
+          td3.appendChild(stPill);
+        }
         tr.appendChild(td3);
 
-        // 4. 起飞时刻 (STD / ETD / ATD)
+        // 4. 起飞时刻 (STD / ETD / ATD) — 回溯行统一以所查基准日做日期对照，显式保留前一日 MM-DD
+        var refForTime = item.isPrevDayFallback ? (item.queriedDate || state.lastDate) : item.matchedDate;
         var td4 = document.createElement('td');
-        renderTimeCell(td4, leg.std, leg.etd, leg.atd, leg.depDelayMin, item.matchedDate, false);
+        renderTimeCell(td4, leg.std, leg.etd, leg.atd, leg.depDelayMin, refForTime, false);
         tr.appendChild(td4);
 
         // 5. 落地时刻 (STA / ETA / ATA)
         var td5 = document.createElement('td');
-        renderTimeCell(td5, leg.sta, leg.eta, leg.ata, leg.arrDelayMin, item.matchedDate, true);
+        renderTimeCell(td5, leg.sta, leg.eta, leg.ata, leg.arrDelayMin, refForTime, true);
         tr.appendChild(td5);
 
         // 6. 来源备注
@@ -542,7 +583,7 @@
     var missCount = 0;
     state.lastResults.forEach(function (it) {
       if (!it.ok) errCount++;
-      else if (!it.legs || it.legs.length === 0) missCount++;
+      else if (!it.legs || it.legs.length === 0 || it.isPrevDayFallback) missCount++;
     });
     var statNotes = [];
     if (errCount > 0) statNotes.push(errCount + ' 班接口查询异常');
@@ -566,26 +607,37 @@
         return;
       }
       item.legs.forEach(function (leg) {
+        var refForBrief = item.isPrevDayFallback ? (item.queriedDate || state.lastDate) : item.matchedDate;
         var depPart = leg.atd
-          ? ('ATD ' + formatShortTime(leg.atd, item.matchedDate))
-          : (leg.etd ? ('ETD ' + formatShortTime(leg.etd, item.matchedDate)) : ('STD ' + formatShortTime(leg.std, item.matchedDate)));
+          ? ('ATD ' + formatShortTime(leg.atd, refForBrief))
+          : (leg.etd ? ('ETD ' + formatShortTime(leg.etd, refForBrief)) : ('STD ' + formatShortTime(leg.std, refForBrief)));
         var arrPart = leg.ata
-          ? ('ATA ' + formatShortTime(leg.ata, item.matchedDate))
-          : (leg.eta ? ('ETA ' + formatShortTime(leg.eta, item.matchedDate)) : ('STA ' + formatShortTime(leg.sta, item.matchedDate)));
+          ? ('ATA ' + formatShortTime(leg.ata, refForBrief))
+          : (leg.eta ? ('ETA ' + formatShortTime(leg.eta, refForBrief)) : ('STA ' + formatShortTime(leg.sta, refForBrief)));
         var depDInfo = formatDelayText(leg.depDelayMin);
         var arrDInfo = formatDelayText(leg.arrDelayMin);
         var delayParts = [];
         if (depDInfo && depDInfo.cls !== 'is-ontime') delayParts.push('起飞' + depDInfo.text);
         if (arrDInfo && arrDInfo.cls !== 'is-ontime') delayParts.push('落地' + arrDInfo.text);
         var delayNote = delayParts.length ? ('（' + delayParts.join('，') + '）') : '';
-        var prevNote = item.isPrevDayFallback ? (' [跨夜 ' + item.matchedDate.slice(5) + ']') : '';
-        lines.push(
-          idx + '. ' + (leg.flightNo || item.resolvedFnum) + prevNote + ' ' +
-          (leg.dep || '---') + '→' + (leg.arr || '---') +
-          (leg.aircraft ? ' [' + leg.aircraft + ']' : '') +
-          '｜状态：' + leg.state + delayNote +
-          '｜' + depPart + ' / ' + arrPart
-        );
+        if (item.isPrevDayFallback) {
+          var ovn = doesPrevFlightCrossIntoDate(item);
+          lines.push(
+            idx + '. ' + (leg.flightNo || item.resolvedFnum) + '：当日（' + (item.queriedDate || state.lastDate) + '）未查到出港计划｜' +
+            (ovn ? ('跨夜参考 ' + item.matchedDate.slice(5) + ' 起飞：') : ('前日 ' + item.matchedDate.slice(5) + ' 已结束参考：')) +
+            (leg.dep || '---') + '→' + (leg.arr || '---') +
+            (leg.aircraft ? ' [' + leg.aircraft + ']' : '') +
+            '｜' + (leg.state || '计划') + delayNote + '（' + depPart + ' / ' + arrPart + '）'
+          );
+        } else {
+          lines.push(
+            idx + '. ' + (leg.flightNo || item.resolvedFnum) + ' ' +
+            (leg.dep || '---') + '→' + (leg.arr || '---') +
+            (leg.aircraft ? ' [' + leg.aircraft + ']' : '') +
+            '｜状态：' + leg.state + delayNote +
+            '｜' + depPart + ' / ' + arrPart
+          );
+        }
         idx++;
       });
     });
@@ -738,15 +790,18 @@
 
   function syncQueryHash(flightCodes, dateVal, prevChecked) {
     try {
-      var hp = new URLSearchParams();
-      if (flightCodes && flightCodes.length) {
-        hp.set('flights', flightCodes.join(','));
+      var cleanPath = window.location.pathname || 'flight-check.html';
+      if (!flightCodes || !flightCodes.length) {
+        window.history.replaceState(null, '', cleanPath);
+        return;
       }
+      var hp = new URLSearchParams();
+      hp.set('flights', flightCodes.join(','));
       if (dateVal && /^\d{4}-\d{2}-\d{2}$/.test(dateVal)) {
         hp.set('date', dateVal);
       }
       hp.set('prev', prevChecked ? '1' : '0');
-      window.history.replaceState(null, '', '#' + hp.toString());
+      window.history.replaceState(null, '', cleanPath + '#' + hp.toString());
     } catch (_) {}
   }
 
@@ -849,9 +904,11 @@
   function hydrateFromUrl() {
     var sp = new URLSearchParams(window.location.search);
     var hp = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
-    var rawQuery = sp.get('flights') || hp.get('flights') || '';
-    var rawDate = sp.get('date') || hp.get('date') || '';
-    var rawPrev = sp.get('prev') !== null ? sp.get('prev') : hp.get('prev');
+    var hasHashParams = hp.has('flights') || hp.has('date') || hp.has('prev');
+    var src = hasHashParams ? hp : sp;
+    var rawQuery = src.get('flights') || '';
+    var rawDate = src.get('date') || '';
+    var rawPrev = src.get('prev');
 
     if (rawDate && /^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
       els.dateInput.value = rawDate;
@@ -863,6 +920,15 @@
     if (rawQuery) {
       els.flightsInput.value = rawQuery;
       renderParsedPreview();
+    }
+    // 若入口携带旧式 ?search 参数，统一归并到单一 #hash 参数，防止刷新或复制分享链接还原旧日期/旧清单
+    if (window.location.search) {
+      var parsedNow = parseInputTokens(els.flightsInput.value);
+      syncQueryHash(
+        parsedNow.valid.map(function (v) { return v.fnum; }),
+        els.dateInput.value,
+        els.prevdayFallback ? els.prevdayFallback.checked : true
+      );
     }
   }
 
@@ -932,10 +998,17 @@
     els.clearBtn.addEventListener('click', function () {
       els.flightsInput.value = '';
       state.lastResults = [];
+      state.lastDate = '';
+      state.isDemo = false;
+      var todayStr = getBeijingDateString(0);
+      els.dateInput.value = todayStr;
+      syncDayButtonsForDate(todayStr);
+      if (els.prevdayFallback) els.prevdayFallback.checked = true;
       els.resultsWrap.hidden = true;
       els.manualCopy.hidden = true;
       showAlert('');
       renderParsedPreview();
+      syncQueryHash([], '', true);
     });
 
     els.loadDemoBtn.addEventListener('click', loadDemoData);

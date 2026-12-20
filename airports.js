@@ -541,6 +541,7 @@
       banner.innerHTML = '<strong>已加载 ' + esc(a.iata) + ' 核验参考费率：</strong>' + esc(p.note || '') + '（核查日期：' + esc(a.verifiedDate || '') + '；你仍可手动微调参数做情景推演）。';
     } else {
       setVal('ag-st-currency', DEFAULT_CURRENCY_BY_IATA[a.iata] || 'USD');
+      setVal('ag-st-free-days', '');
       setVal('ag-st-rate1', '');
       setVal('ag-st-min-fee', '');
       setVal('ag-st-step-day', '0');
@@ -548,7 +549,7 @@
       banner.className = 'ag-storage-banner is-pending';
       banner.innerHTML =
         '<strong>' + esc(a.iata + ' ' + a.nameZh) + ' 官方 GHA 费率待核查：</strong>' +
-        '为避免误导，系统<strong>不会自动填入未经审核的旧底稿费率</strong>。请在下方填入该票对应货站（GHA）价目表里的逾期单价（及选填最低收费），立即测算滞仓风险并生成客户提醒话术。';
+        '为避免误导，系统<strong>不会自动填入未经审核的免仓期或旧底稿费率</strong>。请在下方填入该票对应货站（GHA）价目表里的免费仓期与逾期单价（及选填最低收费），立即测算滞仓风险并生成客户提醒话术。';
     }
   }
 
@@ -692,9 +693,15 @@
       outUnit.textContent = currency + ' ' + fmtNum(perKg, 2) + ' / kg';
     }
 
+    var isVerifiedPort = Boolean(a && a.auditStatus === 'verified' && a.storageProfile);
+    var isOfficialFreeDays = Boolean(isVerifiedPort && Number(a.storageProfile.freeDays) === freeDays);
+
     if (outBreakdown) {
       if (chargeableDays <= 0) {
-        outBreakdown.innerHTML = '预计停留 <strong>' + fmtNum(dwellDays, 1) + ' 天</strong>，未超过免仓期（' + fmtNum(freeDays, 1) + ' 天），按当前口径<strong>暂不产生逾期仓储费</strong>。仍需核对免仓期起算节点（ATA vs RCF）及是否包含周末节假日。';
+        var freeSourceNote = isOfficialFreeDays
+          ? ('当前货站参考免仓期（' + fmtNum(freeDays, 1) + ' 天）')
+          : ('当前手填免仓期（' + fmtNum(freeDays, 1) + ' 天' + (isVerifiedPort ? '' : '，该口岸官方货站条款待核') + '）');
+        outBreakdown.innerHTML = '预计停留 <strong>' + fmtNum(dwellDays, 1) + ' 天</strong>，未超过' + freeSourceNote + '，按当前输入口径<strong>暂不产生逾期仓储费</strong>。仍需核对交单货站免仓期起算节点（ATA vs RCF）及是否计入周末节假日。';
       } else {
         var detail = '预计产生 <strong>' + chargeableDays + ' 天</strong>计费仓期';
         if (tier2Days > 0) {
@@ -717,8 +724,11 @@
     if (outScript) {
       var portLabel = a ? (a.iata + '（' + a.nameZh + '）') : '目的港';
       if (chargeableDays <= 0) {
+        var scriptFreeClause = isOfficialFreeDays
+          ? ('按当前货站参考免仓期 ' + fmtNum(freeDays, 1) + ' 天测算')
+          : ('按手填免仓期 ' + fmtNum(freeDays, 1) + ' 天测算（该口岸实际交单货站免仓期请以当日 GHA 价目表为准）');
         outScript.value =
-          '【目的港提货免仓窗口提醒】目的港 ' + portLabel + ' 货重约 ' + fmtNum(cw, 0) + 'kg，按当前货站参考免仓期 ' + fmtNum(freeDays, 1) + ' 天测算，若在落地拆板后 ' + fmtNum(dwellDays, 1) + ' 天内完成清关提货，暂不产生逾期仓储费。建议航班起飞前备齐商业发票、装箱单、税号/POA 及预申报资料，并留意当地货站免仓期是否计入周末及节假日。';
+          '【目的港提货免仓窗口提醒】目的港 ' + portLabel + ' 货重约 ' + fmtNum(cw, 0) + 'kg，' + scriptFreeClause + '，若在落地拆板后 ' + fmtNum(dwellDays, 1) + ' 天内完成清关提货，暂不产生逾期仓储费。建议航班起飞前备齐商业发票、装箱单、税号/POA 及预申报资料，并留意当地货站免仓期是否计入周末及节假日。';
       } else {
         outScript.value =
           '【目的港仓储风险提醒】目的港 ' + portLabel + ' 货重约 ' + fmtNum(cw, 0) + 'kg，按输入口径（免仓 ' + fmtNum(freeDays, 1) + ' 天，逾期 ' + rate1 + ' ' + currency + '/kg·天' +

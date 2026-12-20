@@ -67,8 +67,8 @@ function checkOriginGuard(req) {
 async function parseWithServerGemini(rawText, apiKey) {
   const prompt = [
     '你是国际空运主单(MAWB) FSU报文结构化提取器。请针对本站支持的122家航司（含外航/港澳台及大陆 999 CA / 112 CK / 880 HU / 871 Y8 / 921 O3）原始运单流水与物理航班状态提取 JSON。',
-    '严格约束：1) 严禁编造未出现的时刻或航班号；2) 机场一律只输出3字IATA代码（严禁加中文城市名括号）；3) summaryCn 为一句简明中文业务摘要，明确件数分母是否闭合、是否分批滞留及二程衔接状态，严禁使用任何无序列表圆点符号。',
-    'JSON 字段：mawb, carrierCode, route(数组), totalPieces(整数), weightKg(数字), firstFlight, secondFlight, secondStatus, physicalDeparted(布尔), physicalAtd, physicalEtd, elapsedSinceAtdMin(整数), hasRcs(布尔), hasDep(布尔), depFlight, depPieces(整数), isSplitShipment(布尔), summaryCn。',
+    '只提取有明确原文依据的信息。缺失字段填 null。无 DEP、否定或待回传均不可确认离港，不得从总单复制 DEP 件数或用预订航班填充 DEP 航班。总单件数不能从 DEP 倒推。航班起飞必须有对应实际起飞记录。机场只输出 IATA 代码。',
+    'JSON 字段：mawb, route(数组), totalPieces(整数), weightKg(数字), firstFlight, physicalDeparted(布尔), hasRcs(布尔), hasDep(布尔), depFlight, depPieces(整数)。',
     '待解析原始报文：\n' + rawText
   ].join('\n\n');
 
@@ -106,16 +106,33 @@ async function parseWithServerGemini(rawText, apiKey) {
   if (!rawJson) {
     throw new Error('EMPTY_GEMINI_RESPONSE');
   }
-  const parsed = JSON.parse(rawJson);
-  const mawbCheck = TrackCore.validateMawb(parsed.mawb || '');
+  const extracted = JSON.parse(rawJson);
+  const mawbCheck = TrackCore.validateMawb(extracted.mawb || '');
   if (!mawbCheck.validFormat || !mawbCheck.isGreenLight) {
     throw new Error('INVALID_CARRIER:' + (mawbCheck.reason || '非当前支持航司主单'));
   }
-  return {
-    parsed,
-    verdict: TrackCore.evaluateDualLockState(parsed),
-    engine: 'server-gemini-' + GEMINI_MODEL
-  };
+
+  // 模型和原文规则必须交叉确认。模型不能单独补齐离港证据或生成相反的邮件摘要。
+  const { parsed } = TrackCore.parseRawCargoPayloadDeterministic(rawText);
+  if (mawbCheck.formatted !== parsed.mawb) throw new Error('MAWB_MISMATCH');
+  const sameFlight = (a, b) => a && a === TrackCore.normalizeFlightNo(b);
+  if (!sameFlight(parsed.firstFlight, extracted.firstFlight) || extracted.physicalDeparted !== true) {
+    parsed.physicalDeparted = false;
+    parsed.physicalAtd = '';
+    parsed.elapsedSinceAtdMin = null;
+  }
+  parsed.hasRcs = parsed.hasRcs && extracted.hasRcs === true;
+  if (parsed.hasDep !== extracted.hasDep) {
+    // 分歧也不能作为“确认无 DEP”的拉货依据。
+    parsed.hasDep = null;
+    parsed.depFlight = '';
+    parsed.depPieces = null;
+  } else if (parsed.hasDep) {
+    if (!sameFlight(parsed.depFlight, extracted.depFlight)) parsed.depFlight = '';
+    if (parsed.depPieces !== extracted.depPieces) parsed.depPieces = null;
+  }
+  if (parsed.totalPieces !== extracted.totalPieces) parsed.totalPieces = null;
+  return TrackCore.finalizeCargoStatus(parsed, 'server-gemini-' + GEMINI_MODEL);
 }
 
 module.exports = async function handler(req, res) {

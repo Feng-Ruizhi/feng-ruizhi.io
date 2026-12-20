@@ -156,6 +156,7 @@
     cargoFit: 'ALL',        // ALL | MAIN_DECK | HIGH_DECK | NOSE_DOOR | WIDE_ULD
     cargoHeightCm: 0,       // 从 ULD 审单台联动的货物实测最大净高 (cm)
     fitAcSet: new Set(),    // 从 ULD 审单台联动的适配机型白名单 ID 集合
+    fitAcNone: false,       // ULD 审单 0 款机型通过时的显式空集标记
     verifiedOnly: false,
     carriers: new Set(ALL_CARRIERS),
     days: new Set(),        // 多选出港星期 1..7（空集 = 全周不限）
@@ -943,11 +944,26 @@
     return ids.length ? ids : [mapSingleAcTokenToUldId(service, nose, gauge, '')];
   }
 
+  function isOriginRfsLeg(leg) {
+    return Boolean(leg && (leg.origin_rfs === true || leg.gauge === 'RFS' || (Array.isArray(leg.ac) && leg.ac.indexOf('RFS') !== -1)));
+  }
+
   function trackPassesUldDimensions(service, nose, gauge, acList) {
+    if (state.fitAcNone) return false;
     const hNeed = state.cargoHeightCm > 0 ? state.cargoHeightCm : 0;
     const hasFitSet = state.fitAcSet && state.fitAcSet.size > 0;
     if (!hNeed && !hasFitSet) return true;
-    const ids = mapRouteAcListToUldIds(service, nose, gauge, acList);
+    const hasSurfaceRfs = gauge === 'RFS' || (Array.isArray(acList) && acList.indexOf('RFS') !== -1);
+    if (hasSurfaceRfs) {
+      // 保税卡车 RFS 头程（如 CAN*→SZX/HKG）受厢式滚轮卡车净高（~240cm）及车厢宽度长度约束，不可承接仅限 B747F 鼻门或超高件
+      if (hNeed > 240) return false;
+      if (hasFitSet && state.fitAcSet.size === 1 && state.fitAcSet.has('B747F')) return false;
+    }
+    const airAc = Array.isArray(acList) ? acList.filter(function (a) { return a !== 'RFS'; }) : acList;
+    if (hasSurfaceRfs && (!airAc || !airAc.length)) {
+      return !hasFitSet || state.fitAcSet.has('B777F') || state.fitAcSet.has('B767F') || state.fitAcSet.has('A330F') || state.fitAcSet.has('B777-300ER');
+    }
+    const ids = mapRouteAcListToUldIds(service, nose, gauge, airAc);
     return ids.some(function (id) {
       if (hasFitSet) {
         if (!id.startsWith('UNLISTED:')) {
@@ -967,6 +983,13 @@
   function directPassesCargoFit(leg) {
     if (state.verifiedOnly && !(leg.freq_act > 0)) return false;
     if (!trackPassesUldDimensions(leg.service, leg.nose, leg.gauge, leg.ac)) return false;
+    if (isOriginRfsLeg(leg)) {
+      // 起运站地面保税卡转产品（非起运机场货机起飞）在纯货机主舱、超高主舱及纯 B747F 鼻门筛选中排除，仅在全部运力或宽体集装联运中保留
+      if (state.cargoFit === 'MAIN_DECK' || state.cargoFit === 'HIGH_DECK' || state.cargoFit === 'NOSE_DOOR') {
+        return false;
+      }
+      return true;
+    }
     if (state.cargoFit === 'MAIN_DECK') return leg.gauge === 'F_WIDE';
     if (state.cargoFit === 'HIGH_DECK') return leg.high_deck === true;
     if (state.cargoFit === 'NOSE_DOOR') return leg.nose === true;
@@ -995,12 +1018,22 @@
 
   // #07 头二程木桶效应计算函数（支持整组及逐个中国起运口岸独立定级）
   function computeE2ECapability(feedSubset, spoke) {
-    const hasFeedFWide = feedSubset.some(function (f) { return f.gauge === 'F_WIDE'; });
-    const hasFeedHighDeck = feedSubset.some(function (f) { return f.high_deck === true; });
-    const hasFeedFNarrow = feedSubset.some(function (f) { return f.gauge === 'F_NARROW'; });
-    const hasFeedNose = feedSubset.some(function (f) { return f.nose; });
-    const hasFeedPureWB = feedSubset.some(function (f) { return f.gauge === 'WB'; });
-    const hasFeedWB = feedSubset.some(function (f) { return f.gauge === 'F_WIDE' || f.gauge === 'WB'; });
+    const airFeeds = feedSubset.filter(function (f) { return !isOriginRfsLeg(f); });
+    const hasOnlyRfsFeeds = !airFeeds.length && feedSubset.some(isOriginRfsLeg);
+    if (hasOnlyRfsFeeds) {
+      return {
+        e2eLevel: 'RFS_FEED',
+        e2eLabel: '起运站保税卡车 RFS 驳邻港装机（非本场货机起飞，受卡车厢高 ~240cm 约束）',
+        e2eClass: 'badge-caution',
+        shortCap: '卡转驳SZX/HKG'
+      };
+    }
+    const hasFeedFWide = airFeeds.some(function (f) { return f.gauge === 'F_WIDE'; });
+    const hasFeedHighDeck = airFeeds.some(function (f) { return f.high_deck === true; });
+    const hasFeedFNarrow = airFeeds.some(function (f) { return f.gauge === 'F_NARROW'; });
+    const hasFeedNose = airFeeds.some(function (f) { return f.nose; });
+    const hasFeedPureWB = airFeeds.some(function (f) { return f.gauge === 'WB'; });
+    const hasFeedWB = airFeeds.some(function (f) { return f.gauge === 'F_WIDE' || f.gauge === 'WB'; });
 
     let e2eLevel = 'NB';
     let e2eLabel = '含窄体散舱（限散货）';
@@ -1126,6 +1159,12 @@
     if (!trackPassesUldDimensions(spoke.service, spoke.nose, spoke.gauge, spoke.ac)) return null;
     let fitFeeds = validFeeds.filter(function (f) {
       if (!trackPassesUldDimensions(f.service, f.nose, f.gauge, f.ac)) return false;
+      if (isOriginRfsLeg(f)) {
+        if (state.cargoFit === 'MAIN_DECK' || state.cargoFit === 'HIGH_DECK' || state.cargoFit === 'NOSE_DOOR') {
+          return false;
+        }
+        return state.cargoFit !== 'WIDE_ULD' || (spoke.gauge === 'F_WIDE' || spoke.gauge === 'WB');
+      }
       if (state.cargoFit === 'MAIN_DECK') return f.gauge === 'F_WIDE' && spoke.gauge === 'F_WIDE';
       if (state.cargoFit === 'HIGH_DECK') return f.high_deck === true && spoke.high_deck === true;
       if (state.cargoFit === 'NOSE_DOOR') return f.nose && spoke.nose;
@@ -1210,14 +1249,15 @@
     const rawFeedsByPort = {};
     fitFeeds.forEach(function (f) {
       if (!byPort[f.origin]) {
-        byPort[f.origin] = { port: f.origin, fFreq: 0, pFreq: 0, hasNose: false, hasEarlyCco: false, earlyEtd: '' };
+        byPort[f.origin] = { port: f.origin, fFreq: 0, pFreq: 0, rfsFreq: 0, hasNose: false, hasEarlyCco: false, earlyEtd: '' };
         rawFeedsByPort[f.origin] = [];
       }
       rawFeedsByPort[f.origin].push(f);
       const freq = f.freq_act > 0 ? f.freq_act : f.freq_plan;
-      if (f.service === 'F') byPort[f.origin].fFreq += freq;
+      if (isOriginRfsLeg(f)) byPort[f.origin].rfsFreq += freq;
+      else if (f.service === 'F') byPort[f.origin].fFreq += freq;
       else byPort[f.origin].pFreq += freq;
-      if (f.nose) byPort[f.origin].hasNose = true;
+      if (f.nose && !isOriginRfsLeg(f)) byPort[f.origin].hasNose = true;
       if (f.early_cco) {
         byPort[f.origin].hasEarlyCco = true;
         if (!byPort[f.origin].earlyEtd && f.early_etd) byPort[f.origin].earlyEtd = f.early_etd;
@@ -1275,7 +1315,7 @@
   });
 
   const SVC_ORDER = { 'F': 3, 'WB': 2, 'NB': 1 };
-  const E2E_ORDER = { 'MAIN_DECK': 5, 'WB_TO_F': 4, 'F_NARROW': 3.5, 'F_TO_WB': 3, 'WIDE_ULD': 2, 'NB': 1 };
+  const E2E_ORDER = { 'MAIN_DECK': 5, 'WB_TO_F': 4, 'F_NARROW': 3.5, 'F_TO_WB': 3, 'WIDE_ULD': 2, 'RFS_FEED': 1.5, 'NB': 1 };
 
   function computeFilteredResults() {
     const rawTrimmed = state.query.trim();
@@ -1345,10 +1385,12 @@
       const grp = directMap[gKey];
       grp.tracks.push(leg);
       const fq = leg.freq_act > 0 ? leg.freq_act : leg.freq_plan;
-      grp.totalFreqSum += fq;
-      if (leg.service === 'F') {
-        grp.hasF = true;
-        grp.fFreqSum += fq;
+      if (!isOriginRfsLeg(leg)) {
+        grp.totalFreqSum += fq;
+        if (leg.service === 'F') {
+          grp.hasF = true;
+          grp.fFreqSum += fq;
+        }
       }
     });
 
@@ -1379,6 +1421,7 @@
           port: f.port,
           fFreq: f.fFreq,
           pFreq: f.pFreq,
+          rfsFreq: f.rfsFreq || 0,
           hasEarlyCco: !!f.hasEarlyCco,
           earlyEtd: f.earlyEtd || '',
           e2eLevel: f.e2eLevel,
@@ -1390,6 +1433,7 @@
         const cur = targetMap[f.port];
         cur.fFreq = Math.max(cur.fFreq, f.fFreq);
         cur.pFreq = Math.max(cur.pFreq, f.pFreq);
+        cur.rfsFreq = Math.max(cur.rfsFreq || 0, f.rfsFreq || 0);
         if (f.hasEarlyCco) {
           cur.hasEarlyCco = true;
           if (!cur.earlyEtd && f.earlyEtd) cur.earlyEtd = f.earlyEtd;
@@ -1611,6 +1655,7 @@
     const destSet = new Set();
     const activeCarriers = new Set();
     let directActSum = 0, directPlanOnlySum = 0, directFGroupCount = 0;
+    let rfsGroupCnt = 0, rfsFreqSum = 0;
     let pureNoseActSum = 0, pureNosePlanSum = 0, mixedNoseFreqSum = 0, mixedNoseGroupCnt = 0;
 
     res.directGroups.forEach(function (g) {
@@ -1618,9 +1663,15 @@
       activeCarriers.add(g.carrier);
       if (g.hasF) directFGroupCount++;
       let grpHasMixedNose = false;
+      let grpAllRfs = g.tracks.length > 0 && g.tracks.every(isOriginRfsLeg);
+      if (grpAllRfs) rfsGroupCnt++;
       g.tracks.forEach(function (l) {
-        const isMix = isNoseMixedTrack(l.nose, l.nose_mixed, l.ac);
         const fq = l.freq_act > 0 ? l.freq_act : l.freq_plan;
+        if (isOriginRfsLeg(l)) {
+          rfsFreqSum += fq;
+          return;
+        }
+        const isMix = isNoseMixedTrack(l.nose, l.nose_mixed, l.ac);
         if (l.freq_act > 0) directActSum += l.freq_act;
         else directPlanOnlySum += l.freq_plan;
         if (state.cargoFit === 'NOSE_DOOR') {
@@ -1671,9 +1722,15 @@
       const freqParts = [];
       if (directActSum > 0) freqParts.push('实飞核验 ' + directActSum + '/W');
       if (directPlanOnlySum > 0) freqParts.push('计划 ' + directPlanOnlySum + '/W');
-      $('#kpiDirectSub').textContent = freqParts.length
+      const airPart = freqParts.length
         ? ('含货机直达 ' + directFGroupCount + ' 组 · ' + freqParts.join(' ＋ '))
-        : '当前筛选下无直飞通道';
+        : '';
+      const rfsPart = rfsGroupCnt > 0
+        ? ('保税卡转接驳 ' + rfsGroupCnt + ' 组（卡班 ' + rfsFreqSum + '/W，非本场起飞）')
+        : '';
+      $('#kpiDirectSub').textContent = (airPart && rfsPart)
+        ? (airPart + ' · 另含' + rfsPart)
+        : (airPart || rfsPart || '当前筛选下无直飞通道');
     }
 
     const dispHubCount = hasDayFilter ? hubConfirmedCount : res.hubGroups.length;
@@ -1785,7 +1842,7 @@
     const targetCode = resolveQueryAirportCode(effQuery);
     const peers = targetCode && portToPeers[targetCode] ? portToPeers[targetCode] : [];
     const isRegionalOutboundHub = (targetCode === 'HKG' || targetCode === 'MFM' || targetCode === 'TPE' || targetCode === 'KHH') && !parseOdQuery(effQuery) && state.originPort !== targetCode;
-    const hasUldLock = (state.cargoHeightCm > 0) || (state.fitAcSet && state.fitAcSet.size > 0);
+    const hasUldLock = state.fitAcNone || (state.cargoHeightCm > 0) || (state.fitAcSet && state.fitAcSet.size > 0);
     const showBroadHighDeckNote = !hasUldLock && state.cargoFit === 'HIGH_DECK';
 
     if ((!targetCode || (!peers.length && !isRegionalOutboundHub)) && !hasUldLock && !showBroadHighDeckNote) {
@@ -1798,11 +1855,15 @@
     const btnParts = [];
 
     if (hasUldLock) {
-      textParts.push(
-        '<strong>已联动 ULD 实测净高与机型准入：</strong>' +
-        (state.cargoHeightCm > 0 ? ('当前按实测货物净高 <code>' + esc(state.cargoHeightCm) + ' cm</code> 精准筛线，') : '') +
-        '已自动剔除舱门限高或审单不达标的机型（如纯 <code>A330F</code> 净高上限 242 cm）。'
-      );
+      if (state.fitAcNone) {
+        textParts.push('<strong>ULD 舱门审单未匹配到可直收或特批机型：</strong>当前货物尺寸或单件重量超出本站收录 15 款标准机型准入上限，已暂停候选航线推荐。');
+      } else {
+        textParts.push(
+          '<strong>已联动 ULD 实测净高与机型准入：</strong>' +
+          (state.cargoHeightCm > 0 ? ('当前按实测货物净高 <code>' + esc(state.cargoHeightCm) + ' cm</code> 精准筛线，') : '') +
+          '已自动剔除舱门限高或审单不达标的机型（如纯 <code>A330F</code> 净高上限 242 cm）。'
+        );
+      }
       btnParts.push(
         '<button type="button" class="btn-subtle" id="btnClearUldFit">清除实测限高约束 ×</button>'
       );
@@ -1852,6 +1913,7 @@
       clearUldBtn.addEventListener('click', function () {
         state.cargoHeightCm = 0;
         state.fitAcSet.clear();
+        state.fitAcNone = false;
         updateAll();
       });
     }
@@ -1965,15 +2027,26 @@
 
       // 经停走廊汇总
       const vias = [];
+      const grpAllOriginRfs = grp.tracks.length > 0 && grp.tracks.every(isOriginRfsLeg);
       grp.tracks.forEach(function (t) {
         (t.via || []).forEach(function (v) { if (vias.indexOf(v) === -1) vias.push(v); });
       });
-      const viaHtml = vias.length
-        ? '<div class="via-line">经停 <code>' + esc(vias.join(' / ')) + '</code></div>'
-        : '<div class="via-line is-nonstop">跨境直飞</div>';
+      const viaHtml = grpAllOriginRfs
+        ? ('<div class="via-line">保税卡车驳运' + (vias.length ? (' · 经 <code>' + esc(vias.join(' / ')) + '</code>') : ' · 驳 <code>SZX / HKG</code> 装机') + '</div>')
+        : (vias.length
+            ? '<div class="via-line">经停 <code>' + esc(vias.join(' / ')) + '</code></div>'
+            : '<div class="via-line is-nonstop">跨境直飞</div>');
 
       // 分轨渲染机型、周频与班期（Freighter 永远在第一轨）
       const acBlocks = grp.tracks.map(function (l) {
+        if (isOriginRfsLeg(l)) {
+          const onwardAc = (l.ac || []).filter(function (a) { return a !== 'RFS'; });
+          const rfsAcDesc = onwardAc.length ? ('保税 RFS 卡转 → ' + onwardAc.join(' / ')) : '保税 RFS 卡车集疏';
+          return '<div class="subtrack-block">' +
+            '<div><span class="svc-tag is-wb">保税卡转 RFS（非本场起飞）</span> <span class="ac-inline">' + esc(rfsAcDesc) + '</span></div>' +
+            (l.fns ? '<div class="cell-sub fn-text">' + esc(l.fns) + '</div>' : '') +
+          '</div>';
+        }
         const isMixNose = isNoseMixedTrack(l.nose, l.nose_mixed, l.ac);
         const isMixHd = isHighDeckMixedTrack(l.high_deck, l.ac);
         const mappedTrackIds = mapRouteAcListToUldIds(l.service, l.nose, l.gauge, l.ac);
@@ -1994,6 +2067,9 @@
       }).join('');
 
       const freqBlocks = grp.tracks.map(function (l) {
+        if (isOriginRfsLeg(l)) {
+          return '<div class="subtrack-block"><strong class="freq-main">' + l.freq_plan + '/W</strong> <span class="verify-pill is-caution" title="该口岸为地面保税卡车收货站，不代表本机场实际起飞航班班次">卡转接驳</span></div>';
+        }
         const isMixNose = isNoseMixedTrack(l.nose, l.nose_mixed, l.ac);
         let fh = '';
         if (l.freq_act > 0) {
@@ -2148,6 +2224,7 @@
       const parts = [];
       if (f.fFreq > 0) parts.push('F ' + f.fFreq + '/W');
       if (f.pFreq > 0) parts.push('belly ' + f.pFreq + '/W');
+      if ((f.rfsFreq || 0) > 0 && f.fFreq === 0 && f.pFreq === 0) parts.push('卡转 ' + f.rfsFreq + '/W');
       const ccoTag = f.hasEarlyCco
         ? ' <em class="cco-mini-tag" title="该口岸含凌晨 00:00–06:00 起飞头程货机' + (f.earlyEtd ? (' (' + esc(f.earlyEtd) + ')') : '') + '，通常须前一日 D-1 晚间截单">D-1 CCO</em>'
         : '';
@@ -2595,8 +2672,10 @@
       }
       const st = gwStats[l.origin];
       const fq = l.freq_act > 0 ? l.freq_act : l.freq_plan;
-      if (l.service === 'F') st.fFreq += fq;
-      else st.bFreq += fq;
+      if (!isOriginRfsLeg(l)) {
+        if (l.service === 'F') st.fFreq += fq;
+        else st.bFreq += fq;
+      }
       st.carriers.add(l.carrier);
       st.dests.add(l.dest);
     });
@@ -3317,6 +3396,7 @@
     state.cargoFit = 'ALL';
     state.cargoHeightCm = 0;
     state.fitAcSet.clear();
+    state.fitAcNone = false;
     state.verifiedOnly = false;
     state.carriers = new Set(ALL_CARRIERS);
     state.days = new Set();
@@ -3341,7 +3421,8 @@
     if (state.originPort && state.originPort !== 'ALL') p.set('origin', state.originPort);
     if (state.cargoFit && state.cargoFit !== 'ALL') p.set('cargo', state.cargoFit);
     if (state.cargoHeightCm > 0) p.set('cargo_h', String(state.cargoHeightCm));
-    if (state.fitAcSet && state.fitAcSet.size > 0) p.set('fit_ac', Array.from(state.fitAcSet).join(','));
+    if (state.fitAcNone) p.set('fit_ac', 'NONE');
+    else if (state.fitAcSet && state.fitAcSet.size > 0) p.set('fit_ac', Array.from(state.fitAcSet).join(','));
     if (state.verifiedOnly) p.set('verified', '1');
     if (!state.includeMetro) p.set('metro', '0');
     if (state.carriers.size > 0 && state.carriers.size < ALL_CARRIERS.length) {
@@ -3825,7 +3906,9 @@
       state.cargoHeightCm = rawCargoH;
     }
     const rawFitAc = (params.get('fit_ac') || '').trim();
-    if (rawFitAc) {
+    if (rawFitAc.toUpperCase() === 'NONE') {
+      state.fitAcNone = true;
+    } else if (rawFitAc) {
       rawFitAc.split(',').map(function (s) { return s.trim().toUpperCase(); }).filter(Boolean).forEach(function (code) {
         state.fitAcSet.add(code);
       });
@@ -3943,6 +4026,7 @@
     state.cargoFit = 'ALL';
     state.cargoHeightCm = 0;
     state.fitAcSet.clear();
+    state.fitAcNone = false;
     state.verifiedOnly = false;
     state.carriers = new Set(ALL_CARRIERS);
     state.days = new Set();

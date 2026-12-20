@@ -504,11 +504,20 @@ module.exports = async function handler(req, res) {
           const prevDate = shiftDateDays(date, -1);
           const prevRes = await queryVariflightSingle(apiKey, entry.fnum, prevDate, forceRefresh);
           if (prevRes.legs.length > 0) {
+            const crossesMidnight = prevRes.legs.some((l) => {
+              const tsList = [l.ata, l.eta, l.sta, l.atd, l.etd, l.std];
+              for (const ts of tsList) {
+                const m = String(ts || '').trim().match(/^(\d{4}-\d{2}-\d{2})/);
+                if (m && m[1] >= date) return true;
+              }
+              return Boolean(l.isDeparted && !l.isArrived && !isTerminalState(l.state, l.ata));
+            });
             resItem = {
               ...prevRes,
               queriedDate: date,
               matchedDate: prevDate,
-              isPrevDayFallback: true
+              isPrevDayFallback: true,
+              isOvernightTouch: crossesMidnight
             };
           }
         }

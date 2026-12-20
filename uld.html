@@ -15900,7 +15900,10 @@ function evaluateAndRenderWorkbench() {
   if (passAcIds.length > 0 && passAcIds.length < AIRCRAFT_DB.length) {
     routeHashParams.set('fit_ac', passAcIds.join(','));
   }
-  const routesHref = `routes.html#${routeHashParams.toString()}`;
+  // 空白名单不等于未筛选，不能退回只按净高筛线。
+  const routesAction = passAcIds.length
+    ? `<a class="btn" id="wbToRoutesLink" href="routes.html#${routeHashParams.toString()}">${routeFilterLabel} →</a>`
+    : '<button type="button" class="btn" id="wbToRoutesLink" disabled>暂无适配机型，无法筛线</button>';
 
   const fmtWbCbm = v => {
     if (!(v > 0)) return '0.00';
@@ -15946,7 +15949,7 @@ function evaluateAndRenderWorkbench() {
     ${shoringHtml}
     ${pivotAlertHtml}
     <div class="wb-cta-strip">
-      <a class="btn" id="wbToRoutesLink" href="${routesHref}">${routeFilterLabel} →</a>
+      ${routesAction}
       <a class="btn" id="wbToIccsCtLink" href="${iccsHref}">核 SZX ICCS 大型 CT →</a>
       <a class="btn btn-primary" id="wbToCalcLink" href="${calcHref}">带此尺寸重量测算分泡与靠级 →</a>
     </div>
