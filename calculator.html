@@ -634,10 +634,111 @@
   <main id="main" class="page-shell">
     <div class="page-head">
       <h1>学习与实务工具</h1>
-      <p>将日常空运计费靠级规则、集装板舱门限重与跨航司时刻核查做成即开即用的交互工具。直接展开空运分泡、靠级与双渠道比价工作台，页面底部可一键切换其他工具。</p>
+      <p>将日常空运计费靠级规则、集装板舱门限重与跨航司时刻核查做成即开即用的交互工具。下方已直接展开空运分泡、靠级与双渠道比价工作台。</p>
     </div>
 
-<section class="workbench-section is-standalone" aria-label="分泡计算工作台">
+<nav class="tools-switcher" style="margin-top: 28px;" aria-label="学习工具列表">
+      <a class="tool-card" href="track.html">
+        <div>
+          <h2><span class="tool-seq-badge">1、</span>空运主单起飞通知</h2>
+          <p>提交 11 位主单号与邮箱（支持 172 · 176 · 235 · 297 · 936 等等航司），单邮箱每日 10 票，起飞、分批与拉货状态邮件送达。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入主单起飞通知 →</span>
+          <span>航司 × 邮件通知</span>
+        </div>
+      </a>
+
+      <div class="tool-card is-current" aria-current="true">
+        <div>
+          <h2><span class="tool-seq-badge">2、</span>空运分泡、阶梯靠级与双渠道比价计算器</h2>
+          <p>支持多规箱单秒贴、1:167 与 ÷6000 主单切换、分 8 成至不分泡全档总价测算、+45～+1000kg 自动靠级比选与 A/B 渠道 PK。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>正在下方工作台展开 ↓</span>
+          <span>1:167 / ÷6000</span>
+        </div>
+      </div>
+
+      <a class="tool-card" href="uld.html">
+        <div>
+          <h2><span class="tool-seq-badge">3、</span>空运 ULD 板型 3D 与客/货机舱门限重看板</h2>
+          <p>8 种常规集装板 360° 模型与实拍图、15 款主流机型 1:1 舱门过门模拟、不可叠放占板数与算垫木工作台。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入宽屏交互看板 →</span>
+          <span>8 板型 × 15 机型</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="routes.html">
+        <div>
+          <h2><span class="tool-seq-badge">4、</span>全球航司运力与航点检索引擎</h2>
+          <p>融合 28 家航司集团时刻表与航线网络，支持航点反查、货带 O-D 比选与 main-deck 舱门反向筛线。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入全球航线库 →</span>
+          <span>28 航司 × 510 站</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="winds.html">
+        <div>
+          <h2><span class="tool-seq-badge">5、</span>中国出港四季高空风向与 MTOW 载量看板</h2>
+          <p>动态可视化五大洲际货运走廊西风急流季节规律，以及欧线冬季顶风增油挤占商业 payload 算账模拟器。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入风向与载量看板 →</span>
+          <span>四季风场 × 载损模拟</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="flight-check.html">
+        <div>
+          <h2><span class="tool-seq-badge">6、</span>当日航班起降动态与延误批量核查台</h2>
+          <p>支持 Excel 航班列秒贴、3 字 ICAO 航司码自动转换、跨夜红眼 Freighter 回溯及一键生成交接简报。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入航班起降核查台 →</span>
+          <span>STD / ETD / ATD · ATA</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="battery-check.html">
+        <div>
+          <h2><span class="tool-seq-badge">7、</span>带电空运 PAX / CAO 合规自检台</h2>
+          <p>覆盖锂离子、锂金属与钠离子（PI965–970 / 976–978），含单箱电池净重反算与 2026 SoC 红线校验。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入带电合规自检台 →</span>
+          <span>PI965–970 / 976–978</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="awb.html">
+        <div>
+          <h2><span class="tool-seq-badge">8、</span>空运主单（AWB）反查校验与 SHC / 实务术语词典</h2>
+          <p>3 位前缀反查全球 143 家航司、11 位主单 Mod 7 校验位查错，内置 54 个 SHC 特货代码与 79 条空运实务术语。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入 AWB 与术语速查台 →</span>
+          <span>143 前缀 × Mod 7 × SHC</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="airports.html">
+        <div>
+          <h2><span class="tool-seq-badge">9、</span>全球货运机场地面实操档案与滞仓试算台</h2>
+          <p>拆解 12 座核心货运口岸的口岸格局、货站拆板、RFS 卡转、旺季拉货与清关红线，内置滞仓费试算与多口岸对比。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入机场地面档案 →</span>
+          <span>12 口岸 × 6 维骨架</span>
+        </div>
+      </a>
+    </nav>
+
+    <section class="workbench-section is-standalone" aria-label="分泡计算工作台">
       <div class="workbench-sheet">
         <div class="preset-bar">
           <span class="preset-label" id="calc-standard-title">空运分泡与总运费实时测算（无需勾选确认，输入即算）</span>
@@ -1028,107 +1129,6 @@
         </div>
       </div>
     </section>
-  
-    <nav class="tools-switcher" style="margin-top: 28px;" aria-label="学习工具列表">
-      <a class="tool-card" href="track.html">
-        <div>
-          <h2><span class="tool-seq-badge">1、</span>空运主单起飞通知</h2>
-          <p>首批直连 172 CV · 176 EK · 235 TK · 297 CI · 936 D0 主单，单邮箱每日 10 票，起飞、分批与拉货状态邮件送达。</p>
-        </div>
-        <div class="tool-card-foot">
-          <span>进入主单起飞通知 →</span>
-          <span>5 航司 × 邮件通知</span>
-        </div>
-      </a>
-
-      <div class="tool-card is-current" aria-current="true">
-        <div>
-          <h2><span class="tool-seq-badge">2、</span>空运分泡、阶梯靠级与双渠道比价计算器</h2>
-          <p>支持多规箱单秒贴、1:167 与 ÷6000 主单切换、分 8 成至不分泡全档总价测算、+45～+1000kg 自动靠级比选与 A/B 渠道 PK。</p>
-        </div>
-        <div class="tool-card-foot">
-          <span>正在上方工作台展开 ↑</span>
-          <span>1:167 / ÷6000</span>
-        </div>
-      </div>
-
-      <a class="tool-card" href="uld.html">
-        <div>
-          <h2><span class="tool-seq-badge">3、</span>空运 ULD 板型 3D 与客/货机舱门限重看板</h2>
-          <p>8 种常规集装板 360° 模型与实拍图、15 款主流机型 1:1 舱门过门模拟、不可叠放占板数与算垫木工作台。</p>
-        </div>
-        <div class="tool-card-foot">
-          <span>进入宽屏交互看板 →</span>
-          <span>8 板型 × 15 机型</span>
-        </div>
-      </a>
-
-      <a class="tool-card" href="routes.html">
-        <div>
-          <h2><span class="tool-seq-badge">4、</span>全球航司运力与航点检索引擎</h2>
-          <p>融合 28 家航司集团时刻表与航线网络，支持航点反查、货带 O-D 比选与 main-deck 舱门反向筛线。</p>
-        </div>
-        <div class="tool-card-foot">
-          <span>进入全球航线库 →</span>
-          <span>28 航司 × 510 站</span>
-        </div>
-      </a>
-
-      <a class="tool-card" href="winds.html">
-        <div>
-          <h2><span class="tool-seq-badge">5、</span>中国出港四季高空风向与 MTOW 载量看板</h2>
-          <p>动态可视化五大洲际货运走廊西风急流季节规律，以及欧线冬季顶风增油挤占商业 payload 算账模拟器。</p>
-        </div>
-        <div class="tool-card-foot">
-          <span>进入风向与载量看板 →</span>
-          <span>四季风场 × 载损模拟</span>
-        </div>
-      </a>
-
-      <a class="tool-card" href="flight-check.html">
-        <div>
-          <h2><span class="tool-seq-badge">6、</span>当日航班起降动态与延误批量核查台</h2>
-          <p>支持 Excel 航班列秒贴、3 字 ICAO 航司码自动转换、跨夜红眼 Freighter 回溯及一键生成交接简报。</p>
-        </div>
-        <div class="tool-card-foot">
-          <span>进入航班起降核查台 →</span>
-          <span>STD / ETD / ATD · ATA</span>
-        </div>
-      </a>
-
-      <a class="tool-card" href="battery-check.html">
-        <div>
-          <h2><span class="tool-seq-badge">7、</span>带电空运 PAX / CAO 合规自检台</h2>
-          <p>覆盖锂离子、锂金属与钠离子（PI965–970 / 976–978），含单箱电池净重反算与 2026 SoC 红线校验。</p>
-        </div>
-        <div class="tool-card-foot">
-          <span>进入带电合规自检台 →</span>
-          <span>PI965–970 / 976–978</span>
-        </div>
-      </a>
-
-      <a class="tool-card" href="awb.html">
-        <div>
-          <h2><span class="tool-seq-badge">8、</span>空运主单（AWB）反查校验与 SHC / 实务术语词典</h2>
-          <p>3 位前缀反查全球 143 家航司、11 位主单 Mod 7 校验位查错，内置 54 个 SHC 特货代码与 79 条空运实务术语。</p>
-        </div>
-        <div class="tool-card-foot">
-          <span>进入 AWB 与术语速查台 →</span>
-          <span>143 前缀 × Mod 7 × SHC</span>
-        </div>
-      </a>
-
-      <a class="tool-card" href="airports.html">
-        <div>
-          <h2><span class="tool-seq-badge">9、</span>全球货运机场地面实操档案与滞仓试算台</h2>
-          <p>拆解 12 座核心货运口岸的口岸格局、货站拆板、RFS 卡转、旺季拉货与清关红线，内置滞仓费试算与多口岸对比。</p>
-        </div>
-        <div class="tool-card-foot">
-          <span>进入机场地面档案 →</span>
-          <span>12 口岸 × 6 维骨架</span>
-        </div>
-      </a>
-    </nav>
   </main>
 
   <footer class="site-footer">

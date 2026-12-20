@@ -763,7 +763,7 @@
       els.validCount.textContent = '已通过校验 ' + res.validItems.length + ' 票';
 
       if (res.tokens.length === 0) {
-        els.tokenFeedback.innerHTML = '<span style="color:var(--muted);">一期直连支持 5 家航司主单（<strong>172 CV · 176 EK · 235 TK · 297 CI · 936 D0</strong>），输入后自动核验第 11 位 Mod 7 校验码；其余航司及中国大陆航司暂未接入。</span>';
+        els.tokenFeedback.innerHTML = '<span style="color:var(--muted);">输入单号后自动识别航司前缀（支持 172 · 176 · 235 · 297 · 936 等等航司）并核验第 11 位 Mod 7 校验码，但是<strong style="color:var(--status-err);font-weight:700;">目前暂时不支持中国大陆航司</strong>。</span>';
         return res;
       }
 
