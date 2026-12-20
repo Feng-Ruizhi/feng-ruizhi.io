@@ -1881,17 +1881,15 @@ def enrich_clusters(
             to_translate.append(cl)
 
     if to_translate and (gemini_key or openai_key):
-        # 控制单批条数（6 条/批），避免 Gemini 3 Preview 默认深度思考模式下 15 条大包超过单次 HTTP 读超时导致整批最新动态漏编
-        batch_size = 6
+        # 控制单批条数（4 条/批），避免 Gemini 3 Preview 默认深度思考模式下大包超过单次 HTTP 读超时导致整批最新动态漏编
+        batch_size = 4
         for i in range(0, len(to_translate), batch_size):
             batch = to_translate[i : i + batch_size]
             batch_ok = False
             for attempt in range(2):
                 try:
                     if gemini_key:
-                        retry_model = gemini_model
-                        if attempt > 0 and not retry_model:
-                            retry_model = "gemini-2.5-flash"
+                        retry_model = gemini_model or ("gemini-flash-latest" if attempt > 0 else "")
                         res_list, used_m = call_gemini_api(gemini_key, batch, model=retry_model)
                         engine_mode = f"gemini:{used_m}"
                     else:
@@ -1906,12 +1904,12 @@ def enrich_clusters(
                 except Exception as exc:
                     print(f"[WARN] LLM batch {i // batch_size + 1} attempt {attempt + 1} failed: {exc}", file=sys.stderr)
                     time.sleep(2)
-            # 若整批仍超时，自动拆分为 3 条微批兜底，确保最新日期新闻绝不因单批超时整包丢失
-            if not batch_ok and len(batch) > 3 and gemini_key:
-                for sub_idx in range(0, len(batch), 3):
-                    sub_batch = batch[sub_idx : sub_idx + 3]
+            # 若整批仍超时，自动拆分为 2 条微批兜底，确保最新日期新闻绝不因单批超时整包丢失
+            if not batch_ok and len(batch) > 2 and gemini_key:
+                for sub_idx in range(0, len(batch), 2):
+                    sub_batch = batch[sub_idx : sub_idx + 2]
                     try:
-                        res_list, used_m = call_gemini_api(gemini_key, sub_batch, model=gemini_model or "gemini-2.5-flash")
+                        res_list, used_m = call_gemini_api(gemini_key, sub_batch, model=gemini_model)
                         engine_mode = f"gemini:{used_m}"
                         if isinstance(res_list, list):
                             for r in res_list:
