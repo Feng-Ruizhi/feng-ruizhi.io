@@ -307,7 +307,9 @@
               var entry = link.closest(".home-tools-bento")
                 ? "首页九宫格"
                 : link.closest(".tools-switcher")
-                  ? "工具底部切换栏"
+                  ? pathname.indexOf("tools.html") !== -1
+                    ? "学习工具总台"
+                    : "工具底部切换栏"
                   : "快捷入口";
               trackEvent("点击实务工具", { tool: toolName, entry: entry });
               return;

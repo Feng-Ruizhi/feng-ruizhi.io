@@ -116,6 +116,7 @@
     }
     if (path.indexOf("routes.html") !== -1) return "全球航线库总台";
     if (path.indexOf("uld.html") !== -1) return "ULD 舱门限重速查";
+    if (path.indexOf("tools.html") !== -1) return "空运学习与实务工具总台";
     if (path.indexOf("calculator.html") !== -1) return "分泡与阶梯靠级计算器";
     if (path.indexOf("awb.html") !== -1) return "AWB 三字前缀与 SHC 速查";
     if (path.indexOf("battery-check.html") !== -1) return "锂电池 PAX / CAO 合规自检";
