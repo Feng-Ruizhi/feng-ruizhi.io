@@ -58,16 +58,16 @@ jobs:
 
       - name: Commit and push updated news data (trigger Vercel auto-deploy)
         run: |
-          if [ -z "$(git status --porcelain daily-news-data.js data/daily-news/ daily-news.html index.html)" ]; then
+          if [ -z "$(git status --porcelain daily-news-data.js data/daily-news/ daily-news.html index.html bot-intel.html)" ]; then
             echo "No news updates detected; skipping commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add daily-news-data.js data/daily-news/ daily-news.html index.html
+          git add daily-news-data.js data/daily-news/ daily-news.html index.html bot-intel.html
           STAMP="$(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M BJT')"
           git commit -m "chore(daily-news): auto-update global air cargo news (${STAMP})"
-          git pull --rebase origin main
+          git pull --rebase --autostash origin main
           git push origin HEAD:main
 
       - name: Auto-close open health alert issue on recovery
