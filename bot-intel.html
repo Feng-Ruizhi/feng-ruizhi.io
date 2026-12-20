@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bot 增量快讯｜每日空运增量情报｜冯瑞智</title>
-  <meta name="description" content="冯瑞智 6 个 Grok Bot 的空运与物流增量情报看板：只保留尚未出现在每日新闻中的快讯，按 Bot 来源、板块、区域与核验状态筛选，时间均为北京时间。">
+  <title>FRZ- Bot 增量快讯｜每日空运增量情报｜冯瑞智</title>
+  <meta name="description" content="冯瑞智 FRZ- Bot 的空运与物流增量情报看板：只保留尚未出现在每日新闻中的快讯，按板块、区域与核验状态筛选，时间均为北京时间。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=20261220-1">
   <link rel="canonical" href="https://fengruizhi.cc/bot-intel.html">
   <meta name="robots" content="index,follow">
-  <meta property="og:title" content="Bot 增量快讯｜每日空运增量情报｜冯瑞智">
-  <meta property="og:description" content="6 个 Grok Bot 整理的空运与物流增量情报，已隐藏与每日新闻重复的条目，时间均为北京时间。">
+  <meta property="og:title" content="FRZ- Bot 增量快讯｜每日空运增量情报｜冯瑞智">
+  <meta property="og:description" content="FRZ- Bot 整理的空运与物流增量情报，已隐藏与每日新闻重复的条目，时间均为北京时间。">
   <meta property="og:image" content="https://fengruizhi.cc/og-cover.png">
   <meta property="og:url" content="https://fengruizhi.cc/bot-intel.html">
   <meta property="og:type" content="website">
@@ -18,9 +18,9 @@
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Bot 增量快讯｜每日空运增量情报",
+    "name": "FRZ- Bot 增量快讯｜每日空运增量情报",
     "url": "https://fengruizhi.cc/bot-intel.html",
-    "description": "汇总 6 个 Grok Bot 的空运与物流增量情报，隐藏已出现在每日新闻中的重复条目。",
+    "description": "汇总 FRZ- Bot 的空运与物流增量情报，隐藏已出现在每日新闻中的重复条目。",
     "inLanguage": "zh-CN",
     "author": {
       "@type": "Person",
@@ -461,7 +461,7 @@
       <nav class="site-nav" aria-label="主导航">
         <a href="index.html">首页</a>
         <a href="daily-news.html">每日新闻动态</a>
-        <a href="bot-intel.html" aria-current="page">Bot 增量快讯</a>
+        <a href="bot-intel.html" aria-current="page">FRZ- Bot 增量快讯</a>
         <a href="notes.html">笔记</a>
         <a href="routes.html">航线库</a>
         <a href="calculator.html">学习工具</a>
@@ -476,8 +476,8 @@
         <span class="bi-live-dot" aria-hidden="true"></span>
         <span>BOT INTEL · 每日空运增量情报</span>
       </div>
-      <h1>Bot 增量快讯</h1>
-      <p>汇总 6 个 Grok Bot 推送的空运、空域与物流情报。仅收录经官方或主流媒体证实的增量情报，未核实线索不上站；已出现在每日新闻中的重复条目自动隐藏。</p>
+      <h1>FRZ- Bot 增量快讯</h1>
+      <p>汇总 FRZ- Bot 推送的空运、空域与物流情报。仅收录经官方或主流媒体证实的增量情报，未核实线索不上站；已出现在每日新闻中的重复条目自动隐藏。</p>
       <div class="bi-switch">
         <span>需要查看云端每日巡检全量动态？</span>
         <a href="daily-news.html">打开每日新闻 →</a>
@@ -495,16 +495,13 @@
     <section class="bi-console" aria-label="增量快讯检索与多维筛选">
       <div class="bi-search-row">
         <div class="bi-search-wrap">
-          <input id="bi-search-input" class="bi-search-input" type="search" maxlength="48" placeholder="搜标题、机场、航司或关键词" aria-label="搜索 Bot 增量快讯">
+          <input id="bi-search-input" class="bi-search-input" type="search" maxlength="48" placeholder="搜标题、机场、航司或关键词" aria-label="搜索 FRZ- Bot 增量快讯">
         </div>
         <div class="bi-action-btns">
           <button type="button" class="bi-btn is-tinted" id="bi-btn-share">分享链接</button>
           <button type="button" class="bi-btn" id="bi-btn-reset">重置</button>
         </div>
       </div>
-
-      <p class="bi-filter-label">按 Bot 来源筛选</p>
-      <div class="bi-chip-bar" id="bi-bot-bar" role="tablist" aria-label="按 Bot 来源筛选"></div>
 
       <p class="bi-filter-label">按业务板块筛选</p>
       <div class="bi-chip-bar" id="bi-cat-bar" role="tablist" aria-label="按业务板块筛选"></div>
@@ -539,18 +536,18 @@
     </section>
 
     <div class="bi-summary-bar" aria-live="polite">
-      <span id="bi-result-summary">正在加载 Bot 增量快讯…</span>
+      <span id="bi-result-summary">正在加载 FRZ- Bot 增量快讯…</span>
       <span id="bi-toast" class="bi-toast" hidden></span>
     </div>
 
     <div id="bi-feed-container">
       <noscript>
-        <div class="bi-empty">请启用浏览器 JavaScript 以浏览和筛选 Bot 增量快讯。</div>
+        <div class="bi-empty">请启用浏览器 JavaScript 以浏览和筛选 FRZ- Bot 增量快讯。</div>
       </noscript>
     </div>
 
     <div class="bi-disclaimer">
-      说明与免责：本页情报来自 6 个 Grok Bot 的增量整理，时间一律按北京时间（Asia/Shanghai）标注。仅收录经官方或主流媒体证实的增量情报，未核实线索不上站。具体航班时刻、机场运行与口岸政策请以航司、机场及监管机构当日公告为准。已收录进 <a href="daily-news.html">每日新闻</a> 的重复事件不会在本页重复展示。
+      说明与免责：本页情报来自 FRZ- Bot 的增量整理，时间一律按北京时间（Asia/Shanghai）标注。仅收录经官方或主流媒体证实的增量情报，未核实线索不上站。具体航班时刻、机场运行与口岸政策请以航司、机场及监管机构当日公告为准。已收录进 <a href="daily-news.html">每日新闻</a> 的重复事件不会在本页重复展示。
     </div>
   </main>
 
@@ -560,7 +557,7 @@
       <div class="footer-links">
         <a href="index.html">返回首页</a>
         <a href="daily-news.html">空运每日动态</a>
-        <a href="bot-intel.html">Bot 增量快讯</a>
+        <a href="bot-intel.html">FRZ- Bot 增量快讯</a>
         <a href="notes.html">实务笔记</a>
         <a href="routes.html">全球航线库</a>
         <a href="track.html">主单起飞通知</a>
@@ -578,7 +575,7 @@
   </footer>
 
   <script src="bot-news-data.js?v=20261220-1642" defer></script>
-  <script src="bot-intel.js?v=20261220-4" defer></script>
+  <script src="bot-intel.js?v=20261220-5" defer></script>
   <script src="feedback-board.js?v=20261218-1" defer></script>
 </body>
 </html>

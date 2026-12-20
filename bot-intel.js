@@ -2,15 +2,6 @@
 (function () {
   "use strict";
 
-  var BOT_ORDER = [
-    "me-airspace",
-    "x-aircargo",
-    "linkedin",
-    "aircargo-morning",
-    "acnews-loadstar",
-    "x-aviation7"
-  ];
-
   var CATEGORY_ORDER = [
     "突发与异常",
     "航线与运力",
@@ -36,14 +27,11 @@
 
   var state = {
     q: "",
-    bot: "",
     cat: "",
     region: "",
     ver: "",
     focusId: "",
     items: [],
-    bots: [],
-    botNameById: {},
     stats: {},
     updatedAtBjt: ""
   };
@@ -86,7 +74,6 @@
     var raw = (window.location.hash || "").replace(/^#/, "");
     if (!raw) {
       state.q = "";
-      state.bot = "";
       state.cat = "";
       state.region = "";
       state.ver = "";
@@ -98,7 +85,6 @@
     }
     var params = new URLSearchParams(raw);
     state.q = (params.get("q") || "").trim();
-    state.bot = (params.get("bot") || "").trim();
     state.cat = (params.get("cat") || "").trim();
     state.region = (params.get("region") || "").trim();
     state.ver = (params.get("ver") || "").trim();
@@ -110,7 +96,6 @@
   function syncStateToHash() {
     var params = new URLSearchParams();
     if (state.q) params.set("q", state.q);
-    if (state.bot) params.set("bot", state.bot);
     if (state.cat) params.set("cat", state.cat);
     if (state.region) params.set("region", state.region);
     if (state.ver) params.set("ver", state.ver);
@@ -130,18 +115,8 @@
     }
   }
 
-  function itemHasBot(item, botId) {
-    if (!botId) return true;
-    var ids = Array.isArray(item.botIds) ? item.botIds : [];
-    if (ids.indexOf(botId) !== -1) return true;
-    var names = Array.isArray(item.bots) ? item.bots : [];
-    var botName = state.botNameById[botId] || "";
-    return Boolean(botName && names.indexOf(botName) !== -1);
-  }
-
   function matchesBaseFilters(item, ignore) {
     ignore = ignore || {};
-    if (!ignore.bot && state.bot && !itemHasBot(item, state.bot)) return false;
     if (!ignore.cat && state.cat && item.category !== state.cat) return false;
     if (!ignore.region && state.region && item.region !== state.region) return false;
     if (!ignore.ver && state.ver && item.verification !== state.ver) return false;
@@ -223,29 +198,6 @@
         onPick(entry.key);
       });
       bar.appendChild(btn);
-    });
-  }
-
-  function renderBotBar() {
-    var counts = { "": 0 };
-    state.bots.forEach(function (b) { counts[b.id] = 0; });
-    state.items.forEach(function (it) {
-      if (!matchesBaseFilters(it, { bot: true })) return;
-      counts[""] += 1;
-      state.bots.forEach(function (b) {
-        if (itemHasBot(it, b.id)) counts[b.id] += 1;
-      });
-    });
-
-    var entries = [{ key: "", label: "全部", count: counts[""] || 0 }];
-    state.bots.forEach(function (b) {
-      entries.push({ key: b.id, label: b.name, count: counts[b.id] || 0 });
-    });
-    renderChipBar("bi-bot-bar", entries, state.bot, function (key) {
-      state.bot = key;
-      state.focusId = "";
-      syncStateToHash();
-      renderAll();
     });
   }
 
@@ -366,14 +318,7 @@
 
   function emptyMessage(filtered) {
     if (filtered.length) return "";
-    if (state.bot) {
-      var botName = state.botNameById[state.bot] || "该 Bot";
-      var botTotal = state.items.filter(function (it) { return itemHasBot(it, state.bot); }).length;
-      if (botTotal === 0) {
-        return "「" + botName + "」本期没有可上站的增量条目。未获官方或主流媒体证实的线索不会发布，可切换其他 Bot 或点击“重置”查看全部已证实增量。";
-      }
-    }
-    return "当前筛选条件下没有匹配的增量快讯，可点击“重置”查看全部 Bot 增量情报。";
+    return "当前筛选条件下没有匹配的增量快讯，可点击“重置”查看全部已证实增量。";
   }
 
   function renderFeedList(filtered) {
@@ -383,7 +328,6 @@
     container.textContent = "";
 
     var filterParts = [];
-    if (state.bot) filterParts.push(state.botNameById[state.bot] || state.bot);
     if (state.cat) filterParts.push(state.cat);
     if (state.region) filterParts.push(state.region);
     if (state.ver) filterParts.push(state.ver);
@@ -464,9 +408,6 @@
       VERIFICATION_ORDER
     ), state.ver);
 
-    if (state.bot && !state.botNameById[state.bot]) state.bot = "";
-
-    renderBotBar();
     renderCategoryBar();
     var filtered = getFilteredItems();
     renderFeedList(filtered);
@@ -480,24 +421,6 @@
     }
   }
 
-  function orderedBots(rawBots) {
-    var byId = {};
-    (rawBots || []).forEach(function (b) {
-      if (b && b.id) byId[b.id] = b;
-    });
-    var out = [];
-    BOT_ORDER.forEach(function (id) {
-      if (byId[id]) {
-        out.push(byId[id]);
-        delete byId[id];
-      }
-    });
-    Object.keys(byId).forEach(function (id) {
-      out.push(byId[id]);
-    });
-    return out;
-  }
-
   function init() {
     syncMobileNavMask();
 
@@ -507,11 +430,6 @@
       it._ts = parseBjtTs(it.publishedBjt || it.date);
     });
     state.items.sort(function (a, b) { return (b._ts || 0) - (a._ts || 0); });
-    state.bots = orderedBots(data.bots);
-    state.botNameById = {};
-    state.bots.forEach(function (b) {
-      state.botNameById[b.id] = b.name || b.id;
-    });
     state.stats = data.stats || {};
     state.updatedAtBjt = data.updatedAtBjt || "";
 
@@ -577,7 +495,6 @@
     if (resetBtn) {
       resetBtn.addEventListener("click", function () {
         state.q = "";
-        state.bot = "";
         state.cat = "";
         state.region = "";
         state.ver = "";
@@ -610,17 +527,16 @@
       });
     }
 
-    ["bi-bot-bar", "bi-cat-bar"].forEach(function (id) {
-      var bar = document.getElementById(id);
-      if (!bar) return;
+    var catBar = document.getElementById("bi-cat-bar");
+    if (catBar) {
       var syncMask = function () {
-        var atEnd = bar.scrollWidth <= bar.clientWidth + 3 || bar.scrollLeft + bar.clientWidth >= bar.scrollWidth - 4;
-        bar.classList.toggle("is-at-end", atEnd);
+        var atEnd = catBar.scrollWidth <= catBar.clientWidth + 3 || catBar.scrollLeft + catBar.clientWidth >= catBar.scrollWidth - 4;
+        catBar.classList.toggle("is-at-end", atEnd);
       };
-      bar.addEventListener("scroll", syncMask, { passive: true });
+      catBar.addEventListener("scroll", syncMask, { passive: true });
       window.addEventListener("resize", syncMask);
       setTimeout(syncMask, 60);
-    });
+    }
 
     var mobileToggle = document.getElementById("bi-mobile-filter-toggle");
     var subFilters = document.getElementById("bi-sub-filters");
