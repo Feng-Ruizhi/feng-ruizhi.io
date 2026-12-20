@@ -169,7 +169,7 @@ PURE_NON_AIR_NOISE = re.compile(
     r"(\bcontainer\s+ship|\bcontainership\b|\bboxship\b|\bmaritime\s+shipping|\btruckload\b|\bltl\s+carrier\b|"
     r"\brail\s+intermodal|\bdelivery\s+driver|\bparcel\s+locker|\bcruise\s+ship|\bbusiness\s+jet|\blearjet\b|"
     r"\bsank\s+in\s+\d{4}\b|\bshipwreck\b|\boiled\s+birds\b|\braw\s+cashew\b|\bport\s+authority\s+handled\b|\bseaport\b|"
-    r"\bgreat\s+lakes\s+freighter|\bst\.\s*marys\s+river|零星材料采购|招标公告|怎么走|能运.+吗|"
+    r"\bgreat\s+lakes\s+freighter|\bst\.\s*marys\s+river|\btug(?:boat)?\b|\bbulk\s+carrier\b|零星材料采购|招标公告|怎么走|能运.+吗|"
     r"\bmongla\s+port\b|\bjetty\s+pact\b|\beBL\s+adoption\b|\bbird\s+strike\b|\blightning\s+strike\b|"
     r"\bport\s+of\s+(?:los\s+angeles|long\s+beach|rotterdam|antwerp|hamburg|savannah|felixstowe)\b|"
     r"\bsanta\s+monica\s+airport\b|\bdrone\s+incursion|\blng\s+cargo\s+handling\b)",
@@ -1578,10 +1578,11 @@ def has_cjk(s: str) -> bool:
 RAW_SEO_TITLE_RE = re.compile(
     r"(_新浪|_腾讯|_网易|_搜狐|7x24快讯|\|[A-Za-z0-9\u4e00-\u9fff]{1,12}\|[A-Za-z0-9\u4e00-\u9fff]{1,12})"
 )
+NON_AVIATION_CURATED_RE = re.compile(r"(非空运|水运船舶|散货船|内水大湖|未涉及航空货运|拖船协助货船)")
 
 
 def is_genuinely_curated(it: dict[str, Any]) -> bool:
-    """校验条目是否真正完成了中文结构化精编（拦截未精编的中文门户标题复读稿与 SEO 尾巴）。"""
+    """校验条目是否真正完成了中文结构化精编（拦截未精编的中文门户标题复读稿、SEO 尾巴及内河水运散货船误报）。"""
     if not it or not it.get("curated"):
         return False
     title = (it.get("title") or "").strip()
@@ -1593,6 +1594,8 @@ def is_genuinely_curated(it: dict[str, Any]) -> bool:
     if summary == title or (raw_title and summary == raw_title):
         return False
     if RAW_SEO_TITLE_RE.search(title):
+        return False
+    if NON_AVIATION_CURATED_RE.search(f"{title} {summary} {highlight}"):
         return False
     return True
 

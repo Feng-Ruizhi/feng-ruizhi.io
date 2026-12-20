@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
   "updatedAtBjt": "2026-12-20 14:38",
-  "count": 121,
+  "count": 120,
   "items": [
     {
       "id": "2026-12-20-670b85e1",
@@ -473,36 +473,6 @@
           "kind": "route"
         }
       ],
-      "curated": true
-    },
-    {
-      "id": "2026-12-19-ee07167c",
-      "title": "北美五大湖区拖船协助货船Sam Laud脱困保障航道安全",
-      "rawTitle": "Tug Rebecca Lynn assists freighter Sam Laud",
-      "summary": "拖船Rebecca Lynn在北美五大湖区对自卸散货船Sam Laud展开拖带协助作业。该事件为水运船舶辅助操作，未涉及航空货运与民航机场运行体系。",
-      "highlight": "该情报主体实为内水大湖散货散运船舶，非空运Freighter，空运货代无需调整配载。",
-      "category": "突发与异常",
-      "region": "北美",
-      "statusTag": "运行预警",
-      "publishedUtc": "2026-12-18T22:26:35Z",
-      "publishedDate": "2026-12-19",
-      "publishedBjt": "2026-12-19 06:26",
-      "pubTs": 1797632795,
-      "airports": [],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "MasonCountyPress.com",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPQy0tVWI5a0E5QjY1WWE0VmRlbkQ3XzR3TVhydVBjd2V2SWJHelZtNXlBZGktWEFFV2E5RHhkNFdXaXBxOUd0T1h4QVhfdFRKaDFnR0R5RURLdl9jbTZoMDZnTnIyVV8yRGJCZUd5LUhCMmx0dkwxQ3VMei1aUXNDUGVVUHUwaV8yZ2xSTm9KdVk4QQ?oc=5",
-          "date": "2026-12-19",
-          "direct": false,
-          "social": false
-        }
-      ],
-      "sourceCount": 1,
-      "isSocialLead": false,
-      "jumps": [],
       "curated": true
     },
     {
