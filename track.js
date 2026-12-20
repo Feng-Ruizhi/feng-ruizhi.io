@@ -10,90 +10,2533 @@
   var DAILY_LIMIT_PER_EMAIL = 10;
 
   var GREEN_CARRIERS = {
-    '172': {
-      prefix: '172',
-      iata: 'CV',
-      icao: 'CLX',
-      cn: '卢森堡货运航空',
-      en: 'Cargolux',
-      page: 'carriers/cv.html',
-      portalUrl: 'https://www.cargolux.com/',
-      portalName: 'Cargolux 官方 Track & Trace'
+    "160": {
+      "prefix": "160",
+      "iata": "CX",
+      "icao": "CPA",
+      "cn": "国泰航空 / 国泰货运",
+      "en": "Cathay Pacific / Cathay Cargo",
+      "page": "carriers/cx.html",
+      "portalUrl": "https://www.cathaycargo.com/",
+      "portalName": "国泰货运官方 Track & Trace"
     },
-    '176': {
-      prefix: '176',
-      iata: 'EK',
-      icao: 'UAE',
-      cn: '阿联酋航空货运',
-      en: 'Emirates SkyCargo',
-      page: 'carriers/ek.html',
-      portalUrl: 'https://eskycargo.emirates.com/',
-      portalName: 'e-SkyCargo 官方运单门户'
+    "297": {
+      "prefix": "297",
+      "iata": "CI",
+      "icao": "CAL",
+      "cn": "中华航空 / 华航货运",
+      "en": "China Airlines Cargo",
+      "page": "carriers/ci.html",
+      "portalUrl": "https://icargowebportal.china-airlines.com/icargoneoportal/app/#/app",
+      "portalName": "华航 iCargo 官方门户"
     },
-    '235': {
-      prefix: '235',
-      iata: 'TK',
-      icao: 'THY',
-      cn: '土耳其航空货运',
-      en: 'Turkish Cargo',
-      page: 'carriers/tk.html',
-      portalUrl: 'https://www.turkishcargo.com/en/cargo-tracking',
-      portalName: 'Turkish Cargo 官方运单追踪'
+    "695": {
+      "prefix": "695",
+      "iata": "BR",
+      "icao": "EVA",
+      "cn": "长荣航空 / 长荣货运",
+      "en": "EVA Air Cargo",
+      "page": "carriers/br.html",
+      "portalUrl": "https://www.brcargo.com/",
+      "portalName": "长荣货运官方运单查询"
     },
-    '297': {
-      prefix: '297',
-      iata: 'CI',
-      icao: 'CAL',
-      cn: '中华航空货运',
-      en: 'China Airlines Cargo',
-      page: 'carriers/ci.html',
-      portalUrl: 'https://icargowebportal.china-airlines.com/icargoneoportal/app/#/app',
-      portalName: '华航 iCargo 官方门户'
+    "618": {
+      "prefix": "618",
+      "iata": "SQ",
+      "icao": "SIA",
+      "cn": "新加坡航空 / 新航货运",
+      "en": "Singapore Airlines Cargo",
+      "page": "carriers/sq.html",
+      "portalUrl": "https://www.siacargo.com/",
+      "portalName": "新航货运官方 Track & Trace"
     },
-    '936': {
-      prefix: '936',
-      iata: 'D0',
-      icao: 'DHK',
-      cn: 'DHL 英国航空',
-      en: 'DHL Aviation',
-      page: 'carriers/d0.html',
-      portalUrl: 'https://aviationcargo.dhl.com/track',
-      portalName: 'DHL Aviation 官方运单追踪'
+    "180": {
+      "prefix": "180",
+      "iata": "KE",
+      "icao": "KAL",
+      "cn": "大韩航空 / 大韩货运",
+      "en": "Korean Air Cargo",
+      "page": "carriers/ke.html",
+      "portalUrl": "https://cargo.koreanair.com/tracking",
+      "portalName": "大韩货运官方运单追踪"
+    },
+    "994": {
+      "prefix": "994",
+      "iata": "KJ",
+      "icao": "AZP",
+      "cn": "韩国 AirZeta 货运",
+      "en": "AIRZETA (ex-Air Incheon)",
+      "page": "carriers/kj.html",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=994",
+      "portalName": "韩国 AirZeta 货运 运单查询参考"
+    },
+    "205": {
+      "prefix": "205",
+      "iata": "NH",
+      "icao": "ANA",
+      "cn": "全日空 / ANA Cargo",
+      "en": "All Nippon Airways (ANA)",
+      "page": "carriers/nh-kz.html",
+      "portalUrl": "https://www.anacargo.jp/en/",
+      "portalName": "全日空货运官方追踪"
+    },
+    "933": {
+      "prefix": "933",
+      "iata": "KZ",
+      "icao": "NCA",
+      "cn": "日本货物航空（日货航）",
+      "en": "Nippon Cargo Airlines (NCA)",
+      "page": "carriers/nh-kz.html",
+      "portalUrl": "https://www.nca.aero/e/index.html",
+      "portalName": "日本货物航空 NCA 官方追踪"
+    },
+    "172": {
+      "prefix": "172",
+      "iata": "CV",
+      "icao": "CLX",
+      "cn": "卢森堡货运航空",
+      "en": "Cargolux Airlines",
+      "page": "carriers/cv.html",
+      "portalUrl": "https://www.cargolux.com/",
+      "portalName": "Cargolux 官方 Track & Trace"
+    },
+    "356": {
+      "prefix": "356",
+      "iata": "C8",
+      "icao": "ICV",
+      "cn": "卢森堡货运意大利（Cargolux Italia）",
+      "en": "Cargolux Italia",
+      "page": "carriers/cv.html",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=356",
+      "portalName": "卢森堡货运意大利（Cargolux Italia） 运单查询参考"
+    },
+    "020": {
+      "prefix": "020",
+      "iata": "LH",
+      "icao": "DLH",
+      "cn": "汉莎航空 / 汉莎货运",
+      "en": "Lufthansa / Lufthansa Cargo",
+      "page": "carriers/lh.html",
+      "portalUrl": "https://www.lufthansa-cargo.com/",
+      "portalName": "汉莎货运官方 eTracking"
+    },
+    "125": {
+      "prefix": "125",
+      "iata": "BA",
+      "icao": "BAW",
+      "cn": "英国航空（IAG Cargo）",
+      "en": "British Airways (IAG Cargo)",
+      "page": "carriers/iag.html",
+      "portalUrl": "https://www.iagcargo.com/",
+      "portalName": "IAG Cargo 官方运单追踪"
+    },
+    "075": {
+      "prefix": "075",
+      "iata": "IB",
+      "icao": "IBE",
+      "cn": "伊比利亚航空（IAG Cargo）",
+      "en": "Iberia (IAG Cargo)",
+      "page": "carriers/iag.html",
+      "portalUrl": "https://www.iagcargo.com/",
+      "portalName": "IAG Cargo 官方运单追踪"
+    },
+    "053": {
+      "prefix": "053",
+      "iata": "EI",
+      "icao": "EIN",
+      "cn": "爱尔兰航空（IAG Cargo）",
+      "en": "Aer Lingus (IAG Cargo)",
+      "page": "carriers/iag.html",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=053",
+      "portalName": "爱尔兰航空（IAG Cargo） 运单查询参考"
+    },
+    "001": {
+      "prefix": "001",
+      "iata": "AA",
+      "icao": "AAL",
+      "cn": "美国航空货运",
+      "en": "American Airlines Cargo",
+      "page": "carriers/aa.html",
+      "portalUrl": "https://www.aacargo.com/",
+      "portalName": "美航货运官方 Track Shipments"
+    },
+    "235": {
+      "prefix": "235",
+      "iata": "TK",
+      "icao": "THY",
+      "cn": "土耳其航空 / 土航货运",
+      "en": "Turkish Airlines / Turkish Cargo",
+      "page": "carriers/tk.html",
+      "portalUrl": "https://www.turkishcargo.com/en/cargo-tracking",
+      "portalName": "Turkish Cargo 官方运单追踪"
+    },
+    "157": {
+      "prefix": "157",
+      "iata": "QR",
+      "icao": "QTR",
+      "cn": "卡塔尔航空货运",
+      "en": "Qatar Airways Cargo",
+      "page": "carriers/qr.html",
+      "portalUrl": "https://www.qrcargo.com/s/track-your-shipment",
+      "portalName": "卡塔尔货运官方 Track Shipment"
+    },
+    "176": {
+      "prefix": "176",
+      "iata": "EK",
+      "icao": "UAE",
+      "cn": "阿联酋航空货运",
+      "en": "Emirates SkyCargo",
+      "page": "carriers/ek.html",
+      "portalUrl": "https://eskycargo.emirates.com/",
+      "portalName": "e-SkyCargo 官方运单门户"
+    },
+    "607": {
+      "prefix": "607",
+      "iata": "EY",
+      "icao": "ETD",
+      "cn": "阿提哈德航空货运",
+      "en": "Etihad Cargo",
+      "page": "carriers/ey.html",
+      "portalUrl": "https://www.etihadcargo.com/",
+      "portalName": "阿提哈德货运官方追踪"
+    },
+    "065": {
+      "prefix": "065",
+      "iata": "SV",
+      "icao": "SVA",
+      "cn": "沙特航空货运",
+      "en": "Saudia Cargo",
+      "page": "carriers/sv.html",
+      "portalUrl": "https://saudiacargo.com/",
+      "portalName": "沙特货运官方运单追踪"
+    },
+    "071": {
+      "prefix": "071",
+      "iata": "ET",
+      "icao": "ETH",
+      "cn": "埃塞俄比亚航空货运",
+      "en": "Ethiopian Cargo",
+      "page": "carriers/et.html",
+      "portalUrl": "https://cargo.ethiopianairlines.com/",
+      "portalName": "埃塞货运官方运单追踪"
+    },
+    "369": {
+      "prefix": "369",
+      "iata": "5Y",
+      "icao": "GTI",
+      "cn": "阿特拉斯航空",
+      "en": "Atlas Air",
+      "page": "carriers/5y.html",
+      "portalUrl": "https://www.atlasair.com/TrackShipment.html",
+      "portalName": "Atlas Air 官方运单追踪"
+    },
+    "936": {
+      "prefix": "936",
+      "iata": "D0",
+      "icao": "DHK",
+      "cn": "DHL 英国航空",
+      "en": "DHL Air UK",
+      "page": "carriers/d0.html",
+      "portalUrl": "https://aviationcargo.dhl.com/track",
+      "portalName": "DHL Aviation 官方运单追踪"
+    },
+    "828": {
+      "prefix": "828",
+      "iata": "RH",
+      "icao": "HKC",
+      "cn": "香港货运航空",
+      "en": "Hong Kong Air Cargo",
+      "page": "awb.html#q=828",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=828",
+      "portalName": "香港货运航空 运单查询参考"
+    },
+    "288": {
+      "prefix": "288",
+      "iata": "LD",
+      "icao": "AHK",
+      "cn": "香港华民航空",
+      "en": "Air Hong Kong",
+      "page": "awb.html#q=288",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=288",
+      "portalName": "香港华民航空 运单查询参考"
+    },
+    "851": {
+      "prefix": "851",
+      "iata": "HX",
+      "icao": "CRK",
+      "cn": "香港航空",
+      "en": "Hong Kong Airlines",
+      "page": "awb.html#q=851",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=851",
+      "portalName": "香港航空 运单查询参考"
+    },
+    "675": {
+      "prefix": "675",
+      "iata": "NX",
+      "icao": "AMU",
+      "cn": "澳门航空",
+      "en": "Air Macau",
+      "page": "awb.html#q=675",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=675",
+      "portalName": "澳门航空 运单查询参考"
+    },
+    "189": {
+      "prefix": "189",
+      "iata": "JX",
+      "icao": "SJX",
+      "cn": "星宇航空",
+      "en": "STARLUX Airlines",
+      "page": "awb.html#q=189",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=189",
+      "portalName": "星宇航空 运单查询参考"
+    },
+    "131": {
+      "prefix": "131",
+      "iata": "JL",
+      "icao": "JAL",
+      "cn": "日本航空",
+      "en": "Japan Airlines (JAL Cargo)",
+      "page": "awb.html#q=131",
+      "portalUrl": "https://www.jal.co.jp/en/jalcargo/",
+      "portalName": "日航货运官方追踪"
+    },
+    "988": {
+      "prefix": "988",
+      "iata": "OZ",
+      "icao": "AAR",
+      "cn": "韩亚航空",
+      "en": "Asiana Airlines",
+      "page": "awb.html#q=988",
+      "portalUrl": "https://www.asianacargo.com/",
+      "portalName": "韩亚货运官方追踪"
+    },
+    "350": {
+      "prefix": "350",
+      "iata": "YP",
+      "icao": "APZ",
+      "cn": "普莱米娅航空（Air Premia）",
+      "en": "Air Premia",
+      "page": "awb.html#q=350",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=350",
+      "portalName": "普莱米娅航空（Air Premia） 运单查询参考"
+    },
+    "217": {
+      "prefix": "217",
+      "iata": "TG",
+      "icao": "THA",
+      "cn": "泰国国际航空",
+      "en": "Thai Airways Cargo",
+      "page": "awb.html#q=217",
+      "portalUrl": "https://www.thaicargo.com/",
+      "portalName": "泰航货运官方追踪"
+    },
+    "232": {
+      "prefix": "232",
+      "iata": "MH",
+      "icao": "MAS",
+      "cn": "马来西亚航空货运（MASkargo）",
+      "en": "Malaysia Airlines / MASkargo",
+      "page": "awb.html#q=232",
+      "portalUrl": "https://www.maskargo.com/",
+      "portalName": "马航货运 MASkargo 官方追踪"
+    },
+    "738": {
+      "prefix": "738",
+      "iata": "VN",
+      "icao": "HVN",
+      "cn": "越南航空",
+      "en": "Vietnam Airlines Cargo",
+      "page": "awb.html#q=738",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=738",
+      "portalName": "越南航空 运单查询参考"
+    },
+    "978": {
+      "prefix": "978",
+      "iata": "VJ",
+      "icao": "VJC",
+      "cn": "越捷航空",
+      "en": "Vietjet Air",
+      "page": "awb.html#q=978",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=978",
+      "portalName": "越捷航空 运单查询参考"
+    },
+    "081": {
+      "prefix": "081",
+      "iata": "QF",
+      "icao": "QFA",
+      "cn": "澳洲航空货运",
+      "en": "Qantas Freight",
+      "page": "awb.html#q=081",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=081",
+      "portalName": "澳洲航空货运 运单查询参考"
+    },
+    "086": {
+      "prefix": "086",
+      "iata": "NZ",
+      "icao": "ANZ",
+      "cn": "新西兰航空",
+      "en": "Air New Zealand Cargo",
+      "page": "awb.html#q=086",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=086",
+      "portalName": "新西兰航空 运单查询参考"
+    },
+    "079": {
+      "prefix": "079",
+      "iata": "PR",
+      "icao": "PAL",
+      "cn": "菲律宾航空",
+      "en": "Philippine Airlines",
+      "page": "awb.html#q=079",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=079",
+      "portalName": "菲律宾航空 运单查询参考"
+    },
+    "203": {
+      "prefix": "203",
+      "iata": "5J",
+      "icao": "CEB",
+      "cn": "宿务太平洋航空",
+      "en": "Cebu Pacific Air",
+      "page": "awb.html#q=203",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=203",
+      "portalName": "宿务太平洋航空 运单查询参考"
+    },
+    "126": {
+      "prefix": "126",
+      "iata": "GA",
+      "icao": "GIA",
+      "cn": "印尼鹰航",
+      "en": "Garuda Indonesia Cargo",
+      "page": "awb.html#q=126",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=126",
+      "portalName": "印尼鹰航 运单查询参考"
+    },
+    "098": {
+      "prefix": "098",
+      "iata": "AI",
+      "icao": "AIC",
+      "cn": "印度航空",
+      "en": "Air India Cargo",
+      "page": "awb.html#q=098",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=098",
+      "portalName": "印度航空 运单查询参考"
+    },
+    "312": {
+      "prefix": "312",
+      "iata": "6E",
+      "icao": "IGO",
+      "cn": "靛蓝航空货运（IndiGo CarGo）",
+      "en": "IndiGo CarGo",
+      "page": "awb.html#q=312",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=312",
+      "portalName": "靛蓝航空货运（IndiGo CarGo） 运单查询参考"
+    },
+    "603": {
+      "prefix": "603",
+      "iata": "UL",
+      "icao": "ALK",
+      "cn": "斯里兰卡航空",
+      "en": "SriLankan Cargo",
+      "page": "awb.html#q=603",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=603",
+      "portalName": "斯里兰卡航空 运单查询参考"
+    },
+    "668": {
+      "prefix": "668",
+      "iata": "TR",
+      "icao": "TGW",
+      "cn": "酷航",
+      "en": "Scoot",
+      "page": "awb.html#q=668",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=668",
+      "portalName": "酷航 运单查询参考"
+    },
+    "807": {
+      "prefix": "807",
+      "iata": "AK",
+      "icao": "AXM",
+      "cn": "亚洲航空（Teleport）",
+      "en": "AirAsia / Teleport",
+      "page": "awb.html#q=807",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=807",
+      "portalName": "亚洲航空（Teleport） 运单查询参考"
+    },
+    "672": {
+      "prefix": "672",
+      "iata": "BI",
+      "icao": "RBA",
+      "cn": "文莱皇家航空",
+      "en": "Royal Brunei Airlines",
+      "page": "awb.html#q=672",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=672",
+      "portalName": "文莱皇家航空 运单查询参考"
+    },
+    "214": {
+      "prefix": "214",
+      "iata": "PK",
+      "icao": "PIA",
+      "cn": "巴基斯坦国际航空",
+      "en": "Pakistan International Airlines",
+      "page": "awb.html#q=214",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=214",
+      "portalName": "巴基斯坦国际航空 运单查询参考"
+    },
+    "997": {
+      "prefix": "997",
+      "iata": "BG",
+      "icao": "BBC",
+      "cn": "孟加拉航空",
+      "en": "Biman Bangladesh Airlines",
+      "page": "awb.html#q=997",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=997",
+      "portalName": "孟加拉航空 运单查询参考"
+    },
+    "250": {
+      "prefix": "250",
+      "iata": "HY",
+      "icao": "UZB",
+      "cn": "乌兹别克斯坦航空",
+      "en": "Uzbekistan Airways",
+      "page": "awb.html#q=250",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=250",
+      "portalName": "乌兹别克斯坦航空 运单查询参考"
+    },
+    "465": {
+      "prefix": "465",
+      "iata": "KC",
+      "icao": "KZR",
+      "cn": "阿斯塔纳航空",
+      "en": "Air Astana",
+      "page": "awb.html#q=465",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=465",
+      "portalName": "阿斯塔纳航空 运单查询参考"
+    },
+    "289": {
+      "prefix": "289",
+      "iata": "OM",
+      "icao": "MGL",
+      "cn": "蒙古民用航空",
+      "en": "MIAT Mongolian Airlines",
+      "page": "awb.html#q=289",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=289",
+      "portalName": "蒙古民用航空 运单查询参考"
+    },
+    "816": {
+      "prefix": "816",
+      "iata": "OD",
+      "icao": "MXD",
+      "cn": "马来西亚峇迪航空",
+      "en": "Batik Air Malaysia",
+      "page": "awb.html#q=816",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=816",
+      "portalName": "马来西亚峇迪航空 运单查询参考"
+    },
+    "990": {
+      "prefix": "990",
+      "iata": "JT",
+      "icao": "LNI",
+      "cn": "印尼狮航",
+      "en": "Lion Air",
+      "page": "awb.html#q=990",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=990",
+      "portalName": "印尼狮航 运单查询参考"
+    },
+    "057": {
+      "prefix": "057",
+      "iata": "AF",
+      "icao": "AFR",
+      "cn": "法国航空货运（AFKLMP Cargo）",
+      "en": "Air France Cargo (AFKLMP)",
+      "page": "carriers/afklmp.html",
+      "portalUrl": "https://www.afklcargo.com/",
+      "portalName": "法荷航货运官方 Track & Trace"
+    },
+    "074": {
+      "prefix": "074",
+      "iata": "KL",
+      "icao": "KLM",
+      "cn": "荷兰皇家航空货运 / 马丁航空（AFKLMP）",
+      "en": "KLM Cargo / Martinair Cargo",
+      "page": "carriers/afklmp.html",
+      "portalUrl": "https://www.afklcargo.com/",
+      "portalName": "法荷航货运官方 Track & Trace"
+    },
+    "003": {
+      "prefix": "003",
+      "iata": "2C",
+      "icao": "CMA",
+      "cn": "达飞航空货运（CMA CGM）",
+      "en": "CMA CGM Air Cargo",
+      "page": "awb.html#q=003",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=003",
+      "portalName": "达飞航空货运（CMA CGM） 运单查询参考"
+    },
+    "724": {
+      "prefix": "724",
+      "iata": "LX",
+      "icao": "SWR",
+      "cn": "瑞士国际航空货运",
+      "en": "Swiss WorldCargo",
+      "page": "awb.html#q=724",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=724",
+      "portalName": "瑞士国际航空货运 运单查询参考"
+    },
+    "257": {
+      "prefix": "257",
+      "iata": "OS",
+      "icao": "AUA",
+      "cn": "奥地利航空",
+      "en": "Austrian Airlines",
+      "page": "awb.html#q=257",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=257",
+      "portalName": "奥地利航空 运单查询参考"
+    },
+    "082": {
+      "prefix": "082",
+      "iata": "SN",
+      "icao": "BEL",
+      "cn": "布鲁塞尔航空",
+      "en": "Brussels Airlines",
+      "page": "awb.html#q=082",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=082",
+      "portalName": "布鲁塞尔航空 运单查询参考"
+    },
+    "105": {
+      "prefix": "105",
+      "iata": "AY",
+      "icao": "FIN",
+      "cn": "芬兰航空货运",
+      "en": "Finnair Cargo",
+      "page": "awb.html#q=105",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=105",
+      "portalName": "芬兰航空货运 运单查询参考"
+    },
+    "117": {
+      "prefix": "117",
+      "iata": "SK",
+      "icao": "SAS",
+      "cn": "北欧航空货运",
+      "en": "SAS Cargo",
+      "page": "awb.html#q=117",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=117",
+      "portalName": "北欧航空货运 运单查询参考"
+    },
+    "055": {
+      "prefix": "055",
+      "iata": "AZ",
+      "icao": "ITY",
+      "cn": "意大利航空（ITA Airways）",
+      "en": "ITA Airways Cargo",
+      "page": "awb.html#q=055",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=055",
+      "portalName": "意大利航空（ITA Airways） 运单查询参考"
+    },
+    "080": {
+      "prefix": "080",
+      "iata": "LO",
+      "icao": "LOT",
+      "cn": "波兰航空货运",
+      "en": "LOT Polish Airlines Cargo",
+      "page": "awb.html#q=080",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=080",
+      "portalName": "波兰航空货运 运单查询参考"
+    },
+    "932": {
+      "prefix": "932",
+      "iata": "VS",
+      "icao": "VIR",
+      "cn": "维珍航空货运",
+      "en": "Virgin Atlantic Cargo",
+      "page": "awb.html#q=932",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=932",
+      "portalName": "维珍航空货运 运单查询参考"
+    },
+    "047": {
+      "prefix": "047",
+      "iata": "TP",
+      "icao": "TAP",
+      "cn": "葡萄牙航空货运",
+      "en": "TAP Air Cargo",
+      "page": "awb.html#q=047",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=047",
+      "portalName": "葡萄牙航空货运 运单查询参考"
+    },
+    "996": {
+      "prefix": "996",
+      "iata": "UX",
+      "icao": "AEA",
+      "cn": "欧罗巴航空",
+      "en": "Air Europa Cargo",
+      "page": "awb.html#q=996",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=996",
+      "portalName": "欧罗巴航空 运单查询参考"
+    },
+    "881": {
+      "prefix": "881",
+      "iata": "DE",
+      "icao": "CFG",
+      "cn": "神鹰航空",
+      "en": "Condor",
+      "page": "awb.html#q=881",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=881",
+      "portalName": "神鹰航空 运单查询参考"
+    },
+    "703": {
+      "prefix": "703",
+      "iata": "NO",
+      "icao": "NOS",
+      "cn": "勒奥斯航空（Neos）",
+      "en": "Neos Air",
+      "page": "awb.html#q=703",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=703",
+      "portalName": "勒奥斯航空（Neos） 运单查询参考"
+    },
+    "108": {
+      "prefix": "108",
+      "iata": "FI",
+      "icao": "ICE",
+      "cn": "冰岛航空货运",
+      "en": "Icelandair Cargo",
+      "page": "awb.html#q=108",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=108",
+      "portalName": "冰岛航空货运 运单查询参考"
+    },
+    "390": {
+      "prefix": "390",
+      "iata": "A3",
+      "icao": "AEE",
+      "cn": "爱琴海航空",
+      "en": "Aegean Airlines",
+      "page": "awb.html#q=390",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=390",
+      "portalName": "爱琴海航空 运单查询参考"
+    },
+    "615": {
+      "prefix": "615",
+      "iata": "QY",
+      "icao": "BCS",
+      "cn": "欧洲航空运输（DHL 莱比锡）",
+      "en": "European Air Transport Leipzig (DHL)",
+      "page": "awb.html#q=615",
+      "portalUrl": "https://aviationcargo.dhl.com/track",
+      "portalName": "DHL Aviation 官方运单追踪"
+    },
+    "756": {
+      "prefix": "756",
+      "iata": "3V",
+      "icao": "TAY",
+      "cn": "ASL 比利时货运航空",
+      "en": "ASL Airlines Belgium",
+      "page": "awb.html#q=756",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=756",
+      "portalName": "ASL 比利时货运航空 运单查询参考"
+    },
+    "716": {
+      "prefix": "716",
+      "iata": "MB",
+      "icao": "MNB",
+      "cn": "土耳其 MNG 货运航空",
+      "en": "MNG Airlines",
+      "page": "awb.html#q=716",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=716",
+      "portalName": "土耳其 MNG 货运航空 运单查询参考"
+    },
+    "444": {
+      "prefix": "444",
+      "iata": "GO",
+      "icao": "KZU",
+      "cn": "土耳其 ULS 货运航空",
+      "en": "ULS Airlines Cargo",
+      "page": "awb.html#q=444",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=444",
+      "portalName": "土耳其 ULS 货运航空 运单查询参考"
+    },
+    "501": {
+      "prefix": "501",
+      "iata": "7L",
+      "icao": "AZG",
+      "cn": "丝绸之路西部航空（Silk Way West）",
+      "en": "Silk Way West Airlines",
+      "page": "awb.html#q=501",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=501",
+      "portalName": "丝绸之路西部航空（Silk Way West） 运单查询参考"
+    },
+    "555": {
+      "prefix": "555",
+      "iata": "SU",
+      "icao": "AFL",
+      "cn": "俄罗斯航空",
+      "en": "Aeroflot",
+      "page": "awb.html#q=555",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=555",
+      "portalName": "俄罗斯航空 运单查询参考"
+    },
+    "421": {
+      "prefix": "421",
+      "iata": "S7",
+      "icao": "SBI",
+      "cn": "西伯利亚航空（S7）",
+      "en": "S7 Airlines",
+      "page": "awb.html#q=421",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=421",
+      "portalName": "西伯利亚航空（S7） 运单查询参考"
+    },
+    "155": {
+      "prefix": "155",
+      "iata": "ES",
+      "icao": "DHX",
+      "cn": "DHL 中东国际航空",
+      "en": "DHL International Aviation ME",
+      "page": "awb.html#q=155",
+      "portalUrl": "https://aviationcargo.dhl.com/track",
+      "portalName": "DHL Aviation 官方运单追踪"
+    },
+    "700": {
+      "prefix": "700",
+      "iata": "5C",
+      "icao": "ICL",
+      "cn": "Challenge 货运航空（以色列）",
+      "en": "Challenge Airlines IL (ex-CAL)",
+      "page": "awb.html#q=700",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=700",
+      "portalName": "Challenge 货运航空（以色列） 运单查询参考"
+    },
+    "114": {
+      "prefix": "114",
+      "iata": "LY",
+      "icao": "ELY",
+      "cn": "以色列航空",
+      "en": "EL AL Cargo",
+      "page": "awb.html#q=114",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=114",
+      "portalName": "以色列航空 运单查询参考"
+    },
+    "910": {
+      "prefix": "910",
+      "iata": "WY",
+      "icao": "OMA",
+      "cn": "阿曼航空",
+      "en": "Oman Air Cargo",
+      "page": "awb.html#q=910",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=910",
+      "portalName": "阿曼航空 运单查询参考"
+    },
+    "072": {
+      "prefix": "072",
+      "iata": "GF",
+      "icao": "GFA",
+      "cn": "海湾航空",
+      "en": "Gulf Air Cargo",
+      "page": "awb.html#q=072",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=072",
+      "portalName": "海湾航空 运单查询参考"
+    },
+    "229": {
+      "prefix": "229",
+      "iata": "KU",
+      "icao": "KAC",
+      "cn": "科威特航空",
+      "en": "Kuwait Airways",
+      "page": "awb.html#q=229",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=229",
+      "portalName": "科威特航空 运单查询参考"
+    },
+    "512": {
+      "prefix": "512",
+      "iata": "RJ",
+      "icao": "RJA",
+      "cn": "约旦皇家航空",
+      "en": "Royal Jordanian Cargo",
+      "page": "awb.html#q=512",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=512",
+      "portalName": "约旦皇家航空 运单查询参考"
+    },
+    "141": {
+      "prefix": "141",
+      "iata": "FZ",
+      "icao": "FDB",
+      "cn": "迪拜航空（flydubai）",
+      "en": "flydubai Cargo",
+      "page": "awb.html#q=141",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=141",
+      "portalName": "迪拜航空（flydubai） 运单查询参考"
+    },
+    "077": {
+      "prefix": "077",
+      "iata": "MS",
+      "icao": "MSR",
+      "cn": "埃及航空货运",
+      "en": "EgyptAir Cargo",
+      "page": "awb.html#q=077",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=077",
+      "portalName": "埃及航空货运 运单查询参考"
+    },
+    "147": {
+      "prefix": "147",
+      "iata": "AT",
+      "icao": "RAM",
+      "cn": "摩洛哥皇家航空",
+      "en": "Royal Air Maroc Cargo",
+      "page": "awb.html#q=147",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=147",
+      "portalName": "摩洛哥皇家航空 运单查询参考"
+    },
+    "706": {
+      "prefix": "706",
+      "iata": "KQ",
+      "icao": "KQA",
+      "cn": "肯尼亚航空货运",
+      "en": "Kenya Airways Cargo",
+      "page": "awb.html#q=706",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=706",
+      "portalName": "肯尼亚航空货运 运单查询参考"
+    },
+    "083": {
+      "prefix": "083",
+      "iata": "SA",
+      "icao": "SAA",
+      "cn": "南非航空货运",
+      "en": "South African Airways Cargo",
+      "page": "awb.html#q=083",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=083",
+      "portalName": "南非航空货运 运单查询参考"
+    },
+    "459": {
+      "prefix": "459",
+      "iata": "WB",
+      "icao": "RWD",
+      "cn": "卢旺达航空",
+      "en": "RwandAir Cargo",
+      "page": "awb.html#q=459",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=459",
+      "portalName": "卢旺达航空 运单查询参考"
+    },
+    "485": {
+      "prefix": "485",
+      "iata": "8V",
+      "icao": "ACP",
+      "cn": "Astral Aviation（肯尼亚全货机）",
+      "en": "Astral Aviation",
+      "page": "awb.html#q=485",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=485",
+      "portalName": "Astral Aviation（肯尼亚全货机） 运单查询参考"
+    },
+    "239": {
+      "prefix": "239",
+      "iata": "MK",
+      "icao": "MAU",
+      "cn": "毛里求斯航空",
+      "en": "Air Mauritius",
+      "page": "awb.html#q=239",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=239",
+      "portalName": "毛里求斯航空 运单查询参考"
+    },
+    "016": {
+      "prefix": "016",
+      "iata": "UA",
+      "icao": "UAL",
+      "cn": "美国联合航空货运",
+      "en": "United Airlines Cargo",
+      "page": "awb.html#q=016",
+      "portalUrl": "https://www.unitedcargo.com/",
+      "portalName": "美联航货运官方追踪"
+    },
+    "006": {
+      "prefix": "006",
+      "iata": "DL",
+      "icao": "DAL",
+      "cn": "达美航空货运",
+      "en": "Delta Cargo",
+      "page": "awb.html#q=006",
+      "portalUrl": "https://www.deltacargo.com/",
+      "portalName": "达美货运官方追踪"
+    },
+    "014": {
+      "prefix": "014",
+      "iata": "AC",
+      "icao": "ACA",
+      "cn": "加拿大航空货运",
+      "en": "Air Canada Cargo",
+      "page": "awb.html#q=014",
+      "portalUrl": "https://www.aircanada.com/cargo/",
+      "portalName": "加航货运官方追踪"
+    },
+    "023": {
+      "prefix": "023",
+      "iata": "FX",
+      "icao": "FDX",
+      "cn": "联邦快递（FedEx Express）",
+      "en": "FedEx Express",
+      "page": "awb.html#q=023",
+      "portalUrl": "https://www.fedex.com/",
+      "portalName": "FedEx 官方运单追踪"
+    },
+    "406": {
+      "prefix": "406",
+      "iata": "5X",
+      "icao": "UPS",
+      "cn": "UPS 联合包裹航空",
+      "en": "UPS Airlines",
+      "page": "carriers/5x.html",
+      "portalUrl": "https://www.ups.com/aircargo/",
+      "portalName": "UPS Air Cargo 官方追踪"
+    },
+    "403": {
+      "prefix": "403",
+      "iata": "PO",
+      "icao": "PAC",
+      "cn": "极地货运航空（Polar Air Cargo）",
+      "en": "Polar Air Cargo",
+      "page": "awb.html#q=403",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=403",
+      "portalName": "极地货运航空（Polar Air Cargo） 运单查询参考"
+    },
+    "272": {
+      "prefix": "272",
+      "iata": "K4",
+      "icao": "CKS",
+      "cn": "康尼航空 / 卡利塔航空（Kalitta Air）",
+      "en": "Kalitta Air",
+      "page": "carriers/k4.html",
+      "portalUrl": "http://www.kalittaair.com/",
+      "portalName": "Kalitta Air 官方门户"
+    },
+    "416": {
+      "prefix": "416",
+      "iata": "N8",
+      "icao": "NCR",
+      "cn": "美国国家航空（National Airlines）",
+      "en": "National Airlines",
+      "page": "awb.html#q=416",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=416",
+      "portalName": "美国国家航空（National Airlines） 运单查询参考"
+    },
+    "832": {
+      "prefix": "832",
+      "iata": "GB",
+      "icao": "ABX",
+      "cn": "ABX 航空（ATSG）",
+      "en": "ABX Air",
+      "page": "awb.html#q=832",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=832",
+      "portalName": "ABX 航空（ATSG） 运单查询参考"
+    },
+    "810": {
+      "prefix": "810",
+      "iata": "M6",
+      "icao": "AJT",
+      "cn": "美捷货运航空（Amerijet）",
+      "en": "Amerijet International",
+      "page": "awb.html#q=810",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=810",
+      "portalName": "美捷货运航空（Amerijet） 运单查询参考"
+    },
+    "489": {
+      "prefix": "489",
+      "iata": "W8",
+      "icao": "CJT",
+      "cn": "加拿大货运喷气（Cargojet）",
+      "en": "Cargojet Airways",
+      "page": "awb.html#q=489",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=489",
+      "portalName": "加拿大货运喷气（Cargojet） 运单查询参考"
+    },
+    "576": {
+      "prefix": "576",
+      "iata": "GG",
+      "icao": "KYE",
+      "cn": "Sky Lease Cargo",
+      "en": "Sky Lease Cargo",
+      "page": "awb.html#q=576",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=576",
+      "portalName": "Sky Lease Cargo 运单查询参考"
+    },
+    "045": {
+      "prefix": "045",
+      "iata": "LA",
+      "icao": "LAN",
+      "cn": "拉塔姆航空（LATAM）",
+      "en": "LATAM Airlines",
+      "page": "awb.html#q=045",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=045",
+      "portalName": "拉塔姆航空（LATAM） 运单查询参考"
+    },
+    "145": {
+      "prefix": "145",
+      "iata": "UC",
+      "icao": "LCO",
+      "cn": "拉塔姆货运智利（LATAM Cargo Chile）",
+      "en": "LATAM Cargo Chile",
+      "page": "awb.html#q=145",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=145",
+      "portalName": "拉塔姆货运智利（LATAM Cargo Chile） 运单查询参考"
+    },
+    "549": {
+      "prefix": "549",
+      "iata": "M3",
+      "icao": "LTG",
+      "cn": "拉塔姆货运巴西（LATAM Cargo Brasil）",
+      "en": "LATAM Cargo Brasil",
+      "page": "awb.html#q=549",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=549",
+      "portalName": "拉塔姆货运巴西（LATAM Cargo Brasil） 运单查询参考"
+    },
+    "139": {
+      "prefix": "139",
+      "iata": "AM",
+      "icao": "AMX",
+      "cn": "墨西哥航空货运",
+      "en": "Aeroméxico Cargo",
+      "page": "awb.html#q=139",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=139",
+      "portalName": "墨西哥航空货运 运单查询参考"
+    },
+    "873": {
+      "prefix": "873",
+      "iata": "6R",
+      "icao": "TNO",
+      "cn": "AeroUnion 墨西哥货运",
+      "en": "AeroUnion",
+      "page": "awb.html#q=873",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=873",
+      "portalName": "AeroUnion 墨西哥货运 运单查询参考"
+    },
+    "134": {
+      "prefix": "134",
+      "iata": "AV",
+      "icao": "AVA",
+      "cn": "哥伦比亚航空（Avianca）",
+      "en": "Avianca",
+      "page": "awb.html#q=134",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=134",
+      "portalName": "哥伦比亚航空（Avianca） 运单查询参考"
+    },
+    "729": {
+      "prefix": "729",
+      "iata": "QT",
+      "icao": "TPA",
+      "cn": "Avianca Cargo（原 Tampa Cargo）",
+      "en": "Avianca Cargo",
+      "page": "awb.html#q=729",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=729",
+      "portalName": "Avianca Cargo（原 Tampa Cargo） 运单查询参考"
+    },
+    "230": {
+      "prefix": "230",
+      "iata": "CM",
+      "icao": "CMP",
+      "cn": "巴拿马航空（Copa）",
+      "en": "Copa Airlines Cargo",
+      "page": "awb.html#q=230",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=230",
+      "portalName": "巴拿马航空（Copa） 运单查询参考"
+    },
+    "044": {
+      "prefix": "044",
+      "iata": "AR",
+      "icao": "ARG",
+      "cn": "阿根廷航空",
+      "en": "Aerolíneas Argentinas",
+      "page": "awb.html#q=044",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=044",
+      "portalName": "阿根廷航空 运单查询参考"
+    },
+    "577": {
+      "prefix": "577",
+      "iata": "AD",
+      "icao": "AZU",
+      "cn": "巴西蔚蓝货运（Azul Cargo）",
+      "en": "Azul Cargo Express",
+      "page": "awb.html#q=577",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=577",
+      "portalName": "巴西蔚蓝货运（Azul Cargo） 运单查询参考"
+    },
+    "027": {
+      "prefix": "027",
+      "iata": "AS",
+      "icao": "ASA",
+      "cn": "阿拉斯加航空货运",
+      "en": "Alaska Air Cargo",
+      "page": "awb.html#q=027",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=027",
+      "portalName": "阿拉斯加航空货运 运单查询参考"
+    },
+    "838": {
+      "prefix": "838",
+      "iata": "WS",
+      "icao": "WJA",
+      "cn": "西捷航空货运",
+      "en": "WestJet Cargo",
+      "page": "awb.html#q=838",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=838",
+      "portalName": "西捷航空货运 运单查询参考"
+    },
+    "259": {
+      "prefix": "259",
+      "iata": "MY",
+      "icao": "MGE",
+      "cn": "Magma Aviation",
+      "en": "Magma Aviation",
+      "page": "awb.html#q=259",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=259",
+      "portalName": "Magma Aviation 运单查询参考"
     }
   };
 
   var CARRIER_BY_IATA = {
-    CV: GREEN_CARRIERS['172'],
-    EK: GREEN_CARRIERS['176'],
-    TK: GREEN_CARRIERS['235'],
-    CI: GREEN_CARRIERS['297'],
-    D0: GREEN_CARRIERS['936']
+    "CX": {
+      "prefix": "160",
+      "iata": "CX",
+      "icao": "CPA",
+      "cn": "国泰航空 / 国泰货运",
+      "en": "Cathay Pacific / Cathay Cargo",
+      "page": "carriers/cx.html",
+      "portalUrl": "https://www.cathaycargo.com/",
+      "portalName": "国泰货运官方 Track & Trace"
+    },
+    "CI": {
+      "prefix": "297",
+      "iata": "CI",
+      "icao": "CAL",
+      "cn": "中华航空 / 华航货运",
+      "en": "China Airlines Cargo",
+      "page": "carriers/ci.html",
+      "portalUrl": "https://icargowebportal.china-airlines.com/icargoneoportal/app/#/app",
+      "portalName": "华航 iCargo 官方门户"
+    },
+    "BR": {
+      "prefix": "695",
+      "iata": "BR",
+      "icao": "EVA",
+      "cn": "长荣航空 / 长荣货运",
+      "en": "EVA Air Cargo",
+      "page": "carriers/br.html",
+      "portalUrl": "https://www.brcargo.com/",
+      "portalName": "长荣货运官方运单查询"
+    },
+    "SQ": {
+      "prefix": "618",
+      "iata": "SQ",
+      "icao": "SIA",
+      "cn": "新加坡航空 / 新航货运",
+      "en": "Singapore Airlines Cargo",
+      "page": "carriers/sq.html",
+      "portalUrl": "https://www.siacargo.com/",
+      "portalName": "新航货运官方 Track & Trace"
+    },
+    "KE": {
+      "prefix": "180",
+      "iata": "KE",
+      "icao": "KAL",
+      "cn": "大韩航空 / 大韩货运",
+      "en": "Korean Air Cargo",
+      "page": "carriers/ke.html",
+      "portalUrl": "https://cargo.koreanair.com/tracking",
+      "portalName": "大韩货运官方运单追踪"
+    },
+    "KJ": {
+      "prefix": "994",
+      "iata": "KJ",
+      "icao": "AZP",
+      "cn": "韩国 AirZeta 货运",
+      "en": "AIRZETA (ex-Air Incheon)",
+      "page": "carriers/kj.html",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=994",
+      "portalName": "韩国 AirZeta 货运 运单查询参考"
+    },
+    "NH": {
+      "prefix": "205",
+      "iata": "NH",
+      "icao": "ANA",
+      "cn": "全日空 / ANA Cargo",
+      "en": "All Nippon Airways (ANA)",
+      "page": "carriers/nh-kz.html",
+      "portalUrl": "https://www.anacargo.jp/en/",
+      "portalName": "全日空货运官方追踪"
+    },
+    "KZ": {
+      "prefix": "933",
+      "iata": "KZ",
+      "icao": "NCA",
+      "cn": "日本货物航空（日货航）",
+      "en": "Nippon Cargo Airlines (NCA)",
+      "page": "carriers/nh-kz.html",
+      "portalUrl": "https://www.nca.aero/e/index.html",
+      "portalName": "日本货物航空 NCA 官方追踪"
+    },
+    "CV": {
+      "prefix": "172",
+      "iata": "CV",
+      "icao": "CLX",
+      "cn": "卢森堡货运航空",
+      "en": "Cargolux Airlines",
+      "page": "carriers/cv.html",
+      "portalUrl": "https://www.cargolux.com/",
+      "portalName": "Cargolux 官方 Track & Trace"
+    },
+    "C8": {
+      "prefix": "356",
+      "iata": "C8",
+      "icao": "ICV",
+      "cn": "卢森堡货运意大利（Cargolux Italia）",
+      "en": "Cargolux Italia",
+      "page": "carriers/cv.html",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=356",
+      "portalName": "卢森堡货运意大利（Cargolux Italia） 运单查询参考"
+    },
+    "LH": {
+      "prefix": "020",
+      "iata": "LH",
+      "icao": "DLH",
+      "cn": "汉莎航空 / 汉莎货运",
+      "en": "Lufthansa / Lufthansa Cargo",
+      "page": "carriers/lh.html",
+      "portalUrl": "https://www.lufthansa-cargo.com/",
+      "portalName": "汉莎货运官方 eTracking"
+    },
+    "BA": {
+      "prefix": "125",
+      "iata": "BA",
+      "icao": "BAW",
+      "cn": "英国航空（IAG Cargo）",
+      "en": "British Airways (IAG Cargo)",
+      "page": "carriers/iag.html",
+      "portalUrl": "https://www.iagcargo.com/",
+      "portalName": "IAG Cargo 官方运单追踪"
+    },
+    "IB": {
+      "prefix": "075",
+      "iata": "IB",
+      "icao": "IBE",
+      "cn": "伊比利亚航空（IAG Cargo）",
+      "en": "Iberia (IAG Cargo)",
+      "page": "carriers/iag.html",
+      "portalUrl": "https://www.iagcargo.com/",
+      "portalName": "IAG Cargo 官方运单追踪"
+    },
+    "EI": {
+      "prefix": "053",
+      "iata": "EI",
+      "icao": "EIN",
+      "cn": "爱尔兰航空（IAG Cargo）",
+      "en": "Aer Lingus (IAG Cargo)",
+      "page": "carriers/iag.html",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=053",
+      "portalName": "爱尔兰航空（IAG Cargo） 运单查询参考"
+    },
+    "AA": {
+      "prefix": "001",
+      "iata": "AA",
+      "icao": "AAL",
+      "cn": "美国航空货运",
+      "en": "American Airlines Cargo",
+      "page": "carriers/aa.html",
+      "portalUrl": "https://www.aacargo.com/",
+      "portalName": "美航货运官方 Track Shipments"
+    },
+    "TK": {
+      "prefix": "235",
+      "iata": "TK",
+      "icao": "THY",
+      "cn": "土耳其航空 / 土航货运",
+      "en": "Turkish Airlines / Turkish Cargo",
+      "page": "carriers/tk.html",
+      "portalUrl": "https://www.turkishcargo.com/en/cargo-tracking",
+      "portalName": "Turkish Cargo 官方运单追踪"
+    },
+    "QR": {
+      "prefix": "157",
+      "iata": "QR",
+      "icao": "QTR",
+      "cn": "卡塔尔航空货运",
+      "en": "Qatar Airways Cargo",
+      "page": "carriers/qr.html",
+      "portalUrl": "https://www.qrcargo.com/s/track-your-shipment",
+      "portalName": "卡塔尔货运官方 Track Shipment"
+    },
+    "EK": {
+      "prefix": "176",
+      "iata": "EK",
+      "icao": "UAE",
+      "cn": "阿联酋航空货运",
+      "en": "Emirates SkyCargo",
+      "page": "carriers/ek.html",
+      "portalUrl": "https://eskycargo.emirates.com/",
+      "portalName": "e-SkyCargo 官方运单门户"
+    },
+    "EY": {
+      "prefix": "607",
+      "iata": "EY",
+      "icao": "ETD",
+      "cn": "阿提哈德航空货运",
+      "en": "Etihad Cargo",
+      "page": "carriers/ey.html",
+      "portalUrl": "https://www.etihadcargo.com/",
+      "portalName": "阿提哈德货运官方追踪"
+    },
+    "SV": {
+      "prefix": "065",
+      "iata": "SV",
+      "icao": "SVA",
+      "cn": "沙特航空货运",
+      "en": "Saudia Cargo",
+      "page": "carriers/sv.html",
+      "portalUrl": "https://saudiacargo.com/",
+      "portalName": "沙特货运官方运单追踪"
+    },
+    "ET": {
+      "prefix": "071",
+      "iata": "ET",
+      "icao": "ETH",
+      "cn": "埃塞俄比亚航空货运",
+      "en": "Ethiopian Cargo",
+      "page": "carriers/et.html",
+      "portalUrl": "https://cargo.ethiopianairlines.com/",
+      "portalName": "埃塞货运官方运单追踪"
+    },
+    "5Y": {
+      "prefix": "369",
+      "iata": "5Y",
+      "icao": "GTI",
+      "cn": "阿特拉斯航空",
+      "en": "Atlas Air",
+      "page": "carriers/5y.html",
+      "portalUrl": "https://www.atlasair.com/TrackShipment.html",
+      "portalName": "Atlas Air 官方运单追踪"
+    },
+    "D0": {
+      "prefix": "936",
+      "iata": "D0",
+      "icao": "DHK",
+      "cn": "DHL 英国航空",
+      "en": "DHL Air UK",
+      "page": "carriers/d0.html",
+      "portalUrl": "https://aviationcargo.dhl.com/track",
+      "portalName": "DHL Aviation 官方运单追踪"
+    },
+    "RH": {
+      "prefix": "828",
+      "iata": "RH",
+      "icao": "HKC",
+      "cn": "香港货运航空",
+      "en": "Hong Kong Air Cargo",
+      "page": "awb.html#q=828",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=828",
+      "portalName": "香港货运航空 运单查询参考"
+    },
+    "LD": {
+      "prefix": "288",
+      "iata": "LD",
+      "icao": "AHK",
+      "cn": "香港华民航空",
+      "en": "Air Hong Kong",
+      "page": "awb.html#q=288",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=288",
+      "portalName": "香港华民航空 运单查询参考"
+    },
+    "HX": {
+      "prefix": "851",
+      "iata": "HX",
+      "icao": "CRK",
+      "cn": "香港航空",
+      "en": "Hong Kong Airlines",
+      "page": "awb.html#q=851",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=851",
+      "portalName": "香港航空 运单查询参考"
+    },
+    "NX": {
+      "prefix": "675",
+      "iata": "NX",
+      "icao": "AMU",
+      "cn": "澳门航空",
+      "en": "Air Macau",
+      "page": "awb.html#q=675",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=675",
+      "portalName": "澳门航空 运单查询参考"
+    },
+    "JX": {
+      "prefix": "189",
+      "iata": "JX",
+      "icao": "SJX",
+      "cn": "星宇航空",
+      "en": "STARLUX Airlines",
+      "page": "awb.html#q=189",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=189",
+      "portalName": "星宇航空 运单查询参考"
+    },
+    "JL": {
+      "prefix": "131",
+      "iata": "JL",
+      "icao": "JAL",
+      "cn": "日本航空",
+      "en": "Japan Airlines (JAL Cargo)",
+      "page": "awb.html#q=131",
+      "portalUrl": "https://www.jal.co.jp/en/jalcargo/",
+      "portalName": "日航货运官方追踪"
+    },
+    "OZ": {
+      "prefix": "988",
+      "iata": "OZ",
+      "icao": "AAR",
+      "cn": "韩亚航空",
+      "en": "Asiana Airlines",
+      "page": "awb.html#q=988",
+      "portalUrl": "https://www.asianacargo.com/",
+      "portalName": "韩亚货运官方追踪"
+    },
+    "YP": {
+      "prefix": "350",
+      "iata": "YP",
+      "icao": "APZ",
+      "cn": "普莱米娅航空（Air Premia）",
+      "en": "Air Premia",
+      "page": "awb.html#q=350",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=350",
+      "portalName": "普莱米娅航空（Air Premia） 运单查询参考"
+    },
+    "TG": {
+      "prefix": "217",
+      "iata": "TG",
+      "icao": "THA",
+      "cn": "泰国国际航空",
+      "en": "Thai Airways Cargo",
+      "page": "awb.html#q=217",
+      "portalUrl": "https://www.thaicargo.com/",
+      "portalName": "泰航货运官方追踪"
+    },
+    "MH": {
+      "prefix": "232",
+      "iata": "MH",
+      "icao": "MAS",
+      "cn": "马来西亚航空货运（MASkargo）",
+      "en": "Malaysia Airlines / MASkargo",
+      "page": "awb.html#q=232",
+      "portalUrl": "https://www.maskargo.com/",
+      "portalName": "马航货运 MASkargo 官方追踪"
+    },
+    "VN": {
+      "prefix": "738",
+      "iata": "VN",
+      "icao": "HVN",
+      "cn": "越南航空",
+      "en": "Vietnam Airlines Cargo",
+      "page": "awb.html#q=738",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=738",
+      "portalName": "越南航空 运单查询参考"
+    },
+    "VJ": {
+      "prefix": "978",
+      "iata": "VJ",
+      "icao": "VJC",
+      "cn": "越捷航空",
+      "en": "Vietjet Air",
+      "page": "awb.html#q=978",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=978",
+      "portalName": "越捷航空 运单查询参考"
+    },
+    "QF": {
+      "prefix": "081",
+      "iata": "QF",
+      "icao": "QFA",
+      "cn": "澳洲航空货运",
+      "en": "Qantas Freight",
+      "page": "awb.html#q=081",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=081",
+      "portalName": "澳洲航空货运 运单查询参考"
+    },
+    "NZ": {
+      "prefix": "086",
+      "iata": "NZ",
+      "icao": "ANZ",
+      "cn": "新西兰航空",
+      "en": "Air New Zealand Cargo",
+      "page": "awb.html#q=086",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=086",
+      "portalName": "新西兰航空 运单查询参考"
+    },
+    "PR": {
+      "prefix": "079",
+      "iata": "PR",
+      "icao": "PAL",
+      "cn": "菲律宾航空",
+      "en": "Philippine Airlines",
+      "page": "awb.html#q=079",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=079",
+      "portalName": "菲律宾航空 运单查询参考"
+    },
+    "5J": {
+      "prefix": "203",
+      "iata": "5J",
+      "icao": "CEB",
+      "cn": "宿务太平洋航空",
+      "en": "Cebu Pacific Air",
+      "page": "awb.html#q=203",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=203",
+      "portalName": "宿务太平洋航空 运单查询参考"
+    },
+    "GA": {
+      "prefix": "126",
+      "iata": "GA",
+      "icao": "GIA",
+      "cn": "印尼鹰航",
+      "en": "Garuda Indonesia Cargo",
+      "page": "awb.html#q=126",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=126",
+      "portalName": "印尼鹰航 运单查询参考"
+    },
+    "AI": {
+      "prefix": "098",
+      "iata": "AI",
+      "icao": "AIC",
+      "cn": "印度航空",
+      "en": "Air India Cargo",
+      "page": "awb.html#q=098",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=098",
+      "portalName": "印度航空 运单查询参考"
+    },
+    "6E": {
+      "prefix": "312",
+      "iata": "6E",
+      "icao": "IGO",
+      "cn": "靛蓝航空货运（IndiGo CarGo）",
+      "en": "IndiGo CarGo",
+      "page": "awb.html#q=312",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=312",
+      "portalName": "靛蓝航空货运（IndiGo CarGo） 运单查询参考"
+    },
+    "UL": {
+      "prefix": "603",
+      "iata": "UL",
+      "icao": "ALK",
+      "cn": "斯里兰卡航空",
+      "en": "SriLankan Cargo",
+      "page": "awb.html#q=603",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=603",
+      "portalName": "斯里兰卡航空 运单查询参考"
+    },
+    "TR": {
+      "prefix": "668",
+      "iata": "TR",
+      "icao": "TGW",
+      "cn": "酷航",
+      "en": "Scoot",
+      "page": "awb.html#q=668",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=668",
+      "portalName": "酷航 运单查询参考"
+    },
+    "AK": {
+      "prefix": "807",
+      "iata": "AK",
+      "icao": "AXM",
+      "cn": "亚洲航空（Teleport）",
+      "en": "AirAsia / Teleport",
+      "page": "awb.html#q=807",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=807",
+      "portalName": "亚洲航空（Teleport） 运单查询参考"
+    },
+    "BI": {
+      "prefix": "672",
+      "iata": "BI",
+      "icao": "RBA",
+      "cn": "文莱皇家航空",
+      "en": "Royal Brunei Airlines",
+      "page": "awb.html#q=672",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=672",
+      "portalName": "文莱皇家航空 运单查询参考"
+    },
+    "PK": {
+      "prefix": "214",
+      "iata": "PK",
+      "icao": "PIA",
+      "cn": "巴基斯坦国际航空",
+      "en": "Pakistan International Airlines",
+      "page": "awb.html#q=214",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=214",
+      "portalName": "巴基斯坦国际航空 运单查询参考"
+    },
+    "BG": {
+      "prefix": "997",
+      "iata": "BG",
+      "icao": "BBC",
+      "cn": "孟加拉航空",
+      "en": "Biman Bangladesh Airlines",
+      "page": "awb.html#q=997",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=997",
+      "portalName": "孟加拉航空 运单查询参考"
+    },
+    "HY": {
+      "prefix": "250",
+      "iata": "HY",
+      "icao": "UZB",
+      "cn": "乌兹别克斯坦航空",
+      "en": "Uzbekistan Airways",
+      "page": "awb.html#q=250",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=250",
+      "portalName": "乌兹别克斯坦航空 运单查询参考"
+    },
+    "KC": {
+      "prefix": "465",
+      "iata": "KC",
+      "icao": "KZR",
+      "cn": "阿斯塔纳航空",
+      "en": "Air Astana",
+      "page": "awb.html#q=465",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=465",
+      "portalName": "阿斯塔纳航空 运单查询参考"
+    },
+    "OM": {
+      "prefix": "289",
+      "iata": "OM",
+      "icao": "MGL",
+      "cn": "蒙古民用航空",
+      "en": "MIAT Mongolian Airlines",
+      "page": "awb.html#q=289",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=289",
+      "portalName": "蒙古民用航空 运单查询参考"
+    },
+    "OD": {
+      "prefix": "816",
+      "iata": "OD",
+      "icao": "MXD",
+      "cn": "马来西亚峇迪航空",
+      "en": "Batik Air Malaysia",
+      "page": "awb.html#q=816",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=816",
+      "portalName": "马来西亚峇迪航空 运单查询参考"
+    },
+    "JT": {
+      "prefix": "990",
+      "iata": "JT",
+      "icao": "LNI",
+      "cn": "印尼狮航",
+      "en": "Lion Air",
+      "page": "awb.html#q=990",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=990",
+      "portalName": "印尼狮航 运单查询参考"
+    },
+    "AF": {
+      "prefix": "057",
+      "iata": "AF",
+      "icao": "AFR",
+      "cn": "法国航空货运（AFKLMP Cargo）",
+      "en": "Air France Cargo (AFKLMP)",
+      "page": "carriers/afklmp.html",
+      "portalUrl": "https://www.afklcargo.com/",
+      "portalName": "法荷航货运官方 Track & Trace"
+    },
+    "KL": {
+      "prefix": "074",
+      "iata": "KL",
+      "icao": "KLM",
+      "cn": "荷兰皇家航空货运 / 马丁航空（AFKLMP）",
+      "en": "KLM Cargo / Martinair Cargo",
+      "page": "carriers/afklmp.html",
+      "portalUrl": "https://www.afklcargo.com/",
+      "portalName": "法荷航货运官方 Track & Trace"
+    },
+    "2C": {
+      "prefix": "003",
+      "iata": "2C",
+      "icao": "CMA",
+      "cn": "达飞航空货运（CMA CGM）",
+      "en": "CMA CGM Air Cargo",
+      "page": "awb.html#q=003",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=003",
+      "portalName": "达飞航空货运（CMA CGM） 运单查询参考"
+    },
+    "LX": {
+      "prefix": "724",
+      "iata": "LX",
+      "icao": "SWR",
+      "cn": "瑞士国际航空货运",
+      "en": "Swiss WorldCargo",
+      "page": "awb.html#q=724",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=724",
+      "portalName": "瑞士国际航空货运 运单查询参考"
+    },
+    "OS": {
+      "prefix": "257",
+      "iata": "OS",
+      "icao": "AUA",
+      "cn": "奥地利航空",
+      "en": "Austrian Airlines",
+      "page": "awb.html#q=257",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=257",
+      "portalName": "奥地利航空 运单查询参考"
+    },
+    "SN": {
+      "prefix": "082",
+      "iata": "SN",
+      "icao": "BEL",
+      "cn": "布鲁塞尔航空",
+      "en": "Brussels Airlines",
+      "page": "awb.html#q=082",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=082",
+      "portalName": "布鲁塞尔航空 运单查询参考"
+    },
+    "AY": {
+      "prefix": "105",
+      "iata": "AY",
+      "icao": "FIN",
+      "cn": "芬兰航空货运",
+      "en": "Finnair Cargo",
+      "page": "awb.html#q=105",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=105",
+      "portalName": "芬兰航空货运 运单查询参考"
+    },
+    "SK": {
+      "prefix": "117",
+      "iata": "SK",
+      "icao": "SAS",
+      "cn": "北欧航空货运",
+      "en": "SAS Cargo",
+      "page": "awb.html#q=117",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=117",
+      "portalName": "北欧航空货运 运单查询参考"
+    },
+    "AZ": {
+      "prefix": "055",
+      "iata": "AZ",
+      "icao": "ITY",
+      "cn": "意大利航空（ITA Airways）",
+      "en": "ITA Airways Cargo",
+      "page": "awb.html#q=055",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=055",
+      "portalName": "意大利航空（ITA Airways） 运单查询参考"
+    },
+    "LO": {
+      "prefix": "080",
+      "iata": "LO",
+      "icao": "LOT",
+      "cn": "波兰航空货运",
+      "en": "LOT Polish Airlines Cargo",
+      "page": "awb.html#q=080",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=080",
+      "portalName": "波兰航空货运 运单查询参考"
+    },
+    "VS": {
+      "prefix": "932",
+      "iata": "VS",
+      "icao": "VIR",
+      "cn": "维珍航空货运",
+      "en": "Virgin Atlantic Cargo",
+      "page": "awb.html#q=932",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=932",
+      "portalName": "维珍航空货运 运单查询参考"
+    },
+    "TP": {
+      "prefix": "047",
+      "iata": "TP",
+      "icao": "TAP",
+      "cn": "葡萄牙航空货运",
+      "en": "TAP Air Cargo",
+      "page": "awb.html#q=047",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=047",
+      "portalName": "葡萄牙航空货运 运单查询参考"
+    },
+    "UX": {
+      "prefix": "996",
+      "iata": "UX",
+      "icao": "AEA",
+      "cn": "欧罗巴航空",
+      "en": "Air Europa Cargo",
+      "page": "awb.html#q=996",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=996",
+      "portalName": "欧罗巴航空 运单查询参考"
+    },
+    "DE": {
+      "prefix": "881",
+      "iata": "DE",
+      "icao": "CFG",
+      "cn": "神鹰航空",
+      "en": "Condor",
+      "page": "awb.html#q=881",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=881",
+      "portalName": "神鹰航空 运单查询参考"
+    },
+    "NO": {
+      "prefix": "703",
+      "iata": "NO",
+      "icao": "NOS",
+      "cn": "勒奥斯航空（Neos）",
+      "en": "Neos Air",
+      "page": "awb.html#q=703",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=703",
+      "portalName": "勒奥斯航空（Neos） 运单查询参考"
+    },
+    "FI": {
+      "prefix": "108",
+      "iata": "FI",
+      "icao": "ICE",
+      "cn": "冰岛航空货运",
+      "en": "Icelandair Cargo",
+      "page": "awb.html#q=108",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=108",
+      "portalName": "冰岛航空货运 运单查询参考"
+    },
+    "A3": {
+      "prefix": "390",
+      "iata": "A3",
+      "icao": "AEE",
+      "cn": "爱琴海航空",
+      "en": "Aegean Airlines",
+      "page": "awb.html#q=390",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=390",
+      "portalName": "爱琴海航空 运单查询参考"
+    },
+    "QY": {
+      "prefix": "615",
+      "iata": "QY",
+      "icao": "BCS",
+      "cn": "欧洲航空运输（DHL 莱比锡）",
+      "en": "European Air Transport Leipzig (DHL)",
+      "page": "awb.html#q=615",
+      "portalUrl": "https://aviationcargo.dhl.com/track",
+      "portalName": "DHL Aviation 官方运单追踪"
+    },
+    "3V": {
+      "prefix": "756",
+      "iata": "3V",
+      "icao": "TAY",
+      "cn": "ASL 比利时货运航空",
+      "en": "ASL Airlines Belgium",
+      "page": "awb.html#q=756",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=756",
+      "portalName": "ASL 比利时货运航空 运单查询参考"
+    },
+    "MB": {
+      "prefix": "716",
+      "iata": "MB",
+      "icao": "MNB",
+      "cn": "土耳其 MNG 货运航空",
+      "en": "MNG Airlines",
+      "page": "awb.html#q=716",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=716",
+      "portalName": "土耳其 MNG 货运航空 运单查询参考"
+    },
+    "GO": {
+      "prefix": "444",
+      "iata": "GO",
+      "icao": "KZU",
+      "cn": "土耳其 ULS 货运航空",
+      "en": "ULS Airlines Cargo",
+      "page": "awb.html#q=444",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=444",
+      "portalName": "土耳其 ULS 货运航空 运单查询参考"
+    },
+    "7L": {
+      "prefix": "501",
+      "iata": "7L",
+      "icao": "AZG",
+      "cn": "丝绸之路西部航空（Silk Way West）",
+      "en": "Silk Way West Airlines",
+      "page": "awb.html#q=501",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=501",
+      "portalName": "丝绸之路西部航空（Silk Way West） 运单查询参考"
+    },
+    "SU": {
+      "prefix": "555",
+      "iata": "SU",
+      "icao": "AFL",
+      "cn": "俄罗斯航空",
+      "en": "Aeroflot",
+      "page": "awb.html#q=555",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=555",
+      "portalName": "俄罗斯航空 运单查询参考"
+    },
+    "S7": {
+      "prefix": "421",
+      "iata": "S7",
+      "icao": "SBI",
+      "cn": "西伯利亚航空（S7）",
+      "en": "S7 Airlines",
+      "page": "awb.html#q=421",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=421",
+      "portalName": "西伯利亚航空（S7） 运单查询参考"
+    },
+    "ES": {
+      "prefix": "155",
+      "iata": "ES",
+      "icao": "DHX",
+      "cn": "DHL 中东国际航空",
+      "en": "DHL International Aviation ME",
+      "page": "awb.html#q=155",
+      "portalUrl": "https://aviationcargo.dhl.com/track",
+      "portalName": "DHL Aviation 官方运单追踪"
+    },
+    "5C": {
+      "prefix": "700",
+      "iata": "5C",
+      "icao": "ICL",
+      "cn": "Challenge 货运航空（以色列）",
+      "en": "Challenge Airlines IL (ex-CAL)",
+      "page": "awb.html#q=700",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=700",
+      "portalName": "Challenge 货运航空（以色列） 运单查询参考"
+    },
+    "LY": {
+      "prefix": "114",
+      "iata": "LY",
+      "icao": "ELY",
+      "cn": "以色列航空",
+      "en": "EL AL Cargo",
+      "page": "awb.html#q=114",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=114",
+      "portalName": "以色列航空 运单查询参考"
+    },
+    "WY": {
+      "prefix": "910",
+      "iata": "WY",
+      "icao": "OMA",
+      "cn": "阿曼航空",
+      "en": "Oman Air Cargo",
+      "page": "awb.html#q=910",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=910",
+      "portalName": "阿曼航空 运单查询参考"
+    },
+    "GF": {
+      "prefix": "072",
+      "iata": "GF",
+      "icao": "GFA",
+      "cn": "海湾航空",
+      "en": "Gulf Air Cargo",
+      "page": "awb.html#q=072",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=072",
+      "portalName": "海湾航空 运单查询参考"
+    },
+    "KU": {
+      "prefix": "229",
+      "iata": "KU",
+      "icao": "KAC",
+      "cn": "科威特航空",
+      "en": "Kuwait Airways",
+      "page": "awb.html#q=229",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=229",
+      "portalName": "科威特航空 运单查询参考"
+    },
+    "RJ": {
+      "prefix": "512",
+      "iata": "RJ",
+      "icao": "RJA",
+      "cn": "约旦皇家航空",
+      "en": "Royal Jordanian Cargo",
+      "page": "awb.html#q=512",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=512",
+      "portalName": "约旦皇家航空 运单查询参考"
+    },
+    "FZ": {
+      "prefix": "141",
+      "iata": "FZ",
+      "icao": "FDB",
+      "cn": "迪拜航空（flydubai）",
+      "en": "flydubai Cargo",
+      "page": "awb.html#q=141",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=141",
+      "portalName": "迪拜航空（flydubai） 运单查询参考"
+    },
+    "MS": {
+      "prefix": "077",
+      "iata": "MS",
+      "icao": "MSR",
+      "cn": "埃及航空货运",
+      "en": "EgyptAir Cargo",
+      "page": "awb.html#q=077",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=077",
+      "portalName": "埃及航空货运 运单查询参考"
+    },
+    "AT": {
+      "prefix": "147",
+      "iata": "AT",
+      "icao": "RAM",
+      "cn": "摩洛哥皇家航空",
+      "en": "Royal Air Maroc Cargo",
+      "page": "awb.html#q=147",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=147",
+      "portalName": "摩洛哥皇家航空 运单查询参考"
+    },
+    "KQ": {
+      "prefix": "706",
+      "iata": "KQ",
+      "icao": "KQA",
+      "cn": "肯尼亚航空货运",
+      "en": "Kenya Airways Cargo",
+      "page": "awb.html#q=706",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=706",
+      "portalName": "肯尼亚航空货运 运单查询参考"
+    },
+    "SA": {
+      "prefix": "083",
+      "iata": "SA",
+      "icao": "SAA",
+      "cn": "南非航空货运",
+      "en": "South African Airways Cargo",
+      "page": "awb.html#q=083",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=083",
+      "portalName": "南非航空货运 运单查询参考"
+    },
+    "WB": {
+      "prefix": "459",
+      "iata": "WB",
+      "icao": "RWD",
+      "cn": "卢旺达航空",
+      "en": "RwandAir Cargo",
+      "page": "awb.html#q=459",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=459",
+      "portalName": "卢旺达航空 运单查询参考"
+    },
+    "8V": {
+      "prefix": "485",
+      "iata": "8V",
+      "icao": "ACP",
+      "cn": "Astral Aviation（肯尼亚全货机）",
+      "en": "Astral Aviation",
+      "page": "awb.html#q=485",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=485",
+      "portalName": "Astral Aviation（肯尼亚全货机） 运单查询参考"
+    },
+    "MK": {
+      "prefix": "239",
+      "iata": "MK",
+      "icao": "MAU",
+      "cn": "毛里求斯航空",
+      "en": "Air Mauritius",
+      "page": "awb.html#q=239",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=239",
+      "portalName": "毛里求斯航空 运单查询参考"
+    },
+    "UA": {
+      "prefix": "016",
+      "iata": "UA",
+      "icao": "UAL",
+      "cn": "美国联合航空货运",
+      "en": "United Airlines Cargo",
+      "page": "awb.html#q=016",
+      "portalUrl": "https://www.unitedcargo.com/",
+      "portalName": "美联航货运官方追踪"
+    },
+    "DL": {
+      "prefix": "006",
+      "iata": "DL",
+      "icao": "DAL",
+      "cn": "达美航空货运",
+      "en": "Delta Cargo",
+      "page": "awb.html#q=006",
+      "portalUrl": "https://www.deltacargo.com/",
+      "portalName": "达美货运官方追踪"
+    },
+    "AC": {
+      "prefix": "014",
+      "iata": "AC",
+      "icao": "ACA",
+      "cn": "加拿大航空货运",
+      "en": "Air Canada Cargo",
+      "page": "awb.html#q=014",
+      "portalUrl": "https://www.aircanada.com/cargo/",
+      "portalName": "加航货运官方追踪"
+    },
+    "FX": {
+      "prefix": "023",
+      "iata": "FX",
+      "icao": "FDX",
+      "cn": "联邦快递（FedEx Express）",
+      "en": "FedEx Express",
+      "page": "awb.html#q=023",
+      "portalUrl": "https://www.fedex.com/",
+      "portalName": "FedEx 官方运单追踪"
+    },
+    "5X": {
+      "prefix": "406",
+      "iata": "5X",
+      "icao": "UPS",
+      "cn": "UPS 联合包裹航空",
+      "en": "UPS Airlines",
+      "page": "carriers/5x.html",
+      "portalUrl": "https://www.ups.com/aircargo/",
+      "portalName": "UPS Air Cargo 官方追踪"
+    },
+    "PO": {
+      "prefix": "403",
+      "iata": "PO",
+      "icao": "PAC",
+      "cn": "极地货运航空（Polar Air Cargo）",
+      "en": "Polar Air Cargo",
+      "page": "awb.html#q=403",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=403",
+      "portalName": "极地货运航空（Polar Air Cargo） 运单查询参考"
+    },
+    "K4": {
+      "prefix": "272",
+      "iata": "K4",
+      "icao": "CKS",
+      "cn": "康尼航空 / 卡利塔航空（Kalitta Air）",
+      "en": "Kalitta Air",
+      "page": "carriers/k4.html",
+      "portalUrl": "http://www.kalittaair.com/",
+      "portalName": "Kalitta Air 官方门户"
+    },
+    "N8": {
+      "prefix": "416",
+      "iata": "N8",
+      "icao": "NCR",
+      "cn": "美国国家航空（National Airlines）",
+      "en": "National Airlines",
+      "page": "awb.html#q=416",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=416",
+      "portalName": "美国国家航空（National Airlines） 运单查询参考"
+    },
+    "GB": {
+      "prefix": "832",
+      "iata": "GB",
+      "icao": "ABX",
+      "cn": "ABX 航空（ATSG）",
+      "en": "ABX Air",
+      "page": "awb.html#q=832",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=832",
+      "portalName": "ABX 航空（ATSG） 运单查询参考"
+    },
+    "M6": {
+      "prefix": "810",
+      "iata": "M6",
+      "icao": "AJT",
+      "cn": "美捷货运航空（Amerijet）",
+      "en": "Amerijet International",
+      "page": "awb.html#q=810",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=810",
+      "portalName": "美捷货运航空（Amerijet） 运单查询参考"
+    },
+    "W8": {
+      "prefix": "489",
+      "iata": "W8",
+      "icao": "CJT",
+      "cn": "加拿大货运喷气（Cargojet）",
+      "en": "Cargojet Airways",
+      "page": "awb.html#q=489",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=489",
+      "portalName": "加拿大货运喷气（Cargojet） 运单查询参考"
+    },
+    "GG": {
+      "prefix": "576",
+      "iata": "GG",
+      "icao": "KYE",
+      "cn": "Sky Lease Cargo",
+      "en": "Sky Lease Cargo",
+      "page": "awb.html#q=576",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=576",
+      "portalName": "Sky Lease Cargo 运单查询参考"
+    },
+    "LA": {
+      "prefix": "045",
+      "iata": "LA",
+      "icao": "LAN",
+      "cn": "拉塔姆航空（LATAM）",
+      "en": "LATAM Airlines",
+      "page": "awb.html#q=045",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=045",
+      "portalName": "拉塔姆航空（LATAM） 运单查询参考"
+    },
+    "UC": {
+      "prefix": "145",
+      "iata": "UC",
+      "icao": "LCO",
+      "cn": "拉塔姆货运智利（LATAM Cargo Chile）",
+      "en": "LATAM Cargo Chile",
+      "page": "awb.html#q=145",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=145",
+      "portalName": "拉塔姆货运智利（LATAM Cargo Chile） 运单查询参考"
+    },
+    "M3": {
+      "prefix": "549",
+      "iata": "M3",
+      "icao": "LTG",
+      "cn": "拉塔姆货运巴西（LATAM Cargo Brasil）",
+      "en": "LATAM Cargo Brasil",
+      "page": "awb.html#q=549",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=549",
+      "portalName": "拉塔姆货运巴西（LATAM Cargo Brasil） 运单查询参考"
+    },
+    "AM": {
+      "prefix": "139",
+      "iata": "AM",
+      "icao": "AMX",
+      "cn": "墨西哥航空货运",
+      "en": "Aeroméxico Cargo",
+      "page": "awb.html#q=139",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=139",
+      "portalName": "墨西哥航空货运 运单查询参考"
+    },
+    "6R": {
+      "prefix": "873",
+      "iata": "6R",
+      "icao": "TNO",
+      "cn": "AeroUnion 墨西哥货运",
+      "en": "AeroUnion",
+      "page": "awb.html#q=873",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=873",
+      "portalName": "AeroUnion 墨西哥货运 运单查询参考"
+    },
+    "AV": {
+      "prefix": "134",
+      "iata": "AV",
+      "icao": "AVA",
+      "cn": "哥伦比亚航空（Avianca）",
+      "en": "Avianca",
+      "page": "awb.html#q=134",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=134",
+      "portalName": "哥伦比亚航空（Avianca） 运单查询参考"
+    },
+    "QT": {
+      "prefix": "729",
+      "iata": "QT",
+      "icao": "TPA",
+      "cn": "Avianca Cargo（原 Tampa Cargo）",
+      "en": "Avianca Cargo",
+      "page": "awb.html#q=729",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=729",
+      "portalName": "Avianca Cargo（原 Tampa Cargo） 运单查询参考"
+    },
+    "CM": {
+      "prefix": "230",
+      "iata": "CM",
+      "icao": "CMP",
+      "cn": "巴拿马航空（Copa）",
+      "en": "Copa Airlines Cargo",
+      "page": "awb.html#q=230",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=230",
+      "portalName": "巴拿马航空（Copa） 运单查询参考"
+    },
+    "AR": {
+      "prefix": "044",
+      "iata": "AR",
+      "icao": "ARG",
+      "cn": "阿根廷航空",
+      "en": "Aerolíneas Argentinas",
+      "page": "awb.html#q=044",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=044",
+      "portalName": "阿根廷航空 运单查询参考"
+    },
+    "AD": {
+      "prefix": "577",
+      "iata": "AD",
+      "icao": "AZU",
+      "cn": "巴西蔚蓝货运（Azul Cargo）",
+      "en": "Azul Cargo Express",
+      "page": "awb.html#q=577",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=577",
+      "portalName": "巴西蔚蓝货运（Azul Cargo） 运单查询参考"
+    },
+    "AS": {
+      "prefix": "027",
+      "iata": "AS",
+      "icao": "ASA",
+      "cn": "阿拉斯加航空货运",
+      "en": "Alaska Air Cargo",
+      "page": "awb.html#q=027",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=027",
+      "portalName": "阿拉斯加航空货运 运单查询参考"
+    },
+    "WS": {
+      "prefix": "838",
+      "iata": "WS",
+      "icao": "WJA",
+      "cn": "西捷航空货运",
+      "en": "WestJet Cargo",
+      "page": "awb.html#q=838",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=838",
+      "portalName": "西捷航空货运 运单查询参考"
+    },
+    "MY": {
+      "prefix": "259",
+      "iata": "MY",
+      "icao": "MGE",
+      "cn": "Magma Aviation",
+      "en": "Magma Aviation",
+      "page": "awb.html#q=259",
+      "portalUrl": "https://fengruizhi.cc/awb.html#q=259",
+      "portalName": "Magma Aviation 运单查询参考"
+    }
   };
 
   var KNOWN_NON_GREEN_PREFIXES = {
-    '999': 'CA 国货航 / 中国国际航空',
-    '784': 'CZ 南航物流 / 中国南方航空',
-    '112': 'CK 中国货运航空（中货航）',
-    '781': 'MU 东方航空物流',
-    '880': 'HU 海航货运',
-    '921': 'O3 顺丰航空',
-    '695': 'BR 长荣航空货运',
-    '180': 'KE 大韩航空货运',
-    '157': 'QR 卡塔尔航空货运',
-    '160': 'CX 国泰货运',
-    '020': 'LH 汉莎货运',
-    '406': '5X UPS 航空',
-    '023': 'FX 联邦快递航空'
+    "999": "CA 中国国际航空 / 国货航",
+    "781": "MU 中国东方航空（客机腹舱）",
+    "112": "CK 中国货运航空（中货航）",
+    "784": "CZ 中国南方航空 / 南航物流",
+    "921": "O3 顺丰航空",
+    "880": "HU 海南航空 / 海航货运",
+    "871": "Y8 金鹏航空",
+    "876": "3U 四川航空 / 川航物流",
+    "619": "JI 京东航空",
+    "860": "YG 圆通航空",
+    "804": "CF 中国邮政航空",
+    "018": "HO 吉祥航空",
+    "731": "MF 厦门航空",
+    "479": "ZH 深圳航空",
+    "324": "SC 山东航空",
+    "774": "FM 上海航空",
+    "898": "JD 首都航空",
+    "826": "GS 天津航空",
+    "891": "GJ 长龙航空",
+    "866": "BK 奥凯航空",
+    "859": "8L 祥鹏航空",
+    "811": "EU 成都航空",
+    "833": "KY 昆明航空",
+    "836": "NS 河北航空",
+    "822": "KN 中国联合航空",
+    "987": "G5 华夏航空",
+    "865": "QW 青岛航空",
+    "886": "AQ 九元航空",
+    "783": "UQ 乌鲁木齐航空",
+    "848": "PN 西部航空",
+    "883": "TV 西藏航空",
+    "893": "GT 桂林航空"
   };
 
   var ICAO_TO_IATA = {
-    CLX: 'CV',
-    ICV: 'C8',
-    UAE: 'EK',
-    THY: 'TK',
-    CAL: 'CI',
-    DHK: 'D0',
-    BCS: 'QY'
+    "CLX": "CV",
+    "ICV": "C8",
+    "UAE": "EK",
+    "THY": "TK",
+    "CAL": "CI",
+    "DHK": "D0",
+    "BCS": "QY",
+    "CCA": "CA",
+    "CAO": "CA",
+    "CES": "MU",
+    "CKK": "CK",
+    "CSN": "CZ",
+    "CSS": "O3",
+    "CHH": "HU",
+    "YZR": "Y8",
+    "CSC": "3U",
+    "CPA": "CX",
+    "EVA": "BR",
+    "SIA": "SQ",
+    "KAL": "KE",
+    "AZP": "KJ",
+    "ANA": "NH",
+    "NCA": "KZ",
+    "DLH": "LH",
+    "GEC": "LH",
+    "BAW": "BA",
+    "IBE": "IB",
+    "EIN": "EI",
+    "AAL": "AA",
+    "QTR": "QR",
+    "ETD": "EY",
+    "SVA": "SV",
+    "ETH": "ET",
+    "GTI": "5Y",
+    "JDL": "JI",
+    "HYT": "YG",
+    "CYZ": "CF",
+    "DKH": "HO",
+    "CXA": "MF",
+    "CSZ": "ZH",
+    "CDG": "SC",
+    "CSH": "FM",
+    "CBJ": "JD",
+    "GCR": "GS",
+    "CDC": "GJ",
+    "HKC": "RH",
+    "AHK": "LD",
+    "CRK": "HX",
+    "AMU": "NX",
+    "SJX": "JX",
+    "OKA": "BK",
+    "LKE": "8L",
+    "UEA": "EU",
+    "KNA": "KY",
+    "HBH": "NS",
+    "CUA": "KN",
+    "HXA": "G5",
+    "JAL": "JL",
+    "AAR": "OZ",
+    "APZ": "YP",
+    "THA": "TG",
+    "MAS": "MH",
+    "HVN": "VN",
+    "VJC": "VJ",
+    "QFA": "QF",
+    "ANZ": "NZ",
+    "PAL": "PR",
+    "CEB": "5J",
+    "GIA": "GA",
+    "AIC": "AI",
+    "IGO": "6E",
+    "ALK": "UL",
+    "TGW": "TR",
+    "AXM": "AK",
+    "RBA": "BI",
+    "PIA": "PK",
+    "BBC": "BG",
+    "UZB": "HY",
+    "KZR": "KC",
+    "MGL": "OM",
+    "MXD": "OD",
+    "LNI": "JT",
+    "AFR": "AF",
+    "KLM": "KL",
+    "MPH": "KL",
+    "CMA": "2C",
+    "SWR": "LX",
+    "AUA": "OS",
+    "BEL": "SN",
+    "FIN": "AY",
+    "SAS": "SK",
+    "ITY": "AZ",
+    "LOT": "LO",
+    "VIR": "VS",
+    "TAP": "TP",
+    "AEA": "UX",
+    "CFG": "DE",
+    "NOS": "NO",
+    "ICE": "FI",
+    "AEE": "A3",
+    "TAY": "3V",
+    "MNB": "MB",
+    "KZU": "GO",
+    "AZG": "7L",
+    "AFL": "SU",
+    "SBI": "S7",
+    "DHX": "ES",
+    "ICL": "5C",
+    "ELY": "LY",
+    "OMA": "WY",
+    "GFA": "GF",
+    "KAC": "KU",
+    "RJA": "RJ",
+    "FDB": "FZ",
+    "MSR": "MS",
+    "RAM": "AT",
+    "KQA": "KQ",
+    "SAA": "SA",
+    "RWD": "WB",
+    "ACP": "8V",
+    "MAU": "MK",
+    "UAL": "UA",
+    "DAL": "DL",
+    "ACA": "AC",
+    "FDX": "FX",
+    "UPS": "5X",
+    "PAC": "PO",
+    "CKS": "K4",
+    "NCR": "N8",
+    "ABX": "GB",
+    "AJT": "M6",
+    "CJT": "W8",
+    "KYE": "GG",
+    "LAN": "LA",
+    "LCO": "UC",
+    "LTG": "M3",
+    "AMX": "AM",
+    "TNO": "6R",
+    "AVA": "AV",
+    "TPA": "QT",
+    "CMP": "CM",
+    "ARG": "AR",
+    "AZU": "AD",
+    "ASA": "AS",
+    "WJA": "WS",
+    "MGE": "MY"
   };
 
   var STATIC_MAIL_TEMPLATES = {
@@ -237,8 +2680,8 @@
         carrier: null,
         otherCarrierName: nonGreenName,
         reason: nonGreenName
-          ? nonGreenName + '（暂未接入，一期仅支持 172 CV · 176 EK · 235 TK · 297 CI · 936 D0）'
-          : '前缀 ' + prefix + ' 暂未接入（一期支持 172 CV · 176 EK · 235 TK · 297 CI · 936 D0）'
+          ? nonGreenName + '（目前暂时不支持中国大陆航司）'
+          : '未识别前缀 ' + prefix + '（目前支持外资及港澳台航司，暂不支持中国大陆航司）'
       };
     }
 
@@ -388,14 +2831,15 @@
       throw new Error('请输入有效的航司原始运单报文文本。');
     }
 
-    var mawbMatch = text.match(/\b(172|176|235|297|936)[-\s]?(\d{8})\b/);
+    var mawbMatch = text.match(/\b(\d{3})[-\s]?(\d{8})\b/);
+    if (mawbMatch && !GREEN_CARRIERS[mawbMatch[1]]) mawbMatch = null;
     if (!mawbMatch) {
       var anyMawb = text.match(/\b(\d{3})[-\s]?(\d{8})\b/);
       if (anyMawb) {
         var chk = validateMawb(anyMawb[1] + anyMawb[2]);
         throw new Error(chk.reason || '该主单前缀暂不在支持范围内。');
       }
-      throw new Error('未识别到支持航司（172 / 176 / 235 / 297 / 936）的 11 位主单号。');
+      throw new Error('未识别到支持的外资或港澳台航司 11 位主单号（目前暂时不支持中国大陆航司）。');
     }
 
     var fullDigits = mawbMatch[1] + mawbMatch[2];

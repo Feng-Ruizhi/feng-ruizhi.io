@@ -2,7 +2,7 @@
 // 职责：1) 严格校验来源域与站内请求头，阻断跨站与脚本直调；
 //       2) action='session' / 'logout' 管理 24 小时 HMAC 签名 HttpOnly 会话 Cookie，避免他人凭已知邮箱冒名提交或探测额度；
 //       3) action='send_otp' 发送 6 位邮箱验证码（含 60 秒单邮箱防刷冷却）并将邮箱记入 Supabase track_subscribers；
-//       4) action='submit' 核验 24h 会话 Cookie 或 6 位验证码，校验一期 5 家直连航司 (172/176/235/297/936) 与 Mod 7，硬卡单邮箱自然日 10 票上限。
+//       4) action='submit' 核验 24h 会话 Cookie 或 6 位验证码，校验 117 家外资及港澳台航司（拦截中国大陆航司）与 Mod 7，硬卡单邮箱自然日 10 票上限。
 
 const crypto = require('crypto');
 const TrackCore = require('../track.js');
@@ -329,7 +329,7 @@ module.exports = async function handler(req, res) {
     if (action !== 'send_otp') {
       const preBatch = TrackCore.parseBatchAwbInput(String(body.mawbText || ''));
       if (preBatch.tokens.length === 0 || preBatch.invalidItems.length > 0) {
-        return res.status(400).json({ ok: false, error: '请确认所有主单均为一期支持的 5 家航司前缀（172/176/235/297/936）且通过 Mod 7 校验。' });
+        return res.status(400).json({ ok: false, error: '请确认所有主单均为支持的外资或港澳台航司前缀（目前暂时不支持中国大陆航司）且通过第 11 位 Mod 7 校验。' });
       }
       if (!hasValidSession && !String(body.otpCode || '').trim()) {
         return res.status(401).json({
@@ -391,7 +391,7 @@ module.exports = async function handler(req, res) {
     // 动作 2：提交主单（必须具备有效 24h 签名 Cookie，或提交有效 6 位验证码并签发 24h Cookie）
     const batch = TrackCore.parseBatchAwbInput(String(body.mawbText || ''));
     if (batch.tokens.length === 0 || batch.invalidItems.length > 0) {
-      return res.status(400).json({ ok: false, error: '请确认所有主单均为一期支持的 5 家航司前缀（172/176/235/297/936）且通过 Mod 7 校验。' });
+      return res.status(400).json({ ok: false, error: '请确认所有主单均为支持的外资或港澳台航司前缀（目前暂时不支持中国大陆航司）且通过第 11 位 Mod 7 校验。' });
     }
 
     const otpInput = String(body.otpCode || '').trim();
