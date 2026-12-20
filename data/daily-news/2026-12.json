@@ -1,8 +1,214 @@
 {
   "month": "2026-12",
-  "updatedAtBjt": "2026-12-20 14:26",
-  "count": 107,
+  "updatedAtBjt": "2026-12-20 14:30",
+  "count": 114,
   "items": [
+    {
+      "id": "2026-12-20-670b85e1",
+      "title": "Cerberus签署P7B协议助力SFS机场转型货运物流枢纽",
+      "rawTitle": "Cerberus' P7B deal positions SBIA as commercial air cargo, logistics hub",
+      "summary": "Cerberus与相关方签署P7B协议，旨在将苏比克湾国际机场（SFS）定位为商业航空货运与物流中心。该计划涉及基础设施升级，以吸引更多货运航司入驻，提升菲律宾在全球供应链中的中转地位。",
+      "highlight": "SFS具备深水港联动优势，此次注资将强化其作为MNL分流机场的货运处理能力。",
+      "category": "机场与口岸",
+      "region": "中国与亚太",
+      "statusTag": "签约/合作",
+      "publishedUtc": "2026-12-20T04:06:56Z",
+      "publishedDate": "2026-12-20",
+      "publishedBjt": "2026-12-20 12:06",
+      "pubTs": 1797739616,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Daily Tribune",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNb211WV8teFhDcmg1bE01MVlMQTZpMThpUkRQbm5QS1hOUDFseEpQZ1lYMG1PcXdibHpBUURhQ3ZLS2N1SEhaVTliUHRoZG56MlJCUUNDcm1sQ1ZZZW1iUTFCdGhScVd3MldYYWJ6N29VVmNKWFdaQVRuZFZYZjNzMzFYZ00xRWFRR010Mm81UG5Dc2RGMFE0QUVDNkdqZldlcjBZbFZIMA?oc=5",
+          "date": "2026-12-20",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-20-d5e9a5e7",
+      "title": "全球空运运价同比上涨27%且非洲货量下滑7%",
+      "rawTitle": "Air cargo rates 27% above last year as African volumes fall 7%",
+      "summary": "最新市场数据显示，全球航空货运运价较去年同期增长27%。尽管运价高企，非洲地区的货运量却录得7%的同比跌幅，反映出该地区贸易需求疲软与高昂运输成本之间的矛盾。",
+      "highlight": "运价与货量走势背离，货代需关注非洲航线成本压力及潜在的运力调整。",
+      "category": "市场与货代",
+      "region": "非洲",
+      "statusTag": "数据/财报",
+      "publishedUtc": "2026-12-19T22:55:17Z",
+      "publishedDate": "2026-12-20",
+      "publishedBjt": "2026-12-20 06:55",
+      "pubTs": 1797720917,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "NewsGhana",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQUkprcDNUZ3NkSXpMd2xQYU0yLV9tbVBpdWwtREx6d2wzZVZkbXBJUDFPblNoNFE2b2dMRm5nMHhLblFBQkRjMGxlamZHYkJvc1BUODI4QVlTbEs3X0xZLWFMdGJHbUtsdEl5Y20tUGhabjh5a0oySmVCYmJHZkMxc3BDQlZXNjhoTUlXY181QQ?oc=5",
+          "date": "2026-12-20",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-20-42b3540b",
+      "title": "埃及航空开通首条通往中国的定期全货运航线",
+      "rawTitle": "EgyptAir launches 1st regular air cargo route to China",
+      "summary": "埃及航空（MS）正式开通首条连接埃及与中国的定期货运航线。该航线的开通旨在加强中非经贸往来，利用其在CAI的枢纽地位，为中国商品进入非洲及地中海市场提供更高效的物流通道。",
+      "highlight": "标志着中埃航空货运从包机向定期班次转型，提升了北非门户的运力稳定性。",
+      "category": "航线与运力",
+      "region": "非洲",
+      "statusTag": "已生效/实飞",
+      "publishedUtc": "2026-12-19T22:55:00Z",
+      "publishedDate": "2026-12-20",
+      "publishedBjt": "2026-12-20 06:55",
+      "pubTs": 1797720900,
+      "airports": [
+        "CAI"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Egyptian Gazette",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNaEtVNEEyU2oyM1lqdFlSVzVFSlFGcEl2OEUwbE4zY0trTTJHZjluQ1lZd0x5dFh0aXZVTTRmVGUwWEt2Z21Uc3p3b1FEQUo4TXpZYlE4MDhmbUQ0MWg1NHZVbXVpT1c5dHVNLUw2R3ludGRleWF3SkxjVkNoWTFONjZrOTFyLVlXeFJIMTRfWER0X29JNGZN?oc=5",
+          "date": "2026-12-20",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "CAI 航线检索",
+          "href": "routes.html#q=CAI",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-20-8d82a9fd",
+      "title": "阿联酋航空货运网络覆盖68个目的地并新增10架货机",
+      "rawTitle": "17:07:20 财联社12月18日电，阿联酋航空货运网络扩至68个目的地，2026年以来新增10架货机。",
+      "summary": "阿联酋航空（EK）宣布其货运网络已扩展至全球68个目的地。自2026年以来，该航司已累计接收10架新货机（含B777F等机型），持续扩大其在DXB与DWC枢纽的运力投放，以应对全球跨境电商及冷链需求。",
+      "highlight": "机队规模的快速扩张进一步巩固了其在中东至欧美、亚太航线上的运力霸主地位。",
+      "category": "航司与机队",
+      "region": "中东与中亚",
+      "statusTag": "机队/基建",
+      "publishedUtc": "2026-12-19T18:08:52Z",
+      "publishedDate": "2026-12-20",
+      "publishedBjt": "2026-12-20 02:08",
+      "pubTs": 1797703732,
+      "airports": [
+        "DXB",
+        "DWC"
+      ],
+      "carriers": [
+        "EK"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "财联社",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5DeEpqYzlVcWhYTmtROXFaMXlubmVYUldUdU9mMGdpLTBJc2pkZjRMX0tkV1U0Q3VWODlhQnhFZEQ3c09DSGdnUA?oc=5",
+          "date": "2026-12-20",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "腾讯新闻",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE93SDZ0MFBtRURmNzBiUnZGTzdkTW5BVkVpVHkxT0IyelFlTHVXRGZMVkVMMDIxUklESjVaWjdXbHlMa2tQYnR5ZHV3NEtxM1ZzNmtNLTNR?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "财联社电报",
+          "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5GNVVFSkZkbDR0Vk5NTzRHU1BPbm80cXNfLThKbFl4d3pqcXVCNnY4Y0xPMGlMOGQ1XzdJR0pwWUV4TldmelE?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 3,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "EK 航司专馆",
+          "href": "carriers/ek.html",
+          "kind": "carrier"
+        },
+        {
+          "label": "DXB 航线检索",
+          "href": "routes.html#q=DXB",
+          "kind": "route"
+        },
+        {
+          "label": "DXB 地面与GHA档案",
+          "href": "airports.html#airport=DXB",
+          "kind": "airport"
+        },
+        {
+          "label": "DWC 航线检索",
+          "href": "routes.html#q=DWC",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-20-fc954960",
+      "title": "菲律宾出口增长推动航空货运发挥更大作用",
+      "rawTitle": "Air cargo takes on bigger role as PH exports grow",
+      "summary": "随着菲律宾出口贸易的持续增长，航空货运在支撑该国高价值商品外销中扮演愈发重要的角色。政府与私营部门正加大对MNL等核心机场的物流设施投入，以优化电子产品及农产品的出口效率。",
+      "highlight": "菲律宾出口结构向高附加值转型，带动了对高时效空运服务的刚性需求。",
+      "category": "市场与货代",
+      "region": "中国与亚太",
+      "statusTag": "数据/财报",
+      "publishedUtc": "2026-12-19T16:03:00Z",
+      "publishedDate": "2026-12-20",
+      "publishedBjt": "2026-12-20 00:03",
+      "pubTs": 1797696180,
+      "airports": [
+        "MNL"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "The Manila Times",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPUk9JWTVQTWZIbndHa0NZRU1fREJkc2FqM291aHBvWHFRTGVrSlZoRS1fVDlsWHluUDZoQjNnMXNBTjc2dUFCVndkanl6SDZzRDBNZzREdWd2MVlsNUVCb1BhRVdnbVNZNE9YcVpKMk9GQnFIbzNUam9JcGk3MGRfUjZUQmVja2JoUXV0LUVHN1pwUGFocU5mMG9nZGdKQTlBRkNhRVpUeWJVdEk2dktVWlpscVZ5aHVCdjJBT1dnTG5QUdIBxwFBVV95cUxQVU9NbVY5SjdWUFg3aTU5azVpdGNtVnl4MnhHTDhQUUtOcWxXRkoxc3FjRHBJVjF5UkxJdHhRQndQQjhaWnNkOWk4UGJFNllTS0NyR2ZxdXF5QUlrMVNUQ2dvTnhJckVpM0tJLWlVT05lUzNHaVRwY3FFTGl6Xy1NU0NCaF85TnQ1VVVNNlI1X01kSE9ITzB3c1hWNDFBbXVPTll2X2k0YUVFUHo5MVhiMS1zTTRkQ3JVdHBKY19aWjRmY1JqaDZV?oc=5",
+          "date": "2026-12-20",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "MNL 航线检索",
+          "href": "routes.html#q=MNL",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
     {
       "id": "2026-12-19-87d52004",
       "title": "UPS 订购 20 架 Boeing 宽体货机发力机队更新",
@@ -38,6 +244,51 @@
       "sourceCount": 2,
       "isSocialLead": false,
       "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-19-d76c43a6",
+      "title": "鄂州EHU机场开展除冰雪作业保障货运航道畅通",
+      "rawTitle": "鄂州花湖国际机场除冰雪保畅通现场直击- 湖北日报新闻客户端",
+      "summary": "受极端天气影响，鄂州花湖国际机场（EHU）启动除冰雪应急预案。机场方面通过机械除冰与人工清扫相结合，全力保障顺丰航空等货运航班的起降安全，确保枢纽港在冬季恶劣天气下的履约能力。",
+      "highlight": "货运枢纽对天气敏感度高，冬季运行预警期间需关注航班可能出现的延误或截单时间变动。",
+      "category": "突发与异常",
+      "region": "中国与亚太",
+      "statusTag": "运行预警",
+      "publishedUtc": "2026-12-19T12:30:59Z",
+      "publishedDate": "2026-12-19",
+      "publishedBjt": "2026-12-19 20:30",
+      "pubTs": 1797683459,
+      "airports": [
+        "EHU"
+      ],
+      "carriers": [
+        "O3"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "湖北日报传媒集团",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9oSE84THFvVElrTzZRVk93OHpEWlF4a2lLbGJUWVoxTGFNbU1qdmxMTjNPMGVvbGJLOHpfSW9taVNZZENBclJtY3BlZkxYc2xPMTJILV9RSFQ?oc=5",
+          "date": "2026-12-19",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "O3 航司专馆",
+          "href": "carriers/o3.html",
+          "kind": "carrier"
+        },
+        {
+          "label": "EHU 航线检索",
+          "href": "routes.html#q=EHU",
+          "kind": "route"
+        }
+      ],
       "curated": true
     },
     {
@@ -1119,6 +1370,36 @@
       ],
       "curated": true,
       "isSocialLead": false
+    },
+    {
+      "id": "2026-12-18-2004ff3f",
+      "title": "UPS 确认订购 20 架 B777F 以应对全球货运需求增长",
+      "rawTitle": "联合包裹订购20架波音777货机 应对航空货运需求增长",
+      "summary": "UPS 宣布向波音订购 20 架 B777F，旨在提升其全球航网的运力储备。该机型具备航程远、载重量大的优势，将助力 UPS 优化洲际长途货运效率，应对跨境电商及高价值货物运输需求的持续攀升。",
+      "highlight": "UPS 持续更新远程机队，B777F 的加入将显著降低单位运营成本并提升燃油效率。",
+      "category": "航司与机队",
+      "region": "北美",
+      "statusTag": "官宣定档",
+      "publishedUtc": "2026-12-18T07:14:14Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 15:14",
+      "pubTs": 1797578054,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "腾讯新闻",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBwVmEyRngtdEhhSVZTWHZoRVZPZlduYURLWFVQR0VVdUJSaUFHTnVXNTJhZEtYUGVHNU9WSTdvMVpWMVl5VFZVVE1SQTVGTnFaUjRuNGR3?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
     },
     {
       "id": "2026-12-18-fb54203c",
