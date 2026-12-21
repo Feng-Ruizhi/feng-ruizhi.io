@@ -1,8 +1,8 @@
 /* 全球空运每日动态自动生成数据源（支持离线 file:// 与线上静态秒开） */
 window.DAILY_CARGO_NEWS = {
   "schemaVersion": "1.2",
-  "updatedAtUtc": "2026-12-20T17:57:56Z",
-  "updatedAtBjt": "2026-12-21 01:57",
+  "updatedAtUtc": "2026-12-21T00:29:22Z",
+  "updatedAtBjt": "2026-12-21 08:29",
   "scheduleNote": "云端每日 07:45 / 21:45（北京时间）自动巡检全球信源并归并更新",
   "health": {
     "status": "healthy",
@@ -10,9 +10,9 @@ window.DAILY_CARGO_NEWS = {
     "feedsSucceeded": 24,
     "feedsTotal": 24,
     "activeCount": 120,
-    "independentMultiCount": 35,
-    "socialLeadCount": 3,
-    "totalArchived": 137
+    "independentMultiCount": 34,
+    "socialLeadCount": 1,
+    "totalArchived": 150
   },
   "categories": [
     "突发与异常",
@@ -35,10 +35,328 @@ window.DAILY_CARGO_NEWS = {
   "archiveMonths": [
     {
       "month": "2026-12",
-      "count": 137
+      "count": 150
     }
   ],
   "items": [
+    {
+      "id": "2026-12-21-293e3595",
+      "title": "Çelebi就印度吊销安全许可并终止特许权提起仲裁索赔",
+      "rawTitle": "Celebi Hava stock seeks India compensation in arbitration",
+      "summary": "Çelebi Hava Servisi于2026年12月8日依据1998年土印投资协定及UNCITRAL规则向印度提交仲裁通知，就2025年5月印度以国家安全为由吊销其子公司安全许可并终止机场特许权索赔损失、利息及费用。此前友好协商未果，仲裁或耗时数年，财报影响暂难预测，不影响其他国家业务。",
+      "highlight": "跨国地勤与货站运营商面临安全合规与特许权变动风险，建议关注印度主要机场地面代理格局后续调整。",
+      "category": "GHA 与货站",
+      "region": "中国与亚太",
+      "statusTag": "运行预警",
+      "serviceType": "",
+      "publishedUtc": "2026-12-20T23:51:13Z",
+      "publishedDate": "2026-12-21",
+      "publishedBjt": "2026-12-21 07:51",
+      "pubTs": 1797810673,
+      "airports": [],
+      "carriers": [],
+      "ghas": [
+        "Celebi",
+        "Swissport",
+        "dnata",
+        "Menzies"
+      ],
+      "sources": [
+        {
+          "name": "AD HOC NEWS",
+          "url": "https://www.ad-hoc-news.de/boerse/news/nebenwerte/celebi-hava-stock-seeks-india-compensation-in-arbitration/70691450",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-21-19ecb3c8",
+      "title": "URC—CAI货运航线开通，中埃贸易新增空中通道",
+      "rawTitle": "乌鲁木齐—开罗货运航线开通，中埃贸易再添空中通道。好产品更快进市场，这是实打实的互利。期待航线跑出更多成果！ New Urumqi-Cairo cargo route. Faster trade, real benefits. #中国外交 #中国方案",
+      "summary": "据社交平台X消息，URC至CAI货运航线已开通，为中埃贸易再添一条空中货运通道。原文未披露该航线的执飞航司、机型、每周班频及货量等运营细节，后续具体舱位与执行安排仍需以承运人官方发布为准。",
+      "highlight": "中埃新增直达货运通道，建议关注后续执飞航司、机型及班频公示以评估舱位适配性。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "statusTag": "已生效/实飞",
+      "serviceType": "",
+      "publishedUtc": "2026-12-20T23:05:22Z",
+      "publishedDate": "2026-12-21",
+      "publishedBjt": "2026-12-21 07:05",
+      "pubTs": 1797807922,
+      "airports": [
+        "URC",
+        "CAI"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "X",
+          "url": "https://x.com/yuexuankanyue1/status/2134787271773815210",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "URC 航线检索",
+          "href": "routes.html#q=URC",
+          "kind": "route"
+        },
+        {
+          "label": "CAI 航线检索",
+          "href": "routes.html#q=CAI",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-21-5a385fe0",
+      "title": "GAC China助力摩洛哥皇家航空PKX—CMN航线货量近翻倍",
+      "rawTitle": "GAC China almost doubles cargo tonnage for RAM",
+      "summary": "自2025年初摩洛哥皇家航空开通PKX至CMN直飞航线起，便将其中国区货运业务交由ECS Group旗下GAC China负责。凭借运营效率提升与商业优化，GAC China助力该航司在华货量接近翻倍，原文未披露具体吨位及机型细节。",
+      "highlight": "专业GSSA精细化运营显著提升中非直飞航线运力利用率，PKX出港至北非方向货运保障能力增强。",
+      "category": "市场与货代",
+      "region": "中国与亚太",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-20T22:08:45Z",
+      "publishedDate": "2026-12-21",
+      "publishedBjt": "2026-12-21 06:08",
+      "pubTs": 1797804525,
+      "airports": [
+        "PKX",
+        "CMN"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "CargoForwarder Global",
+          "url": "https://cargoforwarder.eu/2026/12/20/gac-china-almost-doubles-cargo-tonnage-for-ram/",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "PKX 航线检索",
+          "href": "routes.html#q=PKX",
+          "kind": "route"
+        },
+        {
+          "label": "CMN 航线检索",
+          "href": "routes.html#q=CMN",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-21-06e9091a",
+      "title": "BCUBE完成收购ALHA Group，交易估值超1亿欧元",
+      "rawTitle": "BCUBE completes the acquisition of ALHA Group",
+      "summary": "BCUBE宣布完成对ALHA Group的收购，交易价值超过1亿欧元，合并后集团年营收约达6亿欧元。该并购属其增长战略一部分，旨在整合ALHA的机场货运运营经验与BCUBE的货物处理及综合物流专长，强化高附加值航空货运服务能力。",
+      "highlight": "欧洲货站与综合物流商加速整合，合并后规模扩张或重塑当地机场货站服务竞合与合同格局。",
+      "category": "GHA 与货站",
+      "region": "欧洲",
+      "statusTag": "签约/合作",
+      "serviceType": "",
+      "publishedUtc": "2026-12-20T22:08:06Z",
+      "publishedDate": "2026-12-21",
+      "publishedBjt": "2026-12-21 06:08",
+      "pubTs": 1797804486,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "CargoForwarder Global",
+          "url": "https://cargoforwarder.eu/2026/12/20/bcube-completes-the-acquisition-of-alha-group/",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-21-561f2d7c",
+      "title": "Turkish Cargo与Global GSA续签比荷卢代理协议",
+      "rawTitle": "Turkish Cargo and Global GSA Group renew Benelux contract",
+      "summary": "Turkish Cargo与Global GSA Group近期续签比荷卢地区合作协议。双方自1990年在荷兰开启的合作将至少再延续三年，且覆盖范围拓展至整个比荷卢地区。该协议涵盖出口全流程业务，包括销售、订舱及航班相关出口事务。",
+      "highlight": "长期深耕比荷卢市场的GSA续约，有助于Turkish Cargo巩固欧洲西北部出口货源与订舱服务稳定性。",
+      "category": "市场与货代",
+      "region": "欧洲",
+      "statusTag": "签约/合作",
+      "serviceType": "",
+      "publishedUtc": "2026-12-20T22:07:32Z",
+      "publishedDate": "2026-12-21",
+      "publishedBjt": "2026-12-21 06:07",
+      "pubTs": 1797804452,
+      "airports": [],
+      "carriers": [
+        "TK"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "CargoForwarder Global",
+          "url": "https://cargoforwarder.eu/2026/12/20/turkish-cargo-and-global-gsa-group-renew-benelux-contract/",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "TK 航司专馆",
+          "href": "carriers/tk.html",
+          "kind": "carrier"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-21-100dbf95",
+      "title": "维珍航空货运携手TCE优化欧洲经LHR中转服务",
+      "rawTitle": "Virgin Atlantic Cargo and TCE focus on customer experience",
+      "summary": "维珍航空货运与在欧洲14个国家担任其代理的TCE持续深化合作，致力于为欧洲大陆客户提供优质服务，重点改善欧洲始发货物经LHR枢纽中转的流转效率。TCE凭借本土市场经验与客户关系网络，协同推进欧洲区货运体验优化。",
+      "highlight": "强化欧洲14国本土代理与LHR枢纽衔接，有望提升欧陆始发转运效率，货代可关注相关中转服务表现。",
+      "category": "市场与货代",
+      "region": "欧洲",
+      "statusTag": "签约/合作",
+      "serviceType": "",
+      "publishedUtc": "2026-12-20T22:06:55Z",
+      "publishedDate": "2026-12-21",
+      "publishedBjt": "2026-12-21 06:06",
+      "pubTs": 1797804415,
+      "airports": [
+        "LHR"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "CargoForwarder Global",
+          "url": "https://cargoforwarder.eu/2026/12/20/virgin-atlantic-cargo-and-tce-focus-on-customer-experience/",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "LHR 航线检索",
+          "href": "routes.html#q=LHR",
+          "kind": "route"
+        },
+        {
+          "label": "LHR 地面与GHA档案",
+          "href": "airports.html#airport=LHR",
+          "kind": "airport"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-21-3802d6d2",
+      "title": "赫伯罗特联合FIMI基金向以星航运提出新收购要约",
+      "rawTitle": "Hapag-Lloyd presents new takeover bid for ZIM",
+      "summary": "继2026年2月16日首次提交收购以色列航运公司ZIM的要约后，该交易在以色列引发激烈争议，此前以色列总理内塔尼亚胡以危及国家安全利益为由予以否决。目前，赫伯罗特（Hapag-Lloyd）已联手以色列头部投资基金FIMI，提出新的收购要约。",
+      "highlight": "该海运并购因安全审查受阻，引入本土基金FIMI旨在推进交易，后续进展或将影响地中海及中东航运格局。",
+      "category": "市场与货代",
+      "region": "中东与中亚",
+      "statusTag": "意向/规划",
+      "serviceType": "",
+      "publishedUtc": "2026-12-20T18:26:10Z",
+      "publishedDate": "2026-12-21",
+      "publishedBjt": "2026-12-21 02:26",
+      "pubTs": 1797791170,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "CargoForwarder Global",
+          "url": "https://cargoforwarder.eu/2026/12/20/hapag-lloyd-presents-new-takeover-bid-for-zim/",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-21-c61044e4",
+      "title": "MAD三季度货量降11.7% 宽体Freighter跌34.7%",
+      "rawTitle": "Madrid cargo hit by a perfect storm",
+      "summary": "受益于中国电商、Freighter运力增长、中东互联及拉美航网，MAD货运量过去十年累计增长120%。但自2026年5月起增速放缓，6月货量转入萎缩；2026年Q3，整体货邮吞吐量同比下降11.7%，其中宽体Freighter货量骤降34.7%。",
+      "highlight": "宽体Freighter货量跌幅远超整体水平，货代经MAD衔接欧洲与拉美航网时，需密切关注运力变动。",
+      "category": "机场与口岸",
+      "region": "欧洲",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-20T18:23:14Z",
+      "publishedDate": "2026-12-21",
+      "publishedBjt": "2026-12-21 02:23",
+      "pubTs": 1797790994,
+      "airports": [
+        "MAD"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "CargoForwarder Global",
+          "url": "https://cargoforwarder.eu/2026/12/20/madrid-cargo-hit-by-a-perfect-storm/",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "MAD 航线检索",
+          "href": "routes.html#q=MAD",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
     {
       "id": "2026-12-21-b33a73e0",
       "title": "印度行业组织推动将CJB打造为南印区域航空货运门户",
@@ -87,6 +405,78 @@ window.DAILY_CARGO_NEWS = {
           "label": "COK 航线检索",
           "href": "routes.html#q=COK",
           "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-20-e72ab81a",
+      "title": "墨西哥航空货运139运单查询规范及马来西亚本地派送流程梳理",
+      "rawTitle": "墨西哥航空货运货运查询: AWB 139",
+      "summary": "物流平台汇总墨西哥航空货运（前缀139）运单跟踪与校验规则，明确11位MAWB结构及校验码算法。货物清关后在马来西亚境内通常交由GDEX、极兔速递及Ninja Van等本土快递完成末端履约。",
+      "highlight": "货代需确认以139开头的主运单号并验证校验位，起运港收货后方可实时追踪转运状态。",
+      "category": "市场与货代",
+      "region": "全球",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-20T15:09:23Z",
+      "publishedDate": "2026-12-20",
+      "publishedBjt": "2026-12-20 23:09",
+      "pubTs": 1797779363,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "TrackandTrace.com",
+          "url": "https://trackandtrace.com/zh-my/air-cargo/139-aerom-exico-cargo/",
+          "date": "2026-12-20",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-20-44bfb3e9",
+      "title": "南航物流784主运单追踪系统规范与国内末端派送协同流程",
+      "rawTitle": "南航物流货运查询: AWB 784",
+      "summary": "平台整理南航物流（前缀784）运单查询规则与校验机制，明确11位MAWB编码规范。货物清关后依托中国邮政EMS、京东物流及极兔速递等国内承运商完成末端派送，数据同步对接航司唐翼货运系统。",
+      "highlight": "订舱及始发站货站交货入库后运单数据方生效，查询需严格以784前缀MAWB为主。",
+      "category": "市场与货代",
+      "region": "中国与亚太",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-20T13:11:45Z",
+      "publishedDate": "2026-12-20",
+      "publishedBjt": "2026-12-20 21:11",
+      "pubTs": 1797772305,
+      "airports": [],
+      "carriers": [
+        "CZ"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "TrackandTrace.com",
+          "url": "https://trackandtrace.com/zh-cn/air-cargo/784-china-southern-airlines/",
+          "date": "2026-12-20",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "CZ 航司专馆",
+          "href": "carriers/cz.html",
+          "kind": "carrier"
         }
       ],
       "curated": true
@@ -154,6 +544,45 @@ window.DAILY_CARGO_NEWS = {
         {
           "name": "东方财富",
           "url": "https://wap.eastmoney.com/a/202612043947000427.html",
+          "date": "2026-12-20",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "央视影音",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxORWZOZUp6M2FkY05ud0dCYVpHeG0wYTJsNHN1bkQ5dkptZDA3U1Aycm4zZUhHX1F2QS1lQ0lSZFkwOTByNUNXY0NpVHo0RnZGZUJtNWx1b0RGcHgzR2RsUVE5WFJEOHJBXzZGMEMtakotN09uaW5mdGVLb0pHSjg4WE12SEtmeXFCQWNxcE1RYkx2Zw?oc=5",
+          "date": "2026-12-21",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 2,
+      "independentSourceCount": 2,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-20-94a2c684",
+      "title": "IATA与TIACA预测2027年全球航空货运增速放缓至3.1%且利润承压",
+      "rawTitle": "看着满舱货物，却难敌成本上涨：航空货运的2027 年|国际航空货运协会|巴克|国际航协IATA|成本_新浪新闻",
+      "summary": "IATA预测2027年全球航空货运吨公里增速将由2026年的5.3%降至3.1%，收入停滞于1920亿美元，名义运价微跌3%。航司净利率受燃油及运营成本攀升压制至1.1%。客机belly运力逐步回归削弱Freighter议价优势，货源向AI硬件高度集中推高波动风险。",
+      "highlight": "腹舱运力回归冲击专用货机高溢价，建议货运航司优化成本条款并分散单一科技货源以抗波动。",
+      "category": "市场与货代",
+      "region": "全球",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-20T10:34:00Z",
+      "publishedDate": "2026-12-20",
+      "publishedBjt": "2026-12-20 18:34",
+      "pubTs": 1797762840,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "手机新浪网",
+          "url": "https://www.sina.cn/news/detail/5378269702785260.html",
           "date": "2026-12-20",
           "direct": true,
           "social": false
@@ -608,6 +1037,93 @@ window.DAILY_CARGO_NEWS = {
       "curated": true,
       "independentSourceCount": 1,
       "serviceType": ""
+    },
+    {
+      "id": "2026-12-19-245193f7",
+      "title": "川航物流876前缀运单查询及马来西亚末端派送说明",
+      "rawTitle": "川航物流货运查询: AWB 876",
+      "summary": "TrackandTrace.com提供川航物流（前缀876）11位主运单查询入口，识别后跳转官方页面查看状态。页面说明校验码规则及MAWB与HAWB区别，并指出马来西亚清关后末端派送多由GDEX、极兔速递、Ninja Van等本地企业承担。",
+      "highlight": "该页面属第三方查询工具说明，非新增运力动态；实操中须用876前缀MAWB核验，刚开单需等收货后查询。",
+      "category": "市场与货代",
+      "region": "中国与亚太",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-19T10:53:50Z",
+      "publishedDate": "2026-12-19",
+      "publishedBjt": "2026-12-19 18:53",
+      "pubTs": 1797677630,
+      "airports": [],
+      "carriers": [
+        "3U"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "TrackandTrace.com",
+          "url": "https://trackandtrace.com/zh-my/air-cargo/876-sichuan-airlines-logistics/",
+          "date": "2026-12-19",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "3U 航司专馆",
+          "href": "carriers/3u.html",
+          "kind": "carrier"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-19-678fd85f",
+      "title": "东航物流112前缀运单查询及新加坡末端派送说明",
+      "rawTitle": "东航物流货运查询: AWB 112",
+      "summary": "TrackandTrace.com提供东航物流（前缀112）11位主运单查询，跳转官方页面查态，其在新加坡访客同类别排第3。内容含校验码规则、MAWB与HAWB区别，及新加坡清关后极兔速递、Ninja Van等本地派送渠道。",
+      "highlight": "该页面属第三方查询工具说明，非新增运力动态；实操须使用112前缀MAWB查态，刚开单需待收货入系统后再查。",
+      "category": "市场与货代",
+      "region": "中国与亚太",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-19T09:48:01Z",
+      "publishedDate": "2026-12-19",
+      "publishedBjt": "2026-12-19 17:48",
+      "pubTs": 1797673681,
+      "airports": [],
+      "carriers": [
+        "MU/CK"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "TrackandTrace.com",
+          "url": "https://trackandtrace.com/zh-sg/air-cargo/112-china-eastern-airlines-cargo/",
+          "date": "2026-12-19",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "中国民航网",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE04SDRIdXpRNWQ2UC14T2UtZWF1REZ0SlU1ZHYzT09MSjY5QkdHQ3Z6QTktYWlRVXNqTjZld1MzLXdiWUtsMFdpVGRjNjFENmZPYy1TUExVRkJVOExSUHRqTWlMeHM3VU5TQXlRNQ?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 2,
+      "independentSourceCount": 2,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "MU/CK 航司专馆",
+          "href": "carriers/mu-ck.html",
+          "kind": "carrier"
+        }
+      ],
+      "curated": true
     },
     {
       "id": "2026-12-19-9f52a1fd",
@@ -1121,6 +1637,13 @@ window.DAILY_CARGO_NEWS = {
       "ghas": [],
       "sources": [
         {
+          "name": "CargoForwarder Global",
+          "url": "https://cargoforwarder.eu/2026/12/20/airforwarders-association-has-two-new-board-members/",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        },
+        {
           "name": "Air Cargo News",
           "url": "https://www.aircargonews.net/people/2026/12/airforwarders-association-adds-new-board-directors/",
           "date": "2026-12-18",
@@ -1128,11 +1651,11 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
       "isSocialLead": false,
       "jumps": [],
       "curated": true,
-      "independentSourceCount": 1,
+      "independentSourceCount": 2,
       "serviceType": ""
     },
     {
@@ -2937,6 +3460,13 @@ window.DAILY_CARGO_NEWS = {
       "ghas": [],
       "sources": [
         {
+          "name": "CargoForwarder Global",
+          "url": "https://cargoforwarder.eu/2026/12/20/chapman-freeborn-announces-svp-cargo-americas/",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        },
+        {
           "name": "STAT Times",
           "url": "https://www.stattimes.com/air-cargo/chapman-freeborn-promotes-renee-graves-to-svp-cargo-americas-12921146",
           "date": "2026-12-18",
@@ -2957,11 +3487,11 @@ window.DAILY_CARGO_NEWS = {
           "direct": true
         }
       ],
-      "sourceCount": 3,
+      "sourceCount": 4,
       "jumps": [],
       "curated": true,
       "isSocialLead": false,
-      "independentSourceCount": 3,
+      "independentSourceCount": 4,
       "serviceType": ""
     },
     {
@@ -4089,6 +4619,13 @@ window.DAILY_CARGO_NEWS = {
       ],
       "sources": [
         {
+          "name": "CargoForwarder Global",
+          "url": "https://cargoforwarder.eu/2026/12/20/pactl-achieves-iata-sems-certification/",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        },
+        {
           "name": "Air Cargo News",
           "url": "https://www.aircargonews.net/ground-handler/2026/12/pactl-obtains-iata-security-management-certification/",
           "date": "2026-12-17",
@@ -4113,7 +4650,7 @@ window.DAILY_CARGO_NEWS = {
           "direct": false
         }
       ],
-      "sourceCount": 4,
+      "sourceCount": 5,
       "jumps": [
         {
           "label": "PVG 航线检索",
@@ -4123,7 +4660,7 @@ window.DAILY_CARGO_NEWS = {
       ],
       "curated": true,
       "isSocialLead": false,
-      "independentSourceCount": 4,
+      "independentSourceCount": 5,
       "serviceType": ""
     },
     {
@@ -4779,645 +5316,6 @@ window.DAILY_CARGO_NEWS = {
       "curated": true,
       "isSocialLead": false,
       "independentSourceCount": 1,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-17-eb6df386",
-      "title": "Atlas Air 旗下租赁商 Titan Aviation Leasing 晋升 Eamonn Forbes 为总裁",
-      "rawTitle": "Titan Aviation Leasing appoints Eamonn Forbes as President",
-      "summary": "Atlas Air Worldwide 旗下货机租赁平台 Titan Aviation Leasing 宣布晋升原首席商务官 Eamonn Forbes 出任总裁，自 2027 年 1 月 1 日起生效，负责领导全球改装货机与宽体货机租赁资产组合扩张。",
-      "highlight": "全球中型与宽体改装货机干租/湿租需求稳健，头部货机租赁商进入管理层新周期。",
-      "category": "航司与机队",
-      "region": "北美",
-      "statusTag": "官宣定档",
-      "publishedUtc": "2026-12-17T05:59:31Z",
-      "publishedDate": "2026-12-17",
-      "publishedBjt": "2026-12-17 13:59",
-      "pubTs": 1797487171,
-      "airports": [],
-      "carriers": [
-        "5Y"
-      ],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Payload Asia",
-          "url": "https://payloadasia.com/2026/12/titan-aviation-leasing-names-eamonn-forbes-president/",
-          "date": "2026-12-18",
-          "direct": true,
-          "social": false
-        },
-        {
-          "name": "STAT Times",
-          "url": "https://www.stattimes.com/air-cargo/titan-aviation-leasing-appoints-eamonn-forbes-as-president-12917353",
-          "date": "2026-12-17",
-          "direct": true,
-          "social": false
-        },
-        {
-          "name": "Air Cargo News",
-          "url": "https://www.aircargonews.net/people/2026/12/titan-aviation-leasing-promotes-eamonn-forbes-to-president/",
-          "date": "2026-12-17",
-          "direct": true,
-          "social": false
-        },
-        {
-          "name": "X @AtlasAirWW",
-          "url": "https://x.com/AtlasAirWW/status/2133558527977275644",
-          "date": "2026-12-17",
-          "direct": true,
-          "social": true
-        }
-      ],
-      "sourceCount": 4,
-      "jumps": [
-        {
-          "label": "5Y 航司专馆",
-          "href": "carriers/5y.html",
-          "kind": "carrier"
-        }
-      ],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 3,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-17-4b0e3b2a",
-      "title": "韩国独立货航 AirZeta 承接原韩亚货机后传出创始人纠纷及警方调查线索",
-      "rawTitle": ".@KoreanAir_KE sells all freight under one banner from 17 December. Asiana's freighters went to rival AirZeta, now facing...",
-      "summary": "据行业媒体官方 X 快讯线索，在大韩航空（KE）自 12 月 17 日起整合统一货运品牌销售之际，承接原韩亚航空货机业务的竞争对手 AirZeta（KJ）正面临创始人层面的内部纠纷并涉及警方调查。",
-      "highlight": "源自官方社媒突发线索，待韩国监管部门或航司正式公告进一步核实；近期签发 994 主单经 ICN 中转大货建议持续关注其航班稳定性。",
-      "category": "航司与机队",
-      "region": "中国与亚太",
-      "statusTag": "社媒线索/待核",
-      "publishedUtc": "2026-12-17T04:45:20Z",
-      "publishedDate": "2026-12-17",
-      "publishedBjt": "2026-12-17 12:45",
-      "pubTs": 1797482720,
-      "airports": [
-        "ICN"
-      ],
-      "carriers": [
-        "KJ"
-      ],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "X @stat_times",
-          "url": "https://x.com/stat_times/status/2133423276697477181",
-          "date": "2026-12-17",
-          "direct": true,
-          "social": true
-        }
-      ],
-      "sourceCount": 1,
-      "isSocialLead": true,
-      "jumps": [
-        {
-          "label": "KJ 航司专馆",
-          "href": "carriers/kj.html",
-          "kind": "carrier"
-        },
-        {
-          "label": "ICN 航线检索",
-          "href": "routes.html#q=ICN",
-          "kind": "route"
-        }
-      ],
-      "curated": true,
-      "independentSourceCount": 1,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-17-34291a48",
-      "title": "CKG 年货邮吞吐量突破 70 万吨创历史新高",
-      "rawTitle": "跨越七十万吨！重庆机场年货邮吞吐量创新高",
-      "summary": "CKG2026 年累计货邮吞吐量正式跨越 70 万吨大关，刷新口岸历史最高纪录，依托笔电电子信息制造业出口与国际定期 Freighter 航线加密实现稳步增长。",
-      "highlight": "西南货带 CKG 与 CTU / TFU 双核齐头并进，中货航 CK 等驻场 B777F 主舱持续支撑欧美直达干线。",
-      "category": "机场与口岸",
-      "region": "中国与亚太",
-      "statusTag": "数据/财报",
-      "publishedUtc": "2026-12-17T04:44:17Z",
-      "publishedDate": "2026-12-17",
-      "publishedBjt": "2026-12-17 12:44",
-      "pubTs": 1797482657,
-      "airports": [
-        "CKG"
-      ],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "凤凰网",
-          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9KSWYwUFA0cWVkWXVPQkRXdXFxNkJ4OGlvdmV0SVhWM3l4OWJWY0h0eTR1UlE1Z0xWTTg4cGg1YTk2QmdyVm8xY3RaRDE?oc=5",
-          "date": "2026-12-17",
-          "direct": false
-        }
-      ],
-      "sourceCount": 1,
-      "jumps": [
-        {
-          "label": "CKG 航线检索",
-          "href": "routes.html#q=CKG",
-          "kind": "route"
-        }
-      ],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 1,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-17-04a3c192",
-      "title": "波兰初创货航 Warsaw Cargo 从 CAM 增租第 2 架 A321-200PCF 改装货机",
-      "rawTitle": "Poland-based startup Warsaw Cargo is adding a second aircraft to its fleet, another A321-200PCF leased from Cargo...",
-      "summary": "据航空机队媒体官方 X 快讯线索，总部位于波兰的新锐货运航司 Warsaw Cargo 正扩充其窄体货机机队，从租赁商 Cargo Aircraft Management（CAM）引进第 2 架 A321-200PCF 客改货飞机。",
-      "highlight": "源自官方社媒快讯线索，待航司或租赁商正式交付公告核实；中东欧 WAW 区域窄体电商与快件包机运力持续升温。",
-      "category": "航司与机队",
-      "region": "欧洲",
-      "statusTag": "社媒线索/待核",
-      "publishedUtc": "2026-12-16T22:52:23Z",
-      "publishedDate": "2026-12-17",
-      "publishedBjt": "2026-12-17 06:52",
-      "pubTs": 1797461543,
-      "airports": [
-        "WAW"
-      ],
-      "carriers": [
-        "WC"
-      ],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "X @CargoFacts",
-          "url": "https://x.com/CargoFacts/status/2133334452273045572",
-          "date": "2026-12-17",
-          "direct": true,
-          "social": true
-        }
-      ],
-      "sourceCount": 1,
-      "isSocialLead": true,
-      "jumps": [
-        {
-          "label": "WAW 航线检索",
-          "href": "routes.html#q=WAW",
-          "kind": "route"
-        }
-      ],
-      "curated": true,
-      "independentSourceCount": 1,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-17-e6d4fd3b",
-      "title": "圣马力诺包机运营商 FlyUnity 首架 A321-200PCF 窄体货机投入飞行",
-      "rawTitle": "FlyUnity’s first A321F takes off",
-      "summary": "综合机队媒体与官方 X 快讯印证，在圣马力诺注册的包机运营商 FlyUnity 旗下首架 A321-200PCF 窄体改装货机已完成首飞并开始投入商业飞行，切入欧洲及周边区域干支线包机市场。",
-      "highlight": "A321F / PCF 持续替代老旧 B757-200F 与 B737 经典型货机，成为欧洲区域快件与ACM包机主力机型。",
-      "category": "航司与机队",
-      "region": "欧洲",
-      "statusTag": "机队/基建",
-      "publishedUtc": "2026-12-16T22:26:33Z",
-      "publishedDate": "2026-12-17",
-      "publishedBjt": "2026-12-17 06:26",
-      "pubTs": 1797459993,
-      "airports": [],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Cargo Facts",
-          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBvV2doRmhkV040clBMWjhyLWVqb3FZUGhqTHRRcURxR1BzaXVCOUJFVGJKS01Mck9nT3dQcVVjejRSYWg5VzRjMnFYbXVqdlIxVWlKeWVsTklZVC1qeV9IWjlrMlZsQlZEeDRnbTBITlFTNmxvYWdBbHV3SQ?oc=5",
-          "date": "2026-12-17",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "X @CargoFacts",
-          "url": "https://x.com/CargoFacts/status/2133327562092748948",
-          "date": "2026-12-17",
-          "direct": true,
-          "social": true
-        }
-      ],
-      "sourceCount": 2,
-      "isSocialLead": false,
-      "jumps": [],
-      "curated": true,
-      "independentSourceCount": 1,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-17-51799e6d",
-      "title": "Xeneta 数据显示 11 月全球空运即期运价同比上涨 32%，2027 年货主议价空间或改善",
-      "rawTitle": "Air cargo spot rates spike 32% YoY in November",
-      "summary": "据 Supply Chain Dive 援引 Xeneta 市场监测，2026 年 11 月全球航空货运即期运价（Spot rates）同比上涨 32%；但随着年末货量增速边际放缓，分析认为步入 2027 年第一季度后托运人在长约（BSA/固定价）谈判中的议价地位有望边际回升。",
-      "highlight": "属月度滞后运价统计回顾；实际年初即期价格走向仍取决于 1 月下旬春节与斋月叠加的节前抢运斜率。",
-      "category": "市场与货代",
-      "region": "全球",
-      "statusTag": "数据/财报",
-      "publishedUtc": "2026-12-16T21:20:52Z",
-      "publishedDate": "2026-12-17",
-      "publishedBjt": "2026-12-17 05:20",
-      "pubTs": 1797456052,
-      "airports": [],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Supply Chain Dive",
-          "url": "https://www.supplychaindive.com/news/air-cargo-spot-rates-spike-32-yoy-in-november/885939/",
-          "date": "2026-12-17",
-          "direct": true,
-          "social": false
-        },
-        {
-          "name": "Dosya Haber",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPTzJfQ1JNZmZEekxyRWQyc01PczFwM0YyMlFndnR1eENvZFNhLTEtX0t3VnJvSVpON1A2U2N4OFM5ZWRCY244TE81c3FuYmZHTG00RDMtQjlxQzh5TTc3QjlOSm4wRDRCenNWN1BDWFo0TFdqOTZaUHVFdllScmpmTFQyTUhONG5sajFwUUhRcjNuVXdmVkQwU2dNdGxSeHkwaUJTS3BaOExNU0tzZlNUaw?oc=5",
-          "date": "2026-12-18",
-          "direct": false,
-          "social": false
-        }
-      ],
-      "sourceCount": 2,
-      "jumps": [],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 2,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-17-53cc870d",
-      "title": "方大入主五年：金鹏航空货运稳健盈利 客运利用率居集团首位",
-      "rawTitle": "方大入主五年，金鹏航空逆袭",
-      "summary": "方大入主新海航五年来，唯一客货并举的子公司金鹏航空货运业务成为盈利压舱石。公司依托PVG及深圳枢纽，现有12架737客机，五年新开62条、加密2条航线并新增11个航点。全年客机利用率超11小时，2026年客运航班量与旅客量分别同比增18.3%和15.5%。",
-      "highlight": "中小航司转向边际利润与高利用率考核，货运盈利对冲客运价格战压力，华东及华南货代可留意其belly网络稳定性。",
-      "category": "航司与机队",
-      "region": "中国与亚太",
-      "statusTag": "数据/财报",
-      "serviceType": "",
-      "publishedUtc": "2026-12-16T17:46:35Z",
-      "publishedDate": "2026-12-17",
-      "publishedBjt": "2026-12-17 01:46",
-      "pubTs": 1797443195,
-      "airports": [
-        "PVG"
-      ],
-      "carriers": [
-        "HU/Y8"
-      ],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "QQ News",
-          "url": "https://news.qq.com/rain/a/20261217A01P9X00",
-          "date": "2026-12-17",
-          "direct": true,
-          "social": false
-        }
-      ],
-      "sourceCount": 1,
-      "independentSourceCount": 1,
-      "isSocialLead": false,
-      "jumps": [
-        {
-          "label": "HU/Y8 航司专馆",
-          "href": "carriers/hu-y8.html",
-          "kind": "carrier"
-        },
-        {
-          "label": "PVG 航线检索",
-          "href": "routes.html#q=PVG",
-          "kind": "route"
-        }
-      ],
-      "curated": true
-    },
-    {
-      "id": "2026-12-17-e1a74766",
-      "title": "意大利物流商 BCUBE 斥资逾 1 亿欧元完成收购航空货站运营商 ALHA Group",
-      "rawTitle": "BCUBE completes €100m-plus acquisition of air cargo operator ALHA Group",
-      "summary": "意大利综合供应链集团 BCUBE 宣布完成价值超 1 亿欧元的并购交易，正式收购意大利老牌航空货运地面代理（GHA）与冷链货站运营商 ALHA Group，整合其在意大利核心机场的货站设施与温控地面处理网络。",
-      "highlight": "南欧及意大利门户（MXP / FCO 等）GHA 货站集中度显著提升，医药冷链与大宗普货地面拆板资源迎来整合。",
-      "category": "GHA 与货站",
-      "region": "欧洲",
-      "statusTag": "签约/合作",
-      "publishedUtc": "2026-12-16T16:17:54Z",
-      "publishedDate": "2026-12-17",
-      "publishedBjt": "2026-12-17 00:17",
-      "pubTs": 1797437874,
-      "airports": [
-        "MXP",
-        "FCO"
-      ],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Cargo Airports & Airline Services",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNZ1NwODVXRW5uSm5GN1U3eHJvU1lnX1BSX1FZRklwU0NZUGxBbGFWTWNVZU1qRUdwcnA0Rld4TEJJMlJCVk5wd2MtRWJhMGcxWWtuMTVNNFppd2dWOGtzVHl6UlRGMlEyZEExZW9henNvSGFTal9HekRhaW1QZjV3QlRFZmVKaTJPMHNwcGdodw?oc=5",
-          "date": "2026-12-17",
-          "direct": false
-        }
-      ],
-      "sourceCount": 1,
-      "jumps": [
-        {
-          "label": "MXP 航线检索",
-          "href": "routes.html#q=MXP",
-          "kind": "route"
-        },
-        {
-          "label": "FCO 航线检索",
-          "href": "routes.html#q=FCO",
-          "kind": "route"
-        }
-      ],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 1,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-17-2ae87b19",
-      "title": "AMS 11 月处理空运货物 12.75 万吨，远东进港货量同比回落",
-      "rawTitle": "Schiphol Cargo reports volume growth despite challenging market",
-      "summary": "AMS公布 2026 年 11 月货运统计，当月处理货邮 127,521 吨，同比小幅下降 1.4%；其中进港方向货量与 FRA 走势相近，同比下降 7%，远东航线货量亦出现约 6% 的回调。",
-      "highlight": "西欧两大核心门户 AMS 与 FRA 11 月进港货量同步温和回落，四季度欧洲消费端备货力度弱于去年同期峰值。",
-      "category": "机场与口岸",
-      "region": "欧洲",
-      "statusTag": "数据/财报",
-      "publishedUtc": "2026-12-16T16:07:18Z",
-      "publishedDate": "2026-12-17",
-      "publishedBjt": "2026-12-17 00:07",
-      "pubTs": 1797437238,
-      "airports": [
-        "AMS",
-        "FRA"
-      ],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Air Cargo Week",
-          "url": "https://aircargoweek.com/schiphol-cargo-reports-volume-growth-despite-challenges-in-europe/",
-          "date": "2026-12-17",
-          "direct": true
-        }
-      ],
-      "sourceCount": 1,
-      "jumps": [
-        {
-          "label": "AMS 航线检索",
-          "href": "routes.html#q=AMS",
-          "kind": "route"
-        },
-        {
-          "label": "AMS 地面与GHA档案",
-          "href": "airports.html#airport=AMS",
-          "kind": "airport"
-        },
-        {
-          "label": "FRA 航线检索",
-          "href": "routes.html#q=FRA",
-          "kind": "route"
-        },
-        {
-          "label": "FRA 地面与GHA档案",
-          "href": "airports.html#airport=FRA",
-          "kind": "airport"
-        }
-      ],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 1,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-16-49624867",
-      "title": "外媒关注高端 AI 芯片对华出货政策不确定性对高价值电子空运货流的影响",
-      "rawTitle": "Nvidia to halt China AI chip shipments?",
-      "summary": "Air Cargo Week 引述路透社消息关注英伟达部分符合出口管制规范的 AI 芯片对华发运暂停传闻，指出高科技半导体与服务器供应链对贸易合规审查高度敏感，政策摇摆直接牵动跨太平洋与亚洲区内高价值电子空运批次波动。",
-      "highlight": "高价值算力与电子元器件出运须密切跟进进出口许可与海关合规清单动态。",
-      "category": "海关与合规",
-      "region": "中国与亚太",
-      "statusTag": "运行预警",
-      "publishedUtc": "2026-12-16T15:49:56Z",
-      "publishedDate": "2026-12-16",
-      "publishedBjt": "2026-12-16 23:49",
-      "pubTs": 1797436196,
-      "airports": [],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Air Cargo Week",
-          "url": "https://aircargoweek.com/nvidia-to-halt-china-ai-chip-shipments/",
-          "date": "2026-12-16",
-          "direct": true
-        }
-      ],
-      "sourceCount": 1,
-      "jumps": [],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 1,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-16-b088cf89",
-      "title": "大韩航空正式吸收合并韩亚航空腹舱业务，韩国空运形成 KE 与 AirZeta 双雄格局",
-      "rawTitle": "Korean Air absorbs Asiana as AirZeta takes on flag carrier",
-      "summary": "自 12 月 17 日起，大韩航空（KE）正式完成对韩亚航空（OZ）的吸收整合，原韩亚客机 belly 货运业务全面纳入大韩航空品牌统一销售、订舱与地面保障；韩国全货机市场则由承接原韩亚货机机队的独立货运航司 AirZeta（KJ）与 KE 正面竞争。",
-      "highlight": "经 ICN 中转格局重构：原 OZ 腹舱联运已切换至 KE 体系，而 994 主单纯货机运力由 KJ 独立运营。",
-      "category": "航司与机队",
-      "region": "中国与亚太",
-      "statusTag": "已生效/实飞",
-      "publishedUtc": "2026-12-16T15:45:41Z",
-      "publishedDate": "2026-12-16",
-      "publishedBjt": "2026-12-16 23:45",
-      "pubTs": 1797435941,
-      "airports": [
-        "ICN"
-      ],
-      "carriers": [
-        "KE",
-        "KJ"
-      ],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "STAT Times",
-          "url": "https://www.stattimes.com/air-cargo/korean-air-absorbs-asiana-as-airzeta-takes-on-flag-carrier-12916165",
-          "date": "2026-12-16",
-          "direct": true
-        }
-      ],
-      "sourceCount": 1,
-      "jumps": [
-        {
-          "label": "KE 航司专馆",
-          "href": "carriers/ke.html",
-          "kind": "carrier"
-        },
-        {
-          "label": "KJ 航司专馆",
-          "href": "carriers/kj.html",
-          "kind": "carrier"
-        },
-        {
-          "label": "ICN 航线检索",
-          "href": "routes.html#q=ICN",
-          "kind": "route"
-        }
-      ],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 1,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-16-574a73d6",
-      "title": "Atlas Air 与越南航空签署合作备忘录探索货机机队与空运联营",
-      "rawTitle": "Atlas, Vietnam Airlines explore cargo tie-up",
-      "summary": "Atlas Air Worldwide（5Y）与越南航空（Vietnam Airlines）正式签署战略合作备忘录（MoU），计划围绕飞机运营、货机机队发展及国际航空货运服务展开深度合作，抢抓越南电子与制造业出口空运增量。",
-      "highlight": "目前属战略备忘录（意向/规划）阶段；越南 SGN / HAN 电子产业链外溢正吸引全球头部 ACMI 宽体货机运力倾斜。",
-      "category": "航司与机队",
-      "region": "中国与亚太",
-      "statusTag": "意向/规划",
-      "publishedUtc": "2026-12-16T15:25:22Z",
-      "publishedDate": "2026-12-16",
-      "publishedBjt": "2026-12-16 23:25",
-      "pubTs": 1797434722,
-      "airports": [
-        "SGN",
-        "HAN"
-      ],
-      "carriers": [
-        "5Y",
-        "VN"
-      ],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "FreightWaves",
-          "url": "https://www.freightwaves.com/news/fedex-atlas-air-to-help-vietnam-airlines-develop-air-cargo-business",
-          "date": "2026-12-16",
-          "direct": true,
-          "social": false
-        },
-        {
-          "name": "STAT Times",
-          "url": "https://www.stattimes.com/air-cargo/atlas-vietnam-airlines-explore-cargo-tie-up-12913351",
-          "date": "2026-12-16",
-          "direct": true,
-          "social": false
-        },
-        {
-          "name": "Dosya Haber",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxON1daTHJwMldqUHc3eG9SM2V1djBxRjhVOE5aX0w2bUhNbkhDY19rQm1TanQzVFM2eks4MWRHT0JmNnRqUTRWSlZsVGFTYkczZkJjY2NqeVlZMUh6b0JnZS1HMmRuSWQ0dHlBaVYxM2xOMm5WUWN1U3plODJ1NzZRVjhCMlBzb1Q5cFZQQzhDMWV2bFBRMWxnSktuLUVZMC1yVGE0cVRmTTU?oc=5",
-          "date": "2026-12-17",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "Cargo Airports & Airline Services",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQT3gzdlZlOC1yMFZZdG9tQk9hMndydnZRMTNoNFNYVU9lQVFzU2NhQlBITFRYUUZac0xRQjU5R2VnWjVIaWJ0OTBDNHNic24yU3ZZOWhHb0hwTTA2cGFOZzhrazdqSVZEeExqdXlGc1loeWNOdnIxOW5scVAzT25ULUdib2prcW5ZUVBBNEZpWUhGSzJWZ05md0o1OE9fREhDSmlhSlYxY3NDeWxEaGpIS3dxbGw?oc=5",
-          "date": "2026-12-16",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "Air Cargo News",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQMF9aYUtYVFRJQjJhdjl0RW5rZ1UtT3ZnT09aSHBwZWRHSWQ3U0EzT3gwTWRTSndDcUJRNVB5QUFfRF9FeHllVkVQVEh6VXpEYkxOSWdNNjVWX2dBOUhrbGdOc0xSREZsaXFkdmNKRmFWT2N5RldNclpDdDZXVlR5cWJiU3dEekRvMk5ESko0bDhvTmM4SlV6OUlHSm9FNkhZWDZwZWQ0bzdCYzE4M2Ezd2QzVXplbGlpVDZyd1p3?oc=5",
-          "date": "2026-12-16",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "Aviation Business News",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPOTFhcEtGSVk4ZldjSExxSGdWdDZteTZjbGt6dkNZS3FVSzJueVVrYlVFZHJaekVxZm55RzU5THVQQXFkLTJNb1JPLWpFMkVLUEFQRG05NldKUjFFdWI2aXdRdzU3N3VCWmpsQUlnWUJUWFRuRG9mQ1A4SXpzUklIZDk1Q19RNmZPREg1elFrbEh4WjFsUXVGMVZJT0xNMVM2REVCa0lOdTV6RHNQUVlOeVkzWXpDbGMt?oc=5",
-          "date": "2026-12-16",
-          "direct": false,
-          "social": false
-        }
-      ],
-      "sourceCount": 6,
-      "jumps": [
-        {
-          "label": "5Y 航司专馆",
-          "href": "carriers/5y.html",
-          "kind": "carrier"
-        },
-        {
-          "label": "SGN 航线检索",
-          "href": "routes.html#q=SGN",
-          "kind": "route"
-        },
-        {
-          "label": "HAN 航线检索",
-          "href": "routes.html#q=HAN",
-          "kind": "route"
-        }
-      ],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 6,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-16-58730a44",
-      "title": "EFW 获 EASA 批准为 A321P2F 加装辅助油箱，航程提升逾 25%",
-      "rawTitle": "EFW gains approval for additional A321 freighter fuel tanks",
-      "summary": "空客旗下客改货合资企业 EFW（Elbe Flugzeugwerke）获得欧洲航空安全局（EASA）批准，可在 A321P2F 改装货机上加装最多 2 个额外中央辅助油箱（ACT），使该窄体货机满载航程增加 25% 以上。",
-      "highlight": "航程扩展后 A321P2F 可更灵活覆盖跨区域中程电商与快件航线，减少技术经停补油次数。",
-      "category": "航司与机队",
-      "region": "欧洲",
-      "statusTag": "机队/基建",
-      "publishedUtc": "2026-12-16T15:16:52Z",
-      "publishedDate": "2026-12-16",
-      "publishedBjt": "2026-12-16 23:16",
-      "pubTs": 1797434212,
-      "airports": [],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Air Cargo News",
-          "url": "https://www.aircargonews.net/freighter-conversions-mro/2026/12/efw-gains-approval-for-additional-a321-freighter-fuel-tanks/",
-          "date": "2026-12-16",
-          "direct": true,
-          "social": false
-        },
-        {
-          "name": "STAT Times",
-          "url": "https://www.stattimes.com/air-cargo/efw-secures-easa-approval-for-additional-a321-freighter-fuel-tanks-12915988",
-          "date": "2026-12-16",
-          "direct": true,
-          "social": false
-        },
-        {
-          "name": "The STAT Trade Times",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQNXVxVU1vOXAyY29USjJVZ2ZZLW5JbktMZWhTVV9CTmhSZ1E4VE9mX2hDZXpPeEpJLVVEZWZ1SUUzYmx1Nk9qc3pwSDBZcjBzcGF5WGFZUEhQLVFtSDkzZlhwVWJxSEIzV1kyRmhIX3BENzh2SzlWOXlSVEpiQ0NKenRxTTZyQnBtLTZsaldLcl9henJ1Y1lUUjZ0aGdKY0lRUzlUNFM5RU9QU2VWQXk5SNIBtgFBVV95cUxPZWpPV0w2MnVadUxuNmlNM2hQTFp3V0p0aF8wdFpQbEZLMDJzZFVPVkZiLUFzcDlzR1RpYmVpd09Sb3NneWdWVVU0RnVOaVlkMnlJcnJLbHNhbEpCRkdzSlNyLUFIdlJrR3ZOdVZJREtSZEY3Q0lfN1UxeUVlRW1TM0drQjVSQmNldHBCaW9XTU55TUdtbUJJYkpmVjZmazdSc3FubHlaRTU1VlYyQWwwcm1Za1NtQQ?oc=5",
-          "date": "2026-12-16",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "X @stat_times",
-          "url": "https://x.com/stat_times/status/2133202429294637111",
-          "date": "2026-12-16",
-          "direct": true,
-          "social": true
-        }
-      ],
-      "sourceCount": 4,
-      "jumps": [],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 3,
       "serviceType": ""
     }
   ]
