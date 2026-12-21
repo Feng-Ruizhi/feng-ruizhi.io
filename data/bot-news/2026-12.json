@@ -1,15 +1,102 @@
 {
   "schemaVersion": "1.1",
-  "updatedAtUtc": "2026-12-20T09:10:00Z",
-  "updatedAtBjt": "2026-12-20 17:10",
+  "updatedAtUtc": "2026-12-21T00:45:00Z",
+  "updatedAtBjt": "2026-12-21 08:45",
   "timezone": "Asia/Shanghai",
   "maxFreshnessHours": 36,
   "stats": {
-    "keptIncremental": 6,
+    "keptIncremental": 13,
     "baselineDedupHidden": 28,
     "filteredUnverified": 11
   },
   "items": [
+    {
+      "id": "2026-12-21-worldacd-week50-volume-retreat-rates-inch-up",
+      "date": "2026-12-21",
+      "publishedBjt": "2026-12-21 06:39",
+      "title": "WorldACD第50周：全球计费重量周环比降2%，全球均价周涨1%至3.50美元/公斤",
+      "summary": "WorldACD第50周（12月7日至13日）数据显示，全球计费重量周环比下降2%，亚太、中东及南亚、非洲始发各降2%，欧洲与中南美降4%，北美增长3%；全球均价周环比上涨1%至3.50美元/公斤，其中合约价持平、即期价上涨2%。同比看，亚太至欧洲货量下降14%，亚太至美国货量增长14%。",
+      "highlight": "旺季后全球空运货量开始回落，但均价仍小幅上涨；亚太至欧洲方向货量同比持续下滑，欧线出港报价宜结合当期舱位情况判断。",
+      "category": "市场与货代",
+      "region": "全球",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Air Cargo Update（LinkedIn，转述 WorldACD 第50周数据）",
+          "url": "https://www.linkedin.com/pulse/peak-season-end-sees-volume-retreat-while-rates-inch-pf3tc/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-20-egyptair-postpones-cairo-riyadh-resumption-dec24",
+      "date": "2026-12-20",
+      "publishedBjt": "2026-12-20 22:54",
+      "title": "埃及航空将CAI—RUH每日直飞复航由12月21日推迟至12月24日",
+      "summary": "埃及航空12月20日晚宣布，因运营调整，原定12月21日恢复的开罗（CAI）至利雅得（RUH）每日直飞航班MS651/MS652推迟至12月24日起恢复。此前公布的计划为12月21日起复航。",
+      "highlight": "CAI—RUH腹舱衔接恢复延后3天，经开罗转运利雅得的货物需向航司或代理确认12月24日后的实际执飞与舱位。",
+      "category": "航线与运力",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "定期正班",
+      "airports": [
+        "CAI",
+        "RUH"
+      ],
+      "carriers": [
+        "MS"
+      ],
+      "jumps": [
+        {
+          "label": "CAI 航线检索",
+          "href": "routes.html#q=CAI",
+          "kind": "route"
+        },
+        {
+          "label": "RUH 航线检索",
+          "href": "routes.html#q=RUH",
+          "kind": "route"
+        }
+      ],
+      "sources": [
+        {
+          "name": "埃及航空官方 X",
+          "url": "https://x.com/EGYPTAIR/status/2134663759948079430"
+        },
+        {
+          "name": "SEE News",
+          "url": "https://see.news/egyptair-postpones-resumption-of-direct-cairoriyadh-flights-to-dec-24"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-20-ukmto-tanker-struck-south-of-al-faw-iraq",
+      "date": "2026-12-20",
+      "publishedBjt": "2026-12-20 21:46",
+      "title": "UKMTO：一艘油轮在伊拉克法奥以南约22.5海里处被不明投射物击中受损",
+      "summary": "英国海上贸易行动办公室（UKMTO）12月20日通报，接到报告称伊拉克法奥以南约22.5海里处一艘油轮被不明投射物击中并受损，暂无人员伤亡报告；UKMTO建议过往船舶谨慎航行并报告可疑活动，有关当局正在调查。",
+      "highlight": "波斯湾北端伊拉克近海商船遇袭风险上升，涉及海湾海运及海空联运的货物宜持续关注UKMTO后续通报。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 事件通报（转载）",
+          "url": "https://x.com/staunovo/status/2134646620180348935"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/middle-east/two-oil-tankers-struck-by-drone-iraqs-basra-ports-say-sources-2026-12-20/"
+        }
+      ]
+    },
     {
       "id": "2026-12-20-coalition-intercepts-riyadh-missile-drone",
       "date": "2026-12-20",
@@ -44,6 +131,35 @@
       ]
     },
     {
+      "id": "2026-12-20-coalition-strikes-ras-isa-port-houthis-threaten-saudi-ports",
+      "date": "2026-12-20",
+      "publishedBjt": "2026-12-20 02:55",
+      "title": "联军打击也门拉斯伊萨港相关船只与储油设施，胡塞威胁沙特红海港口",
+      "summary": "支持也门合法政府联军通报，对3艘绕过联合国核查机制（UNVIM）、向胡塞控制的拉斯伊萨港运送物资的船只采取行动，并打击该港储罐和浮式储存设施。胡塞方面随后呼吁人员与航运公司撤离沙特红海沿岸港口；这是威胁，并非已确认的港口遇袭。",
+      "highlight": "红海东岸港口与航运风险上升，若红海海运受阻，部分紧急货物可能转向空运，宜关注后续航运通告。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "沙特通讯社（船只）",
+          "url": "https://x.com/Spa_Eng/status/2134361918122938392"
+        },
+        {
+          "name": "沙特通讯社（港口）",
+          "url": "https://x.com/Spa_Eng/status/2134362044954525761"
+        },
+        {
+          "name": "半岛电视台",
+          "url": "https://www.aljazeera.com/news/2026/12/19/houthis-claim-strikes-on-saudi-power-stations-urge-port-evacuations"
+        }
+      ]
+    },
+    {
       "id": "2026-12-20-egyptair-cargo-two-a330-200p2f",
       "date": "2026-12-19",
       "publishedBjt": "2026-12-19 22:45",
@@ -71,6 +187,31 @@
         {
           "name": "Egyptian Gazette",
           "url": "https://egyptian-gazette.com/egypt/egyptair-cargo-expands-fleet-boosts-daily-capacity-by-60/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-19-china-datacom-logistics-data-platform-hanglian-zhiyun",
+      "date": "2026-12-19",
+      "publishedBjt": "2026-12-19 17:18",
+      "title": "中国数联发布国家级物流大数据平台“物流有数”，披露兼容ONE Record的航空物流平台“航联智运”",
+      "summary": "中国数联12月19日在上海发布国家级物流大数据平台“物流有数”。报道称，航空物流是披露的重点场景之一，“航联智运”平台贯通航司、机场货站、货代等多方，兼容国际航协（IATA）ONE Record标准，从运力、运量、运能、运价四个维度展现供需；国泰货运至北京、成都、重庆航线率先试点，国货航等多家航司和机场货站已加入。报道未说明平台向货代全面开放的时间。",
+      "highlight": "属于航空物流数据互联基础设施，后续对货代的实际作用取决于开放范围与接入进度。",
+      "category": "市场与货代",
+      "region": "中国与亚太",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "上观新闻（新浪财经转载）",
+          "url": "https://finance.sina.com.cn/jjxw/2026-12-19/doc-inkeshth5395967.shtml"
+        },
+        {
+          "name": "新华网",
+          "url": "https://www.news.cn/20261219/a7b0b901d50a4fcfbb06e1bdb545cc6f/c.html"
         }
       ]
     },
@@ -108,6 +249,48 @@
         {
           "name": "SEE News",
           "url": "https://see.news/egyptair-to-resume-daily-cairo-riyadh-flights-on-december-21"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-pre-cny-shipping-rush-port-congestion-airfreight-switch",
+      "date": "2026-12-18",
+      "publishedBjt": "2026-12-18 21:12",
+      "title": "The Loadstar：节前海运抢运或加剧港口拥堵，船期不稳可能促使部分时效货转空运",
+      "summary": "The Loadstar报道，中国新年2027年2月6日开始，中国出口增长与运力收紧可能带来节前海运抢运。Xeneta首席分析师Peter Sand称，2026年前10个月中国集装箱出口同比增长12.4%，11月亚欧航线船期准班率降至约4%；报道指出，船期不可靠可能迫使部分货主将时效货转为空运。Zencargo称汉堡堆场利用率达98%–99%，更多亚欧班轮计划在1月中旬前恢复经苏伊士，船舶集中到港可能加剧北欧门户港拥堵。",
+      "highlight": "若节前海运拥堵与船期不稳延续，部分中欧时效货可能继续选择空运，对节前空运舱位形成支撑。",
+      "category": "市场与货代",
+      "region": "全球",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "The Loadstar",
+          "url": "https://theloadstar.com/fears-a-pre-cny-shipping-rush-could-increase-port-congestion/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-dsv-db-schenker-air-sea-integration-this-quarter",
+      "date": "2026-12-18",
+      "publishedBjt": "2026-12-18 20:13",
+      "title": "DSV称本季度完成DB Schenker空运和海运业务整合，欧洲公路服务已恢复正常",
+      "summary": "据The Loadstar报道，DSV管理层表示本季度将完成对DB Schenker空运和海运业务的整合，欧洲公路服务已恢复正常；明年重点是赢回整合期间流失的客户，并加快将空运、海运切换至随Schenker收购获得的TANGO系统。",
+      "highlight": "大型货代整合进入收尾阶段，使用DSV空运或海运服务的客户可关注系统切换期间的订舱与单证安排。",
+      "category": "市场与货代",
+      "region": "欧洲",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "The Loadstar",
+          "url": "https://theloadstar.com/dsv-road-network-fixes-leaks-earlier-tech-shift-and-value/"
         }
       ]
     },
