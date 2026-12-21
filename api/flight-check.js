@@ -13,7 +13,7 @@ const ICAO_TO_IATA = {
   CSN: 'CZ',
   CSS: 'O3',
   YZR: 'Y8', CHH: 'HU',
-  CSC: '3U',
+  CSC: '3U', CXA: 'MF',
   CPA: 'CX', AHK: 'LD',
   CAL: 'CI', EVA: 'BR',
   CLX: 'CV', ICV: 'C8',

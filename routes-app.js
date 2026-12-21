@@ -275,6 +275,7 @@
     'Y8': { carrier: 'HU_Y8', awb: '871' }, '金鹏': { carrier: 'HU_Y8', awb: '871' }, '金鹏航空': { carrier: 'HU_Y8', awb: '871' }, 'SUPARNA': { carrier: 'HU_Y8', awb: '871' },
     '3U': { carrier: '3U' }, 'CSC': { carrier: '3U' }, '川航': { carrier: '3U' }, '四川航空': { carrier: '3U' }, '川航物流': { carrier: '3U' }, 'SICHUAN AIRLINES': { carrier: '3U' },
     'O3': { carrier: 'O3' }, 'CSS': { carrier: 'O3' }, '顺丰': { carrier: 'O3' }, '顺丰航空': { carrier: 'O3' }, 'SF AIRLINES': { carrier: 'O3' },
+    'MF': { carrier: 'MF' }, 'CXA': { carrier: 'MF' }, '厦航': { carrier: 'MF' }, '厦门航空': { carrier: 'MF' }, '商舟': { carrier: 'MF' }, '商舟物流': { carrier: 'MF' }, '商舟航空物流': { carrier: 'MF' }, 'XIAMEN AIRLINES': { carrier: 'MF' }, 'XIAMEN AIR': { carrier: 'MF' }, 'AIR ROAD CARGO': { carrier: 'MF' },
     'TK': { carrier: 'TK' }, 'THY': { carrier: 'TK' }, '土航': { carrier: 'TK' }, '土耳其航空': { carrier: 'TK' }, '土耳其货运': { carrier: 'TK' }, 'TURKISH CARGO': { carrier: 'TK' }, 'TURKISH AIRLINES': { carrier: 'TK' },
     'EK': { carrier: 'EK' }, 'UAE': { carrier: 'EK' }, '阿航': { carrier: 'EK' }, '阿联酋航空': { carrier: 'EK' }, '阿联酋货运': { carrier: 'EK' }, 'EMIRATES': { carrier: 'EK' }, 'SKYCARGO': { carrier: 'EK' },
     'QR': { carrier: 'QR' }, 'QTR': { carrier: 'QR' }, '卡航': { carrier: 'QR' }, '卡塔尔航空': { carrier: 'QR' }, '卡塔尔货运': { carrier: 'QR' }, 'QATAR AIRWAYS': { carrier: 'QR' }, 'QATAR CARGO': { carrier: 'QR' },
@@ -3064,7 +3065,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'ADD', 'SIN', 'CRK', 'ICN', 'NRT', 'HND', 'TPE', 'KTI', 'CGN', 'LEJ', 'EMA', 'FRA', 'MUC', 'VIE', 'ALA', 'KGF', 'GYD', 'CDG', 'AMS', 'LGG', 'ZAZ', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'RFD', 'DFW', 'LAX', 'ONT', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'SCL', 'EZE', 'SYD', 'WSI'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'XMN', 'FOC', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'ADD', 'SIN', 'CRK', 'ICN', 'NRT', 'HND', 'TPE', 'KTI', 'CGN', 'LEJ', 'EMA', 'FRA', 'MUC', 'VIE', 'ALA', 'KGF', 'GYD', 'CDG', 'AMS', 'LGG', 'ZAZ', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'RFD', 'DFW', 'LAX', 'ONT', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'SCL', 'EZE', 'SYD', 'WSI'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;

@@ -8,6 +8,14 @@
   /* 近期已核实入库的真实数据校准记录（严禁编造虚构航班或虚构署名） */
   var CALIBRATION_LOG = [
     {
+      date: "2026-12-22",
+      scope: "MF (731)",
+      tag: "新专馆并网与时刻校准",
+      tone: "blue",
+      title: "厦门航空与商舟物流 (MF·731) 专馆并网：B-5159 提前起飞、DOH 冬春停航与 NRT 补油校准",
+      detail: "新增 MF(731) 全球时刻专馆（商舟 B-5159 B737-800BCF 10/W + 10 架 B787 widebody 47/W + 窄体 belly 260/W）；剔除冬春停航至 2027-03-27 的 PKX/XMN→DOH 及 0/W 的 FOC→SUB / INC→HKG，标注 MF8997 头晚 22:45 提前 3h 起飞与 MF850 回程经停 NRT 补油。"
+    },
+    {
       date: "2026-12-18",
       scope: "CZ (784)",
       tag: "新线开航与限尺入库",
@@ -647,7 +655,7 @@
         '<div class="frz-fb-body">' +
           '<div class="frz-fb-pane" id="frzFbPaneBoard" role="tabpanel">' +
             '<div class="frz-fb-strip">' +
-              '<span class="frz-fb-stat-pill is-good">在库 28 家航司集团持续核验</span>' +
+              '<span class="frz-fb-stat-pill is-good">在库 29 家航司集团持续核验</span>' +
               '<span class="frz-fb-stat-pill">核实即更 · 支持署名或匿名致谢</span>' +
               '<span class="frz-fb-stat-pill">免登录零门槛</span>' +
             '</div>' +

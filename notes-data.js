@@ -606,7 +606,7 @@ window.NOTES_DATA = [
         "type": "links",
         "items": [
           { "text": "打开第五/第六航权交互图解 →", "href": "freedoms.html", "variant": "primary" },
-          { "text": "去全球航线库看 28 航司直飞与第六航权 →", "href": "routes.html", "variant": "secondary" }
+          { "text": "去全球航线库看 29 航司直飞与第六航权 →", "href": "routes.html", "variant": "secondary" }
         ]
       },
       {
@@ -742,7 +742,7 @@ window.NOTES_DATA = [
       {
         "type": "links",
         "items": [
-          { "text": "打开全球航线库（28 航司运力实查） →", "href": "routes.html", "variant": "primary" },
+          { "text": "打开全球航线库（29 航司运力实查） →", "href": "routes.html", "variant": "primary" },
           { "text": "筛选全网 Freighter 主舱航线 →", "href": "routes.html#cargo=MAIN_DECK", "variant": "secondary" },
           { "text": "核查当日实飞与延误 →", "href": "flight-check.html", "variant": "secondary" }
         ]

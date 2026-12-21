@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://fengruizhi.cc/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://fengruizhi.cc/daily-news.html</loc>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://fengruizhi.cc/routes.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://fengruizhi.cc/carriers/ca.html</loc>
@@ -35,6 +35,10 @@
   <url>
     <loc>https://fengruizhi.cc/carriers/3u.html</loc>
     <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://fengruizhi.cc/carriers/mf.html</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://fengruizhi.cc/carriers/o3.html</loc>
@@ -175,7 +179,7 @@
   </url>
   <url>
     <loc>https://fengruizhi.cc/awb.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://fengruizhi.cc/airports.html</loc>
