@@ -1,8 +1,50 @@
 {
   "month": "2026-12",
-  "updatedAtBjt": "2026-12-21 08:29",
-  "count": 150,
+  "updatedAtBjt": "2026-12-21 09:20",
+  "count": 155,
   "items": [
+    {
+      "id": "2026-12-21-13030f68",
+      "title": "SATS获MFM货站10年运营权，2027年6月起运营",
+      "rawTitle": "Stocks to watch: Sats, OUE, MoneyMax, Aspial Lifestyle",
+      "summary": "新加坡航空货运地面服务商SATS宣布，其全资子公司SATS Macau获委任运营MFM货运站，期限10年，自2027年6月起生效。此举标志着SATS进入澳门市场，公司表示将进一步强化涵盖香港及广东的粤港澳大湾区航空货运网络布局。",
+      "highlight": "SATS落子MFM补齐大湾区货站网络，货代后续可关注2027年交接过渡期的系统对接与操作流程变更。",
+      "category": "GHA 与货站",
+      "region": "中国与亚太",
+      "statusTag": "签约/合作",
+      "serviceType": "",
+      "publishedUtc": "2026-12-21T00:24:00Z",
+      "publishedDate": "2026-12-21",
+      "publishedBjt": "2026-12-21 08:24",
+      "pubTs": 1797812640,
+      "airports": [
+        "MFM"
+      ],
+      "carriers": [],
+      "ghas": [
+        "SATS"
+      ],
+      "sources": [
+        {
+          "name": "The Business Times",
+          "url": "https://www.businesstimes.com.sg/companies-markets/stocks-watch-sats-oue-moneymax-aspial-lifestyle",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "MFM 航线检索",
+          "href": "routes.html#q=MFM",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
     {
       "id": "2026-12-21-293e3595",
       "title": "Çelebi就印度吊销安全许可并终止特许权提起仲裁索赔",
@@ -701,6 +743,38 @@
       "curated": true
     },
     {
+      "id": "2026-12-20-caa0f1c3",
+      "title": "空客：未来20年全球需2670架Freighter，近1/4入列中国",
+      "rawTitle": "未来20年全球将新增交付2670架货机 有近1/4将入列中国货运航司机队",
+      "summary": "空客中国预计未来20年全球货运周转量年均增3.2%，需交付2670架Freighter（1580架替换、1090架扩张），2045年总数达3460架。中国市场需620架，机队增至735架，全球占比由12%升至21%。IATA另预测2027年全球CTK增3.1%。",
+      "highlight": "空客以A320/A330P2F及A350F布局新周期，后续可关注中国航司远程高效Freighter引进节奏。",
+      "category": "航司与机队",
+      "region": "全球",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-20T05:56:26Z",
+      "publishedDate": "2026-12-20",
+      "publishedBjt": "2026-12-20 13:56",
+      "pubTs": 1797746186,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "凤凰网",
+          "url": "https://feng.ifeng.com/c/8z0d6YdtNH1",
+          "date": "2026-12-20",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
       "id": "2026-12-20-670b85e1",
       "title": "Cerberus获70亿比索SFS机场运营权打造空运枢纽",
       "rawTitle": "Cerberus' P7B deal positions SBIA as commercial air cargo, logistics hub",
@@ -1090,6 +1164,38 @@
       "curated": true
     },
     {
+      "id": "2026-12-19-383c5f29",
+      "title": "聚展来源空缺正文，仅现“港口航运与航空货运”泛标题条目",
+      "rawTitle": "港口航运与航空货运",
+      "summary": "该条目采集自聚展，原标题仅为“港口航运与航空货运”，原文正文为空，未披露任何具体展会名称、时间、地点、参与航司/机场或货运业务动态。暂无法提取有效航空货运市场情报或实操指引，请以官方后续完整信息为准。",
+      "highlight": "原文仅含泛化栏目词且无正文，属低信息量空条目，无货代实操参考价值。",
+      "category": "市场与货代",
+      "region": "全球",
+      "statusTag": "意向/规划",
+      "serviceType": "",
+      "publishedUtc": "2026-12-19T09:25:59Z",
+      "publishedDate": "2026-12-19",
+      "publishedBjt": "2026-12-19 17:25",
+      "pubTs": 1797672359,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "聚展",
+          "url": "https://m.jufair.com/special/11082.html",
+          "date": "2026-12-19",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
       "id": "2026-12-19-9f52a1fd",
       "title": "四川航空计划2027年2月增班TFU至MAD客运航线",
       "rawTitle": "Sichuan Airlines Extra Chengdu – Madrid Flights in Feb 2027",
@@ -1362,6 +1468,59 @@
       "curated": true,
       "independentSourceCount": 1,
       "serviceType": ""
+    },
+    {
+      "id": "2026-12-19-dd0a8a6b",
+      "title": "FedEx MD-11F雨中冲出MIA跑道，涉事跑道重铺未开槽",
+      "rawTitle": "Miami runway resurfaced and ungrooved before FedEx MD-11F overran in rain",
+      "summary": "美国调查机构披露，11月25日一架FedEx MD-11F自MEM飞抵MIA，在小雨及阵风天气中着陆于一条重铺但尚未开槽的跑道。机组在刹车未感受到减速后启动反推，但飞机仍冲出跑道，目前该事件处于初步调查披露阶段。",
+      "highlight": "雨天未开槽跑道凸显湿滑着陆安全隐患，货代需留意MIA跑道施工维护状况及降雨天气下的航班准点风险。",
+      "category": "突发与异常",
+      "region": "北美",
+      "statusTag": "运行预警",
+      "serviceType": "",
+      "publishedUtc": "2026-12-18T21:01:29Z",
+      "publishedDate": "2026-12-19",
+      "publishedBjt": "2026-12-19 05:01",
+      "pubTs": 1797627689,
+      "airports": [
+        "MIA",
+        "MEM"
+      ],
+      "carriers": [
+        "FX"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "FlightGlobal",
+          "url": "https://www.flightglobal.com/ops-safety/2026/12/miami-runway-resurfaced-and-ungrooved-before-fedex-md-11f-overran-in-rain/",
+          "date": "2026-12-19",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "MIA 航线检索",
+          "href": "routes.html#q=MIA",
+          "kind": "route"
+        },
+        {
+          "label": "MIA 地面与GHA档案",
+          "href": "airports.html#airport=MIA",
+          "kind": "airport"
+        },
+        {
+          "label": "MEM 航线检索",
+          "href": "routes.html#q=MEM",
+          "kind": "route"
+        }
+      ],
+      "curated": true
     },
     {
       "id": "2026-12-19-37d4ac5c",
@@ -2239,6 +2398,40 @@
       "curated": true,
       "independentSourceCount": 1,
       "serviceType": ""
+    },
+    {
+      "id": "2026-12-18-d99c2a6a",
+      "title": "Aloha Air Cargo为两架B737-400F揭幕新涂装",
+      "rawTitle": "Aloha Air Cargo unveils new exterior design for 2 aircraft",
+      "summary": "夏威夷岛际货运航司Aloha Air Cargo近日为旗下2架B737-400F揭幕全新涂装。新涂装由该司737机长Hongchul “Ko” An设计，绿色垂尾底部点缀橙色，象征夏威夷日出与增长机遇。CEO Paul Martins表示，此举体现其持续服务当地企业与居民的承诺。",
+      "highlight": "此次系品牌形象焕新，未披露新增运力或航线调整信息，对当地货代订舱与既有岛际运力无直接影响。",
+      "category": "航司与机队",
+      "region": "北美",
+      "statusTag": "机队/基建",
+      "serviceType": "",
+      "publishedUtc": "2026-12-18T10:18:03Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 18:18",
+      "pubTs": 1797589083,
+      "airports": [],
+      "carriers": [
+        "KH"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Honolulu Star-Advertiser",
+          "url": "https://www.staradvertiser.com/2026/12/18/hawaii-news/aloha-air-cargo-gives-2-aircrafts-new-livery/",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
     },
     {
       "id": "2026-12-18-483a4bee",

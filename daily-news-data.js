@@ -1,18 +1,18 @@
 /* 全球空运每日动态自动生成数据源（支持离线 file:// 与线上静态秒开） */
 window.DAILY_CARGO_NEWS = {
   "schemaVersion": "1.2",
-  "updatedAtUtc": "2026-12-21T00:29:22Z",
-  "updatedAtBjt": "2026-12-21 08:29",
+  "updatedAtUtc": "2026-12-21T01:20:45Z",
+  "updatedAtBjt": "2026-12-21 09:20",
   "scheduleNote": "云端每日 07:45 / 21:45（北京时间）自动巡检全球信源并归并更新",
   "health": {
     "status": "healthy",
     "maxShiftIntervalHours": 18,
-    "feedsSucceeded": 24,
+    "feedsSucceeded": 22,
     "feedsTotal": 24,
     "activeCount": 120,
-    "independentMultiCount": 34,
+    "independentMultiCount": 33,
     "socialLeadCount": 1,
-    "totalArchived": 150
+    "totalArchived": 155
   },
   "categories": [
     "突发与异常",
@@ -35,10 +35,52 @@ window.DAILY_CARGO_NEWS = {
   "archiveMonths": [
     {
       "month": "2026-12",
-      "count": 150
+      "count": 155
     }
   ],
   "items": [
+    {
+      "id": "2026-12-21-13030f68",
+      "title": "SATS获MFM货站10年运营权，2027年6月起运营",
+      "rawTitle": "Stocks to watch: Sats, OUE, MoneyMax, Aspial Lifestyle",
+      "summary": "新加坡航空货运地面服务商SATS宣布，其全资子公司SATS Macau获委任运营MFM货运站，期限10年，自2027年6月起生效。此举标志着SATS进入澳门市场，公司表示将进一步强化涵盖香港及广东的粤港澳大湾区航空货运网络布局。",
+      "highlight": "SATS落子MFM补齐大湾区货站网络，货代后续可关注2027年交接过渡期的系统对接与操作流程变更。",
+      "category": "GHA 与货站",
+      "region": "中国与亚太",
+      "statusTag": "签约/合作",
+      "serviceType": "",
+      "publishedUtc": "2026-12-21T00:24:00Z",
+      "publishedDate": "2026-12-21",
+      "publishedBjt": "2026-12-21 08:24",
+      "pubTs": 1797812640,
+      "airports": [
+        "MFM"
+      ],
+      "carriers": [],
+      "ghas": [
+        "SATS"
+      ],
+      "sources": [
+        {
+          "name": "The Business Times",
+          "url": "https://www.businesstimes.com.sg/companies-markets/stocks-watch-sats-oue-moneymax-aspial-lifestyle",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "MFM 航线检索",
+          "href": "routes.html#q=MFM",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
     {
       "id": "2026-12-21-293e3595",
       "title": "Çelebi就印度吊销安全许可并终止特许权提起仲裁索赔",
@@ -737,6 +779,38 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
+      "id": "2026-12-20-caa0f1c3",
+      "title": "空客：未来20年全球需2670架Freighter，近1/4入列中国",
+      "rawTitle": "未来20年全球将新增交付2670架货机 有近1/4将入列中国货运航司机队",
+      "summary": "空客中国预计未来20年全球货运周转量年均增3.2%，需交付2670架Freighter（1580架替换、1090架扩张），2045年总数达3460架。中国市场需620架，机队增至735架，全球占比由12%升至21%。IATA另预测2027年全球CTK增3.1%。",
+      "highlight": "空客以A320/A330P2F及A350F布局新周期，后续可关注中国航司远程高效Freighter引进节奏。",
+      "category": "航司与机队",
+      "region": "全球",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-20T05:56:26Z",
+      "publishedDate": "2026-12-20",
+      "publishedBjt": "2026-12-20 13:56",
+      "pubTs": 1797746186,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "凤凰网",
+          "url": "https://feng.ifeng.com/c/8z0d6YdtNH1",
+          "date": "2026-12-20",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
       "id": "2026-12-20-670b85e1",
       "title": "Cerberus获70亿比索SFS机场运营权打造空运枢纽",
       "rawTitle": "Cerberus' P7B deal positions SBIA as commercial air cargo, logistics hub",
@@ -1126,6 +1200,38 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
+      "id": "2026-12-19-383c5f29",
+      "title": "聚展来源空缺正文，仅现“港口航运与航空货运”泛标题条目",
+      "rawTitle": "港口航运与航空货运",
+      "summary": "该条目采集自聚展，原标题仅为“港口航运与航空货运”，原文正文为空，未披露任何具体展会名称、时间、地点、参与航司/机场或货运业务动态。暂无法提取有效航空货运市场情报或实操指引，请以官方后续完整信息为准。",
+      "highlight": "原文仅含泛化栏目词且无正文，属低信息量空条目，无货代实操参考价值。",
+      "category": "市场与货代",
+      "region": "全球",
+      "statusTag": "意向/规划",
+      "serviceType": "",
+      "publishedUtc": "2026-12-19T09:25:59Z",
+      "publishedDate": "2026-12-19",
+      "publishedBjt": "2026-12-19 17:25",
+      "pubTs": 1797672359,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "聚展",
+          "url": "https://m.jufair.com/special/11082.html",
+          "date": "2026-12-19",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
       "id": "2026-12-19-9f52a1fd",
       "title": "四川航空计划2027年2月增班TFU至MAD客运航线",
       "rawTitle": "Sichuan Airlines Extra Chengdu – Madrid Flights in Feb 2027",
@@ -1398,6 +1504,59 @@ window.DAILY_CARGO_NEWS = {
       "curated": true,
       "independentSourceCount": 1,
       "serviceType": ""
+    },
+    {
+      "id": "2026-12-19-dd0a8a6b",
+      "title": "FedEx MD-11F雨中冲出MIA跑道，涉事跑道重铺未开槽",
+      "rawTitle": "Miami runway resurfaced and ungrooved before FedEx MD-11F overran in rain",
+      "summary": "美国调查机构披露，11月25日一架FedEx MD-11F自MEM飞抵MIA，在小雨及阵风天气中着陆于一条重铺但尚未开槽的跑道。机组在刹车未感受到减速后启动反推，但飞机仍冲出跑道，目前该事件处于初步调查披露阶段。",
+      "highlight": "雨天未开槽跑道凸显湿滑着陆安全隐患，货代需留意MIA跑道施工维护状况及降雨天气下的航班准点风险。",
+      "category": "突发与异常",
+      "region": "北美",
+      "statusTag": "运行预警",
+      "serviceType": "",
+      "publishedUtc": "2026-12-18T21:01:29Z",
+      "publishedDate": "2026-12-19",
+      "publishedBjt": "2026-12-19 05:01",
+      "pubTs": 1797627689,
+      "airports": [
+        "MIA",
+        "MEM"
+      ],
+      "carriers": [
+        "FX"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "FlightGlobal",
+          "url": "https://www.flightglobal.com/ops-safety/2026/12/miami-runway-resurfaced-and-ungrooved-before-fedex-md-11f-overran-in-rain/",
+          "date": "2026-12-19",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "MIA 航线检索",
+          "href": "routes.html#q=MIA",
+          "kind": "route"
+        },
+        {
+          "label": "MIA 地面与GHA档案",
+          "href": "airports.html#airport=MIA",
+          "kind": "airport"
+        },
+        {
+          "label": "MEM 航线检索",
+          "href": "routes.html#q=MEM",
+          "kind": "route"
+        }
+      ],
+      "curated": true
     },
     {
       "id": "2026-12-19-37d4ac5c",
@@ -2275,6 +2434,40 @@ window.DAILY_CARGO_NEWS = {
       "curated": true,
       "independentSourceCount": 1,
       "serviceType": ""
+    },
+    {
+      "id": "2026-12-18-d99c2a6a",
+      "title": "Aloha Air Cargo为两架B737-400F揭幕新涂装",
+      "rawTitle": "Aloha Air Cargo unveils new exterior design for 2 aircraft",
+      "summary": "夏威夷岛际货运航司Aloha Air Cargo近日为旗下2架B737-400F揭幕全新涂装。新涂装由该司737机长Hongchul “Ko” An设计，绿色垂尾底部点缀橙色，象征夏威夷日出与增长机遇。CEO Paul Martins表示，此举体现其持续服务当地企业与居民的承诺。",
+      "highlight": "此次系品牌形象焕新，未披露新增运力或航线调整信息，对当地货代订舱与既有岛际运力无直接影响。",
+      "category": "航司与机队",
+      "region": "北美",
+      "statusTag": "机队/基建",
+      "serviceType": "",
+      "publishedUtc": "2026-12-18T10:18:03Z",
+      "publishedDate": "2026-12-18",
+      "publishedBjt": "2026-12-18 18:18",
+      "pubTs": 1797589083,
+      "airports": [],
+      "carriers": [
+        "KH"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Honolulu Star-Advertiser",
+          "url": "https://www.staradvertiser.com/2026/12/18/hawaii-news/aloha-air-cargo-gives-2-aircrafts-new-livery/",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
     },
     {
       "id": "2026-12-18-483a4bee",
@@ -5118,204 +5311,6 @@ window.DAILY_CARGO_NEWS = {
       "curated": true,
       "isSocialLead": false,
       "independentSourceCount": 2,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-17-1fe27013",
-      "title": "Chapman Freeborn 发布人道主义应急空运指南：呼吁危机前建立包机运力预案",
-      "rawTitle": "Chapman Freeborn: How humanitarian organisations can plan airlifts before a crisis",
-      "summary": "Payload Asia 报道，Chapman Freeborn 结合应急救援实战经验建议国际人道主义机构在灾害危机发生前预先评估可用宽窄体货机机型、备降机场跑道装卸条件与包机成本基线，以缩短突发危机初期的物资起运响应时间。",
-      "highlight": "突发救灾包机往往在 24–48 小时内临时抽调市场现货 B747F / B777F / Il-76 运力。",
-      "category": "市场与货代",
-      "region": "中国与亚太",
-      "statusTag": "已生效/实飞",
-      "publishedUtc": "2026-12-17T07:26:33Z",
-      "publishedDate": "2026-12-17",
-      "publishedBjt": "2026-12-17 15:26",
-      "pubTs": 1797492393,
-      "airports": [],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Payload Asia",
-          "url": "https://payloadasia.com/2026/12/chapman-freeborn-humanitarian-organisations-plan-airlifts-before-crisis/",
-          "date": "2026-12-17",
-          "direct": true
-        }
-      ],
-      "sourceCount": 1,
-      "jumps": [],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 1,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-17-37298467",
-      "title": "新加坡 AI 企业 viAct 为亚航货运 Teleport 马来西亚电商货站部署全天候安全视觉监控",
-      "rawTitle": "Singapore AI firm viAct brings round-the-clock EHS visibility to Teleport’s e-commerce hub in Malaysia",
-      "summary": "新加坡视觉 AI 技术商 viAct 为东南亚电商物流平台 Teleport（亚航旗下）位于马来西亚的电商空运分拨中心部署 24 小时 EHS（环境、健康与安全）智能监控系统，实时识别夜间分拣线、叉车与打板作业区的碰撞及违规风险。",
-      "highlight": "东南亚核心跨境电商货站加快引入 AI 视觉自动化管理，减少夜间高峰分拣事故与地面操作延误。",
-      "category": "GHA 与货站",
-      "region": "中国与亚太",
-      "statusTag": "机队/基建",
-      "publishedUtc": "2026-12-17T07:23:33Z",
-      "publishedDate": "2026-12-17",
-      "publishedBjt": "2026-12-17 15:23",
-      "pubTs": 1797492213,
-      "airports": [
-        "KUL"
-      ],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Payload Asia",
-          "url": "https://payloadasia.com/2026/12/singapore-ai-firm-viact-ehs-visibility-teleport-ecommerce-hub-malaysia/",
-          "date": "2026-12-17",
-          "direct": true
-        }
-      ],
-      "sourceCount": 1,
-      "jumps": [
-        {
-          "label": "KUL 航线检索",
-          "href": "routes.html#q=KUL",
-          "kind": "route"
-        }
-      ],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 1,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-17-c11194ff",
-      "title": "SJW 国内与国际 Freighter 货运吞吐实现“双增长”",
-      "rawTitle": "石家庄机场国内国际全货机货运“双增长”",
-      "summary": "SJW通报年内国内及国际货运包机与定期 Freighter 航线运行成效，依托华北跨境电商、服装制造与邮政快件集疏，国际与国内货邮量均录得同比增长。",
-      "highlight": "华北区域二线货运口岸通过差异化电商与中亚/东欧货机包机分流京津部分成本敏感型货源。",
-      "category": "机场与口岸",
-      "region": "中国与亚太",
-      "statusTag": "数据/财报",
-      "publishedUtc": "2026-12-17T06:47:53Z",
-      "publishedDate": "2026-12-17",
-      "publishedBjt": "2026-12-17 14:47",
-      "pubTs": 1797490073,
-      "airports": [],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "中国一带一路网",
-          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9yYjNtcFRldEpWTVdaanpsVWdxTGhRbldELUtmaEkyUjFpbHk3OEU3UUxxLUhvZjc0LW42QWViLTk5NTVEN2NIQ09zQncwRndTZTNZX3hhOA?oc=5",
-          "date": "2026-12-17",
-          "direct": false
-        },
-        {
-          "name": "凤凰网",
-          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE85UExraFlyajZzeTlFWjJaX1E2bHMtTWQ2NmQtRmtZeTV1VERRN04yS2QxaU1PeUdQX1BxQjdrNHJlQnAzb3p5MUl3X2s?oc=5",
-          "date": "2026-12-16",
-          "direct": false
-        },
-        {
-          "name": "腾讯新闻",
-          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE85dmhhR29TYW5MQVN5bWdsTkVOcEZPeklqRVRrZEhHaGpMMmJyNW9jTTczcVI1bEhleWp2LUljS0pYR3RlallYTWVLTk50MlV2ZDRfWGxB?oc=5",
-          "date": "2026-12-16",
-          "direct": false
-        },
-        {
-          "name": "石家庄市人民政府",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNMkNoN1BOWUhqM29oaDY5WmdnQjlac2lDR21yWDNPbnZwRHhIU0V5RnpIcHhQV09pcnRQazlhOGpyZzRNbHRfN2VxaXRSQVI0OHlJZlRTUlhHeGxxQWFWaHR3MkhqSFZONUg3dEt3cUF6aWx6cXlTcy1VOVlMenFib0VUZl9XR0hMbUVxdlJHN21sRjdmOUhCRkpsQk0zUXpTZW1abDc4c2YwdDlnZHZid3c3NkFNOEs5NkE0?oc=5",
-          "date": "2026-12-16",
-          "direct": false
-        }
-      ],
-      "sourceCount": 4,
-      "jumps": [],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 4,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-17-838fbca0",
-      "title": "KWI 机场恢复开放与中转航班，严格空域规则仍限制运行",
-      "rawTitle": "Kuwait International Airport Open Today As Transit Flights Return, But Strict Airspace Rules Still Limit Trips",
-      "summary": "据 International Business Times Australia 2026年12月17日报道，KWI 当日开放且中转航班回归，但严格空域规则仍限制行程。原文未披露受限范围、受影响航司及限制解除时间。",
-      "highlight": "经 KWI 中转或涉及相关空域的货代需实时核实航司最新动态与改航安排，防范时效延误及中转积压风险。",
-      "category": "突发与异常",
-      "region": "中东与中亚",
-      "statusTag": "运行预警",
-      "serviceType": "",
-      "publishedUtc": "2026-12-17T06:43:57Z",
-      "publishedDate": "2026-12-17",
-      "publishedBjt": "2026-12-17 14:43",
-      "pubTs": 1797489837,
-      "airports": [
-        "KWI"
-      ],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "International Business Times Australia",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQcFlKVmdDdWpIbURwOUVZZG4xdWQwYzhkdERoS0ZnbHhZdWZFVDVGblRwWmljQUt0OXppQ3g2aHdrQTA2SU5YYjlvRGd2OWFBbTRXZWY1VFRZalFyZTd0bGFfMC1MdDlXVE9hT1FsQ24xUkF2bXc3VldZTVZpLXAwRjdJZ1dCVm5PeFl5d1RCbzBWUQ?oc=5",
-          "date": "2026-12-17",
-          "direct": false,
-          "social": false
-        }
-      ],
-      "sourceCount": 1,
-      "independentSourceCount": 1,
-      "isSocialLead": false,
-      "jumps": [
-        {
-          "label": "KWI 航线检索",
-          "href": "routes.html#q=KWI",
-          "kind": "route"
-        }
-      ],
-      "curated": true
-    },
-    {
-      "id": "2026-12-17-fbb568aa",
-      "title": "Trinity Airways 定于 2027 年一季度投用 A330neo 执飞 KIX 航线",
-      "rawTitle": "Trinity Airways Adds A330neo Osaka Service in 1Q27",
-      "summary": "据 AeroRoutes 航线动态，Trinity Airways 计划于 2027 年第一季度（1Q27）新增由空客 A330neo 宽体客机执飞的KIX 航班，为日本关西方向补充区域宽体下舱腹舱运力。",
-      "highlight": "KIX 区域宽体客班恢复与机型升级有助于提升KIX 口岸电子零部件及电商普货腹舱吞吐弹性。",
-      "category": "航线与运力",
-      "region": "中国与亚太",
-      "statusTag": "官宣定档",
-      "publishedUtc": "2026-12-17T06:00:45Z",
-      "publishedDate": "2026-12-17",
-      "publishedBjt": "2026-12-17 14:00",
-      "pubTs": 1797487245,
-      "airports": [
-        "KIX"
-      ],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "AeroRoutes",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1IVkRBTV9xXzhhM0dxbFdPeHpZSUg3Z0lrektTY2dqTS1CTjJaQ1NDQ25rLWNfczlHZWxvYnlxQXc4OWt6TVIzUU1LRUVucWpXTlFTaEpEaXVrNjg?oc=5",
-          "date": "2026-12-17",
-          "direct": false
-        }
-      ],
-      "sourceCount": 1,
-      "jumps": [
-        {
-          "label": "KIX 航线检索",
-          "href": "routes.html#q=KIX",
-          "kind": "route"
-        }
-      ],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 1,
       "serviceType": ""
     }
   ]
