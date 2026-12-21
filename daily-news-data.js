@@ -1,18 +1,18 @@
 /* 全球空运每日动态自动生成数据源（支持离线 file:// 与线上静态秒开） */
 window.DAILY_CARGO_NEWS = {
   "schemaVersion": "1.2",
-  "updatedAtUtc": "2026-12-21T02:28:55Z",
-  "updatedAtBjt": "2026-12-21 10:28",
+  "updatedAtUtc": "2026-12-21T14:00:20Z",
+  "updatedAtBjt": "2026-12-21 22:00",
   "scheduleNote": "云端每日 07:45 / 21:45（北京时间）自动巡检全球信源并归并更新",
   "health": {
     "status": "healthy",
     "maxShiftIntervalHours": 18,
-    "feedsSucceeded": 27,
+    "feedsSucceeded": 26,
     "feedsTotal": 27,
-    "activeCount": 153,
-    "independentMultiCount": 41,
+    "activeCount": 160,
+    "independentMultiCount": 45,
     "socialLeadCount": 3,
-    "totalArchived": 153
+    "totalArchived": 160
   },
   "categories": [
     "突发与异常",
@@ -35,10 +35,352 @@ window.DAILY_CARGO_NEWS = {
   "archiveMonths": [
     {
       "month": "2026-12",
-      "count": 153
+      "count": 160
     }
   ],
   "items": [
+    {
+      "id": "2026-12-21-7b71e96a",
+      "title": "FRA货运社区获准实施南货运城卡车操作准则",
+      "rawTitle": "Green lights for Frankfurt Airport’s truck handling guidelines to boost efficiency",
+      "summary": "Air Cargo Community Frankfurt e.V.及其成员企业已建立共同框架，并获准推行FRA卡车操作准则。该举措旨在加强货运社区内部协作，优化FRA南货运城货物操作流程，提升地面处理效率与可预测性。",
+      "highlight": "统一卡车操作框架有助于缓解FRA南货运城地面交接瓶颈，货代可关注后续预约与进出库流程衔接。",
+      "category": "GHA 与货站",
+      "region": "欧洲",
+      "statusTag": "签约/合作",
+      "serviceType": "",
+      "publishedUtc": "2026-12-21T12:24:30Z",
+      "publishedDate": "2026-12-21",
+      "publishedBjt": "2026-12-21 20:24",
+      "pubTs": 1797855870,
+      "airports": [
+        "FRA"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/green-lights-for-frankfurt-airports-truck-handling-guidelines-to-boost-efficiency/",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "CargoForwarder Global",
+          "url": "https://cargoforwarder.eu/2026/12/21/frankfurt-lifts-truck-handling-efficiency-to-the-next-level/",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 2,
+      "independentSourceCount": 2,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "FRA 航线检索",
+          "href": "routes.html#q=FRA",
+          "kind": "route"
+        },
+        {
+          "label": "FRA 地面与GHA档案",
+          "href": "airports.html#airport=FRA",
+          "kind": "airport"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-21-1628d90a",
+      "title": "FedEx在波兰什恰夫诺-兹德鲁伊启用新建物流设施",
+      "rawTitle": "New FedEx facility to capitalise on Polish market tailwinds",
+      "summary": "FedEx在波兰瓦乌布日赫附近的什恰夫诺-兹德鲁伊启用一座新建现代物流设施。据FedEx委托Minds & Roses研究机构在中东欧六国（波兰、捷克、斯洛伐克、匈牙利、罗马尼亚和立陶宛）开展的调查显示，波兰企业的国际扩张准备度在受访经济体中居首。",
+      "highlight": "波兰企业国际化意愿领跑中东欧六国，新设施投用体现FedEx加码当地物流基建与跨境履约网络布局。",
+      "category": "市场与货代",
+      "region": "欧洲",
+      "statusTag": "机队/基建",
+      "serviceType": "",
+      "publishedUtc": "2026-12-21T11:50:49Z",
+      "publishedDate": "2026-12-21",
+      "publishedBjt": "2026-12-21 19:50",
+      "pubTs": 1797853849,
+      "airports": [],
+      "carriers": [
+        "FX"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/new-fedex-facility-to-capitalise-on-polish-market-tailwinds/",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-21-42c3fd11",
+      "title": "中东航空启飞A330-900neo，投入BEY多条宽体干线",
+      "rawTitle": "MEA Dec 2026/Jan 2027 A330neo Operations",
+      "summary": "中东航空（MEA）于2026年12月13日启飞281座A330-900neo定期航班，首航BEY-DXB，16日首次执飞BEY-LHR。截至12月20日排班，该机于12月下旬至2027年1月上旬短期执飞BEY至DXB、LHR及CDG，并可能调配至其他航线。",
+      "highlight": "新宽体机投运为BEY至欧洲及海湾提供widebody belly运力，短期排班仍可能临时调整。",
+      "category": "航线与运力",
+      "region": "中东与中亚",
+      "statusTag": "已生效/实飞",
+      "serviceType": "定期正班",
+      "publishedUtc": "2026-12-21T11:00:51Z",
+      "publishedDate": "2026-12-21",
+      "publishedBjt": "2026-12-21 19:00",
+      "pubTs": 1797850851,
+      "airports": [
+        "BEY",
+        "DXB",
+        "LHR",
+        "CDG"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "AeroRoutes",
+          "url": "https://www.aeroroutes.com/eng/261221-medec26339",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "BEY 航线检索",
+          "href": "routes.html#q=BEY",
+          "kind": "route"
+        },
+        {
+          "label": "DXB 航线检索",
+          "href": "routes.html#q=DXB",
+          "kind": "route"
+        },
+        {
+          "label": "DXB 地面与GHA档案",
+          "href": "airports.html#airport=DXB",
+          "kind": "airport"
+        },
+        {
+          "label": "LHR 航线检索",
+          "href": "routes.html#q=LHR",
+          "kind": "route"
+        },
+        {
+          "label": "LHR 地面与GHA档案",
+          "href": "airports.html#airport=LHR",
+          "kind": "airport"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-21-7a7c9d6f",
+      "title": "Aloha Air Cargo两架B737-400F启用新涂装",
+      "rawTitle": "New employee-designed livery unveiled for Aloha Air Cargo to start its next chapter",
+      "summary": "服务夏威夷群岛的Aloha Air Cargo在两架B737-400F上发布员工机长设计的新涂装。CEO Paul Martins表示，公司将持续服务夏威夷本土企业与居民，并计划扩充Freighter机队、增加货运航班及当地就业岗位，但原文未披露具体新增数量与时间表。",
+      "highlight": "公司主打夏威夷岛际货运，扩充机队与增班仍停留在规划表态，暂未形成落地运力增量。",
+      "category": "航司与机队",
+      "region": "北美",
+      "statusTag": "机队/基建",
+      "serviceType": "",
+      "publishedUtc": "2026-12-21T11:00:00Z",
+      "publishedDate": "2026-12-21",
+      "publishedBjt": "2026-12-21 19:00",
+      "pubTs": 1797850800,
+      "airports": [],
+      "carriers": [
+        "KH"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Big Island Now",
+          "url": "https://bigislandnow.com/2026/12/21/new-employee-designed-livery-unveiled-for-aloha-air-cargo-to-start-its-next-chapter/",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "Honolulu Star-Advertiser",
+          "url": "https://www.staradvertiser.com/2026/12/18/hawaii-news/aloha-air-cargo-gives-2-aircrafts-new-livery/",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 2,
+      "independentSourceCount": 2,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-21-366b1c6f",
+      "title": "CJB召开航空货运圆桌会，探讨打造南印货运枢纽",
+      "rawTitle": "CII & Coimbatore NXT’s Roundtable; Coimbatore aims to become major air cargo hub in Southern India",
+      "summary": "CII与Coimbatore NXT近期召开圆桌会，探讨将CJB打造为南印主要航空货运枢纽。AAI、AAICLAS、地方政府、海关及出口商参会，IndiGo、Lufthansa Cargo、Emirates SkyCargo、UPS、FedEx及DHL等代表受邀出席。",
+      "highlight": "多家国际航司与快递巨头参与研讨，但目前仅停留在愿景交流阶段，尚无落地航线或货站基建承诺。",
+      "category": "机场与口岸",
+      "region": "中国与亚太",
+      "statusTag": "意向/规划",
+      "serviceType": "",
+      "publishedUtc": "2026-12-21T10:57:57Z",
+      "publishedDate": "2026-12-21",
+      "publishedBjt": "2026-12-21 18:57",
+      "pubTs": 1797850677,
+      "airports": [],
+      "carriers": [
+        "EK",
+        "LH",
+        "FX",
+        "6E"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "The Covai Mail",
+          "url": "https://covaimail.com/cii-coimbatore-nxts-roundtable-coimbatore-aims-to-become-major-air-cargo-hub-in-southern-india/",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "EK 航司专馆",
+          "href": "carriers/ek.html",
+          "kind": "carrier"
+        },
+        {
+          "label": "LH 航司专馆",
+          "href": "carriers/lh.html",
+          "kind": "carrier"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-21-b92650a1",
+      "title": "空客预测未来20年全球需2670架Freighter，中国620架",
+      "rawTitle": "货运不再“重客轻货”，未来 20 年将有1100 架新货机加入中国机队|中国民航|空客|A350F|空中丝绸之路|航空货运_新浪新闻",
+      "summary": "空客在北京发布20年货运预测：全球周转量年均增3.2%，至2045年需交付2670架Freighter，机队净增1100架至3460架。同期中国需交付620架，机队规模增至735架，全球占比由12%升至21%。此外，A350F确认订单已达115架。",
+      "highlight": "长期看中国Freighter全球占比将升至21%，A350F宣称油耗最多降40%，远期预测不等同即时运力。",
+      "category": "市场与货代",
+      "region": "中国与亚太",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-21T10:18:00Z",
+      "publishedDate": "2026-12-21",
+      "publishedBjt": "2026-12-21 18:18",
+      "pubTs": 1797848280,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "手机新浪网",
+          "url": "https://www.sina.cn/news/detail/5378628113400663.html",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-21-6088878d",
+      "title": "皇家约旦航空货运与ECS集团扩大美国belly合作",
+      "rawTitle": "Royal Jordanian Cargo, ECS Group expand US cargo business",
+      "summary": "皇家约旦航空货运与GSSA代理ECS Group披露2026年美国市场实现业务增长，受益于新客户开发、站点表现改善及陆路卡车接驳网络扩张。双方续签的合作旨在提升belly运力利用率并扩大全美市场覆盖，相关运营已于2026年5月中旬在DFW启动。",
+      "highlight": "依托GSSA及卡车联运网络延伸DFW等站点覆盖，货代可关注其美国belly运力利用与陆空衔接表现。",
+      "category": "市场与货代",
+      "region": "北美",
+      "statusTag": "签约/合作",
+      "serviceType": "",
+      "publishedUtc": "2026-12-21T09:11:44Z",
+      "publishedDate": "2026-12-21",
+      "publishedBjt": "2026-12-21 17:11",
+      "pubTs": 1797844304,
+      "airports": [
+        "DFW"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "STAT Times",
+          "url": "https://www.stattimes.com/air-cargo/royal-jordanian-cargo-ecs-group-expand-us-cargo-business-12932749",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "DFW 航线检索",
+          "href": "routes.html#q=DFW",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-21-ce2fc652",
+      "title": "WorldACD：第50周全球空运量降2%，运价微升1%",
+      "rawTitle": "Peak season end sees volume retreat while rates inch higher",
+      "summary": "WorldACD数据显示，第50周（12月7日至13日）全球空运计费重量环比降2%，旺季见顶。欧洲与中南美降4%，亚太、非洲及中东南亚降2%，仅北美逆势增3%。尽管航油跌10%，全球均价仍环比涨1%至3.50美元/kg，现货价涨2%（欧洲+4%、中东南亚+6%），合约价持平。",
+      "highlight": "旺季峰值已过但现货价仍随欧洲与中东南亚上涨，航油下跌未即时传导，北美出口反弹期订舱需关注即期价波动。",
+      "category": "市场与货代",
+      "region": "全球",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-21T08:34:33Z",
+      "publishedDate": "2026-12-21",
+      "publishedBjt": "2026-12-21 16:34",
+      "pubTs": 1797842073,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "WorldACD Market Data",
+          "url": "https://worldacd.com/weekly/peak-season-end-sees-volume-retreat-while-rates-inch-higher/",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
     {
       "id": "2026-12-21-ee0161c3",
       "title": "受美西北暴雪波及，PDX出现多班航班取消与延误",
@@ -179,6 +521,13 @@ window.DAILY_CARGO_NEWS = {
       "ghas": [],
       "sources": [
         {
+          "name": "MyNorthwest.com",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9KNjZNUEdJR3luUW5uLW9CSGFYanNpa09NZ0p0cld2QjVlejhqUjR5WXRMSldMNkdMVlU1NjZOTWdWVmlEakIwd0lLTk9sNnVQR1NVdWVmeG05UkZtVnV5MEVSd2VYQUpxNmpFanpaSllfM2VE?oc=5",
+          "date": "2026-12-21",
+          "direct": false,
+          "social": false
+        },
+        {
           "name": "KOMO",
           "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOM2dwaklVdXV5S0FVcWZWQVZIbDhHZ2tRdHROcjB3R1ZOcmRVb2M1UTBtRVhOWGJMSUVjbkNGYWMyR0syNXpoWmJKR01zMlZOdVlMWTJBcmpQVlh4SXZRZHgyb1FwNTZmdjdlanlDcGpqSTNXWFloQVV1T0dmNG9jcnNNVUZockVRQWdDZ2psSzBVSTZyVFZlcEVDOGFSYUhBNUotRzNuakNMNmpnYmQ2UGQ4LTZWRUU1U2Y4OVVJNWZtUW5GUUR6eWtFb3BLZ3d0aUU2N0ZqdmxkUkpkRmx3R3gtZTcya0xMajdtZXEzdER5OVRoYTNyZkdvWE5SZk54cXllR3dkSV9yMjV0VGhZSmNjV19RME0?oc=5",
           "date": "2026-12-21",
@@ -186,8 +535,8 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         }
       ],
-      "sourceCount": 1,
-      "independentSourceCount": 1,
+      "sourceCount": 2,
+      "independentSourceCount": 2,
       "isSocialLead": false,
       "jumps": [
         {
@@ -802,6 +1151,20 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         },
         {
+          "name": "富途牛牛",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9uQzN3R0JBUm5NTDVfbFE1U3hOd0hwQmprYzZMOTkxcEFKcW03UDFaWk1wTEs3b1REUURHaVo1ZjR2MXN4bmEzYXl5X2g3Q2wzdjFPQg?oc=5",
+          "date": "2026-12-21",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "腾讯新闻",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1TODluNjJGRG5GYlpPTl8wNlNQMGJ0OFJjcnNOd0FpTU9GUzZqTWFmbWpOYWlkTFMxTkpJdGFCUXZxU1JjT2lLS3JJSUJ3SWZxal91YkFB?oc=5",
+          "date": "2026-12-20",
+          "direct": false,
+          "social": false
+        },
+        {
           "name": "证券时报",
           "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE56SDk2S2FFYXh0UXEtNVdGd2JqcWxBWGZiSnJPWDYyd09taGZScWo4M01uN21aOHhYTTBpeElOM0J3OXB6VHpELWhIcV90NHh4SlBqNWliLTRjbDJM?oc=5",
           "date": "2026-12-20",
@@ -816,8 +1179,8 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         }
       ],
-      "sourceCount": 3,
-      "independentSourceCount": 2,
+      "sourceCount": 5,
+      "independentSourceCount": 3,
       "isSocialLead": false,
       "jumps": [
         {
@@ -852,15 +1215,15 @@ window.DAILY_CARGO_NEWS = {
       "ghas": [],
       "sources": [
         {
-          "name": "Air Cargo News",
-          "url": "https://www.aircargonews.net/airlines/2026/12/emirates-skycargo-grows-freighter-network-by-60-in-2026/",
-          "date": "2026-12-17",
+          "name": "STAT Times",
+          "url": "https://www.stattimes.com/air-cargo/emirates-skycargo-and-dubai-humanitarian-renew-partnership-12933399",
+          "date": "2026-12-21",
           "direct": true,
           "social": false
         },
         {
-          "name": "STAT Times",
-          "url": "https://www.stattimes.com/air-cargo/emirates-skycargo-expands-freighter-network-to-68-destinations-12918861",
+          "name": "Air Cargo News",
+          "url": "https://www.aircargonews.net/airlines/2026/12/emirates-skycargo-grows-freighter-network-by-60-in-2026/",
           "date": "2026-12-17",
           "direct": true,
           "social": false
@@ -873,23 +1236,23 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         },
         {
-          "name": "Cargo Airports & Airline Services",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQUFVObU1idkZVa2h1VTZGelYtb05qQk9HS0ZjRHhzcnZQd1hKeUl4RDJfT1RLLW94bGJfTTJvNElZWElZcGJuNlNjNm9IT1FoMzRsc2xfMnNGcFVMZXJ2VEFGWklvdGt5c2NGMUlsRUl2bkN4RUlYTEtZUE9paElIX2ZJRDdsNF9GQkxv?oc=5",
-          "date": "2026-12-17",
+          "name": "The STAT Trade Times",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNQjFZbzZGaEREN0k1dHRtWjZGSXc2bmxKRkhydEVJMGJ5bjdBNjhsemdVa284clZUbFl6MWlCT3F2alNWSlZpT0tIUFBNQThmenBBUDZycGpraFZYUnVKamQ3ejFlOEFKUU9NOU9KdC1vWTlQNDB4SjlYa0YyV3JPdE5semFYbTQ5M2dQU296UE9ZXzlnUU9nMVdNOWhGcWRMWG4zem1n0gGrAUFVX3lxTFBuZ0kwUFlBTlpwaGpXR0toNm1kaE5XRW1KVk4xR0VLRm5GOTZOZnVna3lHM29oLU1MSXI1UGtCWnlpNHhrQnk5NnVBWE5HMzluU0Zxb0k2cnNINmdKRmJfS3JVRHBLOHpsM2tETXdWZGo0ZkZ2MjE0QlJtOF9tQmQ4QXZvMXEwV2RLTjkyZDlyNUZrOXV0YWpCaHZxTEZzQkktMlBlZnhkNVczcw?oc=5",
+          "date": "2026-12-21",
           "direct": false,
           "social": false
         },
         {
-          "name": "Air Journal",
-          "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQcGZaN2E5eVM4RTFwdXBIWFRVaDhPVjFyTXp1U09aTnNuQmgtMDFid0JTYmZNQTVZTnR5aC1jd2NLTU9McUJ6TzVYQVQ2WDQwVHNGd3p5T3JvQkc3cWo5QVVaV1BNZEhGQWRlZEVrVFo2US1IdWFyejFPN0xaeDVrbndsT3pIdUwyc3ppa0MyakZyYVotc3VaRUg5cDVXcDgwRXp0QkUwcS1ibklYQUQ2T0tOUnNnTkNvY1NNa3VKTnAydDFoOF9JMlNHUGQwQVFrbXVsaUZ2c2U4M1ZJamNNd005aFhXbDZuMjNldVZqOS04dTlaX2dKMngyYmpIYjdFM2ZIcEtVZm8?oc=5",
-          "date": "2026-12-20",
+          "name": "Mindanao Times",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOa0hfaDl1d1dVMlppc011UmJUVHRSVEJZbjZUZVZiU05ZSXVnOG9PM2I3N2pTRVBxOC1Uejh5cjVraWw3c09rRmdValJhS0xOelFGVFpkNHc2Y29sdGhkNW4tZjFPUFlmcllLeFZLU3lkMWJubzhzNEpnVjVFeUxjODd4NG5ZUFk5M09Wd0ZqSl9BN0pVc1RNQ1dQMFhaNHFGMm1ZYV9jLUZlYWVlV0E?oc=5",
+          "date": "2026-12-21",
           "direct": false,
           "social": false
         },
         {
-          "name": "Aviation A2Z",
-          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOVFpONjlLM1lxWDhEZFdFNURFVjFsLXF5YTNueVBRc205VTRQdmlqTXktVDZJcEw1Rm1iMDN2NHRjQUFJTTRmM1VuMVNaeVhwNlBzVndEOGxxXzltRmFIMGlTWDJicjY4RnNJT3FMdHh4bW5JOE5LMkt3MG9PYktFc3FsMXR0TWdWR084ZlEtcTJ4MUhBOUNVVnlOVFlTNWpUdlVJTlU4QkF3bTR5VXVxOXVYck9CYkpJbzZ1ZWRJTUtZQW5J?oc=5",
-          "date": "2026-12-20",
+          "name": "ProPakistani",
+          "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFA2R3BxdnRiY3h1ejJrNTQwVFg1ZTZXQUpiS2VBN2kxS0h4WjJqLUp1SDd5M2Y0cUpnXzVYUHJIMC1QMlFvQnFVQk9B0gG2AUFVX3lxTE52Q0tMYnc3VlpVQlBUQklFWU5pUHU3Nzl4a3djTjd6cS1uTkJsTDVMSmNqSmlLV0tWQjh5X0RTakU4OW85LXljQ1dkb1V5RnlBZkdtOUFLZ1lzMjMyeVVHY0h3YjJTVUxWT1VXZUdkVmxfV2IwdjVNXzFXb3psMGlET2l6RGFGYVA1T2RJTjYtVmhwblAtOXI2OVIzSVpvUlowamtsckhNSDAzQWNLXzFYRTcwWV9n?oc=5",
+          "date": "2026-12-21",
           "direct": false,
           "social": false
         }
@@ -1150,10 +1513,17 @@ window.DAILY_CARGO_NEWS = {
           "date": "2026-12-20",
           "direct": true,
           "social": false
+        },
+        {
+          "name": "Newswav",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOS0Vid3NtLVViTmVZUWZoLWNPSXlyWkFLQjFlN0lUSkNwTHFMeTU3d3B5Y3hYVkl5QkpKNUF4TldPVlJMUkh0N2FVUWRBS0lNOVZwcF9qR29nQTV3UHpwTXFYYVlBTnFqSFVMMTc0NGltWExNNGVRT0FJVDNkQW5ramNhR0JVdE5ER042OUIxZzFDSXFl?oc=5",
+          "date": "2026-12-20",
+          "direct": false,
+          "social": false
         }
       ],
-      "sourceCount": 1,
-      "independentSourceCount": 1,
+      "sourceCount": 2,
+      "independentSourceCount": 2,
       "isSocialLead": false,
       "jumps": [
         {
@@ -1631,7 +2001,7 @@ window.DAILY_CARGO_NEWS = {
         {
           "name": "Air Cargo News",
           "url": "https://www.aircargonews.net/cargo-airport/2026/12/glasgow-prestwick-joins-air-silk-road-partnership-cargo-alliance/",
-          "date": "2026-12-19",
+          "date": "2026-12-18",
           "direct": true,
           "social": false
         }
@@ -1802,6 +2172,20 @@ window.DAILY_CARGO_NEWS = {
       ],
       "sources": [
         {
+          "name": "STAT Times",
+          "url": "https://www.stattimes.com/air-cargo/sats-wins-10-year-cargo-terminal-contract-at-macau-airport-12933644",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "Air Cargo News",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQbmRCZzhBNVRkM2JSM0p3Q3d4U0NNejBDb180UVRIWEllbGFtV3VYNUdpUWVrM1pYRmRnazlvT25IWmY0NkVLRV9OejA1b1ZCV1lkVWxZRWNHRVU4U0JsUnhTRUNMYWdDcGF3UC1LWlhCOURrZ1UwMnF5ZGFFQzVtWUhxQkFiQ1BLbDRPbUJiY2k0Yjh2X2NqdkllYUlHV2RWejluNEJzaXd2TUJzaWx3?oc=5",
+          "date": "2026-12-21",
+          "direct": false,
+          "social": false
+        },
+        {
           "name": "The Business Times",
           "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeVV5WHJZZnVLZGJIRkhYQ0c4YVd6LUg1NDlQdWxLbzRud0FLVzkxOHV0RzJLZU5lYThWc2NVQXpRRDUyNVo0TmQ0X3RHR3RrSjNWWmFrUl90dWJZN1ZRWkt1MU5vMjB3YVVyZF9qcWQwZlJqT1hoS1dsYTFjRUt5NW1zdHpESU9ydlh1aWluaUVZMkNCdXB1WFRR?oc=5",
           "date": "2026-12-18",
@@ -1816,7 +2200,7 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         }
       ],
-      "sourceCount": 2,
+      "sourceCount": 4,
       "isSocialLead": false,
       "jumps": [
         {
@@ -1826,7 +2210,7 @@ window.DAILY_CARGO_NEWS = {
         }
       ],
       "curated": true,
-      "independentSourceCount": 2,
+      "independentSourceCount": 4,
       "serviceType": ""
     },
     {
@@ -2495,40 +2879,6 @@ window.DAILY_CARGO_NEWS = {
       "serviceType": ""
     },
     {
-      "id": "2026-12-18-d99c2a6a",
-      "title": "Aloha Air Cargo为两架B737-400F揭幕新涂装",
-      "rawTitle": "Aloha Air Cargo unveils new exterior design for 2 aircraft",
-      "summary": "夏威夷岛际货运航司Aloha Air Cargo近日为旗下2架B737-400F揭幕全新涂装。新涂装由该司737机长Hongchul “Ko” An设计，绿色垂尾底部点缀橙色，象征夏威夷日出与增长机遇。CEO Paul Martins表示，此举体现其持续服务当地企业与居民的承诺。",
-      "highlight": "此次系品牌形象焕新，未披露新增运力或航线调整信息，对当地货代订舱与既有岛际运力无直接影响。",
-      "category": "航司与机队",
-      "region": "北美",
-      "statusTag": "机队/基建",
-      "serviceType": "",
-      "publishedUtc": "2026-12-18T10:18:03Z",
-      "publishedDate": "2026-12-18",
-      "publishedBjt": "2026-12-18 18:18",
-      "pubTs": 1797589083,
-      "airports": [],
-      "carriers": [
-        "KH"
-      ],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Honolulu Star-Advertiser",
-          "url": "https://www.staradvertiser.com/2026/12/18/hawaii-news/aloha-air-cargo-gives-2-aircrafts-new-livery/",
-          "date": "2026-12-18",
-          "direct": true,
-          "social": false
-        }
-      ],
-      "sourceCount": 1,
-      "independentSourceCount": 1,
-      "isSocialLead": false,
-      "jumps": [],
-      "curated": true
-    },
-    {
       "id": "2026-12-18-483a4bee",
       "title": "库雷克港旺季货运处理量实现28%增长",
       "rawTitle": "Kuryk Port Sees 28% Growth in Cargo Handling During Peak Season",
@@ -2893,15 +3243,15 @@ window.DAILY_CARGO_NEWS = {
       "ghas": [],
       "sources": [
         {
-          "name": "Table.Briefings",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQUzRkYl9RV1RNVDYxbFYwRkpUeHR4QzVOdVJwZXoybWpjelR1YjRUeWVVUlYtY1VzSFN6ODNvRThvREk1dU90R1AtYldDRFpTeTk2OW1Vbk51ODR3X1d0RVd4VTktOEhjUF9MMWU0cG9KVHFoVFUteW5xc0RSOTIyTllaamdYaTI5Y1FGXw?oc=5",
+          "name": "Africa Business Communities",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPLVNTVU44bDdBdTdZN2xnbVd3M0o2QVM5OUZfSEVVTXpMQzZJN1pPd2NCRVNGN3VRZVpwaFNReHRCcXhkdG9qWTEtM2RGcVg5eTMzQlZ2Q0x2azRjVkdyRVpaeHptZEMwRjNaUUxGbk1Ob1hCeFFaWWZBREdaQU91cHpHYkE3RUhuYm82dmpYaS1Na09Z?oc=5",
           "date": "2026-12-18",
           "direct": false,
           "social": false
         },
         {
-          "name": "Africa Business Communities",
-          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPLVNTVU44bDdBdTdZN2xnbVd3M0o2QVM5OUZfSEVVTXpMQzZJN1pPd2NCRVNGN3VRZVpwaFNReHRCcXhkdG9qWTEtM2RGcVg5eTMzQlZ2Q0x2azRjVkdyRVpaeHptZEMwRjNaUUxGbk1Ob1hCeFFaWWZBREdaQU91cHpHYkE3RUhuYm82dmpYaS1Na09Z?oc=5",
+          "name": "Table.Briefings",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQUzRkYl9RV1RNVDYxbFYwRkpUeHR4QzVOdVJwZXoybWpjelR1YjRUeWVVUlYtY1VzSFN6ODNvRThvREk1dU90R1AtYldDRFpTeTk2OW1Vbk51ODR3X1d0RVd4VTktOEhjUF9MMWU0cG9KVHFoVFUteW5xc0RSOTIyTllaamdYaTI5Y1FGXw?oc=5",
           "date": "2026-12-18",
           "direct": false,
           "social": false
@@ -3038,6 +3388,13 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         },
         {
+          "name": "中国交通新闻网",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE45dGVBZUNweGJlTWlVc1BzV081SnNCdFRSRW9faFFCMGFSak1zYVRobm15VEV4Unk1YWFnZ3l2TVZOTFhVVEgwc0xmS19acHBnai1OTlcteXRVc1Fta0pZR2ln?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
+        },
+        {
           "name": "中国新闻网",
           "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9iNjVmblhxeW9tcDZfdlkwMk9NLS1BR1lIdFltdmlFdmFYY1N0VjdMOW5zMlZsOG1aQ0V4eVF0Q0FzUFUwM1RoTU5wNDZTcG1VaDZSc1lYNUtKX2U4ZzVFRFJKTml4a2lS?oc=5",
           "date": "2026-12-17",
@@ -3048,13 +3405,6 @@ window.DAILY_CARGO_NEWS = {
           "name": "东方财富",
           "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE41akhYYlRvZUhIeUVtTzV6ZUdOdUx2Z05lRXo2YnY5RmR6MkpmS25sU2g0cEZJRXd2SE5WVTdPaG1VcHcxYVp0MnhJY2ZSQmxSWmp3UHVRdHhhMlpnTV8wVg?oc=5",
           "date": "2026-12-17",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "中国交通新闻网",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE45dGVBZUNweGJlTWlVc1BzV081SnNCdFRSRW9faFFCMGFSak1zYVRobm15VEV4Unk1YWFnZ3l2TVZOTFhVVEgwc0xmS19acHBnai1OTlcteXRVc1Fta0pZR2ln?oc=5",
-          "date": "2026-12-18",
           "direct": false,
           "social": false
         },
@@ -3132,6 +3482,13 @@ window.DAILY_CARGO_NEWS = {
       "ghas": [],
       "sources": [
         {
+          "name": "ANI News",
+          "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxPNFNIQk1qVjBsY1dtTmxCTFlONTZWM3lxQS1aZXFMX1ByMVQ4SDBUbGxVYjRzeWhJTmhCX25UV0J4anZsQV9IemQ3UG5aQjdfdktmbk1UY21EZFEzd1JTaHRSbWZCZDJHbk10UlVQMkFuU0o3TWFTRVBJR1VwaS1kOEtzdXRILVg4ZkdZZVExMm52WTVKOE9ma0Nlck1DY05CQ0o3NFY0WHM1cUwwTHA4akh4TGNVU2pWSzJnVHFrZ2M0bGRXTXVqWThIUVVJRDFVSU9VZXhwVVJkMGdfYTUyUXhBZlBoN1NydzNfdlVPT21mYnNyMzBGWDNKVGZ6QWY4V0RxUkl3NjQxSGVvZy1KdG1BdHVmdzlMX3c?oc=5",
+          "date": "2026-12-19",
+          "direct": false,
+          "social": false
+        },
+        {
           "name": "Business Standard",
           "url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxOdlR4WmUwV0d6enpDUE5KbHJQeXI0RUwxSTNSSkoxWkpQMFFKc2N2NXhCVVcxOXhfZ2xpb3dwQnMteUdzLTl2dGFEVEllRnJkTzVoSG9XQTU3NnNVVWxqUTBXR01sT1J2QWRDYXZLLTdCb21oOGdJdm5GWERsTEdUOWVnZzlUa0gzRUNnNERhZDhtV2ItOG1EcUVVdDZ0RjhVUGtsMXFfZVhjT0tKRFNBeFZWSTltdVJGZTA1YlRHNjluYjNOUVR3bkh6ZjVNMk1VYmVETTFnaVp1dy1nWXp1QUVIbUxWM1lfQnNKc0pkUktTbmhoZUFub0ktR2ZqQmJEcUs5QngtOVpmbzVqVVpNS0h0aVFDNk91WlA3R3RHUk4zQVNYc1ZERGdtQm5KbUxLQXlV0gG4AkFVX3lxTE81WnZGVVVVaUpURGVISjFTYktxbUtnODRIRnJMVmYybFZMamxWZVBHNHVzeGRVS0V0RjRVYnk4MC0wSERBU0xTWTRFMzdFQnEzRFRmQk9ldWtqWWNaTG5hS3BMUHNIOEFIR1R1dGxxUzJZNjBaOWxyRHBnUUZ4R2IxRmo2MldzeFliVUVaSUJub2RIVXYtcmxBRXhzSkgweWMzQTBoZ29lQzZVSEl4MjlYQXA1REM3RnE2dmRvSXYwTDh4eXJjUWsxV29DUFk0YU9WLXB2UUUwTFJhRVhaRGI0b2U3c01tcnI1OGpGUmtvb0Fhc0t6WHJ1SUwtMzNkQlRmNDB1VVJrVWVHMHBsVzNiTm5HQXZVcGYyZmFDa0JaUnEzZkVfSUhFNWc2dzJkRnJGY2lkd2tCVg?oc=5",
           "date": "2026-12-18",
@@ -3142,13 +3499,6 @@ window.DAILY_CARGO_NEWS = {
           "name": "The Tribune",
           "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQd2RoaGZkVFBzQ2RIWk5lYmxDTVNFWWhLalZxTnVLYS1EM0VGemJOTUttVlVaVVN5bVZUWXJZSVdGdmlTS3ZxNTJuX0cxTE1zVHNydmR0RlZBaUg4Yl9WX2FTQ3hMUWd2UXBFRmhrclN6VXZXdFlONjVsRkl0U2NvU1FoMmhxdTU0ZHFvQUpSWG9kbVFZN1V6c21WaHR5cjJFcktoM1BmSHBBaGQzYkVtaEs1T3JLdEl1X25aVHZBWHRPSzY3V0t4bFJQbS1ZWDNYLWNoSjdhV0wwUmk4RGZDZFMxN0pERkZLNEJyRGMxVUhtZzF3bXZ4LUt4cW9CSnfSAYMCQVVfeXFMUDdTN0xTYzdGNGhOMWo3SG1EYUVkSEtwdUt6M2JLTWpmX0RtTmZvcmhjOGJaRUlyUlFhbXNHSlZ4NzQyNDhUd05oSVpUcTk2eGNCX2xvdWVFelZBaG5PVElxMDNxZkNOUjRtblFzTlJDT1VwWDhYT3h2c0l1OXk1cmtRMnIwczFQMEx5OGxRWkh5MHNrQnNtc1ZfX3F4andMOXVLXzA2NkQ5NVJlNXNIOEpiZ0ZBNnMtaHZUQlA4emJoa0NMQ0R4dVA1cGVYNFduZnZ1a3Qxc2hxdTR5MjZqYklqTWswaXZSdzhZaDIwYWhsNEdtMXJORHkyWU1nQ000WXFaWQ?oc=5",
           "date": "2026-12-18",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "ANI News",
-          "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxPNFNIQk1qVjBsY1dtTmxCTFlONTZWM3lxQS1aZXFMX1ByMVQ4SDBUbGxVYjRzeWhJTmhCX25UV0J4anZsQV9IemQ3UG5aQjdfdktmbk1UY21EZFEzd1JTaHRSbWZCZDJHbk10UlVQMkFuU0o3TWFTRVBJR1VwaS1kOEtzdXRILVg4ZkdZZVExMm52WTVKOE9ma0Nlck1DY05CQ0o3NFY0WHM1cUwwTHA4akh4TGNVU2pWSzJnVHFrZ2M0bGRXTXVqWThIUVVJRDFVSU9VZXhwVVJkMGdfYTUyUXhBZlBoN1NydzNfdlVPT21mYnNyMzBGWDNKVGZ6QWY4V0RxUkl3NjQxSGVvZy1KdG1BdHVmdzlMX3c?oc=5",
-          "date": "2026-12-19",
           "direct": false,
           "social": false
         }
@@ -3193,13 +3543,6 @@ window.DAILY_CARGO_NEWS = {
       "ghas": [],
       "sources": [
         {
-          "name": "Air Cargo News",
-          "url": "https://www.aircargonews.net/freighter-operator/2026/12/ups-orders-boeing-777fs-and-777-8fs/",
-          "date": "2026-12-18",
-          "direct": true,
-          "social": false
-        },
-        {
           "name": "Air Cargo Week",
           "url": "https://aircargoweek.com/ups-orders-20-boeing-777-and-777-8-freighters/",
           "date": "2026-12-17",
@@ -3214,13 +3557,6 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         },
         {
-          "name": "AeroTime",
-          "url": "https://www.aerotime.aero/articles/ups-places-order-for-20-b777-and-b777-8-freighter-aircraft",
-          "date": "2026-12-18",
-          "direct": true,
-          "social": false
-        },
-        {
           "name": "FreightWaves",
           "url": "https://www.freightwaves.com/news/ups-orders-boeing-777-freighter-aircraft-for-first-time",
           "date": "2026-12-17",
@@ -3228,10 +3564,25 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         },
         {
-          "name": "Aero-News Network",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOMGdjVWRVVTJ3SkN2LXAxMGtNcmkxekdPSmQyVnYyT2RsSkFRRVNWd3BPdlNrcHgtSGhvb2tDYTY3T295ZzJOeUt3NlZIMmVhVEU5eEZ6OUVNMm9DY2FYYVB1Q19IdkVzenZJWTFDT1MzZmV0aHNaRVRTd1Jod3AxUUNXblVoQzBwUlUzdjRJZFhMVVJFX1Vv?oc=5",
+          "name": "Air Cargo News",
+          "url": "https://www.aircargonews.net/freighter-operator/2026/12/ups-orders-boeing-777fs-and-777-8fs/",
           "date": "2026-12-18",
-          "direct": false
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "AeroTime",
+          "url": "https://www.aerotime.aero/articles/ups-places-order-for-20-b777-and-b777-8-freighter-aircraft",
+          "date": "2026-12-18",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "Cargo Facts",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQUGxaTnZnTzJFekJ5UkplSE1IdENJZ3VVeFdKcF81cXlxQXdSSkljNTE5NHFTcWc2WnFPUFU3LU9iWS1KRnZidXR6eF8zajZmLXBiZXdIcXZLZWRheVFDLUVSWUcwaDlMdHIyOVRQUlRYei15aXdDSGE5dlBoVWZMZ0VXSUR0Ykx5RG0tdUNnMUQzaEcyb2cta0xwWHhIWTJXWVVkYUc0dk9Wdw?oc=5",
+          "date": "2026-12-18",
+          "direct": false,
+          "social": false
         }
       ],
       "sourceCount": 6,
@@ -4506,15 +4857,16 @@ window.DAILY_CARGO_NEWS = {
           "direct": true
         },
         {
+          "name": "https://safariindia.com/",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5sTWxhdUhjWkpyc25WRWRXc3pucEd1eUpIa1VrUWkzQXpwMElqNlpzTGtVc0pIZ1pZa0RJcmhLaEctQ1VNbHVqTDZnc0NaVE8ya1FkSWJuV3RzcU1hUEVlTFFYbHFtSWdNbDdqcEtKUVNFQ0lQ?oc=5",
+          "date": "2026-12-20",
+          "direct": false,
+          "social": false
+        },
+        {
           "name": "Air Cargo News",
           "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxON096SjBYcUVpN09UUFA2THVyU3N0bEZIYWh1OGxyS3Q0VXQ2UEVGSjJmVzlWN0lLeWc1YzJfNFJxWF94UkowZ3ZxVzRxV0Q2UkpyVG9WOXMzdnNvNFJwaEtqMk1mdmk1UURueEUzLU9rc3R2LTExbXdXN1JTdW5WOGRTNkFUNW5DeXV2NHo4cmNHVFpUY0RTYVJfdW1ibU8x?oc=5",
           "date": "2026-12-16",
-          "direct": false
-        },
-        {
-          "name": "https://safariindia.com/",
-          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5sTWxhdUhjWkpyc25WRWRXc3pucEd1eUpIa1VrUWkzQXpwMElqNlpzTGtVc0pIZ1pZa0RJcmhLaEctQ1VNbHVqTDZnc0NaVE8ya1FkSWJuV3RzcU1hUEVlTFFYbHFtSWdNbDdqcEtKUVNFQ0lQ?oc=5",
-          "date": "2026-12-17",
           "direct": false
         },
         {
@@ -4772,6 +5124,20 @@ window.DAILY_CARGO_NEWS = {
       ],
       "sources": [
         {
+          "name": "Payload Asia",
+          "url": "https://payloadasia.com/2026/12/pactl-strengthens-security-management-iata-sems-certification/",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "CargoForwarder Global",
+          "url": "https://cargoforwarder.eu/2026/12/20/pactl-achieves-iata-sems-certification/",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        },
+        {
           "name": "Air Cargo Week",
           "url": "https://aircargoweek.com/pactl-security-management-uplift-with-iata-sems-certification/",
           "date": "2026-12-17",
@@ -4782,13 +5148,6 @@ window.DAILY_CARGO_NEWS = {
           "name": "STAT Times",
           "url": "https://www.stattimes.com/air-cargo/pactl-pactl-west-earn-iata-security-certification-12918066",
           "date": "2026-12-17",
-          "direct": true,
-          "social": false
-        },
-        {
-          "name": "CargoForwarder Global",
-          "url": "https://cargoforwarder.eu/2026/12/20/pactl-achieves-iata-sems-certification/",
-          "date": "2026-12-21",
           "direct": true,
           "social": false
         },
@@ -4806,8 +5165,8 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         }
       ],
-      "sourceCount": 5,
-      "independentSourceCount": 5,
+      "sourceCount": 6,
+      "independentSourceCount": 6,
       "isSocialLead": false,
       "jumps": [
         {
