@@ -164,6 +164,15 @@ BLOCKED_SOURCE_NAMES = {
     "前程无忧",
     "猎聘",
     "boss直聘",
+    "trackandtrace",
+    "trackandtrace.com",
+    "51tracking",
+    "17track",
+    "aftership",
+    "parcelsapp",
+    "dataclawhub",
+    "dataclawhub.com",
+    "iim信息",
 }
 
 NOISE_TITLE_PATTERNS = re.compile(
@@ -171,24 +180,28 @@ NOISE_TITLE_PATTERNS = re.compile(
     r"\bstock price\b|\bshares bought\b|\bshares sold\b|\bshort interest\b|\bdividend\b|\bearnings call transcript\b|"
     r"\barchives$|\barchive$|^[A-Z0-9-]{4,8}\s*-\s*(?:Boeing|Airbus)\b|^log\s+in\s*-|\bmarket\s+to\s+reach\s+usd\b|\bcagr\b|"
     r"哪家好|哪家适配性强|选型指南|评估指南|排行榜|推荐榜|冲刺纳斯达克|新股前瞻|医保质量|操作客服专员|招聘简章|校园招聘|社会招聘|校招|管培|"
+    r"市场深度分析报告|[（(]202\d\s+[A-Z]{6,12}[)）]|"
     r"股票行情|主力资金|股吧|股票怎么查|^公司名片_|Cargo\s+Shots\s+by\s+The\s+STAT|"
+    r"货运查询\s*[:：]\s*AWB\s*\d{3}\b|\bair\s+cargo\s+tracking\s*[:：]\s*\d{3}\b|\bMembers\s+In\s+The\s+News\s*[–-]|"
     r"\bhistory,\s*specs\s*&\s*stories\b|\bvintage\s+freighter\b|历史技术回顾|"
     r"\bhead\s+of\s+communications\b|\bcorporate\s+branding\b|\belect\b.{0,40}\bboard\s+of\s+directors\b)",
     re.IGNORECASE,
 )
 
-# 针对综合媒体（The Loadstar / FreightWaves / Supply Chain Dive / AeroTime / STAT Times）的空运强相关特征
+# 针对综合媒体（The Loadstar / FreightWaves / Supply Chain Dive / AeroTime / STAT Times / Xeneta / TIACA）的空运强相关特征
 AIR_CARGO_MUST_MATCH = re.compile(
     r"(\bair\s*cargo\b|\bair\s*freight\b|\bairfreight\b|\bfreighter\b|\bfreighters\b|"
     r"\bcargo\s+airline|\bcargo\s+flight|\bcargo\s+terminal|\bcargo\s+handling|"
     r"\bcargo\s+village|\bcargo\s+hub|\bcargo\s+capacity|\bcargo\s+volume|\bcargo\s+tonnage|"
+    r"\bcargo\s+(?:tie-up|partnership|joint\s+venture|alliance|network|operations?|service|route|charter)\b|"
     r"\bbelly\s+cargo|\bbellyhold\b|\bmain[- ]deck\b|\bp2f\b|\bbdsf\b|\bbcf\b|\bersf\b|"
-    r"\b777f\b|\b777-8f\b|\b747-8f\b|\b747-400f\b|\b767-300f\b|\b767f\b|\bmd-11f\b|\b757-200pf\b|\b737-800bcf\b|\ba330f\b|\ba350f\b|\ba321f\b|\ba321p2f\b|\ba330p2f\b|"
-    r"\buld\b|\biata\b|\bacas\b|\bics2\b|\bgroud\s+handl|\bgha\b|\bgsa\b|\bacmi\b|"
-    r"\bworldacd\b|\btac\s+index\b|\bbaltic\s+air\b|\bfreightos\s+air\b|"
+    r"\b777f\b|\b777-8f\b|\b777-200lrf\b|\b747-8f?\b|\b747-400f\b|\b767-300f\b|\b767f\b|\bmd-11f\b|\b757-200pf\b|\b737-800bcf\b|\ba330f\b|\ba350f\b|\ba321f\b|\ba321p2f\b|\ba330p2f\b|"
+    r"\buld\b|\biata\b|\btiaca\b|\bfiata\b|\bacas\b|\bics2\b|\bgroud\s+handl|\bgha\b|\bgsa\b|\bacmi\b|"
+    r"\bworldacd\b|\btac\s+index\b|\bbaltic\s+air\b|\bfreightos\s+air\b|\baevean\b|\brotate\b|"
     r"\blufthansa\s+cargo|\bcathay\s+cargo|\bqatar\s+airways\s+cargo|\bskycargo\b|\bturkish\s+cargo|"
     r"\bcargolux\b|\batlas\s+air|\bkalitta\b|\bdhl\s+aviation|\bdhl\s+express|\bfedex\s+express|\bups\s+airlines|"
     r"\bcma\s+cgm\s+air|\bmsc\s+air\s+cargo|\bethiopian\s+cargo|\bsaudia\s+cargo|\betihad\s+cargo|"
+    r"\bswiss\s+worldcargo\b|\bfinnair\s+cargo\b|\bsilk\s+way\s+west\b|\bana\s+cargo\b|\bnippon\s+cargo\b|\blatam\s+cargo\b|\bair\s+canada\s+cargo\b|"
     r"\bswissport\b|\bdnata\b|\bwfs\b|\bworldwide\s+flight\s+services|\bmenzies\s+aviation|\bhactl\b|\bsats\b|\bpactl\b|\bcelebi\b|"
     r"全货机|货运航线|航空货运|航空物流|国际货站|货邮吞吐|腹舱|客改货|鄂州花湖|国货航|东航物流|中货航|南航物流|顺丰航空|京东航空|圆通航空|中州航空|龙浩航空)",
     re.IGNORECASE,
@@ -199,7 +212,7 @@ PURE_NON_AIR_NOISE = re.compile(
     r"(\bcontainer\s+ship|\bcontainership\b|\bboxship\b|\bmaritime\s+shipping|\btruckload\b|\bltl\s+carrier\b|"
     r"\brail\s+intermodal|\bdelivery\s+driver|\bparcel\s+locker|\bcruise\s+ship|\bbusiness\s+jet|\blearjet\b|"
     r"\bsank\s+in\s+\d{4}\b|\bshipwreck\b|\boiled\s+birds\b|\braw\s+cashew\b|\bport\s+authority\s+handled\b|\bseaport\b|"
-    r"\bgreat\s+lakes\s+freighter|\bst\.\s*marys\s+river|\btug(?:boat)?\b|\bbulk\s+carrier\b|零星材料采购|招标公告|怎么走|能运.+吗|"
+    r"\bgreat\s+lakes\b|\bsteam\s+freighter\b|\bdry\s*dock\b|\bedmund\s+fitzgerald\b|\bst\.\s*marys\s+river|\btug(?:boat)?\b|\bbulk\s+carrier\b|零星材料采购|招标公告|怎么走|能运.+吗|"
     r"\bmongla\s+port\b|\bjetty\s+pact\b|\beBL\s+adoption\b|\bbird\s+strike\b|\blightning\s+strike\b|"
     r"\bport\s+of\s+(?:los\s+angeles|long\s+beach|rotterdam|antwerp|hamburg|savannah|felixstowe)\b|"
     r"\bsanta\s+monica\s+airport\b|\bdrone\s+incursion|\blng\s+cargo\s+handling\b|"
@@ -392,6 +405,10 @@ CITY_AIRPORT_NAME_TO_IATA = {
     "john f. kennedy": "JFK",
     "jfk airport": "JFK",
     "los angeles international": "LAX",
+    "seattle-tacoma": "SEA",
+    "seattle tacoma": "SEA",
+    "sea-tac": "SEA",
+    "portland international": "PDX",
     "dallas fort worth": "DFW",
     "memphis international": "MEM",
     "louisville muhammad ali": "SDF",
@@ -472,7 +489,13 @@ CARRIER_NAME_TO_CODE = {
     "all nippon airways": ("NH/KZ", "carriers/nh-kz.html"),
     "emirates": ("EK", "carriers/ek.html"),
     "阿联酋航空货运": ("EK", "carriers/ek.html"),
+    "swiss worldcargo": ("LX", ""),
     "swiss ": ("LX", ""),
+    "finnair cargo": ("AY", ""),
+    "finnair": ("AY", ""),
+    "thai cargo": ("TG", ""),
+    "thai airways": ("TG", ""),
+    "aeromexico cargo": ("AM", ""),
     "aloha air cargo": ("KH", ""),
     "ethiopian cargo": ("ET", "carriers/et.html"),
     "ethiopian airlines": ("ET", "carriers/et.html"),
@@ -568,6 +591,7 @@ def load_known_airports() -> set[str]:
     return known
 
 
+VALID_HOMOGRAPH_AIRPORTS = {"CAN", "SIN", "SEA", "ADD", "PER", "MAN", "SAW"}
 KNOWN_AIRPORTS = load_known_airports()
 
 
@@ -669,16 +693,19 @@ BING_RSS_LOCK = threading.Lock()
 BING_FALLBACK_QUERIES: dict[str, tuple[str, dict[str, str]]] = {
     "aircargonews": ("site:aircargonews.net", {}),
     "worldacd": ("site:worldacd.com air cargo rates tonnage", {}),
+    "xeneta": ("site:xeneta.com air freight cargo rates", {}),
+    "tiaca": ("site:tiaca.org air cargo", {}),
     "flightglobal": ("site:flightglobal.com air cargo OR freighter OR P2F", {}),
     "cbp_trade": ("site:cbp.gov air cargo OR de minimis OR Section 321 OR tariff OR Withhold Release Order", {}),
     "gn_trade_press": ("site:aircargonews.net OR site:cargofacts.com OR site:aircargoupdate.com OR site:asiacargonews.com", {}),
     "gn_aeroroutes_cargo": ("site:aeroroutes.com cargo OR freighter OR 777F OR 747", {}),
     "gn_global_aircargo": ("air cargo freighter airline", {}),
-    "gn_rates_benchmarks": ("WorldACD OR TAC Index OR Xeneta OR Freightos air cargo rates tonnage", {}),
+    "gn_rates_benchmarks": ("WorldACD OR TAC Index OR Xeneta OR Rotate OR Aevean OR IATA air cargo rates tonnage", {}),
     "gn_carrier_hub_releases": ("Cathay Cargo OR Lufthansa Cargo OR Qatar Airways Cargo OR Emirates SkyCargo OR Cargolux OR Atlas Air freighter", {}),
-    "gn_global_gha": ("airport cargo terminal Swissport dnata WFS Menzies SATS Hactl", {}),
+    "gn_carrier_global_tier2": ("Swiss WorldCargo OR Finnair Cargo OR Silk Way West OR Saudia Cargo OR ANA Cargo OR Nippon Cargo OR Korean Air Cargo OR LATAM Cargo OR Air Canada Cargo", {}),
+    "gn_global_gha": ("airport cargo terminal Swissport dnata WFS Menzies SATS Hactl PACTL AAT O'Hare LAX", {}),
     "gn_emerging_regions": ("air cargo freighter Middle East Africa Latin America India", {}),
-    "gn_customs_airspace": ("CBP de minimis Section 321 ICS2 EASA FAA air cargo airspace", {}),
+    "gn_customs_airspace": ("CBP TSA ICAO FIATA de minimis Section 321 ICS2 EASA FAA air cargo airspace", {}),
     "gn_cn_aircargo": ("全货机 货运航线 航空货运 鄂州花湖", {"cc": "HK", "setlang": "zh-Hans"}),
     "gn_cn_carriers": ("国货航 东航物流 南航物流 顺丰航空 京东航空 圆通航空 全货机 航线", {"cc": "HK", "setlang": "zh-Hans"}),
     "gn_cn_caac_hubs": ("中国民航网 民航局 海关总署 浦东机场 白云机场 深圳机场 鄂州花湖 货运", {"cc": "HK", "setlang": "zh-Hans"}),
@@ -1702,7 +1729,7 @@ def _extract_article_excerpt(url: str, max_chars: int = 1600) -> str:
         if len(ptxt) < 42:
             continue
         if re.search(
-            r"(?i)(cookie|privacy policy|all rights reserved|subscribe to our|sign up for|copyright ©|terms of use|advertisement|read more:)",
+            r"(?i)(cookie|privacy policy|all rights reserved|subscribe to our|sign up for|copyright ©|terms of use|advertisement|read more:|errors\.edgesuite\.net|reference #[0-9a-f.]+)",
             ptxt,
         ):
             continue
@@ -2106,11 +2133,12 @@ def has_cjk(s: str) -> bool:
 RAW_SEO_TITLE_RE = re.compile(
     r"(_新浪|_腾讯|_网易|_搜狐|7x24快讯|\|[A-Za-z0-9\u4e00-\u9fff]{1,12}\|[A-Za-z0-9\u4e00-\u9fff]{1,12})"
 )
-NON_AVIATION_CURATED_RE = re.compile(r"(非空运|水运船舶|散货船|内水大湖|未涉及航空货运|拖船协助货船)")
+NON_AVIATION_CURATED_RE = re.compile(r"(非空运|水运船舶|散货船|内水大湖|未涉及航空货运|拖船协助货船|属第三方查询工具说明，非新增运力动态)")
+STATIC_TRACKING_SEO_RE = re.compile(r"(货运查询\s*[:：]\s*AWB\s*\d{3}\b|\bair\s+cargo\s+tracking\s*[:：]\s*\d{3}\b)", re.IGNORECASE)
 
 
 def is_genuinely_curated(it: dict[str, Any]) -> bool:
-    """校验条目是否真正完成了中文结构化精编（拦截未精编的中文门户标题复读稿、SEO 尾巴及内河水运散货船误报）。"""
+    """校验条目是否真正完成了中文结构化精编（拦截未精编的中文门户标题复读稿、第三方查单常驻 SEO 页、SEO 尾巴及内河水运散货船误报）。"""
     if not it or not it.get("curated"):
         return False
     title = (it.get("title") or "").strip()
@@ -2121,9 +2149,12 @@ def is_genuinely_curated(it: dict[str, Any]) -> bool:
         return False
     if summary == title or (raw_title and summary == raw_title):
         return False
-    if RAW_SEO_TITLE_RE.search(title):
+    if RAW_SEO_TITLE_RE.search(title) or STATIC_TRACKING_SEO_RE.search(raw_title):
         return False
     if NON_AVIATION_CURATED_RE.search(f"{title} {summary} {highlight}"):
+        return False
+    srcs = it.get("sources") or []
+    if srcs and all("trackandtrace.com" in (s.get("url") or "").lower() for s in srcs):
         return False
     return True
 
@@ -2226,6 +2257,8 @@ def merge_source_lists(primary_srcs: list[dict[str, Any]], extra_srcs: list[dict
             continue
         nu = normalize_source_url(s["url"])
         nm = (s.get("name") or "").strip().lower()
+        if any(_phrase_in_lower(bad, nm) for bad in BLOCKED_SOURCE_NAMES) or "trackandtrace.com" in nu.lower():
+            continue
         if (nu and nu in seen_urls) or (nm and nm in seen_names):
             continue
         if nu:
@@ -2288,11 +2321,25 @@ def consolidate_historical_items(items_list: list[dict[str, Any]]) -> list[dict[
         for m in members:
             merged_srcs = merge_source_lists(merged_srcs, m.get("sources") or [], limit=6)
 
+        all_titles = " | ".join(f"{m.get('title', '')} {m.get('rawTitle', '')}" for m in members)
+        all_descs = " ".join(m.get("summary", "") for m in members)
+        zh_corpus = " ".join(f"{m.get('title', '')} {m.get('summary', '')}" for m in members)
+
         merged_aps: list[str] = []
         for m in members:
             for ap in m.get("airports") or []:
-                if ap not in merged_aps and ap in KNOWN_AIRPORTS and ap not in AMBIGUOUS_3LETTER_STOPWORDS:
+                if ap in merged_aps or ap not in KNOWN_AIRPORTS:
+                    continue
+                if ap in AMBIGUOUS_3LETTER_STOPWORDS and ap not in VALID_HOMOGRAPH_AIRPORTS:
+                    continue
+                merged_aps.append(ap)
+        for ap in extract_airports(f"{all_titles} {all_descs}"):
+            if ap not in merged_aps and ap in KNOWN_AIRPORTS:
+                if ap not in AMBIGUOUS_3LETTER_STOPWORDS or ap in VALID_HOMOGRAPH_AIRPORTS:
                     merged_aps.append(ap)
+        for homo_ap in VALID_HOMOGRAPH_AIRPORTS:
+            if homo_ap not in merged_aps and re.search(rf"(?<![A-Za-z]){homo_ap}(?![A-Za-z])", zh_corpus):
+                merged_aps.append(homo_ap)
 
         merged_ghas: list[str] = []
         for m in members:
@@ -2301,8 +2348,6 @@ def consolidate_historical_items(items_list: list[dict[str, Any]]) -> list[dict[
                     merged_ghas.append(g)
 
         # 用合并簇的全部标题与摘要重新做精准航司主体识别（自动剥离 DHL Global Forwarding -> D0 等历史误标）
-        all_titles = " | ".join(f"{m.get('title', '')} {m.get('rawTitle', '')}" for m in members)
-        all_descs = " ".join(m.get("summary", "") for m in members)
         clean_carrier_objs = extract_carriers(all_titles, all_descs)
 
         is_social_only = bool(merged_srcs) and all(bool(s.get("social")) for s in merged_srcs)
@@ -2655,10 +2700,20 @@ def enrich_clusters(
             st = "社媒线索/待核"
 
         if isinstance(cur.get("airports"), list):
+            zh_text_check = f"{title_cand} {summary_cand}"
             aps = [
                 a for a in cur["airports"]
-                if isinstance(a, str) and re.fullmatch(r"[A-Z]{3}", a) and a not in AMBIGUOUS_3LETTER_STOPWORDS
+                if isinstance(a, str)
+                and re.fullmatch(r"[A-Z]{3}", a)
+                and a in KNOWN_AIRPORTS
+                and (
+                    a not in AMBIGUOUS_3LETTER_STOPWORDS
+                    or (a in VALID_HOMOGRAPH_AIRPORTS and (a in cl["airports"] or re.search(rf"(?<![A-Za-z]){a}(?![A-Za-z])", zh_text_check)))
+                )
             ][:5]
+            for base_ap in cl["airports"]:
+                if base_ap in VALID_HOMOGRAPH_AIRPORTS and base_ap not in aps and len(aps) < 5:
+                    aps.append(base_ap)
         else:
             aps = cl["airports"][:5]
 
