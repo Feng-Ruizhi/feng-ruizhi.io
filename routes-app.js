@@ -1982,10 +1982,108 @@
       '</details>';
   }
 
+  function getCzMonthlyRouteDigest(origin, dest) {
+    const plan = window.CZ_MONTHLY_PLAN;
+    if (!plan || !Array.isArray(plan.schedules)) return null;
+    for (let i = 0; i < plan.schedules.length; i++) {
+      const sch = plan.schedules[i];
+      const isDirectGw = sch.gateway === origin;
+      let exec = 0, viaExec = 0, extra = 0, cancel = 0, noteCnt = 0;
+      const cancelDates = [], extraDates = [];
+      Object.keys(sch.days || {}).sort().forEach(function (dt) {
+        const list = sch.days[dt] || [];
+        list.forEach(function (f) {
+          const hit = (isDirectGw && f.dest === dest) || (!isDirectGw && f.via === origin && f.dest === dest);
+          if (!hit) return;
+          const shortDt = Number(dt.slice(5, 7)) + '/' + Number(dt.slice(8, 10));
+          if (f.status === 'CANCELLED') {
+            cancel++;
+            cancelDates.push(shortDt);
+          } else {
+            exec++;
+            if (isDirectGw && f.via) viaExec++;
+            if (f.status === 'NEW' || f.status === 'EXTRA' || f.status === 'EXTRA_NEW') {
+              extra++;
+              extraDates.push(shortDt + ' ' + f.fn);
+            }
+            if (f.status === 'MODIFIED' || f.note) noteCnt++;
+          }
+        });
+      });
+      if (exec === 0 && cancel === 0) continue;
+      const parts = [];
+      if (exec > 0) {
+        const subNote = viaExec > 0
+          ? ('(含经' + (origin === 'CAN' ? '渝' : '停') + viaExec + ')')
+          : (extra > 0 && extra < exec ? ('(含' + extra + '新/加)') : (extra === exec ? '(临时加班)' : ''));
+        parts.push(exec + '班执行' + subNote);
+      }
+      if (cancel > 0) parts.push(cancel + '班取消');
+      if (noteCnt > 0 && cancel === 0) parts.push(noteCnt + '班提示');
+      const hasChange = cancel > 0 || extra > 0 || noteCnt > 0;
+      const tipParts = [sch.title + '（' + sch.versionBadge + '）'];
+      if (cancelDates.length) tipParts.push('取消日期：' + cancelDates.join('、'));
+      if (extraDates.length) tipParts.push('新增/加班：' + extraDates.slice(0, 5).join('、') + (extraDates.length > 5 ? ' 等' : ''));
+      const headTok = sch.monthNum + '月货机月历(' + sch.versionBadge.replace('版', '') + ')：';
+      return {
+        href: 'carriers/cz.html#cal=' + encodeURIComponent(sch.gateway + ':' + sch.month + ':' + dest),
+        label: headTok + parts.join(' · ') + ' ↗',
+        tokensHtml: '<span class="nw">' + esc(headTok) + '</span>' + parts.map(function (pt, idx) {
+          const isLast = idx === parts.length - 1;
+          return '<span class="nw">' + (idx > 0 ? '· ' : '') + esc(pt) + (isLast ? ' ↗' : '') + '</span>';
+        }).join(''),
+        shortMobLabel: sch.monthNum + '月表 ↗',
+        hasChange: hasChange,
+        tooltip: tipParts.join('｜')
+      };
+    }
+    return null;
+  }
+
+  function renderCzMonthlyNotice(res) {
+    const box = $('#czMonthlyNotice');
+    if (!box) return;
+    const plan = window.CZ_MONTHLY_PLAN;
+    if (!plan || !Array.isArray(plan.schedules) || !state.carriers.has('CZ')) {
+      box.hidden = true;
+      return;
+    }
+    const onlyCz = state.carriers.size === 1 && state.carriers.has('CZ');
+    const qUpper = (state.query || '').trim().toUpperCase();
+    let adHocHit = null;
+    if (!onlyCz && qUpper) {
+      for (let i = 0; i < plan.schedules.length; i++) {
+        const sch = plan.schedules[i];
+        if (state.originPort !== 'ALL' && state.originPort !== sch.gateway) continue;
+        if (sch.destOrder && sch.destOrder.indexOf(qUpper) !== -1) {
+          const d = getCzMonthlyRouteDigest(sch.gateway, qUpper);
+          if (d) { adHocHit = { sch: sch, dest: qUpper, digest: d }; break; }
+        }
+      }
+    }
+    if (onlyCz) {
+      const tagList = plan.schedules.map(function (s) {
+        return s.gateway + ' ' + s.monthLabel + '（' + s.versionBadge + '）';
+      }).join(' · ');
+      box.innerHTML =
+        '<span><strong>CZ 南航物流货机月度动态表已同步：</strong>已收录 ' + esc(tagList) + ' 逐日正班、单日取消、加班机与基重提示（与下方航季基准周频分离展示）。</span>' +
+        '<a href="carriers/cz.html#monthly-plan">查看完整 7 列货机月历 →</a>';
+      box.hidden = false;
+    } else if (adHocHit) {
+      box.innerHTML =
+        '<span><strong>CZ 南航物流（784）货机月历动态：</strong>' + esc(adHocHit.sch.gateway + '→' + adHocHit.dest) + ' 已录入 ' + esc(adHocHit.digest.label.replace(' ↗', '')) + '。</span>' +
+        '<a href="' + esc(adHocHit.digest.href) + '">打开当月逐日排班月历 →</a>';
+      box.hidden = false;
+    } else {
+      box.hidden = true;
+    }
+  }
+
   function renderDirectTable(res) {
     const tbody = $('#directTableBody');
     const countBadge = $('#directResultCount');
     countBadge.textContent = res.directGroups.length + ' 组 O-D（' + res.directHits.length + ' 条舱位轨）';
+    renderCzMonthlyNotice(res);
     renderViaRefSection(res);
 
     if (!res.directGroups.length) {
@@ -2126,6 +2224,13 @@
       };
 
       const directUldHref = buildRouteUldHref(mapRouteAcListToUldIds(leadTrack.service, leadTrack.nose, leadTrack.gauge, leadTrack.ac));
+      const czDigest = grp.carrier === 'CZ' ? getCzMonthlyRouteDigest(grp.origin, grp.dest) : null;
+      const czCalHtml = czDigest
+        ? ('<div><a class="cz-cal-link' + (czDigest.hasChange ? ' has-change' : '') + '" href="' + esc(czDigest.href) + '" title="' + esc(czDigest.tooltip) + '"><span class="cz-cal-dot"></span><span class="cz-cal-txt">' + czDigest.tokensHtml + '</span></a></div>')
+        : '';
+      const czMobBtn = czDigest
+        ? ('<a class="mob-tool-btn" href="' + esc(czDigest.href) + '">' + esc(czDigest.shortMobLabel) + '</a>')
+        : '';
 
       return '<tr' + (isPicked ? ' class="is-plan-picked"' : '') + '>' +
         '<td>' +
@@ -2141,7 +2246,7 @@
           '</div>' +
           '<div class="mob-sticky-cta">' +
             '<span class="mob-od-tag" title="' + esc(grp.origin + '→' + grp.dest) + '">' + esc(grp.origin + '→' + grp.dest) + '</span>' +
-            '<a class="mob-tool-btn" href="' + esc(cMeta.page) + '">专馆 ↗</a>' +
+            (czMobBtn || ('<a class="mob-tool-btn" href="' + esc(cMeta.page) + '">专馆 ↗</a>')) +
           '</div>' +
         '</td>' +
         '<td>' +
@@ -2157,6 +2262,7 @@
         '<td><div class="subtrack-stack">' + freqBlocks + '</div></td>' +
         '<td><div class="subtrack-stack">' + daysBlocks + '</div></td>' +
         '<td>' +
+          czCalHtml +
           (notes.length ? '<div class="note-text' + (anyAlert ? ' is-alert' : '') + '">' + esc(notes.slice(0, 2).join('；')) + '</div>' : '') +
           '<div class="action-links">' +
             '<a href="' + esc(cMeta.page) + '">航司专馆 ↗</a>' +
@@ -3515,6 +3621,9 @@
           '<span>主基地：<code>' + esc(m.hubs.join(' / ')) + '</code></span>' +
         '</div>' +
         '<p class="carrier-card-desc">' + esc(m.scope_note) + '</p>' +
+        (cid === 'CZ' && window.CZ_MONTHLY_PLAN
+          ? '<div class="carrier-cal-strip"><span class="cz-cal-dot"></span><span>已接入货机月历动态表（SZX 1月 · CAN 12月｜' + esc(window.CZ_MONTHLY_PLAN.latestBadge || window.CZ_MONTHLY_PLAN.updatedAt) + '）</span></div>'
+          : '') +
         '<div class="carrier-card-foot">' +
           '<span>' + stationText + '</span>' +
           '<span class="carrier-enter">进入深度画报 →</span>' +

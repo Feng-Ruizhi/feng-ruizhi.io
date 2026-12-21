@@ -1628,6 +1628,84 @@
       margin-bottom: 5px;
     }
     .note-text.is-alert { color: var(--caution); font-weight: 600; }
+    .cz-cal-link {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 6px;
+      padding: 4px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--line-strong);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      max-width: 268px;
+      text-decoration: none;
+    }
+    .cz-cal-link .cz-cal-txt {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0 4px;
+    }
+    .cz-cal-link .nw {
+      white-space: nowrap;
+    }
+    .cz-cal-link:hover {
+      border-color: var(--accent);
+      text-decoration: underline;
+    }
+    .cz-cal-link.has-change {
+      background: var(--caution-bg);
+      border-color: var(--caution-border);
+      color: var(--caution);
+    }
+    .cz-cal-dot {
+      width: 6px;
+      height: 6px;
+      margin-top: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+    .carrier-cal-strip .cz-cal-dot {
+      margin-top: 0;
+    }
+    .cz-monthly-notice {
+      margin: 0 20px 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-tint);
+      color: var(--ink);
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      flex-wrap: wrap;
+    }
+    .cz-monthly-notice[hidden] { display: none; }
+    .cz-monthly-notice a {
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .cz-monthly-notice a:hover { text-decoration: underline; }
+    .carrier-cal-strip {
+      margin: 0 0 10px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--line-strong);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
     .action-links {
       display: flex;
       gap: 10px;
@@ -2289,6 +2367,7 @@
         </div>
         <span class="count-pill" id="directResultCount">0 条通道</span>
       </div>
+      <div class="cz-monthly-notice" id="czMonthlyNotice" hidden></div>
       <div class="table-scroll">
         <table class="route-table">
           <thead>
@@ -2405,7 +2484,8 @@
 
   <script src="world-map-geo.js?v=20261216-4"></script>
   <script src="routes-data.js?v=20261220-2"></script>
-  <script src="routes-app.js?v=20261220-2"></script>
+  <script src="cz-monthly-plan.js?v=20261221-2"></script>
+  <script src="routes-app.js?v=20261221-2"></script>
   <script src="feedback-board.js?v=20261220-1" defer></script>
   <script src="site-analytics.js?v=20261220-2" defer></script>
 </body>
