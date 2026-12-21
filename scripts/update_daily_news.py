@@ -18,6 +18,7 @@ import email.utils
 import hashlib
 import html
 import json
+import math
 import os
 import random
 import re
@@ -581,6 +582,37 @@ def strip_html(raw_html: str) -> str:
     return text
 
 
+_PHRASE_REGEX_CACHE: dict[str, re.Pattern[str]] = {}
+
+
+def is_safe_http_url(raw_url: str) -> bool:
+    """仅允许合法的 http:// 或 https:// 绝对 URL，拦截 javascript:/data: 等伪协议。"""
+    u = (raw_url or "").strip()
+    if not u:
+        return False
+    try:
+        parsed = urllib.parse.urlparse(u)
+    except Exception:
+        return False
+    return parsed.scheme.lower() in ("http", "https") and bool(parsed.netloc)
+
+
+def _phrase_in_lower(phrase: str, lower_text: str) -> bool:
+    """中文短语按子串匹配，英文/拉丁短语严格按字母数字词边界匹配（防 Siberia 误判 Iberia/IAG、MSNBC 误撞 msn）。"""
+    if not phrase or not lower_text:
+        return False
+    if any("\u4e00" <= ch <= "\u9fff" for ch in phrase):
+        return phrase.lower() in lower_text
+    p = phrase.lower()
+    pat = _PHRASE_REGEX_CACHE.get(p)
+    if pat is None:
+        prefix = r"(?<![a-z0-9])" if p[0].isalnum() else ""
+        suffix = r"(?![a-z0-9])" if p[-1].isalnum() else ""
+        pat = re.compile(prefix + re.escape(p) + suffix)
+        _PHRASE_REGEX_CACHE[p] = pat
+    return bool(pat.search(lower_text))
+
+
 def parse_pub_date(date_str: str) -> dt.datetime | None:
     if not date_str:
         return None
@@ -591,6 +623,14 @@ def parse_pub_date(date_str: str) -> dt.datetime | None:
             if parsed.tzinfo is None:
                 parsed = parsed.replace(tzinfo=dt.timezone.utc)
             return parsed.astimezone(dt.timezone.utc)
+    except Exception:
+        pass
+    try:
+        iso_candidate = (s[:-1] + "+00:00") if s.endswith(("Z", "z")) else s
+        parsed_iso = dt.datetime.fromisoformat(iso_candidate)
+        if parsed_iso.tzinfo is None:
+            parsed_iso = parsed_iso.replace(tzinfo=dt.timezone.utc)
+        return parsed_iso.astimezone(dt.timezone.utc)
     except Exception:
         pass
     for fmt in (
@@ -739,11 +779,11 @@ def _filter_and_pack_item(
     elif used_bing_fallback and (not src_name or "Wire" in src_name or "Aggregator" in src_name):
         title, src_name = clean_google_news_title(title, src_name)
 
-    if not title or not link:
+    if not title or not link or not is_safe_http_url(link):
         return None
 
     src_lower = src_name.lower()
-    if any(bad in src_lower for bad in BLOCKED_SOURCE_NAMES):
+    if any(_phrase_in_lower(bad, src_lower) for bad in BLOCKED_SOURCE_NAMES):
         return None
     if NOISE_TITLE_PATTERNS.search(title):
         return None
@@ -1042,15 +1082,15 @@ def fetch_x_whitelist_leads(
                     })
                 used_mode = "x_official_api_v2"
             except urllib.error.HTTPError as exc:
-                print(f"[WARN] X Official API HTTP {exc.code} on group {grp.get('id')} (skipping official API).", file=sys.stderr)
+                print(f"[WARN] X Official API HTTP {exc.code} on group {grp.get('id')} (preserving {len(raw_tweets)} tweets already fetched).", file=sys.stderr)
                 api_ok = False
                 break
             except Exception as exc:
-                print(f"[WARN] X Official API error on group {grp.get('id')}: {type(exc).__name__}", file=sys.stderr)
+                print(f"[WARN] X Official API error on group {grp.get('id')}: {type(exc).__name__} (preserving {len(raw_tweets)} tweets already fetched).", file=sys.stderr)
                 api_ok = False
                 break
-        if not api_ok:
-            raw_tweets = []
+        if not api_ok and raw_tweets:
+            used_mode = "x_official_api_v2_partial"
 
     # 通道 2：本机已认证 twitter-cli 补采（仅本地运行且官方 API 未激活时）
     if not raw_tweets and not in_github_actions and local_cli.exists():
@@ -1159,7 +1199,7 @@ def extract_airports(text: str) -> list[str]:
     found: list[str] = []
     lower = text.lower()
     for phrase, code in CITY_AIRPORT_NAME_TO_IATA.items():
-        if phrase in lower and code not in found:
+        if _phrase_in_lower(phrase, lower) and code not in found:
             found.append(code)
 
     # 匹配明确全大写 3 字码（排除常见英文大写词及 CTU Code 集装单元规范误判）
@@ -1190,12 +1230,12 @@ def extract_carriers(title: str, description: str = "") -> list[dict[str, str]]:
     def _scan(segment: str) -> dict[str, str]:
         lower = segment.lower()
         found: dict[str, str] = {}
-        if is_eat_only and ("eat" in lower or "dhl" in lower):
+        if is_eat_only and (_phrase_in_lower("eat", lower) or _phrase_in_lower("dhl", lower)):
             found["QY"] = ""
         for phrase, (code, page) in CARRIER_NAME_TO_CODE.items():
             if code == "D0" and (is_dhl_fwd or is_eat_only):
                 continue
-            if phrase in lower and code not in found:
+            if _phrase_in_lower(phrase, lower) and code not in found:
                 found[code] = page
         return found
 
@@ -1210,7 +1250,7 @@ def extract_ghas(text: str) -> list[str]:
     found: list[str] = []
     lower = text.lower()
     for phrase, tag in GHA_ENTITIES:
-        if phrase.lower() in lower and tag not in found:
+        if _phrase_in_lower(phrase, lower) and tag not in found:
             found.append(tag)
     return found[:4]
 
@@ -1330,6 +1370,7 @@ def cluster_articles(raw_items: list[dict[str, Any]]) -> list[dict[str, Any]]:
             matched_cluster["members"].append(item)
 
     results: list[dict[str, Any]] = []
+    used_event_ids: set[str] = set()
     for cl in clusters:
         lead = cl["lead"]
         members = cl["members"]
@@ -1377,10 +1418,22 @@ def cluster_articles(raw_items: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 if g not in all_ghas:
                     all_ghas.append(g)
 
-        # 生成稳定事件 ID（基于核心标题词与周窗口，保证增量复用缓存）
-        norm_title = re.sub(r"[^a-z0-9\u4e00-\u9fff]+", "-", lead["title"].lower()).strip("-")[:48]
+        # 生成稳定事件 ID（优先保持历史兼容的标题指纹；若同日不同主体撞同名标题则拼入机场/航司/URL 二次消歧）
         digest = hashlib.sha1(lead["title"].lower().encode("utf-8")).hexdigest()[:8]
         event_id = f"{lead['publishedDate']}-{digest}"
+        if event_id in used_event_ids:
+            disambig = (
+                f"{lead['title'].lower()}|{'-'.join(sorted(all_airports))}|"
+                f"{'-'.join(sorted(all_carriers.keys()))}|{normalize_source_url(lead['url'])}"
+            )
+            digest = hashlib.sha1(disambig.encode("utf-8")).hexdigest()[:8]
+            event_id = f"{lead['publishedDate']}-{digest}"
+            seq = 2
+            while event_id in used_event_ids:
+                digest = hashlib.sha1(f"{disambig}#{seq}".encode("utf-8")).hexdigest()[:8]
+                event_id = f"{lead['publishedDate']}-{digest}"
+                seq += 1
+        used_event_ids.add(event_id)
 
         is_social_only = all(bool(m.get("isSocial")) for m in members)
 
@@ -1442,11 +1495,14 @@ def compute_independent_source_count(sources: list[dict[str, Any]], text_hint: s
     return max(1, len(origins))
 
 
-def select_top_clusters(clusters: list[dict[str, Any]], max_clusters: int, now_ts: int) -> list[dict[str, Any]]:
-    """按行业重要性打分遴选 Top N 事件簇（防突发罢工/中国口岸新航线被边缘软文挤出 65 条窗口），输出仍按时间倒序。"""
-    if len(clusters) <= max_clusters:
-        return sorted(clusters, key=lambda x: x["pubTs"], reverse=True)
-
+def select_top_clusters(
+    clusters: list[dict[str, Any]],
+    max_clusters: int,
+    now_ts: int,
+    existing_cache: dict[str, dict[str, Any]] | None = None,
+    recurate_dates: set[str] | None = None,
+) -> list[dict[str, Any]]:
+    """按行业重要性打分遴选待精编新事件簇（已命中历史缓存的老簇零成本直通，不挤占 max_clusters 新闻精编名额）。"""
     core_carrier_codes = {code for code, page in CARRIER_NAME_TO_CODE.values() if page}
 
     def _importance(cl: dict[str, Any]) -> tuple[float, int]:
@@ -1471,9 +1527,50 @@ def select_top_clusters(clusters: list[dict[str, Any]], max_clusters: int, now_t
         score += max(0.0, 24.0 * (1.0 - min(age_hours, 96.0) / 96.0))
         return (score, cl.get("pubTs") or 0)
 
-    picked = sorted(clusters, key=_importance, reverse=True)[:max_clusters]
-    picked.sort(key=lambda x: x["pubTs"], reverse=True)
-    return picked
+    if not existing_cache:
+        if len(clusters) <= max_clusters:
+            return sorted(clusters, key=lambda x: x["pubTs"], reverse=True)
+        picked = sorted(clusters, key=_importance, reverse=True)[:max_clusters]
+        picked.sort(key=lambda x: x["pubTs"], reverse=True)
+        return picked
+
+    cached_list = list(existing_cache.values())
+    cached_passthrough: list[dict[str, Any]] = []
+    needs_llm: list[dict[str, Any]] = []
+    for cl in clusters:
+        force_rec = bool(recurate_dates and (cl.get("publishedDate") or "") in recurate_dates)
+        if force_rec:
+            needs_llm.append(cl)
+            continue
+        cl_probe = {
+            "title": cl["rawTitle"],
+            "rawTitle": cl["rawTitle"],
+            "pubTs": cl["pubTs"],
+            "airports": cl["airports"],
+            "carriers": cl["carriers"],
+            "sources": cl["sources"],
+        }
+        matched_old = None
+        cid = cl["id"]
+        if cid in existing_cache and items_are_same_event(cl_probe, existing_cache[cid]):
+            matched_old = existing_cache[cid]
+        else:
+            for old_it in cached_list:
+                if items_are_same_event(cl_probe, old_it):
+                    matched_old = old_it
+                    break
+        is_social_only = all(bool(s.get("social")) for s in (cl.get("sources") or []))
+        if matched_old is not None and not (
+            (matched_old.get("isSocialLead") or matched_old.get("statusTag") == "社媒线索/待核") and not is_social_only
+        ):
+            cached_passthrough.append(cl)
+        else:
+            needs_llm.append(cl)
+
+    picked_fresh = sorted(needs_llm, key=_importance, reverse=True)[:max_clusters]
+    combined = cached_passthrough + picked_fresh
+    combined.sort(key=lambda x: x["pubTs"], reverse=True)
+    return combined
 
 
 def _decode_google_news_url(gn_url: str) -> str:
@@ -2125,7 +2222,7 @@ def merge_source_lists(primary_srcs: list[dict[str, Any]], extra_srcs: list[dict
     seen_names: set[str] = set()
     seen_urls: set[str] = set()
     for s in combined:
-        if not s or not s.get("url"):
+        if not s or not is_safe_http_url(s.get("url", "")):
             continue
         nu = normalize_source_url(s["url"])
         nm = (s.get("name") or "").strip().lower()
@@ -2143,10 +2240,11 @@ def merge_source_lists(primary_srcs: list[dict[str, Any]], extra_srcs: list[dict
 
 def consolidate_historical_items(items_list: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """对历史归档与当期条目执行跨轮次去重合并、航司主体校准与跳链规范化。"""
-    # 排序：真正精编 > 主流媒体（非纯社媒待核） > 多源印证 > 摘要完整 > 最新时间
+    # 排序：本轮强制重编 > 真正精编 > 主流媒体（非纯社媒待核） > 多源印证 > 摘要完整 > 最新时间
     ranked = sorted(
         items_list,
         key=lambda it: (
+            1 if it.get("_freshly_curated") else 0,
             1 if is_genuinely_curated(it) else 0,
             0 if (it.get("isSocialLead") or it.get("statusTag") == "社媒线索/待核") else 1,
             it.get("sourceCount") or len(it.get("sources") or []),
@@ -2159,10 +2257,20 @@ def consolidate_historical_items(items_list: list[dict[str, Any]]) -> list[dict[
     groups: list[dict[str, Any]] = []
     for it in ranked:
         matched = None
+        it_aps = set(it.get("airports") or [])
+        it_crs = _item_carrier_codes(it)
         for grp in groups:
-            if items_are_same_event(it, grp["canon"]) or any(items_are_same_event(it, m) for m in grp["members"]):
-                matched = grp
-                break
+            # 仅与主锚点 canon 比对并校验组级机场/航司互斥，阻断 A~B + B~C => A~C 传递性串台误合并
+            if not items_are_same_event(it, grp["canon"]):
+                continue
+            grp_aps = {ap for m in grp["members"] for ap in (m.get("airports") or [])}
+            grp_crs = {c for m in grp["members"] for c in _item_carrier_codes(m)}
+            if it_aps and grp_aps and not (it_aps & grp_aps):
+                continue
+            if it_crs and grp_crs and not (it_crs & grp_crs):
+                continue
+            matched = grp
+            break
         if matched is None:
             groups.append({"canon": dict(it), "members": [it]})
         else:
@@ -2171,6 +2279,7 @@ def consolidate_historical_items(items_list: list[dict[str, Any]]) -> list[dict[
     consolidated: list[dict[str, Any]] = []
     for grp in groups:
         canon = dict(grp["canon"])
+        canon.pop("_freshly_curated", None)
         members = grp["members"]
         if not is_genuinely_curated(canon):
             continue
@@ -2265,6 +2374,23 @@ def load_existing_cache(js_path: Path, archive_dir: Path) -> dict[str, dict[str,
     return cache
 
 
+def _is_valid_llm_curation_dict(cur: dict[str, Any]) -> bool:
+    if not isinstance(cur, dict):
+        return False
+    title_cand = (cur.get("title") or "").strip()
+    summary_cand = (cur.get("summary") or "").strip()
+    highlight_cand = (cur.get("highlight") or "").strip()
+    return bool(
+        title_cand
+        and summary_cand
+        and highlight_cand
+        and has_cjk(title_cand)
+        and summary_cand != title_cand
+        and not RAW_SEO_TITLE_RE.search(title_cand)
+        and not NON_AVIATION_CURATED_RE.search(f"{title_cand} {summary_cand} {highlight_cand}")
+    )
+
+
 def enrich_clusters(
     clusters: list[dict[str, Any]],
     existing_cache: dict[str, dict[str, Any]],
@@ -2288,14 +2414,12 @@ def enrich_clusters(
     llm_results: dict[str, dict[str, Any]] = {}
     engine_mode = "cache_or_curated"
 
-    # 跨轮次同事件指针对齐：若新簇与历史缓存条目共享原文 URL 或属同一事件，继承原稳定 ID（保障外部分享 #id= 永不失效，且社媒线索跟进后原地转正）
+    # 跨轮次同事件指针对齐：若新簇与历史缓存条目共享原文 URL 或属同一事件，继承原稳定 ID；若同标题但属不同机场/航司，自动二次消歧防覆盖
     cached_list = list(existing_cache.values())
     used_cache_ids: set[str] = set()
+    assigned_run_ids: set[str] = set()
     for cl in clusters:
         cid = cl["id"]
-        if cid in existing_cache:
-            used_cache_ids.add(cid)
-            continue
         cl_probe = {
             "title": cl["rawTitle"],
             "rawTitle": cl["rawTitle"],
@@ -2304,16 +2428,74 @@ def enrich_clusters(
             "carriers": cl["carriers"],
             "sources": cl["sources"],
         }
+        if cid in existing_cache and cid not in used_cache_ids and items_are_same_event(cl_probe, existing_cache[cid]):
+            cl["sources"] = merge_source_lists(cl["sources"], existing_cache[cid].get("sources") or [], limit=6)
+            cl["sourceCount"] = len(cl["sources"])
+            used_cache_ids.add(cid)
+            assigned_run_ids.add(cid)
+            continue
+
+        matched_oid = ""
         for old_it in cached_list:
             oid = old_it["id"]
             if oid in used_cache_ids:
                 continue
             if items_are_same_event(cl_probe, old_it):
+                matched_oid = oid
                 cl["id"] = oid
                 cl["sources"] = merge_source_lists(cl["sources"], old_it.get("sources") or [], limit=6)
                 cl["sourceCount"] = len(cl["sources"])
                 used_cache_ids.add(oid)
+                assigned_run_ids.add(oid)
                 break
+        if matched_oid:
+            continue
+
+        # 若未匹配历史同事件，但默认标题哈希与历史异主体条目或本轮其他簇撞车，则拼入机场/航司/主 URL 生成独立 ID
+        if cid in existing_cache or cid in assigned_run_ids:
+            lead_url = normalize_source_url((cl["sources"][0].get("url") if cl.get("sources") else "") or "")
+            crs_codes = sorted(c["code"] if isinstance(c, dict) else str(c) for c in (cl.get("carriers") or []))
+            disambig = f"{cl['rawTitle'].lower()}|{'-'.join(sorted(cl.get('airports') or []))}|{'-'.join(crs_codes)}|{lead_url}"
+            seq = 1
+            while True:
+                suffix = "" if seq == 1 else f"#{seq}"
+                new_digest = hashlib.sha1(f"{disambig}{suffix}".encode("utf-8")).hexdigest()[:8]
+                cand_id = f"{cl['publishedDate']}-{new_digest}"
+                if cand_id not in existing_cache and cand_id not in assigned_run_ids:
+                    cl["id"] = cand_id
+                    break
+                seq += 1
+        assigned_run_ids.add(cl["id"])
+
+    # 若指定 --recurate-date，将已滚出实时 RSS 但仍在历史归档中的当日条目一并回填重编，避免漏重编或整日误删
+    if recurate_dates:
+        present_ids = {cl["id"] for cl in clusters}
+        for old_it in cached_list:
+            oid = old_it.get("id") or ""
+            pdate = old_it.get("publishedDate") or ""
+            if not oid or pdate not in recurate_dates or oid in present_ids:
+                continue
+            srcs = [s for s in (old_it.get("sources") or []) if is_safe_http_url(s.get("url", ""))]
+            is_soc = bool(srcs) and all(bool(s.get("social")) for s in srcs)
+            clusters.append({
+                "id": oid,
+                "rawTitle": old_it.get("rawTitle") or old_it.get("title") or "",
+                "rawDescription": old_it.get("summary") or "",
+                "lang": "zh" if has_cjk(old_it.get("rawTitle") or "") else "en",
+                "defaultRegion": old_it.get("region") or "全球",
+                "publishedUtc": old_it.get("publishedUtc") or "",
+                "publishedDate": pdate,
+                "publishedBjt": old_it.get("publishedBjt") or pdate,
+                "pubTs": old_it.get("pubTs") or 0,
+                "airports": list(old_it.get("airports") or [])[:6],
+                "carriers": [{"code": c, "page": ""} for c in (old_it.get("carriers") or []) if isinstance(c, str)],
+                "ghas": list(old_it.get("ghas") or [])[:4],
+                "sources": srcs,
+                "sourceCount": len(srcs),
+                "independentSourceCount": old_it.get("independentSourceCount") or max(1, len(srcs)),
+                "isSocialOnly": is_soc,
+            })
+            present_ids.add(oid)
 
     for cl in clusters:
         cid = cl["id"]
@@ -2374,34 +2556,59 @@ def enrich_clusters(
                     except Exception as exc:
                         print(f"[WARN] LLM micro-batch fallback failed: {exc}", file=sys.stderr)
 
-    # 先处理同事件跨簇合并（mergeIds / duplicateOf），将次簇的媒体出处并入主簇
+    # 先判定哪些簇具备最终存活资格（已通过精编校验或有历史精编缓存兜底），严防 duplicateOf 互指成环或指向死条目导致新闻消失
     cluster_by_id = {cl["id"]: cl for cl in clusters}
+    viable_ids: set[str] = {
+        cid
+        for cid in cluster_by_id
+        if _is_valid_llm_curation_dict(llm_results.get(cid, {})) or cid in existing_cache
+    }
     absorbed_ids: set[str] = set()
     for cid, cur in list(llm_results.items()):
+        if cid in absorbed_ids:
+            continue
         dup_target = (cur.get("duplicateOf") or "").strip()
-        if dup_target and dup_target in cluster_by_id and cid in cluster_by_id and dup_target != cid:
+        if (
+            dup_target
+            and dup_target != cid
+            and dup_target in cluster_by_id
+            and cid in cluster_by_id
+            and dup_target in viable_ids
+            and dup_target not in absorbed_ids
+        ):
             target_cl = cluster_by_id[dup_target]
             src_cl = cluster_by_id[cid]
-            existing_names = {s["name"].lower() for s in target_cl["sources"]}
-            for s in src_cl["sources"]:
-                if s["name"].lower() not in existing_names and len(target_cl["sources"]) < 6:
-                    target_cl["sources"].append(s)
-                    existing_names.add(s["name"].lower())
+            target_cl["sources"] = merge_source_lists(target_cl["sources"], src_cl["sources"], limit=6)
             target_cl["sourceCount"] = len(target_cl["sources"])
             absorbed_ids.add(cid)
+            continue
+        if cid not in viable_ids:
+            continue
         for mid in cur.get("mergeIds", []) or []:
-            if mid in cluster_by_id and cid in cluster_by_id and mid != cid:
+            if (
+                mid != cid
+                and mid in cluster_by_id
+                and mid not in absorbed_ids
+            ):
                 target_cl = cluster_by_id[cid]
                 src_cl = cluster_by_id[mid]
-                existing_names = {s["name"].lower() for s in target_cl["sources"]}
-                for s in src_cl["sources"]:
-                    if s["name"].lower() not in existing_names and len(target_cl["sources"]) < 6:
-                        target_cl["sources"].append(s)
-                        existing_names.add(s["name"].lower())
+                target_cl["sources"] = merge_source_lists(target_cl["sources"], src_cl["sources"], limit=6)
                 target_cl["sourceCount"] = len(target_cl["sources"])
                 if not src_cl.get("isSocialOnly", True):
                     target_cl["isSocialOnly"] = False
                 absorbed_ids.add(mid)
+
+    # 大模型熔断锁：若有 >= 2 条待编译新簇，但大模型返回全空或 0 条有效精编，立即中止覆盖并触发工作流告警
+    if to_translate and (gemini_key or openai_key) and not override_map:
+        curated_or_merged = sum(
+            1
+            for cl in to_translate
+            if _is_valid_llm_curation_dict(llm_results.get(cl["id"], {})) or cl["id"] in absorbed_ids
+        )
+        if len(to_translate) >= 2 and curated_or_merged == 0:
+            raise RuntimeError(
+                f"LLM circuit breaker triggered: 0/{len(to_translate)} pending clusters curated successfully. Aborting overwrite."
+            )
 
     final_items: list[dict[str, Any]] = []
     for cl in clusters:
@@ -2411,10 +2618,14 @@ def enrich_clusters(
         is_social_only = all(bool(s.get("social")) for s in cl["sources"])
         if cid in existing_cache and cid not in llm_results:
             cached = dict(existing_cache[cid])
-            # 同步可能新增的多方媒体出处；若原本是纯 X 线索、本轮已有主流媒体跟进，则自动升级转正
-            if len(cl["sources"]) > len(cached.get("sources", [])) or (cached.get("isSocialLead") and not is_social_only):
-                cached["sources"] = cl["sources"]
-                cached["sourceCount"] = len(cl["sources"])
+            merged_srcs = merge_source_lists(cl["sources"], cached.get("sources") or [], limit=6)
+            if merged_srcs != cached.get("sources") or (cached.get("isSocialLead") and not is_social_only):
+                cached["sources"] = merged_srcs
+                cached["sourceCount"] = len(merged_srcs)
+                cached["independentSourceCount"] = compute_independent_source_count(
+                    merged_srcs,
+                    f"{cached.get('title', '')} {cached.get('rawTitle', '')} {cached.get('summary', '')}",
+                )
                 if cached.get("isSocialLead") and not is_social_only:
                     cached["isSocialLead"] = False
                     _, _, upgraded_st = heuristic_classify(cl)
@@ -2427,17 +2638,12 @@ def enrich_clusters(
         title_cand = (cur.get("title") or "").strip()
         summary_cand = (cur.get("summary") or "").strip()
         highlight_cand = (cur.get("highlight") or "").strip()
-        is_curated = bool(
-            title_cand
-            and summary_cand
-            and highlight_cand
-            and has_cjk(title_cand)
-            and summary_cand != title_cand
-            and not RAW_SEO_TITLE_RE.search(title_cand)
-        )
+        is_curated = _is_valid_llm_curation_dict(cur)
 
-        # 硬保护锁：无论英文还是中文源，未完成大模型结构化精编（如标题复读、带门户 SEO 尾巴、缺看点）一律拦截，绝不带病上线
+        # 硬保护锁：未完成大模型结构化精编一律拦截；若属强制重编某日但单条超时失败，则安全回退原归档版本防丢失
         if not is_curated:
+            if cid in existing_cache:
+                final_items.append(dict(existing_cache[cid]))
             continue
 
         cat = cur.get("category") if cur.get("category") in VALID_CATEGORIES else cat_fb
@@ -2472,7 +2678,8 @@ def enrich_clusters(
             cl["rawTitle"],
             summary,
         )
-        indep_cnt = compute_independent_source_count(cl["sources"], f"{title} {cl['rawTitle']} {summary}")
+        clean_sources = merge_source_lists(cl["sources"], [], limit=6)
+        indep_cnt = compute_independent_source_count(clean_sources, f"{title} {cl['rawTitle']} {summary}")
 
         final_items.append({
             "id": cid,
@@ -2491,12 +2698,13 @@ def enrich_clusters(
             "airports": aps,
             "carriers": [c["code"] for c in clean_carriers],
             "ghas": cl["ghas"],
-            "sources": cl["sources"],
-            "sourceCount": len(cl["sources"]),
+            "sources": clean_sources,
+            "sourceCount": len(clean_sources),
             "independentSourceCount": indep_cnt,
             "isSocialLead": is_social_only,
             "jumps": jumps,
             "curated": True,
+            "_freshly_curated": True,
         })
 
     return final_items, engine_mode
@@ -2545,24 +2753,17 @@ def write_outputs(
     now_bjt = now_utc.astimezone(BEIJING_TZ)
     archive_dir.mkdir(parents=True, exist_ok=True)
 
-    refreshed_dates = {
-        it.get("publishedDate")
-        for it in items
-        if it.get("id") and is_genuinely_curated(it) and recurate_dates and it.get("publishedDate") in recurate_dates
-    }
-
-    # 合并历史按月归档（仅保留真正完成精编的条目，并执行跨轮次同事件去重归并）
+    # 合并历史按月归档（仅保留真正完成精编的条目；按同事件 ID 原地覆盖更新，绝不整日清空历史归档；若归档文件损坏立即报错熔断）
     by_id: dict[str, dict[str, Any]] = {}
-    for p in sorted(archive_dir.glob("*.json")):
+    existing_archive_files = sorted(archive_dir.glob("*.json"))
+    for p in existing_archive_files:
         try:
             old_obj = json.loads(p.read_text(encoding="utf-8"))
-            for it in old_obj.get("items", []):
-                if it.get("id") and is_genuinely_curated(it):
-                    if it.get("publishedDate") in refreshed_dates:
-                        continue
-                    by_id[it["id"]] = it
-        except Exception:
-            continue
+        except Exception as exc:
+            raise RuntimeError(f"Corrupted archive file {p} prevents safe merge: {exc}") from exc
+        for it in old_obj.get("items", []):
+            if it.get("id") and is_genuinely_curated(it):
+                by_id[it["id"]] = it
 
     for it in items:
         if it.get("id") and is_genuinely_curated(it):
@@ -2570,12 +2771,16 @@ def write_outputs(
 
     all_sorted = consolidate_historical_items(list(by_id.values()))
 
-    # 按月份分片写入 data/daily-news/YYYY-MM.json
+    # 按月份分片写入 data/daily-news/YYYY-MM.json，并清理跨月归并后变为空集的旧月份残留文件
     by_month: dict[str, list[dict[str, Any]]] = {}
     for it in all_sorted:
         guard_future_status(it, now_bjt.date())
         month_key = (it.get("publishedDate") or now_bjt.strftime("%Y-%m-%d"))[:7]
         by_month.setdefault(month_key, []).append(it)
+
+    for stale_p in existing_archive_files:
+        if stale_p.stem not in by_month:
+            stale_p.unlink(missing_ok=True)
 
     archive_months: list[dict[str, Any]] = []
     for month_key in sorted(by_month.keys(), reverse=True):
@@ -2592,14 +2797,15 @@ def write_outputs(
         )
         archive_months.append({"month": month_key, "count": len(m_items)})
 
-    # 主页面轻量包：保留最近 active_window_days 天（且至少保留最新 60 条，最多 120 条）
+    # 主页面轻量包：完整容纳最近 active_window_days（14 天）动态（上限放宽至 360 条，避免日均 25 条时近 7 天窗口被 120 条硬截断）
     cutoff_ts = int((now_utc - dt.timedelta(days=active_window_days)).timestamp())
     active_items = [it for it in all_sorted if it.get("pubTs", 0) >= cutoff_ts]
     if len(active_items) < 40:
         active_items = all_sorted[:60]
-    active_items = active_items[:120]
+    active_items = active_items[:360]
 
     ok_feeds = sum(1 for s in feed_stats if s["ok"])
+    healthy_threshold = max(1, math.ceil(len(feed_stats) * 0.75)) if feed_stats else 1
     social_lead_count = sum(1 for it in active_items if it.get("isSocialLead") or it.get("statusTag") == "社媒线索/待核")
     indep_multi_count = sum(1 for it in active_items if (it.get("independentSourceCount") or 1) >= 2)
     payload = {
@@ -2608,7 +2814,7 @@ def write_outputs(
         "updatedAtBjt": now_bjt.strftime("%Y-%m-%d %H:%M"),
         "scheduleNote": "云端每日 07:45 / 21:45（北京时间）自动巡检全球信源并归并更新",
         "health": {
-            "status": "healthy" if ok_feeds >= max(1, int(len(feed_stats) * 0.75)) else "degraded",
+            "status": "healthy" if ok_feeds >= healthy_threshold else "degraded",
             "maxShiftIntervalHours": 18,
             "feedsSucceeded": ok_feeds,
             "feedsTotal": len(feed_stats),
@@ -2638,7 +2844,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Fetch, deduplicate, and curate global daily air cargo news.")
     parser.add_argument("--sources", type=Path, default=DEFAULT_SOURCES_FILE)
     parser.add_argument("--lookback-hours", type=int, default=96, help="回溯抓取小时数（默认 96h = 4天）")
-    parser.add_argument("--max-clusters", type=int, default=65, help="单次处理最大去重事件数")
+    parser.add_argument("--max-clusters", type=int, default=65, help="单次送入大模型精编的最大新增事件数（已缓存老簇不占名额）")
     parser.add_argument("--dump-clusters", type=Path, default=None, help="仅抓取并导出原始聚类 JSON 供审查")
     parser.add_argument("--curated-json", type=Path, default=None, help="载入外部已精编的 JSON 数组覆盖")
     parser.add_argument("--recurate-date", type=str, default="", help="指定重新送入大模型精编并覆盖的日期（YYYY-MM-DD，多个用逗号分隔）")
@@ -2646,10 +2852,24 @@ def main() -> int:
     parser.add_argument("--archive-dir", type=Path, default=DEFAULT_ARCHIVE_DIR)
     args = parser.parse_args()
 
+    recurate_dates = {d.strip() for d in (args.recurate_date or "").split(",") if d.strip()}
     cfg = json.loads(args.sources.read_text(encoding="utf-8"))
     feeds = cfg.get("feeds", [])
     now_utc = dt.datetime.now(dt.timezone.utc)
     cutoff_utc = now_utc - dt.timedelta(hours=args.lookback_hours)
+
+    if recurate_dates:
+        for d_str in sorted(recurate_dates):
+            try:
+                d_obj = dt.date.fromisoformat(d_str)
+                d_start_utc = dt.datetime(d_obj.year, d_obj.month, d_obj.day, 0, 0, tzinfo=BEIJING_TZ).astimezone(dt.timezone.utc) - dt.timedelta(hours=12)
+                if d_start_utc < cutoff_utc:
+                    cutoff_utc = d_start_utc
+                    print(f"[INFO] Auto-extended lookback cutoff to {cutoff_utc.strftime('%Y-%m-%dT%H:%M:%SZ')} for --recurate-date {d_str}")
+            except ValueError:
+                print(f"[WARN] Ignoring invalid --recurate-date format: {d_str}", file=sys.stderr)
+
+    existing_cache = load_existing_cache(args.js_out, args.archive_dir)
 
     raw_articles: list[dict[str, Any]] = []
     feed_stats: list[dict[str, Any]] = []
@@ -2666,22 +2886,28 @@ def main() -> int:
                 print(f"[WARN] Feed failed ({fd['name']}): {exc}", file=sys.stderr)
                 feed_stats.append({"id": fd["id"], "name": fd["name"], "ok": False, "count": 0, "error": str(exc)})
 
-    # 采集 24 个白名单官方 X 账号突发快讯（仅作线索/预警补充）
+    # 采集白名单官方 X 账号突发快讯（仅作线索/预警补充）
     x_leads, x_stat = fetch_x_whitelist_leads(cfg.get("xWhitelist", {}), cutoff_utc, now_utc)
     if x_leads:
         raw_articles.extend(x_leads)
     print(f"[INFO] X Whitelist channel ({x_stat.get('mode')}): fetched {len(x_leads)} candidate leads")
 
     all_clusters = cluster_articles(raw_articles)
-    clusters = select_top_clusters(all_clusters, args.max_clusters, int(now_utc.timestamp()))
+    clusters = select_top_clusters(
+        all_clusters,
+        args.max_clusters,
+        int(now_utc.timestamp()),
+        existing_cache=None if args.dump_clusters is not None else existing_cache,
+        recurate_dates=recurate_dates,
+    )
 
     print(
         f"[INFO] Feeds OK: {sum(1 for s in feed_stats if s['ok'])}/{len(feeds)} | "
-        f"Raw valid articles: {len(raw_articles)} | All clusters: {len(all_clusters)} -> Selected top: {len(clusters)}"
+        f"Raw valid articles: {len(raw_articles)} | All clusters: {len(all_clusters)} -> Selected (cached+fresh): {len(clusters)}"
     )
 
-    # 失败熔断：若抓取结果异常偏少（< 5 条），绝不覆盖线上已有正常数据
-    if len(clusters) < 5:
+    # 失败熔断：若抓取结果异常偏少（< 5 条）且非指定老日期重编，绝不覆盖线上已有正常数据
+    if len(clusters) < 5 and not recurate_dates:
         print("[ERROR] Circuit breaker triggered: fewer than 5 valid air cargo events fetched. Aborting overwrite.", file=sys.stderr)
         return 2
 
@@ -2699,21 +2925,24 @@ def main() -> int:
                 if isinstance(entry, dict) and entry.get("id"):
                     curated_override[entry["id"]] = entry
 
-    recurate_dates = {d.strip() for d in (args.recurate_date or "").split(",") if d.strip()}
-    existing_cache = load_existing_cache(args.js_out, args.archive_dir)
-    enriched_items, engine_mode = enrich_clusters(
-        clusters,
-        existing_cache,
-        curated_override,
-        recurate_dates=recurate_dates,
-    )
-    payload = write_outputs(
-        enriched_items,
-        feed_stats,
-        args.js_out,
-        args.archive_dir,
-        recurate_dates=recurate_dates,
-    )
+    try:
+        enriched_items, engine_mode = enrich_clusters(
+            clusters,
+            existing_cache,
+            curated_override,
+            recurate_dates=recurate_dates,
+        )
+        payload = write_outputs(
+            enriched_items,
+            feed_stats,
+            args.js_out,
+            args.archive_dir,
+            recurate_dates=recurate_dates,
+        )
+    except RuntimeError as exc:
+        print(f"[ERROR] {exc}", file=sys.stderr)
+        return 3
+
     print(
         f"[OK] Engine={engine_mode} | Active items={payload['health']['activeCount']} | "
         f"Total archived={payload['health']['totalArchived']} | Updated={payload['updatedAtBjt']} BJT"

@@ -51,6 +51,25 @@
     return "ok";
   }
 
+  function isSafeHttpUrl(rawUrl) {
+    var u = String(rawUrl || "").trim();
+    if (!/^https?:\/\/[^/\s]+/i.test(u)) return false;
+    try {
+      var parsed = new URL(u);
+      return parsed.protocol === "http:" || parsed.protocol === "https:";
+    } catch (_e) {
+      return false;
+    }
+  }
+
+  function isSafeSiteJumpHref(rawHref) {
+    var h = String(rawHref || "").trim();
+    if (!h) return false;
+    if (/^https?:\/\//i.test(h)) return isSafeHttpUrl(h);
+    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(h) || h.indexOf("//") === 0) return false;
+    return true;
+  }
+
   function parseHashToState() {
     var raw = (window.location.hash || "").replace(/^#/, "");
     if (!raw) {
@@ -316,7 +335,7 @@
 
     if (Array.isArray(item.jumps) && item.jumps.length) {
       item.jumps.forEach(function (jp) {
-        if (!jp || !jp.href || !jp.label) return;
+        if (!jp || !jp.href || !jp.label || !isSafeSiteJumpHref(jp.href)) return;
         var a = document.createElement("a");
         a.className = "dn-jump-link";
         a.href = jp.href;
@@ -327,10 +346,13 @@
 
     var rightSrcs = document.createElement("div");
     rightSrcs.className = "dn-sources";
-    if (Array.isArray(item.sources) && item.sources.length) {
+    var validSources = Array.isArray(item.sources)
+      ? item.sources.filter(function (s) { return s && isSafeHttpUrl(s.url); })
+      : [];
+    if (validSources.length) {
       var srcLead = document.createElement("span");
-      var totalSrc = item.sources.length;
-      var indepSrc = item.independentSourceCount || totalSrc;
+      var totalSrc = validSources.length;
+      var indepSrc = Math.min(totalSrc, item.independentSourceCount || totalSrc);
       if (isSocialLead) {
         srcLead.textContent = "社媒线索源：";
       } else if (indepSrc >= 2) {
@@ -344,11 +366,10 @@
       }
       rightSrcs.appendChild(srcLead);
 
-      item.sources.forEach(function (src) {
-        if (!src || !src.url) return;
+      validSources.forEach(function (src) {
         var sa = document.createElement("a");
         sa.className = "dn-src-link" + (src.social ? " is-social-src" : "");
-        sa.href = src.url;
+        sa.href = String(src.url).trim();
         sa.target = "_blank";
         sa.rel = "noopener noreferrer";
         sa.textContent = (src.name || "原文") + " ↗";
@@ -452,9 +473,22 @@
     var stSel = document.getElementById("dn-status-select");
     var winSel = document.getElementById("dn-window-select");
 
+    if (state.cat && !CATEGORIES.some(function (c) { return c.key === state.cat; })) {
+      state.cat = "";
+    }
     if (qInput && qInput.value !== state.q) qInput.value = state.q;
-    if (regSel && regSel.value !== state.region) regSel.value = state.region;
-    if (stSel && stSel.value !== state.status) stSel.value = state.status;
+    if (regSel) {
+      if (state.region && !Array.prototype.some.call(regSel.options, function (o) { return o.value === state.region; })) {
+        state.region = "";
+      }
+      if (regSel.value !== state.region) regSel.value = state.region;
+    }
+    if (stSel) {
+      if (state.status && !Array.prototype.some.call(stSel.options, function (o) { return o.value === state.status; })) {
+        state.status = "";
+      }
+      if (stSel.value !== state.status) stSel.value = state.status;
+    }
     if (winSel && winSel.value !== state.win) {
       // 如果 URL 传了未知值，回退到 all
       var hasOpt = Array.prototype.some.call(winSel.options, function (o) { return o.value === state.win; });
@@ -500,12 +534,39 @@
       }
     });
     lines.push("");
+    if (filtered.length > topList.length) {
+      lines.push("（注：当前筛选共命中 " + filtered.length + " 条，简报仅摘录最新 " + topList.length + " 条）");
+    }
     lines.push("在线检索与原始出处核验：https://fengruizhi.cc/daily-news.html" + (window.location.hash || ""));
     return lines.join("\n");
   }
 
-  function maybeLoadArchiveMonth(monthKey) {
+  function nextMonthKey(ym) {
+    var parts = String(ym || "").split("-");
+    if (parts.length !== 2) return "";
+    var y = parseInt(parts[0], 10);
+    var m = parseInt(parts[1], 10);
+    if (!y || !m) return "";
+    m += 1;
+    if (m > 12) {
+      y += 1;
+      m = 1;
+    }
+    return y + "-" + (m < 10 ? "0" + m : String(m));
+  }
+
+  function maybeLoadArchiveMonth(monthKey, probeNextForFocus) {
     if (!monthKey || state.archiveLoaded[monthKey]) {
+      var loadedList = state.archiveByMonth[monthKey] || [];
+      if (probeNextForFocus && state.focusId && !loadedList.some(function (x) { return x && x.id === state.focusId; })) {
+        var nm = nextMonthKey(monthKey);
+        var winSel = document.getElementById("dn-window-select");
+        if (nm && winSel && Array.prototype.some.call(winSel.options, function (o) { return o.value === "month:" + nm; })) {
+          state.win = "month:" + nm;
+          maybeLoadArchiveMonth(nm, false);
+          return;
+        }
+      }
       renderAll();
       return;
     }
@@ -526,11 +587,20 @@
         });
         list.sort(function (a, b) { return (b.pubTs || 0) - (a.pubTs || 0); });
         state.archiveByMonth[monthKey] = list;
+        if (probeNextForFocus && state.focusId && !list.some(function (x) { return x && x.id === state.focusId; })) {
+          var nm = nextMonthKey(monthKey);
+          var winSel = document.getElementById("dn-window-select");
+          if (nm && winSel && Array.prototype.some.call(winSel.options, function (o) { return o.value === "month:" + nm; })) {
+            state.win = "month:" + nm;
+            maybeLoadArchiveMonth(nm, false);
+            return;
+          }
+        }
         renderAll();
       })
       .catch(function () {
-        // file:// 本地直接双击时 fetch 可能受浏览器同源限制，优雅退回使用已内嵌在 daily-news-data.js 的当期数据子集
-        state.archiveLoaded[monthKey] = true;
+        // file:// 本地直接双击时 fetch 受浏览器同源限制，锁定退回内嵌数据；线上 http(s) 保留 false 以便网络恢复后重试
+        state.archiveLoaded[monthKey] = (window.location.protocol === "file:");
         state.archiveByMonth[monthKey] = state.activeItems.filter(function (x) {
           return (x.publishedDate || "").slice(0, 7) === monthKey;
         });
@@ -549,14 +619,21 @@
           var exists = Array.prototype.some.call(winSel.options, function (o) { return o.value === targetVal; });
           if (exists) {
             state.win = targetVal;
-            maybeLoadArchiveMonth(m[1]);
+            maybeLoadArchiveMonth(m[1], true);
+            return;
+          }
+          // 若首发月末已归并入次月归档且首月文件已清空，自动顺延尝试次月归档
+          var nm = nextMonthKey(m[1]);
+          if (nm && Array.prototype.some.call(winSel.options, function (o) { return o.value === "month:" + nm; })) {
+            state.win = "month:" + nm;
+            maybeLoadArchiveMonth(nm, false);
             return;
           }
         }
       }
     }
     if (state.win.indexOf("month:") === 0) {
-      maybeLoadArchiveMonth(state.win.slice(6));
+      maybeLoadArchiveMonth(state.win.slice(6), false);
     } else {
       renderAll();
     }
