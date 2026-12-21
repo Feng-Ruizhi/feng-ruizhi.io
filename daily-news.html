@@ -672,13 +672,777 @@
       color: var(--muted);
     }
 
+    /* 宽屏双栏看盘布局：顶栏/主体/页脚同宽对齐，消除顶栏内缩落差 */
+    @media (min-width: 960px) {
+      .header-inner,
+      .page-shell,
+      .footer-inner {
+        max-width: 1280px;
+      }
+      .page-shell {
+        padding-top: 20px;
+      }
+      .intel-subtabs {
+        margin-bottom: 12px;
+      }
+      .dn-head {
+        margin-bottom: 12px;
+      }
+      .dn-kpi-strip {
+        margin-bottom: 12px;
+      }
+      .dn-console {
+        padding: 14px 16px;
+        margin-bottom: 14px;
+      }
+    }
+
+    /* #1 今日 3 条核心看点速览（Folo Timeline Digest 风格） */
+    .dn-digest {
+      background: linear-gradient(180deg, #F7FAFF 0%, #FFFFFF 100%);
+      border: 1px solid #C5D6EC;
+      border-radius: 14px;
+      padding: 12px 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 10px rgba(0, 82, 204, 0.04);
+    }
+    .dn-digest.is-collapsed {
+      padding-bottom: 12px;
+    }
+    .dn-digest-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .dn-digest.is-collapsed .dn-digest-head {
+      margin-bottom: 0;
+    }
+    .dn-digest-title-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+    .dn-digest-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .dn-digest-heading {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 750;
+      color: var(--ink);
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .dn-digest-scope {
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .dn-digest-toggle {
+      flex-shrink: 0;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+    .dn-digest-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .dn-digest-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .dn-digest-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      text-align: left;
+      padding: 12px 13px 11px 17px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      min-width: 0;
+      transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+    .dn-digest-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(15, 28, 46, 0.06);
+    }
+    .dn-digest-card.is-focused {
+      border-color: var(--accent);
+      background-color: #FAFDFE;
+      box-shadow: 0 0 0 2px rgba(0, 82, 204, 0.14);
+    }
+    .dn-digest-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 3.5px;
+      border-radius: 0 3px 3px 0;
+      background-color: var(--accent);
+    }
+    .dn-digest-card[data-tone="warn"]::before { background-color: #D97706; }
+    .dn-digest-card[data-tone="port"]::before { background-color: #0F766E; }
+    .dn-digest-card[data-tone="customs"]::before { background-color: #B45309; }
+    .dn-digest-card[data-tone="fleet"]::before { background-color: #3730A3; }
+
+    .dn-digest-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .dn-digest-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .dn-digest-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background-color: var(--ink);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 750;
+      line-height: 1.35;
+      flex-shrink: 0;
+    }
+    .dn-digest-card[data-tone="warn"] .dn-digest-num {
+      background-color: #B45309;
+    }
+    .dn-digest-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background-color: var(--surface-tint);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .dn-digest-card[data-tone="warn"] .dn-digest-tag {
+      background-color: var(--status-warn-bg);
+      color: var(--status-warn);
+    }
+    .dn-digest-card[data-tone="port"] .dn-digest-tag {
+      background-color: #ECFDF5;
+      color: #0F766E;
+    }
+    .dn-digest-card[data-tone="customs"] .dn-digest-tag {
+      background-color: #FFFBEB;
+      color: #B45309;
+    }
+    .dn-digest-time {
+      font-size: 0.72rem;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .dn-digest-card-title {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin: 0 0 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.42;
+      color: var(--ink);
+    }
+    .dn-digest-card-point {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin: 0 0 9px;
+      font-size: 0.79rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .dn-digest-foot {
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 1px dashed var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+    }
+    .dn-digest-codes {
+      font-weight: 650;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .dn-digest-cta {
+      color: var(--accent);
+      font-weight: 650;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* #2 主工作区 + Glance 右侧态势看板 */
+    .dn-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 20px;
+      align-items: start;
+    }
+    .dn-main-col {
+      grid-column: 1;
+      grid-row: 1;
+      min-width: 0;
+    }
+    .dn-glance-rail {
+      grid-column: 2;
+      grid-row: 1;
+      position: sticky;
+      top: 88px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .dn-glance-mobile {
+      display: none;
+    }
+    .dn-widget {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 14px 15px;
+      box-shadow: 0 2px 8px rgba(15, 28, 46, 0.03);
+      min-width: 0;
+    }
+    .dn-widget-alerts {
+      border-color: #F3D1A5;
+      background: linear-gradient(180deg, #FFFDF9 0%, #FFFFFF 46%);
+    }
+    .dn-widget-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .dn-widget-title-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .dn-alert-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #D97706;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18);
+      flex-shrink: 0;
+    }
+    .dn-widget-title {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 750;
+      color: var(--ink);
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .dn-widget-action {
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid #FDBA74;
+      background-color: var(--status-warn-bg);
+      color: var(--status-warn);
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 150ms var(--ease-out);
+    }
+    .dn-widget-action:hover {
+      border-color: #EA580C;
+      background-color: #FFEDD5;
+    }
+    .dn-widget-action.is-active {
+      background-color: #B45309;
+      border-color: #B45309;
+      color: #FFFFFF;
+    }
+    .dn-widget-sub {
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .dn-alert-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .dn-alert-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 7px;
+      border-radius: 9px;
+      border: 1px solid var(--surface-subtle);
+      background-color: var(--bg);
+      min-width: 0;
+      transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+    }
+    .dn-alert-row:hover {
+      border-color: #FDBA74;
+      background-color: #FFFDF9;
+    }
+    .dn-alert-row.is-active {
+      border-color: #D97706;
+      background-color: var(--status-warn-bg);
+    }
+    .dn-alert-main {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .dn-alert-code {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background-color: var(--status-warn-bg);
+      border: 1px solid #FDBA74;
+      color: var(--status-warn);
+      font-size: 0.75rem;
+      font-weight: 750;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .dn-alert-code.is-region-code {
+      background-color: #F1F5F9;
+      border-color: #CBD5E1;
+      color: #334155;
+    }
+    .dn-alert-row.is-active .dn-alert-code {
+      background-color: #B45309;
+      border-color: #B45309;
+      color: #FFFFFF;
+    }
+    .dn-alert-info {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .dn-alert-reason {
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.32;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .dn-alert-date {
+      font-size: 0.7rem;
+      line-height: 1.25;
+      color: var(--muted);
+    }
+    .dn-alert-jump {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--accent);
+      font-size: 0.71rem;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .dn-alert-jump:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .dn-alert-empty {
+      padding: 10px;
+      border-radius: 8px;
+      background-color: var(--status-ok-bg);
+      color: var(--status-ok);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* Glance Widget B：高频三字码与航司热力快筛 */
+    .dn-hot-tabs {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: 7px;
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .dn-hot-tab {
+      height: 22px;
+      padding: 0 8px;
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .dn-hot-tab.is-active {
+      background-color: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(15, 28, 46, 0.08);
+    }
+    .dn-hot-group {
+      margin-top: 10px;
+    }
+    .dn-hot-label {
+      margin-bottom: 6px;
+      font-size: 0.73rem;
+      font-weight: 650;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .dn-hot-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .dn-hot-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 140ms var(--ease-out);
+    }
+    .dn-hot-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--surface-tint);
+    }
+    .dn-hot-chip.is-active {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    .dn-hot-chip-warn {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #D97706;
+      flex-shrink: 0;
+    }
+    .dn-hot-chip.is-active .dn-hot-chip-warn {
+      background-color: #FBBF24;
+    }
+    .dn-hot-chip-cnt {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 0 4px;
+      border-radius: 4px;
+      background-color: rgba(15, 28, 46, 0.06);
+    }
+    .dn-hot-chip.is-active .dn-hot-chip-cnt {
+      color: #FFFFFF;
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* 中等宽度分屏预览（721px–959px）：Glance 双模块并排置于筛选台上方，不沉底 */
+    @media (max-width: 959px) and (min-width: 721px) {
+      .dn-workspace {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .dn-glance-rail {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        width: 100%;
+      }
+      .dn-main-col {
+        width: 100%;
+      }
+    }
+
     @media (max-width: 720px) {
-      .intel-subtabs { gap: 18px; margin-bottom: 12px; }
-      .intel-subtab { font-size: 0.875rem; padding: 4px 2px 8px; }
-      .dn-head { margin-bottom: 12px; }
+      .page-shell {
+        padding-top: 14px;
+      }
+      .intel-subtabs { gap: 18px; margin-bottom: 8px; }
+      .intel-subtab { font-size: 0.875rem; padding: 3px 2px 6px; }
+      .dn-head { margin-bottom: 8px; }
+      .dn-head .dn-kicker { margin-bottom: 5px; padding: 2px 8px; font-size: 0.7rem; }
+      .dn-head h1 { font-size: 1.42rem; margin-bottom: 4px; }
+      .dn-head p {
+        font-size: 0.8125rem;
+        line-height: 1.42;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
       .dn-kpi-strip {
         flex-wrap: wrap;
+        gap: 4px 5px;
+        margin-bottom: 8px;
+      }
+      .dn-kpi-pill {
+        padding: 3px 8px;
+        font-size: 0.72rem;
+      }
+      .dn-digest {
+        padding: 8px 10px;
+        margin-bottom: 8px;
+        border-radius: 11px;
+      }
+      .dn-digest-head {
+        margin-bottom: 6px;
+      }
+      .dn-digest-heading {
+        font-size: 0.84rem;
+      }
+      .dn-digest-scope {
+        display: none;
+      }
+      .dn-digest-toggle {
+        height: 22px;
+        padding: 0 7px;
+        font-size: 0.7rem;
+      }
+      .dn-digest-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 5px;
+      }
+      .dn-digest-card {
+        flex-direction: row;
+        align-items: center;
         gap: 6px;
+        padding: 5px 9px 5px 12px;
+        border-radius: 7px;
+      }
+      .dn-digest-card::before {
+        top: 5px;
+        bottom: 5px;
+        width: 3px;
+      }
+      .dn-digest-meta {
+        margin-bottom: 0;
+        flex-shrink: 0;
+      }
+      .dn-digest-time,
+      .dn-digest-card-point,
+      .dn-digest-foot {
+        display: none;
+      }
+      .dn-digest-card-title {
+        margin: 0;
+        font-size: 0.79rem;
+        line-height: 1.32;
+        -webkit-line-clamp: 1;
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .dn-workspace {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+        min-width: 0;
+      }
+      .dn-main-col {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+      }
+      .dn-glance-rail {
+        position: static;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        gap: 0;
+      }
+      .dn-widget {
+        display: none;
+      }
+      .dn-glance-mobile {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 6px 9px;
+        border-radius: 10px;
+        background-color: var(--surface);
+        border: 1px solid var(--line);
+      }
+      .dn-gm-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 5px;
+        width: 100%;
+        min-width: 0;
+      }
+      .dn-gm-row::-webkit-scrollbar {
+        display: none;
+      }
+      .dn-gm-lead {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.69rem;
+        font-weight: 750;
+        white-space: nowrap;
+      }
+      .dn-gm-lead.is-warn {
+        background-color: var(--status-warn-bg);
+        color: var(--status-warn);
+        border: 1px solid #FDBA74;
+      }
+      .dn-gm-lead.is-hot {
+        background-color: var(--surface-tint);
+        color: var(--accent);
+        border: 1px solid #BDD2F2;
+      }
+      .dn-gm-pill {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 0.73rem;
+        font-weight: 650;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      .dn-gm-pill.is-alert-pill {
+        background-color: #FFFDF9;
+        border-color: #FDBA74;
+        color: var(--status-warn);
+      }
+      .dn-gm-pill.is-alert-pill.is-active {
+        background-color: #B45309;
+        border-color: #B45309;
+        color: #FFFFFF;
+      }
+      .dn-gm-pill.is-hot-pill.is-active {
+        background-color: var(--ink);
+        border-color: var(--ink);
+        color: #FFFFFF;
+      }
+      .dn-console {
+        padding: 9px 10px;
+        margin-bottom: 8px;
+      }
+      .dn-search-row {
+        margin-bottom: 8px;
+        gap: 7px;
+      }
+      .dn-cat-bar {
+        margin-bottom: 8px;
+        padding-bottom: 6px;
+      }
+      .dn-search-input {
+        height: 34px;
+      }
+      .dn-action-btns .dn-btn {
+        height: 33px;
+      }
+      .dn-summary-bar {
+        margin-bottom: 6px;
+        font-size: 0.78rem;
+      }
+      .dn-day-header {
+        margin-bottom: 6px;
       }
       .dn-cat-bar {
         flex-wrap: nowrap;
@@ -790,86 +1554,139 @@
       <span class="dn-kpi-pill">多源交叉印证：<strong id="dn-kpi-multi">--</strong></span>
     </div>
 
-    <section class="dn-console" aria-label="动态检索与多维筛选">
-      <div class="dn-search-row">
-        <div class="dn-search-wrap">
-          <input id="dn-search-input" class="dn-search-input" type="search" maxlength="48" placeholder="搜三字码、航司、GHA 或关键词" aria-label="搜索空运每日动态">
+    <section class="dn-digest" id="dn-digest" aria-label="今日核心看点速览">
+      <div class="dn-digest-head">
+        <div class="dn-digest-title-wrap">
+          <span class="dn-digest-badge">30 秒速读</span>
+          <h2 class="dn-digest-heading">今日 3 条核心看点</h2>
+          <span id="dn-digest-scope" class="dn-digest-scope">近 36h 多维提炼 · 点卡片定位原文</span>
         </div>
-        <div class="dn-action-btns">
-          <button type="button" class="dn-btn is-primary" id="dn-btn-copy">复制简报</button>
-          <button type="button" class="dn-btn is-tinted" id="dn-btn-share">分享链接</button>
-          <button type="button" class="dn-btn" id="dn-btn-reset">重置</button>
-        </div>
+        <button type="button" id="dn-digest-toggle" class="dn-digest-toggle" aria-expanded="true" aria-controls="dn-digest-grid">收起 ▴</button>
       </div>
-
-      <div class="dn-cat-bar" id="dn-cat-bar" role="tablist" aria-label="按业务板块筛选"></div>
-
-      <button type="button" id="dn-mobile-filter-toggle" class="dn-mobile-filter-toggle" aria-expanded="false" aria-controls="dn-sub-filters">
-        <span>更多筛选（区域 / 状态 / 归档）</span>
-        <span id="dn-mobile-filter-arrow">展开 ▾</span>
-      </button>
-
-      <div class="dn-sub-filters is-mobile-collapsed" id="dn-sub-filters">
-        <div class="dn-field">
-          <label for="dn-region-select">大洲与区域</label>
-          <select id="dn-region-select" class="dn-select">
-            <option value="">全部区域（全球全收）</option>
-            <option value="中国与亚太">中国与亚太</option>
-            <option value="欧洲">欧洲</option>
-            <option value="北美">北美</option>
-            <option value="中东与中亚">中东与中亚</option>
-            <option value="拉美">拉美</option>
-            <option value="非洲">非洲</option>
-            <option value="全球">全球跨区</option>
-          </select>
-        </div>
-
-        <div class="dn-field">
-          <label for="dn-status-select">动态性质与班型</label>
-          <select id="dn-status-select" class="dn-select">
-            <option value="">全部状态与班型</option>
-            <option value="已生效/实飞">已生效/实飞</option>
-            <option value="svc:定期正班">航线班型 · 定期正班</option>
-            <option value="svc:包机/加班">航线班型 · 包机/加班</option>
-            <option value="官宣定档">官宣定档</option>
-            <option value="运行预警">运行预警（罢工/受阻/合规）</option>
-            <option value="社媒线索/待核">社媒线索/待核</option>
-            <option value="机队/基建">机队/基建</option>
-            <option value="签约/合作">签约/合作</option>
-            <option value="数据/财报">数据/财报</option>
-            <option value="意向/规划">意向/规划（含备忘录）</option>
-          </select>
-        </div>
-
-        <div class="dn-field">
-          <label for="dn-window-select">时间范围与归档</label>
-          <select id="dn-window-select" class="dn-select">
-            <option value="all">当期全部活跃动态</option>
-            <option value="24h">最近 24 小时</option>
-            <option value="3d">最近 3 天</option>
-            <option value="7d">最近 7 天</option>
-          </select>
-        </div>
-      </div>
-
-      <div id="dn-copy-drawer" class="dn-copy-drawer" hidden>
-        <div class="dn-copy-drawer-head">
-          <span id="dn-copy-drawer-title">当前筛选简报文本（可直接全选复制）</span>
-          <button type="button" class="dn-btn" id="dn-copy-close" style="height:28px;padding:0 10px;font-size:0.75rem;">收起</button>
-        </div>
-        <textarea id="dn-copy-textarea" class="dn-copy-textarea" readonly aria-label="简报复制文本框"></textarea>
-      </div>
+      <div class="dn-digest-grid" id="dn-digest-grid"></div>
     </section>
 
-    <div class="dn-summary-bar" aria-live="polite">
-      <span id="dn-result-summary">正在加载全球空运每日动态…</span>
-      <span id="dn-toast" class="dn-toast" hidden></span>
-    </div>
+    <div class="dn-workspace">
+      <aside class="dn-glance-rail" id="dn-glance-rail" aria-label="运行预警与高频三字码看盘">
+        <section class="dn-widget dn-widget-alerts" id="dn-widget-alerts" aria-label="运行预警口岸挂牌">
+          <div class="dn-widget-head">
+            <div class="dn-widget-title-group">
+              <span class="dn-alert-dot" aria-hidden="true"></span>
+              <h2 class="dn-widget-title">运行预警挂牌</h2>
+            </div>
+            <button type="button" class="dn-widget-action" id="dn-btn-only-alerts">全部预警</button>
+          </div>
+          <p class="dn-widget-sub" id="dn-alerts-sub">近 7 天已核实异常口岸与空域（点口岸筛动态）</p>
+          <div class="dn-alert-list" id="dn-alert-list"></div>
+        </section>
 
-    <div id="dn-feed-container">
-      <noscript>
-        <div class="dn-empty">请启用浏览器 JavaScript 以浏览和筛选全球空运每日动态。</div>
-      </noscript>
+        <section class="dn-widget dn-widget-hot" id="dn-widget-hot" aria-label="高频口岸与航司快筛">
+          <div class="dn-widget-head">
+            <h2 class="dn-widget-title">高频三字码快筛</h2>
+            <div class="dn-hot-tabs" role="tablist" aria-label="高频统计周期">
+              <button type="button" class="dn-hot-tab is-active" data-hot-win="72h" role="tab" aria-selected="true">近 72h</button>
+              <button type="button" class="dn-hot-tab" data-hot-win="all" role="tab" aria-selected="false">当期</button>
+            </div>
+          </div>
+          <div class="dn-hot-group">
+            <div class="dn-hot-label"><span>活跃口岸</span><span>点三字码即筛</span></div>
+            <div class="dn-hot-chips" id="dn-hot-airports"></div>
+          </div>
+          <div class="dn-hot-group">
+            <div class="dn-hot-label"><span>活跃航司</span><span>再点取消筛选</span></div>
+            <div class="dn-hot-chips" id="dn-hot-carriers"></div>
+          </div>
+        </section>
+
+        <div class="dn-glance-mobile" id="dn-glance-mobile" aria-label="预警挂牌与热门快筛">
+          <div class="dn-gm-row" id="dn-gm-alerts-row"></div>
+          <div class="dn-gm-row" id="dn-gm-hot-row"></div>
+        </div>
+      </aside>
+
+      <div class="dn-main-col">
+        <section class="dn-console" aria-label="动态检索与多维筛选">
+          <div class="dn-search-row">
+            <div class="dn-search-wrap">
+              <input id="dn-search-input" class="dn-search-input" type="search" maxlength="48" placeholder="搜三字码、航司、GHA 或关键词" aria-label="搜索空运每日动态">
+            </div>
+            <div class="dn-action-btns">
+              <button type="button" class="dn-btn is-primary" id="dn-btn-copy">复制简报</button>
+              <button type="button" class="dn-btn is-tinted" id="dn-btn-share">分享链接</button>
+              <button type="button" class="dn-btn" id="dn-btn-reset">重置</button>
+            </div>
+          </div>
+
+          <div class="dn-cat-bar" id="dn-cat-bar" role="tablist" aria-label="按业务板块筛选"></div>
+
+          <button type="button" id="dn-mobile-filter-toggle" class="dn-mobile-filter-toggle" aria-expanded="false" aria-controls="dn-sub-filters">
+            <span>更多筛选（区域 / 状态 / 归档）</span>
+            <span id="dn-mobile-filter-arrow">展开 ▾</span>
+          </button>
+
+          <div class="dn-sub-filters is-mobile-collapsed" id="dn-sub-filters">
+            <div class="dn-field">
+              <label for="dn-region-select">大洲与区域</label>
+              <select id="dn-region-select" class="dn-select">
+                <option value="">全部区域（全球全收）</option>
+                <option value="中国与亚太">中国与亚太</option>
+                <option value="欧洲">欧洲</option>
+                <option value="北美">北美</option>
+                <option value="中东与中亚">中东与中亚</option>
+                <option value="拉美">拉美</option>
+                <option value="非洲">非洲</option>
+                <option value="全球">全球跨区</option>
+              </select>
+            </div>
+
+            <div class="dn-field">
+              <label for="dn-status-select">动态性质与班型</label>
+              <select id="dn-status-select" class="dn-select">
+                <option value="">全部状态与班型</option>
+                <option value="已生效/实飞">已生效/实飞</option>
+                <option value="svc:定期正班">航线班型 · 定期正班</option>
+                <option value="svc:包机/加班">航线班型 · 包机/加班</option>
+                <option value="官宣定档">官宣定档</option>
+                <option value="运行预警">运行预警（罢工/受阻/合规）</option>
+                <option value="社媒线索/待核">社媒线索/待核</option>
+                <option value="机队/基建">机队/基建</option>
+                <option value="签约/合作">签约/合作</option>
+                <option value="数据/财报">数据/财报</option>
+                <option value="意向/规划">意向/规划（含备忘录）</option>
+              </select>
+            </div>
+
+            <div class="dn-field">
+              <label for="dn-window-select">时间范围与归档</label>
+              <select id="dn-window-select" class="dn-select">
+                <option value="all">当期全部活跃动态</option>
+                <option value="24h">最近 24 小时</option>
+                <option value="3d">最近 3 天</option>
+                <option value="7d">最近 7 天</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="dn-copy-drawer" class="dn-copy-drawer" hidden>
+            <div class="dn-copy-drawer-head">
+              <span id="dn-copy-drawer-title">当前筛选简报文本（可直接全选复制）</span>
+              <button type="button" class="dn-btn" id="dn-copy-close" style="height:28px;padding:0 10px;font-size:0.75rem;">收起</button>
+            </div>
+            <textarea id="dn-copy-textarea" class="dn-copy-textarea" readonly aria-label="简报复制文本框"></textarea>
+          </div>
+        </section>
+
+        <div class="dn-summary-bar" aria-live="polite">
+          <span id="dn-result-summary">正在加载全球空运每日动态…</span>
+          <span id="dn-toast" class="dn-toast" hidden></span>
+        </div>
+
+        <div id="dn-feed-container">
+          <noscript>
+            <div class="dn-empty">请启用浏览器 JavaScript 以浏览和筛选全球空运每日动态。</div>
+          </noscript>
+        </div>
+      </div>
     </div>
 
     <div class="dn-disclaimer">
@@ -900,7 +1717,7 @@
   </footer>
 
   <script src="daily-news-data.js?v=20261221-1028" defer></script>
-  <script src="daily-news.js?v=20261221-1" defer></script>
+  <script src="daily-news.js?v=20261221-2" defer></script>
   <script src="feedback-board.js?v=20261220-1" defer></script>
   <script src="site-analytics.js?v=20261220-2" defer></script>
 </body>

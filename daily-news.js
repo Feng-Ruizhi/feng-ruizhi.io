@@ -1,4 +1,4 @@
-/* 全球空运每日动态前端交互脚本（纯静态零依赖，支持 URL Hash 双向状态恢复、按月异步归档与纯文本简报复制） */
+/* 全球空运每日动态前端交互脚本（纯静态零依赖，支持今日核心速览、Glance 预警与热词看板、URL Hash 双向状态恢复、按月异步归档与简报复制） */
 (function () {
   "use strict";
 
@@ -13,6 +13,19 @@
     { key: "市场与货代", label: "市场与货代" }
   ];
 
+  // airports.html 已建模 12 座海外与枢纽口岸白名单（未建模口岸一律导向 routes.html#q=XXX）
+  var MODELED_GROUND_AIRPORTS = {
+    FRA: 1, AMS: 1, LGG: 1, CDG: 1, LHR: 1,
+    LAX: 1, ORD: 1, JFK: 1, MIA: 1,
+    HKG: 1, SIN: 1, DXB: 1
+  };
+
+  var CHINA_GATEWAYS = {
+    PVG: 1, SHA: 1, SZX: 1, CAN: 1, HKG: 1, MFM: 1, TPE: 1, KHH: 1, EHU: 1,
+    PEK: 1, PKX: 1, TFU: 1, CTU: 1, CGO: 1, NGB: 1, HGH: 1, XMN: 1, URC: 1,
+    WUX: 1, NKG: 1, TAO: 1, CKG: 1, XIY: 1, DLC: 1, TSN: 1, FOC: 1, KMG: 1, CSX: 1, WUH: 1
+  };
+
   var state = {
     q: "",
     cat: "",
@@ -20,6 +33,8 @@
     status: "",
     win: "all",
     focusId: "",
+    hotWin: "72h",
+    digestCollapsed: false,
     activeItems: [],
     archiveByMonth: {},
     archiveLoaded: {},
@@ -49,6 +64,28 @@
     if (statusTag === "意向/规划") return "plan";
     if (statusTag === "数据/财报") return "data";
     return "ok";
+  }
+
+  function digestTone(item) {
+    if (!item) return "route";
+    if (item.statusTag === "运行预警" || item.category === "突发与异常") return "warn";
+    if (item.category === "海关与合规") return "customs";
+    if (item.category === "GHA 与货站" || item.category === "机场与口岸") return "port";
+    if (item.category === "航线与运力") return "route";
+    return "fleet";
+  }
+
+  function shortCategoryLabel(item) {
+    if (!item) return "重点";
+    if (item.statusTag === "运行预警") return "运行预警";
+    var c = item.category || "";
+    if (c === "突发与异常") return "异常通报";
+    if (c === "航线与运力") return item.serviceType ? ("航线 · " + item.serviceType) : "航线运力";
+    if (c === "海关与合规") return "海关合规";
+    if (c === "GHA 与货站") return "GHA 货站";
+    if (c === "机场与口岸") return "机场口岸";
+    if (c === "航司与机队") return "航司机队";
+    return "市场看点";
   }
 
   function isSafeHttpUrl(rawUrl) {
@@ -107,7 +144,6 @@
     var nextStr = params.toString();
     var curHash = (window.location.hash || "").replace(/^#/, "");
     if (!nextStr) {
-      // 若当前是普通 DOM 锚点（不含 =），不要覆盖，防止跳锚点失效
       if (curHash && curHash.indexOf("=") === -1) return;
       if (curHash) {
         history.replaceState(null, "", window.location.pathname + window.location.search);
@@ -121,7 +157,6 @@
 
   function getReferenceNowTs() {
     var nowSec = Math.floor(Date.now() / 1000);
-    // 始终按真实当前时间衡量 24h / 3d / 7d（仅在本机系统时钟明显落后于数据生成时间时回退至数据时间戳）
     if (state.updatedTs && nowSec < state.updatedTs - 3600) {
       return state.updatedTs;
     }
@@ -136,6 +171,30 @@
       }
     }
     return state.activeItems;
+  }
+
+  function itemMatchesQuery(item, qStr) {
+    if (!qStr) return true;
+    var tokens = qStr.toLowerCase().split(/\s+/).filter(Boolean);
+    var hay = [
+      item.title || "",
+      item.rawTitle || "",
+      item.summary || "",
+      item.highlight || "",
+      item.category || "",
+      item.region || "",
+      item.statusTag || "",
+      item.serviceType || "",
+      (item.airports || []).join(" "),
+      (item.carriers || []).join(" "),
+      (item.ghas || []).join(" "),
+      (item.sources || []).map(function (s) { return s.name || ""; }).join(" ")
+    ].join(" ").toLowerCase();
+
+    for (var t = 0; t < tokens.length; t++) {
+      if (hay.indexOf(tokens[t]) === -1) return false;
+    }
+    return true;
   }
 
   function matchesBaseFilters(item, ignoreCat) {
@@ -158,27 +217,7 @@
       }
     }
 
-    if (state.q) {
-      var tokens = state.q.toLowerCase().split(/\s+/).filter(Boolean);
-      var hay = [
-        item.title || "",
-        item.rawTitle || "",
-        item.summary || "",
-        item.highlight || "",
-        item.category || "",
-        item.region || "",
-        item.statusTag || "",
-        item.serviceType || "",
-        (item.airports || []).join(" "),
-        (item.carriers || []).join(" "),
-        (item.ghas || []).join(" "),
-        (item.sources || []).map(function (s) { return s.name || ""; }).join(" ")
-      ].join(" ").toLowerCase();
-
-      for (var t = 0; t < tokens.length; t++) {
-        if (hay.indexOf(tokens[t]) === -1) return false;
-      }
-    }
+    if (state.q && !itemMatchesQuery(item, state.q)) return false;
     return true;
   }
 
@@ -191,6 +230,665 @@
     showToast._timer = setTimeout(function () {
       el.hidden = true;
     }, 3200);
+  }
+
+  /* ================= #1 今日 3 条核心看点速览（Folo Timeline Digest） ================= */
+  function selectDigestItems() {
+    var basePool = state.win.indexOf("month:") === 0 ? getCurrentPool() : state.activeItems;
+    if (!basePool.length) return { list: [], scopeLabel: "暂无动态" };
+
+    var cleanPool = basePool.filter(function (x) {
+      if (!x || !x.title) return false;
+      if (/空缺正文|泛标题/.test(x.title)) return false;
+      return true;
+    });
+    if (!cleanPool.length) cleanPool = basePool.slice();
+
+    var maxTs = cleanPool.reduce(function (m, x) { return Math.max(m, x.pubTs || 0); }, 0);
+    var scopeLabel = "近 36h 多维提炼 · 点卡片定位原文";
+    var candidates = cleanPool.filter(function (x) { return (x.pubTs || 0) >= maxTs - 36 * 3600; });
+    if (state.win.indexOf("month:") === 0) {
+      scopeLabel = state.win.slice(6) + " 归档核心提炼 · 点卡片定位原文";
+      candidates = cleanPool.slice(0, 40);
+    } else if (candidates.length < 5) {
+      candidates = cleanPool.filter(function (x) { return (x.pubTs || 0) >= maxTs - 72 * 3600; });
+      scopeLabel = "近 72h 多维提炼 · 点卡片定位原文";
+      if (candidates.length < 4) {
+        candidates = cleanPool.slice(0, 15);
+        scopeLabel = "当期重点提炼 · 点卡片定位原文";
+      }
+    }
+
+    function scoreDigest(x) {
+      var isSocial = Boolean(x.isSocialLead || x.statusTag === "社媒线索/待核");
+      var indep = x.independentSourceCount !== undefined ? x.independentSourceCount : (x.sourceCount || 1);
+      var hasCnPort = Array.isArray(x.airports) && x.airports.some(function (a) { return Boolean(CHINA_GATEWAYS[a]); });
+      var s = 0;
+      if (x.statusTag === "运行预警" || x.category === "突发与异常") s += 9;
+      else if (x.category === "海关与合规") s += 7;
+      else if (x.category === "航线与运力" && (x.statusTag === "已生效/实飞" || x.statusTag === "官宣定档")) s += 7;
+      else if (x.category === "GHA 与货站" || x.category === "航司与机队") s += 5;
+      else if (x.category === "机场与口岸") s += 4;
+      else s += 2;
+
+      if (x.serviceType === "定期正班" || x.serviceType === "包机/加班") s += 2;
+      if (hasCnPort) s += 3;
+      if (indep >= 2) s += 4;
+      if (indep >= 3) s += 1;
+      if ((x.airports && x.airports.length) || (x.carriers && x.carriers.length)) s += 2;
+      if ((x.pubTs || 0) >= maxTs - 18 * 3600) s += 3;
+      else if ((x.pubTs || 0) >= maxTs - 26 * 3600) s += 1;
+
+      if (x.statusTag === "意向/规划") s -= 3;
+      if (/任命|董事会|更替|首席|副总裁/.test(x.title || "")) s -= 5;
+      if (isSocial) s -= 9;
+      return s;
+    }
+
+    var ranked = candidates.slice().sort(function (a, b) {
+      var d = scoreDigest(b) - scoreDigest(a);
+      if (d !== 0) return d;
+      return (b.pubTs || 0) - (a.pubTs || 0);
+    });
+
+    var picked = [];
+    var usedCats = {};
+    var usedAirports = {};
+    var usedCatRegion = {};
+
+    function hasOverlapPort(it) {
+      var aps = Array.isArray(it.airports) ? it.airports : [];
+      for (var i = 0; i < aps.length; i++) {
+        if (usedAirports[aps[i]]) return true;
+      }
+      return false;
+    }
+
+    function markPicked(it) {
+      picked.push(it);
+      usedCats[it.category || ""] = true;
+      usedCatRegion[(it.category || "") + "|" + (it.region || "")] = true;
+      (it.airports || []).forEach(function (a) { usedAirports[a] = true; });
+    }
+
+    // 第一轮：严格要求 3 条覆盖 3 个不同业务板块且口岸不撞车（杜绝同一场暴雪占 2 席）
+    ranked.forEach(function (it) {
+      if (picked.length >= 3) return;
+      var isSocial = Boolean(it.isSocialLead || it.statusTag === "社媒线索/待核");
+      if (isSocial && ranked.length > 3) return;
+      if (usedCats[it.category || ""]) return;
+      if (hasOverlapPort(it)) return;
+      markPicked(it);
+    });
+
+    // 第二轮兜底：放宽同板块限制，但仍防同区域同板块与同口岸重复
+    if (picked.length < 3) {
+      ranked.forEach(function (it) {
+        if (picked.length >= 3 || picked.indexOf(it) !== -1) return;
+        var crKey = (it.category || "") + "|" + (it.region || "");
+        if (usedCatRegion[crKey] || hasOverlapPort(it)) return;
+        markPicked(it);
+      });
+    }
+
+    if (picked.length < 3) {
+      ranked.forEach(function (it) {
+        if (picked.length < 3 && picked.indexOf(it) === -1) {
+          markPicked(it);
+        }
+      });
+    }
+
+    // 按晨会看盘固定阅读动线排序：01 运行预警/突发 → 02 海关合规 → 03 航线运力 → 口岸货站/机队
+    var TONE_ORDER = { warn: 1, customs: 2, route: 3, port: 4, fleet: 5 };
+    picked.sort(function (a, b) {
+      var oa = TONE_ORDER[digestTone(a)] || 9;
+      var ob = TONE_ORDER[digestTone(b)] || 9;
+      if (oa !== ob) return oa - ob;
+      return (b.pubTs || 0) - (a.pubTs || 0);
+    });
+
+    return { list: picked, scopeLabel: scopeLabel };
+  }
+
+  function focusNewsCardById(targetId) {
+    if (!targetId) return;
+    var pool = getCurrentPool();
+    var targetItem = null;
+    for (var i = 0; i < pool.length; i++) {
+      if (pool[i] && pool[i].id === targetId) {
+        targetItem = pool[i];
+        break;
+      }
+    }
+    if (!targetItem) {
+      for (var j = 0; j < state.activeItems.length; j++) {
+        if (state.activeItems[j] && state.activeItems[j].id === targetId) {
+          targetItem = state.activeItems[j];
+          state.win = "all";
+          break;
+        }
+      }
+    }
+
+    var unlockedFilter = false;
+    if (targetItem && !matchesBaseFilters(targetItem, false)) {
+      state.q = "";
+      state.cat = "";
+      state.region = "";
+      state.status = "";
+      if (state.win === "24h" || state.win === "3d" || state.win === "7d") {
+        state.win = "all";
+      }
+      unlockedFilter = true;
+    }
+
+    state.focusId = targetId;
+    syncStateToHash();
+    renderAll();
+    if (unlockedFilter) {
+      showToast("已重置筛选并定位至该重点动态");
+    }
+  }
+
+  function renderDigestPanel() {
+    var section = document.getElementById("dn-digest");
+    var grid = document.getElementById("dn-digest-grid");
+    var scopeEl = document.getElementById("dn-digest-scope");
+    var toggleBtn = document.getElementById("dn-digest-toggle");
+    if (!section || !grid) return;
+
+    var res = selectDigestItems();
+    if (!res.list.length) {
+      section.hidden = true;
+      return;
+    }
+    section.hidden = false;
+    if (scopeEl) scopeEl.textContent = res.scopeLabel;
+
+    section.classList.toggle("is-collapsed", state.digestCollapsed);
+    grid.hidden = state.digestCollapsed;
+    if (toggleBtn) {
+      toggleBtn.setAttribute("aria-expanded", state.digestCollapsed ? "false" : "true");
+      toggleBtn.textContent = state.digestCollapsed ? "展开 ▾" : "收起 ▴";
+    }
+
+    grid.textContent = "";
+    res.list.forEach(function (it, idx) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dn-digest-card" + (state.focusId === it.id ? " is-focused" : "");
+      btn.dataset.tone = digestTone(it);
+
+      var meta = document.createElement("div");
+      meta.className = "dn-digest-meta";
+
+      var metaLeft = document.createElement("div");
+      metaLeft.className = "dn-digest-meta-left";
+
+      var num = document.createElement("span");
+      num.className = "dn-digest-num";
+      num.textContent = "0" + (idx + 1);
+
+      var tag = document.createElement("span");
+      tag.className = "dn-digest-tag";
+      tag.textContent = shortCategoryLabel(it);
+
+      metaLeft.append(num, tag);
+
+      var tm = document.createElement("span");
+      tm.className = "dn-digest-time";
+      var bjt = String(it.publishedBjt || it.publishedDate || "");
+      tm.textContent = bjt.length >= 16 ? bjt.slice(5, 16) : bjt;
+
+      meta.append(metaLeft, tm);
+
+      var titleEl = document.createElement("div");
+      titleEl.className = "dn-digest-card-title";
+      titleEl.textContent = it.title || "";
+
+      var pointEl = document.createElement("div");
+      pointEl.className = "dn-digest-card-point";
+      pointEl.textContent = it.highlight || it.summary || "";
+
+      var foot = document.createElement("div");
+      foot.className = "dn-digest-foot";
+
+      var tokens = [];
+      if (Array.isArray(it.airports) && it.airports.length) {
+        tokens.push(it.airports.slice(0, 3).join(" · "));
+      }
+      if (Array.isArray(it.carriers) && it.carriers.length) {
+        tokens.push(it.carriers.slice(0, 2).join(" · "));
+      }
+      if (!tokens.length && Array.isArray(it.ghas) && it.ghas.length) {
+        tokens.push(it.ghas.slice(0, 2).join(" · "));
+      }
+      if (!tokens.length && it.region) {
+        tokens.push(it.region);
+      }
+      var indep = it.independentSourceCount !== undefined ? it.independentSourceCount : (it.sourceCount || 1);
+      if (indep >= 2) {
+        tokens.push("多源(" + indep + ")");
+      }
+
+      var codesEl = document.createElement("span");
+      codesEl.className = "dn-digest-codes";
+      codesEl.textContent = tokens.join(" ｜ ");
+
+      var ctaEl = document.createElement("span");
+      ctaEl.className = "dn-digest-cta";
+      ctaEl.textContent = "定位 ↓";
+
+      foot.append(codesEl, ctaEl);
+      btn.append(meta, titleEl, pointEl, foot);
+
+      btn.addEventListener("click", function () {
+        focusNewsCardById(it.id);
+      });
+
+      grid.appendChild(btn);
+    });
+  }
+
+  /* ================= #2 Glance 运行预警口岸挂牌 & 高频三字码快筛 ================= */
+  function extractAffectedAlertPorts(item) {
+    var aps = Array.isArray(item.airports) ? item.airports : [];
+    if (!aps.length) return [];
+    var title = String(item.title || "");
+    var inTitle = aps.filter(function (code) {
+      if (title.indexOf(code) === -1) return false;
+      // 排除“飞往DEL / 直飞XXX”中仅作为正常出港目的站提及的三字码
+      var destOnlyRe = new RegExp("(?:飞往|发往|前往|直飞)\\s*" + code + "(?![A-Z])");
+      if (destOnlyRe.test(title) && aps.length > 1) return false;
+      return true;
+    });
+    return inTitle.length ? inTitle : [aps[0]];
+  }
+
+  function compactAlertReason(rawTitle, code) {
+    var s = String(rawTitle || "").trim();
+    if (code) {
+      s = s.replace(new RegExp("^[^，,]{0,6}" + code + "(?:机场|口岸)?"), "");
+    }
+    s = s.replace(/^[，,、：\s]+/, "");
+    return s || String(rawTitle || "");
+  }
+
+  function shortMobileAlertTag(rawTitle) {
+    var t = String(rawTitle || "");
+    if (/地面停飞|流控/.test(t)) return "地面停飞";
+    if (/暴雪|大雪|除冰|冰雪/.test(t)) return "冰雪受阻";
+    if (/罢工/.test(t)) return "罢工预警";
+    if (/冲出.*跑道|单跑道|跑道/.test(t)) return "跑道受限";
+    if (/空域|停航|关闭/.test(t)) return "空域受限";
+    if (/台风|飓风|暴雨|大雾/.test(t)) return "天气预警";
+    return "运行预警";
+  }
+
+  function collectGlanceAlerts(pool) {
+    var refTs = getReferenceNowTs();
+    var cutoff7d = refTs - 7 * 24 * 3600;
+    var allAlertsCount = 0;
+    var recentAlerts = [];
+
+    pool.forEach(function (it) {
+      if (!it || it.statusTag !== "运行预警") return;
+      allAlertsCount += 1;
+      var isSocial = Boolean(it.isSocialLead || it.statusTag === "社媒线索/待核");
+      if (!isSocial && (it.pubTs || 0) >= cutoff7d) {
+        recentAlerts.push(it);
+      }
+    });
+
+    if (!recentAlerts.length) {
+      recentAlerts = pool.filter(function (it) {
+        return it && it.statusTag === "运行预警" && !it.isSocialLead;
+      }).slice(0, 6);
+    }
+
+    var portMap = {};
+    var portRows = [];
+    var regionalRows = [];
+
+    recentAlerts.forEach(function (it) {
+      var ports = extractAffectedAlertPorts(it);
+      if (ports.length) {
+        ports.forEach(function (code) {
+          if (!portMap[code]) {
+            portMap[code] = {
+              kind: "port",
+              code: code,
+              leadItem: it,
+              count: 1,
+              shortReason: compactAlertReason(it.title, code),
+              mobileTag: shortMobileAlertTag(it.title),
+              dateStr: String(it.publishedDate || "").slice(5)
+            };
+            portRows.push(portMap[code]);
+          } else {
+            portMap[code].count += 1;
+          }
+        });
+      } else if (it.category === "突发与异常" && regionalRows.length < 2) {
+        regionalRows.push({
+          kind: "region",
+          code: it.region && it.region.length <= 3 ? it.region : "区域",
+          leadItem: it,
+          count: 1,
+          shortReason: it.title || "",
+          mobileTag: shortMobileAlertTag(it.title),
+          dateStr: String(it.publishedDate || "").slice(5)
+        });
+      }
+    });
+
+    var combined = portRows.slice(0, 6);
+    if (combined.length < 6 && regionalRows.length) {
+      combined = combined.concat(regionalRows.slice(0, 6 - combined.length));
+    }
+
+    return {
+      totalAlertCount: allAlertsCount,
+      rows: combined,
+      alertPortSet: portMap
+    };
+  }
+
+  function collectGlanceHotspots(pool) {
+    var maxTs = pool.reduce(function (m, x) { return Math.max(m, x.pubTs || 0); }, 0);
+    var use72h = state.hotWin === "72h" && state.win.indexOf("month:") !== 0;
+    var subPool = use72h
+      ? pool.filter(function (x) { return (x.pubTs || 0) >= maxTs - 72 * 3600; })
+      : pool;
+    if (use72h && subPool.length < 6) {
+      subPool = pool;
+    }
+
+    var apCounts = {};
+    var crCounts = {};
+    subPool.forEach(function (it) {
+      (it.airports || []).forEach(function (ap) {
+        apCounts[ap] = (apCounts[ap] || 0) + 1;
+      });
+      (it.carriers || []).forEach(function (cr) {
+        crCounts[cr] = (crCounts[cr] || 0) + 1;
+      });
+    });
+
+    var topAirports = Object.keys(apCounts)
+      .map(function (k) { return { code: k, count: apCounts[k] }; })
+      .sort(function (a, b) { return b.count - a.count || a.code.localeCompare(b.code); })
+      .slice(0, 8);
+
+    var topCarriers = Object.keys(crCounts)
+      .map(function (k) { return { code: k, count: crCounts[k] }; })
+      .sort(function (a, b) { return b.count - a.count || a.code.localeCompare(b.code); })
+      .slice(0, 8);
+
+    return {
+      airports: topAirports,
+      carriers: topCarriers
+    };
+  }
+
+  function toggleAlertPortFilter(code) {
+    var isSame = state.q.trim().toUpperCase() === code.toUpperCase() && state.status === "运行预警";
+    if (isSame) {
+      state.q = "";
+      state.status = "";
+    } else {
+      state.q = code;
+      state.status = "运行预警";
+      state.cat = "";
+      state.region = "";
+      if (state.win === "24h" || state.win === "3d") {
+        state.win = "all";
+      }
+    }
+    state.focusId = "";
+    syncStateToHash();
+    renderAll();
+  }
+
+  function toggleAllAlertsFilter() {
+    if (state.status === "运行预警" && !state.q) {
+      state.status = "";
+    } else {
+      state.status = "运行预警";
+      state.q = "";
+      state.cat = "";
+      if (state.win === "24h") {
+        state.win = "all";
+      }
+    }
+    state.focusId = "";
+    syncStateToHash();
+    renderAll();
+  }
+
+  function toggleHotCodeFilter(code) {
+    var curQ = state.q.trim().toUpperCase();
+    if (curQ === code.toUpperCase() && state.status !== "运行预警") {
+      state.q = "";
+      state.focusId = "";
+      syncStateToHash();
+      renderAll();
+      return;
+    }
+
+    state.q = code;
+    state.focusId = "";
+    if (state.hotWin === "72h" && state.win === "24h") {
+      state.win = "all";
+    }
+    // 若原先锁了“运行预警”或窄板块导致该热门三字码命中 0 条，自动解开冲突过滤条件
+    var hitWithCurrent = getCurrentPool().filter(function (it) { return matchesBaseFilters(it, false); });
+    if (!hitWithCurrent.length) {
+      state.cat = "";
+      state.region = "";
+      state.status = "";
+      if (state.win === "24h" || state.win === "3d" || state.win === "7d") {
+        state.win = "all";
+      }
+    }
+    syncStateToHash();
+    renderAll();
+  }
+
+  function renderGlanceRail() {
+    var pool = getCurrentPool();
+    var alertInfo = collectGlanceAlerts(pool);
+    var hotInfo = collectGlanceHotspots(pool);
+
+    var onlyAlertsBtn = document.getElementById("dn-btn-only-alerts");
+    var alertListEl = document.getElementById("dn-alert-list");
+    var hotAirportsEl = document.getElementById("dn-hot-airports");
+    var hotCarriersEl = document.getElementById("dn-hot-carriers");
+    var gmAlertsRow = document.getElementById("dn-gm-alerts-row");
+    var gmHotRow = document.getElementById("dn-gm-hot-row");
+
+    var isAllAlertsActive = state.status === "运行预警" && !state.q;
+    if (onlyAlertsBtn) {
+      onlyAlertsBtn.textContent = "全部预警 (" + alertInfo.totalAlertCount + ")";
+      onlyAlertsBtn.classList.toggle("is-active", isAllAlertsActive);
+    }
+
+    // 同步近 72h / 当期 tab 状态
+    var hotTabs = document.querySelectorAll(".dn-hot-tab[data-hot-win]");
+    Array.prototype.forEach.call(hotTabs, function (tab) {
+      var active = tab.dataset.hotWin === state.hotWin;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", active ? "true" : "false");
+    });
+
+    if (alertListEl) {
+      alertListEl.textContent = "";
+      if (!alertInfo.rows.length) {
+        var emptyEl = document.createElement("div");
+        emptyEl.className = "dn-alert-empty";
+        emptyEl.textContent = "近 7 天暂无口岸运行预警";
+        alertListEl.appendChild(emptyEl);
+      } else {
+        alertInfo.rows.forEach(function (row) {
+          var rowActive = row.kind === "port"
+            ? (state.q.trim().toUpperCase() === row.code.toUpperCase() && state.status === "运行预警")
+            : (state.focusId === row.leadItem.id);
+
+          var wrap = document.createElement("div");
+          wrap.className = "dn-alert-row" + (rowActive ? " is-active" : "");
+
+          var mainBtn = document.createElement("button");
+          mainBtn.type = "button";
+          mainBtn.className = "dn-alert-main";
+          mainBtn.title = (row.leadItem.title || "") + (row.leadItem.highlight ? ("\n提示：" + row.leadItem.highlight) : "");
+
+          var codeBadge = document.createElement("span");
+          codeBadge.className = "dn-alert-code" + (row.kind === "region" ? " is-region-code" : "");
+          codeBadge.textContent = row.code;
+
+          var infoBox = document.createElement("span");
+          infoBox.className = "dn-alert-info";
+
+          var reasonEl = document.createElement("span");
+          reasonEl.className = "dn-alert-reason";
+          reasonEl.textContent = row.shortReason;
+
+          var dateEl = document.createElement("span");
+          dateEl.className = "dn-alert-date";
+          dateEl.textContent = (row.dateStr || "近期") + (row.count > 1 ? (" · " + row.count + " 条通报") : "");
+
+          infoBox.append(reasonEl, dateEl);
+          mainBtn.append(codeBadge, infoBox);
+
+          mainBtn.addEventListener("click", function () {
+            if (row.kind === "port") {
+              toggleAlertPortFilter(row.code);
+            } else {
+              focusNewsCardById(row.leadItem.id);
+            }
+          });
+
+          wrap.appendChild(mainBtn);
+
+          if (row.kind === "port") {
+            var jumpLink = document.createElement("a");
+            jumpLink.className = "dn-alert-jump";
+            if (MODELED_GROUND_AIRPORTS[row.code]) {
+              jumpLink.href = "airports.html#airport=" + encodeURIComponent(row.code);
+              jumpLink.textContent = "档案 ↗";
+              jumpLink.title = "查看 " + row.code + " 机场地面实操档案";
+            } else {
+              jumpLink.href = "routes.html#q=" + encodeURIComponent(row.code);
+              jumpLink.textContent = "航线 ↗";
+              jumpLink.title = "检索 " + row.code + " 直飞与中转航线";
+            }
+            wrap.appendChild(jumpLink);
+          }
+
+          alertListEl.appendChild(wrap);
+        });
+      }
+    }
+
+    function fillHotChips(container, items, checkAlertSet) {
+      if (!container) return;
+      container.textContent = "";
+      if (!items.length) {
+        var none = document.createElement("span");
+        none.style.fontSize = "0.75rem";
+        none.style.color = "var(--muted)";
+        none.textContent = "暂无高频标签";
+        container.appendChild(none);
+        return;
+      }
+      var curQ = state.q.trim().toUpperCase();
+      items.forEach(function (entry) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        var isActive = curQ === entry.code.toUpperCase() && state.status !== "运行预警";
+        btn.className = "dn-hot-chip" + (isActive ? " is-active" : "");
+
+        if (checkAlertSet && alertInfo.alertPortSet[entry.code]) {
+          var warnDot = document.createElement("span");
+          warnDot.className = "dn-hot-chip-warn";
+          warnDot.title = entry.code + " 近 7 天存在运行预警";
+          btn.appendChild(warnDot);
+        }
+
+        var codeSpan = document.createElement("span");
+        codeSpan.textContent = entry.code;
+
+        var cntSpan = document.createElement("span");
+        cntSpan.className = "dn-hot-chip-cnt";
+        cntSpan.textContent = String(entry.count);
+
+        btn.append(codeSpan, cntSpan);
+        btn.addEventListener("click", function () {
+          toggleHotCodeFilter(entry.code);
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    fillHotChips(hotAirportsEl, hotInfo.airports, true);
+    fillHotChips(hotCarriersEl, hotInfo.carriers, false);
+
+    // 移动端紧凑双横滑条（确保 390×844 首屏即见且不撑爆高度）
+    if (gmAlertsRow) {
+      gmAlertsRow.textContent = "";
+      var leadWarn = document.createElement("span");
+      leadWarn.className = "dn-gm-lead is-warn";
+      leadWarn.textContent = "预警";
+      gmAlertsRow.appendChild(leadWarn);
+
+      alertInfo.rows.forEach(function (row) {
+        var pill = document.createElement("button");
+        pill.type = "button";
+        var active = row.kind === "port"
+          ? (state.q.trim().toUpperCase() === row.code.toUpperCase() && state.status === "运行预警")
+          : (state.focusId === row.leadItem.id);
+        pill.className = "dn-gm-pill is-alert-pill" + (active ? " is-active" : "");
+        pill.textContent = row.code + " · " + row.mobileTag;
+        pill.addEventListener("click", function () {
+          if (row.kind === "port") {
+            toggleAlertPortFilter(row.code);
+          } else {
+            focusNewsCardById(row.leadItem.id);
+          }
+        });
+        gmAlertsRow.appendChild(pill);
+      });
+
+      var allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "dn-gm-pill is-alert-pill" + (isAllAlertsActive ? " is-active" : "");
+      allBtn.textContent = "全部预警(" + alertInfo.totalAlertCount + ")";
+      allBtn.addEventListener("click", toggleAllAlertsFilter);
+      gmAlertsRow.appendChild(allBtn);
+    }
+
+    if (gmHotRow) {
+      gmHotRow.textContent = "";
+      var leadHot = document.createElement("span");
+      leadHot.className = "dn-gm-lead is-hot";
+      leadHot.textContent = "热词";
+      gmHotRow.appendChild(leadHot);
+
+      var curUpper = state.q.trim().toUpperCase();
+      var mergedHot = hotInfo.airports.slice(0, 6).concat(hotInfo.carriers.slice(0, 4));
+      mergedHot.forEach(function (entry) {
+        var pill = document.createElement("button");
+        pill.type = "button";
+        var active = curUpper === entry.code.toUpperCase() && state.status !== "运行预警";
+        pill.className = "dn-gm-pill is-hot-pill" + (active ? " is-active" : "");
+        pill.textContent = entry.code + " " + entry.count;
+        pill.addEventListener("click", function () {
+          toggleHotCodeFilter(entry.code);
+        });
+        gmHotRow.appendChild(pill);
+      });
+    }
   }
 
   function renderCategoryBar() {
@@ -422,7 +1120,6 @@
       return;
     }
 
-    // 按日期分组渲染
     var groups = [];
     var groupMap = {};
     filtered.forEach(function (it) {
@@ -490,12 +1187,13 @@
       if (stSel.value !== state.status) stSel.value = state.status;
     }
     if (winSel && winSel.value !== state.win) {
-      // 如果 URL 传了未知值，回退到 all
       var hasOpt = Array.prototype.some.call(winSel.options, function (o) { return o.value === state.win; });
       if (!hasOpt) state.win = "all";
       winSel.value = state.win;
     }
 
+    renderDigestPanel();
+    renderGlanceRail();
     renderCategoryBar();
     var filtered = getFilteredItems();
     renderFeedList(filtered);
@@ -599,7 +1297,6 @@
         renderAll();
       })
       .catch(function () {
-        // file:// 本地直接双击时 fetch 受浏览器同源限制，锁定退回内嵌数据；线上 http(s) 保留 false 以便网络恢复后重试
         state.archiveLoaded[monthKey] = (window.location.protocol === "file:");
         state.archiveByMonth[monthKey] = state.activeItems.filter(function (x) {
           return (x.publishedDate || "").slice(0, 7) === monthKey;
@@ -622,7 +1319,6 @@
             maybeLoadArchiveMonth(m[1], true);
             return;
           }
-          // 若首发月末已归并入次月归档且首月文件已清空，自动顺延尝试次月归档
           var nm = nextMonthKey(m[1]);
           if (nm && Array.prototype.some.call(winSel.options, function (o) { return o.value === "month:" + nm; })) {
             state.win = "month:" + nm;
@@ -648,7 +1344,12 @@
     var parsedUpdated = data.updatedAtUtc ? Date.parse(data.updatedAtUtc) : NaN;
     state.updatedTs = isFinite(parsedUpdated) ? Math.floor(parsedUpdated / 1000) : 0;
 
-    // 填充 KPI 指标条（动态校验云端同步鲜度，避免停更仍常亮绿灯；24h 严格按真实当前时间衡量）
+    try {
+      if (window.sessionStorage && sessionStorage.getItem("frz_dn_digest_collapsed") === "1") {
+        state.digestCollapsed = true;
+      }
+    } catch (_e) {}
+
     var elHealthPill = document.getElementById("dn-kpi-health");
     var elHealthText = document.getElementById("dn-kpi-health-text");
     var elLiveDot = document.getElementById("dn-live-dot");
@@ -699,7 +1400,6 @@
     if (el24h) el24h.textContent = cnt24h + " 条";
     if (elMulti) elMulti.textContent = cntMulti + " 起事件";
 
-    // 动态注入按月归档下拉项
     var winSel = document.getElementById("dn-window-select");
     if (winSel && Array.isArray(data.archiveMonths)) {
       data.archiveMonths.forEach(function (m) {
@@ -722,6 +1422,32 @@
     var drawer = document.getElementById("dn-copy-drawer");
     var drawerClose = document.getElementById("dn-copy-close");
     var textarea = document.getElementById("dn-copy-textarea");
+    var digestToggle = document.getElementById("dn-digest-toggle");
+    var onlyAlertsBtn = document.getElementById("dn-btn-only-alerts");
+
+    if (digestToggle) {
+      digestToggle.addEventListener("click", function () {
+        state.digestCollapsed = !state.digestCollapsed;
+        try {
+          if (window.sessionStorage) {
+            sessionStorage.setItem("frz_dn_digest_collapsed", state.digestCollapsed ? "1" : "0");
+          }
+        } catch (_e) {}
+        renderDigestPanel();
+      });
+    }
+
+    if (onlyAlertsBtn) {
+      onlyAlertsBtn.addEventListener("click", toggleAllAlertsFilter);
+    }
+
+    var hotTabs = document.querySelectorAll(".dn-hot-tab[data-hot-win]");
+    Array.prototype.forEach.call(hotTabs, function (tab) {
+      tab.addEventListener("click", function () {
+        state.hotWin = tab.dataset.hotWin || "72h";
+        renderGlanceRail();
+      });
+    });
 
     if (qInput) {
       qInput.addEventListener("input", function () {
