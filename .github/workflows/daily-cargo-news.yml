@@ -1,9 +1,7 @@
 name: Daily Global Air Cargo News
 
 on:
-  schedule:
-    # 北京时间每日 07:45（UTC 23:45）与 21:45（UTC 13:45）各自动巡检归并一次
-    - cron: "45 13,23 * * *"
+  # 由 VPS (vps-claude) systemd 定时器于北京时间每日 07:45 / 21:45 准点触发 workflow_dispatch（规避 GitHub Actions schedule 2.5~4.5 小时排队延迟）
   workflow_dispatch:
     inputs:
       lookback_hours:
