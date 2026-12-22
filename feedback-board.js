@@ -9,6 +9,14 @@
   var CALIBRATION_LOG = [
     {
       date: "2026-12-22",
+      scope: "MS (077)",
+      tag: "新专馆并网与时刻校准",
+      tone: "blue",
+      title: "埃及航空与货运 (MS·077) 专馆并网：URC 定期首航挂牌时刻、PVG 双班号与 CAI 同号混飞排雷",
+      detail: "新增 MS(077) 全球时刻专馆（5×A330-200P2F + 1×B737-800SF 全侧门 Freighter + 19 宽体 / 48 窄体客机 belly，辐射 92 外站）；校准 URC→CAI (MS5083) D3 02:20→04:05 挂牌基准与 PVG→CAI (MS952+MS950) 4/W，隔离未首航的 HAK/HAN 并标注 CAI→OST (MS526) 宽窄同号混飞。"
+    },
+    {
+      date: "2026-12-22",
       scope: "MF (731)",
       tag: "新专馆并网与时刻校准",
       tone: "blue",
@@ -655,7 +663,7 @@
         '<div class="frz-fb-body">' +
           '<div class="frz-fb-pane" id="frzFbPaneBoard" role="tabpanel">' +
             '<div class="frz-fb-strip">' +
-              '<span class="frz-fb-stat-pill is-good">在库 29 家航司集团持续核验</span>' +
+              '<span class="frz-fb-stat-pill is-good">在库 30 家航司集团持续核验</span>' +
               '<span class="frz-fb-stat-pill">核实即更 · 支持署名或匿名致谢</span>' +
               '<span class="frz-fb-stat-pill">免登录零门槛</span>' +
             '</div>' +

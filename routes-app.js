@@ -294,6 +294,7 @@
     '5Y': { carrier: '5Y' }, 'GTI': { carrier: '5Y' }, '阿特拉斯': { carrier: '5Y' }, '阿特拉斯航空': { carrier: '5Y' }, 'ATLAS': { carrier: '5Y' }, 'ATLAS AIR': { carrier: '5Y' },
     'LH': { carrier: 'LH' }, 'GEC': { carrier: 'LH' }, 'DLH': { carrier: 'LH' }, '汉莎': { carrier: 'LH' }, '汉莎航空': { carrier: 'LH' }, '汉莎货运': { carrier: 'LH' }, 'LUFTHANSA': { carrier: 'LH' },
     'ET': { carrier: 'ET' }, 'ETH': { carrier: 'ET' }, '埃塞航': { carrier: 'ET' }, '埃塞航空': { carrier: 'ET' }, '埃塞货运': { carrier: 'ET' }, '埃塞俄比亚航空': { carrier: 'ET' }, '埃塞俄比亚货运': { carrier: 'ET' }, 'ETHIOPIAN': { carrier: 'ET' },
+    'MS': { carrier: 'MS' }, 'MSR': { carrier: 'MS' }, 'MSX': { carrier: 'MS' }, '埃航': { carrier: 'MS' }, '埃及航空': { carrier: 'MS' }, '埃及航空货运': { carrier: 'MS' }, '埃及货运': { carrier: 'MS' }, 'EGYPTAIR': { carrier: 'MS' }, 'EGYPTAIR CARGO': { carrier: 'MS' },
     'IAG': { carrier: 'IAG' }, 'IAG CARGO': { carrier: 'IAG' }, 'IAG货运': { carrier: 'IAG' }, '国际航空集团': { carrier: 'IAG' },
     'BA': { carrier: 'IAG', awb: '125' }, 'BAW': { carrier: 'IAG', awb: '125' }, '英航': { carrier: 'IAG', awb: '125' }, '英国航空': { carrier: 'IAG', awb: '125' }, '英国航空货运': { carrier: 'IAG', awb: '125' }, 'BRITISH AIRWAYS': { carrier: 'IAG', awb: '125' },
     'IB': { carrier: 'IAG', awb: '075' }, 'IBE': { carrier: 'IAG', awb: '075' }, '伊比利亚': { carrier: 'IAG', awb: '075' }, '伊比利亚航空': { carrier: 'IAG', awb: '075' }, '西班牙国家航空': { carrier: 'IAG', awb: '075' }, 'IBERIA': { carrier: 'IAG', awb: '075' },
@@ -2522,6 +2523,18 @@
             transferWarn = '<div class="transfer-tag">ADD 高原主枢纽空侧同场中转（海拔 2,334m 远程重板留意限载；二程纯宽体客机下舱限高 ~160cm）</div>';
           }
         }
+      } else if (hg.carrier === 'MS') {
+        const msHasNb = hg.tracks.some(function (t) { return t.spokeGauge === 'NB' || t.spokeService === 'NB' || t.spokeGauge === 'F_NARROW'; });
+        const msHasWideF = hg.tracks.some(function (t) { return t.spokeGauge === 'F_WIDE'; });
+        if (msHasNb && msHasWideF) {
+          transferWarn = '<div class="transfer-tag">CAI 单枢纽空侧同场中转（埃及进转关留意 ACI/ACID 规范；二程含 A330F 宽体与 B737 窄体混排，高板大件必锁宽体班号）</div>';
+        } else if (msHasNb) {
+          transferWarn = '<div class="transfer-tag">CAI 单枢纽空侧同场中转（二程含 B737-800SF 窄体货机或单通道散货舱，宽体大板需拆板/限散货）</div>';
+        } else if (msHasWideF) {
+          transferWarn = '<div class="transfer-tag">CAI 单枢纽空侧同场中转（全机队 0 架 B747F 无鼻门，超长件按 A330F 侧货门核尺；冬季赴欧生鲜旺季主舱偏紧）</div>';
+        } else {
+          transferWarn = '<div class="transfer-tag">CAI 单枢纽空侧同场直转（二程双通道宽体下舱限高 ~160cm；大陆早波 04:05–05:28 抵港留意二程拆板 MCT）</div>';
+        }
       } else if (hg.carrier === 'IAG') {
         const iagHasNb = hg.tracks.some(function (t) { return t.spokeGauge === 'NB' || t.spokeService === 'NB'; });
         const iagHasWb = hg.tracks.some(function (t) { return t.spokeGauge === 'WB' || t.spokeService === 'WB'; });
@@ -3065,7 +3078,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'XMN', 'FOC', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'ADD', 'SIN', 'CRK', 'ICN', 'NRT', 'HND', 'TPE', 'KTI', 'CGN', 'LEJ', 'EMA', 'FRA', 'MUC', 'VIE', 'ALA', 'KGF', 'GYD', 'CDG', 'AMS', 'LGG', 'ZAZ', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'RFD', 'DFW', 'LAX', 'ONT', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'SCL', 'EZE', 'SYD', 'WSI'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'XMN', 'FOC', 'URC', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'CAI', 'ADD', 'SIN', 'CRK', 'ICN', 'NRT', 'HND', 'TPE', 'KTI', 'CGN', 'LEJ', 'EMA', 'OST', 'HHN', 'CWL', 'FRA', 'MUC', 'VIE', 'ALA', 'KGF', 'GYD', 'CDG', 'AMS', 'LGG', 'ZAZ', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'RFD', 'DFW', 'LAX', 'ONT', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'SCL', 'EZE', 'SYD', 'WSI'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;

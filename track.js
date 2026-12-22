@@ -866,7 +866,7 @@
       "icao": "MSR",
       "cn": "埃及航空货运",
       "en": "EgyptAir Cargo",
-      "page": "awb.html#q=077",
+      "page": "carriers/ms.html",
       "portalUrl": "https://fengruizhi.cc/awb.html#q=077",
       "portalName": "埃及航空货运 运单查询参考"
     },
@@ -2094,7 +2094,7 @@
       "icao": "MSR",
       "cn": "埃及航空货运",
       "en": "EgyptAir Cargo",
-      "page": "awb.html#q=077",
+      "page": "carriers/ms.html",
       "portalUrl": "https://fengruizhi.cc/awb.html#q=077",
       "portalName": "埃及航空货运 运单查询参考"
     },
