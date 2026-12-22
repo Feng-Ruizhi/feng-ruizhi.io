@@ -269,13 +269,28 @@
       padding: 16px 22px 44px;
     }
 
-    /* 顶部二级兄弟页签切换栏（与 routes.html 完全同步） */
+    /* 顶部二级兄弟切换坞（带冰蓝底色轨道的定时巡检仪表台风格，与 routes.html 同步） */
+    .routes-subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 18px;
+      padding: 6px 14px 6px 6px;
+      background: linear-gradient(90deg, #E3EEFB 0%, #EAF2FC 55%, #EFF5FC 100%);
+      border: 1px solid #BFD3EC;
+      border-radius: 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 2px 8px rgba(15, 28, 46, 0.05);
+    }
+    [data-theme="dark"] .routes-subbar {
+      background: linear-gradient(90deg, #112844 0%, #0E2138 100%);
+      border-color: #2B4A73;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+    }
     .routes-subtabs {
       display: flex;
       align-items: center;
-      gap: 22px;
-      margin: 0 0 18px;
-      border-bottom: 1px solid var(--line);
+      gap: 7px;
       overflow-x: auto;
       flex-wrap: nowrap;
       scrollbar-width: none;
@@ -286,39 +301,114 @@
       flex: 0 0 auto;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 2px 11px;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--muted);
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(175, 196, 222, 0.65);
+      background: rgba(255, 255, 255, 0.62);
+      font-size: 14.5px;
+      font-weight: 650;
+      color: var(--ink-sec);
       white-space: nowrap;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
     }
-    .routes-subtab:hover { color: var(--ink); }
+    [data-theme="dark"] .routes-subtab {
+      background: rgba(13, 29, 49, 0.55);
+      border-color: rgba(56, 189, 248, 0.18);
+      color: var(--muted);
+    }
+    .routes-subtab:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.92);
+      border-color: #9BBBE8;
+    }
+    [data-theme="dark"] .routes-subtab:hover {
+      background: rgba(19, 45, 78, 0.85);
+      border-color: rgba(56, 189, 248, 0.38);
+      color: var(--ink);
+    }
     .routes-subtab[aria-current="page"] {
       color: var(--ink);
-      font-weight: 750;
+      font-weight: 800;
+      background: linear-gradient(180deg, #FFFFFF 0%, #DCEBFE 100%);
+      border-color: #84B0EC;
+      box-shadow: 0 2px 7px rgba(0, 82, 204, 0.13);
+    }
+    [data-theme="dark"] .routes-subtab[aria-current="page"] {
+      background: linear-gradient(180deg, #1A3A63 0%, #132C4D 100%);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
     }
     .routes-subtab[aria-current="page"]::after {
       content: "";
       position: absolute;
-      inset: auto 0 -1px;
+      inset: auto 12px -1px;
       border-block-end: 2.5px solid var(--accent);
+      border-radius: 2px 2px 0 0;
     }
     .subtab-pill {
       flex: 0 0 auto;
       display: inline-flex;
       align-items: center;
+      gap: 6px;
       padding: 2px 8px;
-      border-radius: 999px;
+      border-radius: 6px;
       font-size: 12px;
-      font-weight: 650;
-      background: var(--surface-subtle);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: #E4ECF6;
+      border: 1px solid #C3D2E5;
       color: var(--ink-sec);
     }
-    .subtab-pill.is-live {
-      background: var(--surface-tint);
+    [data-theme="dark"] .subtab-pill {
+      background: var(--surface-subtle);
+      border-color: var(--line-strong);
+    }
+    .subtab-pill.is-patrol {
+      background: #D9E9FE;
+      border: 1px solid #9AC0F2;
+      color: #0047B3;
+    }
+    [data-theme="dark"] .subtab-pill.is-patrol {
+      background: rgba(14, 165, 233, 0.2);
+      border-color: rgba(56, 189, 248, 0.45);
       color: var(--accent);
-      border: 1px solid var(--line-strong);
+    }
+    .patrol-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #046C4E;
+      box-shadow: 0 0 0 3px rgba(4, 108, 78, 0.16);
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .patrol-dot {
+      background-color: #34D399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .patrol-dot {
+        animation: patrolPulse 3.2s ease-in-out infinite;
+      }
+      @keyframes patrolPulse {
+        0%, 100% { box-shadow: 0 0 0 3px rgba(4, 108, 78, 0.16); }
+        50% { box-shadow: 0 0 0 4.5px rgba(4, 108, 78, 0.25); }
+      }
+    }
+    .subbar-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .subbar-code {
+      font-family: var(--font-mono);
+      font-weight: 750;
+      color: var(--accent);
     }
 
     /* Hero 标题与周次锚点切换区 */
@@ -335,20 +425,17 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 3px 10px;
+      padding: 3.5px 11px;
       border-radius: 6px;
       background: var(--surface-tint);
-      border: 1px solid var(--line-strong);
-      font-size: 12.5px;
-      font-weight: 700;
+      border: 1px solid #BDD2F2;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 0.03em;
       color: var(--accent);
     }
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--up);
-      flex-shrink: 0;
+    [data-theme="dark"] .hero-kicker {
+      border-color: rgba(56, 189, 248, 0.38);
     }
     .hero-title-group h1 {
       margin: 7px 0 6px;
@@ -425,15 +512,18 @@
     }
     .tool-jump-pill:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* 当期核心结论与对账桥摘要卡（内缩左侧竖条） */
+    /* 当期巡检摘要卡（内缩左侧竖条 + 顶部巡检批次仪表栏） */
     .takeaway-card {
       position: relative;
       background: var(--surface);
-      border: 1px solid var(--line);
+      border: 1px solid #C5D4E8;
       border-radius: 12px;
-      padding: 13px 16px 13px 20px;
+      padding: 12px 16px 13px 20px;
       margin-bottom: 14px;
       box-shadow: var(--shadow-sm);
+    }
+    [data-theme="dark"] .takeaway-card {
+      border-color: var(--line-strong);
     }
     .takeaway-card::before {
       content: "";
@@ -444,6 +534,29 @@
       width: 4px;
       border-radius: 0 3px 3px 0;
       background: var(--accent);
+    }
+    .patrol-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 8px;
+      margin-bottom: 9px;
+      border-bottom: 1px dashed var(--line);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .patrol-card-tag {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-weight: 750;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+    }
+    .patrol-card-tag .patrol-dot {
+      margin-top: 5px;
     }
     .takeaway-eq-bar {
       display: flex;
@@ -1300,6 +1413,9 @@
       .fw-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .delta-board-grid { grid-template-columns: minmax(0, 1fr); }
     }
+    @media (max-width: 960px) {
+      .subbar-meta { display: none; }
+    }
     @media (max-width: 900px) {
       .search-row { grid-template-columns: minmax(0, 1fr); }
     }
@@ -1330,9 +1446,11 @@
         font-size: 12px;
       }
       .hub-shell { padding: 12px 12px 34px; }
-      .routes-subtabs { gap: 12px; margin-bottom: 12px; }
-      .routes-subtab { font-size: 13.5px; gap: 5px; padding-bottom: 9px; }
-      .subtab-pill { font-size: 11px; padding: 1px 6px; }
+      .routes-subbar { padding: 3px; margin-bottom: 12px; }
+      .routes-subtabs { width: 100%; gap: 3px; }
+      .routes-subtab { flex: 1 1 auto; justify-content: center; font-size: 12.5px; gap: 4px; padding: 6px 5px; }
+      .subtab-pill { font-size: 10.5px; padding: 1.5px 5px; gap: 4px; letter-spacing: 0; }
+      .patrol-dot { width: 6px; height: 6px; }
       .week-ctrl-col { align-items: stretch; width: 100%; }
       .week-ctrl-row { width: 100%; }
       .week-select { flex: 1; min-width: 0; }
@@ -1426,22 +1544,32 @@
   </header>
 
   <main id="main" class="hub-shell">
-    <nav class="routes-subtabs" aria-label="航线库与货机运力动态切换">
-      <a class="routes-subtab" href="routes.html">
-        <span>全球航季航线库</span>
-        <span class="subtab-pill">31 航司</span>
-      </a>
-      <a class="routes-subtab" href="freighter-weekly.html" aria-current="page">
-        <span>货机运力动态</span>
-        <span class="subtab-pill is-live" id="subtabLivePill">W51 · 626/W</span>
-      </a>
-    </nav>
+    <div class="routes-subbar">
+      <nav class="routes-subtabs" aria-label="航线库与货机运力动态切换">
+        <a class="routes-subtab" href="routes.html">
+          <span>全球航季航线库</span>
+          <span class="subtab-pill">31 航司</span>
+        </a>
+        <a class="routes-subtab" href="freighter-weekly.html" aria-current="page">
+          <span>货机运力动态</span>
+          <span class="subtab-pill is-patrol">
+            <span class="patrol-dot" aria-hidden="true"></span>
+            <span id="subtabLivePill">W51 · 626/W</span>
+          </span>
+        </a>
+      </nav>
+      <div class="subbar-meta" aria-hidden="true">
+        <span class="subbar-code">WEEKLY PATROL</span>
+        <span>·</span>
+        <span>每周定时巡检对账</span>
+      </div>
+    </div>
 
     <section class="hero-head" aria-label="板块说明与对比基准切换">
       <div class="hero-title-group">
         <div class="hero-kicker">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span id="heroKickerText">2026-W51 基准周 · 每周更新航线新增与减班</span>
+          <span class="patrol-dot" aria-hidden="true"></span>
+          <span id="heroKickerText">FREIGHTER WEEKLY · 每周运力定时巡检</span>
         </div>
         <h1><span style="display:inline-block">货机运力动态｜</span><span style="display:inline-block">中国大陆出港四走廊</span><span style="display:inline-block">周班期与增减看板</span></h1>
         <p class="hero-desc">统计中国大陆口岸出港直飞及同班号技术经停主舱干线（不含 <code>HKG</code> 始发及境外母港换班号中转），持续跟踪北美（美加）、欧陆、英国及墨西哥（<code>NLU</code> / <code>GDL</code>）四大走廊每周航司新开加密、在飞减班、临时暂停与 <code>B747F</code> 原厂鼻门变动。</p>
@@ -1462,6 +1590,13 @@
     </section>
 
     <section class="takeaway-card" aria-label="当周运力异动核心结论">
+      <div class="patrol-card-head">
+        <span class="patrol-card-tag">
+          <span class="patrol-dot" aria-hidden="true"></span>
+          <span id="patrolBatchTag">CAPACITY PATROL · 2026-W51 巡检批次（12/14–12/20）</span>
+        </span>
+        <span id="patrolScopeTag">大陆 19 口岸 → 美加 / 欧陆 / 英国 / 墨西哥 ｜ 每周滚动更新</span>
+      </div>
       <div class="takeaway-eq-bar" id="takeawayEqBar"></div>
       <p class="takeaway-text" id="takeawayText">正在加载当周四走廊实飞与增减汇总数据……</p>
     </section>
@@ -1758,7 +1893,7 @@
 
   <script src="world-map-geo.js?v=20261216-4"></script>
   <script src="freighter-weekly-data.js?v=20261222-1"></script>
-  <script src="freighter-weekly.js?v=20261222-2"></script>
+  <script src="freighter-weekly.js?v=20261222-3"></script>
   <script src="feedback-board.js?v=20261222-3" defer></script>
   <script src="site-analytics.js?v=20261220-2" defer></script>
 </body>

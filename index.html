@@ -48,7 +48,8 @@
     .home-fw-summary { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 15px 16px 15px 20px; border: 1px solid var(--line); border-radius: 12px; background-color: var(--surface); }
     .home-fw-summary::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 0 3px 3px 0; background-color: var(--accent); }
     .home-fw-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-    .home-fw-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 6px; background-color: var(--surface-tint); color: var(--accent); font-size: 0.75rem; font-weight: 700; }
+    .home-fw-badge { display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px; border-radius: 6px; background-color: var(--surface-tint); border: 1px solid #BDD2F2; color: var(--accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em; }
+    .home-patrol-dot { width: 7px; height: 7px; border-radius: 50%; background-color: var(--status-ok); box-shadow: 0 0 0 3px rgba(4, 108, 78, 0.16); flex-shrink: 0; }
     .home-fw-net { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; background-color: var(--status-warn-bg); color: var(--status-warn); font-size: 0.75rem; font-weight: 750; }
     .home-fw-net.is-up { background-color: var(--status-ok-bg); color: var(--status-ok); }
     .home-fw-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; }
@@ -208,7 +209,7 @@
       <div class="home-fw-board" id="home-fw-pulse">
         <div class="home-fw-summary">
           <div class="home-fw-top">
-            <span class="home-fw-badge" id="hfw-week-badge">2026-W51（12/14–12/20） · 基准周</span>
+            <span class="home-fw-badge"><span class="home-patrol-dot" aria-hidden="true"></span><span id="hfw-week-badge">FREIGHTER WEEKLY · 2026-W51 每周定时巡检</span></span>
             <span class="home-fw-net" id="hfw-net-pill">对比 12 月常态基线 -41.0/W</span>
           </div>
           <div class="home-fw-total">
@@ -789,7 +790,7 @@
         var s = wk.summary;
         if (!s) return;
         var setTxt = function (id, t) { var el = document.getElementById(id); if (el) el.textContent = t; };
-        setTxt("hfw-week-badge", wk.week_label + (wk.is_baseline_anchor ? " · 基准周" : ""));
+        setTxt("hfw-week-badge", "FREIGHTER WEEKLY · " + wk.week_id + " 每周定时巡检");
         var netEl = document.getElementById("hfw-net-pill");
         if (netEl) {
           var nd = Math.round(Number(s.net_delta_flights || 0) * 10) / 10;

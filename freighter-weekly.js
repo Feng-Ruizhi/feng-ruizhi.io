@@ -260,6 +260,10 @@
       var shortWk = String(wk.week_id || "").replace(/^20\d\d-/, "");
       subtabPill.textContent = shortWk + " · " + fmtNum(wk.summary.total_flights) + "/W";
     }
+    var batchTag = $("#patrolBatchTag");
+    if (batchTag) {
+      batchTag.textContent = "CAPACITY PATROL · " + wk.week_label + " 巡检批次";
+    }
 
     // 记分牌按除走廊外的其它通用筛选动态聚合，保证分母 100% 闭合
     var scopedForCards = evalRows.filter(function (r) {
