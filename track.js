@@ -336,7 +336,7 @@
       "icao": "MAS",
       "cn": "马来西亚航空货运（MASkargo）",
       "en": "Malaysia Airlines / MASkargo",
-      "page": "awb.html#q=232",
+      "page": "carriers/mh.html",
       "portalUrl": "https://www.maskargo.com/",
       "portalName": "马航货运 MASkargo 官方追踪"
     },
@@ -1564,7 +1564,7 @@
       "icao": "MAS",
       "cn": "马来西亚航空货运（MASkargo）",
       "en": "Malaysia Airlines / MASkargo",
-      "page": "awb.html#q=232",
+      "page": "carriers/mh.html",
       "portalUrl": "https://www.maskargo.com/",
       "portalName": "马航货运 MASkargo 官方追踪"
     },

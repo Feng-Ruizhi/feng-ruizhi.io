@@ -9,6 +9,14 @@
   var CALIBRATION_LOG = [
     {
       date: "2026-12-22",
+      scope: "MH (232)",
+      tag: "新专馆并网与时刻校准",
+      tone: "blue",
+      title: "马来西亚航空 / MASkargo (MH·232) 专馆并网：3 架 A330F 全侧门、KUL→AMS 改经 DOH 与宽窄锁号提示",
+      detail: "新增 MH(232) 全球时刻专馆（89 架商业活跃机队：3×A330F 无鼻门 + 32 宽体 + 54 窄体客机 belly，经 KUL 辐射 54 商业外站）；锁定标准 ISO 2026-W51 与撤轮挡 STD/STA，核实 CAN→KUL 7/W、PVG→KUL 5/W、HKG→KUL 4/W、TPE→KUL 2/W、KUL→PEN 46/W 与 KUL→BPN 2/W，隔离 Firefly 独立牌照及 QR8413 联营 B777F。"
+    },
+    {
+      date: "2026-12-22",
       scope: "MS (077)",
       tag: "新专馆并网与时刻校准",
       tone: "blue",
@@ -663,7 +671,7 @@
         '<div class="frz-fb-body">' +
           '<div class="frz-fb-pane" id="frzFbPaneBoard" role="tabpanel">' +
             '<div class="frz-fb-strip">' +
-              '<span class="frz-fb-stat-pill is-good">在库 30 家航司集团持续核验</span>' +
+              '<span class="frz-fb-stat-pill is-good">在库 31 家航司集团持续核验</span>' +
               '<span class="frz-fb-stat-pill">核实即更 · 支持署名或匿名致谢</span>' +
               '<span class="frz-fb-stat-pill">免登录零门槛</span>' +
             '</div>' +

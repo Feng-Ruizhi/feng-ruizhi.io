@@ -281,6 +281,7 @@
     'QR': { carrier: 'QR' }, 'QTR': { carrier: 'QR' }, '卡航': { carrier: 'QR' }, '卡塔尔航空': { carrier: 'QR' }, '卡塔尔货运': { carrier: 'QR' }, 'QATAR AIRWAYS': { carrier: 'QR' }, 'QATAR CARGO': { carrier: 'QR' },
     'EY': { carrier: 'EY' }, 'ETD': { carrier: 'EY' }, '阿提哈德': { carrier: 'EY' }, '阿提哈德航空': { carrier: 'EY' }, 'ETIHAD': { carrier: 'EY' },
     'SQ': { carrier: 'SQ' }, 'SIA': { carrier: 'SQ' }, '新航': { carrier: 'SQ' }, '新加坡航空': { carrier: 'SQ' }, '新加坡货运': { carrier: 'SQ' }, 'SINGAPORE AIRLINES': { carrier: 'SQ' },
+    'MH': { carrier: 'MH' }, 'MAS': { carrier: 'MH' }, '马航': { carrier: 'MH' }, '马来西亚航空': { carrier: 'MH' }, '马航货运': { carrier: 'MH' }, 'MASKARGO': { carrier: 'MH' }, 'MALAYSIA AIRLINES': { carrier: 'MH' },
     'KE': { carrier: 'KE' }, 'KAL': { carrier: 'KE' }, '大韩': { carrier: 'KE' }, '大韩航空': { carrier: 'KE' }, 'KOREAN AIR': { carrier: 'KE' },
     'CI': { carrier: 'CI' }, 'CAL': { carrier: 'CI' }, '华航': { carrier: 'CI' }, '中华航空': { carrier: 'CI' }, 'CHINA AIRLINES': { carrier: 'CI' },
     'D0': { carrier: 'D0' }, 'DHL': { carrier: 'D0' }, 'DHK': { carrier: 'D0' }, 'DHL航空': { carrier: 'D0' }, 'DHL英国航空': { carrier: 'D0' },
@@ -2523,6 +2524,18 @@
             transferWarn = '<div class="transfer-tag">ADD 高原主枢纽空侧同场中转（海拔 2,334m 远程重板留意限载；二程纯宽体客机下舱限高 ~160cm）</div>';
           }
         }
+      } else if (hg.carrier === 'MH') {
+        const mhHasNb = hg.tracks.some(function (t) { return t.spokeGauge === 'NB' || t.spokeService === 'NB'; });
+        const mhHasWideF = hg.tracks.some(function (t) { return t.spokeGauge === 'F_WIDE'; });
+        if (mhHasNb && mhHasWideF) {
+          transferWarn = '<div class="transfer-tag">KUL 单枢纽空侧同场中转（二程含 A330F 侧货门与 B737 窄体混排，高板大件必锁货机班号）</div>';
+        } else if (mhHasNb) {
+          transferWarn = '<div class="transfer-tag">KUL 单枢纽空侧同场中转（二程含 B737 窄体散货舱，宽体大板需拆板/限散货；PER/BOM/DEL 等必核宽体班号）</div>';
+        } else if (mhHasWideF) {
+          transferWarn = '<div class="transfer-tag">KUL 单枢纽空侧同场中转（3 架 A330F 均无鼻门，超长件按侧货门核尺；AMS 现经停 DOH）</div>';
+        } else {
+          transferWarn = '<div class="transfer-tag">KUL 单枢纽空侧同场直转（二程双通道宽体下舱限高 ~160cm；留意澳新 A330-900neo 与欧线 A350-900 班期衔接）</div>';
+        }
       } else if (hg.carrier === 'MS') {
         const msHasNb = hg.tracks.some(function (t) { return t.spokeGauge === 'NB' || t.spokeService === 'NB' || t.spokeGauge === 'F_NARROW'; });
         const msHasWideF = hg.tracks.some(function (t) { return t.spokeGauge === 'F_WIDE'; });
@@ -3078,7 +3091,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'XMN', 'FOC', 'URC', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'CAI', 'ADD', 'SIN', 'CRK', 'ICN', 'NRT', 'HND', 'TPE', 'KTI', 'CGN', 'LEJ', 'EMA', 'OST', 'HHN', 'CWL', 'FRA', 'MUC', 'VIE', 'ALA', 'KGF', 'GYD', 'CDG', 'AMS', 'LGG', 'ZAZ', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'RFD', 'DFW', 'LAX', 'ONT', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'SCL', 'EZE', 'SYD', 'WSI'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'XMN', 'FOC', 'URC', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'CAI', 'ADD', 'KUL', 'PEN', 'KCH', 'BKI', 'SIN', 'CRK', 'ICN', 'NRT', 'HND', 'TPE', 'KTI', 'CGN', 'LEJ', 'EMA', 'OST', 'HHN', 'CWL', 'FRA', 'MUC', 'VIE', 'ALA', 'KGF', 'GYD', 'CDG', 'AMS', 'LGG', 'ZAZ', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'RFD', 'DFW', 'LAX', 'ONT', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'SCL', 'EZE', 'SYD', 'WSI'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;
