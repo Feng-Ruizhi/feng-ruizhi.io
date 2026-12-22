@@ -178,7 +178,7 @@ BLOCKED_SOURCE_NAMES = {
 NOISE_TITLE_PATTERNS = re.compile(
     r"(\bpodcast\b|\bwebinar\b|\bsponsored\b|\badvertorial\b|\bpartner content\b|\bwhite\s*paper\b|"
     r"\bstock price\b|\bshares bought\b|\bshares sold\b|\bshort interest\b|\bdividend\b|\bearnings call transcript\b|"
-    r"\barchives$|\barchive$|^[A-Z0-9-]{4,8}\s*-\s*(?:Boeing|Airbus)\b|^log\s+in\s*-|\bmarket\s+to\s+reach\s+usd\b|\bcagr\b|"
+    r"\barchives$|\barchive$|^[A-Z0-9-]{4,8}\s*-\s*(?:Boeing|Airbus)\b|^log\s+in\s*-|^subscribe\s+to\s+our\s+newsletters?\b|\bmarket\s+to\s+reach\s+usd\b|\bcagr\b|"
     r"哪家好|哪家适配性强|选型指南|评估指南|排行榜|推荐榜|冲刺纳斯达克|新股前瞻|医保质量|操作客服专员|招聘简章|校园招聘|社会招聘|校招|管培|"
     r"市场深度分析报告|[（(]202\d\s+[A-Z]{6,12}[)）]|"
     r"股票行情|主力资金|股吧|股票怎么查|^公司名片_|Cargo\s+Shots\s+by\s+The\s+STAT|"
@@ -689,16 +689,25 @@ def clean_google_news_title(title: str, source_name: str) -> tuple[str, str]:
 GOOGLE_RSS_LOCK = threading.Lock()
 BING_RSS_LOCK = threading.Lock()
 
-# 云端节点遇到 Google News 503 限流或个别直连源 Cloudflare 403 时的已验证 Bing News RSS 兜底查询
+# 云端节点遇到 Google News 503 限流或个别直连源 Cloudflare 403 / HTML 质询页时的已验证 Bing News RSS 兜底查询
+# 注意：Bing News 中 `site:domain` 不可与未分组的 `OR` 混用，否则会突破域名限定混入泛财经噪音
 BING_FALLBACK_QUERIES: dict[str, tuple[str, dict[str, str]]] = {
     "aircargonews": ("site:aircargonews.net", {}),
-    "worldacd": ("site:worldacd.com air cargo rates tonnage", {}),
-    "xeneta": ("site:xeneta.com air freight cargo rates", {}),
-    "tiaca": ("site:tiaca.org air cargo", {}),
-    "flightglobal": ("site:flightglobal.com air cargo OR freighter OR P2F", {}),
-    "cbp_trade": ("site:cbp.gov air cargo OR de minimis OR Section 321 OR tariff OR Withhold Release Order", {}),
+    "aircargoweek": ("site:aircargoweek.com", {}),
+    "payloadasia": ("site:payloadasia.com", {}),
+    "cargoforwarder": ("site:cargoforwarder.eu", {}),
+    "worldacd": ('"WorldACD" air cargo', {}),
+    "xeneta": ('"Xeneta" air freight', {}),
+    "tiaca": ('"TIACA" air cargo', {}),
+    "stattimes": ("site:stattimes.com cargo", {}),
+    "theloadstar": ('site:theloadstar.com "air cargo"', {}),
+    "flightglobal": ("site:flightglobal.com cargo", {}),
+    "freightwaves": ('site:freightwaves.com "air cargo"', {}),
+    "supplychaindive": ('site:supplychaindive.com "air cargo"', {}),
+    "aerotime": ("site:aerotime.aero cargo", {}),
+    "cbp_trade": ("site:cbp.gov trade", {}),
     "gn_trade_press": ("site:aircargonews.net OR site:cargofacts.com OR site:aircargoupdate.com OR site:asiacargonews.com", {}),
-    "gn_aeroroutes_cargo": ("site:aeroroutes.com cargo OR freighter OR 777F OR 747", {}),
+    "gn_aeroroutes_cargo": ("site:aeroroutes.com cargo", {}),
     "gn_global_aircargo": ("air cargo freighter airline", {}),
     "gn_rates_benchmarks": ("WorldACD OR TAC Index OR Xeneta OR Rotate OR Aevean OR IATA air cargo rates tonnage", {}),
     "gn_carrier_hub_releases": ("Cathay Cargo OR Lufthansa Cargo OR Qatar Airways Cargo OR Emirates SkyCargo OR Cargolux OR Atlas Air freighter", {}),
@@ -711,6 +720,37 @@ BING_FALLBACK_QUERIES: dict[str, tuple[str, dict[str, str]]] = {
     "gn_cn_caac_hubs": ("中国民航网 民航局 海关总署 浦东机场 白云机场 深圳机场 鄂州花湖 货运", {"cc": "HK", "setlang": "zh-Hans"}),
     "gn_disruption_airspace": ("airport cargo strike airspace disruption snowstorm", {}),
 }
+
+# 兜底通道 C：当直连源官网、WP REST 与 Bing RSS 均不可用时，使用 Google News RSS 定向域名检索兜底
+DIRECT_GOOGLE_RSS_FALLBACKS: dict[str, str] = {
+    "aircargonews": "site:aircargonews.net when:5d",
+    "aircargoweek": "site:aircargoweek.com when:5d",
+    "cargoforwarder": "site:cargoforwarder.eu when:5d",
+    "stattimes": "site:stattimes.com (cargo OR freighter) when:5d",
+    "theloadstar": 'site:theloadstar.com ("air cargo" OR freighter) when:5d',
+    "flightglobal": "site:flightglobal.com (cargo OR freighter OR P2F) when:5d",
+    "freightwaves": 'site:freightwaves.com ("air cargo" OR "air freight" OR freighter) when:5d',
+    "supplychaindive": 'site:supplychaindive.com ("air cargo" OR "air freight" OR freighter) when:5d',
+    "aerotime": "site:aerotime.aero (cargo OR freighter) when:5d",
+    "cbp_trade": 'site:cbp.gov (trade OR cargo OR tariff OR "de minimis" OR "Withhold Release Order") when:7d',
+}
+
+
+def _parse_feed_xml_root(raw_bytes: bytes) -> ET.Element:
+    """严格校验返回字节是否为合法 RSS / Atom / RDF XML，拦截 HTTP 200 伪装的 HTML 防火墙质询页。"""
+    xml_text = raw_bytes.decode("utf-8", errors="replace").strip("\ufeff \t\r\n")
+    xml_text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", xml_text)
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError:
+        m_end = re.search(r"(</(?:rss|feed|rdf:RDF)>)\s*", xml_text, flags=re.IGNORECASE)
+        if not m_end:
+            raise
+        root = ET.fromstring(xml_text[: m_end.end(1)])
+    tag_lower = root.tag.lower()
+    if not (tag_lower.endswith("rss") or tag_lower.endswith("feed") or tag_lower.endswith("rdf")):
+        raise ET.ParseError(f"unexpected non-feed root tag: {root.tag}")
+    return root
 
 
 def _curl_fetch_bytes(url: str, headers: dict[str, str], timeout: int = 16) -> bytes:
@@ -733,10 +773,16 @@ def _http_fetch_with_retry(
     *,
     lang: str = "en",
     is_google: bool = False,
-    accept: str = "text/html,application/xhtml+xml,application/xml;q=0.9,application/rss+xml;q=0.8,*/*;q=0.7",
+    accept: str | None = None,
+    expect_xml: bool = False,
     timeout: int = 15,
     retries: int = 2,
 ) -> bytes:
+    if accept is None:
+        if expect_xml:
+            accept = "application/rss+xml,application/atom+xml,application/xml,text/xml;q=0.9,*/*;q=0.8"
+        else:
+            accept = "text/html,application/xhtml+xml,application/xml;q=0.9,application/rss+xml;q=0.8,*/*;q=0.7"
     accept_lang = "zh-CN,zh;q=0.9,en;q=0.7" if lang == "zh" else "en-US,en;q=0.9"
     headers = {
         "User-Agent": USER_AGENT,
@@ -754,17 +800,27 @@ def _http_fetch_with_retry(
         try:
             # 首轮走标准库 urllib；重试轮次优先切换 curl（绕过部分 WAF / LiteSpeed 415 / Cloudflare TLS 指纹拦截）
             if attempt > 0 and shutil.which("curl"):
-                return _curl_fetch_bytes(url, headers, timeout=timeout)
-            ctx = ssl.create_default_context()
-            req = urllib.request.Request(url, headers=headers)
-            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
-                return resp.read()
+                data = _curl_fetch_bytes(url, headers, timeout=timeout)
+            else:
+                ctx = ssl.create_default_context()
+                req = urllib.request.Request(url, headers=headers)
+                with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+                    data = resp.read()
+            if expect_xml:
+                _parse_feed_xml_root(data)
+            return data
         except Exception as exc:
             last_exc = exc
-            # 若首轮即遭遇 403/415，立即尝试一次 curl 无需等到下轮长睡眠
-            if attempt == 0 and isinstance(exc, urllib.error.HTTPError) and exc.code in (403, 415) and shutil.which("curl"):
+            # 若首轮即遭遇 403/406/415/429 或 HTTP 200 HTML 防火墙质询页，立即尝试一次 curl 无需等到下轮长睡眠
+            if attempt == 0 and shutil.which("curl") and (
+                (isinstance(exc, urllib.error.HTTPError) and exc.code in (403, 406, 415, 429))
+                or (expect_xml and isinstance(exc, ET.ParseError))
+            ):
                 try:
-                    return _curl_fetch_bytes(url, headers, timeout=timeout)
+                    data = _curl_fetch_bytes(url, headers, timeout=timeout)
+                    if expect_xml:
+                        _parse_feed_xml_root(data)
+                    return data
                 except Exception as curl_exc:
                     last_exc = curl_exc
     assert last_exc is not None
@@ -797,11 +853,12 @@ def _filter_and_pack_item(
     cutoff_utc: dt.datetime,
     now_utc: dt.datetime,
     used_bing_fallback: bool = False,
+    used_google_fallback: bool = False,
 ) -> dict[str, Any] | None:
     title = strip_html(title_raw)
     link = _unwrap_bing_link(link_raw.strip())
     src_name = src_name_raw.strip() or feed["name"]
-    if mode.startswith("google_rss") and not used_bing_fallback:
+    if (mode.startswith("google_rss") and not used_bing_fallback) or used_google_fallback:
         title, src_name = clean_google_news_title(title, src_name)
     elif used_bing_fallback and (not src_name or "Wire" in src_name or "Aggregator" in src_name):
         title, src_name = clean_google_news_title(title, src_name)
@@ -822,7 +879,7 @@ def _filter_and_pack_item(
         return None
 
     desc = strip_html(desc_raw)
-    if mode.startswith("google_rss") and not used_bing_fallback:
+    if (mode.startswith("google_rss") and not used_bing_fallback) or used_google_fallback:
         desc = ""
     elif len(desc) > 520:
         desc = desc[:520].rsplit(" ", 1)[0] + "..."
@@ -925,21 +982,27 @@ def fetch_single_feed(feed: dict[str, Any], cutoff_utc: dt.datetime, now_utc: dt
     lang = feed.get("lang", "en")
     feed_id = feed["id"]
     used_bing_fallback = False
-    xml_bytes: bytes | None = None
+    used_google_fallback = False
+    root: ET.Element | None = None
     primary_err: Exception | None = None
 
     try:
         if mode.startswith("google_rss"):
             with GOOGLE_RSS_LOCK:
                 time.sleep(0.95 + random.uniform(0.15, 0.5))
-                xml_bytes = _http_fetch_with_retry(url, lang=lang, is_google=True, timeout=15, retries=2)
+                xml_bytes = _http_fetch_with_retry(
+                    url, lang=lang, is_google=True, expect_xml=True, timeout=15, retries=2
+                )
         else:
-            xml_bytes = _http_fetch_with_retry(url, lang=lang, is_google=False, timeout=15, retries=1)
+            xml_bytes = _http_fetch_with_retry(
+                url, lang=lang, is_google=False, expect_xml=True, timeout=15, retries=1
+            )
+        root = _parse_feed_xml_root(xml_bytes)
     except Exception as exc:
         primary_err = exc
 
-    # 兜底通道 A：WordPress 站点（如 CargoForwarder Global 在云端偶发 415/403）自动切换 /wp-json/wp/v2/posts
-    if xml_bytes is None and not mode.startswith("google_rss") and url.rstrip("/").endswith("/feed"):
+    # 兜底通道 A：WordPress 站点（如 CargoForwarder Global 在云端偶发 415/403 或返回 HTML 质询页）自动切换 /wp-json/wp/v2/posts
+    if root is None and not mode.startswith("google_rss") and url.rstrip("/").endswith("/feed"):
         try:
             wp_items = _fetch_wp_json_fallback(feed, cutoff_utc, now_utc)
             if wp_items is not None:
@@ -948,33 +1011,46 @@ def fetch_single_feed(feed: dict[str, Any], cutoff_utc: dt.datetime, now_utc: dt
         except Exception:
             pass
 
-    # 兜底通道 B：Google News RSS 云端 503 限流或直连源 Cloudflare 403 时，自动切换已验证的 Bing News RSS
-    if xml_bytes is None and feed_id in BING_FALLBACK_QUERIES:
+    # 兜底通道 B：Google News RSS 云端 503 限流或直连源 Cloudflare 403 / HTML 拦截页时，自动切换已验证的 Bing News RSS
+    if root is None and feed_id in BING_FALLBACK_QUERIES:
         q_str, extra_params = BING_FALLBACK_QUERIES[feed_id]
         params = {"q": q_str, "format": "rss", **extra_params}
         bing_url = "https://www.bing.com/news/search?" + urllib.parse.urlencode(params)
         try:
             with BING_RSS_LOCK:
                 time.sleep(0.6 + random.uniform(0.1, 0.35))
-                candidate_bytes = _http_fetch_with_retry(bing_url, lang=lang, is_google=False, timeout=15, retries=1)
-            probe_txt = candidate_bytes[:260].decode("utf-8", errors="replace").lstrip()
-            if probe_txt.startswith("<?xml") or "<rss" in probe_txt:
-                xml_bytes = candidate_bytes
-                used_bing_fallback = True
-                print(f"[INFO] Feed recovered via Bing News RSS fallback ({feed['name']})")
+                candidate_bytes = _http_fetch_with_retry(
+                    bing_url, lang=lang, is_google=False, expect_xml=True, timeout=15, retries=1
+                )
+            root = _parse_feed_xml_root(candidate_bytes)
+            used_bing_fallback = True
+            print(f"[INFO] Feed recovered via Bing News RSS fallback ({feed['name']})")
         except Exception:
             pass
 
-    if xml_bytes is None:
+    # 兜底通道 C：直连源若官网、WP REST 与 Bing RSS 均不可用，切换 Google News RSS 域名定向检索兜底
+    if root is None and not mode.startswith("google_rss") and feed_id in DIRECT_GOOGLE_RSS_FALLBACKS:
+        gn_q = DIRECT_GOOGLE_RSS_FALLBACKS[feed_id]
+        gn_url = "https://news.google.com/rss/search?" + urllib.parse.urlencode(
+            {"q": gn_q, "hl": "en-US", "gl": "US", "ceid": "US:en"}
+        )
+        try:
+            with GOOGLE_RSS_LOCK:
+                time.sleep(0.95 + random.uniform(0.15, 0.5))
+                candidate_bytes = _http_fetch_with_retry(
+                    gn_url, lang=lang, is_google=True, expect_xml=True, timeout=15, retries=1
+                )
+            root = _parse_feed_xml_root(candidate_bytes)
+            used_google_fallback = True
+            print(f"[INFO] Feed recovered via Google News RSS fallback ({feed['name']})")
+        except Exception:
+            pass
+
+    if root is None:
         assert primary_err is not None
         raise primary_err
 
     items_out: list[dict[str, Any]] = []
-
-    # 容错清理个别源含非法控制字符
-    xml_text = xml_bytes.decode("utf-8", errors="replace")
-    xml_text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", xml_text)
-    root = ET.fromstring(xml_text)
 
     rss_items = root.findall(".//item")
     is_atom = False
@@ -1033,6 +1109,7 @@ def fetch_single_feed(feed: dict[str, Any], cutoff_utc: dt.datetime, now_utc: dt
             cutoff_utc=cutoff_utc,
             now_utc=now_utc,
             used_bing_fallback=used_bing_fallback,
+            used_google_fallback=used_google_fallback,
         )
         if packed:
             items_out.append(packed)
