@@ -1,0 +1,1765 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("frz-routes-theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+        document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+      }
+    } catch (e) {}
+  </script>
+  <title>货机运力动态｜中国大陆出港欧美与墨西哥 Freighter 周班期及增减看板｜冯瑞智</title>
+  <meta name="description" content="以 2026-W51 实飞总表（四走廊 626 班/周，欧美 595 班 + 墨西哥 NLU/GDL 31 班）为基准，每周滚动追踪中国大陆出港飞北美、欧陆、英国及墨西哥 Freighter 新开加密、在飞减班、停飞转零与 B747F 鼻门舱位变动。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://fengruizhi.cc/freighter-weekly.html">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="货机运力动态｜中国大陆出港 Freighter 周班期与增减红绿榜｜冯瑞智">
+  <meta property="og:description" content="覆盖中国大陆 19 个出港口岸飞北美、欧陆、英国及墨西哥 NLU/GDL 四大远程主舱走廊，每周更新航司新开加密、控班减班与原厂鼻门机型变动。">
+  <meta property="og:image" content="https://fengruizhi.cc/og-cover.png">
+  <meta property="og:url" content="https://fengruizhi.cc/freighter-weekly.html">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "货机运力动态｜中国大陆出港远程 Freighter 周度实飞与增减看板",
+    "url": "https://fengruizhi.cc/freighter-weekly.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "inLanguage": "zh-CN",
+    "description": "以 2026-W51 实飞总表为基准，每周滚动核对并展示中国大陆出港飞北美、欧陆、英国及墨西哥 Freighter 航线的新增、加密、减班、暂停与舱门属性变动。",
+    "author": {
+      "@type": "Person",
+      "name": "冯瑞智"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #F3F6F9;
+      --surface: #FFFFFF;
+      --surface-alt: #F8FAFC;
+      --surface-subtle: #E8EEF5;
+      --surface-tint: #EBF3FE;
+      --ink: #0F1C2E;
+      --ink-sec: #2C3E55;
+      --muted: #4A5B70;
+      --line: #CFD9E3;
+      --line-strong: #B0C1D4;
+      --accent: #0052CC;
+      --accent-hover: #003E9C;
+      --accent-soft: #E8F1FF;
+      --up: #047857;
+      --up-bg: #ECFDF5;
+      --up-border: #6EE7B7;
+      --cut: #B45309;
+      --cut-bg: #FFFBEB;
+      --cut-border: #FCD34D;
+      --stop: #B91C1C;
+      --stop-bg: #FEF2F2;
+      --stop-border: #FCA5A5;
+      --nose: #9F1239;
+      --nose-bg: #FFF1F2;
+      --nose-border: #FDA4AF;
+      --na: #0369A1;
+      --na-bg: #E0F2FE;
+      --eu: #047857;
+      --eu-bg: #D1FAE5;
+      --uk: #B45309;
+      --uk-bg: #FEF3C7;
+      --mx: #6D28D9;
+      --mx-bg: #EDE9FE;
+      --pub: #15803D;
+      --pub-bg: #DCFCE7;
+      --cha: #92400E;
+      --cha-bg: #FEF3C7;
+      --int: #3730A3;
+      --int-bg: #E0E7FF;
+      --map-ocean: #DCE8F5;
+      --map-land: #F8FAFD;
+      --map-china: #F0F5FC;
+      --map-border: #9BB0C7;
+      --map-china-stroke: #537091;
+      --map-jd: #385575;
+      --map-steady: #8EA4BC;
+      --map-halo: #FFFFFF;
+      --sq-off-bg: #EEF3F8;
+      --sq-off-fg: #5A6B7E;
+      --sq-on-bg: #0052CC;
+      --sq-on-fg: #FFFFFF;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --shadow-sm: 0 1px 3px rgba(15, 28, 46, 0.05), 0 6px 18px rgba(15, 28, 46, 0.04);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #071220;
+      --surface: #0D1D31;
+      --surface-alt: #12253E;
+      --surface-subtle: #172E4B;
+      --surface-tint: #132D4E;
+      --ink: #F1F5F9;
+      --ink-sec: #CBD5E1;
+      --muted: #94A3B8;
+      --line: #203552;
+      --line-strong: #314E75;
+      --accent: #38BDF8;
+      --accent-hover: #7DD3FC;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --up: #34D399;
+      --up-bg: rgba(16, 185, 129, 0.16);
+      --up-border: rgba(52, 211, 153, 0.42);
+      --cut: #FBBF24;
+      --cut-bg: rgba(245, 158, 11, 0.16);
+      --cut-border: rgba(252, 211, 77, 0.42);
+      --stop: #FCA5A5;
+      --stop-bg: rgba(239, 68, 68, 0.18);
+      --stop-border: rgba(248, 113, 113, 0.45);
+      --nose: #FDA4AF;
+      --nose-bg: rgba(244, 63, 94, 0.18);
+      --nose-border: rgba(253, 164, 175, 0.45);
+      --na: #38BDF8;
+      --na-bg: rgba(14, 165, 233, 0.18);
+      --eu: #34D399;
+      --eu-bg: rgba(16, 185, 129, 0.18);
+      --uk: #FBBF24;
+      --uk-bg: rgba(245, 158, 11, 0.18);
+      --mx: #C4B5FD;
+      --mx-bg: rgba(139, 92, 246, 0.22);
+      --pub: #4ADE80;
+      --pub-bg: rgba(22, 163, 74, 0.2);
+      --cha: #FCD34D;
+      --cha-bg: rgba(217, 119, 6, 0.2);
+      --int: #A5B4FC;
+      --int-bg: rgba(79, 70, 229, 0.24);
+      --map-ocean: #061322;
+      --map-land: #0F233A;
+      --map-china: #142D4A;
+      --map-border: #274468;
+      --map-china-stroke: #4D77A8;
+      --map-jd: #7FA6D1;
+      --map-steady: #3B5578;
+      --map-halo: #061322;
+      --sq-off-bg: #13253D;
+      --sq-off-fg: #94A3B8;
+      --sq-on-bg: #0284C7;
+      --sq-on-fg: #FFFFFF;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; font-size: 14px; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+    [hidden] { display: none !important; }
+
+    .skip {
+      position: absolute;
+      top: -120px;
+      left: 16px;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: var(--surface);
+      font-size: 14px;
+      border-radius: 6px;
+    }
+    .skip:focus { top: 12px; }
+
+    /* 全站统一顶栏 */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 22px;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-sec);
+    }
+    .site-nav a {
+      padding: 6px 0;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+    .site-nav a:hover { color: var(--accent); }
+    .site-nav a[aria-current="page"],
+    .site-nav a.is-section-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .theme-btn {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-alt);
+      color: var(--ink-sec);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* 主容器 */
+    .hub-shell {
+      flex: 1;
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 16px 22px 44px;
+    }
+
+    /* 顶部二级兄弟页签切换栏（与 routes.html 完全同步） */
+    .routes-subtabs {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin: 0 0 18px;
+      border-bottom: 1px solid var(--line);
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      scrollbar-width: none;
+    }
+    .routes-subtabs::-webkit-scrollbar { display: none; }
+    .routes-subtab {
+      position: relative;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 2px 11px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .routes-subtab:hover { color: var(--ink); }
+    .routes-subtab[aria-current="page"] {
+      color: var(--ink);
+      font-weight: 750;
+    }
+    .routes-subtab[aria-current="page"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      border-block-end: 2.5px solid var(--accent);
+    }
+    .subtab-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 650;
+      background: var(--surface-subtle);
+      color: var(--ink-sec);
+    }
+    .subtab-pill.is-live {
+      background: var(--surface-tint);
+      color: var(--accent);
+      border: 1px solid var(--line-strong);
+    }
+
+    /* Hero 标题与周次锚点切换区 */
+    .hero-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .hero-title-group { max-width: 780px; }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--surface-tint);
+      border: 1px solid var(--line-strong);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--up);
+      flex-shrink: 0;
+    }
+    .hero-title-group h1 {
+      margin: 7px 0 6px;
+      font-size: clamp(22px, 2.7vw, 30px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .hero-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .week-ctrl-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .week-ctrl-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .week-select {
+      height: 36px;
+      padding: 0 30px 0 11px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .mode-switch {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+    }
+    .mode-btn {
+      flex: 0 0 auto;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--ink-sec);
+      font-size: 12.5px;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mode-btn.is-active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 3px rgba(15, 28, 46, 0.08);
+    }
+    .tool-jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-sec);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .tool-jump-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* 当期核心结论与对账桥摘要卡（内缩左侧竖条） */
+    .takeaway-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 16px 13px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .takeaway-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      bottom: 12px;
+      width: 4px;
+      border-radius: 0 3px 3px 0;
+      background: var(--accent);
+    }
+    .takeaway-eq-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .eq-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .eq-chip.is-up { background: var(--up-bg); color: var(--up); border: 1px solid var(--up-border); }
+    .eq-chip.is-cut { background: var(--cut-bg); color: var(--cut); border: 1px solid var(--cut-border); }
+    .eq-chip.is-stop { background: var(--stop-bg); color: var(--stop); border: 1px solid var(--stop-border); }
+    .eq-chip.is-total { background: var(--surface-tint); color: var(--accent); border: 1px solid var(--line-strong); }
+    .takeaway-text {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-sec);
+    }
+
+    /* 五格走廊涨跌记分牌 */
+    .fw-kpi-grid {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .fw-kpi-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px 12px 17px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .fw-kpi-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 11px;
+      bottom: 11px;
+      width: 4px;
+      border-radius: 0 3px 3px 0;
+      background: var(--accent);
+    }
+    .fw-kpi-card[data-corr-card="NA"]::before { background: var(--na); }
+    .fw-kpi-card[data-corr-card="EU"]::before { background: var(--eu); }
+    .fw-kpi-card[data-corr-card="UK"]::before { background: var(--uk); }
+    .fw-kpi-card[data-corr-card="MX"]::before { background: var(--mx); }
+    .fw-kpi-card:hover { border-color: var(--line-strong); }
+    .fw-kpi-card.is-active {
+      border-color: var(--accent);
+      background: var(--surface-tint);
+    }
+    .fw-kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .fw-kpi-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .delta-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+    .delta-badge.is-up { background: var(--up-bg); color: var(--up); border: 1px solid var(--up-border); }
+    .delta-badge.is-cut { background: var(--cut-bg); color: var(--cut); border: 1px solid var(--cut-border); }
+    .delta-badge.is-stop { background: var(--stop-bg); color: var(--stop); border: 1px solid var(--stop-border); }
+    .delta-badge.is-flat { background: var(--surface-subtle); color: var(--muted); }
+    .fw-kpi-val {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.18;
+    }
+    .fw-kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* 第二层：首屏红绿增减瀑布榜 */
+    .delta-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 15px 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+    .delta-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .delta-head h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .delta-head-sub {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .mover-pills-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: thin;
+    }
+    .mover-label {
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .mover-chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mover-chip:hover { border-color: var(--accent); }
+    .mover-chip.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .mover-chip .mc-d { font-family: var(--font-mono); font-weight: 800; }
+    .mover-chip.is-neg .mc-d { color: var(--stop); }
+    .mover-chip.is-pos .mc-d { color: var(--up); }
+    .mover-chip.is-active .mc-d { color: #FFFFFF; }
+
+    .delta-board-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .delta-col {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      overflow: hidden;
+      min-width: 0;
+    }
+    .delta-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--line);
+    }
+    .delta-col.is-up-col .delta-col-head { background: var(--up-bg); }
+    .delta-col.is-cut-col .delta-col-head { background: var(--cut-bg); }
+    .delta-col-title {
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    .delta-col.is-up-col .delta-col-title { color: var(--up); }
+    .delta-col.is-cut-col .delta-col-title { color: var(--cut); }
+    .cut-subfilter-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .mini-tab {
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-sec);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mini-tab.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--surface);
+    }
+    .delta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px;
+    }
+    .delta-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 10px 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 140ms ease;
+    }
+    .delta-item:hover { border-color: var(--accent); }
+    .delta-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 3.5px;
+      border-radius: 0 3px 3px 0;
+      background: var(--up);
+    }
+    .delta-item.is-down::before { background: var(--cut); }
+    .delta-item.is-stop::before { background: var(--stop); }
+    .delta-item.is-door::before { background: var(--nose); }
+    .di-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .di-route {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 750;
+      color: var(--ink);
+    }
+    .di-car {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--surface-subtle);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .di-od { font-family: var(--font-mono); font-weight: 800; }
+    .di-corr {
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 750;
+    }
+    .corr-NA { background: var(--na-bg); color: var(--na); }
+    .corr-EU { background: var(--eu-bg); color: var(--eu); }
+    .corr-UK { background: var(--uk-bg); color: var(--uk); }
+    .corr-MX { background: var(--mx-bg); color: var(--mx); }
+    .di-change {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 750;
+    }
+    .di-sub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .delta-more-btn {
+      margin: 0 10px 10px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px dashed var(--line-strong);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .delta-more-btn:hover { background: var(--surface-tint); }
+    .delta-empty {
+      padding: 20px 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* 第三层：多维筛选控制台 */
+    .console-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 15px 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .search-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(205px, 0.85fr) auto;
+      gap: 10px;
+      align-items: center;
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box input {
+      width: 100%;
+      height: 40px;
+      padding: 0 64px 0 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    .clear-btn {
+      position: absolute;
+      right: 7px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .origin-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .origin-select-wrap label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .origin-select-wrap select {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      padding: 0 28px 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-weight: 650;
+    }
+    .search-actions-pair {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-action {
+      height: 40px;
+      padding: 0 13px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-alt);
+      color: var(--ink-sec);
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-action:hover { border-color: var(--accent); color: var(--accent); }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .filter-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 2px;
+      white-space: nowrap;
+    }
+    .chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink-sec);
+      font-size: 12.5px;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .chip.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .mobile-adv-toggle { display: none; }
+
+    /* 共享矢量世界地图卡 */
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+    .map-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 11px 15px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-alt);
+    }
+    .map-views, .map-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .map-legend {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--ink-sec);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 3.5px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .legend-swatch.is-dashed {
+      background: repeating-linear-gradient(90deg, var(--stop) 0 4px, transparent 4px 7px);
+    }
+    .speed-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .speed-control input[type="range"] { width: 68px; accent-color: var(--accent); }
+    .map-canvas-wrap {
+      position: relative;
+      width: 100%;
+      background: var(--map-ocean);
+      overflow: hidden;
+    }
+    #fwMap {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3600 / 1360;
+      user-select: none;
+    }
+    #land-world { fill: var(--map-land); stroke: var(--map-border); stroke-width: 1.1; vector-effect: non-scaling-stroke; }
+    #land-borders { fill: none; stroke: var(--map-border); stroke-width: 0.75; stroke-opacity: 0.7; vector-effect: non-scaling-stroke; }
+    #land-china { fill: var(--map-china); stroke: var(--map-china-stroke); stroke-width: 1.45; vector-effect: non-scaling-stroke; }
+    #jd { fill: none; stroke: var(--map-jd); stroke-width: 1.65; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    #china-islands .geo-isl { fill: var(--map-jd); }
+    #fwMapLabels { pointer-events: none; }
+    .geo-pin { cursor: pointer; transition: r 120ms ease; }
+    .map-foot-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 9px 15px;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* 主数据总表（桌面 1440×900 零横滑一屏闭合） */
+    .panel-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-alt);
+    }
+    .panel-head h2 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+    .panel-head-sub {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .head-right-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sort-select {
+      height: 32px;
+      padding: 0 26px 0 9px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 650;
+    }
+    .count-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-tint);
+      border: 1px solid var(--line-strong);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+    .table-wrapper {
+      width: 100%;
+      max-inline-size: 100%;
+      overflow-x: auto;
+      container-type: inline-size;
+    }
+    table.fw-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 13px;
+    }
+    .fw-table th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--surface-subtle);
+      color: var(--ink-sec);
+      font-size: 12px;
+      font-weight: 750;
+      text-align: left;
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--line-strong);
+      line-height: 1.3;
+    }
+    .fw-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      line-height: 1.4;
+      overflow-wrap: break-word;
+    }
+    .fw-table tbody tr:hover { background: var(--surface-alt); }
+    .fw-table tbody tr.is-row-up { background: rgba(16, 185, 129, 0.045); }
+    .fw-table tbody tr.is-row-stop { background: rgba(239, 68, 68, 0.045); }
+    .fw-table tbody tr.is-row-flash { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+    /* 桌面 8 列精确宽度配比（合计 100%，1336px 内零横滑） */
+    .fw-table col.c-car { width: 11.5%; }
+    .fw-table col.c-od  { width: 13.5%; }
+    .fw-table col.c-cat { width: 9.5%; }
+    .fw-table col.c-ac  { width: 13.5%; }
+    .fw-table col.c-frq { width: 11.5%; }
+    .fw-table col.c-day { width: 13.0%; }
+    .fw-table col.c-pay { width: 7.5%; }
+    .fw-table col.c-not { width: 20.0%; }
+
+    .car-main {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .car-code {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--surface-subtle);
+    }
+    .car-sub {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .portal-link {
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .portal-link:hover { text-decoration: underline; }
+
+    .od-main {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .od-sub {
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1.5px 6px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .cat-PUBLIC_MAINDECK { background: var(--pub-bg); color: var(--pub); }
+    .cat-CHARTER_ECOM { background: var(--cha-bg); color: var(--cha); }
+    .cat-INTEGRATOR { background: var(--int-bg); color: var(--int); }
+
+    .door-PURE_NOSE { background: var(--nose-bg); color: var(--nose); border: 1px solid var(--nose-border); }
+    .door-MIXED_NOSE { background: var(--cut-bg); color: var(--cut); border: 1px solid var(--cut-border); }
+    .door-SIDE_ONLY { background: var(--surface-subtle); color: var(--ink-sec); }
+
+    .frq-main {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .frq-sub {
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .dow-strip {
+      display: inline-flex;
+      gap: 2px;
+    }
+    .dow-sq {
+      width: 17px;
+      height: 18px;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 750;
+      background: var(--sq-off-bg);
+      color: var(--sq-off-fg);
+    }
+    .dow-sq.is-on {
+      background: var(--sq-on-bg);
+      color: var(--sq-on-fg);
+    }
+    .dow-sub {
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .fn-line {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .note-line {
+      font-size: 12px;
+      color: var(--ink-sec);
+      line-height: 1.42;
+    }
+
+    /* 底部隔离对账抽屉 */
+    .drawer-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .drawer-card summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 14.5px;
+      font-weight: 750;
+      background: var(--surface-alt);
+    }
+    .drawer-card summary::-webkit-details-marker { display: none; }
+    .drawer-body {
+      padding: 12px 16px 16px;
+      border-top: 1px solid var(--line);
+    }
+    .drawer-desc {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 8px;
+    }
+    .mini-card {
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      font-size: 12.5px;
+    }
+
+    /* 页脚 */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      padding: 22px 24px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    @media (max-width: 1120px) {
+      .fw-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .delta-board-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .search-row { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .header-inner {
+        min-height: auto;
+        padding: 8px 14px 6px;
+        gap: 6px;
+      }
+      .brand { font-size: 19px; }
+      .header-right { width: 100%; justify-content: space-between; gap: 8px; }
+      .site-nav {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        gap: 10px !important;
+        font-size: 13px;
+        padding-bottom: 2px;
+      }
+      .site-nav::-webkit-scrollbar { display: none; }
+      .site-nav a { padding: 4px 0; }
+      .theme-btn {
+        position: absolute;
+        right: 14px;
+        top: 8px;
+        padding: 4px 9px;
+        font-size: 12px;
+      }
+      .hub-shell { padding: 12px 12px 34px; }
+      .routes-subtabs { gap: 12px; margin-bottom: 12px; }
+      .routes-subtab { font-size: 13.5px; gap: 5px; padding-bottom: 9px; }
+      .subtab-pill { font-size: 11px; padding: 1px 6px; }
+      .week-ctrl-col { align-items: stretch; width: 100%; }
+      .week-ctrl-row { width: 100%; }
+      .week-select { flex: 1; min-width: 0; }
+      .mode-switch { width: 100%; display: flex; }
+      .mode-btn { flex: 1; text-align: center; padding: 6px 6px; font-size: 12px; }
+
+      .fw-kpi-grid {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 8px;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      .fw-kpi-grid::-webkit-scrollbar { display: none; }
+      .fw-kpi-card { flex: 0 0 168px; padding: 10px 11px 10px 14px; }
+      .fw-kpi-val { font-size: 19px; }
+
+      .delta-section, .console-card { padding: 12px; }
+      .filter-group.is-scrollable-mob {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding-bottom: 3px;
+        scrollbar-width: none;
+      }
+      .filter-group.is-scrollable-mob::-webkit-scrollbar { display: none; }
+
+      .mobile-adv-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--line-strong);
+        background: var(--surface-alt);
+        color: var(--ink);
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .adv-drawer { display: none; }
+      .adv-drawer.is-open {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        padding-top: 8px;
+        border-top: 1px dashed var(--line);
+      }
+
+      #fwMap { aspect-ratio: auto; height: 225px; }
+
+      /* 移动端宽表启用自适应滚动 + 首列吸顶，杜绝全页横向溢出 */
+      table.fw-table { table-layout: auto; min-width: 820px; }
+      .fw-table th:first-child,
+      .fw-table td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 3;
+        background: var(--surface);
+        box-shadow: 2px 0 5px rgba(15, 28, 46, 0.08);
+      }
+      .fw-table thead th:first-child {
+        z-index: 4;
+        background: var(--surface-subtle);
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">冯瑞智</a>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="主导航">
+          <a href="index.html">首页</a>
+          <a href="daily-news.html">每日新闻动态</a>
+          <a href="notes.html">笔记</a>
+          <a href="routes.html" class="is-section-active">航线库</a>
+          <a href="tools.html">学习工具</a>
+          <a href="wechat.html">关于联系</a>
+        </nav>
+        <button type="button" class="theme-btn" id="btnThemeToggle">深海夜航视图</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="hub-shell">
+    <nav class="routes-subtabs" aria-label="航线库与货机运力动态切换">
+      <a class="routes-subtab" href="routes.html">
+        <span>全球航季航线库</span>
+        <span class="subtab-pill">31 航司</span>
+      </a>
+      <a class="routes-subtab" href="freighter-weekly.html" aria-current="page">
+        <span>货机运力动态</span>
+        <span class="subtab-pill is-live" id="subtabLivePill">W51 · 626/W</span>
+      </a>
+    </nav>
+
+    <section class="hero-head" aria-label="板块说明与对比基准切换">
+      <div class="hero-title-group">
+        <div class="hero-kicker">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="heroKickerText">2026-W51 基准周 · 每周更新航线新增与减班</span>
+        </div>
+        <h1><span style="display:inline-block">货机运力动态｜</span><span style="display:inline-block">中国大陆出港四走廊</span><span style="display:inline-block">周班期与增减看板</span></h1>
+        <p class="hero-desc">统计中国大陆口岸出港直飞及同班号技术经停主舱干线（不含 <code>HKG</code> 始发及境外母港换班号中转），持续跟踪北美（美加）、欧陆、英国及墨西哥（<code>NLU</code> / <code>GDL</code>）四大走廊每周航司新开加密、在飞减班、临时暂停与 <code>B747F</code> 原厂鼻门变动。</p>
+      </div>
+
+      <div class="week-ctrl-col">
+        <div class="week-ctrl-row">
+          <label for="weekSelect" class=" skip">选择统计周次</label>
+          <select id="weekSelect" class="week-select" aria-label="选择观测自然周"></select>
+          <a class="tool-jump-pill" href="uld.html">ULD 舱门限重速查 ↗</a>
+          <button type="button" class="tool-jump-pill" data-open-feedback data-fb-tab="board">校准反馈</button>
+        </div>
+        <div class="mode-switch" role="group" aria-label="周环比对比基准切换">
+          <button type="button" class="mode-btn is-active" id="btnModePrev" data-cmp-mode="prev">对比上期 / 12月常态基线</button>
+          <button type="button" class="mode-btn" id="btnModeBase" data-cmp-mode="baseline">对比 2026-W51 基准周 (626/W)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="takeaway-card" aria-label="当周运力异动核心结论">
+      <div class="takeaway-eq-bar" id="takeawayEqBar"></div>
+      <p class="takeaway-text" id="takeawayText">正在加载当周四走廊实飞与增减汇总数据……</p>
+    </section>
+
+    <section class="fw-kpi-grid" aria-label="四走廊周班频与净增减记分牌">
+      <button type="button" class="fw-kpi-card is-active" data-corr-card="ALL">
+        <div class="fw-kpi-top">
+          <span class="fw-kpi-label">四走廊实飞总计</span>
+          <span class="delta-badge is-cut" id="kpiAllDelta">--</span>
+        </div>
+        <div class="fw-kpi-val" id="kpiAllVal">626.0/W</div>
+        <div class="fw-kpi-sub" id="kpiAllSub">欧美 595.0/W ｜ 墨线 31.0/W</div>
+      </button>
+
+      <button type="button" class="fw-kpi-card" data-corr-card="NA">
+        <div class="fw-kpi-top">
+          <span class="fw-kpi-label">北美干线 NA</span>
+          <span class="delta-badge is-cut" id="kpiNaDelta">--</span>
+        </div>
+        <div class="fw-kpi-val" id="kpiNaVal">327.0/W</div>
+        <div class="fw-kpi-sub" id="kpiNaSub">美国 / 加拿大</div>
+      </button>
+
+      <button type="button" class="fw-kpi-card" data-corr-card="EU">
+        <div class="fw-kpi-top">
+          <span class="fw-kpi-label">欧陆干线 EU</span>
+          <span class="delta-badge is-cut" id="kpiEuDelta">--</span>
+        </div>
+        <div class="fw-kpi-val" id="kpiEuVal">239.0/W</div>
+        <div class="fw-kpi-sub" id="kpiEuSub">欧洲大陆</div>
+      </button>
+
+      <button type="button" class="fw-kpi-card" data-corr-card="UK">
+        <div class="fw-kpi-top">
+          <span class="fw-kpi-label">英国干线 UK</span>
+          <span class="delta-badge is-cut" id="kpiUkDelta">--</span>
+        </div>
+        <div class="fw-kpi-val" id="kpiUkVal">29.0/W</div>
+        <div class="fw-kpi-sub" id="kpiUkSub">BHX / STN / PIK / EMA</div>
+      </button>
+
+      <button type="button" class="fw-kpi-card" data-corr-card="MX">
+        <div class="fw-kpi-top">
+          <span class="fw-kpi-label">墨西哥干线 MX</span>
+          <span class="delta-badge is-cut" id="kpiMxDelta">--</span>
+        </div>
+        <div class="fw-kpi-val" id="kpiMxVal">31.0/W</div>
+        <div class="fw-kpi-sub" id="kpiMxSub">NLU / GDL 直通干线</div>
+      </button>
+    </section>
+
+    <!-- 第二层：首屏红绿异动瀑布榜 -->
+    <section class="delta-section" aria-labelledby="deltaBoardHeading">
+      <div class="delta-head">
+        <div>
+          <h2 id="deltaBoardHeading">本周航司运力增减红绿榜</h2>
+          <p class="delta-head-sub" id="deltaBoardSub">无需翻查全表，首屏直接定位当周新开加密、控班减班、整周暂停及舱门混排航线；点击任一航司胶囊或航线卡片可联动过滤全表。</p>
+        </div>
+        <button type="button" class="chip" id="btnResetCarrierMover" hidden>解除航司锁定 ×</button>
+      </div>
+
+      <div class="mover-pills-bar" id="carrierMoversBar" aria-label="当周各航司净增减快筛"></div>
+
+      <div class="delta-board-grid">
+        <div class="delta-col is-up-col">
+          <div class="delta-col-head">
+            <span class="delta-col-title" id="upColTitle">新开与加密航线</span>
+            <span class="delta-badge is-up" id="upColBadge">+0.0/W</span>
+          </div>
+          <div class="delta-list" id="upDeltaList"></div>
+          <button type="button" class="delta-more-btn" id="btnToggleUpMore" hidden></button>
+        </div>
+
+        <div class="delta-col is-cut-col">
+          <div class="delta-col-head">
+            <span class="delta-col-title" id="cutColTitle">减班、暂停与舱门锁号预警</span>
+            <div class="cut-subfilter-bar" role="group" aria-label="缩减类型细分">
+              <button type="button" class="mini-tab is-active" data-cut-tab="ALL">全部</button>
+              <button type="button" class="mini-tab" data-cut-tab="STOP">暂停转零</button>
+              <button type="button" class="mini-tab" data-cut-tab="DOWN">在飞减班</button>
+              <button type="button" class="mini-tab" data-cut-tab="DOOR">舱门预警</button>
+            </div>
+          </div>
+          <div class="delta-list" id="cutDeltaList"></div>
+          <button type="button" class="delta-more-btn" id="btnToggleCutMore" hidden></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第三层：多维交叉检索控制台 -->
+    <section class="console-card" aria-label="四走廊多维航线筛选控制台">
+      <div class="search-row">
+        <div class="search-box">
+          <input type="search" id="fwSearchInput" maxlength="36" placeholder="三字码 / 航司 / 航班号 / O-D，如 PVG-ORD、NLU、CK" autocomplete="off" aria-label="检索三字码、航司或航班号">
+          <button type="button" class="clear-btn" id="btnClearSearch">清空</button>
+        </div>
+        <div class="origin-select-wrap">
+          <label for="fwOriginSelect">大陆出港口岸</label>
+          <select id="fwOriginSelect"></select>
+        </div>
+        <div class="search-actions-pair">
+          <button type="button" class="btn-action" id="btnCopyShare">复制当前视图链接</button>
+          <button type="button" class="btn-action" id="btnResetAll">重置全部筛选</button>
+        </div>
+      </div>
+
+      <div class="filter-group is-scrollable-mob" aria-label="四大远程走廊切换">
+        <span class="filter-title">目标走廊：</span>
+        <button type="button" class="chip is-active" data-corr="ALL">全部四走廊 (626/W)</button>
+        <button type="button" class="chip" data-corr="EUNA">欧美三走廊合计 (595/W)</button>
+        <button type="button" class="chip" data-corr="NA">北美 NA (327/W)</button>
+        <button type="button" class="chip" data-corr="EU">欧陆 EU (239/W)</button>
+        <button type="button" class="chip" data-corr="UK">英国 UK (29/W)</button>
+        <button type="button" class="chip" data-corr="MX">墨西哥 NLU/GDL (31/W)</button>
+      </div>
+
+      <div class="filter-group is-scrollable-mob" aria-label="周度增减状态筛选">
+        <span class="filter-title">增减状态：</span>
+        <button type="button" class="chip is-active" data-delta="ALL">全部在飞干线</button>
+        <button type="button" class="chip" data-delta="CHANGED">仅看有变动 (含暂停)</button>
+        <button type="button" class="chip" data-delta="UP">新开与加密</button>
+        <button type="button" class="chip" data-delta="DOWN">在飞减班</button>
+        <button type="button" class="chip" data-delta="STOP">当周暂停转零</button>
+        <button type="button" class="chip" data-delta="DOOR">舱门混排锁号</button>
+      </div>
+
+      <button type="button" class="mobile-adv-toggle" id="btnMobAdvToggle" aria-expanded="false">展开商业三轨 / 鼻门等级 / 班期高级筛选</button>
+
+      <div class="adv-drawer is-open" id="advFilterDrawer">
+        <div class="filter-group is-scrollable-mob" aria-label="商业属性三轨筛选">
+          <span class="filter-title">商业属性：</span>
+          <button type="button" class="chip is-active" data-cat="ALL">全部三轨</button>
+          <button type="button" class="chip" data-cat="PUBLIC_MAINDECK">公开定班主舱</button>
+          <button type="button" class="chip" data-cat="CHARTER_ECOM">电商与包机控舱</button>
+          <button type="button" class="chip" data-cat="INTEGRATOR">快递整合商网络</button>
+        </div>
+
+        <div class="filter-group is-scrollable-mob" aria-label="三档机型舱门筛选">
+          <span class="filter-title">舱门等级：</span>
+          <button type="button" class="chip is-active" data-door="ALL">全部主舱</button>
+          <button type="button" class="chip" data-door="PURE_NOSE">100% 原厂鼻门专班</button>
+          <button type="button" class="chip" data-door="MIXED_NOSE">鼻/侧门混排(大件须锁机号)</button>
+          <button type="button" class="chip" data-door="SIDE_ONLY">纯主舱侧货门</button>
+        </div>
+
+        <div class="filter-group is-scrollable-mob" aria-label="起飞班期筛选">
+          <span class="filter-title">出港班期：</span>
+          <button type="button" class="chip is-active" data-day="0">不限日期</button>
+          <button type="button" class="chip" data-day="1">D1</button>
+          <button type="button" class="chip" data-day="2">D2</button>
+          <button type="button" class="chip" data-day="3">D3</button>
+          <button type="button" class="chip" data-day="4">D4</button>
+          <button type="button" class="chip" data-day="5">D5</button>
+          <button type="button" class="chip" data-day="6">D6</button>
+          <button type="button" class="chip" data-day="7">D7</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 全球真实矢量航线与增减着色态势图 -->
+    <section class="map-card" aria-label="四走廊真实经停航路与周度增减态势图">
+      <div class="map-toolbar">
+        <div class="map-views" role="group" aria-label="地图区域视口切换">
+          <button type="button" class="chip is-active" data-map-view="GLOBAL">全球全景</button>
+          <button type="button" class="chip" data-map-view="TRANSPAC">跨太平洋美加墨</button>
+          <button type="button" class="chip" data-map-view="EURASIA">亚欧与英国走廊</button>
+          <button type="button" class="chip" data-map-view="CHINA">中国大陆出港群</button>
+        </div>
+        <div class="map-controls-right">
+          <div class="mode-switch" role="group" aria-label="地图航线着色模式">
+            <button type="button" class="mode-btn is-active" data-map-color="DELTA">红绿增减着色</button>
+            <button type="button" class="mode-btn" data-map-color="CORR">四大走廊分色</button>
+          </div>
+          <div class="map-legend" id="mapLegendBar"></div>
+          <label class="speed-control">
+            <span>流速</span>
+            <input type="range" id="fwFlowSpeed" min="0" max="100" value="25">
+            <span id="fwFlowSpeedVal">25%</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="map-canvas-wrap">
+        <svg id="fwMap" viewBox="0 0 3600 1360" style="width:100%;height:auto;" role="img" aria-label="中国大陆出港飞北美、欧陆、英国与墨西哥 Freighter 航线态势地图">
+          <g id="baseGeo">
+            <path id="land-world" d=""/>
+            <path id="land-borders" d=""/>
+            <path id="land-china" d=""/>
+            <path id="jd" d=""/>
+            <g id="china-islands"></g>
+          </g>
+          <g id="fwMapArcs"></g>
+          <g id="fwMapFlow"></g>
+          <g id="fwMapPins"></g>
+          <g id="fwMapLabels"></g>
+        </svg>
+      </div>
+
+      <div class="map-foot-note">
+        <span>点击地图中任意出港口岸或目的港圆点可一键过滤对应航线；跨太与亚欧经停线严格途经真实技术经停机场（<code>ANC</code> / <code>SEA</code> / <code>ICN</code> / <code>IST</code> / <code>ESB</code> / <code>NQZ</code> / <code>ALA</code>）。</span>
+        <span id="mapStatsReadout">当前视图绘制 -- 条航线</span>
+      </div>
+    </section>
+
+    <!-- 四走廊基准与周增减总表 -->
+    <section class="panel-section" aria-labelledby="mainTableHeading">
+      <div class="panel-head">
+        <div>
+          <h2 id="mainTableHeading">中国大陆出港 Freighter 周班期基准与增减明细总表</h2>
+          <p class="panel-head-sub">同屏核对各航司大陆始发港、技术经停点、商业控舱属性、三档鼻门等级、当周实飞对比基线差值及 D1–D7 班期排布。</p>
+        </div>
+        <div class="head-right-bar">
+          <label for="fwSortSelect" class="skip">排序方式</label>
+          <select id="fwSortSelect" class="sort-select" aria-label="表格排序方式">
+            <option value="CORR_FREQ">按走廊与当周班频排序</option>
+            <option value="DELTA_ABS">按增减变动幅度优先排序</option>
+            <option value="DELTA_UP">按新增加密优先排序</option>
+            <option value="DELTA_CUT">按减班暂停优先排序</option>
+            <option value="ORIGIN">按大陆始发口岸排序</option>
+          </select>
+          <span class="count-pill" id="tableCountPill">-- 条航线</span>
+        </div>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="mainTableHeading" class="table-wrapper" id="mainTableWrapper">
+        <table class="fw-table">
+          <colgroup>
+            <col class="c-car">
+            <col class="c-od">
+            <col class="c-cat">
+            <col class="c-ac">
+            <col class="c-frq">
+            <col class="c-day">
+            <col class="c-pay">
+            <col class="c-not">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">执飞航司</th>
+              <th scope="col">始发 → 目的港</th>
+              <th scope="col">商业属性</th>
+              <th scope="col">机型与舱门</th>
+              <th scope="col">实飞 vs 基线</th>
+              <th scope="col">班期 (D1–D7)</th>
+              <th scope="col">规划载量</th>
+              <th scope="col">代表航班号与运行核注</th>
+            </tr>
+          </thead>
+          <tbody id="fwTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 底部隔离抽屉 1：当周暂停转零与备案未飞观察池 -->
+    <details class="drawer-card" id="suspendedDrawer">
+      <summary>
+        <span id="suspendedDrawerTitle">当周暂停转零与航季备案观察池（不掺入在飞班频，已计入上方周环比减量）</span>
+        <span class="count-pill" id="suspendedCountPill">-- 条</span>
+      </summary>
+      <div class="drawer-body">
+        <p class="drawer-desc">左侧列出 12 月常态有实飞但在当周自然周内临时暂停转零（<code>0/W</code>）的航线（可在上方「增减状态 → 当周暂停转零」中并入主表检视）；右侧隔离仅有航季时刻备案、实际仅执飞至境外母港的记录。</p>
+        <div class="mini-grid" id="suspendedGrid"></div>
+      </div>
+    </details>
+
+    <!-- 底部隔离抽屉 2：第六航权境外母港换班号宽体货机喂给线 -->
+    <details class="drawer-card" id="sixthDrawer">
+      <summary>
+        <span>第六航权境外母港换班号宽体 Freighter 头程附表（独立隔离，不混入直通四走廊分母）</span>
+        <span class="count-pill" id="sixthCountPill">-- 条头程</span>
+      </summary>
+      <div class="drawer-body">
+        <p class="drawer-desc">凡飞往承运人境外母港（如 <code>IST</code> / <code>DOH</code> / <code>DWC</code> / <code>AUH</code> / <code>ICN</code> / <code>HKG</code> / <code>TPE</code> / <code>SIN</code> / <code>NRT</code> / <code>GYD</code> / <code>TAS</code> / <code>ASB</code>）并须拆板更换二程航班号方可续接欧美的宽体货机头程，统一归入本附表；如需做头二程舱门配对查询，请切换至顶部「全球航季航线库」。</p>
+        <div class="mini-grid" id="sixthGrid"></div>
+      </div>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>免责声明：本板块基于公开航班起降动态与航司公开时刻表整理，规划 payload 为标准机型理论值；示意数字及实际可售舱位、执飞机号舱门与截单时限以航司当周确认为准。 © 2026 冯瑞智</span>
+      <div class="footer-links">
+        <a href="index.html">返回首页</a>
+        <a href="routes.html">全球航线库</a>
+        <a href="daily-news.html">空运每日动态</a>
+        <a href="notes.html">实务笔记</a>
+        <a href="track.html">主单起飞通知</a>
+        <a href="tools.html">学习工具箱</a>
+        <a href="uld.html">ULD 舱门看板</a>
+        <a href="wechat.html">关于与联系</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="world-map-geo.js?v=20261216-4"></script>
+  <script src="freighter-weekly-data.js?v=20261222-1"></script>
+  <script src="freighter-weekly.js?v=20261222-2"></script>
+  <script src="feedback-board.js?v=20261222-3" defer></script>
+  <script src="site-analytics.js?v=20261220-2" defer></script>
+</body>
+</html>

@@ -44,9 +44,39 @@
     .home-kicker .kicker-seg { display: inline-block; }
     .bento-tool-card code { white-space: nowrap; }
     .home-tools-sub { max-width: 58rem; text-wrap: pretty; }
+    .home-fw-board { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; }
+    .home-fw-summary { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 15px 16px 15px 20px; border: 1px solid var(--line); border-radius: 12px; background-color: var(--surface); }
+    .home-fw-summary::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 0 3px 3px 0; background-color: var(--accent); }
+    .home-fw-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .home-fw-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 6px; background-color: var(--surface-tint); color: var(--accent); font-size: 0.75rem; font-weight: 700; }
+    .home-fw-net { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; background-color: var(--status-warn-bg); color: var(--status-warn); font-size: 0.75rem; font-weight: 750; }
+    .home-fw-net.is-up { background-color: var(--status-ok-bg); color: var(--status-ok); }
+    .home-fw-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; }
+    .home-fw-total strong { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.15; }
+    .home-fw-total span { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .home-fw-corrs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .home-fw-corr { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background-color: var(--bg); transition: border-color 150ms var(--ease-out); }
+    .home-fw-corr:hover { border-color: var(--accent); }
+    .home-fw-corr-lbl { font-size: 0.73rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .home-fw-corr-val { font-size: 1rem; font-weight: 800; color: var(--ink); white-space: nowrap; }
+    .home-fw-corr-d { font-size: 0.72rem; font-weight: 700; color: var(--status-warn); white-space: nowrap; }
+    .home-fw-corr-d.is-up { color: var(--status-ok); }
+    .home-fw-movers { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .home-fw-mcard { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 12px 18px; border: 1px solid var(--line); border-radius: 12px; background-color: var(--surface); transition: border-color 150ms var(--ease-out); }
+    .home-fw-mcard:hover { border-color: var(--line-strong); }
+    .home-fw-mcard::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 4px; border-radius: 0 3px 3px 0; background-color: var(--status-ok); }
+    .home-fw-mcard.is-cut::before { background-color: var(--status-warn); }
+    .home-fw-mhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.82rem; font-weight: 750; color: var(--ink); }
+    .home-fw-mpill { padding: 1px 8px; border-radius: 999px; font-size: 0.73rem; font-weight: 750; background-color: var(--status-ok-bg); color: var(--status-ok); white-space: nowrap; }
+    .home-fw-mcard.is-cut .home-fw-mpill { background-color: var(--status-warn-bg); color: var(--status-warn); }
+    .home-fw-mlist { margin: 0; font-size: 0.82rem; line-height: 1.55; color: var(--muted); }
+    @media (max-width: 900px) {
+      .home-fw-board { grid-template-columns: minmax(0, 1fr); }
+    }
     @media (max-width: 720px) {
       .home-network-card img { width: 100%; height: auto; aspect-ratio: 3140 / 1208; }
       .home-dn-grid { grid-template-columns: minmax(0, 1fr); }
+      .home-fw-corrs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .home-kicker .kicker-dot { display: none; }
       .home-kicker { display: flex; flex-direction: column; gap: 2px; line-height: 1.35; }
     }
@@ -114,6 +144,7 @@
             <a class="hot-chip" href="routes.html#q=GRU">GRU</a>
             <a class="hot-chip is-accent" href="routes.html#cargo=NOSE_DOOR">B747F 鼻门航线</a>
             <a class="hot-chip is-accent" href="routes.html#cargo=MAIN_DECK">全网 Freighter 主舱</a>
+            <a class="hot-chip is-accent" href="freighter-weekly.html">货机运力动态</a>
           </div>
         </div>
 
@@ -156,6 +187,75 @@
           <span><i class="is-dim"></i>海外航点</span>
         </span>
       </a>
+    </section>
+
+    <!-- 1.6 货机运力动态 · 中国大陆出港四走廊周班期基准与增减脉搏 -->
+    <section class="home-section" aria-labelledby="home-fw-heading">
+      <div class="home-section-head">
+        <div>
+          <h2 id="home-fw-heading">货机运力动态</h2>
+          <p>以 2026-W51 实飞总表为基准，每周滚动追踪中国大陆出港飞北美、欧陆、英国及墨西哥 Freighter 新开加密、在飞减班与停飞转零。</p>
+        </div>
+        <div class="home-topic-links" aria-label="货机运力动态直达">
+          <a class="topic-pill" href="freighter-weekly.html#delta=UP">新开与加密榜</a>
+          <a class="topic-pill" href="freighter-weekly.html#delta=DOWN">在飞减班榜</a>
+          <a class="topic-pill" href="freighter-weekly.html#delta=STOP">当周暂停转零</a>
+          <a class="topic-pill" href="freighter-weekly.html#corr=MX">墨西哥 NLU/GDL</a>
+          <a class="inline-link" href="freighter-weekly.html">进入货机运力动态 →</a>
+        </div>
+      </div>
+
+      <div class="home-fw-board" id="home-fw-pulse">
+        <div class="home-fw-summary">
+          <div class="home-fw-top">
+            <span class="home-fw-badge" id="hfw-week-badge">2026-W51（12/14–12/20） · 基准周</span>
+            <span class="home-fw-net" id="hfw-net-pill">对比 12 月常态基线 -41.0/W</span>
+          </div>
+          <div class="home-fw-total">
+            <strong id="hfw-total-val">626.0 班/周</strong>
+            <span id="hfw-total-sub">欧美三走廊 595.0/W ＋ 墨西哥 NLU/GDL 31.0/W（19 个大陆口岸 · 169 条在飞干线）</span>
+          </div>
+          <div class="home-fw-corrs">
+            <a class="home-fw-corr" href="freighter-weekly.html#corr=NA">
+              <span class="home-fw-corr-lbl">北美 NA</span>
+              <span class="home-fw-corr-val" id="hfw-na-val">327.0/W</span>
+              <span class="home-fw-corr-d" id="hfw-na-d">79 条在飞</span>
+            </a>
+            <a class="home-fw-corr" href="freighter-weekly.html#corr=EU">
+              <span class="home-fw-corr-lbl">欧陆 EU</span>
+              <span class="home-fw-corr-val" id="hfw-eu-val">239.0/W</span>
+              <span class="home-fw-corr-d" id="hfw-eu-d">70 条在飞</span>
+            </a>
+            <a class="home-fw-corr" href="freighter-weekly.html#corr=UK">
+              <span class="home-fw-corr-lbl">英国 UK</span>
+              <span class="home-fw-corr-val" id="hfw-uk-val">29.0/W</span>
+              <span class="home-fw-corr-d" id="hfw-uk-d">11 条在飞</span>
+            </a>
+            <a class="home-fw-corr" href="freighter-weekly.html#corr=MX">
+              <span class="home-fw-corr-lbl">墨西哥 MX</span>
+              <span class="home-fw-corr-val" id="hfw-mx-val">31.0/W</span>
+              <span class="home-fw-corr-d" id="hfw-mx-d">NLU / GDL · 9 条</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="home-fw-movers">
+          <a class="home-fw-mcard" href="freighter-weekly.html#delta=UP">
+            <div class="home-fw-mhead">
+              <span>当周新开与加密航线</span>
+              <span class="home-fw-mpill" id="hfw-up-pill">+40.0/W · 25 条</span>
+            </div>
+            <p class="home-fw-mlist" id="hfw-up-desc">主力加密：CA PVG→LAX (+5/W)、5Y PVG→ORD (+4/W)、CZ CAN→ORD (+3/W)、CA PVG→ORD/AMS (+2/W)、CZ CAN→STN (+2/W)、CA SZX→NLU (新飞 +1/W) 等。</p>
+          </a>
+          <a class="home-fw-mcard is-cut" href="freighter-weekly.html#delta=CHANGED">
+            <div class="home-fw-mhead">
+              <span>当周在飞减班与暂停转零</span>
+              <span class="home-fw-mpill" id="hfw-cut-pill">-81.0/W · 53 条</span>
+            </div>
+            <p class="home-fw-mlist" id="hfw-cut-desc">主力调减：CK 欧美线控班 (-20/W，PVG→STN 暂停)、CA CTU→PIK (-5/W) 及 PVG→MIA 暂停 (-4/W)、Y8 定检收缩 (-6/W，NKG 混飞侧门 B747-400BDSF 须锁号)、K4 跨太与墨线 (-6/W)。</p>
+          </a>
+        </div>
+      </div>
     </section>
 
     <!-- 1.8 空运每日动态 · 全球实时巡检精选 -->
@@ -444,6 +544,7 @@
         <a href="bot-intel.html">FRZ- Bot 增量快讯</a>
         <a href="notes.html">实务笔记</a>
         <a href="routes.html">全球航线库</a>
+        <a href="freighter-weekly.html">货机运力动态</a>
         <a href="calculator.html">分泡计算器</a>
         <a href="uld.html">ULD 舱门看板</a>
         <a href="winds.html">高空风场看板</a>
@@ -460,6 +561,7 @@
 
   <script src="daily-news-data.js?v=20261222-0803" defer></script>
   <script src="notes-data.js?v=20261222-4" defer></script>
+  <script src="freighter-weekly-data.js?v=20261222-1" defer></script>
   <script src="profile-modal.js?v=20261216-2" defer></script>
   <script>
     (function () {
@@ -672,10 +774,46 @@
         document.addEventListener("DOMContentLoaded", function () {
           hydrateDailyNews();
           hydrateFeaturedNotes();
+          hydrateFreighterPulse();
         });
       } else {
         hydrateDailyNews();
         hydrateFeaturedNotes();
+        hydrateFreighterPulse();
+      }
+
+      function hydrateFreighterPulse() {
+        var fw = window.FREIGHTER_WEEKLY_DATA;
+        if (!fw || !Array.isArray(fw.weeks) || !fw.weeks.length) return;
+        var wk = fw.weeks[fw.weeks.length - 1];
+        var s = wk.summary;
+        if (!s) return;
+        var setTxt = function (id, t) { var el = document.getElementById(id); if (el) el.textContent = t; };
+        setTxt("hfw-week-badge", wk.week_label + (wk.is_baseline_anchor ? " · 基准周" : ""));
+        var netEl = document.getElementById("hfw-net-pill");
+        if (netEl) {
+          var nd = Math.round(Number(s.net_delta_flights || 0) * 10) / 10;
+          netEl.textContent = (wk.compare_prev_label || "对比上期") + " " + (nd > 0 ? "+" : "") + nd.toFixed(1) + "/W";
+          netEl.classList.toggle("is-up", nd > 0);
+        }
+        setTxt("hfw-total-val", s.total_flights.toFixed(1) + " 班/周");
+        setTxt("hfw-total-sub", "欧美三走廊 " + s.euna_flights.toFixed(1) + "/W ＋ 墨西哥 NLU/GDL " + s.mx_flights.toFixed(1) + "/W（" + s.cn_ports + " 个大陆口岸 · " + s.active_routes + " 条在飞干线）");
+        ["NA", "EU", "UK", "MX"].forEach(function (ck) {
+          var bc = s.by_corridor && s.by_corridor[ck];
+          if (!bc) return;
+          var lid = ck.toLowerCase();
+          setTxt("hfw-" + lid + "-val", bc.flights.toFixed(1) + "/W");
+          var dEl = document.getElementById("hfw-" + lid + "-d");
+          if (dEl) {
+            var d = Math.round(Number(bc.delta_flights || 0) * 10) / 10;
+            dEl.textContent = bc.routes + " 条 ｜ " + (d > 0 ? "+" : "") + d.toFixed(1) + "/W";
+            dEl.classList.toggle("is-up", d > 0);
+          }
+        });
+        setTxt("hfw-up-pill", "+" + s.added_flights.toFixed(1) + "/W · " + s.added_routes + " 条");
+        var cutTot = Math.round((Number(s.cut_flights || 0) + Number(s.stopped_flights || 0)) * 10) / 10;
+        var cutCnt = Number(s.cut_routes || 0) + Number(s.stopped_routes || 0);
+        setTxt("hfw-cut-pill", cutTot.toFixed(1) + "/W · " + cutCnt + " 条");
       }
     })();
   </script>

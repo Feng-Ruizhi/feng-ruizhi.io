@@ -155,6 +155,63 @@
     }
     .skip:focus { top: 12px; }
 
+    /* 顶部二级兄弟页签切换栏（全球航季航线库 ↔ 货机运力动态） */
+    .routes-subtabs {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin: 0 0 18px;
+      border-bottom: 1px solid var(--line);
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      scrollbar-width: none;
+    }
+    .routes-subtabs::-webkit-scrollbar { display: none; }
+    .routes-subtab {
+      position: relative;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 2px 11px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .routes-subtab:hover { color: var(--ink); }
+    .routes-subtab[aria-current="page"] {
+      color: var(--ink);
+      font-weight: 750;
+    }
+    .routes-subtab[aria-current="page"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      border-block-end: 2.5px solid var(--accent);
+    }
+    .subtab-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 650;
+      background: var(--surface-subtle);
+      color: var(--ink-sec);
+    }
+    .subtab-pill.is-live {
+      background: var(--surface-tint);
+      color: var(--accent);
+      border: 1px solid var(--line-strong);
+    }
+    @media (max-width: 720px) {
+      .routes-subtabs { gap: 12px; margin-bottom: 12px; }
+      .routes-subtab { font-size: 13.5px; gap: 5px; padding-bottom: 9px; }
+      .subtab-pill { font-size: 11px; padding: 1px 6px; }
+    }
+
     /* 站点统一头部 */
     .site-header {
       position: sticky;
@@ -2159,6 +2216,17 @@
   </header>
 
   <main id="main" class="hub-shell">
+    <nav class="routes-subtabs" aria-label="航线库与货机运力动态切换">
+      <a class="routes-subtab" href="routes.html" aria-current="page">
+        <span>全球航季航线库</span>
+        <span class="subtab-pill">31 航司</span>
+      </a>
+      <a class="routes-subtab" href="freighter-weekly.html">
+        <span>货机运力动态</span>
+        <span class="subtab-pill is-live">W51 · 626/W</span>
+      </a>
+    </nav>
+
     <section class="hero-head" aria-label="引擎简介">
       <div class="hero-title-group">
         <div class="hero-kicker">2026 冬春航季 · 航司集团货运航线库</div>
