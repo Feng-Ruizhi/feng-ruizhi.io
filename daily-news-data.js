@@ -1,18 +1,18 @@
 /* 全球空运每日动态自动生成数据源（支持离线 file:// 与线上静态秒开） */
 window.DAILY_CARGO_NEWS = {
   "schemaVersion": "1.2",
-  "updatedAtUtc": "2026-12-22T10:48:34Z",
-  "updatedAtBjt": "2026-12-22 18:48",
+  "updatedAtUtc": "2026-12-22T13:58:17Z",
+  "updatedAtBjt": "2026-12-22 21:58",
   "scheduleNote": "云端每日 07:45 / 21:45（北京时间）自动巡检全球信源并归并更新",
   "health": {
     "status": "healthy",
     "maxShiftIntervalHours": 18,
     "feedsSucceeded": 27,
     "feedsTotal": 27,
-    "activeCount": 227,
+    "activeCount": 237,
     "independentMultiCount": 60,
     "socialLeadCount": 3,
-    "totalArchived": 227
+    "totalArchived": 237
   },
   "categories": [
     "突发与异常",
@@ -35,10 +35,414 @@ window.DAILY_CARGO_NEWS = {
   "archiveMonths": [
     {
       "month": "2026-12",
-      "count": 227
+      "count": 237
     }
   ],
   "items": [
+    {
+      "id": "2026-12-22-96a4f0e9",
+      "title": "SHF年内货邮吞吐量破2000吨，同比大增106.1%",
+      "rawTitle": "新疆经济看点丨全货机+客机腹舱带货互补协同 石河子花园机场货邮吞吐量同比增长超1倍",
+      "summary": "截至12月18日，SHF年内货邮吞吐量突破2000吨，同比增长106.1%，提前13天达标。机场与新疆双港航空物流共建Freighter与belly协同体系，依托邮政航空、中原龙浩及新疆福鹰物流运营SHF-NKG、SHF-CGO航线，执飞51班、完成1533.7吨。",
+      "highlight": "支线机场借Freighter打通干线并完善返程组货，货代可关注其冷链绿通及助农运价政策。",
+      "category": "机场与口岸",
+      "region": "中国与亚太",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-22T13:34:00Z",
+      "publishedDate": "2026-12-22",
+      "publishedBjt": "2026-12-22 21:34",
+      "pubTs": 1797946440,
+      "airports": [
+        "NKG",
+        "CGO"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "xjmty.com",
+          "url": "https://www.xjmty.com/sh/2026/12-22/nav-42-xDLVQv01.html",
+          "date": "2026-12-22",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "NKG 航线检索",
+          "href": "routes.html#q=NKG",
+          "kind": "route"
+        },
+        {
+          "label": "CGO 航线检索",
+          "href": "routes.html#q=CGO",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-22-243cec4a",
+      "title": "空运运价上涨叠加拍卖价停滞，肯尼亚花卉出口商利润承压",
+      "rawTitle": "Kenyan flower exporters count the cost as airfreight prices rise",
+      "summary": "据The Loadstar报道，尽管当前空运运力紧张有所缓解，但飞往欧洲的运价大幅上涨，叠加欧洲市场拍卖价格停滞，肯尼亚花卉出口商正面临严峻的盈利危机，行业经济可持续性承压。鲜活易腐品托运人表示，运价飙升与终端售价停滞已成行业核心痛点。",
+      "highlight": "肯尼亚至欧洲鲜花航线运力缓和但运费高企，生鲜货代需密切关注运价波动与终端利润空间。",
+      "category": "市场与货代",
+      "region": "非洲",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-22T13:13:38Z",
+      "publishedDate": "2026-12-22",
+      "publishedBjt": "2026-12-22 21:13",
+      "pubTs": 1797945218,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "The Loadstar",
+          "url": "https://theloadstar.com/kenyan-flower-exporters-count-the-cost-as-airfreight-prices-rise/",
+          "date": "2026-12-22",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-22-b4a637b9",
+      "title": "Swissport全球货运主管年底离任，职能并入现有架构",
+      "rawTitle": "EXCLUSIVE: Swissport absorbs global cargo chief role as Steven Polmans exits",
+      "summary": "据The Loadstar报道，Swissport全球货运主管Steven Polmans任职一年多后已提交辞呈，确认将于年底离任。Swissport拟取消该独立职位，将其职责整合至现有管理架构。Polmans表示目前尚未决定下一步去向，预计休整几周后明确。",
+      "highlight": "头部GHA撤销独立货运主管岗或调整决策链条，相关货代需留意其后续货站管理层对接变化。",
+      "category": "GHA 与货站",
+      "region": "全球",
+      "statusTag": "官宣定档",
+      "serviceType": "",
+      "publishedUtc": "2026-12-22T13:07:31Z",
+      "publishedDate": "2026-12-22",
+      "publishedBjt": "2026-12-22 21:07",
+      "pubTs": 1797944851,
+      "airports": [],
+      "carriers": [],
+      "ghas": [
+        "Swissport"
+      ],
+      "sources": [
+        {
+          "name": "The Loadstar",
+          "url": "https://theloadstar.com/swissport-absorbs-global-cargo-chief-role-as-steven-polmans-quits/",
+          "date": "2026-12-22",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-22-ba86b49c",
+      "title": "莱茵河低水位致驳船受阻，Maersk附加费最高达1400欧元",
+      "rawTitle": "Concern grows that low water on the Rhine is making barges unviable",
+      "summary": "据The Loadstar报道，Maersk发布运价更新，针对莱茵河驳船推出阶梯式低水位附加费，随Kaub水文站水位下降，40尺箱费用从60欧元起步，最高可达1400欧元。该公司警示，低水位正使莱茵河货运通道愈发难以为继。",
+      "highlight": "莱茵河水运受阻叠加高额附加费，欧洲部分时效货源或分流至公路或空运，需关注多式联运衔接风险。",
+      "category": "突发与异常",
+      "region": "欧洲",
+      "statusTag": "运行预警",
+      "serviceType": "",
+      "publishedUtc": "2026-12-22T13:05:19Z",
+      "publishedDate": "2026-12-22",
+      "publishedBjt": "2026-12-22 21:05",
+      "pubTs": 1797944719,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "The Loadstar",
+          "url": "https://theloadstar.com/concern-grows-that-low-water-on-the-rhine-is-making-barges-unviable/",
+          "date": "2026-12-22",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-22-4c3be0ae",
+      "title": "Swissport全球货运高级副总裁Polmans年底离职",
+      "rawTitle": "Steven Polmans to exit Swissport as Global SVP Cargo at year-end",
+      "summary": "Swissport全球货运高级副总裁Steven Polmans确认将于2026年12月31日离职。他于2025年11月加入Swissport，负责全球货运战略、商务拓展及业务增长，拥有逾二十年空运行业经验。目前其尚未透露后续职业去向。",
+      "highlight": "任职仅约一年即离任，Swissport全球货运战略后续推进及接任人选变化值得货代与航司合作伙伴持续关注。",
+      "category": "GHA 与货站",
+      "region": "全球",
+      "statusTag": "官宣定档",
+      "serviceType": "",
+      "publishedUtc": "2026-12-22T12:45:01Z",
+      "publishedDate": "2026-12-22",
+      "publishedBjt": "2026-12-22 20:45",
+      "pubTs": 1797943501,
+      "airports": [],
+      "carriers": [],
+      "ghas": [
+        "Swissport"
+      ],
+      "sources": [
+        {
+          "name": "STAT Times",
+          "url": "https://www.stattimes.com/latest-news/steven-polmans-to-exit-swissport-as-global-svp-cargo-at-year-end-12937086",
+          "date": "2026-12-22",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-22-a3df2d8a",
+      "title": "AI相关货物占空运跨境贸易货值82.6%，行业智能化应用仍不均衡",
+      "rawTitle": "Air cargo’s AI gap",
+      "summary": "据报道，2026年前九个月，AI相关货物占跨境贸易空运货值的82.6%，带动Freighter运力与机场自动化需求增长。但空运行业自身AI应用仍显不均，虽已涉及自动邮件处理、订舱及货运社区系统，仍面临数据质量欠佳与可量化回报有限等瓶颈。",
+      "highlight": "AI产业链货值占比高企支撑高端舱位需求，但货代推进内部AI数字化时需优先夯实数据质量并明确ROI评估。",
+      "category": "市场与货代",
+      "region": "全球",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-22T12:42:29Z",
+      "publishedDate": "2026-12-22",
+      "publishedBjt": "2026-12-22 20:42",
+      "pubTs": 1797943349,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/air-cargos-ai-gap-analysis/",
+          "date": "2026-12-22",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-22-880168dc",
+      "title": "IndiGo旗下风投宣布投资企业级智能体AI公司NuPlay AI",
+      "rawTitle": "IndiGo Ventures invests in NuPlay AI",
+      "summary": "IndiGo旗下企业风险投资部门IndiGo Ventures宣布投资企业级智能体AI公司NuPlay AI。本次投资系NuPlay AI此前A轮融资的延伸轮次，原文未披露具体投资金额、估值及双方在航空或货运业务场景下的具体合作计划。",
+      "highlight": "航司借力企业风投加码智能体AI布局，短期不直接改变货运运力，可关注其后续数字化技术向运营端落地的进展。",
+      "category": "航司与机队",
+      "region": "中国与亚太",
+      "statusTag": "签约/合作",
+      "serviceType": "",
+      "publishedUtc": "2026-12-22T12:36:32Z",
+      "publishedDate": "2026-12-22",
+      "publishedBjt": "2026-12-22 20:36",
+      "pubTs": 1797942992,
+      "airports": [],
+      "carriers": [
+        "6E"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/indigo-ventures-invests-in-nuplay-ai/",
+          "date": "2026-12-22",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-22-e06d6d67",
+      "title": "纳米比亚海关自2027年3月起强制启用IATA空运舱单电子模块",
+      "rawTitle": "NamRA makes IATA cargo module mandatory from March 2027",
+      "summary": "纳米比亚税务局（NamRA）发布公告，自2027年3月1日起在ASYCUDAWorld系统中强制启用IATA Cargo-XML模块处理电子空运舱单。规则覆盖航司、货代、快递及货站代理，各方须于2027年2月28日前完成系统升级与测试。",
+      "highlight": "涉纳米比亚航线货代与GHA须在2027年2月底前完成Cargo-XML接口联调，防范强制启用后清关申报受阻。",
+      "category": "海关与合规",
+      "region": "非洲",
+      "statusTag": "官宣定档",
+      "serviceType": "",
+      "publishedUtc": "2026-12-22T12:35:54Z",
+      "publishedDate": "2026-12-22",
+      "publishedBjt": "2026-12-22 20:35",
+      "pubTs": 1797942954,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Windhoek Observer",
+          "url": "https://observer24.com.na/namra-makes-iata-cargo-module-mandatory-from-march-2027/",
+          "date": "2026-12-22",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-22-34734c96",
+      "title": "空运业数字化转型探讨：人工与AI代理的适用边界",
+      "rawTitle": "Human or AI agent? When to decide what the best fit approach is",
+      "summary": "Air Cargo Week刊文探讨空运业在人员短缺与数字化转型并行背景下的用人模式选择。尽管行业长期强调货运以人为本，但随着AI代理技术日趋成熟和普及，文章聚焦分析何时应选择人工或AI代理，以探讨AI代理能否应对行业劳动力短缺问题。",
+      "highlight": "货代与货站可评估将AI代理用于标准化询价与单证核验等高频流程，复杂异常处置仍需保留人工介入。",
+      "category": "市场与货代",
+      "region": "全球",
+      "statusTag": "意向/规划",
+      "serviceType": "",
+      "publishedUtc": "2026-12-22T11:58:07Z",
+      "publishedDate": "2026-12-22",
+      "publishedBjt": "2026-12-22 19:58",
+      "pubTs": 1797940687,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/human-or-ai-agent-when-to-decide-what-the-best-fit-approach-is/",
+          "date": "2026-12-22",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-22-61f5f8d0",
+      "title": "MME回顾2026年成果：签约5000万英镑共建飞机改装基地",
+      "rawTitle": "Freighting, painting and cargo connectivity – Teesside’s diverse 2026",
+      "summary": "MME公布2026年多项业务进展，涵盖Freighter改装筹备、飞机喷漆及货运能力拓展。期内，MME与Alfor Aviation达成价值5000万英镑的合作协议，将在机场内建设全新飞机改装基地。原文未披露该基地投产时间、具体改装机型及航线细节。",
+      "highlight": "英国区域机场借Freighter改装与喷漆延伸航空产业链，后续可关注基地投产进度对周边货运配套的带动。",
+      "category": "机场与口岸",
+      "region": "欧洲",
+      "statusTag": "机队/基建",
+      "serviceType": "",
+      "publishedUtc": "2026-12-22T11:38:43Z",
+      "publishedDate": "2026-12-22",
+      "publishedBjt": "2026-12-22 19:38",
+      "pubTs": 1797939523,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/freighting-painting-and-cargo-connectivity-teessides-diverse-2026/",
+          "date": "2026-12-22",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-22-59d4027b",
+      "title": "波音发布2026预测：2045年Freighter将达4010架",
+      "rawTitle": "波音公司发布《2026年世界航空货运预测》",
+      "summary": "波音在TIACA论坛发布《2026年世界航空货运预测》称，2025年全球空运量同比增近5%创新高，总收入约1700亿美元。未来20年全球货运吨公里预计年均增3.5%，2045年Freighter机队将由2395架增至4010架，期间需交付2930架新造或改装货机，三分之二为客改货。",
+      "highlight": "客改货占未来交付主导，AI与跨境电商推高时效需求，Freighter长期将承担超五成全球货量。",
+      "category": "市场与货代",
+      "region": "全球",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-22T10:57:39Z",
+      "publishedDate": "2026-12-22",
+      "publishedBjt": "2026-12-22 18:57",
+      "pubTs": 1797937059,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "河南民航发展投资集团有限公司",
+          "url": "https://www.hnhtyxgs.com/gjsy/_A__8651.htm",
+          "date": "2026-12-22",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-22-8a62542a",
+      "title": "ACS披露人才留存数据：逾120名员工司龄超十年",
+      "rawTitle": "Retaining experience and attracting talent",
+      "summary": "Air Charter Service目前有逾120名员工司龄超过10年，其中逾20人服务超20年，体现其在留才、培训与职业发展上的投入。创始人兼董事长Chris Leach将高留存率归因于员工激励、国际化发展机会及资深员工带教机制。",
+      "highlight": "空运包机业务高度依赖实操经验与资源网络，资深团队沉淀有助于保障紧急及非标包机履约稳定性。",
+      "category": "市场与货代",
+      "region": "全球",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-22T10:24:07Z",
+      "publishedDate": "2026-12-22",
+      "publishedBjt": "2026-12-22 18:24",
+      "pubTs": 1797935047,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/retaining-experience-and-attracting-talent/",
+          "date": "2026-12-22",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
     {
       "id": "2026-12-22-f9c84993",
       "title": "阿特拉斯航空与NCA续签CMI协议并新增2架B747-400F",
@@ -66,10 +470,17 @@ window.DAILY_CARGO_NEWS = {
           "date": "2026-12-22",
           "direct": true,
           "social": false
+        },
+        {
+          "name": "https://safariindia.com/",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9HSUYtUFlrdXBqTlZURkdXc1FmX3M3OFpzOW9fNmNTVk4zaGo3OUlhbmoydktpQU0tTElIczA2SlB1U2I1Q2MzQmJxcktRcVJ6dTg3Z2dyelhDTDYwRkc3NWltRG5lcDkxVk13WkpUZU9rWjJFT24xQw?oc=5",
+          "date": "2026-12-21",
+          "direct": false,
+          "social": false
         }
       ],
-      "sourceCount": 1,
-      "independentSourceCount": 1,
+      "sourceCount": 2,
+      "independentSourceCount": 2,
       "isSocialLead": false,
       "jumps": [
         {
@@ -123,6 +534,20 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         },
         {
+          "name": "凤凰视频",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1SdFJMTnlORlJzRG9WSXhXSm1kY1FvT0xKWk5EeDc4UHVLdEVLZlZYdzVfN1hkTng4Z3VkeGR3NUY2R1Q0dXZhYg?oc=5",
+          "date": "2026-12-22",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "手机新浪网",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBnbFhFc001emhEX2lLUTBnLXJnRmxhdU1nTEpqMG8zV0U0WGRkN05mbHN3a1BSRTVfQ1lsdmJfOWsyMUlfRkdVbDZON1R3WDl0bGFoV05obVFaY3ZMR0J0UWFGNA?oc=5",
+          "date": "2026-12-22",
+          "direct": false,
+          "social": false
+        },
+        {
           "name": "中安在线",
           "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBzTVFOYjFxdkxlVWFUT0VjQVN1TVJSclZBQjhVbEFwZTZTc19CdWZCNm5FdGtkeTdvYTlGRHJIT1FOSUJYNXd6NnNKLWs0SmlTTWJKTWZ5MExxdw?oc=5",
           "date": "2026-12-22",
@@ -130,8 +555,8 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         }
       ],
-      "sourceCount": 3,
-      "independentSourceCount": 3,
+      "sourceCount": 5,
+      "independentSourceCount": 5,
       "isSocialLead": false,
       "jumps": [
         {
@@ -317,10 +742,31 @@ window.DAILY_CARGO_NEWS = {
       "ghas": [],
       "sources": [
         {
+          "name": "STAT Times",
+          "url": "https://www.stattimes.com/latest-news/blue-dart-sets-a-global-first-in-boeing-757-maintenance-12937288",
+          "date": "2026-12-22",
+          "direct": true,
+          "social": false
+        },
+        {
           "name": "HDFC Sky",
           "url": "https://hdfcsky.com/news/blue-dart-completes-world-first-50000-cycle-boeing-757-inspection-shares-rise",
           "date": "2026-12-22",
           "direct": true,
+          "social": false
+        },
+        {
+          "name": "Machine Maker",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPbTlpZG5idU42STlrUmxYc3Mzb0RoSWE3eEJqVlhiajdWaVJ5eU5iLWI0WG9XTFdIV2tLa0VUSFhWZFRrbWhKLVVBd2Q1WERya3JYdGtLN2puTDJSTVZmUElGeUpBZGZhR3hPalJCNnJ6NkxOS05ZYXRSdzFCdUJZWHdNVjZxMlQ3MHJYeHBxWHRxZzFWaEZWN0ZpUnl0NEJBV1JudmhtbGZReTZWZkRCVG1iRQ?oc=5",
+          "date": "2026-12-22",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "TipRanks",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQUWwtMFJlNTI0NDJTTkU3c0R5T1k5WUc4MXdJSTREdTBlMmZvWVJnS0ZuN2xhZlBySE5NMmJkQWo2NC1EVTEyUV9wamFZUDhONE1kZ0pFWk1aaVl5MHExbmtMLWlOYzVDMy1SZUZtQVJZRkd5UnlyajdoM2tReWVwVEZQUU9VSVBqRExGNmRpSGtVelZRVEJIMEdGMUo1c254dnJWX3Rmby1XUmhXdWdhYkJacjJVaF9lME1xcnZoWVZYcGpPUFE?oc=5",
+          "date": "2026-12-22",
+          "direct": false,
           "social": false
         },
         {
@@ -331,8 +777,8 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         }
       ],
-      "sourceCount": 2,
-      "independentSourceCount": 2,
+      "sourceCount": 5,
+      "independentSourceCount": 5,
       "isSocialLead": false,
       "jumps": [],
       "curated": true
@@ -414,6 +860,13 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         },
         {
+          "name": "Logistics Update Africa",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQNWQ3VUs0T3FTYmFnUnJIVUJBOUxLWXpIZG5hVzJxR2N0QWNSRWF0Q0tKNnZ5ZTAyLU4xdzg4dldvRFBiMWhaQTl6b0JpZjkxNDZSZ3RobmdJd21hc0Zxd2I0NjRDSjBubWp6ZmlGdkliNUI4cTlmNXItdk5iYzRLSmpRaVZhRlNvZnpnRzZMVnJMVFpfUFUtZUo1MVlGNFk5RmxTWWtoeHdSUWtjVFFfT2530gG3AUFVX3lxTE9xWlBxWEtzMFhvWVVjRHJlbllNRk0xQUtQOUduNGpDdk9jdGxqX3AwbWZSaXRGaEpRVW9oLXlWd2JxZzN2Z1BRMTZSeGlGYUw2Y1JDNmhxMEtCeGpzTEZvNDFZa3ZiNVM5LW82RFBxT1dFWm1LajMwejZoc0lCdUR0dlRXbUc5dFJXb1JVcTRtV2x4Qk9WcjRVUkZXelBaMnRXUDVCYVlPQlFGYUZYanJyYXQ0czFmUQ?oc=5",
+          "date": "2026-12-22",
+          "direct": false,
+          "social": false
+        },
+        {
           "name": "The STAT Trade Times",
           "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNX3R6S0pSdllZb0VZYnZCNjNiajZKTFhfeGRrUFNNR040bG5qVHNNV0FYLVQ3VXBOeC0zMTBBUWI5M05CODlJZEpaT0ZiYjdsR3lraGstOFp5LWpxb2Q2bUJ5VF82ZDZqQUwxdFZVNzdlTTBHT3NnUTF6NWVELVVmaWlObEd5OXZrQ2Jrd0NvcjhMaHJCd0JhNHdHejVUV1ItVzRnampQS1ZXcHJiNzJj0gG0AUFVX3lxTE1vZS1CNHdZNTZ5RndQUFJqUk43ZlJMVFNmS3NSSnpRR3ppOXdKYlM4Mkw0QlNxc2piSkJxb256SDZucVZVaGRfa0huQnRWZ29yMGN3WjQyZTRRUkpJWmJZdDgwTHh0WjhWSnJWdjR3RnI2RFZfZ1dENjdkMUVraXgzZDk5emNIVTFvX3NMM3AxcllrRzJXOWx3d3JIOXBhSXdMdFFBQ3ZtWThvOFhvb29rZjNqNg?oc=5",
           "date": "2026-12-22",
@@ -421,8 +874,8 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         }
       ],
-      "sourceCount": 4,
-      "independentSourceCount": 4,
+      "sourceCount": 5,
+      "independentSourceCount": 5,
       "isSocialLead": false,
       "jumps": [
         {
@@ -544,6 +997,13 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         },
         {
+          "name": "Air Cargo News",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPOEg5SFJ1emtVcnpvRE5PV016TEdVZW54cUN6Mk1WQ0tkUVlTZUJOLTl3X0FGLVUtMzB1a251WktFRl8tMGd0S3JBZEtQTEtBaE1RWC1ZTEROUE1HSjBrZVc1WFlmdTgtQ2ZRMXVDS2pwR20za3pJWFpSOXJDLXhfbFgzNHUyemk2SnF2LW1iQXRjcmItTlZmX09uU1J0LUktaWFwU0FxMUhXQndXeERmaEpR?oc=5",
+          "date": "2026-12-22",
+          "direct": false,
+          "social": false
+        },
+        {
           "name": "The STAT Trade Times",
           "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWXFwRzMtRzJiQ2dvUVd5V0phekxzRnRMLTdEOGlkOGRPalVwaG0zSGlUaGlzdHpudXp4Yk04bVNXZ19YczZZUTlodkxtbFMtdllXRXVpTFNXaWNzNmdiLURwZjFES0ZxMTZ2WlUzZkEzMmhtYll3ckJWbzhkejQxTXRPVGV2UW91d1M1cjl4V0tOakJXRXYwa2Q0NUpQU0VjZWMwanlsVjZ0bnU3bkkweFlja9IBuAFBVV95cUxPeE9PWk5XVHE4LVZydzl2WXg3b1VCTmhDeUloeGxMZ0tKcjdnTzRxUTVfVTh5Z1dodllTSHgtd0ZUUEVCaF82N1RYMmg5RDQ4ejE5MUk5dlkwZGp4aHZ4R1gwSS1kQkQ1VFdDUVRxbU1kemMxNlhZUzhMQkE2NEx6TUhuajR0Q2JBc0JKWjFFdmNjbG5iM3VFNUc1VkJtWjJyTHlZSGJ6QUZiSlZtdVBVbUtSQVJ4TnFD?oc=5",
           "date": "2026-12-22",
@@ -551,8 +1011,8 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         }
       ],
-      "sourceCount": 2,
-      "independentSourceCount": 2,
+      "sourceCount": 3,
+      "independentSourceCount": 3,
       "isSocialLead": false,
       "jumps": [],
       "curated": true
@@ -1164,6 +1624,20 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         },
         {
+          "name": "Air Cargo News",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQNjFmTEF0SllqMGpIWW9saU13Y0JtZ29RMXhvSHd5eEZHLXZ1c3pzYVZwNXRSdVZzMlRBM25RTjJ6d29QS1Vvbm5uNXRwc3gzcTRjUmJJSFdvaUpFQjJ2SzEwd3lvZGlLZUtnOEo5NTUxbEg5Qm9KWl81YkJmWGlPRDV1Z0J6T19CaHpJQ1FxWTVsV0hjSXB3Rlp1bzFSNW1uUWw0?oc=5",
+          "date": "2026-12-22",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "The STAT Trade Times",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPd2ttX2NudzlZUHF0dTNMVHpselFSSW5nYUdoRXRJRlNBLVlvbzRjYmUwTGNoeV9NSHJqZkxGaHB2SWZaMHdMa1N1dFVmNUdFb2FnQkl1cl9rVGI5Wm9acll6VE5HbWN2QU5DTXJDUzd4TE9BdTNqMUhtRVl2VVowYkNZYkRlTWlkeWRwTkd6bEZNcmFHWXh5eWZOUlXSAaIBQVVfeXFMTmo1VHRfbTZwRlhDZDlLNGZpd3dUVjUzcjBIeHJ2b0lCLURrM1pkY0pFeTNnT0JuYUw3bGpnZGtKNnhZczFNMDRIM0paZmFOMllsc1pJZWJCNU5pTHJPUFVtOFdnNlNmUk1wdVJhWjl1aW5vYzNVVkotOG1raVFDM3l0U1BINUZDVVlrZzJORnM4bVZiOFpNTnBZSmJQMEMzcFRB?oc=5",
+          "date": "2026-12-22",
+          "direct": false,
+          "social": false
+        },
+        {
           "name": "AviTrader Aviation News",
           "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNR0hRV0prbGp4Zm9hT0RGN0JQV3A5Qm5MMG1rdlJJdlEtcWQzUHZpOUN3U0hRdWUwVl8ySmg3dXpyUmVEQlFmWFgtWlJReTZsczNjT2pYd0NSMXpmUnRkTlRodkpEcnZCZjR1ZjZlTzVadWtUd3FucXE4X0Izb1RZOXFrYXRXdFpVZE9JemZFUQ?oc=5",
           "date": "2026-12-22",
@@ -1173,20 +1647,6 @@ window.DAILY_CARGO_NEWS = {
         {
           "name": "Wilmington News Journal",
           "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQdHVyb0ZnTDVFeGtyVEFwYnB4dnc3R0l3NlNtcWpQMXVoZUpwQS1FT1FUa2JNU1VMYmFrUUtEY2tDQ2hZVWpCdDZwa09mQVFoM3NWTVhXemhhaUM5M1pOSHJaQ194cTVYRGxNbTNJR1hfelB4N2hFT0xDSXJlRTV3c3RKZVZ1MUdZbXJILThVd0FtdzVTMnc1ZA?oc=5",
-          "date": "2026-12-22",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "Bluefield Daily Telegraph",
-          "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQWDN3U2FFZzRKbmhYWHNFNkNpNVZzbnR3b1ZKNzdHT0RWbVdzMHptUlJ2V3dPSm11LUZ4T0QwUnJtZ0ZjTU85eVVkVkVGcWpNMkZtZlJ1VFBXcHFEbnlJWEdYRHlCOFhWVng3T25zX3g5SUZMMEhaUlJCc0JxdUpQcERvaTNSc0ZwcllKWVVvUTBRbEk1VUl4WVp3aXNVSTFIUXotVkNVQ2pPbV9Ra2dhd1RGSks0TnJZeUloZEJUUW1mNGJXRGhpaWNSSG80NU1WZzJGT2ptNHhUcGNjMlUwMDJhbVRsUUk3TTl3YVhRQnoycV9IQy1IdU5wRHN0ME9HVXVZ?oc=5",
-          "date": "2026-12-22",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "Business Wire",
-          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPeGpmbVppVE1IaWVYbXoyUXFjakVxVHdrTVpwZmw2S1pYS0tlWEhXUE5CZFRoTHduN0ZpaEJWLXViQVM2bUlWR3VsUmU3eHhfNlRpcHo4UXFJamotT0hPVzZTS3hibC1STzBzZmFLNDgwX0hkeWZUelhMVkQ1Y0ZWMUkzd0ljNFRPQnZGcmpMdzl5Zk9ydnVWelNlZm9PeWszd2JzbGZMNFNqdFE2MUVRODdacGJuUGphNVlyOE5hZjZHMTlEOGs0eWZXV1BqQlJ6MUZVRXZDcWktczBOMGUyaw?oc=5",
           "date": "2026-12-22",
           "direct": false,
           "social": false
@@ -1284,7 +1744,10 @@ window.DAILY_CARGO_NEWS = {
       "publishedDate": "2026-12-22",
       "publishedBjt": "2026-12-22 02:41",
       "pubTs": 1797878483,
-      "airports": [],
+      "airports": [
+        "AUH",
+        "KHI"
+      ],
       "carriers": [
         "EY"
       ],
@@ -1312,23 +1775,23 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         },
         {
-          "name": "IndexBox",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPdWVGZ2VzbXdIQUctVnlHdU15T2s1cEhqeGE3N0h4dGJZanBYZVpVR2V2RHFaZ0dGWHFRbGcxcDNHUHRkdEJSUFR4RUlqNHpOQ2xUTkdNMTdfTDBBUkpHR1c2czFjSzhvQ1FPUnVyWmdzMnUzczBMcVJyZFIzRkJJQ211QlFaMGxsUkVPZmxB?oc=5",
+          "name": "Air Cargo News",
+          "url": "https://www.aircargonews.net/airlines/2026/12/etihad-cargo-adds-airbus-a330-200p2f/",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "www.insideflyer.com",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPbExLNlNlZWlvSnBGU2JYM01pdWdYbDI1OFF6ZkxmWkNWMmpKajhwMVZheVE3S1NITUhBTkdqd2t1X1h2WnJOMjBpVU9KMllQenJ3V296aXpMQmtkeUFEc0dCZmdnRDU0WVdlbnF0cFFaM2xzaVpfM1VTMGpyVGhudng2MVE1MTNsWEVteC0yb25VZGFlb0E?oc=5",
           "date": "2026-12-22",
           "direct": false,
           "social": false
         },
         {
-          "name": "Logistics Update Africa",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPRDBWRGNYM01UdEN1eS1ENEdWcGxpSW5FMzBjU2JxRXpqRXFaR2NyUEtwODRJREdfbmRaZW1XSDl6T1pGNE44YXJHcm4xTUVEWTF0a0RHV3ZYNVJhMmc4RWM3NDlCUUZUUTVvQlhObGZkbzJSejhQN1RqYkRuenRXTTFTYWo0b1JUTFBVLXZ2NEdRWnh0TXFhN0xkc1k1QzJSajFJTC15NNIBrAFBVV95cUxOYmhvZ0FDRlBkazk3X19FUEc3QkFNT0VpbzhiWnZEcFV2WWNURzh0S25xZTc1ZWxXNHBiTW5XTVNCdHotWmhsNDdKX0xfVTdJQmVhQWl4aHhMcGlkM0hWYzRnUXVMU0lqT3NxODNwMG9HQ1lyUkYteWZJWElIS3k5c0Q3RXNtVUdCMF9nSmR4cjUyNm1zRERFcDZyRDJsVTRjQmVya3psdk5qWE9h?oc=5",
-          "date": "2026-12-21",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "The STAT Trade Times",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPRE9MY1hackQ0Umt6MldXZHV3WUJCaHo0dXRRa2ZEaEdtMldNNmh2Q2ROeGJKQlI1TS1sLTFRUGxxSlBuVWl3V1BqdHlEYi1ZQ2VTSU5uSnZZazBMellmbWhBU2RPaDJaaWI1NndrUjVVUFpSUXZLQWdCcjBZbmFEUnFtQ2xjam90bFBpSXZrajNfRFV3ZkNPSHJEdEJBd2lHWHBsUWlPeG44N1ZF0gGyAUFVX3lxTFBoSndTdFNCdmhId0hCUGlqNVBtTmJxcGVvd0E5eXYzYmVMZEhBSzFmbUZkckp0Y0R0MDFDUkVXY2tzUVdRVklIQkQ3NXNmU0dHWHFSRzBfMmJZcGVIeUw2TmhfeGRrd0ZkR24wWVBSM2FVajN5dEEwdUtOel8zLUFPOENRdUg4bWxsb0llNC1jbkYweDcyRWRVNTVNdXZQeEdydTE1dEFIWEpHQmdCLUNQR2c?oc=5",
-          "date": "2026-12-21",
+          "name": "IndexBox",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPdWVGZ2VzbXdIQUctVnlHdU15T2s1cEhqeGE3N0h4dGJZanBYZVpVR2V2RHFaZ0dGWHFRbGcxcDNHUHRkdEJSUFR4RUlqNHpOQ2xUTkdNMTdfTDBBUkpHR1c2czFjSzhvQ1FPUnVyWmdzMnUzczBMcVJyZFIzRkJJQ211QlFaMGxsUkVPZmxB?oc=5",
+          "date": "2026-12-22",
           "direct": false,
           "social": false
         }
@@ -1341,6 +1804,16 @@ window.DAILY_CARGO_NEWS = {
           "label": "EY 航司专馆",
           "href": "carriers/ey.html",
           "kind": "carrier"
+        },
+        {
+          "label": "AUH 航线检索",
+          "href": "routes.html#q=AUH",
+          "kind": "route"
+        },
+        {
+          "label": "KHI 航线检索",
+          "href": "routes.html#q=KHI",
+          "kind": "route"
         }
       ],
       "curated": true
@@ -1477,6 +1950,13 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         },
         {
+          "name": "Eastern Progress",
+          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNeXZZMDd0U0o3d3BzMkN5RWd0MWVpZmU5NTdTSld0RGlaaGltdnMxTUI0QTlFMEh4bEk2TV85aFNFenRPaVFqaGtpYkNZV0Z3WEE3Y0hhUDJsTjJXTzM2c2hlQ1M4NXZsaFJQY012RHI0NkxZN3BFNUVnTjcyOWp3ZlQ5c0k1V25DYXBvQ1FIOU5xY0JBVHlDRkV4NmpxSE84UTViMDB0R1IzbHFoWmtNUXRaT2pmXzBsczlXX195R3ZVOUJMQ3dJTllHWDl6Wm1MN0J3VGdVc25lQVZyN2NfS2wzRS1xRGNaUGNabU1IaXp1QQ?oc=5",
+          "date": "2026-12-21",
+          "direct": false,
+          "social": false
+        },
+        {
           "name": "StreetInsider",
           "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQeDdDMUlTSVplTkxSVFBTVWlLOW1xemN5YlBveTFnY3ktc3BxUTRRQjROejhQYmJxZ05Kd1RqUm1HOUdfcFpjdk16V3hiUEk2R3lXcWhEdnY4V3p2SWFmTndEUEdYYW9zdkplMnUySTBqZ0d0Y3d2cHVkR05JZ244ZG4wYk5iQVVaVEJtczN3Sl84T09aQVNUMFZKWXJyY2ZabUItV3JHT1Z6V1ZNSVNXcW5vS1dIYWY3ZlVWN3ItVG04WUNVc2hhN2p5T01NSXlZMXc?oc=5",
           "date": "2026-12-21",
@@ -1484,94 +1964,13 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         }
       ],
-      "sourceCount": 2,
-      "independentSourceCount": 2,
+      "sourceCount": 3,
+      "independentSourceCount": 3,
       "isSocialLead": false,
       "jumps": [
         {
           "label": "PEN 航线检索",
           "href": "routes.html#q=PEN",
-          "kind": "route"
-        }
-      ],
-      "curated": true
-    },
-    {
-      "id": "2026-12-21-b33c8538",
-      "title": "阿提哈德货运引入A330-200P2F 首航执飞阿布扎比至卡拉奇",
-      "rawTitle": "Etihad Cargo adds Airbus A330-200P2F",
-      "summary": "Etihad Cargo机队正式新增一架A330-200P2F客改货机型，商载达60吨，重点服务从AUH出发6至7小时飞行圈内的区域与中程货运市场。该机已于12月19日顺利完成飞往KHI的首航运营任务。",
-      "highlight": "该机型补充其中程全货机运力，有助于航司在南亚及中东区域更灵活地调配专机与货运舱位。",
-      "category": "航司与机队",
-      "region": "中东与中亚",
-      "statusTag": "已生效/实飞",
-      "serviceType": "",
-      "publishedUtc": "2026-12-21T17:14:23Z",
-      "publishedDate": "2026-12-22",
-      "publishedBjt": "2026-12-22 01:14",
-      "pubTs": 1797873263,
-      "airports": [
-        "AUH",
-        "KHI"
-      ],
-      "carriers": [
-        "EY"
-      ],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Air Cargo News",
-          "url": "https://www.aircargonews.net/airlines/2026/12/etihad-cargo-adds-airbus-a330-200p2f/",
-          "date": "2026-12-21",
-          "direct": true,
-          "social": false
-        },
-        {
-          "name": "STAT Times",
-          "url": "https://www.stattimes.com/air-cargo/etihad-cargo-adds-a330-200p2f-for-regional-freighter-operations-12932545",
-          "date": "2026-12-21",
-          "direct": true,
-          "social": false
-        },
-        {
-          "name": "Aviation Week",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNLVBWa3NLc3Z0ZEpzODM5dXk2UkV0azh4TVd4WlFYT1NxcWI5bm5xcVV3cDFHRTEzTDJ5SklRWHQ0bUw0c0xIay1MOGU5eFNYcXM4My14MEZnRFFPWTcyTTVFWDRNQUhseGZQU1FWNjh6dnZjNm1fdzlINjU0VkxRQ3d3bEpxTmpPQ3JQRFFlRE1CdXB6azZOc3poaEI2eXBUNUFyV2tkYnVZZkE4?oc=5",
-          "date": "2026-12-22",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "TradeArabia",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPcHRZdk41LWI5ZzdnQ2h4TFJ2cHJ5Tkt6TDV1ekxyRi0wRV9URTVyV0lqQXhfSmhUbjQ1OC1uMTBCSVcxVzVzeVRla1AwN0xuMHNoc09DZ0hZZU5TV2EwdW1qS29Wejh3VERWTnlKblhtRHJxbFBDYnM0dTRFUk8tM2VMZ1VDODlQV0I5Rk5xY21HaS1Jbm1lUVE5Nkt6OXlmWUZBU01iWVk?oc=5",
-          "date": "2026-12-21",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "Gulf Daily News (Bahrain)",
-          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBUQWlrUXlKWEhENG9STUZhWXhXOXREMWlTbDRlUGlDVlN3RWdJWEVPYXZUemttU3BfR3p2ZC03Z1RqSUZKb1lFcUIzSnFCanpSN2ZF?oc=5",
-          "date": "2026-12-21",
-          "direct": false,
-          "social": false
-        }
-      ],
-      "sourceCount": 5,
-      "independentSourceCount": 5,
-      "isSocialLead": false,
-      "jumps": [
-        {
-          "label": "EY 航司专馆",
-          "href": "carriers/ey.html",
-          "kind": "carrier"
-        },
-        {
-          "label": "AUH 航线检索",
-          "href": "routes.html#q=AUH",
-          "kind": "route"
-        },
-        {
-          "label": "KHI 航线检索",
-          "href": "routes.html#q=KHI",
           "kind": "route"
         }
       ],
@@ -2873,10 +3272,17 @@ window.DAILY_CARGO_NEWS = {
           "date": "2026-12-21",
           "direct": true,
           "social": false
+        },
+        {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/peak-season-end-sees-volume-retreat-while-rates-inch-higher/",
+          "date": "2026-12-22",
+          "direct": true,
+          "social": false
         }
       ],
-      "sourceCount": 1,
-      "independentSourceCount": 1,
+      "sourceCount": 2,
+      "independentSourceCount": 2,
       "isSocialLead": false,
       "jumps": [],
       "curated": true
@@ -3348,6 +3754,13 @@ window.DAILY_CARGO_NEWS = {
       "ghas": [],
       "sources": [
         {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/iag-cargo-expands-australian-network-with-daily-melbourne-service/",
+          "date": "2026-12-22",
+          "direct": true,
+          "social": false
+        },
+        {
           "name": "CargoForwarder Global",
           "url": "https://cargoforwarder.eu/2026/12/20/iag-cargo-to-launch-daily-lhr-mel-flights-from-10jan27/",
           "date": "2026-12-21",
@@ -3367,8 +3780,8 @@ window.DAILY_CARGO_NEWS = {
           "direct": true
         }
       ],
-      "sourceCount": 3,
-      "independentSourceCount": 3,
+      "sourceCount": 4,
+      "independentSourceCount": 4,
       "isSocialLead": false,
       "jumps": [
         {
@@ -3960,14 +4373,14 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
-      "id": "2026-12-19-cacd1509",
-      "title": "阿联酋航空货运新增ADD、EBB及CMN航点航班",
+      "id": "2026-12-19-777ccbc7",
+      "title": "阿联酋航空货运新增 ADD、EBB、CMN 航班",
       "rawTitle": "Emirates SkyCargo adds Addis, Entebbe, Casablanca flights",
-      "summary": "据DNE Africa及Food Business Middle East & Africa报道，阿联酋航空货运新增ADD、EBB及CMN航班，强化非洲网络覆盖。原文未披露执飞机型、周班频、始发枢纽及具体开航日期等细节。",
-      "highlight": "涉及非洲三处重点货运航点，货代可向航司核实最新班频、机型与始发枢纽后再安排订舱衔接。",
+      "summary": "据 DNE Africa 报道，阿联酋航空货运（Emirates SkyCargo）新增前往 ADD、EBB 及 CMN 的航班，覆盖上述三个非洲航点。当前原文信息有限，未披露具体执飞机型、班频、航班号、启航日期、班型性质及运量等细节。",
+      "highlight": "关注非洲航线的货代可向航司核实 ADD、EBB、CMN 新增航班的生效日期、机型及班期细节。",
       "category": "航线与运力",
       "region": "非洲",
-      "statusTag": "已生效/实飞",
+      "statusTag": "官宣定档",
       "serviceType": "",
       "publishedUtc": "2026-12-20T06:10:00Z",
       "publishedDate": "2026-12-20",
@@ -3976,7 +4389,8 @@ window.DAILY_CARGO_NEWS = {
       "airports": [
         "ADD",
         "EBB",
-        "CMN"
+        "CMN",
+        "DXB"
       ],
       "carriers": [
         "EK"
@@ -4019,9 +4433,9 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         },
         {
-          "name": "Food Business Middle East & Africa",
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPOWFRSE1USmgzUUxUME1abWR4d1BpUklYVEJUZWRfTVE1elBVaUtTWDR0bHpYYUFhTmZyUnRSZEM3dVdBSFhObk1LODRVbmRjcGgzWlEyc010UlZVUHd0YnRQNzFqMXVWTXhOTjZGRzBoejRfbzVtZmRmZlVBSzlEaHpXczNfRXRlT3pxQ0VYanFvUzZfN2xXWWl1SEJOTG0yRmVfNHdzV01ZYi01dkoyLTBOOFBtTm8?oc=5",
-          "date": "2026-12-18",
+          "name": "Crisis Monitor",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOZi1pU3JIZWlVdmw0MWJMY1h5Q0hYMjlEZUcyelVRdUk5cUhlZkczZXQ1X2ZGVFNOOW9uZlU4dGFpTUNmVDI1eThGNGt0c1dabld6NjNWRHVxS0U3YWpBRTVHQlgzbjRveUhZb1pYcUxVdFgtTEpHTDVFQVB5NWdwVkJEbkVUeEp3TDk4YUV6dFJnTUVUaFZyOTdTemRENl95eDIw?oc=5",
+          "date": "2026-12-22",
           "direct": false,
           "social": false
         }
@@ -7086,77 +7500,6 @@ window.DAILY_CARGO_NEWS = {
       "jumps": [],
       "curated": true,
       "independentSourceCount": 1,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-17-ca750200",
-      "title": "阿联酋航空货运定于12月21日开通 DXB-ADD-EBB 货运航线",
-      "rawTitle": "阿联酋航空货运公司将于12月21日起开通货运航线，以迪拜为枢纽，串联亚的斯亚贝巴和恩德培。",
-      "summary": "阿联酋航空货运（Emirates SkyCargo）宣布将于12月21日起开通新货运航线。该航线以 DXB 为枢纽，串联亚的斯亚贝巴（ADD）和恩德培（EBB），旨在加强中东与东非地区的贸易往来。",
-      "highlight": "迪拜枢纽进一步强化对非辐射力，ADD 与 EBB 的货运连接将提升非洲生鲜及电子产品的转运效率。",
-      "category": "航线与运力",
-      "region": "中东与中亚",
-      "statusTag": "官宣定档",
-      "publishedUtc": "2026-12-17T13:39:37Z",
-      "publishedDate": "2026-12-17",
-      "publishedBjt": "2026-12-17 21:39",
-      "pubTs": 1797514777,
-      "airports": [
-        "DXB",
-        "EBB",
-        "ADD"
-      ],
-      "carriers": [
-        "EK"
-      ],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "澳門特別行政區政府法務局",
-          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBsT25DQWlXakRJY3d5YWtIMFM5b0M3dklfWjdESndmTTNjQUgwQVpBMWx3Rm1ra2dPTHNrcE5wNFNHRVBpTVdLU0o3YmRlUQ?oc=5",
-          "date": "2026-12-18",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "新浪财经",
-          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBXTVdCNlRyYWRkNnp3cUk0UFMwMFk2NWdhNFlLY1BKQmJLTVpkZVNKN3FjaFZ0eEdhSnl3SWI5X1ppWUdzbElHT3JHZWJsQzlOV3o3TU8wNmtCODkwZ0ZodzVIdlBlQ3RWMEF4U0M2dU5fTF9lNnFzN25RVk54dw?oc=5",
-          "date": "2026-12-17",
-          "direct": false,
-          "social": false
-        }
-      ],
-      "sourceCount": 2,
-      "isSocialLead": false,
-      "jumps": [
-        {
-          "label": "EK 航司专馆",
-          "href": "carriers/ek.html",
-          "kind": "carrier"
-        },
-        {
-          "label": "DXB 航线检索",
-          "href": "routes.html#q=DXB",
-          "kind": "route"
-        },
-        {
-          "label": "DXB 地面与GHA档案",
-          "href": "airports.html#airport=DXB",
-          "kind": "airport"
-        },
-        {
-          "label": "EBB 航线检索",
-          "href": "routes.html#q=EBB",
-          "kind": "route"
-        },
-        {
-          "label": "ADD 航线检索",
-          "href": "routes.html#q=ADD",
-          "kind": "route"
-        }
-      ],
-      "curated": true,
-      "independentSourceCount": 2,
       "serviceType": ""
     },
     {
