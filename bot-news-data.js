@@ -1,16 +1,165 @@
 /* FRZ- Bot 增量快讯数据源（与 daily-news-data.js 实时联动去重；不被 daily-cargo-news.yml 覆盖） */
 window.BOT_NEWS_DATA = {
   "schemaVersion": "1.1",
-  "updatedAtUtc": "2026-12-21T00:45:00Z",
-  "updatedAtBjt": "2026-12-21 08:45",
+  "updatedAtUtc": "2026-12-22T00:51:00Z",
+  "updatedAtBjt": "2026-12-22 08:51",
   "timezone": "Asia/Shanghai",
   "maxFreshnessHours": 36,
   "stats": {
-    "keptIncremental": 13,
+    "keptIncremental": 22,
     "baselineDedupHidden": 28,
     "filteredUnverified": 11
   },
   "items": [
+    {
+      "id": "2026-12-22-coalition-intercepts-eastern-missile-riyadh-drones",
+      "date": "2026-12-22",
+      "publishedBjt": "2026-12-22 07:06",
+      "title": "沙特主导联军拦截射向沙特东部的1枚弹道导弹和射向利雅得地区的2架无人机",
+      "summary": "沙特通讯社北京时间12月22日06:39发布联军通报，称拦截并摧毁射向沙特东部的1枚弹道导弹；07:06又发布通报，称拦截射向利雅得地区的2架胡塞无人机。Ajel News也报道了拦截两架射向利雅得地区无人机的消息，未见官方宣布机场关闭。",
+      "highlight": "通报未提及RUH、DMM等机场关闭，进出沙特的航班仍以航司和官方公告为准，中东线货代宜持续留意后续空域通告。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": ["RUH", "DMM"],
+      "carriers": [],
+      "jumps": [
+        { "label": "RUH 航线检索", "href": "routes.html#q=RUH", "kind": "route" },
+        { "label": "DMM 航线检索", "href": "routes.html#q=DMM", "kind": "route" }
+      ],
+      "sources": [
+        {
+          "name": "沙特通讯社（导弹拦截通报）",
+          "url": "https://x.com/Spa_Eng/status/2135143218165797057"
+        },
+        {
+          "name": "沙特通讯社（无人机拦截通报）",
+          "url": "https://x.com/Spa_Eng/status/2135149905912234089"
+        },
+        {
+          "name": "Ajel News",
+          "url": "https://english.ajel.sa/saudi-arabia/kqs4u0ewc"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-kuwait-missile-drone-attack-airport-unconfirmed",
+      "date": "2026-12-22",
+      "publishedBjt": "2026-12-22 05:45",
+      "title": "科威特军方称防空系统正在应对敌方导弹和无人机袭击，机场是否停运未获官方确认",
+      "summary": "科威特军方北京时间12月22日05:45发帖称，防空系统正在应对敌方导弹和无人机袭击；科威特国家通讯社称全国拉响警报，路透据此报道军方正在应对“敌对无人机和导弹威胁”。多个非官方账号称科威特空中交通因警报停止、进港航班盘旋，但科威特民航局和科威特航空均未发布正式关闭或停航公告。",
+      "highlight": "机场停运只有非官方说法，不能视为官方关闭；当天进出或经科威特中转的货物，宜逐班向航司或代理核实是否执飞、改降或临时停收。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": ["KWI"],
+      "carriers": [],
+      "jumps": [
+        { "label": "KWI 航线检索", "href": "routes.html#q=KWI", "kind": "route" }
+      ],
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/middle-east/kuwaits-army-says-it-is-responding-hostile-drone-missile-threats-2026-12-21/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-ukmto-258-tanker-struck-north-of-sohar-oman",
+      "date": "2026-12-21",
+      "publishedBjt": "2026-12-21 19:47",
+      "title": "UKMTO第258号警告：阿曼苏哈尔以北约8海里一艘油轮被不明抛射物击中，船员安全",
+      "summary": "英国海上贸易行动办公室（UKMTO）北京时间12月21日19:47发布第258号警告：12月21日09:55 UTC（北京时间17:55），阿曼苏哈尔以北约8海里一艘油轮被不明抛射物击中，船员安全，损坏和环境影响当时不明。警告未公布船名或袭击方。",
+      "highlight": "阿曼湾及霍尔木兹海峡周边商船遇袭持续，涉及海湾海运及海空联运的货物宜持续关注UKMTO后续通报。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 第258号警告",
+          "url": "https://x.com/UK_MTO/status/2134979137110725057"
+        },
+        {
+          "name": "Sabq",
+          "url": "https://sabq.org/en/article/unknown-projectile-strikes-tanker-off-omans-sohar-coast-crew-unharmed"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-hainan-airlines-beijing-dar-es-salaam-march-2027",
+      "date": "2026-12-21",
+      "publishedBjt": "2026-12-21 18:00",
+      "title": "海南航空计划2027年3月21日起开通北京首都—达累斯萨拉姆直飞，执飞787-9每周2班",
+      "summary": "据AeroRoutes 12月21日报道，海南航空计划2027年3月21日起开通北京首都—达累斯萨拉姆不经停直飞航线，执飞波音787-9，每周2班（周二、周日，HU7979/HU7980），航司官网已开放订座；AeroRoutes随后补充，2027年7月1日起增至每周3班。",
+      "highlight": "华北出境至东非将新增一条宽体直飞腹舱选择，具体舱位以航司销售为准。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "verification": "媒体报道",
+      "serviceType": "定期正班",
+      "airports": ["PEK"],
+      "carriers": ["HU"],
+      "jumps": [
+        { "label": "PEK 航线检索", "href": "routes.html#q=PEK", "kind": "route" }
+      ],
+      "sources": [
+        {
+          "name": "AeroRoutes",
+          "url": "https://www.aeroroutes.com/eng/261221-huns27dar"
+        },
+        {
+          "name": "AeroRoutes X 原帖",
+          "url": "https://x.com/aeroroutes/status/2134953210787897374"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-ukmto-257-tanker-struck-strait-of-hormuz",
+      "date": "2026-12-21",
+      "publishedBjt": "2026-12-21 08:43",
+      "title": "UKMTO第257号警告：霍尔木兹海峡内一艘油轮船首被不明抛射物击中，火已扑灭",
+      "summary": "英国海上贸易行动办公室（UKMTO）北京时间12月21日08:43发布第257号警告：12月20日23:15 UTC（北京时间12月21日07:15），霍尔木兹海峡内一艘油轮船首被不明抛射物击中，火已被扑灭，没有人员伤亡或环境污染报告。警告未公布船名或袭击方。",
+      "highlight": "霍尔木兹海峡内商船遇袭风险持续，涉及海湾海运及海空联运的货物宜持续关注UKMTO后续通报。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 第257号警告",
+          "url": "https://x.com/UK_MTO/status/2134811953034076502"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-ukmto-256-bulk-carrier-struck-strait-of-hormuz",
+      "date": "2026-12-21",
+      "publishedBjt": "2026-12-21 07:34",
+      "title": "UKMTO第256号警告：霍尔木兹海峡内一艘散货船右舷后部被不明抛射物击中并起火",
+      "summary": "英国海上贸易行动办公室（UKMTO）北京时间12月21日07:34发布第256号警告：12月20日21:45 UTC（北京时间12月21日05:45），霍尔木兹海峡内一艘散货船右舷后部被不明抛射物击中并起火。警告没有写船员状况，也未公布船名或袭击方。",
+      "highlight": "霍尔木兹海峡内商船遇袭风险持续，涉及海湾海运及海空联运的货物宜持续关注UKMTO后续通报。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 第256号警告",
+          "url": "https://x.com/UK_MTO/status/2134794512320856173"
+        }
+      ]
+    },
     {
       "id": "2026-12-21-worldacd-week50-volume-retreat-rates-inch-up",
       "date": "2026-12-21",
@@ -29,6 +178,84 @@ window.BOT_NEWS_DATA = {
         {
           "name": "Air Cargo Update（LinkedIn，转述 WorldACD 第50周数据）",
           "url": "https://www.linkedin.com/pulse/peak-season-end-sees-volume-retreat-while-rates-inch-pf3tc/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-bai-dec21-global-index-3074",
+      "date": "2026-12-21",
+      "publishedBjt": "2026-12-21",
+      "title": "波罗的海空运指数12月21日读数：全球综合BAI00报3,074.00点，周环比降0.5%",
+      "summary": "波罗的海空运指数（BAI）12月21日更新读数：全球综合BAI00报3,074.00点，周环比降0.5%、同比涨23.2%。香港出港BAI30报5,399.00点（周环比+3.4%），上海浦东出港BAI80报6,317.00点（周环比-3.1%），伦敦希思罗出港BAI40报1,758.00点（周环比+4.7%），新加坡出港BAI60报355.00点（周环比+3.2%），法兰克福出港BAI20报1,541.00点（周环比-4.1%），芝加哥奥黑尔出港BAI50报1,463.00点（周环比-6.4%）。公开页面未披露统计起止日、具体航向与重量档。",
+      "highlight": "香港出港指数周环比上升而上海浦东出港回落，中国及香港发往北美与欧洲的报价宜按口岸与航向分别核对。",
+      "category": "市场与货代",
+      "region": "全球",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "TAC Freight 官方看板",
+          "url": "https://dashboard.tacindex.com/dashboard"
+        },
+        {
+          "name": "TAC 官方 Ticker",
+          "url": "https://ticker.tacindex.com/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-lufthansa-group-riyadh-dammam-suspension-march-2027",
+      "date": "2026-12-21",
+      "publishedBjt": "2026-12-21",
+      "title": "汉莎集团利雅得、达曼客运停航延至2027年3月3日（含）",
+      "summary": "LoyaltyLobby 12月21日引用汉莎集团“中东航班最新信息”页，列出达曼、利雅得均停航至2027年3月3日（含），阿布扎比、吉达停航至另行通知；Condé Nast Traveller Middle East 12月21日的汇总也写，集团在12月18日的更新里把利雅得、达曼停航延至2027年3月3日，此前截止日为2027年1月7日。这是客运航班安排，报道没有说汉莎货运的全货机同步停飞。",
+      "highlight": "经欧洲枢纽往返利雅得、达曼的汉莎系腹舱缺口可能延长，走汉莎系往返这两地的货物宜向汉莎货运或代理核实接单安排。",
+      "category": "航线与运力",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": ["RUH", "DMM"],
+      "carriers": [],
+      "jumps": [
+        { "label": "RUH 航线检索", "href": "routes.html#q=RUH", "kind": "route" },
+        { "label": "DMM 航线检索", "href": "routes.html#q=DMM", "kind": "route" }
+      ],
+      "sources": [
+        {
+          "name": "LoyaltyLobby",
+          "url": "https://loyaltylobby.com/2026/12/21/lufthansa-group-extends-saudi-arabia-cancellation-until-march-3-2027/"
+        },
+        {
+          "name": "Condé Nast Traveller Middle East",
+          "url": "https://www.cntravellerme.com/story/dubai-and-middle-east-flight-disruption-saudi-arabia-faces-more-attacks-and-dxb-issues-advice-to-passengers"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-jazan-port-terminal-attack-saudi-energy-ministry",
+      "date": "2026-12-21",
+      "publishedBjt": "2026-12-21",
+      "title": "沙特能源部确认吉赞工业城港口一座码头遇袭，1名工人死亡、2人受伤",
+      "summary": "沙特能源部周一（12月21日）表示，吉赞工业城港口一座码头周日遇袭，1名菲律宾籍工人死亡、2人受伤；有限火灾随即被扑灭，港口作业未受影响。联军发言人把袭击归咎于胡塞武装。路透对此作了报道。",
+      "highlight": "此前胡塞威胁打击沙特红海港口，这次是沙特方面确认的港口遇袭；红海东岸港口与航运风险上升，涉及红海海运及海空联运的货物宜关注后续通报。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/saudi-arabia-says-one-killed-two-wounded-attack-jazan-port-2026-12-21/"
+        },
+        {
+          "name": "沙特通讯社（能源部通报）",
+          "url": "https://x.com/Spa_Eng/status/2134942390322643252"
         }
       ]
     },
