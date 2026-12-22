@@ -785,7 +785,7 @@
       warnings.push({
         tone: "warn",
         title: "ICCS T3 交仓跨区调拨待确认（全场仅 1 台大型 CT）",
-        text: "2026-03 历史班表将 CZ、CA、TH、SC 等全货机划在国际货站 T3 交仓，而外航全货机多在 T1。公开资料未证实不同交仓区均可无条件调拨至该台大型 CT，订舱前必须向 ICCS 运行部确认当班交仓区及跨区过大机排程。"
+        text: "各航司在 SZX 的 GHA 归属与指定交仓库区（如 T1 / T3）会随航季动态调整，且全场仅配 1 台大型 CT。不同交仓库区能否跨区驳运至大型 CT 过机，订舱前须逐班向 ICCS 运行部确认交仓区归属及跨区过大机排程。"
       });
     } else if (inp.terminal === "tbd" && !passNormalDim) {
       warnings.push({
