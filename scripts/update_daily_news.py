@@ -2101,8 +2101,17 @@ def resolve_gemini_model_ladder(api_key: str, preferred: str = "") -> list[str]:
     if g3_ga_flash:
         ladder.append(g3_ga_flash[0])
 
-    # 第三梯队：滚动别名与历史兼容保底
-    for fb in ("gemini-flash-latest", "gemini-3-flash-preview", "gemini-2.5-flash"):
+    # 第三梯队：跨代独立配额池（gemini-2.5-flash 优先于指向 3.x 同池的 flash-latest 别名）与高配额 Lite 梯队保底
+    if not cand_set or "gemini-2.5-flash" in cand_set:
+        ladder.append("gemini-2.5-flash")
+
+    lite_candidates = sorted(
+        [c for c in candidates if ("flash-lite" in c or "helium-lite" in c) and "preview" not in c],
+        reverse=True,
+    )
+    for lm in lite_candidates[:2]:
+        ladder.append(lm)
+    for fb in ("gemini-2.5-flash-lite", "gemini-flash-lite-latest", "gemini-flash-latest", "gemini-3-flash-preview"):
         if not cand_set or fb in cand_set:
             ladder.append(fb)
 
@@ -2112,12 +2121,12 @@ def resolve_gemini_model_ladder(api_key: str, preferred: str = "") -> list[str]:
             dedup_ladder.append(m_name)
 
     if not dedup_ladder:
-        dedup_ladder = ["gemini-4-helium", "gemini-3.8-flash", "gemini-flash-latest"]
+        dedup_ladder = ["gemini-4-helium", "gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.5-flash-lite"]
 
     if not preferred:
         _RESOLVED_GEMINI_LADDER = dedup_ladder
         _RESOLVED_GEMINI_MODEL = dedup_ladder[0]
-        print(f"[INFO] Resolved Gemini model ladder: {' -> '.join(dedup_ladder[:3])}")
+        print(f"[INFO] Resolved Gemini model ladder: {' -> '.join(dedup_ladder[:6])}")
     return dedup_ladder
 
 
@@ -2648,16 +2657,18 @@ def enrich_clusters(
         if enriched_bodies:
             print(f"[INFO] Hydrated full-text excerpts for {enriched_bodies}/{len(to_translate)} headline-only items")
         gemini_ladder = resolve_gemini_model_ladder(gemini_key, preferred=gemini_model) if gemini_key else []
+        rate_limited_models: set[str] = set()
         # 控制单批条数（4 条/批），兼顾思考模型推理深度与单次 HTTP 响应速度
         batch_size = 4
-        max_attempts = min(3, max(2, len(gemini_ladder))) if gemini_key else 2
         for i in range(0, len(to_translate), batch_size):
             batch = to_translate[i : i + batch_size]
             batch_ok = False
+            active_ladder = [m for m in gemini_ladder if m not in rate_limited_models] or list(gemini_ladder)
+            max_attempts = min(5, max(2, len(active_ladder))) if gemini_key else 2
             for attempt in range(max_attempts):
                 try:
                     if gemini_key:
-                        target_model = gemini_ladder[min(attempt, len(gemini_ladder) - 1)]
+                        target_model = active_ladder[min(attempt, len(active_ladder) - 1)]
                         res_list, used_m = call_gemini_api(gemini_key, batch, model=target_model)
                         if attempt == 0 or engine_mode == "cache_or_curated":
                             engine_mode = f"gemini:{used_m}"
@@ -2671,12 +2682,17 @@ def enrich_clusters(
                     batch_ok = True
                     break
                 except Exception as exc:
-                    failed_m = gemini_ladder[min(attempt, len(gemini_ladder) - 1)] if gemini_key else openai_model
+                    failed_m = active_ladder[min(attempt, len(active_ladder) - 1)] if gemini_key else openai_model
                     print(f"[WARN] LLM batch {i // batch_size + 1} attempt {attempt + 1} ({failed_m}) failed: {exc}", file=sys.stderr)
-                    time.sleep(2)
-            # 若三级梯队整批仍超时，自动拆分为 2 条微批兜底，确保最新日期新闻绝不因单批超时整包丢失
+                    if "429" in str(exc) and gemini_key:
+                        rate_limited_models.add(failed_m)
+                        time.sleep(6)
+                    else:
+                        time.sleep(2)
+            # 若整批仍超时，自动拆分为 2 条微批并使用未触发 429 的可用模型兜底
             if not batch_ok and len(batch) > 2 and gemini_key:
-                fallback_m = gemini_ladder[0]
+                avail_after = [m for m in gemini_ladder if m not in rate_limited_models] or list(gemini_ladder)
+                fallback_m = avail_after[0]
                 for sub_idx in range(0, len(batch), 2):
                     sub_batch = batch[sub_idx : sub_idx + 2]
                     try:
