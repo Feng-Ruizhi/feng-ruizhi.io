@@ -1,6 +1,6 @@
 {
-  "version": "1.3.0",
-  "description": "全球空运每日动态云端采集信源矩阵（27路主流权威RSS/定向聚合源 + 32个官方白名单X账号突发线索补充层）",
+  "version": "1.4.0",
+  "description": "全球空运每日动态云端采集信源矩阵（30路主流权威RSS/定向聚合源 + 32个官方白名单X账号突发线索补充层）",
   "xWhitelist": {
     "enabled": true,
     "note": "仅作突发线索与预警补充；无主流媒体交叉印证的纯X推文强制标记为『社媒线索/待核』，后续主流媒体跟进后自动合并转正",
@@ -224,6 +224,24 @@
       "defaultRegion": "全球"
     },
     {
+      "id": "gn_carrier_global_tier3",
+      "name": "Global Carrier & Ocean-Backed Air Cargo Releases",
+      "url": "https://news.google.com/rss/search?q=%28%22IAG+Cargo%22+OR+%22Ethiopian+Cargo%22+OR+%22China+Airlines+Cargo%22+OR+%22JAL+Cargo%22+OR+%22Kalitta+Air%22+OR+%22American+Airlines+Cargo%22+OR+%22United+Cargo%22+OR+%22CMA+CGM+Air+Cargo%22+OR+%22MSC+Air+Cargo%22+OR+%22Maersk+Air+Cargo%22%29+%28cargo+OR+freighter%29+when%3A6d&hl=en-US&gl=US&ceid=US:en",
+      "mode": "google_rss",
+      "tier": 2,
+      "lang": "en",
+      "defaultRegion": "全球"
+    },
+    {
+      "id": "gn_cargo_airports_global",
+      "name": "Global Core Freighter Hub Airports",
+      "url": "https://news.google.com/rss/search?q=%28%22Luxembourg+Airport%22+OR+%22Leipzig%2FHalle%22+OR+%22East+Midlands+Airport%22+OR+%22Anchorage+Airport%22+OR+%22Memphis+International%22+OR+%22Miami+International%22+OR+%22Incheon+Airport%22+OR+%22Changi+Airport%22+OR+%22Taoyuan+Airport%22+OR+%22Narita+Airport%22%29+%28cargo+OR+freighter+OR+tonnage%29+when%3A6d&hl=en-US&gl=US&ceid=US:en",
+      "mode": "google_rss",
+      "tier": 2,
+      "lang": "en",
+      "defaultRegion": "全球"
+    },
+    {
       "id": "gn_global_gha",
       "name": "Global GHA & Major Cargo Hubs Wire",
       "url": "https://news.google.com/rss/search?q=(%22cargo+terminal%22+OR+%22cargo+handling%22+OR+Swissport+OR+dnata+OR+%22Worldwide+Flight+Services%22+OR+%22Menzies+Aviation%22+OR+SATS+OR+Hactl+OR+Celebi+OR+PACTL+OR+%22Asia+Airfreight+Terminal%22+OR+%22Hong+Kong+International+Airport%22+OR+%22O%27Hare%22+OR+FlyChicago+OR+%22LAX+cargo%22)+(%22air+cargo%22+OR+cargo+OR+freight+OR+tonnage+OR+terminal)+when:5d&hl=en-US&gl=US&ceid=US:en",
@@ -251,6 +269,15 @@
       "defaultRegion": "全球"
     },
     {
+      "id": "gn_customs_tariff_global",
+      "name": "Global Tariffs & Multi-Country Customs Clearance",
+      "url": "https://news.google.com/rss/search?q=%28USTR+OR+%22Section+301%22+OR+HMRC+OR+%22UK+CAA%22+OR+CBSA+OR+%22Australian+Border+Force%22+OR+%22Singapore+Customs%22+OR+%22Japan+Customs%22%29+%28%22air+cargo%22+OR+%22air+freight%22+OR+tariff+OR+customs+OR+%22de+minimis%22+OR+%22e-commerce%22%29+when%3A6d&hl=en-US&gl=US&ceid=US:en",
+      "mode": "google_rss_customs_ops",
+      "tier": 1,
+      "lang": "en",
+      "defaultRegion": "全球"
+    },
+    {
       "id": "gn_cn_aircargo",
       "name": "中国与亚太口岸货运动态",
       "url": "https://news.google.com/rss/search?q=(%22%E5%85%A8%E8%B4%A7%E6%9C%BA%22+OR+%22%E8%B4%A7%E8%BF%90%E8%88%AA%E7%BA%BF%22+OR+%22%E8%88%AA%E7%A9%BA%E8%B4%A7%E8%BF%90%22+OR+%22%E5%9B%BD%E9%99%85%E8%B4%A7%E7%AB%99%22+OR+%22%E9%84%82%E5%B7%9E%E8%8A%B1%E6%B9%96%22)+-site:weibo.com+-site:sohu.com+-site:163.com+-site:trackandtrace.com+-site:dataclawhub.com+when:4d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
@@ -262,7 +289,7 @@
     {
       "id": "gn_cn_carriers",
       "name": "中国主力货运航司与包机专线",
-      "url": "https://news.google.com/rss/search?q=(%22%E5%9B%BD%E8%B4%A7%E8%88%AA%22+OR+%22%E4%B8%9C%E8%88%AA%E7%89%A9%E6%B5%81%22+OR+%22%E4%B8%AD%E8%B4%A7%E8%88%AA%22+OR+%22%E5%8D%97%E8%88%AA%E7%89%A9%E6%B5%81%22+OR+%22%E9%A1%BA%E4%B8%B0%E8%88%AA%E7%A9%BA%22+OR+%22%E4%BA%AC%E4%B8%9C%E8%88%AA%E7%A9%BA%22+OR+%22%E5%9C%86%E9%80%9A%E8%88%AA%E7%A9%BA%22+OR+%22%E4%B8%AD%E5%B7%9E%E8%88%AA%E7%A9%BA%22+OR+%22%E9%BE%99%E6%B5%A9%E8%88%AA%E7%A9%BA%22+OR+%22%E9%87%91%E9%B9%8F%E8%88%AA%E7%A9%BA%22+OR+%22%E5%9B%BD%E6%B3%B0%E8%B4%A7%E8%BF%90%22)+(%E8%88%AA%E7%BA%BF+OR+%E5%85%A8%E8%B4%A7%E6%9C%BA+OR+%E5%8C%85%E6%9C%BA+OR+%E5%BC%80%E8%88%AA+OR+%E8%B4%A7%E8%BF%90+OR+%E8%BF%90%E5%8A%9B)+-site:weibo.com+-site:sohu.com+-site:163.com+-site:trackandtrace.com+when:5d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "url": "https://news.google.com/rss/search?q=%28%22%E5%9B%BD%E8%B4%A7%E8%88%AA%22+OR+%22%E4%B8%9C%E8%88%AA%E7%89%A9%E6%B5%81%22+OR+%22%E4%B8%AD%E8%B4%A7%E8%88%AA%22+OR+%22%E5%8D%97%E8%88%AA%E7%89%A9%E6%B5%81%22+OR+%22%E5%B7%9D%E8%88%AA%E7%89%A9%E6%B5%81%22+OR+%22%E9%A1%BA%E4%B8%B0%E8%88%AA%E7%A9%BA%22+OR+%22%E4%B8%AD%E5%9B%BD%E9%82%AE%E8%88%AA%22+OR+%22%E4%BA%AC%E4%B8%9C%E8%88%AA%E7%A9%BA%22+OR+%22%E5%9C%86%E9%80%9A%E8%88%AA%E7%A9%BA%22+OR+%22%E4%B8%AD%E5%B7%9E%E8%88%AA%E7%A9%BA%22+OR+%22%E9%BE%99%E6%B5%A9%E8%88%AA%E7%A9%BA%22+OR+%22%E9%87%91%E9%B9%8F%E8%88%AA%E7%A9%BA%22+OR+%22%E5%9B%BD%E6%B3%B0%E8%B4%A7%E8%BF%90%22+OR+%22%E8%8F%9C%E9%B8%9F%22%29+%28%E8%88%AA%E7%BA%BF+OR+%E5%85%A8%E8%B4%A7%E6%9C%BA+OR+%E5%8C%85%E6%9C%BA+OR+%E5%BC%80%E8%88%AA+OR+%E8%B4%A7%E8%BF%90+OR+%E8%BF%90%E5%8A%9B%29+-site%3Aweibo.com+-site%3Asohu.com+-site%3A163.com+-site%3Atrackandtrace.com+when%3A5d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
       "mode": "google_rss_zh",
       "tier": 2,
       "lang": "zh",
@@ -271,7 +298,7 @@
     {
       "id": "gn_cn_caac_hubs",
       "name": "中国民航监管与核心口岸专线",
-      "url": "https://news.google.com/rss/search?q=(site:caacnews.com.cn+OR+site:carnoc.com+OR+%22%E6%B0%91%E8%88%AA%E5%B1%80%22+OR+%22%E6%B5%B7%E5%85%B3%E6%80%BB%E7%BD%B2%22+OR+%22%E6%B5%A6%E4%B8%9C%E6%9C%BA%E5%9C%BA%22+OR+%22%E7%99%BD%E4%BA%91%E6%9C%BA%E5%9C%BA%22+OR+%22%E6%B7%B1%E5%9C%B3%E6%9C%BA%E5%9C%BA%22+OR+%22%E9%84%82%E5%B7%9E%E8%8A%B1%E6%B9%96%22+OR+%22%E9%83%91%E5%B7%9E%E6%9C%BA%E5%9C%BA%22+OR+%22%E9%A6%99%E6%B8%AF%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA%22)+(%E8%B4%A7%E8%BF%90+OR+%E5%85%A8%E8%B4%A7%E6%9C%BA+OR+%E8%B4%A7%E9%82%AE+OR+%E5%9B%BD%E9%99%85%E8%B4%A7%E7%AB%99+OR+%E8%B7%A8%E5%A2%83%E7%94%B5%E5%95%86)+-site:weibo.com+-site:sohu.com+-site:163.com+-site:trackandtrace.com+when:5d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "url": "https://news.google.com/rss/search?q=%28site%3Acaacnews.com.cn+OR+site%3Acarnoc.com+OR+%22%E6%B0%91%E8%88%AA%E5%B1%80%22+OR+%22%E6%B5%B7%E5%85%B3%E6%80%BB%E7%BD%B2%22+OR+%22%E6%B5%A6%E4%B8%9C%E6%9C%BA%E5%9C%BA%22+OR+%22%E7%99%BD%E4%BA%91%E6%9C%BA%E5%9C%BA%22+OR+%22%E6%B7%B1%E5%9C%B3%E6%9C%BA%E5%9C%BA%22+OR+%22%E9%84%82%E5%B7%9E%E8%8A%B1%E6%B9%96%22+OR+%22%E9%83%91%E5%B7%9E%E6%9C%BA%E5%9C%BA%22+OR+%22%E5%98%89%E5%85%B4%E5%8D%97%E6%B9%96%22+OR+%22%E5%A4%A9%E5%BA%9C%E6%9C%BA%E5%9C%BA%22+OR+%22%E8%90%A7%E5%B1%B1%E6%9C%BA%E5%9C%BA%22+OR+%22%E7%A6%84%E5%8F%A3%E6%9C%BA%E5%9C%BA%22+OR+%22%E7%A1%95%E6%94%BE%E6%9C%BA%E5%9C%BA%22%29+%28%E8%B4%A7%E8%BF%90+OR+%E5%85%A8%E8%B4%A7%E6%9C%BA+OR+%E8%B4%A7%E9%82%AE+OR+%E5%9B%BD%E9%99%85%E8%B4%A7%E7%AB%99+OR+%E8%B7%A8%E5%A2%83%E7%94%B5%E5%95%86%29+-site%3Aweibo.com+-site%3Asohu.com+-site%3A163.com+-site%3Atrackandtrace.com+when%3A5d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
       "mode": "google_rss_zh",
       "tier": 2,
       "lang": "zh",

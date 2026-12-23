@@ -89,7 +89,7 @@ CHINA_GATEWAY_CODES = {
     "PVG", "SHA", "SZX", "CAN", "HKG", "MFM", "TPE", "KHH", "EHU", "PEK", "PKX",
     "TFU", "CTU", "CGO", "NGB", "HGH", "XMN", "URC", "WUX", "NKG", "TAO", "CKG",
     "XIY", "TNA", "SJW", "FOC", "KMG", "CSX", "WUH", "DLC", "SHE", "TSN", "HAK",
-    "SYX", "NNG", "KHN", "HFE", "CGQ", "HRB", "TYN", "LHW", "KWE", "WNZ", "NTG",
+    "SYX", "NNG", "KHN", "HFE", "CGQ", "HRB", "TYN", "LHW", "KWE", "WNZ", "NTG", "JNH",
 }
 
 CN_WIRE_PORTAL_POOL = {
@@ -200,10 +200,12 @@ AIR_CARGO_MUST_MATCH = re.compile(
     r"\bworldacd\b|\btac\s+index\b|\bbaltic\s+air\b|\bfreightos\s+air\b|\baevean\b|\brotate\b|"
     r"\blufthansa\s+cargo|\bcathay\s+cargo|\bqatar\s+airways\s+cargo|\bskycargo\b|\bturkish\s+cargo|"
     r"\bcargolux\b|\batlas\s+air|\bkalitta\b|\bdhl\s+aviation|\bdhl\s+express|\bfedex\s+express|\bups\s+airlines|"
-    r"\bcma\s+cgm\s+air|\bmsc\s+air\s+cargo|\bethiopian\s+cargo|\bsaudia\s+cargo|\betihad\s+cargo|"
+    r"\bcma\s+cgm\s+air|\bmsc\s+air\s+cargo|\bmaersk\s+air\s+cargo|\bethiopian\s+cargo|\bsaudia\s+cargo|\betihad\s+cargo|"
+    r"\biag\s+cargo|\bjal\s+cargo|\bchina\s+airlines\s+cargo|\beva\s+air\s+cargo|\bkorean\s+air\s+cargo|\bsia\s+cargo|"
+    r"\bmartinair\s+cargo|\bamerican\s+airlines\s+cargo|\bunited\s+cargo|\bdelta\s+cargo|"
     r"\bswiss\s+worldcargo\b|\bfinnair\s+cargo\b|\bsilk\s+way\s+west\b|\bana\s+cargo\b|\bnippon\s+cargo\b|\blatam\s+cargo\b|\bair\s+canada\s+cargo\b|"
     r"\bswissport\b|\bdnata\b|\bwfs\b|\bworldwide\s+flight\s+services|\bmenzies\s+aviation|\bhactl\b|\bsats\b|\bpactl\b|\bcelebi\b|"
-    r"全货机|货运航线|航空货运|航空物流|国际货站|货邮吞吐|腹舱|客改货|鄂州花湖|国货航|东航物流|中货航|南航物流|顺丰航空|京东航空|圆通航空|中州航空|龙浩航空)",
+    r"全货机|货运航线|航空货运|航空物流|国际货站|货邮吞吐|腹舱|客改货|鄂州花湖|嘉兴南湖|国货航|东航物流|中货航|南航物流|川航物流|中国邮航|顺丰航空|京东航空|圆通航空|中州航空|龙浩航空)",
     re.IGNORECASE,
 )
 
@@ -240,7 +242,7 @@ CUSTOMS_COMPLIANCE_MUST_MATCH = re.compile(
 
 ZH_AIR_CARGO_MUST_MATCH = re.compile(
     r"(全货机|货机|货运航线|货运包机|定班包机|客改货|航空货运|航空物流|国际货站|机场货站|货邮吞吐|货邮量|腹舱|跨境电商空运|航空口岸|空港口岸|"
-    r"鄂州花湖|国货航|东航物流|中货航|南航物流|南货航|顺丰航空|京东航空|圆通航空|中州航空|龙浩航空|金鹏航空|川航物流|邮政航空|国泰货运)"
+    r"鄂州花湖|嘉兴南湖|国货航|东航物流|中货航|南航物流|南货航|顺丰航空|京东航空|圆通航空|中州航空|龙浩航空|金鹏航空|川航物流|邮政航空|中国邮航|国泰货运)"
 )
 
 # 严格屏蔽英文大写常见词被误认为 IATA 机场三字码
@@ -336,6 +338,10 @@ CITY_AIRPORT_NAME_TO_IATA = {
     "大兴机场": "PKX",
     "hangzhou xiaoshan": "HGH",
     "杭州萧山": "HGH",
+    "jiaxing nanhu": "JNH",
+    "jiaxing airport": "JNH",
+    "嘉兴南湖": "JNH",
+    "嘉兴机场": "JNH",
     "ningbo lishe": "NGB",
     "宁波栎社": "NGB",
     "宁波机场": "NGB",
@@ -715,12 +721,15 @@ BING_FALLBACK_QUERIES: dict[str, tuple[str, dict[str, str]]] = {
     "gn_rates_benchmarks": ("WorldACD OR TAC Index OR Xeneta OR Rotate OR Aevean OR IATA air cargo rates tonnage", {}),
     "gn_carrier_hub_releases": ("Cathay Cargo OR Lufthansa Cargo OR Qatar Airways Cargo OR Emirates SkyCargo OR Cargolux OR Atlas Air freighter", {}),
     "gn_carrier_global_tier2": ("Swiss WorldCargo OR Finnair Cargo OR Silk Way West OR Saudia Cargo OR ANA Cargo OR Nippon Cargo OR Korean Air Cargo OR LATAM Cargo OR Air Canada Cargo", {}),
+    "gn_carrier_global_tier3": ("air cargo freighter airline", {"cc": "US", "setlang": "en-US"}),
+    "gn_cargo_airports_global": ("airport air cargo terminal freighter tonnage", {"cc": "US", "setlang": "en-US"}),
     "gn_global_gha": ("airport cargo terminal Swissport dnata WFS Menzies SATS Hactl PACTL AAT O'Hare LAX", {}),
     "gn_emerging_regions": ("air cargo freighter Middle East Africa Latin America India", {}),
     "gn_customs_airspace": ("CBP TSA ICAO FIATA de minimis Section 321 ICS2 EASA FAA air cargo airspace", {}),
+    "gn_customs_tariff_global": ("air cargo customs tariff de minimis", {"cc": "US", "setlang": "en-US"}),
     "gn_cn_aircargo": ("全货机 货运航线 航空货运 鄂州花湖", {"cc": "HK", "setlang": "zh-Hans"}),
-    "gn_cn_carriers": ("国货航 东航物流 南航物流 顺丰航空 京东航空 圆通航空 全货机 航线", {"cc": "HK", "setlang": "zh-Hans"}),
-    "gn_cn_caac_hubs": ("中国民航网 民航局 海关总署 浦东机场 白云机场 深圳机场 鄂州花湖 货运", {"cc": "HK", "setlang": "zh-Hans"}),
+    "gn_cn_carriers": ("国货航 东航物流 南航物流 川航物流 中国邮航 顺丰航空 京东航空 圆通航空 全货机 航线", {"cc": "HK", "setlang": "zh-Hans"}),
+    "gn_cn_caac_hubs": ("中国民航网 民航局 海关总署 浦东机场 白云机场 深圳机场 鄂州花湖 嘉兴南湖 货运", {"cc": "HK", "setlang": "zh-Hans"}),
     "gn_disruption_airspace": ("airport cargo strike airspace disruption snowstorm", {}),
 }
 
