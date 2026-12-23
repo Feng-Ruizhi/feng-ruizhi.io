@@ -9,6 +9,14 @@
   var CALIBRATION_LOG = [
     {
       date: "2026-12-23",
+      scope: "JG (619)",
+      tag: "新专馆并网与代码校准",
+      tone: "blue",
+      title: "京东航空 (JG·619) 专馆并网：15 架全侧门 Freighter 双轨机队、南亚宽体与 13 口岸出境网络入库",
+      detail: "新增 JG(619) 时刻专馆（1 架宽体 A330-243P2F B-32Q8 + 14 架窄体 B737-800BCF，当期活跃 13 架、2 架定检或停场，0 客机 belly）；收录大陆 13 口岸直飞 11 座境外及 HKG 航点共 16 条正班（49/W = 南亚宽体 HFE/CKG→DEL/NMI 10/W + 窄体日韩东南亚供港 39/W），同步在 AWB 词典将 619 二字码由旧误标 JI 校准为标准 JG，并隔离 CKG→NMI、CAN→CRK/KUL 等未执飞静态排班及 HAK/PKX/DLC 单向进境回程。"
+    },
+    {
+      date: "2026-12-23",
       scope: "7L (501)",
       tag: "新专馆并网与时刻校准",
       tone: "blue",
@@ -687,7 +695,7 @@
         '<div class="frz-fb-body">' +
           '<div class="frz-fb-pane" id="frzFbPaneBoard" role="tabpanel">' +
             '<div class="frz-fb-strip">' +
-              '<span class="frz-fb-stat-pill is-good">在库 33 家航司集团持续核验</span>' +
+              '<span class="frz-fb-stat-pill is-good">在库 34 家航司集团持续核验</span>' +
               '<span class="frz-fb-stat-pill">核实即更 · 支持署名或匿名致谢</span>' +
               '<span class="frz-fb-stat-pill">免登录零门槛</span>' +
             '</div>' +

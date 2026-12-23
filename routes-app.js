@@ -275,6 +275,7 @@
     'Y8': { carrier: 'HU_Y8', awb: '871' }, '金鹏': { carrier: 'HU_Y8', awb: '871' }, '金鹏航空': { carrier: 'HU_Y8', awb: '871' }, 'SUPARNA': { carrier: 'HU_Y8', awb: '871' },
     '3U': { carrier: '3U' }, 'CSC': { carrier: '3U' }, '川航': { carrier: '3U' }, '四川航空': { carrier: '3U' }, '川航物流': { carrier: '3U' }, 'SICHUAN AIRLINES': { carrier: '3U' },
     'O3': { carrier: 'O3' }, 'CSS': { carrier: 'O3' }, '顺丰': { carrier: 'O3' }, '顺丰航空': { carrier: 'O3' }, 'SF AIRLINES': { carrier: 'O3' },
+    'JG': { carrier: 'JG' }, 'JDL': { carrier: 'JG' }, '京东': { carrier: 'JG' }, '京东航空': { carrier: 'JG' }, '京东货运': { carrier: 'JG' }, '京东物流': { carrier: 'JG' }, 'JD AIRLINES': { carrier: 'JG' },
     'MF': { carrier: 'MF' }, 'CXA': { carrier: 'MF' }, '厦航': { carrier: 'MF' }, '厦门航空': { carrier: 'MF' }, '商舟': { carrier: 'MF' }, '商舟物流': { carrier: 'MF' }, '商舟航空物流': { carrier: 'MF' }, 'XIAMEN AIRLINES': { carrier: 'MF' }, 'XIAMEN AIR': { carrier: 'MF' }, 'AIR ROAD CARGO': { carrier: 'MF' },
     'TK': { carrier: 'TK' }, 'THY': { carrier: 'TK' }, '土航': { carrier: 'TK' }, '土耳其航空': { carrier: 'TK' }, '土耳其货运': { carrier: 'TK' }, 'TURKISH CARGO': { carrier: 'TK' }, 'TURKISH AIRLINES': { carrier: 'TK' },
     'EK': { carrier: 'EK' }, 'UAE': { carrier: 'EK' }, '阿航': { carrier: 'EK' }, '阿联酋航空': { carrier: 'EK' }, '阿联酋货运': { carrier: 'EK' }, 'EMIRATES': { carrier: 'EK' }, 'SKYCARGO': { carrier: 'EK' },
