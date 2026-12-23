@@ -1,8 +1,40 @@
 {
   "month": "2026-12",
-  "updatedAtBjt": "2026-12-23 07:50",
-  "count": 245,
+  "updatedAtBjt": "2026-12-23 12:05",
+  "count": 248,
   "items": [
+    {
+      "id": "2026-12-23-1ee6f359",
+      "title": "空客预测2045年中国Freighter机队规模将达735架",
+      "rawTitle": "Freighter fleet to more than double",
+      "summary": "空客预测，未来20年中国将需620架Freighter，占全球2670架交付量的近四分之一；机队将由2025年的295架增至2045年的735架，全球占比从12%升至21%。全球货运周转量预计年均增3.2%。2025年涉华国际货量占全球约30%，中资航司仅承运44%。",
+      "highlight": "中资航司涉华国际货量份额仅44%，中长期Freighter运力与国际市场份额仍有明显提升空间。",
+      "category": "市场与货代",
+      "region": "中国与亚太",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-23T01:03:57Z",
+      "publishedDate": "2026-12-23",
+      "publishedBjt": "2026-12-23 09:03",
+      "pubTs": 1797987837,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "China Daily Global Edition",
+          "url": "https://global.chinadaily.com.cn/a/202612/23/WS6b2b1dfee4b03ebf851a3dff.html",
+          "date": "2026-12-23",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
     {
       "id": "2026-12-23-25de8455",
       "title": "纳米比亚税务局宣布启用空运货物操作新数字模块",
@@ -68,11 +100,11 @@
       "curated": true
     },
     {
-      "id": "2026-12-23-d4cdc76a",
-      "title": "卡塔尔航空接收一架采用独特涂装的B777F",
-      "rawTitle": "Qatar Airways receives gift with arrival of 777F in unique livery",
-      "summary": "据Cargo Facts报道，2026年12月23日，卡塔尔航空接收一架采用独特涂装的B777F并完成抵港。现有报道未披露该架B777F的交付细节、飞机注册号及后续航线部署计划。",
-      "highlight": "可关注卡塔尔航空后续对该架B777F的具体投运安排及潜在远程主干航线运力增配动态。",
+      "id": "2026-12-23-9320f3c6",
+      "title": "卡塔尔航空货运机队新增第31架B777F",
+      "rawTitle": "Qatar Airways Cargo adds 31st Boeing 777 freighter",
+      "summary": "卡塔尔航空货运新增第31架B777F，进一步扩大其B777F机队规模。该消息获Air Cargo News与Qatar Tribune等多家行业及当地媒体报道。原文未披露该机交付日期、注册号、购租方式及具体航线与班期投放计划。",
+      "highlight": "其B777F机队继续扩容，货代可关注其后续航线运力投放及舱位变化，暂以官方公布班期为准。",
       "category": "航司与机队",
       "region": "中东与中亚",
       "statusTag": "机队/基建",
@@ -82,7 +114,9 @@
       "publishedBjt": "2026-12-23 06:52",
       "pubTs": 1797979928,
       "airports": [],
-      "carriers": [],
+      "carriers": [
+        "QR"
+      ],
       "ghas": [],
       "sources": [
         {
@@ -121,8 +155,8 @@
           "social": false
         },
         {
-          "name": "The Peninsula Qatar",
-          "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxNVVY0LUZsakFZRDQwa1dpMjVpeHQtMkowcU1yZ1BCc1RqU3d5ZGhlR1hfVVdGWmN2T05TYU0yNjFLWGV2aXhFZXVySDZEaXk1MGhsaUYtX2ZHNGZ4M0tfYkUyZVBvUjNlWEZPd2FySU9KZTQxanR3MlZKNF95VUJ5bDZOQkZTcWVSQmtBbU04UURQVFlXNlBuVVdES0V6TkM1MzFZaVloLUxsbXk3a2RMNDIxSlhNbW5DRjBicXV0TmlqdmJzXzZEeTRGd3M4LURhOUYxcEp3RzdiSE5xVHBFazlmSWhuX0hvQlRnbHNQLVgxTnBzS0p6MHJPVHlqdE9JdXc3d1lQLXhZQ2hFQXh0Q0M1YllidkloOVNZ?oc=5",
+          "name": "ILoveQatar.net",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOdHJIZjAwR0lYbFdUX3BGTmp5NmtUZGpFTml5YmdBWVFLQ1FkcXlEUGlmc0JBeGFtaTJJc1ZNRVl4VzA0RjM0c3dnMk53emJZZFBMX205cXBxRmhPOU5GQ2cyY2dwTkpZaDBhYTJ3ZldMOTBPbEZKRVlWLXRidjg5dWEwOHZJQ2lvRGFyTm1oSmZ6NTRFRmkweXFCcXNNLVFNM1E?oc=5",
           "date": "2026-12-23",
           "direct": false,
           "social": false
@@ -131,7 +165,13 @@
       "sourceCount": 6,
       "independentSourceCount": 6,
       "isSocialLead": false,
-      "jumps": [],
+      "jumps": [
+        {
+          "label": "QR 航司专馆",
+          "href": "carriers/qr.html",
+          "kind": "carrier"
+        }
+      ],
       "curated": true
     },
     {
@@ -568,6 +608,38 @@
       "curated": true
     },
     {
+      "id": "2026-12-22-b75c8da9",
+      "title": "Skyways获FAA四年期海上自主飞行许可，推进壳牌试飞",
+      "rawTitle": "Skyways secures four-year FAA authorisation for offshore autonomous flights",
+      "summary": "美国无人机制造商Skyways获FAA四年期海上自主飞行许可，获准在距海岸线12海里以外空域运行。该许可将支持其与壳牌开展海上物流与基础设施巡检测试，包括模拟货运投送，重点探索油气及海上风电领域的备件运输、管道巡检等应用。",
+      "highlight": "虽尚处模拟货运测试阶段，但超12海里获批标志着远程无人货运合规破冰，可关注能源备件应急运力演进。",
+      "category": "海关与合规",
+      "region": "北美",
+      "statusTag": "意向/规划",
+      "serviceType": "",
+      "publishedUtc": "2026-12-22T11:10:47Z",
+      "publishedDate": "2026-12-22",
+      "publishedBjt": "2026-12-22 19:10",
+      "pubTs": 1797937847,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/skyways-authorisation-offshore-autonomous-flights/",
+          "date": "2026-12-22",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
       "id": "2026-12-22-59d4027b",
       "title": "波音发布2026预测：2045年Freighter将达4010架",
       "rawTitle": "波音公司发布《2026年世界航空货运预测》",
@@ -588,6 +660,38 @@
         {
           "name": "河南民航发展投资集团有限公司",
           "url": "https://www.hnhtyxgs.com/gjsy/_A__8651.htm",
+          "date": "2026-12-22",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-22-a7f44a09",
+      "title": "京东物流联合天域航通开通新疆大型无人机货运试运行航线",
+      "rawTitle": "京东物流开通新疆大型无人机货运航线，行业首次投用于11.11，较陆运时效提升近1倍",
+      "summary": "京东物流联合天域航通开通新疆阿克苏至叶城大型无人机货运试运行航线，直线航程约450公里，最大商载1.9吨，单程2.5小时，较绕行乌鲁木齐约2730公里陆运（3至4天）时效提升近1倍并实现次日达，行业首次投用于11.11大促。天域航通在疆运营9个通航机场及9条获批航线。",
+      "highlight": "吨级无人支线打通偏远地区“干支末协同”，为电商旺季及高时效低空货运提供陆运替代方案，但仍处试运行阶段。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "statusTag": "已生效/实飞",
+      "serviceType": "",
+      "publishedUtc": "2026-12-22T10:51:35Z",
+      "publishedDate": "2026-12-22",
+      "publishedBjt": "2026-12-22 18:51",
+      "pubTs": 1797936695,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "第一物流网",
+          "url": "http://news.cn156.com/cms/toutiao/120769.html",
           "date": "2026-12-22",
           "direct": true,
           "social": false
@@ -669,7 +773,7 @@
         {
           "name": "https://safariindia.com/",
           "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9HSUYtUFlrdXBqTlZURkdXc1FmX3M3OFpzOW9fNmNTVk4zaGo3OUlhbmoydktpQU0tTElIczA2SlB1U2I1Q2MzQmJxcktRcVJ6dTg3Z2dyelhDTDYwRkc3NWltRG5lcDkxVk13WkpUZU9rWjJFT24xQw?oc=5",
-          "date": "2026-12-21",
+          "date": "2026-12-22",
           "direct": false,
           "social": false
         }
@@ -709,9 +813,7 @@
         "HFE",
         "OSL"
       ],
-      "carriers": [
-        "O3"
-      ],
+      "carriers": [],
       "ghas": [],
       "sources": [
         {
@@ -729,8 +831,8 @@
           "social": false
         },
         {
-          "name": "中安在线",
-          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBzTVFOYjFxdkxlVWFUT0VjQVN1TVJSclZBQjhVbEFwZTZTc19CdWZCNm5FdGtkeTdvYTlGRHJIT1FOSUJYNXd6NnNKLWs0SmlTTWJKTWZ5MExxdw?oc=5",
+          "name": "凤凰网",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE41LUh3dExmWXZKT0xTR0xzX2FfdmFxeFdFNGFKVW1PQ1laRHRSajJidFFMS2VIRnBjb0NwVDRZOUVzMnFpZUY3ZFMtay0?oc=5",
           "date": "2026-12-22",
           "direct": false,
           "social": false
@@ -761,11 +863,6 @@
       "independentSourceCount": 6,
       "isSocialLead": false,
       "jumps": [
-        {
-          "label": "O3 航司专馆",
-          "href": "carriers/o3.html",
-          "kind": "carrier"
-        },
         {
           "label": "HFE 航线检索",
           "href": "routes.html#q=HFE",
@@ -979,8 +1076,8 @@
           "social": false
         },
         {
-          "name": "TipRanks",
-          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQUWwtMFJlNTI0NDJTTkU3c0R5T1k5WUc4MXdJSTREdTBlMmZvWVJnS0ZuN2xhZlBySE5NMmJkQWo2NC1EVTEyUV9wamFZUDhONE1kZ0pFWk1aaVl5MHExbmtMLWlOYzVDMy1SZUZtQVJZRkd5UnlyajdoM2tReWVwVEZQUU9VSVBqRExGNmRpSGtVelZRVEJIMEdGMUo1c254dnJWX3Rmby1XUmhXdWdhYkJacjJVaF9lME1xcnZoWVZYcGpPUFE?oc=5",
+          "name": "EquityBulls",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOMkxOVnR0UTJXdFpDUDJfWVh3bHdqT09SUkFrU3dLQmlhT3BNZmEtN0lzNUZYUVVkMkd1aENZOVlhbENMMkc2WkEycHpqWWtkNjJQNVZKUzgzc2NKZF9zenNGVXA5dkZBazVVZVJkNnVQR1V5enlLNkJrV0pYekxCa0E5N0VQa0lBLUkzdU9NY1N1Wm5PSDdF?oc=5",
           "date": "2026-12-22",
           "direct": false,
           "social": false
@@ -1207,9 +1304,9 @@
         },
         {
           "name": "Air Cargo News",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPOEg5SFJ1emtVcnpvRE5PV016TEdVZW54cUN6Mk1WQ0tkUVlTZUJOLTl3X0FGLVUtMzB1a251WktFRl8tMGd0S3JBZEtQTEtBaE1RWC1ZTEROUE1HSjBrZVc1WFlmdTgtQ2ZRMXVDS2pwR20za3pJWFpSOXJDLXhfbFgzNHUyemk2SnF2LW1iQXRjcmItTlZmX09uU1J0LUktaWFwU0FxMUhXQndXeERmaEpR?oc=5",
+          "url": "https://www.aircargonews.net/freighter-operator/2026/12/my-freighter-appoints-pacific-air-as-gsa-in-south-korea/",
           "date": "2026-12-22",
-          "direct": false,
+          "direct": true,
           "social": false
         },
         {
@@ -4773,16 +4870,16 @@
           "social": false
         },
         {
-          "name": "Asian Aviation",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPN1JUMFd0a2RBRmszajF3TGF6RnByUlVqSG9DZGtwMHY3a1dIRWtYeHc2cFNMRS1RYUg4SHhQTWVWaWdOZGJtMXMwUVh4aXUtWm9Yb1dsS3o5Um03YTFEOUFmRmhUcTdtbk5SYkZ4YlRpSFFGZlJWazU5WHk4aTJEV3pJT1BVWWJGRjFlTHdwQTNnenpydmxaV3VqWjlsdHJvblpuR2swSmtMM2c?oc=5",
+          "name": "Aviation Nepal",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9yNDhTQ3JNYUV1U0ZJRUhyNDd4cmVJZTJHMlFuQ0J4RXEta2U4blBoZlJ2b3hBdUFPZk9MV1IwQmZEYU14UnVlbXlISXFISG4zRGlSRXpEOXZMdHptQndZVlp2OUJBWnFkRG84RlEyV3RnVUEySFBZ?oc=5",
           "date": "2026-12-23",
           "direct": false,
           "social": false
         },
         {
-          "name": "Crisis Monitor",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOZi1pU3JIZWlVdmw0MWJMY1h5Q0hYMjlEZUcyelVRdUk5cUhlZkczZXQ1X2ZGVFNOOW9uZlU4dGFpTUNmVDI1eThGNGt0c1dabld6NjNWRHVxS0U3YWpBRTVHQlgzbjRveUhZb1pYcUxVdFgtTEpHTDVFQVB5NWdwVkJEbkVUeEp3TDk4YUV6dFJnTUVUaFZyOTdTemRENl95eDIw?oc=5",
-          "date": "2026-12-22",
+          "name": "Asian Aviation",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPN1JUMFd0a2RBRmszajF3TGF6RnByUlVqSG9DZGtwMHY3a1dIRWtYeHc2cFNMRS1RYUg4SHhQTWVWaWdOZGJtMXMwUVh4aXUtWm9Yb1dsS3o5Um03YTFEOUFmRmhUcTdtbk5SYkZ4YlRpSFFGZlJWazU5WHk4aTJEV3pJT1BVWWJGRjFlTHdwQTNnenpydmxaV3VqWjlsdHJvblpuR2swSmtMM2c?oc=5",
+          "date": "2026-12-23",
           "direct": false,
           "social": false
         }
