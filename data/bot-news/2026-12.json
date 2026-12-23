@@ -1,15 +1,380 @@
 {
   "schemaVersion": "1.1",
-  "updatedAtUtc": "2026-12-22T00:51:00Z",
-  "updatedAtBjt": "2026-12-22 08:51",
+  "updatedAtUtc": "2026-12-23T00:39:27Z",
+  "updatedAtBjt": "2026-12-23 08:39",
   "timezone": "Asia/Shanghai",
   "maxFreshnessHours": 36,
   "stats": {
-    "keptIncremental": 22,
+    "keptIncremental": 37,
     "baselineDedupHidden": 28,
     "filteredUnverified": 11
   },
   "items": [
+    {
+      "id": "2026-12-23-kuwait-airport-operating-no-closure-notice",
+      "date": "2026-12-23",
+      "publishedBjt": "2026-12-23 07:30",
+      "title": "科威特国际机场目前有航班起降，民航局未见关闭公告",
+      "summary": "科威特民航局官网新闻栏最新一条仍是12月20日，没有发布机场关闭公告。美国驻沙特使馆12月22日的安全警报写明，科威特（KWI）等邻国国际机场仍在运行。Flightradar24科威特进港页更新于北京时间12月23日07:30，显示平均延误5分钟，今日取消4班（4%），看板上有已落地航班。",
+      "highlight": "12月22日凌晨的停运传闻未获官方关闭公告支持，目前机场有航班起降；经科威特的货物仍宜在装机前向航司或代理核实当天执飞和中转衔接。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "KWI"
+      ],
+      "carriers": [],
+      "jumps": [
+        {
+          "label": "KWI 航线检索",
+          "href": "routes.html#q=KWI",
+          "kind": "route"
+        }
+      ],
+      "sources": [
+        {
+          "name": "科威特民航局官网",
+          "url": "https://www.dgca.gov.kw/"
+        },
+        {
+          "name": "美国驻沙特使馆12月22日警报",
+          "url": "https://sa.usembassy.gov/security-alert-u-s-mission-saudi-arabia-december-22-2026/"
+        },
+        {
+          "name": "Flightradar24 科威特进港",
+          "url": "https://www.flightradar24.com/data/airports/kwi/arrivals"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-coalition-intercepts-western-saudi-missile-drone",
+      "date": "2026-12-23",
+      "publishedBjt": "2026-12-23 06:53",
+      "title": "沙特主导联军拦截射向沙特西部的1枚巡航导弹和1架无人机",
+      "summary": "沙特通讯社北京时间12月23日06:52和06:53分别通报，联军拦截并摧毁胡塞武装射向沙特西部的1枚巡航导弹和1架无人机。通报未见吉达等机场关闭公告。",
+      "highlight": "通报未提及机场关闭；利雅得机场短暂停摆的说法仅来自非官方账号，未见沙特民航局或机场公告，进出沙特的航班仍以航司和官方通告为准。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "沙特通讯社（拦截巡航导弹）",
+          "url": "https://x.com/Spa_Eng/status/2135508842331201623"
+        },
+        {
+          "name": "沙特通讯社（拦截无人机）",
+          "url": "https://x.com/Spa_Eng/status/2135508948136648878"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-ukmto-264-tanker-struck-near-basra-oil-terminal",
+      "date": "2026-12-23",
+      "publishedBjt": "2026-12-23 05:47",
+      "title": "UKMTO第264-26号警告：巴士拉石油码头附近一艘油轮被不明抛射物击中",
+      "summary": "英国海上贸易行动办公室（UKMTO）北京时间12月23日05:47发布第264-26号袭击警告：12月22日09:36 UTC（北京时间17:36），伊拉克巴士拉石油码头附近一艘油轮右舷被不明抛射物击中，没有人员伤亡，当时没有环境影响报告。警告未写船名。路透援引伊拉克军方称，油轮MT TRIDENT 9于同一时刻在伊拉克领海遭无人机击中驾驶台右舷，甲板泵房附近发现疑似未爆弹。",
+      "highlight": "波斯湾北端伊拉克近海商船遇袭风险上升，涉及海湾海运及海空联运的货物宜持续关注UKMTO后续通报。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 第264-26号警告",
+          "url": "https://x.com/UK_MTO/status/2135492331469930516"
+        },
+        {
+          "name": "Reuters（经 Investing.com 转载）",
+          "url": "https://www.investing.com/news/commodities-news/several-tankers-hit-off-iraq-and-uae-in-latest-gulf-escalation-5100526"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-ukmto-263-bulk-carrier-maritime-security-incident-sohar",
+      "date": "2026-12-23",
+      "publishedBjt": "2026-12-23 05:25",
+      "title": "UKMTO第263-26号咨询通报：阿曼苏哈尔附近一艘散货船与军方发生海事安全事件",
+      "summary": "UKMTO北京时间12月23日05:25发布第263-26号咨询通报（不是袭击警告）：12月22日18:12 UTC（北京时间12月23日02:12），阿曼苏哈尔附近一艘散货船与军方发生海事安全事件，没有人员伤亡报告，损坏和环境影响当时不明。通报没有写船名。",
+      "highlight": "阿曼湾周边海事安全事件增多，涉及海湾海运及海空联运的货物宜持续关注UKMTO后续通报。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 第263-26号通报",
+          "url": "https://x.com/UK_MTO/status/2135486873938383180"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-centcom-disables-mv-ken-g-gulf-of-oman",
+      "date": "2026-12-23",
+      "publishedBjt": "2026-12-23 04:52",
+      "title": "美军中央司令部称在阿曼湾使一艘试图突破对伊封锁的巴拿马籍货船失去动力",
+      "summary": "美国中央司令部北京时间12月23日04:52通报：12月22日一架美军战机用精确制导弹药击中巴拿马籍货船M/V Ken G的船尾，推进系统完全失效，船员没有受伤。该船此前从伊朗阿巴斯港出发。中央司令部称，自7月以来美军已改航175艘试图闯封锁的商船，并使8艘拒不配合的船只失去动力。",
+      "highlight": "阿曼湾商船通行受到封锁执法影响，涉及海湾海运及海空联运的货物宜关注后续航运安全通报。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "美国中央司令部通告",
+          "url": "https://www.centcom.mil/MEDIA/PUBLIC-RELEASES/Article/4684573/us-forces-disable-non-compliant-merchant-vessel-in-gulf-of-oman/"
+        },
+        {
+          "name": "美国中央司令部 X 帖",
+          "url": "https://x.com/CENTCOM/status/2135478718747566443"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-nakilat-al-shamal-lng-carrier-struck-arabian-gulf",
+      "date": "2026-12-23",
+      "publishedBjt": "2026-12-23 02:32",
+      "title": "卡塔尔Nakilat确认合资LNG船Al Shamal在波斯湾被不明物体击中",
+      "summary": "卡塔尔Nakilat声明日期为12月22日，页面发布时间18:32 UTC（北京时间12月23日02:32）：旗下合资LNG船Al Shamal在波斯湾被不明物体击中，船员无人受伤，船体受损，损坏程度和污染影响仍在评估。声明没有写袭击方。",
+      "highlight": "波斯湾商船遇袭继续，涉及海湾海运及海空联运的货物宜持续关注船东与UKMTO后续通报。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Nakilat 声明",
+          "url": "https://www.nakilat.com/al-shamal-vessel-incident-in-the-arabian-gulf/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-us-embassy-saudi-security-alert-flight-airspace",
+      "date": "2026-12-23",
+      "publishedBjt": "2026-12-23 01:44",
+      "title": "美国驻沙特使馆发布安全警报，提醒留意航班取消、空域关闭和出行中断",
+      "summary": "美国驻沙特使馆12月22日发布安全警报，提醒留意航班取消、空域关闭和出行中断，并称敌对行动可能迅速升级。警报同时写明，巴林（BAH）、约旦（AMM）、科威特（KWI）、阿曼（MCT）、卡塔尔（DOH）和阿联酋（AUH、DXB、SHJ）的国际机场目前仍在运行。使馆官方账号北京时间12月23日01:44转发了这份警报。Gulf News报道，美国驻阿联酋使团12月22日也发出了内容相近的警报。这是领事预警，不是禁飞令。",
+      "highlight": "官方点名了空域关闭风险，海湾航线仍可能临时收紧或被航司取消；往返中东或经海湾转运的货物宜提前向航司或代理确认改道安排。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "BAH",
+        "AMM",
+        "KWI",
+        "MCT",
+        "DOH",
+        "AUH",
+        "DXB",
+        "SHJ"
+      ],
+      "carriers": [],
+      "jumps": [
+        {
+          "label": "BAH 航线检索",
+          "href": "routes.html#q=BAH",
+          "kind": "route"
+        },
+        {
+          "label": "AMM 航线检索",
+          "href": "routes.html#q=AMM",
+          "kind": "route"
+        },
+        {
+          "label": "KWI 航线检索",
+          "href": "routes.html#q=KWI",
+          "kind": "route"
+        },
+        {
+          "label": "MCT 航线检索",
+          "href": "routes.html#q=MCT",
+          "kind": "route"
+        },
+        {
+          "label": "DOH 航线检索",
+          "href": "routes.html#q=DOH",
+          "kind": "route"
+        },
+        {
+          "label": "AUH 航线检索",
+          "href": "routes.html#q=AUH",
+          "kind": "route"
+        },
+        {
+          "label": "DXB 航线检索",
+          "href": "routes.html#q=DXB",
+          "kind": "route"
+        },
+        {
+          "label": "SHJ 航线检索",
+          "href": "routes.html#q=SHJ",
+          "kind": "route"
+        }
+      ],
+      "sources": [
+        {
+          "name": "美国驻沙特使馆警报原文",
+          "url": "https://sa.usembassy.gov/security-alert-u-s-mission-saudi-arabia-december-22-2026/"
+        },
+        {
+          "name": "美国驻沙特使馆 X 帖",
+          "url": "https://x.com/USAinKSA/status/2135431245995655571"
+        },
+        {
+          "name": "Gulf News",
+          "url": "https://gulfnews.com/world/mena/us-urges-americans-travelling-to-and-from-middle-east-to-prepare-contingency-plans-1.500793146"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-dhl-express-doubles-saf-one-offtake",
+      "date": "2026-12-22",
+      "publishedBjt": "2026-12-22 23:13",
+      "title": "DHL Express与印度SAF One将可持续航空燃料年采购量翻倍至5万吨",
+      "summary": "DHL Express北京时间12月22日20:00宣布，将与印度可持续航空燃料企业SAF One的长期采购协议扩大：未混合SAF年采购量由此前的2.5万吨翻倍至5万吨，10年累计合同量增至50万吨，预计全生命周期减排约160万吨二氧化碳当量。燃料计划由SAF One在印度安得拉邦卡基纳达建设的工厂供应，目标2029年启动交付。",
+      "highlight": "长期SAF采购锁定反映航空减碳成本的长期安排，短期不改变现行运价；面向欧洲客户时，环保附加与碳排放数据需求可能更常见。",
+      "category": "市场与货代",
+      "region": "全球",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [
+        "DHL"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "DHL Group 官方新闻稿",
+          "url": "https://group.dhl.com/en/media-relations/press-releases/2026/dhl-express-doubles-saf-offtake-agreement-with-saf-one-securing-500000-metric-tons-from-india.html"
+        },
+        {
+          "name": "Air Cargo News",
+          "url": "https://www.aircargonews.net/environment/2026/12/dhl-express-expands-agreement-with-saf-one/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-china-exports-cheaper-goods-to-us-tariffs",
+      "date": "2026-12-22",
+      "publishedBjt": "2026-12-22 20:08",
+      "title": "The Loadstar：关税压力下中国对美出口转向低货值商品，11月对东盟和欧盟出口额增长",
+      "summary": "The Loadstar北京时间12月22日20:08报道，经济学家Walter Kemmsies称，自2025年4月以来美国自华进口货值下降近33%、货量（吨位）下降9%，商品结构向低货值倾斜；但11月中国总出口额仍同比增23%，其中对东盟增32%、对欧盟增18%。另有美国货代称，1月1日新一轮关税生效前存在抢运现象。",
+      "highlight": "中国出口向欧盟和东盟倾斜，对中欧空运需求是支撑；美线关税节点前的抢运是否分流跨太平洋舱位，宜结合当期舱位观察。",
+      "category": "市场与货代",
+      "region": "中国与亚太",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "The Loadstar",
+          "url": "https://theloadstar.com/china-exporting-cheaper-goods-to-the-us-as-more-tariffs-loom/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-ukmto-262-cargo-ship-struck-east-of-khor-fakkan",
+      "date": "2026-12-22",
+      "publishedBjt": "2026-12-22 19:20",
+      "title": "UKMTO第262-26号警告：豪尔费坎以东约10海里一艘货船被不明抛射物击中",
+      "summary": "UKMTO北京时间12月22日19:20发布第262-26号袭击警告：北京时间12月22日14:30，阿联酋豪尔费坎以东约10海里，一艘货船被不明抛射物击中，船员安全，没有环境影响报告。警告未公布船名或袭击方。",
+      "highlight": "阿联酋东海岸外海商船遇袭，涉及海湾海运及海空联运的货物宜持续关注UKMTO后续通报。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 第262-26号警告",
+          "url": "https://x.com/UK_MTO/status/2135334600100733205"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-ukmto-261-lng-carrier-struck-southeast-of-khor-fakkan",
+      "date": "2026-12-22",
+      "publishedBjt": "2026-12-22 17:03",
+      "title": "UKMTO第261-26号警告：豪尔费坎东南约7海里一艘LNG船被不明抛射物击中并起火",
+      "summary": "UKMTO北京时间12月22日17:03发布第261-26号袭击警告：北京时间12月22日14:30，阿联酋豪尔费坎东南约7海里，一艘LNG船左舷被不明抛射物击中并起火，火已扑灭，船员全部在，损坏和环境影响当时不明。警告未公布船名或袭击方。",
+      "highlight": "阿联酋东海岸外海商船遇袭，涉及海湾海运及海空联运的货物宜持续关注UKMTO后续通报。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 第261-26号警告",
+          "url": "https://x.com/UK_MTO/status/2135300140730921205"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-ukmto-260-tanker-struck-northwest-of-jazan",
+      "date": "2026-12-22",
+      "publishedBjt": "2026-12-22 15:56",
+      "title": "UKMTO第260-26号警告：吉赞西北约35海里一艘油轮在石油码头旁被不明抛射物击中",
+      "summary": "UKMTO北京时间12月22日15:56发布第260-26号袭击警告（补报较早事件）：12月20日20:45 UTC（北京时间12月21日04:45），沙特吉赞西北约35海里，一艘油轮在吉赞石油码头旁被不明抛射物击中，损坏和环境影响当时不明。这与沙特能源部此前确认的吉赞码头遇袭不是同一条通报。",
+      "highlight": "红海东岸吉赞附近商船遇袭风险持续，涉及红海海运及海空联运的货物宜关注UKMTO后续通报。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 第260-26号警告",
+          "url": "https://x.com/UK_MTO/status/2135283334271910267"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-ukmto-259-tanker-struck-southeast-of-al-faw",
+      "date": "2026-12-22",
+      "publishedBjt": "2026-12-22 14:18",
+      "title": "UKMTO第259-26号警告：伊拉克法奥东南约32海里一艘油轮被两枚不明抛射物击中",
+      "summary": "UKMTO北京时间12月22日14:18发布第259-26号袭击警告（补报较早事件）：12月21日09:45 UTC（北京时间12月21日17:45），伊拉克法奥东南约32海里，一艘油轮右舷被两枚不明抛射物击中，没有人员伤亡，当时没有环境影响报告。警告未公布船名或袭击方。",
+      "highlight": "波斯湾北端伊拉克近海商船遇袭风险上升，涉及海湾海运及海空联运的货物宜持续关注UKMTO后续通报。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 第259-26号警告",
+          "url": "https://x.com/UK_MTO/status/2135258694845603873"
+        }
+      ]
+    },
     {
       "id": "2026-12-22-coalition-intercepts-eastern-missile-riyadh-drones",
       "date": "2026-12-22",
@@ -79,6 +444,48 @@
         {
           "name": "Reuters",
           "url": "https://www.reuters.com/world/middle-east/kuwaits-army-says-it-is-responding-hostile-drone-missile-threats-2026-12-21/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-ophelia1-struck-at-basra-port",
+      "date": "2026-12-22",
+      "publishedBjt": "2026-12-22",
+      "title": "路透：巴拿马籍OPHELIA1在巴士拉港被不明抛射物击中，无人受伤",
+      "summary": "路透援引两名安全官员和一名港口官员称，巴拿马籍OPHELIA1于12月22日在巴士拉港被不明抛射物击中，附近一艘油轮遭无人机袭击后的碎片也落到该船，损坏限于玻璃破碎，没有人员受伤报告。",
+      "highlight": "巴士拉港内商船也出现遇袭报告，涉及海湾海运及海空联运的货物宜关注后续港口与航运通报。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Reuters（经 Investing.com 转载）",
+          "url": "https://www.investing.com/news/commodities-news/several-tankers-hit-off-iraq-and-uae-in-latest-gulf-escalation-5100526"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-un-iran-hormuz-safe-passage-mechanism-progress",
+      "date": "2026-12-22",
+      "publishedBjt": "2026-12-22",
+      "title": "联合国称与伊朗就霍尔木兹海峡安全通行机制取得明显进展，机制尚未生效",
+      "summary": "联合国发言人哈克12月22日说，联合国项目事务署执行主任在德黑兰与伊朗外长举行会谈，讨论联合国提议的海峡机制。该机制针对化肥运输：航运代理提交申请，获批后由联合国协调冲突各方，便利船只安全通过。哈克说，一旦达成政治协议，联合国可以迅速启动。这还不是机制已经生效。",
+      "highlight": "海峡安全通行机制仍待政治协议，不能视为霍尔木兹航运已经恢复正常；涉及海湾海运的货物宜继续关注后续官方进展。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "阿纳多卢通讯社",
+          "url": "https://www.aa.com.tr/en/middle-east/un-reports-clear-progress-in-talks-with-iran-on-strait-of-hormuz-mechanism/4167750"
         }
       ]
     },
