@@ -36,7 +36,7 @@ window.NOTES_DATA = [
     "blocks": [
       {
         "type": "p",
-        "text": "实务高频误区：同业转发英国双节货站通知时，常将 dnata 官方发布的《UK/IRE Christmas & New Year Facility & Trucking Operational Times》简称为主力门户仓库时间表，看到 LHR 五大库区（Cargo Point · 521A · DC1 · DC2 · DC East）与 LGW、MAN、BHX 全程标着 24/7，便容易误判“双节飞英国提货与转运不受影响”。实际上，这份涵盖 14 座英爱机场（18 个库区）及干线卡班的一手排班表，清晰暴露了英爱地面网络的三层异步解耦：第一层是四大自营门户仓 24/7 照常接机拆板；第二层是定时 RFS 卡车在平安夜、圣诞、除夕、元旦累计 4 天 Non-Op 全面停运、另加 4 天 Reduced 减班；第三层是区域第三方 c/o 合作外站最长连续闭库 10 天（CWL）或顺延休至 04/01（ABZ）。"
+        "text": "实务高频误区：同行转发英国双节货站通知时，常将 dnata 官方发布的《UK/IRE Christmas & New Year Facility & Trucking Operational Times》简称为主力门户仓库时间表，看到 LHR 五大库区（Cargo Point · 521A · DC1 · DC2 · DC East）与 LGW、MAN、BHX 全程标着 24/7，便容易误判“双节飞英国提货与转运不受影响”。实际上，这份涵盖 14 座英爱机场（18 个库区）及干线卡班的一手排班表，清晰暴露了英爱地面网络的三层异步解耦：第一层是四大自营门户仓 24/7 照常接机拆板；第二层是定时 RFS 卡车在平安夜、圣诞、除夕、元旦累计 4 天 Non-Op 全面停运、另加 4 天 Reduced 减班；第三层是区域第三方 c/o 合作外站最长连续闭库 10 天（CWL）或顺延休至 04/01（ABZ）。"
       },
       {
         "type": "h2",
