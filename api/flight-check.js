@@ -22,7 +22,7 @@ const ICAO_TO_IATA = {
   BAW: 'BA', IBE: 'IB', EIN: 'EI', AAL: 'AA',
   THY: 'TK', QTR: 'QR', UAE: 'EK', ETD: 'EY', SVA: 'SV', ETH: 'ET', MSR: 'MS', MSX: 'MS',
   SIA: 'SQ', MAS: 'MH', KAL: 'KE', AAR: 'OZ', AZP: 'KJ',
-  NCA: 'KZ', ANA: 'NH',
+  NCA: 'KZ', ANA: 'NH', JAL: 'JL',
   GTI: '5Y', DHK: 'D0', BCS: 'QY',
   FDX: 'FX', UPS: '5X', PAC: 'PO', CKS: 'K4', ICH: 'I9'
 };

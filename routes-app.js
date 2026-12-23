@@ -292,6 +292,7 @@
     'KJ': { carrier: 'KJ' }, 'AIH': { carrier: 'KJ' }, '仁川航空': { carrier: 'KJ' }, '仁川货运': { carrier: 'KJ' }, 'AIR INCHEON': { carrier: 'KJ' },
     'NH_KZ': { carrier: 'NH_KZ' }, 'NH/KZ': { carrier: 'NH_KZ' }, 'NH': { carrier: 'NH_KZ', awb: '205' }, 'ANA': { carrier: 'NH_KZ' }, '全日空': { carrier: 'NH_KZ' },
     'KZ': { carrier: 'NH_KZ', awb: '933' }, 'NCA': { carrier: 'NH_KZ', awb: '933' }, '日货航': { carrier: 'NH_KZ', awb: '933' }, '日本货物航空': { carrier: 'NH_KZ', awb: '933' },
+    'JL': { carrier: 'JL' }, 'JAL': { carrier: 'JL' }, '日航': { carrier: 'JL' }, '日本航空': { carrier: 'JL' }, '日航货运': { carrier: 'JL' }, 'JAL CARGO': { carrier: 'JL' },
     '5Y': { carrier: '5Y' }, 'GTI': { carrier: '5Y' }, '阿特拉斯': { carrier: '5Y' }, '阿特拉斯航空': { carrier: '5Y' }, 'ATLAS': { carrier: '5Y' }, 'ATLAS AIR': { carrier: '5Y' },
     'LH': { carrier: 'LH' }, 'GEC': { carrier: 'LH' }, 'DLH': { carrier: 'LH' }, '汉莎': { carrier: 'LH' }, '汉莎航空': { carrier: 'LH' }, '汉莎货运': { carrier: 'LH' }, 'LUFTHANSA': { carrier: 'LH' },
     'ET': { carrier: 'ET' }, 'ETH': { carrier: 'ET' }, '埃塞航': { carrier: 'ET' }, '埃塞航空': { carrier: 'ET' }, '埃塞货运': { carrier: 'ET' }, '埃塞俄比亚航空': { carrier: 'ET' }, '埃塞俄比亚货运': { carrier: 'ET' }, 'ETHIOPIAN': { carrier: 'ET' },
@@ -1096,6 +1097,7 @@
   const SAME_CITY_CROSS_HUB_WHITELIST = {
     'EK': { 'DXB': ['DWC'], 'DWC': ['DXB'] },
     'NH_KZ': { 'NRT': ['HND'], 'HND': ['NRT'] },
+    'JL': { 'NRT': ['HND'], 'HND': ['NRT'] },
     'IAG': { 'LGW': ['LHR'] }
   };
   const GULF_BACKTRACK_COUNTRIES = new Set(['UNITED ARAB EMIRATES', 'QATAR', 'SAUDI ARABIA', 'BAHRAIN', 'KUWAIT', 'OMAN']);
@@ -1222,8 +1224,8 @@
       }
     }
 
-    // P0-7 双场枢纽（EK DWC/DXB、NH_KZ NRT/HND、IAG LHR/LGW）同口岸同场优先
-    if (spoke.carrier === 'EK' || spoke.carrier === 'NH_KZ' || spoke.carrier === 'IAG') {
+    // P0-7 双场枢纽（EK DWC/DXB、NH_KZ/JL NRT/HND、IAG LHR/LGW）同口岸同场优先
+    if (spoke.carrier === 'EK' || spoke.carrier === 'NH_KZ' || spoke.carrier === 'JL' || spoke.carrier === 'IAG') {
       const sameHubOrigins = new Set();
       fitFeeds.forEach(function (f) {
         if (f.dest === spoke.hub) sameHubOrigins.add(f.origin);
@@ -1241,7 +1243,7 @@
     const e2eClass = overallE2E.e2eClass;
 
     let crossHubTransfer = false;
-    if (spoke.carrier === 'EK' || spoke.carrier === 'NH_KZ' || spoke.carrier === 'IAG') {
+    if (spoke.carrier === 'EK' || spoke.carrier === 'NH_KZ' || spoke.carrier === 'JL' || spoke.carrier === 'IAG') {
       const sameHubFeed = fitFeeds.some(function (f) { return f.dest === spoke.hub; });
       const diffHubFeed = fitFeeds.some(function (f) { return f.dest !== spoke.hub; });
       if (!sameHubFeed && diffHubFeed) crossHubTransfer = true;
@@ -2504,6 +2506,26 @@
         } else {
           transferWarn = '<div class="transfer-tag">NRT 货机母港空侧同场直转（欧美干线 205/933 双向互挂，亚洲区内 KZ/5Y 仅签纯 933 主单；留意 HKG KZ202 晚点风险）</div>';
         }
+      } else if (hg.carrier === 'JL') {
+        const jlHasNb = hg.tracks.some(function (t) { return t.spokeGauge === 'NB' || t.spokeService === 'NB'; });
+        const jlHasWideF = hg.tracks.some(function (t) { return t.spokeGauge === 'F_WIDE'; });
+        if (best.crossHub === true) {
+          transferWarn = '<div class="transfer-tag is-truck">NRT ↔ HND 东京双场保税 RFS 卡转（头程 B767-300F 落 NRT、旗舰 A350-1000 驻 HND，跨场须预留跨夜 MCT 并单核 DG 限制）</div>';
+        } else if (hg.hub === 'NGO') {
+          transferWarn = jlHasWideF
+            ? '<div class="transfer-tag">NGO 中部枢纽空侧同场中转（NRT→TPE→NGO→ICN→NRT 四角环线 B767-300F 侧货门无鼻门，TPE D1–D4 21:20 提前截单）</div>'
+            : '<div class="transfer-tag">NGO 中部枢纽空侧同场直转（二程宽体下舱限高 ~160cm；注意 TPE/TSN→NGO 客班为 B737 窄体散舱）</div>';
+        } else if (hg.hub === 'KIX') {
+          transferWarn = '<div class="transfer-tag">KIX 关西枢纽空侧同场直转（仅配接 PVG→KIX 宽体头程，全段双通道下舱限高 ~160cm，免跨城陆运）</div>';
+        } else if (hg.hub === 'HND') {
+          transferWarn = jlHasNb
+            ? '<div class="transfer-tag">HND 枢纽同场中转（含晚班 JL95 B737 窄体散舱，装 PMC/PAG 宽体大板必锁早午宽体航班号）</div>'
+            : '<div class="transfer-tag">HND 旗舰宽体母港空侧同场直转（A350-1000 / B777-300ER / B787 双通道下舱限高 ~160cm；注意 PVG→HND 早班 JL80 为 B737 窄体）</div>';
+        } else {
+          transferWarn = jlHasWideF
+            ? '<div class="transfer-tag">NRT 主舱母港空侧同场中转（自营 3 架 B767-300F 侧货门限高 ≤244cm 无鼻门；ORD 6/W 属 K4 代码共享须单票核 131 分舱）</div>'
+            : '<div class="transfer-tag">NRT 母港空侧同场直转（头程 B767-300F 与宽体直连二程宽体下舱，限高受二程 ~160cm 约束，免跨场陆运）</div>';
+        }
       } else if (hg.carrier === 'LH') {
         if (hg.hub === 'MUC') {
           transferWarn = '<div class="transfer-tag">MUC 纯宽体客腹副母港同场直转（0 货机，全段限高 ~160cm；仅配接 PEK / PVG 直飞 MUC 头程客班，免跨场陆运）</div>';
@@ -3091,7 +3113,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'XMN', 'FOC', 'URC', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'CAI', 'ADD', 'KUL', 'PEN', 'KCH', 'BKI', 'SIN', 'CRK', 'ICN', 'NRT', 'HND', 'TPE', 'KTI', 'CGN', 'LEJ', 'EMA', 'OST', 'HHN', 'CWL', 'FRA', 'MUC', 'VIE', 'ALA', 'KGF', 'GYD', 'CDG', 'AMS', 'LGG', 'ZAZ', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'RFD', 'DFW', 'LAX', 'ONT', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'SCL', 'EZE', 'SYD', 'WSI'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'NNG', 'NTG', 'XMN', 'FOC', 'URC', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'CAI', 'ADD', 'KUL', 'PEN', 'KCH', 'BKI', 'SIN', 'CRK', 'ICN', 'NRT', 'HND', 'KIX', 'NGO', 'TPE', 'KTI', 'CGN', 'LEJ', 'EMA', 'OST', 'HHN', 'CWL', 'FRA', 'MUC', 'VIE', 'ALA', 'KGF', 'GYD', 'CDG', 'AMS', 'LGG', 'ZAZ', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'RFD', 'DFW', 'LAX', 'ONT', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'SCL', 'EZE', 'SYD', 'WSI'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;

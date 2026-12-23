@@ -8,6 +8,14 @@
   /* 近期已核实入库的真实数据校准记录（严禁编造虚构航班或虚构署名） */
   var CALIBRATION_LOG = [
     {
+      date: "2026-12-23",
+      scope: "JL (131)",
+      tag: "新专馆并网与时刻校准",
+      tone: "blue",
+      title: "日本航空 / JAL Cargo (JL·131) 专馆并网：3 架侧货门 B767-300F、东京双场分工与周中主槽截单校准",
+      detail: "新增 JL(131) 全球时刻专馆（本部主线 145 架活跃波音/空客机队：3×B767-300F 侧货门无鼻门 + 100 宽体 + 42 窄体客机 belly，经 NRT/HND/KIX/NGO 四枢纽衔接大中华 9 口岸与 28 国际外站）；锁定 ISO 2026-W51 与众数主槽 STD/STA（TPE→NGO D1–D4 21:20 / D5 22:30），单列 Kalitta NRT→ORD 6/W 代码共享，隔离 HND↔DOH 停航及 ZIPAIR(745)/JTA(353)/大和国内 A321P2F。"
+    },
+    {
       date: "2026-12-22",
       scope: "MH (232)",
       tag: "新专馆并网与时刻校准",
@@ -671,7 +679,7 @@
         '<div class="frz-fb-body">' +
           '<div class="frz-fb-pane" id="frzFbPaneBoard" role="tabpanel">' +
             '<div class="frz-fb-strip">' +
-              '<span class="frz-fb-stat-pill is-good">在库 31 家航司集团持续核验</span>' +
+              '<span class="frz-fb-stat-pill is-good">在库 32 家航司集团持续核验</span>' +
               '<span class="frz-fb-stat-pill">核实即更 · 支持署名或匿名致谢</span>' +
               '<span class="frz-fb-stat-pill">免登录零门槛</span>' +
             '</div>' +
