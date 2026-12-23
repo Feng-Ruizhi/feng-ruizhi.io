@@ -16,7 +16,7 @@ const ICAO_TO_IATA = {
   CSC: '3U', CXA: 'MF',
   CPA: 'CX', AHK: 'LD',
   CAL: 'CI', EVA: 'BR',
-  CLX: 'CV', ICV: 'C8',
+  CLX: 'CV', ICV: 'C8', AZG: '7L',
   GEC: 'LH', DLH: 'LH', BOX: '3S',
   AFR: 'AF', KLM: 'KL', MPH: 'MP',
   BAW: 'BA', IBE: 'IB', EIN: 'EI', AAL: 'AA',

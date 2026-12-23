@@ -756,7 +756,7 @@
       "icao": "AZG",
       "cn": "丝绸之路西部航空（Silk Way West）",
       "en": "Silk Way West Airlines",
-      "page": "awb.html#q=501",
+      "page": "carriers/7l.html",
       "portalUrl": "https://fengruizhi.cc/awb.html#q=501",
       "portalName": "丝绸之路西部航空（Silk Way West） 运单查询参考"
     },
@@ -1984,7 +1984,7 @@
       "icao": "AZG",
       "cn": "丝绸之路西部航空（Silk Way West）",
       "en": "Silk Way West Airlines",
-      "page": "awb.html#q=501",
+      "page": "carriers/7l.html",
       "portalUrl": "https://fengruizhi.cc/awb.html#q=501",
       "portalName": "丝绸之路西部航空（Silk Way West） 运单查询参考"
     },

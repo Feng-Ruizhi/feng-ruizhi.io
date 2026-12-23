@@ -9,6 +9,14 @@
   var CALIBRATION_LOG = [
     {
       date: "2026-12-23",
+      scope: "7L (501)",
+      tag: "新专馆并网与时刻校准",
+      tone: "blue",
+      title: "丝绸之路西部航空 (7L·501) 专馆并网：12 架宽体 Freighter 舱门分级、HKG 跨太直通与 GYD 同号干线校准",
+      detail: "新增 7L(501) 全球时刻专馆（8 架原厂鼻门 B747F + 4 架纯 main-deck 侧门 B777F，0 客机 belly，隔离兄弟牌照 ZP 的 IL-76）；核实 PVG(8/W) 与 CGO(4/W) 纯鼻门直飞 GYD、HKG(5/W) 混排飞 GYD 加 2/W 纯 B747-8F 经 ANC 第五航权同班号直通 ORD/IAH/YYZ，经 GYD 辐射欧陆 10 站纯直飞（HHN 10/W、LGG 5/W、AMS 4/W、STN 3/W 等）、跨大西洋美墨巴 7 站、中东 6 站及中亚亚太 11 站，剥离 LGG→MAD(7L712) 与 STN→OSL(7L9601) 等外站换号回程集货段。"
+    },
+    {
+      date: "2026-12-23",
       scope: "JL (131)",
       tag: "新专馆并网与时刻校准",
       tone: "blue",
@@ -679,7 +687,7 @@
         '<div class="frz-fb-body">' +
           '<div class="frz-fb-pane" id="frzFbPaneBoard" role="tabpanel">' +
             '<div class="frz-fb-strip">' +
-              '<span class="frz-fb-stat-pill is-good">在库 32 家航司集团持续核验</span>' +
+              '<span class="frz-fb-stat-pill is-good">在库 33 家航司集团持续核验</span>' +
               '<span class="frz-fb-stat-pill">核实即更 · 支持署名或匿名致谢</span>' +
               '<span class="frz-fb-stat-pill">免登录零门槛</span>' +
             '</div>' +

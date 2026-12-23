@@ -286,6 +286,7 @@
     'CI': { carrier: 'CI' }, 'CAL': { carrier: 'CI' }, '华航': { carrier: 'CI' }, '中华航空': { carrier: 'CI' }, 'CHINA AIRLINES': { carrier: 'CI' },
     'D0': { carrier: 'D0' }, 'DHL': { carrier: 'D0' }, 'DHK': { carrier: 'D0' }, 'DHL航空': { carrier: 'D0' }, 'DHL英国航空': { carrier: 'D0' },
     'CV': { carrier: 'CV' }, 'CLX': { carrier: 'CV' }, '卢货航': { carrier: 'CV' }, '卢森堡货运': { carrier: 'CV' }, '卢森堡国际货运': { carrier: 'CV' }, 'CARGOLUX': { carrier: 'CV' },
+    '7L': { carrier: '7L' }, 'AZG': { carrier: '7L' }, '丝绸之路': { carrier: '7L' }, '丝绸之路航空': { carrier: '7L' }, '丝绸之路西部': { carrier: '7L' }, '丝绸之路西部航空': { carrier: '7L' }, 'SILK WAY': { carrier: '7L' }, 'SILK WAY WEST': { carrier: '7L' },
     'BR': { carrier: 'BR' }, 'EVA': { carrier: 'BR' }, '长荣': { carrier: 'BR' }, '长荣航空': { carrier: 'BR' }, '长荣货运': { carrier: 'BR' }, 'EVA AIR': { carrier: 'BR' },
     'SV': { carrier: 'SV' }, 'SVA': { carrier: 'SV' }, '沙特航': { carrier: 'SV' }, '沙特航空': { carrier: 'SV' }, '沙特货运': { carrier: 'SV' }, 'SAUDIA': { carrier: 'SV' },
     'CX': { carrier: 'CX' }, 'CPA': { carrier: 'CX' }, 'AHK': { carrier: 'CX' }, '国泰': { carrier: 'CX' }, '国泰航空': { carrier: 'CX' }, '国泰货运': { carrier: 'CX' }, '华民': { carrier: 'CX' }, '华民航空': { carrier: 'CX' }, 'CATHAY': { carrier: 'CX' }, 'CATHAY CARGO': { carrier: 'CX' },
@@ -1118,8 +1119,8 @@
     const destCountry = apDest.country || '';
     // ① 任何境外/港澳台枢纽绝不折返中国大陆口岸
     if (isMainlandChinaPort(spoke.dest)) return null;
-    // ② 欧/非/中东/北美枢纽绝不折返东亚/东南亚/大中华区
-    if ((hubReg === 'EUROPE' || hubReg === 'AFRICA' || hubReg === 'MIDDLE_EAST' || hubReg === 'NORTH_AMERICA') &&
+    // ② 欧/非/中东/北美/中西亚枢纽绝不折返东亚/东南亚/大中华区
+    if ((hubReg === 'EUROPE' || hubReg === 'AFRICA' || hubReg === 'MIDDLE_EAST' || hubReg === 'NORTH_AMERICA' || hubReg === 'SOUTH_CENTRAL_ASIA') &&
         (destReg === 'NE_ASIA' || destReg === 'SE_ASIA' || destReg === 'GREATER_CHINA')) {
       return null;
     }
@@ -2488,6 +2489,16 @@
         transferWarn = '<div class="transfer-tag">' + esc(hg.hub) + ' 欧洲枢纽空侧直转（宽/窄体货机及保税 RFS 联运）</div>';
       } else if (hg.carrier === 'CV') {
         transferWarn = '<div class="transfer-tag">' + esc(hg.hub) + ' 纯 B747F 鼻门主舱同场直转（另配欧陆活跃 RFS 407 条）</div>';
+      } else if (hg.carrier === '7L') {
+        const swHasPureSide = hg.tracks.every(function (t) { return !t.spokeNose; });
+        const swHasMixed = hg.tracks.some(function (t) { return t.spokeNoseMixed; });
+        if (swHasPureSide) {
+          transferWarn = '<div class="transfer-tag">GYD 单枢纽空侧直转（二程为纯 B777F main-deck 侧货门无鼻门，超长件受侧门轮廓限制）</div>';
+        } else if (swHasMixed) {
+          transferWarn = '<div class="transfer-tag">GYD 单枢纽空侧直转（二程 B747F 鼻门与 B777F 侧门混排，超长件订舱必单票锁 B747F 尾号）</div>';
+        } else {
+          transferWarn = '<div class="transfer-tag">GYD 单枢纽纯 B747F 鼻门 main-deck 空侧同场直转（注意 HKG→GYD 头程含 1 班 B777F 混排）</div>';
+        }
       } else if (hg.carrier === 'BR') {
         transferWarn = '<div class="transfer-tag">TPE 主枢纽空侧同场中转（9 架 B777F 主舱 + 宽体腹舱；SHA→TSA 与 PVG/HKG/MFM→KHH 副枢纽已隔离）</div>';
       } else if (hg.carrier === 'SV') {

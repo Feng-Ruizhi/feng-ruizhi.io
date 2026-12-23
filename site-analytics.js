@@ -284,7 +284,7 @@
             return;
           }
 
-          /* 5d. 31家航司时刻专馆点击 */
+          /* 5d. 33家航司时刻专馆点击 */
           var carrierHrefMatch = href.match(/(?:^|\/|carriers\/)([a-z0-9-]+)\.html(?:[#?]|$)/i);
           var isCarrierLink =
             href.indexOf("carriers/") !== -1 ||
