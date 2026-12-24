@@ -1,160 +1,4 @@
-/* FRZ- Bot 增量快讯数据源（与 daily-news-data.js 实时联动去重；不被 daily-cargo-news.yml 覆盖） */
-window.BOT_NEWS_DATA = {
-  "schemaVersion": "1.1",
-  "updatedAtUtc": "2026-12-23T00:39:27Z",
-  "updatedAtBjt": "2026-12-23 08:39",
-  "timezone": "Asia/Shanghai",
-  "maxFreshnessHours": 36,
-  "stats": {
-    "keptIncremental": 37,
-    "baselineDedupHidden": 28,
-    "filteredUnverified": 11
-  },
-  "items": [
-    {
-      "id": "2026-12-23-kuwait-airport-operating-no-closure-notice",
-      "date": "2026-12-23",
-      "publishedBjt": "2026-12-23 07:30",
-      "title": "科威特国际机场目前有航班起降，民航局未见关闭公告",
-      "summary": "科威特民航局官网新闻栏最新一条仍是12月20日，没有发布机场关闭公告。美国驻沙特使馆12月22日的安全警报写明，科威特（KWI）等邻国国际机场仍在运行。Flightradar24科威特进港页更新于北京时间12月23日07:30，显示平均延误5分钟，今日取消4班（4%），看板上有已落地航班。",
-      "highlight": "12月22日凌晨的停运传闻未获官方关闭公告支持，目前机场有航班起降；经科威特的货物仍宜在装机前向航司或代理核实当天执飞和中转衔接。",
-      "category": "突发与异常",
-      "region": "中东与中亚",
-      "verification": "官方证实",
-      "serviceType": "",
-      "airports": ["KWI"],
-      "carriers": [],
-      "jumps": [
-        { "label": "KWI 航线检索", "href": "routes.html#q=KWI", "kind": "route" }
-      ],
-      "sources": [
-        {
-          "name": "科威特民航局官网",
-          "url": "https://www.dgca.gov.kw/"
-        },
-        {
-          "name": "美国驻沙特使馆12月22日警报",
-          "url": "https://sa.usembassy.gov/security-alert-u-s-mission-saudi-arabia-december-22-2026/"
-        },
-        {
-          "name": "Flightradar24 科威特进港",
-          "url": "https://www.flightradar24.com/data/airports/kwi/arrivals"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-23-coalition-intercepts-western-saudi-missile-drone",
-      "date": "2026-12-23",
-      "publishedBjt": "2026-12-23 06:53",
-      "title": "沙特主导联军拦截射向沙特西部的1枚巡航导弹和1架无人机",
-      "summary": "沙特通讯社北京时间12月23日06:52和06:53分别通报，联军拦截并摧毁胡塞武装射向沙特西部的1枚巡航导弹和1架无人机。通报未见吉达等机场关闭公告。",
-      "highlight": "通报未提及机场关闭；利雅得机场短暂停摆的说法仅来自非官方账号，未见沙特民航局或机场公告，进出沙特的航班仍以航司和官方通告为准。",
-      "category": "突发与异常",
-      "region": "中东与中亚",
-      "verification": "官方证实",
-      "serviceType": "",
-      "airports": [],
-      "carriers": [],
-      "jumps": [],
-      "sources": [
-        {
-          "name": "沙特通讯社（拦截巡航导弹）",
-          "url": "https://x.com/Spa_Eng/status/2135508842331201623"
-        },
-        {
-          "name": "沙特通讯社（拦截无人机）",
-          "url": "https://x.com/Spa_Eng/status/2135508948136648878"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-23-ukmto-264-tanker-struck-near-basra-oil-terminal",
-      "date": "2026-12-23",
-      "publishedBjt": "2026-12-23 05:47",
-      "title": "UKMTO第264-26号警告：巴士拉石油码头附近一艘油轮被不明抛射物击中",
-      "summary": "英国海上贸易行动办公室（UKMTO）北京时间12月23日05:47发布第264-26号袭击警告：12月22日09:36 UTC（北京时间17:36），伊拉克巴士拉石油码头附近一艘油轮右舷被不明抛射物击中，没有人员伤亡，当时没有环境影响报告。警告未写船名。路透援引伊拉克军方称，油轮MT TRIDENT 9于同一时刻在伊拉克领海遭无人机击中驾驶台右舷，甲板泵房附近发现疑似未爆弹。",
-      "highlight": "波斯湾北端伊拉克近海商船遇袭风险上升，涉及海湾海运及海空联运的货物宜持续关注UKMTO后续通报。",
-      "category": "突发与异常",
-      "region": "中东与中亚",
-      "verification": "官方证实",
-      "serviceType": "",
-      "airports": [],
-      "carriers": [],
-      "jumps": [],
-      "sources": [
-        {
-          "name": "UKMTO 第264-26号警告",
-          "url": "https://x.com/UK_MTO/status/2135492331469930516"
-        },
-        {
-          "name": "Reuters（经 Investing.com 转载）",
-          "url": "https://www.investing.com/news/commodities-news/several-tankers-hit-off-iraq-and-uae-in-latest-gulf-escalation-5100526"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-23-ukmto-263-bulk-carrier-maritime-security-incident-sohar",
-      "date": "2026-12-23",
-      "publishedBjt": "2026-12-23 05:25",
-      "title": "UKMTO第263-26号咨询通报：阿曼苏哈尔附近一艘散货船与军方发生海事安全事件",
-      "summary": "UKMTO北京时间12月23日05:25发布第263-26号咨询通报（不是袭击警告）：12月22日18:12 UTC（北京时间12月23日02:12），阿曼苏哈尔附近一艘散货船与军方发生海事安全事件，没有人员伤亡报告，损坏和环境影响当时不明。通报没有写船名。",
-      "highlight": "阿曼湾周边海事安全事件增多，涉及海湾海运及海空联运的货物宜持续关注UKMTO后续通报。",
-      "category": "突发与异常",
-      "region": "中东与中亚",
-      "verification": "官方证实",
-      "serviceType": "",
-      "airports": [],
-      "carriers": [],
-      "jumps": [],
-      "sources": [
-        {
-          "name": "UKMTO 第263-26号通报",
-          "url": "https://x.com/UK_MTO/status/2135486873938383180"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-23-centcom-disables-mv-ken-g-gulf-of-oman",
-      "date": "2026-12-23",
-      "publishedBjt": "2026-12-23 04:52",
-      "title": "美军中央司令部称在阿曼湾使一艘试图突破对伊封锁的巴拿马籍货船失去动力",
-      "summary": "美国中央司令部北京时间12月23日04:52通报：12月22日一架美军战机用精确制导弹药击中巴拿马籍货船M/V Ken G的船尾，推进系统完全失效，船员没有受伤。该船此前从伊朗阿巴斯港出发。中央司令部称，自7月以来美军已改航175艘试图闯封锁的商船，并使8艘拒不配合的船只失去动力。",
-      "highlight": "阿曼湾商船通行受到封锁执法影响，涉及海湾海运及海空联运的货物宜关注后续航运安全通报。",
-      "category": "突发与异常",
-      "region": "中东与中亚",
-      "verification": "官方证实",
-      "serviceType": "",
-      "airports": [],
-      "carriers": [],
-      "jumps": [],
-      "sources": [
-        {
-          "name": "美国中央司令部通告",
-          "url": "https://www.centcom.mil/MEDIA/PUBLIC-RELEASES/Article/4684573/us-forces-disable-non-compliant-merchant-vessel-in-gulf-of-oman/"
-        },
-        {
-          "name": "美国中央司令部 X 帖",
-          "url": "https://x.com/CENTCOM/status/2135478718747566443"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-23-nakilat-al-shamal-lng-carrier-struck-arabian-gulf",
-      "date": "2026-12-23",
-      "publishedBjt": "2026-12-23 02:32",
-      "title": "卡塔尔Nakilat确认合资LNG船Al Shamal在波斯湾被不明物体击中",
-      "summary": "卡塔尔Nakilat声明日期为12月22日，页面发布时间18:32 UTC（北京时间12月23日02:32）：旗下合资LNG船Al Shamal在波斯湾被不明物体击中，船员无人受伤，船体受损，损坏程度和污染影响仍在评估。声明没有写袭击方。",
-      "highlight": "波斯湾商船遇袭继续，涉及海湾海运及海空联运的货物宜持续关注船东与UKMTO后续通报。",
-      "category": "突发与异常",
-      "region": "中东与中亚",
-      "verification": "官方证实",
-      "serviceType": "",
-      "airports": [],
-      "carriers": [],
-      "jumps": [],
-      "sources": [
-        {
-          "name": "Nakilat 声明",
+[... earlier output omitted: 329 lines, 12256 characters dropped from the start ...]
           "url": "https://www.nakilat.com/al-shamal-vessel-incident-in-the-arabian-gulf/"
         }
       ]
@@ -170,17 +14,58 @@ window.BOT_NEWS_DATA = {
       "region": "中东与中亚",
       "verification": "官方证实",
       "serviceType": "",
-      "airports": ["BAH", "AMM", "KWI", "MCT", "DOH", "AUH", "DXB", "SHJ"],
+      "airports": [
+        "BAH",
+        "AMM",
+        "KWI",
+        "MCT",
+        "DOH",
+        "AUH",
+        "DXB",
+        "SHJ"
+      ],
       "carriers": [],
       "jumps": [
-        { "label": "BAH 航线检索", "href": "routes.html#q=BAH", "kind": "route" },
-        { "label": "AMM 航线检索", "href": "routes.html#q=AMM", "kind": "route" },
-        { "label": "KWI 航线检索", "href": "routes.html#q=KWI", "kind": "route" },
-        { "label": "MCT 航线检索", "href": "routes.html#q=MCT", "kind": "route" },
-        { "label": "DOH 航线检索", "href": "routes.html#q=DOH", "kind": "route" },
-        { "label": "AUH 航线检索", "href": "routes.html#q=AUH", "kind": "route" },
-        { "label": "DXB 航线检索", "href": "routes.html#q=DXB", "kind": "route" },
-        { "label": "SHJ 航线检索", "href": "routes.html#q=SHJ", "kind": "route" }
+        {
+          "label": "BAH 航线检索",
+          "href": "routes.html#q=BAH",
+          "kind": "route"
+        },
+        {
+          "label": "AMM 航线检索",
+          "href": "routes.html#q=AMM",
+          "kind": "route"
+        },
+        {
+          "label": "KWI 航线检索",
+          "href": "routes.html#q=KWI",
+          "kind": "route"
+        },
+        {
+          "label": "MCT 航线检索",
+          "href": "routes.html#q=MCT",
+          "kind": "route"
+        },
+        {
+          "label": "DOH 航线检索",
+          "href": "routes.html#q=DOH",
+          "kind": "route"
+        },
+        {
+          "label": "AUH 航线检索",
+          "href": "routes.html#q=AUH",
+          "kind": "route"
+        },
+        {
+          "label": "DXB 航线检索",
+          "href": "routes.html#q=DXB",
+          "kind": "route"
+        },
+        {
+          "label": "SHJ 航线检索",
+          "href": "routes.html#q=SHJ",
+          "kind": "route"
+        }
       ],
       "sources": [
         {
@@ -198,6 +83,112 @@ window.BOT_NEWS_DATA = {
       ]
     },
     {
+      "id": "2026-12-23-three-tankers-attacked-south-of-basra",
+      "date": "2026-12-23",
+      "publishedBjt": "2026-12-23",
+      "title": "伊拉克方面称12月23日巴士拉港以南三艘油轮遭无人机袭击，出口是否中断说法不一",
+      "summary": "路透援引伊拉克国家安全信息部门称，三艘油轮于12月23日在巴士拉港以南伊拉克水域遭无人机袭击，没有人员伤亡，其中一艘轻微受损；三名港口和石油业官员称南部码头石油出口仍正常。半岛电视台援引伊拉克安全媒体中心称，遇袭船只为「Floria」、「MT Wildbeast」和「Stella」；半岛电视台另援引一名伊拉克安全官员称伊拉克当天无法出口石油，与路透所引官员说法冲突。UKMTO第266-26号警告时间与其中一艘接近，但未写船名，不能直接等同。",
+      "highlight": "南部码头出口是否中断尚无一致说法，目前不能当作已经停出口。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "路透：巴士拉外海油轮遇袭",
+          "url": "https://www.reuters.com/business/energy/two-oil-tankers-attacked-off-iraqs-basra-port-2026-12-23/"
+        },
+        {
+          "name": "半岛电视台：巴士拉附近三艘油轮遇袭",
+          "url": "https://www.aljazeera.com/news/2026/12/23/drone-attacks-target-three-oil-tankers-near-basra-iraq-halts-oil-exports"
+        },
+        {
+          "name": "Arab News",
+          "url": "https://x.com/arabnews/status/2135734613095977023"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-beirut-airport-access-roads-blocked-reopened",
+      "date": "2026-12-23",
+      "publishedBjt": "2026-12-23",
+      "title": "贝鲁特机场进出道路12月23日上午被封堵，之后由军方重新打通",
+      "summary": "半岛电视台报道，真主党支持者12月23日在贝鲁特多条主干道设障，通往机场的道路也被堵住，旅客带着行李步行前往机场。报道援引记者称，抗议大约从当地时间05:30持续到11:00（北京时间11:30至17:00），约5.5小时；支持者撤离后，黎巴嫩军方重新打通道路。报道没有说机场空侧关闭。",
+      "highlight": "空侧未见关闭，但陆侧道路被阶段性切断，可能影响卡车提送货和货站截单；发往或经贝鲁特的货物宜向当地代理确认机场路况。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [
+        "BEY"
+      ],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "半岛电视台",
+          "url": "https://www.aljazeera.com/news/2026/12/23/hezbollah-supporters-block-many-roads-in-lebanons-beirut"
+        },
+        {
+          "name": "Flightradar24 贝鲁特进港",
+          "url": "https://www.flightradar24.com/data/airports/bey/arrivals"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-lebanon-rene-mouawad-airport-commercial-flights",
+      "date": "2026-12-23",
+      "publishedBjt": "2026-12-23",
+      "title": "黎巴嫩北部勒内·穆阿瓦德国际机场12月23日启动商业航班，成为黎巴嫩第二座国际机场",
+      "summary": "据Arab News报道，黎巴嫩北部翻新后的勒内·穆阿瓦德国际机场（René Mouawad International Airport）于12月23日正式启动商业航班，成为黎巴嫩除贝鲁特之外的第二座国际机场。",
+      "highlight": "黎巴嫩新增一座备用航空门户，目前报道未涉及货运业务安排。",
+      "category": "航线与运力",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Arab News（首航报道）",
+          "url": "https://x.com/arabnews/status/2135663265824792983"
+        },
+        {
+          "name": "Arab News（总统表态）",
+          "url": "https://x.com/arabnews/status/2135640357832454544"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-freightos-weekly-china-europe-air-rate-down-7",
+      "date": "2026-12-23",
+      "publishedBjt": "2026-12-23",
+      "title": "Freightos周度运价：中国—欧洲空运现货价周环比跌7%至4.18美元/公斤，中国—北美跌14%",
+      "summary": "Freightos 12月23日发布的周度运价更新（网页标题误标为12月15日；未披露具体统计起止日与重量档）显示，随着多数主要航线货量环比回落、旺季临近尾声，Freightos Air Index现货运价普遍走软：中国—北美周环比跌14%（原文未披露绝对美元/公斤均价），中国—欧洲（要点栏写作中国—北欧）跌7%至4.18美元/公斤，北欧—北美回落8%至3.69美元/公斤，东南亚—北欧回落5%至5.00美元/公斤以下；东南亚—北美上周逆势涨13%至9.60美元/公斤以上，本周日度运价已开始回吐。",
+      "highlight": "中国出港干线短期现货价格在回落，具体报价仍宜按始发机场、货型和出运日核对。",
+      "category": "市场与货代",
+      "region": "全球",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Freightos 周度运价更新",
+          "url": "https://www.freightos.com/freight-resources/transpac-ocean-rates-rebounding-on-possible-frontloading-december-15-2026-update/"
+        },
+        {
+          "name": "Freightos LinkedIn 帖",
+          "url": "https://www.linkedin.com/posts/freightosterminal-freightrate-aircargo-ugcPost-7541510187023593472-q793/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-22-dhl-express-doubles-saf-one-offtake",
       "date": "2026-12-22",
       "publishedBjt": "2026-12-22 23:13",
@@ -209,7 +200,9 @@ window.BOT_NEWS_DATA = {
       "verification": "官方证实",
       "serviceType": "",
       "airports": [],
-      "carriers": ["DHL"],
+      "carriers": [
+        "DHL"
+      ],
       "jumps": [],
       "sources": [
         {
@@ -338,11 +331,22 @@ window.BOT_NEWS_DATA = {
       "region": "中东与中亚",
       "verification": "官方证实",
       "serviceType": "",
-      "airports": ["RUH", "DMM"],
+      "airports": [
+        "RUH",
+        "DMM"
+      ],
       "carriers": [],
       "jumps": [
-        { "label": "RUH 航线检索", "href": "routes.html#q=RUH", "kind": "route" },
-        { "label": "DMM 航线检索", "href": "routes.html#q=DMM", "kind": "route" }
+        {
+          "label": "RUH 航线检索",
+          "href": "routes.html#q=RUH",
+          "kind": "route"
+        },
+        {
+          "label": "DMM 航线检索",
+          "href": "routes.html#q=DMM",
+          "kind": "route"
+        }
       ],
       "sources": [
         {
@@ -370,10 +374,16 @@ window.BOT_NEWS_DATA = {
       "region": "中东与中亚",
       "verification": "媒体报道",
       "serviceType": "",
-      "airports": ["KWI"],
+      "airports": [
+        "KWI"
+      ],
       "carriers": [],
       "jumps": [
-        { "label": "KWI 航线检索", "href": "routes.html#q=KWI", "kind": "route" }
+        {
+          "label": "KWI 航线检索",
+          "href": "routes.html#q=KWI",
+          "kind": "route"
+        }
       ],
       "sources": [
         {
@@ -460,10 +470,18 @@ window.BOT_NEWS_DATA = {
       "region": "中国与亚太",
       "verification": "媒体报道",
       "serviceType": "定期正班",
-      "airports": ["PEK"],
-      "carriers": ["HU"],
+      "airports": [
+        "PEK"
+      ],
+      "carriers": [
+        "HU"
+      ],
       "jumps": [
-        { "label": "PEK 航线检索", "href": "routes.html#q=PEK", "kind": "route" }
+        {
+          "label": "PEK 航线检索",
+          "href": "routes.html#q=PEK",
+          "kind": "route"
+        }
       ],
       "sources": [
         {
@@ -575,11 +593,22 @@ window.BOT_NEWS_DATA = {
       "region": "中东与中亚",
       "verification": "媒体报道",
       "serviceType": "",
-      "airports": ["RUH", "DMM"],
+      "airports": [
+        "RUH",
+        "DMM"
+      ],
       "carriers": [],
       "jumps": [
-        { "label": "RUH 航线检索", "href": "routes.html#q=RUH", "kind": "route" },
-        { "label": "DMM 航线检索", "href": "routes.html#q=DMM", "kind": "route" }
+        {
+          "label": "RUH 航线检索",
+          "href": "routes.html#q=RUH",
+          "kind": "route"
+        },
+        {
+          "label": "DMM 航线检索",
+          "href": "routes.html#q=DMM",
+          "kind": "route"
+        }
       ],
       "sources": [
         {
@@ -628,11 +657,24 @@ window.BOT_NEWS_DATA = {
       "region": "中东与中亚",
       "verification": "官方证实",
       "serviceType": "定期正班",
-      "airports": ["CAI", "RUH"],
-      "carriers": ["MS"],
+      "airports": [
+        "CAI",
+        "RUH"
+      ],
+      "carriers": [
+        "MS"
+      ],
       "jumps": [
-        { "label": "CAI 航线检索", "href": "routes.html#q=CAI", "kind": "route" },
-        { "label": "RUH 航线检索", "href": "routes.html#q=RUH", "kind": "route" }
+        {
+          "label": "CAI 航线检索",
+          "href": "routes.html#q=CAI",
+          "kind": "route"
+        },
+        {
+          "label": "RUH 航线检索",
+          "href": "routes.html#q=RUH",
+          "kind": "route"
+        }
       ],
       "sources": [
         {
@@ -681,10 +723,16 @@ window.BOT_NEWS_DATA = {
       "region": "中东与中亚",
       "verification": "官方证实",
       "serviceType": "",
-      "airports": ["RUH"],
+      "airports": [
+        "RUH"
+      ],
       "carriers": [],
       "jumps": [
-        { "label": "RUH 航线检索", "href": "routes.html#q=RUH", "kind": "route" }
+        {
+          "label": "RUH 航线检索",
+          "href": "routes.html#q=RUH",
+          "kind": "route"
+        }
       ],
       "sources": [
         {
@@ -737,10 +785,18 @@ window.BOT_NEWS_DATA = {
       "region": "非洲",
       "verification": "官方证实",
       "serviceType": "",
-      "airports": ["CAI"],
-      "carriers": ["MS"],
+      "airports": [
+        "CAI"
+      ],
+      "carriers": [
+        "MS"
+      ],
       "jumps": [
-        { "label": "CAI 航线检索", "href": "routes.html#q=CAI", "kind": "route" }
+        {
+          "label": "CAI 航线检索",
+          "href": "routes.html#q=CAI",
+          "kind": "route"
+        }
       ],
       "sources": [
         {
@@ -785,11 +841,24 @@ window.BOT_NEWS_DATA = {
       "region": "中东与中亚",
       "verification": "媒体报道",
       "serviceType": "定期正班",
-      "airports": ["CAI", "RUH"],
-      "carriers": ["MS"],
+      "airports": [
+        "CAI",
+        "RUH"
+      ],
+      "carriers": [
+        "MS"
+      ],
       "jumps": [
-        { "label": "CAI 航线检索", "href": "routes.html#q=CAI", "kind": "route" },
-        { "label": "RUH 航线检索", "href": "routes.html#q=RUH", "kind": "route" }
+        {
+          "label": "CAI 航线检索",
+          "href": "routes.html#q=CAI",
+          "kind": "route"
+        },
+        {
+          "label": "RUH 航线检索",
+          "href": "routes.html#q=RUH",
+          "kind": "route"
+        }
       ],
       "sources": [
         {
@@ -901,10 +970,16 @@ window.BOT_NEWS_DATA = {
       "region": "中东与中亚",
       "verification": "官方证实",
       "serviceType": "",
-      "airports": ["DMM"],
+      "airports": [
+        "DMM"
+      ],
       "carriers": [],
       "jumps": [
-        { "label": "DMM 航线检索", "href": "routes.html#q=DMM", "kind": "route" }
+        {
+          "label": "DMM 航线检索",
+          "href": "routes.html#q=DMM",
+          "kind": "route"
+        }
       ],
       "sources": [
         {
