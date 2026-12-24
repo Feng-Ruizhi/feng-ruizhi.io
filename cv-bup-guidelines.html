@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>卢森堡货运（CV / C8）B747F 自拼板（BUP / SMU）装板与准入核查看板｜笔记｜冯瑞智</title>
-<meta name="description" content="卢森堡货运（Cargolux CV / C8）B747F 货代自拼整板（BUP）与多目的站混装板（SMU）在线核查工具：覆盖 6 类准入 ULD 含皮重总重、7 大精确轮廓（含 S7 右道双长边屋脊收角）、400 kg/m² 地板压强垫木试算及 15 类特货准入红绿灯。">
+<meta name="description" content="卢森堡货运（Cargolux CV / C8）B747F 货代自拼整板（BUP）与多目的站混装板（SMU）在线核查工具：按现行指南 V 2.0 覆盖 6 类 ULD 限重、8 个准入轮廓（含新增下舱 PWG 与 S7 右道双长边收角）、400 kg/m² 报批线试算、电子设备新规及特货红绿灯。">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://fengruizhi.cc/cv-bup-guidelines.html">
 <meta name="robots" content="index,follow">
 <meta property="og:title" content="卢森堡货运（CV / C8）B747F 自拼板（BUP / SMU）装板与准入核查看板｜冯瑞智">
-<meta property="og:description" content="实时比对 B747F 主下舱七大轮廓收角、核算 400 kg/m² 可用底面积压强与分压垫木面积，排查 DGR 9.1.4、温敏货与现场六大退板红线。">
+<meta property="og:description" content="按 V 2.0 比对 B747F 主下舱八个轮廓、试算 400 kg/m² 报批线，排查 DGR 9.1.4、温敏货与现场六大退板红线。">
 <meta property="og:image" content="https://fengruizhi.cc/og-cover.png">
 <meta property="og:url" content="https://fengruizhi.cc/cv-bup-guidelines.html">
 <meta property="og:type" content="article">
@@ -36,15 +36,15 @@
           "name": "为什么卢森堡货运 B747F 的 16/20 尺超高板在主舱右道（S7 Right Side）需要左右两条长边同时收角？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "依据 Cargolux Shipper-Built Units Guidelines 第 9 页轮廓图，主舱左道 S7 仅需靠机身外壁单侧长边在 243.8 cm（96.0 in）以上向内斜收至少 77.5 cm（30.5 in），平顶宽 166.4 cm；而主舱右道 S7 因从左后主货门斜转进舱及右舱壁双重包络限制，靠外壁与靠中线的左右两条全长边均须向内斜收至少 77.5 cm，形成对称屋脊形截面，299.7 cm（118.0 in）顶高处平顶净宽仅 88.9 cm（35.0 in）。"
+            "text": "依据 Cargolux Shipper-Built Units Guidelines 第 9 页轮廓图，主舱左道 S7 仅需靠机身外壁单侧长边在 243.8 cm（96.0 in）以上向内斜收至少 77.5 cm（30.5 in），平顶宽约 166.3 cm；而主舱右道 S7 的轮廓图上，靠外壁与靠中线的左右两条全长边均须向内斜收至少 77.5 cm，形成对称屋脊形截面，299.7 cm（118.0 in）顶高处平顶净宽仅 88.9 cm（35.0 in）。指南只给出图形和尺寸，未说明原因。"
           }
         },
         {
           "@type": "Question",
-          "name": "PMC 集装板在卢森堡货运主舱表列最大重量为 6,800 kg，为什么超过约 2.9 吨的自拼板仍需事先协调？",
+          "name": "PMC 集装板在卢森堡货运主舱表列最大重量为 6,800 kg，为什么约 2.9 吨就可能需要事先协调？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "指南第 8 页的 6,800 kg 是含 ULD 自重的物理总毛重上限（MGW），但第 12 页重货条款同时规定：主舱与下舱 ULD 的单位可用底面积载荷超过 400 kg/m² 时，除非事先与当地 Cargolux 办事处达成一致，否则不接受作为 BUP 或 SMU 交运，且须按 ULDR OS6/01 第 6 节铺设分压垫木。扣除四周留空滑轨后 PMC 净可用面积约 7.0–7.3 m²，乘以 400 kg/m² 对应的免批临界重仅约 2.8–2.9 吨。"
+            "text": "指南第 8 页给出 6,800 kg 的最大允许重量，但第 12 页重货条款另有规定：单位可用底面积载荷（weight per available footprint）超过 400 kg/m² 时，除非事先与当地 Cargolux 办事处达成一致，否则不接受作为 BUP 或 SMU 交运。本站按 PMC 四边各扣 4 cm、货物均匀铺满估算，约 2.9 吨就会碰到这条线；货物集中时会更早。约 2.9 吨是估算值，不是官方限重。"
           }
         }
       ]
@@ -361,7 +361,7 @@ input[type="range"]:focus-visible{outline:2px solid var(--accent);outline-offset
 .ruleStep .rRef{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--accent);font-weight:600;white-space:nowrap}
 .ruleStep p{font-size:13.6px;color:var(--muted);margin-top:3px;line-height:1.48}
 
-/* 第三节：七大标准轮廓小多图与放大检视器 */
+/* 第三节：八个标准轮廓小多图与放大检视器 */
 .contourAtlasGrid{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -395,6 +395,63 @@ input[type="range"]:focus-visible{outline:2px solid var(--accent);outline-offset
 .inspKV{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;border-top:1px solid var(--hair-soft);padding-top:12px}
 .inspKV div small{display:block;font-size:13px;color:var(--muted)}
 .inspKV div b{display:block;font-size:14.4px;color:var(--ink);margin-top:1px}
+
+/* 第三节附属：B747F 收角与侧货门进舱拐弯 3D 交互沙盘 */
+.stage3dBlock{margin-top:28px;padding-top:24px;border-top:1px solid var(--hair);scroll-margin-top:64px}
+.stage3dHead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-bottom:8px}
+.stage3dHead h3{font-size:18.5px;font-weight:720;letter-spacing:-.01em}
+.stage3dToolbar{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;
+  margin-bottom:12px;
+}
+.s3dModes,.s3dCams{
+  display:flex;gap:7px;overflow-x:auto;max-width:100%;padding-bottom:2px;scrollbar-width:none;
+}
+.s3dModes::-webkit-scrollbar,.s3dCams::-webkit-scrollbar{display:none}
+.s3dBtn,.s3dCamBtn{
+  flex:0 0 auto;white-space:nowrap;padding:5px 10px;font-size:13.2px;font-weight:600;
+  border:1px solid var(--hair);background:var(--ground);color:var(--ink-2);
+}
+.s3dBtn:hover,.s3dCamBtn:hover{border-color:var(--ink);color:var(--ink)}
+.s3dBtn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.s3dCamBtn{background:var(--surface-soft);color:var(--muted);font-size:12.8px}
+
+.stage3dGrid{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);gap:22px;align-items:start}
+.s3dCanvasWrap{position:relative;border:1px solid var(--hair);background:#F4F7FB;height:clamp(290px,36vw,390px)}
+.s3dCanvasWrap canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.s3dCanvasWrap canvas:active{cursor:grabbing}
+.s3dHud{
+  position:absolute;top:10px;left:10px;right:10px;pointer-events:none;
+  display:flex;justify-content:space-between;align-items:flex-start;gap:8px;
+}
+.s3dPill{
+  padding:4px 10px;font-size:12.8px;font-weight:700;line-height:1.4;max-width:74%;
+  background:rgba(255,255,255,0.92);border-left:3px solid var(--pass);color:var(--ink);
+  border-top:1px solid var(--hair);border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);
+}
+.s3dPill.isBad{border-left-color:var(--accent);color:var(--accent);background:rgba(253,242,244,0.94)}
+.s3dHint{
+  padding:3px 8px;font-size:12.2px;color:var(--muted);background:rgba(255,255,255,0.9);
+  border:1px solid var(--hair);white-space:nowrap;flex:0 0 auto;
+}
+.s3dScrub{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:8px 10px;border:1px solid var(--hair);border-top:none;background:var(--surface-soft);
+}
+.s3dPlay{
+  padding:4px 12px;font-size:13px;font-weight:700;border:1px solid var(--ink);
+  background:var(--ink);color:var(--ground);flex:0 0 auto;
+}
+.s3dProgLbl{display:flex;align-items:center;gap:8px;flex:1;min-width:170px;font-size:13.2px;color:var(--muted)}
+.s3dProgLbl input[type="range"]{flex:1}
+.s3dSpdLbl{display:flex;align-items:center;gap:6px;font-size:12.8px;color:var(--muted);flex:0 0 auto}
+.s3dSpdLbl input[type="range"]{width:68px}
+.s3dSide{display:grid;gap:10px}
+.s3dCard{padding:11px 13px;border-left:3px solid var(--hair);background:var(--surface-soft)}
+.s3dCard.isBad{border-left-color:var(--accent);background:var(--accent-soft)}
+.s3dCard.isGood{border-left-color:var(--pass);background:var(--pass-soft)}
+.s3dCard h4{font-size:15px;font-weight:720;margin-bottom:4px;color:var(--ink)}
+.s3dCard p{font-size:13.6px;color:var(--ink-2);line-height:1.52}
 
 /* 原生极简学术三线表 */
 .tbl-wrap{overflow-x:auto;max-width:100%;container-type:inline-size}
@@ -456,7 +513,7 @@ th.num,td.num{text-align:right;white-space:nowrap}
 footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-height:1.62}
 
 @media (max-width:980px){
-  .simGrid,.anatomyLayout,.contourInspector{grid-template-columns:minmax(0,1fr)}
+  .simGrid,.anatomyLayout,.contourInspector,.stage3dGrid{grid-template-columns:minmax(0,1fr)}
   .contourAtlasGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .chkGrid{grid-template-columns:minmax(0,1fr)}
   .statStrip{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -582,7 +639,8 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
     <div class="navLinks">
       <a href="#s-sim">装板与压强试算台</a>
       <a href="#s-cutaway">打板六大工艺红线</a>
-      <a href="#s-contours">B747F 七大轮廓图谱</a>
+      <a href="#s-contours">B747F 八个轮廓图谱</a>
+      <a href="#s-3d">收角 3D 进舱演示</a>
       <a href="#s-weights">ULD 限重与 400kg/m² 分界</a>
       <a href="#s-special">特货红绿灯与交板自检</a>
     </div>
@@ -592,21 +650,21 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
 <header class="reportHead">
   <div class="wrap">
     <div class="docMeta">
-      <strong>一手依据：卢森堡货运《发货人自拼集装单元操作指南》（受控版号 V 1.0 · 2022-11-01 生效）</strong>
+      <strong>一手依据：卢森堡货运《发货人自拼集装单元操作指南》<a href="https://www.cargolux.com/media/mcsboozs/shipper-built-units-guidelines.pdf" target="_blank" rel="noopener" style="text-decoration:underline">官方 PDF</a>（V 2.0 · 2025-10-25 生效，取代 V 1.0）</strong>
       <span>适用承运人：卢森堡货运 <code>CLX / CV</code> 与意大利卢森堡货运 <code>ICV / C8</code></span>
       <span>适用机型：<code>B747F</code>（主舱 <code>main-deck</code> 与下舱 <code>lower-deck</code>）</span>
     </div>
     <h1>卢森堡货运（CV / C8）货代自拼整板（BUP）与多目的站混装板（SMU）实战核查看板</h1>
-    <p class="lede">面向货运代理市场报价、操作客服与仓库打板主管：将官方 13 页地面运行标准（基于航司地面运行手册 <code>GOM</code> 及现行有效版 <code>IATA ULDR / DGR / PCR / TCR</code>）转化为精确到一位小数的机舱轮廓比对、<code>400 kg/m²</code> 垫木分压试算及特货准入审核工具。区分单一目的站整板 <code>BUP</code>（发货人或货代均可组板）与多目的站混装整板 <code>SMU</code>（仅限货代集拼组板）。</p>
+    <p class="lede">面向货运代理市场报价、操作客服与仓库打板主管：将官方 13 页地面运行标准（基于航司地面运行手册 <code>GOM</code> 及现行有效版 <code>IATA ULDR / DGR / PCR / TCR</code>）转化为精确到一位小数的机舱轮廓比对、<code>400 kg/m²</code> 垫木分压试算及特货准入初筛工具。区分整单元交运的 <code>BUP</code>（发货人或货代均可组板）与多目的站混装整板 <code>SMU</code>（仅限货代集拼组板）。</p>
 
     <div class="statStrip">
       <div class="statUnit">
         <strong>6 类 / 10 款 ULD</strong>
-        <span><code>B747F</code> 免批准入型号：主下舱通用 <code>PAG/RAP/PMC/AMD</code>，仅主舱 <code>PRA/PGA/RGX</code>，仅下舱 <code>PLA/RLP/AKE</code></span>
+        <span><code>B747F</code> 表列可装规格：主下舱通用 <code>PAG/RAP/PMC/AMD</code>，仅主舱 <code>PRA/PGA/RGX</code>，仅下舱 <code>PLA/RLP/AKE</code></span>
       </div>
       <div class="statUnit">
         <strong class="isAccent">400 kg/m²</strong>
-        <span>主舱与下舱统一的重货免批压强上限；超限须事先获当地办事处同意并按 <code>OS6/01</code> 铺设分压垫木</span>
+        <span>主舱与下舱统一的重货报批线；超过须事先获当地办事处同意，垫木须满足 <code>OS6/01</code> 最低要求</span>
       </div>
       <div class="statUnit">
         <strong>77.5 cm (30.5 in)</strong>
@@ -614,7 +672,7 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       </div>
       <div class="statUnit">
         <strong>网罩 + 滚轮床</strong>
-        <span>集装板除整车外严禁绑带代网罩；表列限重均为含 <code>ULD</code> 自重的总毛重；已装货重板严禁叉车叉运</span>
+        <span>集装板除整车外严禁绑带代网罩；表列限重按含 <code>ULD</code> 自重核算（行业惯例，原文未单独说明）；已装货重板严禁叉车叉运</span>
       </div>
     </div>
   </div>
@@ -635,7 +693,7 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
 
     <div class="presetStrip" role="group" aria-label="典型货代实操场景预设">
       <span class="presetLbl">快捷实盘场景：</span>
-      <button type="button" class="presetBtn" data-preset="q7_ok" aria-pressed="true">1. 电商泡货 PMC 高板（Q7 绿灯直通）</button>
+      <button type="button" class="presetBtn" data-preset="q7_ok" aria-pressed="true">1. 电商泡货 PMC 高板（Q7 初筛通过）</button>
       <button type="button" class="presetBtn" data-preset="heavy_crate" aria-pressed="false">2. 3.8 吨机床木箱装 PMC（超 400kg/m² 必批）</button>
       <button type="button" class="presetBtn" data-preset="s7_right_trap" aria-pressed="false">3. 20 尺 PGA 高板配主舱右道（漏做双长边屋脊收角）</button>
       <button type="button" class="presetBtn" data-preset="ld_over" aria-pressed="false">4. 下舱 PMC 超高超重（自动建议转主舱 Q6）</button>
@@ -669,7 +727,7 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
               <select id="deckSelect" class="cleanSelect">
                 <option value="MAIN_L" selected>主舱常规 / 左道 (main-deck)</option>
                 <option value="MAIN_R">主舱右道 (main-deck · 核 S7 双长边收角)</option>
-                <option value="LOWER">下舱腹舱 (lower-deck · PLD / AKE)</option>
+                <option value="LOWER">下舱腹舱 (lower-deck · PLD / PWG / AKE)</option>
               </select>
             </div>
           </div>
@@ -677,16 +735,17 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
             <div class="field">
               <label for="unitMode">自拼交运模式（第 5 页）</label>
               <select id="unitMode" class="cleanSelect">
-                <option value="BUP" selected>BUP · 单一目的站整板/整箱（发货人或货代组）</option>
+                <option value="BUP" selected>BUP · 整板/整箱（发货人或货代组）</option>
                 <option value="SMU">SMU · 多目的站混装板/箱（仅限货代集拼）</option>
               </select>
             </div>
             <div class="field">
-              <label for="chamferModeSelect">243.8cm (96in) 以上长边收角方式</label>
+              <label for="chamferModeSelect">主舱收角 / 下舱外扩方式</label>
               <select id="chamferModeSelect" class="cleanSelect">
                 <option value="1" selected>单侧长边收角（靠机身外侧 · 适配 Q7 / S7 左道）</option>
                 <option value="2">左右双长边对称收角（屋脊形 · 适配 S7 右道）</option>
                 <option value="0">未做顶部斜收（直壁方箱 · 仅限 Q6 / S6 / PLD）</option>
+                <option value="3">下舱两侧外扩（PWG · 仅限 A/M 集装板）</option>
               </select>
             </div>
           </div>
@@ -770,9 +829,10 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
               <label for="cargoCat">装载货物特殊属性</label>
               <select id="cargoCat" class="cleanSelect">
                 <option value="GEN" selected>常规普货 / 合规木箱货（压强 ≤400kg/m²）</option>
-                <option value="DG_914">DGR 9.1.4 白名单特定危险品 / 合规锂电池</option>
+                <option value="DG_914">DGR 9.1.4 所列危险品 / 锂电池（按当年 DGR 核对）</option>
                 <option value="DG_ICE_RAD">DGR 9.1.4 货物含干冰或放射性物质</option>
                 <option value="TEMP">温控 / 鲜活易腐 / 医药疫苗 / 异味货（12 类）</option>
+                <option value="ELECTRONIC">带温度记录仪 / 追踪器 / 蓝牙等电子设备的货</option>
                 <option value="LIQUID">液体货物（桶装 / 吨桶等）</option>
                 <option value="VAL_MAIL">贵重物品或航空邮件</option>
                 <option value="VEHICLE">汽车整车（唯一允许绑带代替网罩主固定）</option>
@@ -798,8 +858,8 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       <div class="simOutput">
         <div class="verdictBanner" id="verdictBanner">
           <div class="verdictMain">
-            <strong id="verdictTitle">绿灯直通：符合主舱 Q7 标准高板 BUP 免批交运基线</strong>
-            <span id="verdictSub">尺寸、顶部收角、含板总毛重与地板压强均在指南免批包络内。</span>
+            <strong id="verdictTitle">初筛通过：符合主舱 Q7 标准高板表列条件</strong>
+            <span id="verdictSub">尺寸、顶部收角、含板总毛重与地板压强均在指南表列范围内。</span>
           </div>
           <div class="verdictActions">
             <button type="button" class="copyBtn" id="copyReportBtn">复制【发客户装板评估话术】</button>
@@ -818,7 +878,7 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
             <b id="mWeight" class="good">2,650 / 6,800 kg</b>
           </div>
           <div class="simMetric">
-            <small>实测压强（免批 ≤400 kg/m²）</small>
+            <small>估算载荷（报批线 400 kg/m²）</small>
             <b id="mLoad" class="good">379 kg/m²</b>
           </div>
         </div>
@@ -830,7 +890,7 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
         <div class="diagList" id="diagList" aria-live="polite"></div>
       </div>
     </div>
-    <p class="srcLine">数据来源：卢森堡货运《发货人自拼集装单元操作指南》（V 1.0，2022-11-01）第 5–6、8–13 页，以及国际航协《集装器规则》(IATA ULDR) 第 6 章 OS6/01 与《危险品规则》(DGR) 第 9.1.4 条。</p>
+    <p class="srcLine">数据来源：卢森堡货运《发货人自拼集装单元操作指南》（V 2.0，2025-10-25）第 5–6、8–13 页，以及国际航协《集装器规则》(IATA ULDR) 第 6 章 OS6/01 与《危险品规则》(DGR) 第 9.1.4 条。</p>
   </section>
 
   <!-- 第二节：货代仓库现场打板六大硬性工艺解剖 -->
@@ -969,21 +1029,21 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
         </div>
       </div>
     </div>
-    <p class="srcLine">数据来源：卢森堡货运《发货人自拼集装单元操作指南》（V 1.0，2022-11-01）第 10 页“集装器与装具操作”及第 11 页“集装器打板规范”。</p>
+    <p class="srcLine">数据来源：卢森堡货运《发货人自拼集装单元操作指南》（V 2.0，2025-10-25）第 10 页“集装器与装具操作”及第 11 页“集装器打板规范”。</p>
   </section>
 
-  <!-- 第三节：B747F 七大准入轮廓几何对比图谱 -->
+  <!-- 第三节：B747F 八个准入轮廓几何对比图谱 -->
   <section class="visBlock" id="s-contours">
     <div class="secHead">
-      <h2>三、B747F 七大准入集装板轮廓（2 款下舱 PLD + 5 款主舱 Q/S）几何对比图谱</h2>
+      <h2>三、B747F 八个准入轮廓（3 款下舱 PLD/PWG + 5 款主舱 Q/S）几何对比图谱</h2>
       <div class="unitToggle" role="group" aria-label="轮廓图谱单位切换">
         <button type="button" data-unit="cm" aria-pressed="true">厘米 (cm)</button>
         <button type="button" data-unit="in" aria-pressed="false">英寸 (in)</button>
       </div>
     </div>
-    <p class="proseNote">点击任意轮廓卡查看放大横截面与三维斜收面。特别注意第 9 页 <code>16 / 20 尺</code> 高板左右列道的不对称规则：<code>S7 左道</code> 仅靠左侧机身<strong>单长边收角</strong>（平顶宽 <code>166.4 cm / 65.5 in</code>）；而 <code>S7 右道</code> 因左后主货门斜向进舱转角及右舱壁双重包络限制，必须做<strong>左右双长边对称屋脊形收角</strong>（平顶仅宽 <code>88.9 cm / 35.0 in</code>，两端头垂直不削角）。注：<code>AKE</code> 为固定外壳下舱箱，不属集装板堆码轮廓。</p>
+    <p class="proseNote">点击任意轮廓卡查看放大横截面与三维斜收面。特别注意第 9 页 <code>16 / 20 尺</code> 高板左右列道的不对称规则：<code>S7 左道</code> 仅靠左侧机身<strong>单长边收角</strong>（平顶宽 <code>166.3 cm / 65.5 in</code>）；而 <code>S7 右道</code> 必须做<strong>左右双长边对称屋脊形收角</strong>（平顶仅宽 <code>88.9 cm / 35.0 in</code>，两端头垂直不削角）。<code>V 2.0</code> 新增下舱 <code>PWG</code>，允许上部向两侧外扩。注：<code>AKE</code> 为固定外壳下舱箱，不属集装板堆码轮廓。</p>
 
-    <div class="contourAtlasGrid" id="contourGrid" role="group" aria-label="七大标准轮廓选择器"></div>
+    <div class="contourAtlasGrid" id="contourGrid" role="group" aria-label="八个标准轮廓选择器"></div>
 
     <div class="contourInspector" id="contourInspector">
       <div class="svgScroll">
@@ -991,16 +1051,81 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       </div>
       <div class="inspNotes" id="inspNotes"></div>
     </div>
-    <p class="srcLine">数据来源：卢森堡货运《发货人自拼集装单元操作指南》（V 1.0，2022-11-01）第 8–9 页准入轮廓原图（公制高度均保留一位小数向下安全展示，杜绝整数进位超限）。</p>
+
+    <!-- 三维旋转进舱与收角交互演示舞台 -->
+    <div class="stage3dBlock" id="s-3d">
+      <div class="stage3dHead">
+        <h3>B747F“收角”原理与左后侧货门拐弯 3D 旋转演示（本站几何推演）</h3>
+        <span style="font-size:13.2px;color:var(--muted)">示意比例：舱宽 <code>488 cm</code> · 左侧货门 <code>340×305 cm</code> · 肩高 <code>243.8 cm</code> · 顶高 <code>299.7 cm</code></span>
+      </div>
+      <p class="proseNote" style="margin-bottom:14px">为什么普通 <code>PMC (3.18 m)</code> 只收单边就能装右道，而 <code>16 / 20 尺超长高板 (4.98 / 6.06 m)</code> 配主舱右道必须把左右两条长边都收成“人字屋脊形”？依次切换下方 ① 至 ⑤ 模式并按住画布拖拽旋转即可直观对比。<strong>说明：指南只规定了收角的形状和尺寸，没有解释原因。本演示中的货门路径、舱内掉头和卡门位置，都是本站按简化尺寸做的推演，不是 Cargolux 的官方说法，不能当作装机依据。</strong></p>
+
+      <div class="stage3dToolbar">
+        <div class="s3dModes" id="s3dModeBtns" role="group" aria-label="三维收角与进舱场景切换">
+          <button type="button" class="s3dBtn" data-s3dmode="what" aria-pressed="false">① 啥叫收角</button>
+          <button type="button" class="s3dBtn" data-s3dmode="pmc" aria-pressed="false">② 3.2m 短板掉头</button>
+          <button type="button" class="s3dBtn" data-s3dmode="s7l" aria-pressed="false">③ 6m 进左道(单边)</button>
+          <button type="button" class="s3dBtn" data-s3dmode="s7r_bad" aria-pressed="true">④ 6m 进右道(单边卡门)</button>
+          <button type="button" class="s3dBtn" data-s3dmode="s7r_ok" aria-pressed="false">⑤ 6m 进右道(双边屋脊过门)</button>
+        </div>
+        <div class="s3dCams" role="group" aria-label="三维相机预设视角">
+          <button type="button" class="s3dCamBtn" data-s3dcam="iso">3D 全景</button>
+          <button type="button" class="s3dCamBtn" data-s3dcam="rear">后视横切面</button>
+          <button type="button" class="s3dCamBtn" data-s3dcam="top">俯视掉头半径</button>
+          <button type="button" class="s3dCamBtn" data-s3dcam="door">左侧门口特写</button>
+        </div>
+      </div>
+
+      <div class="stage3dGrid">
+        <div>
+          <div class="s3dCanvasWrap">
+            <canvas id="s7Canvas3d" aria-label="B747F 集装板收角与左后侧货门拐弯三维交互画布"></canvas>
+            <div class="s3dHud">
+              <div class="s3dPill isBad" id="s3dStatusPill">推演：进舱 48% 处，左侧未收角的顶边碰到左货门上框</div>
+              <div class="s3dHint">按住拖拽 360° 旋转 · 滚轮缩放</div>
+            </div>
+          </div>
+          <div class="s3dScrub">
+            <button type="button" class="s3dPlay" id="s3dPlayBtn">暂停</button>
+            <label class="s3dProgLbl" for="s3dProgRng">
+              <span>进舱拐弯进度</span>
+              <input type="range" id="s3dProgRng" class="accentRange" min="0" max="100" step="1" value="48">
+              <code id="s3dProgTxt">48%</code>
+            </label>
+            <label class="s3dSpdLbl" for="s3dSpdRng">
+              <span>速度</span>
+              <input type="range" id="s3dSpdRng" min="0" max="20" step="1" value="8" aria-label="三维动画速度（0为静止）">
+            </label>
+          </div>
+        </div>
+
+        <div class="s3dSide">
+          <div class="s3dCard isBad" id="s3dLiveCard">
+            <h4 id="s3dTitle">当前场景解析</h4>
+            <p id="s3dBody"></p>
+          </div>
+          <div class="s3dCard">
+            <h4>短板能掉头 vs 6 米长板转不过弯</h4>
+            <p><code>B747F</code> 主舱总宽约 <code>4.88 m</code>：普通 <code>PMC (3.18 m)</code> 对角线仅 <code>4.01 m</code>，进门后可在滚轮盘上原地转半圈把单边斜坡翻朝右舱壁；而 <code>20 尺 PGA (6.06 m)</code> 旋转直径达 <code>6.53 m</code>，根本无法在舱内掉头，从左侧货门斜穿去右道时左顶角先过左门楣、右顶角后贴右舱壁，因此两条长边都必须向内削 <code>77.5 cm</code>。</p>
+          </div>
+          <div class="s3dCard">
+            <h4>货代仓库打 20 尺高板实操结论</h4>
+            <p>近 <code>3 m</code> 高板无法走机头鼻门（鼻门高仅约 <code>249 cm</code>），只能走左后侧货门。打板前若未获当地办事处书面锁死左道板位，建议直接按 <code>S7 右道</code> 标准做<strong>左右双长边对称收角（顶高处平顶控制在 ≤88.9 cm）</strong>，这样左右道轮廓都能满足；最终板位仍以办事处确认为准。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="srcLine">数据来源：卢森堡货运《发货人自拼集装单元操作指南》（V 2.0，2025-10-25）第 8–9 页准入轮廓原图（公制高度均保留一位小数向下安全展示，杜绝整数进位超限）。</p>
   </section>
 
-  <!-- 第四节：六类准入 ULD 物理限重上限 vs 400 kg/m² 免批隐形天花板 -->
+  <!-- 第四节：六类准入 ULD 物理限重上限 vs 400 kg/m² 报批线 -->
   <section class="visBlock" id="s-weights">
-    <h2>四、六类准入 ULD 含板最大毛重上限与 400 kg/m² 免批隐形天花板对比</h2>
-    <p class="proseNote">两处高频实操盲区：第一，第 8 页表列限重均为<strong>含 ULD 自身皮重、网罩及垫木的总毛重（MGW）</strong>，计算净装货重前须先扣减装具皮重（尤其 <code>PGA</code> 20 尺厚板及 <code>RAP</code> 主动温控箱皮重较大）；第二，第 12 页规定单位可用底面积超 <code>400 kg/m²</code> 即属重货须事先获当地办事处同意——即便按 <code>PMC</code> 外廓毛面积（<code>7.76 m²</code>）折算理论极值也仅 <code>3,104 kg</code>，扣除四周滑轨净空后（约 <code>7.0–7.3 m²</code>）单板超约 <code>2.8–2.9 吨</code> 即触发重货报批与垫木要求。</p>
+    <h2>四、六类准入 ULD 含板最大毛重上限与 400 kg/m² 报批线对比</h2>
+    <p class="proseNote">看这张表先分清两件事。第一，第 8 页原文只写 <code>Maximum Permissible Weight</code>，没有单独说明是否含皮重，本页按行业惯例当作<strong>含 ULD 皮重、网罩及垫木的总毛重</strong>核算。第二，第 12 页规定 <code>weight per available footprint</code> 超过 <code>400 kg/m²</code> 须事先获当地办事处同意，但没有给出各型号净面积，也没有说明怎么量。红线是本站<strong>按货物均匀铺满</strong>估算的临界值：<code>PMC</code> 约 <code>2.9 吨</code>。货物集中时会更早触线，例如 <code>500 kg</code> 只压在 <code>1 m²</code> 上就已超过。</p>
 
     <div class="svgScroll" style="margin-bottom:24px">
-      <svg id="weightChartSvg" class="svgMin860" viewBox="0 0 920 318" aria-label="六类准入 ULD 主舱限重、下舱限重与 400kg/m² 理论满铺免批临界值对比图"></svg>
+      <svg id="weightChartSvg" class="svgMin860" viewBox="0 0 920 318" aria-label="六类准入 ULD 主舱限重、下舱限重与 400kg/m² 理论满铺报批临界值对比图"></svg>
     </div>
 
     <div class="tbl-wrap" tabindex="0" role="region" aria-labelledby="uldTableCap">
@@ -1022,7 +1147,7 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
         <tbody id="uldTableBody"></tbody>
         <tfoot>
           <tr>
-            <td colspan="4">B747F 免批准入型号合计（其它规格代码须当地办事处事先批准）</td>
+            <td colspan="4">B747F 表列规格合计（其它规格代码须当地办事处事先批准）</td>
             <td class="num" id="ftCount">-</td>
             <td class="num" id="ftRule">主下舱均按 400 kg/m²</td>
             <td class="num" id="ftMainMax">最高 11,340 kg</td>
@@ -1032,31 +1157,31 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
         </tfoot>
       </table>
     </div>
-    <p class="srcLine">数据来源：卢森堡货运《发货人自拼集装单元操作指南》（V 1.0，2022-11-01）第 8 页准入规格表与第 12 页重货条款。注：指南未单列各型号扣除滑轨后的官方净面积数值，表中“净可用面积”按集装板四周各扣 4 cm 滑轨净空（箱体扣 3 cm 壁厚）估算示意，括号后附外廓毛面积上限，实际以航司当地办事处复核口径为准。</p>
+    <p class="srcLine">数据来源：卢森堡货运《发货人自拼集装单元操作指南》（V 2.0，2025-10-25）第 8 页准入规格表与第 12 页重货条款。注：指南未单列各型号扣除滑轨后的官方净面积数值，表中“净可用面积”按集装板四周各扣 4 cm 滑轨净空（箱体扣 3 cm 壁厚）估算示意，括号后附外廓毛面积上限；<code>available footprint</code> 的口径指南未定义，实际以航司当地办事处复核口径为准。</p>
   </section>
 
   <!-- 第五节：特货 BUP / SMU 准入红绿灯速查与仓库交板 12 步自检单 -->
   <section class="visBlock" id="s-special" style="border-bottom:none">
     <h2>五、特货 BUP / SMU 准入红绿灯速查与仓库交板 12 步自检单</h2>
-    <p class="proseNote">切换下方三个选项卡，可按货种检索 15 类货物的准入边界（绝对禁装红灯、事先必批黄灯、合规直通绿灯），或在出库装车前逐条勾选 12 项现场打板自检单与现行 IATA 法规培训清单。</p>
+    <p class="proseNote">切换下方三个选项卡，可按货种检索 16 类货物的准入边界（红黄绿分级由本站按指南条款归纳，指南本身没有这种分类），或在出库装车前逐条勾选 12 项现场打板自检单与现行 IATA 法规培训清单。</p>
 
     <div class="lineTabs" role="tablist" aria-label="特货准入与交板核查视图切换" id="sec5Tabs" style="margin-bottom:18px">
-      <button type="button" role="tab" id="tab-matrix" aria-selected="true" data-panel="panel-matrix">15 类货种准入红绿灯矩阵</button>
+      <button type="button" role="tab" id="tab-matrix" aria-selected="true" data-panel="panel-matrix">16 类货种红绿灯（本站归纳）</button>
       <button type="button" role="tab" id="tab-check" aria-selected="false" data-panel="panel-check">仓库出库交板 12 步自检单</button>
       <button type="button" role="tab" id="tab-manuals" aria-selected="false" data-panel="panel-manuals">常备 IATA 手册与人员培训要求（第 4、7 页）</button>
     </div>
 
-    <!-- 面板 1：15 类货种准入红绿灯矩阵 -->
+    <!-- 面板 1：16 类货种准入红绿灯矩阵 -->
     <div role="tabpanel" id="panel-matrix" aria-labelledby="tab-matrix">
       <div class="tableFilterBar">
         <div class="lineTabs" id="cargoFilterTabs" role="group" aria-label="按准入等级筛选">
-          <button type="button" data-tier="ALL" aria-pressed="true">全部货种 (15)</button>
+          <button type="button" data-tier="ALL" aria-pressed="true">全部货种 (16)</button>
           <button type="button" data-tier="REJECT" aria-pressed="false">绝对禁装红灯 (5)</button>
-          <button type="button" data-tier="WARN" aria-pressed="false">事先必批黄灯 (7)</button>
-          <button type="button" data-tier="PASS" aria-pressed="false">合规直通绿灯 (3)</button>
+          <button type="button" data-tier="WARN" aria-pressed="false">事先协调黄灯 (9)</button>
+          <button type="button" data-tier="PASS" aria-pressed="false">常规可收绿灯 (2)</button>
         </div>
         <div>
-          <input type="search" id="cargoSearch" class="cleanInput" placeholder="搜索关键词：锂电池 / 干冰 / 乙烯 / 异味货 / 整车..." aria-label="搜索特货准入规则">
+          <input type="search" id="cargoSearch" class="cleanInput" placeholder="搜索关键词：锂电池 / 温度记录仪 / 干冰 / 乙烯 / 异味货 / 整车..." aria-label="搜索特货准入规则">
         </div>
       </div>
 
@@ -1118,8 +1243,8 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
             </tr>
             <tr>
               <th>危险品与锂电池资质</th>
-              <td><code>DGR</code> 胜任力职能 <code>H.6.4</code>、第 9 章及 <code>9.1.4</code> 条、《国际航协锂电池操作指南》</td>
-              <td>监督打板与仓储的主管必持现行有效资质（注：指南第 7 页括号内旧制 <code>Table H.A.1.5.A Cat 8</code> 过渡期已于 2022 年 12 月届满失效，现行统一执行 CBTA <code>H.6.4</code>）</td>
+              <td>《危险品培训指南》<code>CBTA 7.4</code>（现行版）、<code>DGR</code> 第 9 章及 <code>9.1.4</code> 条、《国际航协锂电池操作指南》</td>
+              <td>监督打板与仓储的主管须接受符合要求的培训（<code>V 2.0</code> 第 7 页已把 <code>V 1.0</code> 的 <code>H.6.4</code> 改为 <code>CBTA 7.4</code>）</td>
               <td>第 7 页</td>
             </tr>
             <tr>
@@ -1145,11 +1270,11 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       </div>
     </div>
 
-    <p class="srcLine">数据来源：卢森堡货运《发货人自拼集装单元操作指南》（V 1.0，2022-11-01）第 4–7 页及第 10–13 页。</p>
+    <p class="srcLine">数据来源：卢森堡货运《发货人自拼集装单元操作指南》（V 2.0，2025-10-25）第 4–7 页及第 10–13 页。</p>
   </section>
 
   <footer class="docFoot">
-    版本口径与免责声明：本中文交互看板全部技术参数均核对提取自卢森堡国际货运航空（<code>CLX / CV</code>）及意大利卢森堡货运（<code>ICV / C8</code>）发布的《发货人自拼集装单元操作指南》（Ground Standards &amp; Procedures, 受控版号 <code>V 1.0 | 01 NOV 2022</code>）。鉴于航司地面运行手册（<code>GOM</code>）与国际航协年度手册按年修订，且示意数字以航司确认为准，看板中的净可用面积与垫木扩展面积测算仅供报价与仓库预审初筛，不构成航司最终收运与装机承诺；凡涉及超廓超长、超 <code>400 kg/m²</code> 重货、温控鲜活、液体、干冰或放射源、贵重品、航空邮件及汽车整车等特殊 <code>BUP / SMU</code> 业务，请在收货打板前联系卢森堡货运当地办事处书面确认当期执行标准。
+    版本口径与免责声明：本中文交互看板的限重、尺寸与轮廓数值核对自卢森堡国际货运航空（<code>CLX / CV</code>）及意大利卢森堡货运（<code>ICV / C8</code>）发布的《发货人自拼集装单元操作指南》（Ground Standards &amp; Procedures, 版号 <code>V 2.0 | 25 OCT 2025</code>）。鉴于航司地面运行手册（<code>GOM</code>）与国际航协年度手册按年修订，且示意数字以航司确认为准，看板中的净可用面积与垫木扩展面积测算仅供报价与仓库预审初筛，不构成航司最终收运与装机承诺；凡涉及超廓超长、超 <code>400 kg/m²</code> 重货、温控鲜活、液体、干冰或放射源、贵重品、航空邮件及汽车整车等特殊 <code>BUP / SMU</code> 业务，请在收货打板前联系卢森堡货运当地办事处书面确认当期执行标准。
   </footer>
   <section class="next-actions-bar" aria-label="站内关联阅读与实务工具">
     <div class="next-actions-text">
@@ -1199,7 +1324,7 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       lCm: 318, wCm: 244, lIn: 125.0, wIn: 96.0,
       railDeductCm: 8,
       mainMax: 6800, lowerMax: 5034,
-      note: "主力通用板箱；主舱配 Q6/Q7（≤6,800 kg），下舱配 PLD（限高 162.5 cm，≤5,034 kg）"
+      note: "主力通用板箱；主舱配 Q6/Q7（≤6,800 kg），下舱配 PLD/PWG（限高 162.5 cm，≤5,034 kg）"
     },
     {
       code: "R", pallet: "PRA", container: "/",
@@ -1249,7 +1374,7 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
     AKE_C: { id: "AKE", code: "K", kind: "CONTAINER", label: "AKE 下舱集装箱", lCm: 157, wCm: 154, mainMax: null, lowerMax: 1588 }
   };
 
-  // 2. 第 8–9 页 B747F 七大准入轮廓（经 600 DPI 工程原图几何复核）
+  // 2. 第 8–9 页 B747F 八个准入轮廓（V 2.0）
   const CONTOURS = [
     {
       key: "PLD_AM",
@@ -1263,7 +1388,7 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       longChamferSides: 0,
       maxWtText: "PAG/RAP 4,625 kg · PMC/AMD 5,034 kg（含板箱自重）",
       layout: "lower_full",
-      desc: "B747F 下舱满宽标准轮廓（后视图居中置于 487.7 cm / 192.0 in 下舱横梁包络内）。高度安全上限为 162.5 cm (64.0 in)，超出该高度必须改订主舱 Q6 或 Q7。"
+      desc: "B747F 下舱满宽标准轮廓（后视图中 125 in 长边沿机身横向摆放）。高度安全上限为 162.5 cm (64.0 in)，超出该高度须改订主舱 Q6 / Q7，或联系当地办事处。上部需要向两侧外扩时用 PWG 轮廓。"
     },
     {
       key: "PLD_L",
@@ -1278,6 +1403,21 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       maxWtText: "PLA / RLP 3,175 kg（含板箱自重）",
       layout: "lower_half",
       desc: "B747F 下舱半宽集装板箱轮廓（图注 125.0 × 60.4 × 64.0 in，即限高 162.5 cm），仅限装载于下舱，适合中小票货物独立自拼整板交运。"
+    },
+    {
+      key: "PWG",
+      title: "PWG（A/M 两侧外扩）",
+      sub: "下舱外扩轮廓 · V 2.0 新增",
+      deck: "下舱 lower-deck",
+      sizes: "A / M 规格集装板",
+      baseNoteCm: "317.5 cm（上部最宽约 472.4 cm）",
+      baseNoteIn: "125.0 in（上部最宽约 186.0 in）",
+      lIn: 125.0, wIn: 88.0, hIn: 64.0, shoulderIn: 29.0, insetIn: 0,
+      topWIn: 186.0,
+      longChamferSides: 0,
+      maxWtText: "PAG/RAP 4,625 kg · PMC/AMD 5,034 kg",
+      layout: "lower_wing",
+      desc: "V 2.0（2025-10-25）新增。底部 125 in，上部沿机身横向往两侧外扩，最宽约 186 in，总高 64 in；上部直立段高 29 in，往下斜收回到底板。图中另一边只标了 88 in（A 规格宽度），没有单独标 M 规格的 96 in。186 in 是放大原图并按比例核对的读数，打板前请向当地办事处确认。"
     },
     {
       key: "Q6",
@@ -1305,7 +1445,7 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       longChamferSides: 1,
       maxWtText: "主舱上限 6,800 kg（含板箱自重）",
       layout: "main_q7",
-      desc: "货代跨境电商与轻泡普货主力高板轮廓，主舱左右双排镜像并列。靠机舱外壁一侧垂直肩高 243.8 cm (96.0 in)，升至 299.7 cm (118.0 in) 顶高时外侧全长边须向内斜收 ≥77.5 cm (30.5 in)，M 板平顶净宽 166.4 cm (65.5 in)。"
+      desc: "货代跨境电商与轻泡普货主力高板轮廓，主舱左右双排镜像并列。靠机舱外壁一侧垂直肩高 243.8 cm (96.0 in)，升至 299.7 cm (118.0 in) 顶高时外侧全长边须向内斜收 ≥77.5 cm (30.5 in)，96 in 宽的 M 板平顶宽 166.3 cm (65.5 in)。"
     },
     {
       key: "S6",
@@ -1333,7 +1473,7 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       longChamferSides: 1,
       maxWtText: "主舱上限 11,340 kg（含板箱自重）",
       layout: "main_s7_l",
-      desc: "主舱左道 16/20 尺高板轮廓（顶高 299.7 cm / 118.0 in）。原图两个 30.5 in 标注分别在端头与中段复核同一条左侧外壁长边收角：仅靠左机身外壁的全长边在 243.8 cm 以上向内收 ≥77.5 cm (30.5 in)，平顶宽 166.4 cm (65.5 in)，前后两端头垂直不削角。"
+      desc: "主舱左道 16/20 尺高板轮廓（顶高 299.7 cm / 118.0 in）。原图两个 30.5 in 标注分别在端头与中段复核同一条左侧外壁长边收角：仅靠左机身外壁的全长边在 243.8 cm 以上向内收 ≥77.5 cm (30.5 in)，平顶宽 166.3 cm (65.5 in)，前后两端头垂直不削角。"
     },
     {
       key: "S7_R",
@@ -1347,7 +1487,7 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       longChamferSides: 2,
       maxWtText: "主舱上限 11,340 kg（含板箱自重）",
       layout: "main_s7_r",
-      desc: "高频退板风险点：因 16/20 尺高板从左后主货门斜向进舱转入右道时内侧顶边受舱门与拱顶限制，第 9 页原图与截面明确要求【左右两条全长边】在 243.8 cm (96.0 in) 以上均须向内收 ≥77.5 cm (30.5 in)，形成对称屋脊形截面，顶部 299.7 cm 平顶仅宽 88.9 cm (35.0 in)！未知左右配载列道前切勿按单边收角打满 166 cm 顶宽。"
+      desc: "最容易打错的一款：第 9 页原图与截面要求【左右两条全长边】在 243.8 cm (96.0 in) 以上均须向内收 ≥77.5 cm (30.5 in)，形成对称屋脊形截面，顶部 299.7 cm 平顶仅宽 88.9 cm (35.0 in)！未知左右配载列道前切勿按单边收角打满 166 cm 顶宽。"
     }
   ];
 
@@ -1385,14 +1525,14 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
     }
   };
 
-  // 4. 15 类特货准入红绿灯矩阵（经 DGR 9.1.4 与 12 类温敏货逐项校准）
+  // 4. 16 类特货红绿灯矩阵（分级为本站归纳）
   const SPECIAL_MATRIX = [
     {
       tier: "REJECT", badge: "绝对禁装",
       name: "活体动物（AVI）",
       scope: "所有活体动物品类",
-      rule: "严禁装入任何 BUP 或 SMU 自拼单元交运，必须走航司特种活体散舱收运流程。",
-      ref: "第 6 页 1F · 第 12 页"
+      rule: "严禁装入任何 BUP 或 SMU 自拼单元交运；如需运输，请另行向航司询问活体收运流程。",
+      ref: "第 6 页 1F · 第 13 页"
     },
     {
       tier: "REJECT", badge: "绝对禁装",
@@ -1405,14 +1545,14 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       tier: "REJECT", badge: "绝对禁装",
       name: "私人物品、搬家家居与非随身行李",
       scope: "个人物品、移民搬家家居用品、非随身托运行李",
-      rule: "货代集拼 SMU 高频拒收项：严禁在自拼整板或混装板内夹带任何私人物品、搬家货或非随身行李。",
+      rule: "严禁在自拼整板或混装板内夹带任何私人物品、搬家货或非随身行李。",
       ref: "第 6 页 1B"
     },
     {
       tier: "REJECT", badge: "绝对禁装",
       name: "航司禁运品与非 DGR 9.1.4 普通化工危险品",
       scope: "卢森堡货运禁运令货物，以及不在 IATA DGR 9.1.4 集装器准入白名单内的各类危险品",
-      rule: "注意：普通须航司逐件做危险品收运检查的第 1–9 类化工危险品禁止封入货代自拼 BUP / SMU；仅 DGR 9.1.4 明文列出的特定白名单条目方可组板。",
+      rule: "仅 IATA DGR 9.1.4 所列条目可以组板，其余危险品不收。具体清单以当年 DGR 原文为准。",
       ref: "第 5、6 页 1A/1C · 第 12 页"
     },
     {
@@ -1426,13 +1566,13 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       tier: "WARN", badge: "事先必批",
       name: "超 400 kg/m² 重货",
       scope: "主舱或下舱 ULD 单位可用底面积载荷 > 400 kg/m²",
-      rule: "未经卢森堡货运当地办事处事先同意不予收运；打板必须按 ULDR 第 6 章 OS6/01 第 6 节铺设垫木分压。",
+      rule: "未经卢森堡货运当地办事处事先同意不予收运；垫木须满足 ULDR 第 6 章 OS6/01 第 6 节的最低要求；铺垫木能否免报批，指南没有写明。",
       ref: "第 11、12 页"
     },
     {
       tier: "WARN", badge: "事先必批",
       name: "超长超宽超高超廓货",
-      scope: "超出第 8–9 页所列 B747F 准入底板尺寸或 7 类标准轮廓",
+      scope: "超出第 8–9 页所列 B747F 准入底板尺寸或 8 个标准轮廓",
       rule: "必须联系当地办事处申请专项报价及专门装载评估，切勿按常规板自行打板送交货站。",
       ref: "第 5、8–9、13 页"
     },
@@ -1449,6 +1589,13 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       scope: "符合 DGR 9.1.4 准入范围，但板箱内包含干冰或放射性物质",
       rule: "每票包含干冰或放射性物质的 BUP / SMU 必须事先与卢森堡货运当地办事处专项协调确认。",
       ref: "第 12 页危险品第 5 条"
+    },
+    {
+      tier: "WARN", badge: "事先必批",
+      name: "带电子监测或发射设备的货（V 2.0 新增）",
+      scope: "温度记录仪、货物追踪器；导航系统、蓝牙发射设备、手机、车辆内置发射设备",
+      rule: "电子监测设备须经 Cargolux 事先批准；发射类电子设备必须停用或处于关机状态。",
+      ref: "第 12 页"
     },
     {
       tier: "WARN", badge: "事先必批",
@@ -1472,24 +1619,24 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       ref: "第 8、11、13 页"
     },
     {
-      tier: "PASS", badge: "合规直通",
+      tier: "PASS", badge: "常规可收",
       name: "常规普货整板（BUP）与货代多站混装板（SMU）",
-      scope: "满足 B747F 准入 ULD、7 类轮廓、含板限重且压强 ≤ 400 kg/m²（SMU 仅限货代组多目的站）",
+      scope: "满足 B747F 准入 ULD、8 个轮廓、含板限重且压强 ≤ 400 kg/m²（SMU 仅限货代组多目的站）",
       rule: "集装板执行底铺+顶盖双层膜、滑轨留空、有效期内网罩主固定；集装箱透明膜禁遮 TSO 与编号；全程滚轮床移载并满足欧盟 ACC3 / 美国 ACISP 安保。",
       ref: "第 5–6、8–11 页"
     },
     {
-      tier: "PASS", badge: "合规直通",
-      name: "DGR 9.1.4 白名单特定危险品及合规锂电池",
-      scope: "严格属于现行 IATA DGR 9.1.4 集装器准入白名单且不含干冰与放射性物质",
-      rule: "按 DGR 第 9 章与《国际航协锂电池操作指南》备货；装板前逐件检查零破损零渗漏，板内妥善固定防止飞行位移改变包装方向，发现破损渗漏立即移出。",
+      tier: "WARN", badge: "逐项核对",
+      name: "DGR 9.1.4 所列危险品及锂电池",
+      scope: "属于现行 IATA DGR 9.1.4 所列条目，且不含干冰与放射性物质",
+      rule: "先对照当年 DGR 9.1.4 原文确认能否组板，锂电池另查《国际航协锂电池操作指南》；再按 DGR 第 9 章与《国际航协锂电池操作指南》备货；装板前逐件检查零破损零渗漏，板内妥善固定防止飞行位移改变包装方向，发现破损渗漏立即移出。",
       ref: "第 6 页 1C · 第 12 页"
     },
     {
-      tier: "PASS", badge: "合规直通",
+      tier: "PASS", badge: "常规可收",
       name: "合规木箱与卷轴/长件普货（压强 ≤ 400 kg/m²）",
       scope: "符合《木箱适运包装指南》及 OS6/01 第 4、8 节重心/线载荷要求且压强未超标",
-      rule: "木箱、长件、高件或电缆卷轴满足重心平稳、线载荷合规与防滚动防滑移固定并妥善罩网；若局部接地压强 > 400 kg/m² 须铺设垫木分压或升级报批。",
+      rule: "木箱、长件、高件或电缆卷轴满足重心平稳、线载荷合规与防滚动防滑移固定并妥善罩网；若载荷 > 400 kg/m² 须事先报批。",
       ref: "第 6、11、12 页"
     }
   ];
@@ -1505,7 +1652,7 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
     { title: "7. 板边四周卡槽滑轨完全净空", detail: "集装板四周边框滑轨无任何货物或垫木压占，确保挂网扣与机舱地板锁扣正常锁固（第 11 页第 5 条）" },
     { title: "8. 板铺底+顶双层膜 / 箱体禁遮铭牌", detail: "集装板已在货物底部与顶部双层铺防雨膜；集装箱若外部缠膜须为透明膜且严禁遮挡 TSO 铭牌与 ULD 编号（第 11 页第 6 条）" },
     { title: "9. 适航网罩主束缚固定（禁绑带代网）", detail: "集装板除已获批汽车整车外，均以适航网罩作为主固定手段（未用绑带替代网罩），内部堆码紧实防飞行移位（第 11 页）" },
-    { title: "10. 危险品 / 温控 / 液体专项合规", detail: "DGR 9.1.4 货物零破损防倾倒（含干冰/放射源已报批）；12 类温敏货已报批且板内按温区/乙烯/湿度/异味隔离（第 12–13 页）" },
+    { title: "10. 危险品 / 温控 / 液体 / 电子设备", detail: "DGR 9.1.4 货物零破损防倾倒（含干冰/放射源已报批）；12 类温敏货已报批且板内按温区/乙烯/湿度/异味隔离；温度记录仪、追踪器已获批，发射类设备已关机（第 12–13 页）" },
     { title: "11. 目的地航空安保受控留痕", detail: "满足欧盟 ACC3 / 美国 ACISP 等目的地安保标准，打板至交接全程受控防非法干扰与隐报危险品（第 6 页第 4–5 条）" },
     { title: "12. 全程滚轮床移载（零叉车叉重板）", detail: "装货后在仓库与监管卡车交接全程使用滚轮输送床（roller beds），严禁叉车直接叉起已装货 ULD（第 10 页）" }
   ];
@@ -1579,7 +1726,8 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
     const isActiveTempBox = uld.kind === "ACTIVE_CONTAINER";
     const deckSel = simEls.deck.value;
     const unitKind = simEls.mode.value;
-    const chamferSides = parseInt(simEls.chamferMode.value, 10);
+    const wantsPwg = simEls.chamferMode.value === "3";
+    const chamferSides = wantsPwg ? 0 : parseInt(simEls.chamferMode.value, 10);
 
     const hCm = Math.max(50, Math.min(340, parseFloat(simEls.numH.value) || 200));
     const wCm = Math.max(60, Math.min(275, parseFloat(simEls.numW.value) || 200));
@@ -1613,6 +1761,9 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
     const issues = [];
     const isLower = deckSel === "LOWER";
     const isMainRight = deckSel === "MAIN_R";
+    const pwgMaxCm = 186.0 * CM_PER_IN; // 472.44 cm，V 2.0 第 8 页 PWG 图注读数
+    const isPwg = wantsPwg && isLower && !isContainer && (uld.code === "A" || uld.code === "M");
+    const lLimitCm = isPwg ? pwgMaxCm : uld.lCm;
 
     // 1. 舱位与集装器准入校验（第 8 页）
     const maxAllowedWt = isLower ? uld.lowerMax : uld.mainMax;
@@ -1631,15 +1782,28 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
     }
 
     // 2. 底板长宽与集装板滑轨净空校验（第 8 页、第 11 页第 5 条）
-    if (lCm > uld.lCm || wCm > uld.wCm) {
+    if (wantsPwg && !isPwg) {
+      issues.push({
+        level: "warn",
+        title: "PWG 外扩轮廓不适用（第 8 页）",
+        text: "PWG 只适用于下舱的 A/M 规格集装板。请改选下舱与 PMC / PAG，或换回其它收角方式。"
+      });
+    } else if (isPwg) {
+      issues.push({
+        level: "warn",
+        title: "PWG 外扩轮廓须人工复尺（第 8 页 · V 2.0 新增）",
+        text: `本工具只核对最宽处（≤ ${fmtLimitDim(186.0)}）和总高（≤ ${fmtLimitDim(64.0)}），没有核对斜边。请现场量上部直立段（≤ ${fmtLimitDim(29.0)}）和斜收到底板的形状，并向当地办事处确认图注尺寸。`
+      });
+    }
+    if (lCm > lLimitCm || wCm > uld.wCm) {
       issues.push({
         level: "warn",
         title: isContainer ? "超出集装箱底板基准尺寸（第 8 页）" : "底板超长/超宽 Overhang（第 5、8、13 页）",
         text: isContainer
           ? `当前输入长宽 ${fmtDim(lCm)} × ${fmtDim(wCm)} 超出 ${uld.id} 表列底板尺寸 ${uld.lCm}×${uld.wCm} cm（注：AKE 等箱体上沿虽有固定外扩斜角，箱内货物不得撑破箱体刚性内壁）。`
-          : `当前长宽 ${fmtDim(lCm)} × ${fmtDim(wCm)} 超出 ${uld.id} 底板尺寸 ${uld.lCm}×${uld.wCm} cm，属超长超宽货，必须联系卢森堡货运当地办事处申请专项报价与装载评估。`
+          : `当前长宽 ${fmtDim(lCm)} × ${fmtDim(wCm)} 超出${isPwg ? " PWG 最大轮廓" : ` ${uld.id} 底板尺寸`} ${isPwg ? floor1(pwgMaxCm) : uld.lCm}×${uld.wCm} cm，属超长超宽货，必须联系卢森堡货运当地办事处申请专项报价与装载评估。`
       });
-    } else if (!isContainer && (lCm > uld.lCm - 4 || wCm > uld.wCm - 4)) {
+    } else if (!isContainer && ((!isPwg && lCm > uld.lCm - 4) || wCm > uld.wCm - 4)) {
       issues.push({
         level: "warn",
         title: "集装板四周滑轨净空贴边预警（第 11 页第 5 条）",
@@ -1658,7 +1822,7 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
     if (isLower) {
       if (uld.lowerMax !== null) {
         if (hCm <= ldLimCm + 0.02) {
-          matchedContour = uld.code === "K" ? "AKE 固定下舱箱" : (uld.code === "L" ? "PLD（L 半宽）" : `PLD（${uld.code} 规格）`);
+          matchedContour = uld.code === "K" ? "AKE 固定下舱箱" : (uld.code === "L" ? "PLD（L 半宽）" : `${isPwg ? "PWG" : "PLD"}（${uld.code} 规格）`);
         } else {
           contourOver = true;
           matchedContour = "超下舱限高";
@@ -1725,9 +1889,9 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
               matchedContour = chamferSides < 2 ? "S7 右道缺双长边收角" : "S7 右道收角宽度不足";
               issues.push({
                 level: "warn",
-                title: "S7 右道高板未满足【左右双长边对称收角】（第 9 页高频退板项）",
+                title: "S7 右道高板未满足【左右双长边对称收角】（第 9 页）",
                 text: chamferSides < 2
-                  ? `第 9 页原图与截面规定：主舱右道 S7 因左后主货门进舱斜转及右舱壁限制，【靠机身外侧 + 靠机舱中线内侧】两条全长边在 243.8 cm 以上均须向内收 ≥ 77.5 cm (30.5 in)（形成屋脊形双斜切，平顶仅宽 88.9 cm / 35.0 in）！当前仅做单侧长边收角，仅能装主舱左道 S7 Left，装右道属超廓拒装！`
+                  ? `第 9 页原图与截面规定：主舱右道 S7 的【靠机身外侧 + 靠机舱中线内侧】两条全长边在 243.8 cm 以上均须向内收 ≥ 77.5 cm (30.5 in)（形成屋脊形双斜切，平顶仅宽 88.9 cm / 35.0 in）！当前仅做单侧长边收角，仅能装主舱左道 S7 Left，装右道属超廓拒装！`
                   : `S7 右道要求左右两条长边各自内收 ≥ 77.5 cm (30.5 in)；当前单侧内收 ${fmtDim(insetCm)} 不足 77.5 cm。`
               });
             }
@@ -1752,13 +1916,13 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
         title: `超出${isLower ? "下舱" : "主舱"}含板最大允许毛重 MGW（第 8、11 页）`,
         text: canUpgradeMain
           ? `当前含板总毛重 ${fmtInt(wtKg)} kg 超过 ${uld.id} 下舱上限 ${fmtInt(maxAllowedWt)} kg，但未超主舱上限 ${fmtInt(uld.mainMax)} kg；建议改订主舱或事先申请协议豁免。`
-          : `当前含板总毛重 ${fmtInt(wtKg)} kg 超过 ${uld.id} 表列上限 ${fmtInt(maxAllowedWt)} kg（该上限包含 ULD 自重、网罩与垫木）；除非写入包板分配协议或获当地办事处特批，否则不可交运。`
+          : `当前含板总毛重 ${fmtInt(wtKg)} kg 超过 ${uld.id} 表列上限 ${fmtInt(maxAllowedWt)} kg（按含 ULD 自重、网罩与垫木核算）；除非写入包板分配协议或获当地办事处特批，否则不可交运。`
       });
     } else if (isActiveTempBox) {
       issues.push({
         level: "warn",
         title: "RAP 主动温控箱自重核减与制造商规范提醒（第 5、8、13 页）",
-        text: `第 8 页表列限重（主舱 6,800 kg / 下舱 4,625 kg）为含温控箱自身皮重与干冰/电池组的总毛重 MGW（RAP 空箱皮重常达数百至上千 kg，请务必扣减空箱皮重核定净货重），且必须按温敏货事先向当地办事处协调并遵循箱厂装填指南。`
+        text: `表列限重（主舱 6,800 kg / 下舱 4,625 kg）按含空箱自重核算，空箱重量以箱体铭牌为准，算净货重时要先扣掉。主动温控箱须按温敏货事先与当地办事处协调，并遵循箱厂装填指南。`
       });
     }
 
@@ -1774,7 +1938,7 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       issues.push({
         level: "warn",
         title: "输入接地面积超出扣除滑轨/箱壁后的净可用底面积",
-        text: `${uld.id} 外廓毛面积为 ${grossPlateArea.toFixed(2)} m²，扣除${isContainer ? "箱壁" : "四周留空滑轨"}后最大净可用底面积约 ${netAvailMaxArea.toFixed(2)} m²；系统已按净可用上限 ${netAvailMaxArea.toFixed(2)} m² 截断核算压强。`
+        text: `${uld.id} 外廓毛面积为 ${grossPlateArea.toFixed(2)} m²，扣除${isContainer ? "箱壁" : "四周留空滑轨"}后最大净可用底面积约 ${netAvailMaxArea.toFixed(2)} m²；系统已按估算净面积上限 ${netAvailMaxArea.toFixed(2)} m² 截断核算压强。`
       });
     }
 
@@ -1795,13 +1959,13 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       if (minShoringArea <= netAvailMaxArea) {
         issues.push({
           level: "warn",
-          title: `触发 400 kg/m² 重货红线：实测 ${fmtInt(loadKgM2)} kg/m²（第 12 页）`,
-          text: `当前接地面积 ${effArea.toFixed(2)} m² 偏小！按 ULDR OS6/01 第 6 节铺设分压垫木将受力面积扩大至 ≥ ${minShoringArea.toFixed(2)} m²（未超 ${uld.id} 净可用面积 ${netAvailMaxArea.toFixed(2)} m²）即可压回 ≤ 400 kg/m²；若无法扩面则必须事先获当地办事处同意。`
+          title: `超过 400 kg/m² 报批线：估算 ${fmtInt(loadKgM2)} kg/m²（第 12 页）`,
+          text: `按接地面积 ${effArea.toFixed(2)} m² 计算已超线，须事先获当地办事处同意，垫木须满足 ULDR OS6/01 第 6 节最低要求。若按垫木扩散后的面积折算，要 ≥ ${minShoringArea.toFixed(2)} m² 才回到 400 kg/m²；但指南没有写明是否接受这种算法，请一并向办事处确认。`
         });
       } else {
         issues.push({
           level: "warn",
-          title: `整板满铺仍超 400 kg/m²（实测 ${fmtInt(loadKgM2)} kg/m² · 必批重货 第 12 页）`,
+          title: `即使整板铺满仍超 400 kg/m²（当前估算 ${fmtInt(loadKgM2)} kg/m² · 必批重货 第 12 页）`,
           text: `压回 400 kg/m² 理论需 ${minShoringArea.toFixed(2)} m² 底面积，已超出 ${uld.id} 净可用底面积上限 ${netAvailMaxArea.toFixed(2)} m²（即使满铺垫木压强仍达 ${fmtInt(wtKg / netAvailMaxArea)} kg/m²）。必须按 ULDR OS6/01 第 6 节规范铺设垫木，且收货打板前必须获卢森堡货运当地办事处书面同意！`
         });
       }
@@ -1850,20 +2014,26 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
     } else if (cat === "BAN_AVI_HUM") {
       issues.push({
         level: "reject",
-        title: "禁装品类：活体动物 (AVI) / 人类遗骸 / 禁运品（第 6、12 页）",
+        title: "禁装品类：活体动物 (AVI) / 人类遗骸 / 禁运品（第 6、13 页）",
         text: "活体动物、人类遗骸及航司禁运令货物严禁以货代 BUP / SMU 自拼方式交运。"
       });
     } else if (cat === "BAN_DG_OTHER") {
       issues.push({
         level: "reject",
         title: "禁装品类：非 DGR 9.1.4 普通化工危险品或未防护锐器（第 6、12 页）",
-        text: "普通需航司逐件做危险品收运检查的化工危险品严禁封入 BUP / SMU（仅限 IATA DGR 9.1.4 白名单特定条目）；未妥善包装消除危害的穿刺切割锐器严禁装板。"
+        text: "不在 IATA DGR 9.1.4 所列条目内的危险品不收；未妥善包装消除危害的穿刺切割锐器严禁装板。"
+      });
+    } else if (cat === "ELECTRONIC") {
+      issues.push({
+        level: "warn",
+        title: "电子设备须事先处理（第 12 页 · V 2.0 新增）",
+        text: "温度记录仪、货物追踪器等电子监测设备须经 Cargolux 事先批准；导航、蓝牙、手机及车辆内置的发射类设备必须停用或关机。"
       });
     } else if (cat === "DG_914") {
       issues.push({
-        level: "pass",
-        title: "DGR 9.1.4 白名单危险品与合规锂电池核查要点（第 6、12 页）",
-        text: "须逐项确认货物严格属于当年现行版 IATA DGR 9.1.4 集装器准入白名单（锂电池遵照国际航协锂电池指南）；装前逐件核验零破损零渗漏，板内固定防止飞行位移改变包装方向。"
+        level: "warn",
+        title: "DGR 9.1.4 危险品与锂电池须逐项核对（第 6、12 页）",
+        text: "本工具没有收录 DGR 9.1.4 清单，请对照当年 DGR 原文确认能否组板（锂电池另查国际航协锂电池指南）；装前逐件核验零破损零渗漏，板内固定防止飞行位移改变包装方向。"
       });
     } else if (cat === "DG_ICE_RAD") {
       issues.push({
@@ -1907,13 +2077,13 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       simEls.vSub.textContent = "请按下方红色条款剔除禁装品、更换有效期内适航装具或修正舱位机型后再行打板。";
     } else if (hasWarn) {
       simEls.banner.classList.add("isWarn");
-      simEls.vTitle.textContent = `黄灯必批：需事先联系卢森堡货运当地办事处协调，或补充垫木/收角整改`;
-      simEls.vSub.textContent = "未触碰绝对禁装红线，但已超出免批标准包络或属必批特货，切勿未经确认直接拉货进仓。";
+      simEls.vTitle.textContent = `黄灯必批：需事先联系卢森堡货运当地办事处协调，或按提示整改`;
+      simEls.vSub.textContent = "未触碰绝对禁装红线，但有须事先协调或人工核对的项目，切勿未经确认直接拉货进仓。";
     } else {
-      simEls.vTitle.textContent = `绿灯直通：符合 B747F ${matchedContour} 标准 ${unitKind} 免批交运基线`;
+      simEls.vTitle.textContent = `初筛通过：符合 B747F ${matchedContour} 表列条件（${unitKind}）`;
       simEls.vSub.textContent = isContainer
-        ? "尺寸、含箱总毛重及 ≤400 kg/m² 压强均合规；若箱外缠透明膜请勿遮挡 TSO 与 ULD 编号，全程滚轮床移载。"
-        : "外廓、顶部收角、含板总毛重及 ≤400 kg/m² 压强均合规；请执行货底+货顶双层塑料膜、滑轨留空、适航网罩与滚轮床移载。";
+        ? "尺寸、含箱总毛重及 ≤400 kg/m² 载荷均符合表列条件；若箱外缠透明膜请勿遮挡 TSO 与 ULD 编号，全程滚轮床移载。"
+        : "外廓、顶部收角、含板总毛重及 ≤400 kg/m² 载荷均符合表列条件；请执行货底+货顶双层塑料膜、滑轨留空、适航网罩与滚轮床移载。";
     }
 
     simEls.mContour.textContent = matchedContour;
@@ -1946,22 +2116,24 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       return `<div class="diagItem ${cls}"><b>${tag} ${it.title}：</b>${it.text}</div>`;
     }).join("");
 
-    const statusWord = hasReject ? "红灯拦截（不可直交）" : (hasWarn ? "黄灯预警（须事先联系卢森堡货运当地办事处协调或整改）" : "绿灯合规（满足免批标准基线）");
-    const chamferDesc = chamferSides === 0 ? "未做顶部收角" : (chamferSides === 1 ? `单侧长边内收 ${fmtDim(insetCm)}` : `左右双长边对称各内收 ${fmtDim(insetCm)}`);
+    const statusWord = hasReject ? "红灯拦截（不可直交）" : (hasWarn ? "黄灯预警（须事先联系卢森堡货运当地办事处协调或整改）" : "初筛通过（符合表列条件，仍以办事处确认为准）");
+    const chamferDesc = isPwg ? "下舱 PWG 两侧外扩" : chamferSides === 0 ? "未做顶部收角" : (chamferSides === 1 ? `单侧长边内收 ${fmtDim(insetCm)}` : `左右双长边对称各内收 ${fmtDim(insetCm)}`);
     latestReportSummary = [
       `【卢森堡货运 (CV/C8) B747F ${unitKind} 装板初筛评估说明】`,
       `1. 集装器与舱位：${uld.label}（${uld.code} 规格）| ${isLower ? "下舱 (lower-deck)" : (isMainRight ? "主舱右道 (main-deck)" : "主舱常规/左道 (main-deck)")}`,
       `2. 含板总外廓：${fmtDim(lCm)} × ${fmtDim(wCm)} × ${fmtDim(hCm)} | 243.8cm以上收角：${chamferDesc}`,
       `3. 匹配标准轮廓：${matchedContour}`,
-      `4. 含板总毛重(MGW)与压强：${fmtInt(wtKg)} kg（上限 ${maxAllowedWt ? fmtInt(maxAllowedWt) + " kg，含 ULD 自重" : "不适用"}）| 核算接地 ${effArea.toFixed(2)} m² → 实测压强 ${fmtInt(loadKgM2)} kg/m²（免批红线 400 kg/m²，压回红线理论需 ≥ ${minShoringArea.toFixed(2)} m²）`,
+      `4. 含板总毛重(MGW)与压强：${fmtInt(wtKg)} kg（上限 ${maxAllowedWt ? fmtInt(maxAllowedWt) + " kg，含 ULD 自重" : "不适用"}）| 核算接地 ${effArea.toFixed(2)} m² → 估算载荷 ${fmtInt(loadKgM2)} kg/m²（报批线 400 kg/m²）`,
       `5. 综合判定：${statusWord}`,
       ...issues.map((it, idx) => `   (${idx + 1}) ${it.title}：${it.text}`),
-      `依据：Cargolux Shipper-Built Units Guidelines (V 1.0 · 2022-11-01)；示意数字以航司当地办事处及起运货站当票书面确认为准。`
+      `依据：Cargolux Shipper-Built Units Guidelines (V 2.0 · 2025-10-25)；示意数字以航司当地办事处及起运货站当票书面确认为准。`
     ].join("\n");
 
     renderSimCrossSection({
       uld, isLower, isMainRight, hCm, wCm, insetCm, chamferSides, contourOver,
-      loadKgM2, maxAllowedWt, wtKg, matchedContour
+      loadKgM2, maxAllowedWt, wtKg, matchedContour, isPwg,
+      // V 2.0 后视图：下舱 A/M 板的 125 in 长边沿机身横向
+      acrossCm: isLower && (uld.code === "A" || uld.code === "M") ? lCm : wCm
     });
   }
 
@@ -1972,8 +2144,9 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
     const floorY = 278;
 
     const laneFullW = 243.84 * scale;
-    const uldW = st.uld.wCm * scale;
-    const cargoW = Math.min(st.wCm, 275) * scale;
+    const lowerLong = st.isLower && (st.uld.code === "A" || st.uld.code === "M");
+    const uldW = (lowerLong ? st.uld.lCm : st.uld.wCm) * scale;
+    const cargoW = Math.min(st.acrossCm, lowerLong ? 480 : 275) * scale;
     const cargoH = Math.min(st.hCm, 330) * scale;
     const shH = 243.84 * scale;
     const maxMainH = 299.72 * scale;
@@ -1991,7 +2164,7 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       const ldTopY = floorY - maxLdH;
       hullSvg = `
         <line x1="${(cx - halfSpan - 14).toFixed(1)}" y1="${(ldTopY - 12).toFixed(1)}" x2="${(cx + halfSpan + 14).toFixed(1)}" y2="${(ldTopY - 12).toFixed(1)}" stroke="#334155" stroke-width="2"/>
-        <path d="M ${(cx - halfSpan).toFixed(1)} ${(ldTopY - 12).toFixed(1)} Q ${(cx - halfSpan + 20).toFixed(1)} ${floorY + 14} ${cx - 105} ${floorY + 14} L ${cx + 105} ${floorY + 14} Q ${(cx + halfSpan - 20).toFixed(1)} ${floorY + 14} ${(cx + halfSpan).toFixed(1)} ${(ldTopY - 12).toFixed(1)}" fill="none" stroke="#111111" stroke-width="2.2"/>
+        <path d="M ${(cx - halfSpan).toFixed(1)} ${(ldTopY - 12).toFixed(1)} Q ${(cx - halfSpan).toFixed(1)} ${floorY + 14} ${cx - 105} ${floorY + 14} L ${cx + 105} ${floorY + 14} Q ${(cx + halfSpan).toFixed(1)} ${floorY + 14} ${(cx + halfSpan).toFixed(1)} ${(ldTopY - 12).toFixed(1)}" fill="none" stroke="#111111" stroke-width="2.2"/>
         <line x1="${cx - 125}" y1="${floorY}" x2="${cx + 125}" y2="${floorY}" stroke="#111111" stroke-width="2"/>
       `;
       const x0 = cx - uldW / 2;
@@ -2002,7 +2175,18 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       const cx1 = cx + cargoW / 2;
       const cyTop = floorY - cargoH;
       cargoPoly = `${cx0.toFixed(1)},${floorY} ${cx1.toFixed(1)},${floorY} ${cx1.toFixed(1)},${cyTop.toFixed(1)} ${cx0.toFixed(1)},${cyTop.toFixed(1)}`;
-      refNote = `B747F 下舱腹舱后视截面 · 精确限高 ${fmtLimitDim(64.0)}`;
+      if (st.isPwg) {
+        // 斜边只画示意：底宽 125 in，2.12 in 板厚以上外扩，至离底 35 in 处到达最宽
+        const hw = (472.44 * scale) / 2;
+        const yb = floorY - 2.12 * 2.54 * scale, yk = floorY - 35 * 2.54 * scale;
+        const pt = (a, b) => `${a.toFixed(1)},${b.toFixed(1)}`;
+        allowPoly = [pt(x0, floorY), pt(x1, floorY), pt(x1, yb), pt(cx + hw, yk), pt(cx + hw, ldTopY), pt(cx - hw, ldTopY), pt(cx - hw, yk), pt(x0, yb)].join(" ");
+        if (cargoW > uldW) {
+          const ch = cargoW / 2, top = Math.min(cyTop, yk);
+          cargoPoly = [pt(x0, floorY), pt(x1, floorY), pt(x1, yb), pt(cx + ch, yk), pt(cx + ch, top), pt(cx - ch, top), pt(cx - ch, yk), pt(x0, yb)].join(" ");
+        }
+      }
+      refNote = `B747F 下舱${st.isPwg ? " PWG " : ""}后视截面 · 限高 ${fmtLimitDim(64.0)}${st.isPwg ? "（斜边为示意）" : ""}`;
     } else {
       const halfFloor = (487.7 * scale) / 2;
       const archCrownY = floorY - 332 * scale;
@@ -2083,28 +2267,32 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       ${hullSvg}
       ${allowPoly ? `<polygon points="${allowPoly}" fill="rgba(15,23,42,0.03)" stroke="#334155" stroke-width="1.8" stroke-dasharray="6 4"/>` : ""}
       ${cargoPoly ? `<polygon points="${cargoPoly}" fill="${cargoFill}" stroke="${cargoStroke}" stroke-width="2.4"/>` : ""}
-      <text x="290" y="312" text-anchor="middle" font-size="14.5" fill="#55595E">虚线框：指南标准允许包络 ｜ 实线色块：当前打板截面 (${fmtDim(st.wCm)} × ${fmtDim(st.hCm)})</text>
+      <text x="290" y="312" text-anchor="middle" font-size="14.5" fill="#55595E">虚线框：指南标准允许包络 ｜ 实线色块：当前打板截面 (${fmtDim(st.acrossCm)} × ${fmtDim(st.hCm)})</text>
 
       <text x="${barX}" y="342" font-size="14.5" font-weight="700" fill="#111111">单位可用面积载荷：${fmtInt(st.loadKgM2)} kg/m²</text>
-      <text x="${barX + barW}" y="342" text-anchor="end" font-size="14.5" fill="#55595E">免批红线 400 kg/m²（第 12 页）</text>
+      <text x="${barX + barW}" y="342" text-anchor="end" font-size="14.5" fill="#55595E">报批线 400 kg/m²（第 12 页）</text>
       <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" fill="#EAECEF"/>
       <rect x="${barX}" y="${barY}" width="${fillW.toFixed(1)}" height="${barH}" fill="${barColor}"/>
       <line x1="${threshX.toFixed(1)}" y1="${barY - 5}" x2="${threshX.toFixed(1)}" y2="${barY + barH + 5}" stroke="#111111" stroke-width="2.2"/>
       <text x="${barX}" y="388" font-size="14.5" fill="#55595E">0</text>
-      <text x="${threshX.toFixed(1)}" y="388" text-anchor="middle" font-size="14.5" font-weight="700" fill="#C8102E">400 免批红线</text>
+      <text x="${threshX.toFixed(1)}" y="388" text-anchor="middle" font-size="14.5" font-weight="700" fill="#C8102E">400 报批线</text>
       <text x="${barX + barW}" y="388" text-anchor="end" font-size="14.5" fill="#55595E">≥1,000 kg/m²</text>
     `;
   }
 
-  // 第三节：七大标准轮廓小多图与放大检视器（精确一位小数限高 + 屋脊形 S7 Right 等轴测图）
+  // 第三节：八个标准轮廓小多图与放大检视器（精确一位小数限高 + 屋脊形 S7 Right 等轴测图）
   function miniCrossSectionSvg(c) {
     const fy = 94;
     let shapes = "";
-    if (c.layout === "lower_full" || c.layout === "lower_half") {
-      const bw = c.layout === "lower_full" ? 78 : 50;
+    if (c.layout.startsWith("lower_")) {
+      const box = c.layout === "lower_full"
+        ? `<rect x="46" y="${fy - 44}" width="108" height="44" fill="#EDF2F7" stroke="#111111" stroke-width="1.8"/>`
+        : c.layout === "lower_half"
+          ? `<rect x="46" y="${fy - 44}" width="54" height="44" fill="#EDF2F7" stroke="#111111" stroke-width="1.8"/><rect x="100" y="${fy - 44}" width="54" height="44" fill="#EDF2F7" stroke="#111111" stroke-width="1.8"/>`
+          : `<polygon points="46,${fy} 154,${fy} 154,${fy - 2} 179,${fy - 24} 179,${fy - 44} 21,${fy - 44} 21,${fy - 24} 46,${fy - 2}" fill="#FEE2E2" stroke="#C8102E" stroke-width="1.8"/>`;
       shapes = `
-        <path d="M 22 40 Q 34 100 62 100 L 138 100 Q 166 100 178 40 Z" fill="none" stroke="#334155" stroke-width="1.5"/>
-        <rect x="${100 - bw / 2}" y="${fy - 44}" width="${bw}" height="44" fill="#EDF2F7" stroke="#111111" stroke-width="1.8"/>
+        <path d="M 12 40 C 14 82, 38 99, 66 99 L 134 99 C 162 99, 186 82, 188 40 Z" fill="none" stroke="#334155" stroke-width="1.5"/>
+        ${box}
       `;
     } else if (c.layout === "main_q6") {
       shapes = `
@@ -2139,7 +2327,7 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       const active = c.key === selectedContourKey;
       const baseTxt = unitMode === "cm" ? c.baseNoteCm : c.baseNoteIn;
       const cutUnit = unitMode === "cm" ? "≥77.5 cm" : "≥30.5 in";
-      const cutTxt = c.longChamferSides === 0
+      const cutTxt = c.topWIn ? "上部两侧外扩（斜收到底板）" : c.longChamferSides === 0
         ? "0 处收角（直壁方箱）"
         : (c.longChamferSides === 1
             ? `单侧长边收角（${cutUnit}）`
@@ -2152,7 +2340,7 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
           </div>
           ${miniCrossSectionSvg(c)}
           <div class="ctMeta">底板：<code>${baseTxt}</code></div>
-          <div class="ctChamfer ${c.longChamferSides > 0 ? "hasCut" : ""}">${cutTxt}</div>
+          <div class="ctChamfer ${c.longChamferSides > 0 || c.topWIn ? "hasCut" : ""}">${cutTxt}</div>
         </button>
       `;
     }).join("");
@@ -2168,7 +2356,7 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
   }
 
   function renderContourInspector() {
-    const c = CONTOURS.find((x) => x.key === selectedContourKey) || CONTOURS[6];
+    const c = CONTOURS.find((x) => x.key === selectedContourKey) || CONTOURS[7];
     const svg = document.getElementById("inspSvg");
     const notes = document.getElementById("inspNotes");
 
@@ -2193,6 +2381,9 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
     if (c.key === "S6" || c.key === "S7_L" || c.key === "S7_R") {
       const volR = crossAreaM2 * 4.98;
       volText = `R: ${volR.toFixed(1)} / G: ${volMax.toFixed(1)} m³`;
+    } else if (c.topWIn) {
+      const areaIn2 = 125 * 2.12 + ((125 + 186) / 2) * (35 - 2.12) + 186 * 29;
+      volText = `A: 约 ${(areaIn2 * 88 * Math.pow(CM_PER_IN / 100, 3)).toFixed(1)} m³（按图注尺寸）`;
     } else if (c.key === "PLD_AM" || c.key === "Q6") {
       const volA = (2.24 * hM) * 3.175;
       volText = `A: ${volA.toFixed(1)} / M: ${volMax.toFixed(1)} m³`;
@@ -2200,11 +2391,15 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
 
     const fy = 224;
     let rearG = "";
-    if (c.layout === "lower_full" || c.layout === "lower_half") {
-      const bw = c.layout === "lower_full" ? 116 : 74;
+    if (c.layout.startsWith("lower_")) {
+      const box = c.layout === "lower_full"
+        ? `<rect x="64.5" y="${fy - 78}" width="151" height="78" fill="#EDF2F7" stroke="#111111" stroke-width="2"/>`
+        : c.layout === "lower_half"
+          ? `<rect x="67" y="${fy - 78}" width="73" height="78" fill="#EDF2F7" stroke="#111111" stroke-width="2"/><rect x="140" y="${fy - 78}" width="73" height="78" fill="#EDF2F7" stroke="#111111" stroke-width="2"/>`
+          : `<polygon points="64.5,${fy} 215.5,${fy} 215.5,${fy - 3} 252,${fy - 42} 252,${fy - 78} 28,${fy - 78} 28,${fy - 42} 64.5,${fy - 3}" fill="#FEE2E2" stroke="#C8102E" stroke-width="2.2"/>`;
       rearG = `
-        <path d="M 24 112 Q 44 236 92 236 L 188 236 Q 236 236 256 112 Z" fill="none" stroke="#111111" stroke-width="2"/>
-        <rect x="${140 - bw / 2}" y="${fy - 78}" width="${bw}" height="78" fill="#EDF2F7" stroke="#111111" stroke-width="2"/>
+        <path d="M 8 112 C 12 200, 50 240, 96 240 L 184 240 C 230 240, 268 200, 272 112 Z" fill="none" stroke="#111111" stroke-width="2"/>
+        ${box}
         <text x="140" y="262" text-anchor="middle" font-size="14.5" fill="#55595E">下舱后视截面（跨度 ${unitMode === "cm" ? "487.7 cm" : "192.0 in"}）</text>
       `;
     } else {
@@ -2253,7 +2448,17 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
     const p3 = [bx + widDx, 194 + widDy]; // 远后底角
 
     let isoG = "";
-    if (c.longChamferSides === 0) {
+    if (c.topWIn) {
+      // PWG：横向 186 in × 高 64 in 的外扩截面，沿机身方向拉伸 88 in
+      const m = (u, h, v) => `${(314 + u * 0.78 + v * 0.55).toFixed(1)},${(192 + u * 0.2 - h * 1.15 - v * 0.38).toFixed(1)}`;
+      const front = [[30.5, 0], [155.5, 0], [155.5, 2.12], [186, 35], [186, 64], [0, 64], [0, 35], [30.5, 2.12]];
+      isoG = `
+        <polygon points="${m(0, 64, 0)} ${m(186, 64, 0)} ${m(186, 64, 88)} ${m(0, 64, 88)}" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+        <polygon points="${m(186, 35, 0)} ${m(186, 64, 0)} ${m(186, 64, 88)} ${m(186, 35, 88)}" fill="#EDF2F7" stroke="#111111" stroke-width="1.8"/>
+        <polygon points="${m(155.5, 2.12, 0)} ${m(186, 35, 0)} ${m(186, 35, 88)} ${m(155.5, 2.12, 88)}" fill="#FECACA" stroke="#C8102E" stroke-width="1.8"/>
+        <polygon points="${front.map(([u, h]) => m(u, h, 0)).join(" ")}" fill="#F8FAFC" stroke="#111111" stroke-width="1.8"/>
+      `;
+    } else if (c.longChamferSides === 0) {
       isoG = `
         <polygon points="${p0[0]},${p0[1]} ${p1[0]},${p1[1]} ${p1[0]},${p1[1] - hPx} ${p0[0]},${p0[1] - hPx}" fill="#F8FAFC" stroke="#111111" stroke-width="1.8"/>
         <polygon points="${p1[0]},${p1[1]} ${p2[0]},${p2[1]} ${p2[0]},${p2[1] - hPx} ${p1[0]},${p1[1] - hPx}" fill="#EDF2F7" stroke="#111111" stroke-width="1.8"/>
@@ -2297,7 +2502,7 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       `;
     }
 
-    const isoCap = c.longChamferSides === 0
+    const isoCap = c.topWIn ? "三维等轴测（外扩斜面标红，示意）" : c.longChamferSides === 0
       ? "三维等轴测包络（0 处收角直方体）"
       : (c.longChamferSides === 1
           ? "三维等轴测（单侧长边斜收面标红）"
@@ -2310,7 +2515,7 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       <text x="430" y="262" text-anchor="middle" font-size="14.5" fill="${c.longChamferSides > 0 ? "#C8102E" : "#55595E"}">${isoCap}</text>
     `;
 
-    const chamferLabel = c.longChamferSides === 0
+    const chamferLabel = c.topWIn ? "无收角；上部两侧外扩，往下斜收到底板" : c.longChamferSides === 0
       ? "0 处（四面直壁）"
       : (c.longChamferSides === 1 ? "单侧全长边（1 条长边斜收，两端垂直）" : "左右双全长边（对称屋脊形，两端垂直）");
 
@@ -2320,8 +2525,8 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       <div class="inspKV">
         <div><small>适配集装器规格与底板</small><b>${baseTxt}</b></div>
         <div><small>最大允许含板毛重（第 8 页）</small><b>${c.maxWtText}</b></div>
-        <div><small>精确顶高 / 外侧垂直肩高</small><b>${dH} / ${dSh}</b></div>
-        <div><small>单侧内收宽度 / 顶冠平顶宽</small><b>${dIn} / 平顶 ${topFlatTxt}</b></div>
+        <div><small>${c.topWIn ? "总高 / 上部直立段高" : "精确顶高 / 外侧垂直肩高"}</small><b>${dH} / ${dSh}</b></div>
+        <div><small>${c.topWIn ? "底部宽 / 上部最宽" : "单侧内收宽度 / 顶冠平顶宽"}</small><b>${c.topWIn ? `${fmtLimitDim(c.lIn)} / ${fmtLimitDim(c.topWIn)}` : `${dIn} / 平顶 ${topFlatTxt}`}</b></div>
         <div><small>长边收角方式</small><b style="color:${c.longChamferSides > 0 ? "var(--accent)" : "var(--ink)"}">${chamferLabel}</b></div>
         <div><small>几何外包络体积（未扣板厚/网罩）</small><b>${volText}</b></div>
       </div>
@@ -2336,7 +2541,7 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
 
     let rowsSvg = `
       <text x="${x0}" y="24" font-size="14.5" fill="#55595E">0 kg</text>
-      <text x="${(x0 + (2926 / maxKg) * barMaxW).toFixed(1)}" y="24" text-anchor="middle" font-size="14.5" font-weight="700" fill="#C8102E">~2.9t (PMC 净面临界)</text>
+      <text x="${(x0 + (2926 / maxKg) * barMaxW).toFixed(1)}" y="24" text-anchor="middle" font-size="14.5" font-weight="700" fill="#C8102E">~2.9t (PMC 估算临界)</text>
       <text x="${x0 + (6800 / maxKg) * barMaxW}" y="24" text-anchor="middle" font-size="14.5" fill="#55595E">6,800 kg</text>
       <text x="${x0 + (11340 / maxKg) * barMaxW}" y="24" text-anchor="middle" font-size="14.5" fill="#55595E">11,340 kg</text>
       <line x1="${x0}" y1="32" x2="${x0}" y2="274" stroke="#CBD5E1" stroke-width="1"/>
@@ -2368,7 +2573,7 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
       <rect x="${x0 + 175}" y="292" width="16" height="10" fill="#94A3B8"/>
       <text x="${x0 + 197}" y="302" font-size="14.5" fill="#55595E">下舱含板毛重上限</text>
       <line x1="${x0 + 355}" y1="289" x2="${x0 + 355}" y2="305" stroke="#C8102E" stroke-width="2.8"/>
-      <text x="${x0 + 365}" y="302" font-size="14.5" font-weight="700" fill="#C8102E">400 kg/m² 扣滑轨净面免批临界（示意）</text>
+      <text x="${x0 + 365}" y="302" font-size="14.5" font-weight="700" fill="#C8102E">400 kg/m² 均匀铺满报批临界（估算）</text>
     `;
     svg.innerHTML = rowsSvg;
 
@@ -2707,6 +2912,440 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
     document.getElementById("cargoSearch").addEventListener("input", renderSpecialTable);
   }
 
+  // 第三节附属：初始化 B747F 收角与侧货门进舱拐弯 3D 旋转沙盘（视口外自动休眠零空跑）
+  function initS7Stage3D() {
+    const canvas = document.getElementById("s7Canvas3d");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const progRng = document.getElementById("s3dProgRng");
+    const spdRng = document.getElementById("s3dSpdRng");
+    const progTxt = document.getElementById("s3dProgTxt");
+    const playBtn = document.getElementById("s3dPlayBtn");
+
+    const st3 = {
+      mode: "s7r_bad",
+      yaw: -0.58,
+      pitch: 0.38,
+      zoom: 1.0,
+      t: 0.48,
+      playing: true,
+      speed: 0.08,
+      inView: true,
+      dragging: false,
+      lx: 0,
+      ly: 0
+    };
+
+    syncSliderStyle(progRng);
+    syncSliderStyle(spdRng);
+
+    const hullPts = [[-252, 0]];
+    for (let i = 0; i <= 36; i++) {
+      const ang = Math.PI - (i / 36) * Math.PI;
+      const x = 278 * Math.cos(ang);
+      const y = 178 + 153 * Math.sin(ang);
+      if (y >= 20) hullPts.push([x, y]);
+    }
+    hullPts.push([252, 0]);
+
+    function proj3(x, y, z, W, H) {
+      const ox = x + 65;
+      const cy = y - 140;
+      const cosY = Math.cos(st3.yaw), sinY = Math.sin(st3.yaw);
+      const x1 = ox * cosY - z * sinY;
+      const z1 = ox * sinY + z * cosY;
+      const cosP = Math.cos(st3.pitch), sinP = Math.sin(st3.pitch);
+      const y2 = cy * cosP - z1 * sinP;
+      const z2 = cy * sinP + z1 * cosP;
+      const fov = 720 * st3.zoom;
+      const dist = 1750 + z2;
+      const s = (fov / Math.max(300, dist)) * (Math.min(W, H * 1.8) / 480);
+      return [W * 0.52 + x1 * s, H * 0.58 - y2 * s, z2];
+    }
+
+    function makeFaces(L, Wp, Hp, leftCut, rightCut) {
+      const hx = Wp / 2, hz = L / 2, sh = 243.8;
+      const prof = [[-hx, 8], [hx, 8]];
+      if (rightCut > 0 && Hp > sh) prof.push([hx, sh], [hx - rightCut, Hp]);
+      else prof.push([hx, Hp]);
+      if (leftCut > 0 && Hp > sh) prof.push([-hx + leftCut, Hp], [-hx, sh]);
+      else prof.push([-hx, Hp]);
+
+      const faces = [
+        { verts: [[-(hx + 4), 0, -(hz + 4)], [hx + 4, 0, -(hz + 4)], [hx + 4, 0, hz + 4], [-(hx + 4), 0, hz + 4]], kind: "base" },
+        { verts: [[-(hx + 4), 8, -(hz + 4)], [hx + 4, 8, -(hz + 4)], [hx + 4, 8, hz + 4], [-(hx + 4), 8, hz + 4]], kind: "base" },
+        { verts: prof.map(([px, py]) => [px, py, -hz]), kind: "end" },
+        { verts: prof.slice().reverse().map(([px, py]) => [px, py, hz]), kind: "end" }
+      ];
+      for (let i = 0; i < prof.length; i++) {
+        const a = prof[i], b = prof[(i + 1) % prof.length];
+        const isSlope = (a[1] > sh - 1 && b[1] > sh - 1 && Math.abs(a[1] - b[1]) > 5);
+        const isTop = (Math.abs(a[1] - Hp) < 1 && Math.abs(b[1] - Hp) < 1);
+        faces.push({
+          verts: [[a[0], a[1], -hz], [b[0], b[1], -hz], [b[0], b[1], hz], [a[0], a[1], hz]],
+          kind: isSlope ? "slope" : (isTop ? "top" : "side")
+        });
+      }
+      return { faces, prof };
+    }
+
+    function getKin(mode, t) {
+      if (mode === "what") {
+        return { cx: -124, cz: 30, rotY: 0, L: 318, W: 243.8, H: 299.7, lCut: 77.5, rCut: 0, ghost: true, collide: false };
+      }
+      if (mode === "pmc") {
+        let cx, cz, rotY;
+        if (t < 0.35) { const u = t / 0.35; cx = -460 + u * 400; cz = 0; rotY = Math.PI * 0.5; }
+        else if (t < 0.72) { const u = (t - 0.35) / 0.37; cx = -60 + u * 184; cz = u * 30; rotY = Math.PI * 0.5 + u * Math.PI * 0.5; }
+        else { const u = (t - 0.72) / 0.28; cx = 124; cz = 30 + u * 180; rotY = Math.PI; }
+        return { cx, cz, rotY, L: 318, W: 243.8, H: 299.7, lCut: 77.5, rCut: 0, collide: false };
+      }
+      if (mode === "s7l") {
+        let cx, cz, rotY;
+        if (t < 0.55) { const u = t / 0.55; cx = -430 + u * 306; cz = -50 + u * 70; rotY = Math.PI * 0.40 * (1 - u); }
+        else { const u = (t - 0.55) / 0.45; cx = -124; cz = 20 + u * 140; rotY = 0; }
+        return { cx, cz, rotY, L: 606, W: 243.8, H: 299.7, lCut: 77.5, rCut: 0, collide: false };
+      }
+      const isDual = (mode === "s7r_ok");
+      const effT = (!isDual && t > 0.48) ? 0.48 : t;
+      let cx, cz, rotY;
+      if (effT < 0.62) { const u = effT / 0.62; cx = -415 + u * 539; cz = -60 + u * 90; rotY = Math.PI * 0.38 * (1 - u); }
+      else { const u = (effT - 0.62) / 0.38; cx = 124; cz = 30 + u * 135; rotY = 0; }
+      return { cx, cz, rotY, L: 606, W: 243.8, H: 299.7, lCut: isDual ? 77.5 : 0, rCut: 77.5, collide: (!isDual && t >= 0.45) };
+    }
+
+    function xf([lx, ly, lz], kin) {
+      const c = Math.cos(kin.rotY), s = Math.sin(kin.rotY);
+      return [kin.cx + lx * c + lz * s, ly, kin.cz - lx * s + lz * c];
+    }
+
+    function syncCopy(kin) {
+      const pill = document.getElementById("s3dStatusPill");
+      const card = document.getElementById("s3dLiveCard");
+      const tEl = document.getElementById("s3dTitle");
+      const bEl = document.getElementById("s3dBody");
+      const copy = {
+        what: {
+          bad: true,
+          pill: "红色虚线三角块 = 必须削掉的“收角”体积 (宽 77.5 × 高 55.9 cm)",
+          t: "① 啥叫收角（切到“后视横切面”最直观）",
+          b: "货物在 243.8 cm 肩高线以下直上直下贴边码齐；从 243.8 cm 往上堆到 299.7 cm 这最后 56 cm 时，必须往板中心缩进至少 77.5 cm 打出斜坡。红色虚线框展示若不退缩，直角顶边将直接撞穿圆弧机舱壁。"
+        },
+        pmc: {
+          bad: false,
+          pill: "3.18m 短板：绿圈对角线 4.01m < 舱宽 4.88m → 原地 180° 掉头换边",
+          t: "② 普通 PMC 短板为何只削 1 条边就能装右道？",
+          b: "切到“俯视掉头半径”可见绿色旋转圆完全在机舱地板内：短板从左门推进后，在门口万向滚轮盘原地转半圈把单边斜坡翻朝右侧舱壁，即可顺推入右道。"
+        },
+        s7l: {
+          bad: false,
+          pill: "S7 左道 (6.06m 长板)：仅左外侧单长边收角 → 平顶 166.3cm 顺拐入位",
+          t: "③ 20 尺超长高板进【左道 S7 左道】",
+          b: "6.06 m 长板虽无法在舱内掉头，但进左道只需顺左侧货门拐 90°：外侧削好的斜坡全程避开左门楣弧顶与左舱壁，内侧长边处于机舱中央高拱区，因此单长边收角即可。"
+        },
+        s7r_bad: {
+          bad: true,
+          pill: kin.collide ? "推演：进舱 48% 处，左侧未收角的顶边碰到左货门上框" : "正在从左侧货门斜穿去右道（仅削右侧单边）...",
+          t: "④ 为什么 20 尺高板只收单边进不去【右道】？",
+          b: "长板旋转红圈达 6.53 m，远超 4.88 m 舱宽，无法掉头换边！若为了贴右舱壁只削了右边，当板从左侧货门斜穿拐向右边时（进度 48%），推演中左边没削角的 3 m 直角顶棱会碰到左货门上沿；反之若只削左边过门，落入右道后右边又会顶撞右舱壁！"
+        },
+        s7r_ok: {
+          bad: false,
+          pill: "S7 右道合规：左右双长边对称收角（屋脊形 · 平顶 88.9cm）顺畅过门落锁",
+          t: "⑤ S7 右道“人字屋脊形”双长边收角过门全过程",
+          b: "将 6.06 m 长板的左右两条顶边各往里削 77.5 cm（顶部中间留 88.9 cm 平顶）：48% 拐弯过门瞬间由左斜坡避开左侧门楣，满程落入右道锁死后由右斜坡贴合右侧弧形舱壁，两头兼顾。"
+        }
+      }[st3.mode];
+
+      pill.textContent = copy.pill;
+      pill.className = "s3dPill" + (copy.bad ? " isBad" : "");
+      card.className = "s3dCard " + (copy.bad ? "isBad" : "isGood");
+      tEl.textContent = copy.t;
+      bEl.textContent = copy.b;
+    }
+
+    function draw3d() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      const W = rect.width, H = rect.height;
+      if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = "#F4F7FB";
+      ctx.fillRect(0, 0, W, H);
+
+      const kin = getKin(st3.mode, st3.t);
+      syncCopy(kin);
+
+      const loader = [[-590, 0, -175], [-254, 0, -175], [-254, 0, 175], [-590, 0, 175]].map(p => proj3(p[0], p[1], p[2], W, H));
+      ctx.beginPath();
+      loader.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+      ctx.closePath();
+      ctx.fillStyle = "rgba(186,230,253,0.55)";
+      ctx.fill();
+      ctx.strokeStyle = "#0284C7";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      const zMin = -360, zMax = 480;
+      const fl = [[-252, 0, zMin], [252, 0, zMin], [252, 0, zMax], [-252, 0, zMax]].map(p => proj3(p[0], p[1], p[2], W, H));
+      ctx.beginPath();
+      fl.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+      ctx.closePath();
+      ctx.fillStyle = "rgba(226,232,240,0.88)";
+      ctx.fill();
+      ctx.strokeStyle = "#94A3B8";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      const c0 = proj3(0, 1, zMin, W, H), c1 = proj3(0, 1, zMax, W, H);
+      ctx.save(); ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(c0[0], c0[1]); ctx.lineTo(c1[0], c1[1]);
+      ctx.strokeStyle = "#64748B"; ctx.lineWidth = 1.3; ctx.stroke();
+      ctx.restore();
+
+      const shL = proj3(-250, 243.8, zMin, W, H), shR = proj3(250, 243.8, zMin, W, H);
+      ctx.save(); ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(shL[0], shL[1]); ctx.lineTo(shR[0], shR[1]);
+      ctx.strokeStyle = "rgba(200,16,46,0.55)"; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.restore();
+
+      if (st3.mode === "pmc" || st3.mode === "s7r_bad") {
+        const rad = st3.mode === "pmc" ? 200.5 : 326.5;
+        ctx.save(); ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        for (let i = 0; i <= 44; i++) {
+          const a = (i / 44) * Math.PI * 2;
+          const p = proj3(Math.cos(a) * rad, 2, 20 + Math.sin(a) * rad, W, H);
+          i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]);
+        }
+        ctx.strokeStyle = st3.mode === "pmc" ? "#0C7A62" : "#C8102E";
+        ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.restore();
+      }
+
+      for (const zRib of [-360, -170, 0, 170, 330, 480]) {
+        ctx.beginPath();
+        let started = false;
+        hullPts.forEach(([hx, hy]) => {
+          if (zRib === 0 && hx < -145 && hy < 304) { started = false; return; }
+          const p = proj3(hx, hy, zRib, W, H);
+          if (!started) { ctx.moveTo(p[0], p[1]); started = true; }
+          else ctx.lineTo(p[0], p[1]);
+        });
+        ctx.strokeStyle = (zRib === -360 || zRib === -170 || zRib === 170)
+          ? "rgba(30,41,59,0.62)" : "rgba(100,116,139,0.24)";
+        ctx.lineWidth = (zRib === -360) ? 2.1 : 1.2;
+        ctx.stroke();
+      }
+
+      for (const [sx, sy] of [[0, 331], [250, 243.8], [-250, 243.8]]) {
+        const segs = sx < 0 ? [[-360, -170], [170, 480]] : [[-360, 480]];
+        segs.forEach(([za, zb]) => {
+          const pA = proj3(sx, sy, za, W, H), pB = proj3(sx, sy, zb, W, H);
+          ctx.beginPath(); ctx.moveTo(pA[0], pA[1]); ctx.lineTo(pB[0], pB[1]);
+          ctx.strokeStyle = "rgba(100,116,139,0.25)"; ctx.lineWidth = 1; ctx.stroke();
+        });
+      }
+
+      const dBL = proj3(-252, 0, -170, W, H), dBR = proj3(-252, 0, 170, W, H);
+      const dTL = proj3(-162, 303, -170, W, H), dTR = proj3(-162, 303, 170, W, H);
+      ctx.beginPath();
+      ctx.moveTo(dBL[0], dBL[1]); ctx.lineTo(dTL[0], dTL[1]);
+      ctx.lineTo(dTR[0], dTR[1]); ctx.lineTo(dBR[0], dBR[1]);
+      ctx.strokeStyle = kin.collide ? "#C8102E" : "#0284C7";
+      ctx.lineWidth = kin.collide ? 2.8 : 2.0;
+      ctx.stroke();
+
+      const flap = [[-162, 303, -170], [-162, 303, 170], [-300, 395, 170], [-300, 395, -170]].map(p => proj3(p[0], p[1], p[2], W, H));
+      ctx.beginPath();
+      flap.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+      ctx.closePath();
+      ctx.fillStyle = "rgba(2,132,199,0.14)"; ctx.fill();
+      ctx.strokeStyle = "rgba(2,132,199,0.6)"; ctx.lineWidth = 1.2; ctx.stroke();
+
+      const { faces: rawFaces, prof } = makeFaces(kin.L, kin.W, kin.H, kin.lCut, kin.rCut);
+      const projFaces = rawFaces.map((f) => {
+        const pVerts = f.verts.map(v => xf(v, kin)).map(v => proj3(v[0], v[1], v[2], W, H));
+        const zAvg = pVerts.reduce((s, p) => s + p[2], 0) / pVerts.length;
+        return { kind: f.kind, pVerts, zAvg };
+      }).sort((a, b) => b.zAvg - a.zAvg);
+
+      projFaces.forEach((pf) => {
+        ctx.beginPath();
+        pf.pVerts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+        ctx.closePath();
+        if (pf.kind === "base") {
+          ctx.fillStyle = "#CBD5E1"; ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.2;
+        } else if (pf.kind === "slope") {
+          ctx.fillStyle = "rgba(225,29,72,0.80)"; ctx.strokeStyle = "#9F1239"; ctx.lineWidth = 1.8;
+        } else if (pf.kind === "top") {
+          ctx.fillStyle = kin.collide ? "rgba(254,202,202,0.95)" : "rgba(167,243,208,0.95)";
+          ctx.strokeStyle = kin.collide ? "#C8102E" : "#0C7A62"; ctx.lineWidth = 1.7;
+        } else {
+          ctx.fillStyle = "rgba(226,232,240,0.94)";
+          ctx.strokeStyle = kin.collide ? "#C8102E" : "#334155"; ctx.lineWidth = 1.4;
+        }
+        ctx.fill(); ctx.stroke();
+      });
+
+      const ribsCount = kin.L > 400 ? 4 : 2;
+      ctx.strokeStyle = "rgba(51,65,85,0.30)";
+      ctx.lineWidth = 1;
+      for (let r = 1; r <= ribsCount; r++) {
+        const zr = -kin.L / 2 + (r / (ribsCount + 1)) * kin.L;
+        ctx.beginPath();
+        prof.forEach(([px, py], idx) => {
+          const sp = proj3(...xf([px, py, zr], kin), W, H);
+          idx ? ctx.lineTo(sp[0], sp[1]) : ctx.moveTo(sp[0], sp[1]);
+        });
+        ctx.closePath(); ctx.stroke();
+      }
+
+      if (kin.ghost) {
+        const hx = kin.W / 2, hz = kin.L / 2;
+        const wedge = [
+          [[-hx, 243.8, -hz], [-hx + 77.5, 299.7, -hz], [-hx, 299.7, -hz]],
+          [[-hx, 243.8, hz], [-hx + 77.5, 299.7, hz], [-hx, 299.7, hz]],
+          [[-hx, 243.8, -hz], [-hx, 299.7, -hz], [-hx, 299.7, hz], [-hx, 243.8, hz]],
+          [[-hx, 299.7, -hz], [-hx + 77.5, 299.7, -hz], [-hx + 77.5, 299.7, hz], [-hx, 299.7, hz]]
+        ];
+        ctx.save(); ctx.setLineDash([4, 3]);
+        wedge.forEach((wv) => {
+          const pv = wv.map(v => proj3(...xf(v, kin), W, H));
+          ctx.beginPath();
+          pv.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+          ctx.closePath();
+          ctx.fillStyle = "rgba(239,68,68,0.28)"; ctx.fill();
+          ctx.strokeStyle = "#C8102E"; ctx.lineWidth = 1.7; ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      if (kin.collide) {
+        const hp = proj3(...xf([-kin.W / 2, 299.7, -195], kin), W, H);
+        const pulse = 13 + 4 * Math.sin(performance.now() * 0.008);
+        ctx.beginPath(); ctx.arc(hp[0], hp[1], pulse, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(200,16,46,0.30)"; ctx.fill();
+        ctx.beginPath(); ctx.arc(hp[0], hp[1], 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#C8102E"; ctx.fill();
+        ctx.font = "700 13px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif";
+        ctx.fillStyle = "#C8102E";
+        ctx.fillText("左顶角撞卡左侧门楣！", Math.min(W - 150, Math.max(10, hp[0] + 14)), Math.max(58, hp[1] + 4));
+      }
+
+      ctx.font = "600 13px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif";
+      const lblL = proj3(-130, 5, -350, W, H);
+      const lblR = proj3(130, 5, -350, W, H);
+      const lblDoor = proj3(-430, 12, -185, W, H);
+      ctx.fillStyle = "#1E293B";
+      ctx.fillText("左道 (S7 左道)", lblL[0] - 40, Math.min(H - 8, lblL[1] + 15));
+      ctx.fillText("右道 (S7 右道)", lblR[0] - 40, Math.min(H - 8, lblR[1] + 15));
+      ctx.fillStyle = "#0284C7";
+      ctx.fillText("左侧大货门 + 平台车", Math.max(8, lblDoor[0] - 42), Math.min(H - 10, Math.max(58, lblDoor[1] + 12)));
+      if (shR[1] > 58) {
+        ctx.fillStyle = "#C8102E";
+        ctx.fillText("243.8cm 肩高", Math.min(W - 92, shR[0] + 5), shR[1] + 4);
+      }
+    }
+
+    let lastTs = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      if (st3.inView) {
+        if (st3.playing && st3.speed > 0 && st3.mode !== "what") {
+          st3.t += dt * st3.speed * 1.4;
+          if (st3.t > 1.06) st3.t = 0;
+          const cl = Math.min(1, st3.t);
+          progRng.value = Math.round(cl * 100);
+          progTxt.textContent = Math.round(cl * 100) + "%";
+          syncSliderStyle(progRng);
+        }
+        draw3d();
+      }
+      requestAnimationFrame(tick);
+    }
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { st3.inView = en.isIntersecting; });
+      }, { threshold: 0.05 });
+      io.observe(canvas);
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      st3.dragging = true; st3.lx = e.clientX; st3.ly = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!st3.dragging) return;
+      st3.yaw += (e.clientX - st3.lx) * 0.008;
+      st3.pitch = Math.max(-0.15, Math.min(1.38, st3.pitch + (e.clientY - st3.ly) * 0.008));
+      st3.lx = e.clientX; st3.ly = e.clientY;
+      draw3d();
+    });
+    canvas.addEventListener("pointerup", () => { st3.dragging = false; });
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      st3.zoom = Math.max(0.65, Math.min(1.8, st3.zoom - e.deltaY * 0.001));
+      draw3d();
+    }, { passive: false });
+
+    document.querySelectorAll("#s3dModeBtns .s3dBtn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        st3.mode = btn.getAttribute("data-s3dmode");
+        document.querySelectorAll("#s3dModeBtns .s3dBtn").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        if (st3.mode === "what") {
+          st3.t = 1; progRng.value = 100; progTxt.textContent = "静态";
+          syncSliderStyle(progRng);
+        } else {
+          st3.t = 0.05; st3.playing = true; playBtn.textContent = "暂停";
+        }
+        draw3d();
+      });
+    });
+
+    document.querySelectorAll("[data-s3dcam]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const k = btn.getAttribute("data-s3dcam");
+        if (k === "iso") { st3.yaw = -0.58; st3.pitch = 0.38; st3.zoom = 1.0; }
+        else if (k === "rear") { st3.yaw = 0.0; st3.pitch = 0.05; st3.zoom = 1.08; }
+        else if (k === "top") { st3.yaw = -0.04; st3.pitch = 1.32; st3.zoom = 0.92; }
+        else if (k === "door") { st3.yaw = -1.08; st3.pitch = 0.24; st3.zoom = 1.16; }
+        draw3d();
+      });
+    });
+
+    playBtn.addEventListener("click", () => {
+      st3.playing = !st3.playing;
+      playBtn.textContent = st3.playing ? "暂停" : "播放";
+    });
+
+    progRng.addEventListener("input", () => {
+      st3.playing = false;
+      playBtn.textContent = "播放";
+      st3.t = parseFloat(progRng.value) / 100;
+      progTxt.textContent = progRng.value + "%";
+      syncSliderStyle(progRng);
+      draw3d();
+    });
+
+    spdRng.addEventListener("input", () => {
+      st3.speed = parseFloat(spdRng.value) / 100;
+      syncSliderStyle(spdRng);
+    });
+
+    window.addEventListener("resize", draw3d);
+    draw3d();
+    requestAnimationFrame(tick);
+  }
+
   wireEvents();
   hydrateFromUrlHash();
   evaluateSimulation();
@@ -2715,6 +3354,7 @@ footer.docFoot{padding:28px 0 46px;color:var(--muted);font-size:13.4px;line-heig
   renderWeightSection();
   renderSpecialTable();
   renderChecklist();
+  initS7Stage3D();
 })();
 </script>
 <script src="feedback-board.js?v=20261223-3" defer></script>
