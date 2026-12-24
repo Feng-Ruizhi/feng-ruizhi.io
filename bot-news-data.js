@@ -1,4 +1,332 @@
-[... earlier output omitted: 329 lines, 12256 characters dropped from the start ...]
+/* FRZ- Bot 增量快讯数据源（与 daily-news-data.js 实时联动去重；不被 daily-cargo-news.yml 覆盖） */
+window.BOT_NEWS_DATA = {
+  "schemaVersion": "1.1",
+  "updatedAtUtc": "2026-12-24T00:43:05Z",
+  "updatedAtBjt": "2026-12-24 08:43",
+  "timezone": "Asia/Shanghai",
+  "maxFreshnessHours": 36,
+  "stats": {
+    "keptIncremental": 48,
+    "baselineDedupHidden": 28,
+    "filteredUnverified": 11
+  },
+  "items": [
+    {
+      "id": "2026-12-24-coalition-intercepts-five-drones-toward-riyadh",
+      "date": "2026-12-24",
+      "publishedBjt": "2026-12-24 03:51",
+      "title": "沙特主导联军称12月23日拦截并摧毁胡塞射向利雅得地区的无人机共5架",
+      "summary": "Arab News援引联军称，当地时间12月23日约12:00（北京时间约17:00）拦截1架胡塞射向利雅得地区的无人机；接近当地时间23:00（北京时间12月24日约04:00前）又拦截4架。沙特通讯社英文账号于北京时间12月24日03:51发布了这4架的通报。",
+      "highlight": "联军通报未提及利雅得机场关闭；利雅得机场12月23日下午再度短暂停摆的说法仅来自非官方账号，未见沙特民航局或机场公告，进出利雅得的航班仍以航司和官方通告为准。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "沙特通讯社（拦截4架无人机）",
+          "url": "https://x.com/Spa_Eng/status/2135825713328443633"
+        },
+        {
+          "name": "Arab News（拦截5架无人机）",
+          "url": "https://www.arabnews.com/saudi-arabia/coalition-intercepts-houthi-drone-launched-toward-riyadh-3017507"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-ukmto-266-tanker-struck-south-of-basra",
+      "date": "2026-12-24",
+      "publishedBjt": "2026-12-24 00:33",
+      "title": "UKMTO第266-26号警告：伊拉克巴士拉以南一艘油轮被不明抛射物击中",
+      "summary": "英国海上贸易行动办公室（UKMTO）第266-26号警告：事件发生于12月23日10:48 UTC（北京时间12月23日18:48），伊拉克巴士拉以南一艘油轮被不明抛射物击中，船员安全，船体轻微受损，仍可运行，当时没有环境影响报告。UKMTO于北京时间12月24日00:33发布，警告没有写船名。",
+      "highlight": "巴士拉附近海运安全风险持续，经海湾北部的海运及海空联运衔接宜关注后续官方通报。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 266-26",
+          "url": "https://x.com/UK_MTO/status/2135775919201505393"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-ups-fedex-additional-hong-kong-fifth-freedom-rights",
+      "date": "2026-12-23",
+      "publishedBjt": "2026-12-23 21:22",
+      "title": "美国交通部向UPS和FedEx增批共每周7班香港第五航权全货机班次",
+      "summary": "据FreightWaves 12月23日报道，Asia Pacific Airlines今年10月退回每周7班未使用的香港航权后，美国交通部（DOT）上周重新分配：UPS获每周6班，其中香港—河内每周2班（计划用B767-300货机）、香港—班加罗尔每周4班（计划用B747货机），UPS名下美港第五航权总班次增至每周25班；FedEx获每周1班香港—菲律宾克拉克（计划用B767-300货机），该线由每周3班增至4班。UPS称获批后立即开飞，实际首飞日期未披露；FedEx计划2027年3月底起执飞。",
+      "highlight": "班次已获批，尚未确认实际开飞；香港至东南亚、南亚的宽体全货机串飞运力有望增加。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [
+        "UPS",
+        "FedEx"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "FreightWaves",
+          "url": "https://www.freightwaves.com/news/ups-and-fedex-win-additional-hong-kong-air-traffic-rights"
+        },
+        {
+          "name": "FreightWaves X 帖",
+          "url": "https://x.com/FreightWaves/status/2135727756302221360"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-carriers-confirm-2027-asia-europe-suez-return",
+      "date": "2026-12-23",
+      "publishedBjt": "2026-12-23 21:18",
+      "title": "The Loadstar：主要船司确认2027年亚欧航线恢复经苏伊士，亚洲港口拥堵暂时托住海运运价",
+      "summary": "据The Loadstar报道，Gemini Cooperation和Premier Alliance在公布2027年网络时确认，明年亚欧航线将恢复经苏伊士运河，Ocean Alliance预计在新年公布网络时跟进；MSC也已确认重返苏伊士，但与ZIM联营的航线除外。原文称目前仍绕行好望角的全球集装箱船队略高于1%。上海出口集装箱运价指数显示上海至北欧运价上涨3%，至每40尺柜4,859美元；Linerlytica认为年末货量和港口拥堵是支撑市场的主要因素，北亚滞留运力接近150万标准箱。",
+      "highlight": "原文讲的是海运，没有直接涉及空运；苏伊士恢复后海运时效与运力变化，可作为中欧时效货运输方式选择的背景观察。",
+      "category": "市场与货代",
+      "region": "全球",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "The Loadstar",
+          "url": "https://theloadstar.com/asian-port-congestion-restricts-capacity-released-by-suez-transit-returns/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-ukmto-265-lng-carrier-struck-persian-gulf",
+      "date": "2026-12-23",
+      "publishedBjt": "2026-12-23 20:14",
+      "title": "UKMTO第265-26号警告：波斯湾一艘LNG船被不明抛射物击中（补报12月22日事件）",
+      "summary": "英国海上贸易行动办公室（UKMTO）第265-26号警告：事件发生于12月22日12:30 UTC（北京时间12月22日20:30），波斯湾一艘LNG船被不明抛射物击中，船长报告船员全部安全，损坏评估仍在进行，当时没有环境影响报告。UKMTO于北京时间12月23日20:14发布，警告没有写船名。卡塔尔Nakilat此前确认合资LNG船Al Shamal 12月22日在波斯湾被击中，时间和船型接近，但UKMTO没有点名，不能据此认定是同一艘。",
+      "highlight": "波斯湾LNG及商船遇袭事件仍在陆续补报，海湾海运安全风险仍需持续关注。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 265-26",
+          "url": "https://x.com/UK_MTO/status/2135710651347566713"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-container-schedule-reliability-november-48-2",
+      "date": "2026-12-23",
+      "publishedBjt": "2026-12-23 19:39",
+      "title": "The Loadstar：11月全球集装箱船准班率为48.2%，仍处于疫情以来低位",
+      "summary": "据The Loadstar报道，Sea-Intelligence数据显示，11月全球集装箱船准班率环比上升0.4个百分点至48.2%，是该月有记录以来的第二低，同比下降15.8个百分点；晚点船舶平均延误连续第三个月改善，降至5.86天。亚洲至北欧航线准班率下降9.8个百分点至45.1%。",
+      "highlight": "原文没有说已经发生海运转空运，也没有给出空运货量变化；亚欧海运准班率仍低，可作为时效敏感货物安排的背景。",
+      "category": "市场与货代",
+      "region": "全球",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "The Loadstar",
+          "url": "https://theloadstar.com/ocean-carrier-schedule-reliability-at-its-worst-since-covid/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-nippon-express-aramex-logistics-mou",
+      "date": "2026-12-23",
+      "publishedBjt": "2026-12-23 19:28",
+      "title": "日本通运与Aramex签署合作备忘录，探索日本与中东、非洲之间的物流合作",
+      "summary": "日本通运控股（NX Group）官方新闻稿披露（12月17日签署、12月18日发布），公司已与总部位于迪拜的Aramex International签署国际物流联盟谅解备忘录（MoU），双方将组建联合工作组，率先在日本与中东、非洲之间的全链路物流领域探索合作，并考虑在东南亚、大洋洲和欧洲创造新业务机会。Air Cargo News 12月23日报道此事。原文没有公布具体航线、运力或生效时间。",
+      "highlight": "目前是合作意向，尚未公布落地的运力或航线安排。",
+      "category": "市场与货代",
+      "region": "中国与亚太",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "NX Group 官方新闻稿",
+          "url": "https://www.nipponexpress.com/press/1582/"
+        },
+        {
+          "name": "Air Cargo News",
+          "url": "https://www.aircargonews.net/freight-forwarder/2026/12/nippon-express-and-aramex-to-partner-on-japan-middle-east-trade/"
+        },
+        {
+          "name": "Air Cargo News X 帖",
+          "url": "https://x.com/Air_Cargo_News/status/2135699718823121237"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-kuwait-airport-operating-no-closure-notice",
+      "date": "2026-12-23",
+      "publishedBjt": "2026-12-23 07:30",
+      "title": "科威特国际机场目前有航班起降，民航局未见关闭公告",
+      "summary": "科威特民航局官网新闻栏最新一条仍是12月20日，没有发布机场关闭公告。美国驻沙特使馆12月22日的安全警报写明，科威特（KWI）等邻国国际机场仍在运行。Flightradar24科威特进港页更新于北京时间12月23日07:30，显示平均延误5分钟，今日取消4班（4%），看板上有已落地航班。",
+      "highlight": "12月22日凌晨的停运传闻未获官方关闭公告支持，目前机场有航班起降；经科威特的货物仍宜在装机前向航司或代理核实当天执飞和中转衔接。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "KWI"
+      ],
+      "carriers": [],
+      "jumps": [
+        {
+          "label": "KWI 航线检索",
+          "href": "routes.html#q=KWI",
+          "kind": "route"
+        }
+      ],
+      "sources": [
+        {
+          "name": "科威特民航局官网",
+          "url": "https://www.dgca.gov.kw/"
+        },
+        {
+          "name": "美国驻沙特使馆12月22日警报",
+          "url": "https://sa.usembassy.gov/security-alert-u-s-mission-saudi-arabia-december-22-2026/"
+        },
+        {
+          "name": "Flightradar24 科威特进港",
+          "url": "https://www.flightradar24.com/data/airports/kwi/arrivals"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-coalition-intercepts-western-saudi-missile-drone",
+      "date": "2026-12-23",
+      "publishedBjt": "2026-12-23 06:53",
+      "title": "沙特主导联军拦截射向沙特西部的1枚巡航导弹和1架无人机",
+      "summary": "沙特通讯社北京时间12月23日06:52和06:53分别通报，联军拦截并摧毁胡塞武装射向沙特西部的1枚巡航导弹和1架无人机。通报未见吉达等机场关闭公告。",
+      "highlight": "通报未提及机场关闭；利雅得机场短暂停摆的说法仅来自非官方账号，未见沙特民航局或机场公告，进出沙特的航班仍以航司和官方通告为准。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "沙特通讯社（拦截巡航导弹）",
+          "url": "https://x.com/Spa_Eng/status/2135508842331201623"
+        },
+        {
+          "name": "沙特通讯社（拦截无人机）",
+          "url": "https://x.com/Spa_Eng/status/2135508948136648878"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-ukmto-264-tanker-struck-near-basra-oil-terminal",
+      "date": "2026-12-23",
+      "publishedBjt": "2026-12-23 05:47",
+      "title": "UKMTO第264-26号警告：巴士拉石油码头附近一艘油轮被不明抛射物击中",
+      "summary": "英国海上贸易行动办公室（UKMTO）北京时间12月23日05:47发布第264-26号袭击警告：12月22日09:36 UTC（北京时间17:36），伊拉克巴士拉石油码头附近一艘油轮右舷被不明抛射物击中，没有人员伤亡，当时没有环境影响报告。警告未写船名。路透援引伊拉克军方称，油轮MT TRIDENT 9于同一时刻在伊拉克领海遭无人机击中驾驶台右舷，甲板泵房附近发现疑似未爆弹。",
+      "highlight": "波斯湾北端伊拉克近海商船遇袭风险上升，涉及海湾海运及海空联运的货物宜持续关注UKMTO后续通报。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 第264-26号警告",
+          "url": "https://x.com/UK_MTO/status/2135492331469930516"
+        },
+        {
+          "name": "Reuters（经 Investing.com 转载）",
+          "url": "https://www.investing.com/news/commodities-news/several-tankers-hit-off-iraq-and-uae-in-latest-gulf-escalation-5100526"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-ukmto-263-bulk-carrier-maritime-security-incident-sohar",
+      "date": "2026-12-23",
+      "publishedBjt": "2026-12-23 05:25",
+      "title": "UKMTO第263-26号咨询通报：阿曼苏哈尔附近一艘散货船与军方发生海事安全事件",
+      "summary": "UKMTO北京时间12月23日05:25发布第263-26号咨询通报（不是袭击警告）：12月22日18:12 UTC（北京时间12月23日02:12），阿曼苏哈尔附近一艘散货船与军方发生海事安全事件，没有人员伤亡报告，损坏和环境影响当时不明。通报没有写船名。",
+      "highlight": "阿曼湾周边海事安全事件增多，涉及海湾海运及海空联运的货物宜持续关注UKMTO后续通报。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 第263-26号通报",
+          "url": "https://x.com/UK_MTO/status/2135486873938383180"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-centcom-disables-mv-ken-g-gulf-of-oman",
+      "date": "2026-12-23",
+      "publishedBjt": "2026-12-23 04:52",
+      "title": "美军中央司令部称在阿曼湾使一艘试图突破对伊封锁的巴拿马籍货船失去动力",
+      "summary": "美国中央司令部北京时间12月23日04:52通报：12月22日一架美军战机用精确制导弹药击中巴拿马籍货船M/V Ken G的船尾，推进系统完全失效，船员没有受伤。该船此前从伊朗阿巴斯港出发。中央司令部称，自7月以来美军已改航175艘试图闯封锁的商船，并使8艘拒不配合的船只失去动力。",
+      "highlight": "阿曼湾商船通行受到封锁执法影响，涉及海湾海运及海空联运的货物宜关注后续航运安全通报。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "美国中央司令部通告",
+          "url": "https://www.centcom.mil/MEDIA/PUBLIC-RELEASES/Article/4684573/us-forces-disable-non-compliant-merchant-vessel-in-gulf-of-oman/"
+        },
+        {
+          "name": "美国中央司令部 X 帖",
+          "url": "https://x.com/CENTCOM/status/2135478718747566443"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-nakilat-al-shamal-lng-carrier-struck-arabian-gulf",
+      "date": "2026-12-23",
+      "publishedBjt": "2026-12-23 02:32",
+      "title": "卡塔尔Nakilat确认合资LNG船Al Shamal在波斯湾被不明物体击中",
+      "summary": "卡塔尔Nakilat声明日期为12月22日，页面发布时间18:32 UTC（北京时间12月23日02:32）：旗下合资LNG船Al Shamal在波斯湾被不明物体击中，船员无人受伤，船体受损，损坏程度和污染影响仍在评估。声明没有写袭击方。",
+      "highlight": "波斯湾商船遇袭继续，涉及海湾海运及海空联运的货物宜持续关注船东与UKMTO后续通报。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Nakilat 声明",
           "url": "https://www.nakilat.com/al-shamal-vessel-incident-in-the-arabian-gulf/"
         }
       ]
