@@ -421,6 +421,9 @@
     width: 100%;
     height: 445px;
     background: radial-gradient(circle at 50% 38%, var(--bg-stage-grad), var(--bg-stage));
+    touch-action: pan-y pinch-zoom;
+  }
+  .canvas-wrap.is-live3d {
     touch-action: none;
   }
 
@@ -1120,6 +1123,204 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     .site-nav-links a { font-size:clamp(11px,3.33vw,13px); }
   }
 @media(min-width:721px){.title-line+.title-line::before{content:"｜";color:#8397aa;margin-right:5px}}
+
+  #blenderImg {
+    object-fit: contain;
+    cursor: zoom-in;
+    transition: opacity 0.16s ease;
+  }
+  .eng-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+  .studio-status-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #0b1424;
+    color: #e2e8f0;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 3;
+    padding: 16px;
+    text-align: center;
+  }
+  .studio-status-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .studio-act-btn, .zoom-pill-btn {
+    pointer-events: auto;
+    appearance: none;
+    background: rgba(2, 132, 199, 0.9);
+    border: 1px solid rgba(125, 211, 252, 0.75);
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .studio-act-btn.secondary {
+    background: rgba(30, 41, 59, 0.92);
+    border-color: #64748b;
+  }
+  .cv-route-select {
+    appearance: none;
+    border: 1px solid #38bdf8;
+    background: #0f172a;
+    color: #e0f2fe;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .jump-docs-link {
+    color: #7dd3fc;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .jump-docs-link:hover {
+    text-decoration: underline;
+  }
+  .reset-all-btn {
+    appearance: none;
+    border: 1px solid var(--border-color);
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .reset-all-btn:hover {
+    border-color: #dc2626;
+    color: #dc2626;
+  }
+  input.is-stale-input {
+    border-color: #d97706 !important;
+    background: #fffbeb !important;
+    color: #92400e !important;
+  }
+  .stale-road-banner {
+    margin: 6px 0;
+    padding: 7px 9px;
+    border-radius: 6px;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .stale-clear-btn, #inputWarning .fix-invalid-btn {
+    margin-left: 6px;
+    appearance: none;
+    border: 1px solid #d97706;
+    background: #ffffff;
+    color: #92400e;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  #inputWarning .fix-invalid-btn {
+    border-color: #dc2626;
+    color: #991b1b;
+  }
+  .metric-lock-tip {
+    margin: 6px 0 2px;
+    padding: 5px 8px;
+    border-radius: 5px;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  dialog.studio-lightbox {
+    border: 1px solid #334155;
+    border-radius: 12px;
+    background: #0b1424;
+    color: #f8fafc;
+    padding: 14px;
+    max-width: min(1240px, 95vw);
+    width: 100%;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.68);
+  }
+  dialog.studio-lightbox::backdrop {
+    background: rgba(2, 6, 23, 0.78);
+    backdrop-filter: blur(4px);
+  }
+  .lb-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .lb-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .lb-tab {
+    appearance: none;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #cbd5e1;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .lb-tab.active {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #ffffff;
+  }
+  .lb-close-btn {
+    appearance: none;
+    border: 1px solid #475569;
+    background: #1e293b;
+    color: #f8fafc;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .lb-img {
+    display: block;
+    width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #0e1720;
+  }
+  @media (max-width: 600px) {
+    .topbar { padding: 10px 12px; margin-bottom: 8px; gap: 6px; }
+    .brand-sub { font-size: 12px; line-height: 1.4; }
+    .preset-bar { padding: 7px 10px; margin-bottom: 8px; }
+    .verdict-grid { margin-bottom: 8px; }
+    .stage-toolbar { padding: 7px 9px; gap: 6px; }
+    #bLiveVerdict { display: none; }
+  }
+
 </style>
 </head>
 <body>
@@ -1160,12 +1361,12 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     <div class="brand-block">
       <h1>
         <span class="title-line">国际空运超大货与航材特种货</span><span class="title-line">3D 装载与交运初筛</span>
-        <span class="brand-badge">4 个场景 · 6 个案例</span>
+        <span class="brand-badge">4 个场景 · 5 个案例</span>
       </h1>
-      <p class="brand-sub">点击卡片查看场景与参考资料。加载案例会重置输入。</p>
+      <p class="brand-sub">点击案例载入对应货物与专属棚拍图（保留已填费用试算项）；切换手册保持当前货物，无同名棚拍图时自动显示实时三维模型。</p>
     </div>
     <div class="evidence-pills">
-      <span class="ev-pill verified">资料核对日期 2026-12-23</span>
+      <span class="ev-pill verified">资料核对日期 2026-12-24</span>
       <span class="ev-pill verified">Atlas 尺寸表仅作教学对照</span>
       <span class="ev-pill caution">初筛不能代替航司批复、危险品鉴定或许可</span>
     </div>
@@ -1177,9 +1378,8 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     <button type="button" class="preset-btn active" data-preset="pdf_radome">1. 斜托雷达罩 · HKG–DWC–AMD 假设</button>
     <button type="button" class="preset-btn" data-preset="cv_nose_pipe">2. 油田钻杆 · 长 8.2 m</button>
     <button type="button" class="preset-btn" data-preset="lh_tall_q7">3. 超高设备 · 模型含板高 282 cm</button>
-    <button type="button" class="preset-btn" data-preset="ek_red_bag">4. AOG 航电箱 · 24 kg</button>
-    <button type="button" class="preset-btn" data-preset="wide_engine">5. 带架发动机 · 宽 258 cm</button>
-    <button type="button" class="preset-btn" data-preset="hk_overheight">6. 香港派车 · 估计总高 4.70 m</button>
+    <button type="button" class="preset-btn" data-preset="wide_engine">4. 带架发动机 · 宽 258 cm</button>
+    <button type="button" class="preset-btn" data-preset="hk_overheight">5. 香港派车 · 估计总高 4.70 m</button>
   </section>
 
   <!-- 4 Simultaneous Live Verdict Cards -->
@@ -1189,7 +1389,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
         <span class="v-carrier">手册 ① CV · B747-400F / -8F</span>
         <span class="status-tag status-pass" id="vTagCv">计算中</span>
       </div>
-      <div class="v-title" id="vTitleCv">747F 鼻门与侧门</div>
+      <div class="v-title" id="vTitleCv">B747F 鼻门与侧门</div>
       <div class="v-metric" id="vDescCv">--</div>
     </div>
 
@@ -1198,7 +1398,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
         <span class="v-carrier">手册 ② LH · B777F &amp; td.Zoom</span>
         <span class="status-tag status-pass" id="vTagLh">计算中</span>
       </div>
-      <div class="v-title" id="vTitleLh">777F 主舱与侧门</div>
+      <div class="v-title" id="vTitleLh">B777F 主舱与侧门</div>
       <div class="v-metric" id="vDescLh">--</div>
     </div>
 
@@ -1233,13 +1433,20 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
         </div>
         <div class="cam-controls">
           <div class="engine-switch" role="group" aria-label="三维渲染引擎模式">
-            <button type="button" class="eng-btn active" data-eng="blender">固定示意图</button>
-            <button type="button" class="eng-btn" data-eng="live3d">实时 360° 调参</button>
+            <button type="button" class="eng-btn active" id="btnEngStudio" data-eng="blender">案例棚拍图</button>
+            <button type="button" class="eng-btn" id="btnEngLive" data-eng="live3d">实时 360° 模型</button>
           </div>
+          <select id="cvRouteSelect" class="cv-route-select" aria-label="747F 进门演示路线" hidden>
+            <option value="auto" selected>路线：自动优选门型</option>
+            <option value="nose">路线：演示鼻门直进</option>
+            <option value="side">路线：演示侧门转弯</option>
+          </select>
           <button type="button" class="cam-btn active" data-cam="iso">3D 等轴</button>
           <button type="button" class="cam-btn" data-cam="front">正视断面</button>
           <button type="button" class="cam-btn" data-cam="top">俯视轨迹</button>
           <button type="button" class="cam-btn" data-cam="side">侧视剖面</button>
+          <button type="button" class="cam-btn" id="camFreeChip" data-cam="free" hidden>自由视角</button>
+          <button type="button" class="cam-btn" id="openGalleryBtn">场景图库 (7)</button>
           <label class="speed-box" id="speedBoxWrap" for="animSpeed" hidden>
             <span>速度</span>
             <input type="range" id="animSpeed" min="0" max="1.5" step="0.25" value="0.5">
@@ -1250,15 +1457,23 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
 
       <div class="canvas-wrap">
         <canvas id="scene3d" aria-label="特种空运三维示意"></canvas>
-        <button type="button" id="backToBlenderBtn" class="back-to-blender-pill" hidden>返回固定示意图</button>
+        <button type="button" id="backToBlenderBtn" class="back-to-blender-pill" hidden>返回当前案例棚拍图</button>
         <div class="blender-stage-layer" id="blenderLayer">
-          <img id="blenderImg" alt="特种空运固定示意图">
+          <img id="blenderImg" alt="特种空运案例棚拍 3D 实景图">
+          <div class="studio-status-overlay" id="studioStatusBox" hidden>
+            <span id="studioStatusText">正在加载棚拍 3D 视图…</span>
+            <div class="studio-status-actions" id="studioErrorActions" hidden>
+              <button type="button" class="studio-act-btn" id="btnRetryImg">重试加载</button>
+              <button type="button" class="studio-act-btn secondary" id="btnFallbackLive">切换实时 360° 模型</button>
+            </div>
+          </div>
           <div class="blender-hud-top">
-            <span class="b-chip" id="bSceneTitle">固定示意图</span>
-            <span class="b-chip green" id="bLiveVerdict">示意</span>
+            <span class="b-chip" id="bSceneTitle">案例棚拍 3D 实景</span>
+            <span class="b-chip amber" id="bLiveVerdict">案例专属参考图</span>
           </div>
           <div class="blender-hud-bottom">
             <div class="b-callout-strip" id="bCalloutStrip"></div>
+            <button type="button" class="zoom-pill-btn" id="openLightboxBtn">放大高清图</button>
           </div>
         </div>
       </div>
@@ -1270,7 +1485,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
 <span class="lg-item"><span class="lg-dot" style="background:#f59e0b"></span>待专项核查</span>
 <span class="lg-item"><span class="lg-dot" style="background:#ef4444"></span>触及限制</span>
         </div>
-        <span id="stageHintText">选择视角查看固定示意图，调整参数进入实时模型。</span>
+        <span id="stageHintText">案例专属棚拍图已与当前货物绑定；无同名图时自动切换实时模型。</span><a class="jump-docs-link" href="#manualsSection">↓ 查看下方资料表</a>
       </div>
     </div>
 
@@ -1279,9 +1494,12 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       <div>
         <div class="console-head">
           <h2>货物与工装实时调参台</h2>
-          <div class="unit-toggle" role="group" aria-label="尺寸单位切换">
-            <button type="button" class="unit-btn active" data-unit="cm">公制 cm / kg</button>
-            <button type="button" class="unit-btn" data-unit="in">英制 in / lb</button>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <div class="unit-toggle" role="group" aria-label="尺寸单位切换">
+              <button type="button" class="unit-btn active" data-unit="cm">公制 cm / kg</button>
+              <button type="button" class="unit-btn" data-unit="in">英制 in / lb</button>
+            </div>
+            <button type="button" class="reset-all-btn" id="resetAllBtn" title="重置当前案例尺寸、附加设置与全部费用输入">重置全部</button>
           </div>
         </div>
 
@@ -1291,6 +1509,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
             <select id="cargoShape" class="ctrl-select">
               <option value="radome" selected>曲壳航材 (雷达罩/短舱罩)</option>
               <option value="engine">带架航空发动机 (OEM 托架)</option>
+              <option value="pipe">圆柱管材 / 钻杆包装外廓</option>
               <option value="box">矩形设备 / 包装箱</option>
               <option value="redbag">AOG 航电箱（核对红袋）</option>
             </select>
@@ -1308,6 +1527,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
 <div id="sliders"></div>
 <details class="settings" id="airSettings">
 <summary>装板、工装与限重 <span id="airSummary"></span></summary>
+<div class="metric-lock-tip" id="airMetricTip" hidden>提示：以下展开微调项固定按公制（cm / kg / m²）录入</div>
 <div class="extra">
 <label>空运装载方式<select id="boardMode" class="ctrl-select">
 <option value="auto">自动试算</option><option value="loose">散交 · 不预设板型</option><option value="pmc">PMC · 10 尺板</option><option value="pga">20 尺板 · PGA / PGE</option><option value="multi">跨板 · 专项方案</option></select></label>
@@ -1318,11 +1538,14 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
 <label>工装最外宽（cm）<input id="jigW" type="number" min="0" max="1000" step="any" placeholder="留空按货宽估算"></label>
 <label>板厚（cm）<input id="plateH" type="number" min="0.01" max="100" step="any"></label>
 <label>含工装最外长（cm）<input id="jigL" type="number" min="0" max="3000" step="any" placeholder="留空按货长估算"></label>
+<label style="grid-column:1/-1">实际底座/枕木支承面积（m²，核机舱地板集中面载与 CV 自组板 ≤ 400 kg/m²）<input id="contactArea" type="number" min="0.01" max="100" step="any" placeholder="选填 · 货站组板核 ~976 kg/m² 分压，CV 自组板重货核 ≤ 400 kg/m²"></label>
 </div>
 <p class="reading">已包装矩形件请选包装箱，已含工装时增高填 0，重量仅加未计入部分。自动试算按长度选板，超过单板示例总重上限的货物也对照 20 尺板，AOG 箱默认散交。填入附重、板厚或总重限制后锁定当前板型。切换板型重置板重、板厚及当票限制，须重填。跨板承载不能按板数相加。</p>
 </details>
 <details class="settings" id="roadSettings">
 <summary>香港派车与实测值 <span id="roadSummary"></span></summary>
+<div class="metric-lock-tip" id="roadMetricTip" hidden>提示：以下实车微调项固定按公制（cm）录入</div>
+<div class="stale-road-banner" id="staleRoadBanner" hidden>货物或装板尺寸已变更，标黄的旧实测值待重新确认（未重核前暂停绿灯结论）。<button type="button" class="stale-clear-btn" id="btnClearStaleRoad">清空过期实测值</button></div>
 <div class="extra">
 <label>陆运状态<select id="roadMode" class="ctrl-select"><option value="jig">含工装，不含航空板</option><option value="built">连航空板上车</option></select></label>
 <label>实车总长（cm）<input type="number" min="1" max="4000" step="any" id="vehicle"></label>
@@ -1354,10 +1577,10 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
   </section>
 
   <!-- 4 reference panels Deep-Dive Tabs -->
-  <section class="manuals-section" aria-label="公开资料结构化速查表">
+  <section class="manuals-section" id="manualsSection" aria-label="公开资料结构化速查表">
     <div class="tablist-scroller" role="tablist" aria-label="公开资料深潜面板">
-      <button type="button" class="tab-btn" role="tab" id="tab-cv" aria-selected="true" data-tab="cv">① CV · 747F 门型与尺寸</button>
-      <button type="button" class="tab-btn" role="tab" id="tab-lh" aria-selected="false" data-tab="lh">② LH · 777F 与 td.Zoom</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-cv" aria-selected="true" data-tab="cv">① CV · B747F 门型与尺寸</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-lh" aria-selected="false" data-tab="lh">② LH · B777F 与 td.Zoom</button>
       <button type="button" class="tab-btn" role="tab" id="tab-ek" aria-selected="false" data-tab="ek">③ EK · AOG、危险品与费用</button>
       <button type="button" class="tab-btn" role="tab" id="tab-hk" aria-selected="false" data-tab="hk">④ 香港派车、安检与货站</button>
     </div>
@@ -1403,8 +1626,8 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       <div class="panel-inner">
         <div class="panel-header">
           <div>
-            <h3>② Lufthansa Cargo｜777F 规格与快速运输</h3>
-            <p><a href="https://www.lufthansa-cargo.com/en-US/web/guest/fleet-ulds/fleet/b777f" target="_blank" rel="noopener noreferrer">LH 777F</a> 主舱 27 个板位，最大业载约 103 t，侧门高 × 宽 120 × 142 in（304.8 × 360.68 cm），主舱 118 in（299.72 cm），具体板位须核轮廓。下表取自<a href="https://www.atlasair.com/wp-content/uploads/2023/01/777-200F-One-Sheet_012418.pdf" target="_blank" rel="noopener noreferrer">Atlas 777F 规格页 · 2018 可见表</a>，其 146.5 in 门宽不同于 LH，表格仅供教学比较，不适用于推定发动机舱内可装性。</p>
+            <h3>② Lufthansa Cargo｜B777F 规格与快速运输</h3>
+            <p><a href="https://www.lufthansa-cargo.com/en-US/web/guest/fleet-ulds/fleet/b777f" target="_blank" rel="noopener noreferrer">LH B777F</a> 主舱 27 个板位，最大业载约 103 t，侧门高 × 宽 120 × 142 in（304.8 × 360.68 cm），主舱 118 in（299.72 cm），具体板位须核轮廓。下表取自<a href="https://www.atlasair.com/wp-content/uploads/2023/01/777-200F-One-Sheet_012418.pdf" target="_blank" rel="noopener noreferrer">Atlas 777F 规格页 · 2018 可见表</a>，其 146.5 in 门宽不同于 LH，表格仅供教学比较，不适用于推定发动机舱内可装性。</p>
           </div>
         </div>
 <div class="model-note" id="lhNote"></div>
@@ -1423,7 +1646,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
 <div class="step-row"><strong>时限　</strong><a href="https://www.lufthansa-cargo.com/en/web/guest/speed-zoom" target="_blank" rel="noopener noreferrer">td.Zoom</a> 的保障受航线、机型等条件限制。<a href="https://www.lufthansa-cargo.com/zh/l/104045454" target="_blank" rel="noopener noreferrer">Emergency</a> 自 2026 年 9 月 16 日起为附加服务，按可用运力预订至对应 LAT。另核实货、关务及文件交接时间。</div>
 <div class="step-row"><strong>中转　</strong>逐段确认机型、可用门型、转运时间、装卸能力及保障安排。FRA 机坪直驳须取得当票确认。</div>
 <div class="step-row"><strong>装板　</strong><a href="https://www.lufthansa-cargo.com/documents/d/guest/brochure_pallets_containers_and_fleet#page=6" target="_blank" rel="noopener noreferrer">器材册第 6–7 页</a>列 PMC / PGE 最大总重 6,804 / 11,340 kg。PMC 可用区 304 × 231 cm，标准重 101 kg 不含网。20 尺 PGE 可用区 593 × 231 cm，标准重 539 kg 含网。以实际铭牌与装具清单为准。</div>
-<div class="step-row"><strong>自组板　</strong><a href="https://www.lufthansa-cargo.com/documents/d/guest/bup-training-manual#page=32" target="_blank" rel="noopener noreferrer">BUP500 §4.3.2</a> 中 777F 主舱 PMC / 20 尺板分别为 5,800 / 10,000 kg。按<a href="https://www.lufthansa-cargo.com/documents/d/guest/bup-training-manual" target="_blank" rel="noopener noreferrer">§2.2</a>另核超板、金属管棒等限制，勿套用于其他交运方式。</div>
+<div class="step-row"><strong>自组板　</strong><a href="https://www.lufthansa-cargo.com/documents/d/guest/bup-training-manual#page=32" target="_blank" rel="noopener noreferrer">BUP500 §4.3.2</a> 中 B777F 主舱 PMC / 20 尺板分别为 5,800 / 10,000 kg。按<a href="https://www.lufthansa-cargo.com/documents/d/guest/bup-training-manual" target="_blank" rel="noopener noreferrer">§2.2</a>另核超板、金属管棒等限制，勿套用于其他交运方式。</div>
             </div>
           </div>
         </div>
@@ -1436,7 +1659,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
         <div class="panel-header">
           <div>
             <h3>③ Emirates SkyCargo｜AOG 航材与费用试算</h3>
-            <p><a href="https://www.skycargo.com/products/specialty/aog/" target="_blank" rel="noopener noreferrer">EK AOG 产品</a>的红袋面向小于 32 kg 的紧急航材，重量只是一项条件。包装、危险品限制、延后交运窗口、机场、中转与腹舱或主舱逐段确认。<a href="https://www.skycargo.com/media-centre/emirates-skycargo-scales-global-freighter-network-backed-by-expanding-fleet/" target="_blank" rel="noopener noreferrer">2026 年 12 月机队公告</a>也列有 777-300ERSF。HKG–DWC–AMD 仅为教学假设。</p>
+            <p><a href="https://www.skycargo.com/products/specialty/aog/" target="_blank" rel="noopener noreferrer">EK AOG 产品</a>的红袋面向小于 32 kg 的紧急航材，重量只是一项条件。包装、危险品限制、延后交运窗口、机场、中转与腹舱或主舱逐段确认。<a href="https://www.skycargo.com/media-centre/emirates-skycargo-scales-global-freighter-network-backed-by-expanding-fleet/" target="_blank" rel="noopener noreferrer">2026 年 12 月机队公告</a>也列有 B777-300ERSF。HKG–DWC–AMD 仅为教学假设。</p>
           </div>
         </div>
 <p class="reading">核查依据　<a href="https://www.caac.gov.cn/xxgk/fdzdgknr/tzgg/art/2026/art_912157065.html" target="_blank" rel="noopener noreferrer">民航局 2026 年目录</a> · <a href="https://www.caac.gov.cn/cms_files/filemanager/2113174473/caachistory/XXGK/XXGK/TZTG/202601/P020260525415091448144.pdf#page=109" target="_blank" rel="noopener noreferrer">车辆 p.109</a> · <a href="https://www.caac.gov.cn/cms_files/filemanager/2113174473/caachistory/XXGK/XXGK/TZTG/202601/P020260525415091448144.pdf#page=135" target="_blank" rel="noopener noreferrer">发动机 p.135</a> · <a href="https://www.iata.org/contentassets/05e6d8742b0047259bf3a700bc9d42b9/lithium-battery-guidance-document.pdf" target="_blank" rel="noopener noreferrer">IATA 2026 电池指南</a>。须结合当期 ICAO 技术细则、IATA DGR、国家及航司差异，不能仅凭部件名称定类。</p>
@@ -1472,7 +1695,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
               <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee1"> 外场随车吊/重型吊机</span><input type="number" id="fee1" class="fee-num" value="3800" min="0" step="0.01" aria-label="吊机费港币" style="width:74px;text-align:right;font-weight:700;border:1px solid #cbd5e1;border-radius:4px;padding:2px 4px;"></label>
               <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee2"> 合规垫木与斜托</span><input type="number" id="fee2" class="fee-num" value="2600" min="0" step="0.01" aria-label="方木工装费港币" style="width:74px;text-align:right;font-weight:700;border:1px solid #cbd5e1;border-radius:4px;padding:2px 4px;"></label>
               <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee3"> 20尺板特种打板与绑带</span><input type="number" id="fee3" class="fee-num" value="2200" min="0" step="0.01" aria-label="特种打板费港币" style="width:74px;text-align:right;font-weight:700;border:1px solid #cbd5e1;border-radius:4px;padding:2px 4px;"></label>
-              <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee4"> 气垫/矮排专车与办证</span><input type="number" id="fee4" class="fee-num" value="3200" min="0" step="0.01" aria-label="专车与办证费港币" style="width:74px;text-align:right;font-weight:700;border:1px solid #cbd5e1;border-radius:4px;padding:2px 4px;"></label>
+              <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee4"> 矮排/气垫专车、TD 290 与护送车</span><input type="number" id="fee4" class="fee-num" value="3200" min="0" step="0.01" aria-label="专车与办证费港币" style="width:74px;text-align:right;font-weight:700;border:1px solid #cbd5e1;border-radius:4px;padding:2px 4px;"></label>
             </div>
             <div style="margin-top:8px;font-size:12px;font-weight:800;color:var(--accent);" id="feeSumOut">
               地面项目合计 HK$0
@@ -1488,7 +1711,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
         <div class="panel-header">
           <div>
             <h3>④ 香港陆运｜TD 290、安检与 Hactl 交接</h3>
-            <p><a href="https://www.td.gov.hk/filemanager/common/td290_chi.pdf#page=7" target="_blank" rel="noopener noreferrer">TD 290 签发及许可条件</a> · <a href="https://www.td.gov.hk/tc/road_safety/road_users_code/index/chapter_6_for_professional_drivers/loads_/" target="_blank" rel="noopener noreferrer">运输署道路守则</a> · <a href="https://www.td.gov.hk/filemanager/common/td341_2_2026.pdf#page=3" target="_blank" rel="noopener noreferrer">服务收费表</a>。申请费参考 HK$240，提交时复核。按中重型非拖车货车示例，申请须核登记车主或书面授权、第三者保险、警示及护送条件。拖车和其他车种另核。</p>
+            <p><a href="https://www.td.gov.hk/filemanager/common/td290_chi.pdf#page=7" target="_blank" rel="noopener noreferrer">TD 290 签发及许可条件</a> · <a href="https://www.td.gov.hk/tc/road_safety/road_users_code/index/chapter_6_for_professional_drivers/loads_/" target="_blank" rel="noopener noreferrer">运输署道路守则</a> · <a href="https://www.td.gov.hk/filemanager/common/td341_2_2026.pdf#page=3" target="_blank" rel="noopener noreferrer">服务收费表</a>。申请费参考 HK$240（提交时复核）。按 TD 290 第 7 页签发条件第 (二)–(三) 条，申请车辆须为中型或重型货车（有无挂接拖车均可），车总长 ≥ 9.1 m（前伸 > 2 m 或后伸 > 3 m 且无法避免时 ≥ 10 m；仅规例第 55(1)(a) 条 1.5 m 前伸豁免条款限定非拖车）。许可证条件第 (四)–(六) 及 (九) 条要求配备装琥珀色闪灯及警示牌的前后护送车辆、尾挂 ≥ 1 m² 红旗（夜间前白后红灯），且驶入青马管制区、隧道及机场受管制路段须预先获批。</p>
           </div>
         </div>
 
@@ -1511,7 +1734,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
           <div class="sub-box">
             <h4>货站及安检核对清单</h4>
             <div class="step-list">
-<div class="step-row"><strong>货站　</strong><a href="https://cargo.hactl.com/site/zh-CN/overview.html" target="_blank" rel="noopener noreferrer">COSAC-Mobile</a> 支持车辆预登记、叫车及 X 光预约。核当班实际处理货站、<a href="https://www.hactl.com/en/stories/aero-engines-get-a-boost/" target="_blank" rel="noopener noreferrer">特殊货物设施</a>、外场吊装预约、夜间窗口及交仓时限。</div>
+<div class="step-row"><strong>过港与进仓　</strong>珠三角货源经 HKG 出运时，常规中港两地牌封闭厢车门框内宽/内高仅约 2.35–2.40 m，超规件须提前筹划中港特种敞口平板批文或内河驳船至香港码头换本地随车吊/矮排车。香港货站多层盘道限高常严于道路 4.60 m（部分约 4.2–4.5 m），超大件与随车吊禁上普通多层散货月台，须通过 <a href="https://cargo.hactl.com/site/zh-CN/overview.html" target="_blank" rel="noopener noreferrer">COSAC-Mobile</a> 及当班货站提前预约<strong>地面层重货/超大件外场吊装交收位</strong>（<a href="https://www.hactl.com/en/stories/aero-engines-get-a-boost/" target="_blank" rel="noopener noreferrer">特殊货物设施</a>）并叠算夜间交仓截止时限。</div>
 <div class="step-row"><strong>香港安检　</strong><a href="https://www.cad.gov.hk/application/PCA/FAQs.pdf#page=6" target="_blank" rel="noopener noreferrer">香港民航处 RACSF 问答 13–14</a> 规定以 X 光为主。无法再拆小过机的超规件一般可考虑 ETD，须按获批场所程序处理。无法有效检查时不得放行。</div>
 <div class="step-row"><strong>内地安检　</strong>按<a href="https://xxgk.mot.gov.cn/2020/gz/202112/t20211227_3633450.html" target="_blank" rel="noopener noreferrer">《民用航空安全检查规则》第 49 条</a>，单体超大、超重等无法通过航空货物安检设备检查的适用航空货物，装机前应隔离停放至少 24 小时，并实施爆炸物探测检查。航空危险品另核适用要求。</div>
 <div class="step-row"><strong>地面交接　</strong>地面板车与航空 ULD 分开核定。以设备铭牌、实际总重、起降站装卸能力及承运人批准的作业方案为准。</div>
@@ -1525,7 +1748,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
   </section>
 
   <footer class="footer-note">
-公开资料与模型假设已分开标示，示意数字以航司确认为准。资料核对日期为 2026 年 12 月 23 日。每个航段需核实执飞机型、可用舱位、包装后实测三视图、支点与重心、装载路径、中转保障和书面接受。
+公开资料与模型假设已分开标示，示意数字以航司确认为准。资料核对日期为 2026 年 12 月 24 日。每个航段需核实执飞机型、可用舱位、包装后实测三视图、支点与重心、装载路径、中转保障和书面接受。
   </footer>
   <section class="next-actions-bar" aria-label="站内关联阅读与实务工具">
     <div class="next-actions-text">
@@ -1551,17 +1774,44 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       <a href="routes.html">全球航线库</a>
       <a href="tools.html">学习工具</a>
       <a href="wechat.html">关于与联系</a>
+      <button type="button" class="frz-footer-fb-btn" data-open-feedback="" data-fb-tab="board" data-fb-scope="超大货与航材 3D 装载初筛">校准看板 · 纠错反馈</button>
       <a href="https://www.linkedin.com/in/%E7%91%9E%E6%99%BA-%E5%86%AF-088648386/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
     </div>
   </div>
 </footer>
+
+<dialog class="studio-lightbox" id="studioLightbox" aria-labelledby="lbTitle">
+  <div class="lb-head">
+    <strong id="lbTitle">典型场景棚拍 3D 参考图库（独立于当前录入参数）</strong>
+    <button type="button" class="lb-close-btn" id="closeLightboxBtn">关闭预览</button>
+  </div>
+  <div class="lb-tabs" id="lbTabs" role="tablist" aria-label="7 组典型特种货棚拍参考图"></div>
+  <img id="lbImg" class="lb-img" alt="特种货棚拍 3D 高清参考图" hidden>
+</dialog>
 
 <script>
 (() => {
   'use strict';
 
 
-  const BLENDER_RENDERS = {"cv": {"iso": "media/oversize-aog/cv_iso.webp", "front": "media/oversize-aog/cv_front.webp", "top": "media/oversize-aog/cv_top.webp", "side": "media/oversize-aog/cv_side.webp"}, "lh": {"iso": "media/oversize-aog/lh_iso.webp", "front": "media/oversize-aog/lh_front.webp", "top": "media/oversize-aog/lh_top.webp", "side": "media/oversize-aog/lh_side.webp"}, "ek": {"iso": "media/oversize-aog/ek_iso.webp", "front": "media/oversize-aog/ek_front.webp", "top": "media/oversize-aog/ek_top.webp", "side": "media/oversize-aog/ek_side.webp"}, "hk": {"iso": "media/oversize-aog/hk_iso.webp", "front": "media/oversize-aog/hk_front.webp", "top": "media/oversize-aog/hk_top.webp", "side": "media/oversize-aog/hk_side.webp"}};
+  const STUDIO_CATALOG = {
+    radome_ek:     { src: 'media/oversize-aog/radome_ek.webp',     bg: '#0e1720', label: '案例 1 · 20尺板四垫木斜托雷达罩组板' },
+    radome_lh:     { src: 'media/oversize-aog/radome_lh.webp',     bg: '#080f19', label: '案例 1 · B777F 侧门 20尺板斜进转弯核查' },
+    radome_hk:     { src: 'media/oversize-aog/radome_hk.webp',     bg: '#0d1720', label: '案例 1 · 港式随车吊过限高架与 Hactl 板车' },
+    pipe_cv:       { src: 'media/oversize-aog/pipe_cv.webp',       bg: '#0e1720', label: '案例 2 · B747-8F 掀机头鼻门直进 8.2m 钻杆' },
+    tall_q7_lh:    { src: 'media/oversize-aog/tall_q7_lh.webp',    bg: '#0a1117', label: '案例 3 · B777F 侧门高装车装载 282cm 超高箱' },
+    engine_cv:     { src: 'media/oversize-aog/engine_cv.webp',     bg: '#0a1117', label: '案例 4 · B747-8F 鼻门高装车装载 258cm 带架发动机' },
+    overheight_hk: { src: 'media/oversize-aog/overheight_hk.webp', bg: '#0d141a', label: '案例 5 · 香港 4.70m 高车超高受阻 vs 矮排车' }
+  };
+
+  // Strict (presetKey -> scene -> studioKey) mapping so a wrong cargo image NEVER appears!
+  const CASE_SCENE_STUDIO = {
+    pdf_radome:    { ek: 'radome_ek', lh: 'radome_lh', hk: 'radome_hk' },
+    cv_nose_pipe:  { cv: 'pipe_cv' },
+    lh_tall_q7:    { lh: 'tall_q7_lh' },
+    wide_engine:   { cv: 'engine_cv' },
+    hk_overheight: { hk: 'overheight_hk' }
+  };
 
   const TRUCKS = {
     crane:  { name: '随车吊平板车', deckCm: 125, bedLenCm: 720, vehicleLenCm: 1050, baseWidCm: 250 },
@@ -1569,35 +1819,22 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     lowbed: { name: '矮排特种平板车', deckCm: 85, bedLenCm: 920, vehicleLenCm: 1250, baseWidCm: 250 }
   };
 
-  // 6 illustrative presets
   const PRESETS = {
-    pdf_radome: {
-      shape: 'radome', truck: 'crane', len: 420, wid: 285, hgt: 114, tilt: 40, wgt: 1350, scene: 'ek'
-    },
-    cv_nose_pipe: {
-      shape: 'box', truck: 'lowbed', len: 820, wid: 195, hgt: 210, tilt: 0, wgt: 7800, scene: 'cv'
-    },
-    lh_tall_q7: {
-      shape: 'box', truck: 'lowbed', len: 295, wid: 215, hgt: 268, tilt: 0, wgt: 4200, scene: 'lh'
-    },
-    ek_red_bag: {
-      shape: 'redbag', truck: 'normal', len: 58, wid: 42, hgt: 35, tilt: 0, wgt: 24, scene: 'ek'
-    },
-    wide_engine: {
-      shape: 'engine', truck: 'lowbed', len: 465, wid: 258, hgt: 222, tilt: 0, wgt: 6900, scene: 'cv'
-    },
-    hk_overheight: {
-      shape: 'box', truck: 'normal', len: 520, wid: 295, hgt: 325, tilt: 0, wgt: 9500, scene: 'hk'
-    }
+    pdf_radome:    { shape: 'radome', truck: 'crane',  len: 420, wid: 285, hgt: 114, tilt: 40, wgt: 1350, scene: 'ek' },
+    cv_nose_pipe:  { shape: 'pipe',   truck: 'lowbed', len: 820, wid: 195, hgt: 210, tilt: 0,  wgt: 7800, scene: 'cv' },
+    lh_tall_q7:    { shape: 'box',    truck: 'lowbed', len: 295, wid: 215, hgt: 268, tilt: 0,  wgt: 4200, scene: 'lh' },
+    wide_engine:   { shape: 'engine', truck: 'lowbed', len: 465, wid: 258, hgt: 222, tilt: 0,  wgt: 6900, scene: 'cv' },
+    hk_overheight: { shape: 'box',    truck: 'normal', len: 520, wid: 295, hgt: 325, tilt: 0,  wgt: 9500, scene: 'hk' }
   };
-
 
   const state = {
     unit: 'cm',
     renderMode: 'blender',
+    userPinnedLive: false,
     camKey: 'iso',
+    cvRoute: 'auto',
     scene: 'ek',
-    activeTab: 'cv',
+    activeTab: 'ek',
     shape: 'radome',
     truck: 'crane',
     lenCm: 420,
@@ -1613,8 +1850,15 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     activePresetKey: 'pdf_radome'
   };
 
+  const staleRoadFields = new Set();
+
+  function getMatchedStudioKey() {
+    if (!state.activePresetKey) return null;
+    const map = CASE_SCENE_STUDIO[state.activePresetKey];
+    return (map && map[state.scene]) || null;
+  }
+
   // Atlas Air, 2018 one-sheets. All coordinates and limits in inches.
-  // These tables are displayed separately from operator-specific checks.
   const WIDTHS=[10,20,30,40,50,60,70,80,90,100,110,120,130,140];
   const TABLE747={widths:[...WIDTHS.slice(0,-1),134],rows:[
     [96, 600,600,517,447,395,355,323,297,275,254,232,213,196,192],
@@ -1649,30 +1893,34 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
   const toDisplayFactor=k=>state.unit==='cm'||k==='Tilt'?1:k==='Wgt'?0.45359237:2.54;
   const displayUnit=k=>k==='Tilt'?'°':k==='Wgt'?(state.unit==='cm'?'kg':'lb'):(state.unit==='cm'?'cm':'in');
   const lengthOf=(val)=>val*2.54;
+
   function sideLookup(table,h,w,l){
     const row=table.rows.findIndex(r=>!exceeds(h,lengthOf(r[0])));
     const col=table.widths.findIndex(k=>!exceeds(w,lengthOf(k)));
-    if(row<0||col<0)return {row,col,note:'超出表格范围，需专项评估',css:''};
+    if(row<0||col<0)return {row,col,over:false,note:'超出表格范围，需专项评估',css:''};
     const value=table.rows[row][col+1];
-    if(value===null)return {row,col,note:'该档无公开值，需专项评估',css:'cell-missing'};
+    if(value===null)return {row,col,over:false,note:'该档无公开值，需专项评估',css:'cell-missing'};
     const max=lengthOf(value);
     const over=exceeds(l,max);
-    return {row,col,max,note:fmtDim(l)+(over?' 超过':' 未超过')+'参考长度 '+fmtDim(max),css:over?'cell-over':'cell-active'};
+    return {row,col,max,over,note:fmtDim(l)+(over?' 超过':' 未超过')+'参考长度 '+fmtDim(max),css:over?'cell-over':'cell-active'};
   }
+
+  // Preserves 6,795 kg + 120 kg = 6,915 kg > 6,804 kg regression check while surfacing explicit board-upgrade explanation above 6,804 kg
   function getBoard(){
     if(input('boardMode')!=='auto')return input('boardMode');
     if(state.shape==='redbag')return 'loose';
     const len=Math.max(state.lenCm,num('jigL'));
     if(len>606)return 'multi';
-    return len>318||state.wgtKg>6804?'pga':'pmc';
+    return len>318||exceeds(state.wgtKg,6804)?'pga':'pmc';
   }
+
   const boards={
     loose:{name:'散交待配',l:0,w:0,h:0,tare:0,mgw:null},
     pmc:{name:'PMC',l:318,w:244,h:4,tare:120,mgw:6804},
     pga:{name:'20 尺板',l:606,w:244,h:6,tare:500,mgw:11340},
     multi:{name:'跨板待设计',l:0,w:244,h:6,tare:null,mgw:null}
   };
-  // Gross input always includes the jig and packaging, never the air pallet.
+
   function computeEffectiveEnvelope(){
     const {shape,lenCm,widCm:w,hgtCm:h,tiltDeg}=state;
     const rad=tiltDeg*Math.PI/180,c=Math.cos(rad),s=Math.sin(rad);
@@ -1682,8 +1930,9 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     const effNetHgt=curved?a*s+Math.hypot(a*s,h*c):w*s+h*c;
     const effWid=Math.max(surfaceWidth,num('jigW'));
     const cargoL=Math.max(lenCm,num('jigL'));
-    const jigHgtCm=num('jig',tiltDeg?14:curved||shape==='box'?10:0);
+    const jigHgtCm=num('jig',tiltDeg?14:curved||shape==='box'||shape==='pipe'?10:0);
     const mode=getBoard(),board=boards[mode],loose=mode==='loose',multi=mode==='multi';
+    const weightTriggeredPga=input('boardMode')==='auto'&&mode==='pga'&&!exceeds(cargoL,318)&&exceeds(state.wgtKg,6804);
     const uldTare=loose?0:num('tare',board.tare);
     const uldHgtCm=loose?0:num('plateH',board.h);
     const mgw=board.mgw==null?null:Math.min(board.mgw,num('mgw',board.mgw));
@@ -1692,19 +1941,31 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     const L=Math.max(cargoL,board.l), W=Math.max(effWid,board.w);
     const gross=uldTare==null?null:plus(state.wgtKg,uldTare);
     const over=mgw!=null&&gross!=null&&exceeds(gross,mgw);
-    const overhang=!loose&&!multi&&(exceeds(effWid,board.w)||exceeds(cargoL,board.l));
+    const lateralOverhang=!loose&&!multi&&exceeds(effWid,board.w);
+    const longOverhang=!loose&&!multi&&exceeds(cargoL,board.l);
+    const overhang=lateralOverhang||longOverhang;
     const bup=input('bup')==='yes'&&!loose;
     const isAog=shape==='redbag';
     const redWeight=isAog&&state.wgtKg<32;
-    return {mode,board,loose,multi,uldTare,uldHgtCm,mgw,overhang,totalAirHgt,roadCargoHgt,
-      gross,over,effWid,effNetHgt,surfaceWidth,cargoL,L,W,jigHgtCm,bup,isAog,redWeight};
+    // Passenger widebody belly lower-deck physical watershed (~160 cm doorway height, max 10-ft PMC 318x244 cm, ~5,090 kg contour limit)
+    const bellyReasons=[];
+    if(exceeds(totalAirHgt,160))bellyReasons.push('高 '+fmtDim(totalAirHgt)+' > 160 cm 下舱门线');
+    if(exceeds(L,318))bellyReasons.push('长 '+fmtDim(L)+' 超下舱 10 尺板位');
+    if(exceeds(W,244))bellyReasons.push('宽 '+fmtDim(W)+' 超标准板宽');
+    if(gross!=null&&exceeds(gross,5090))bellyReasons.push('总重超下舱常规板限');
+    const mainDeckOnly=bellyReasons.length>0;
+    return {mode,board,loose,multi,weightTriggeredPga,uldTare,uldHgtCm,mgw,lateralOverhang,longOverhang,overhang,totalAirHgt,roadCargoHgt,
+      gross,over,effWid,effNetHgt,surfaceWidth,cargoL,L,W,jigHgtCm,bup,isAog,redWeight,mainDeckOnly,bellyReasons};
   }
+
   function roadRules(e){
     const trk=TRUCKS[state.truck];
     const built=input('roadMode')==='built'&&!e.loose;
     const l=built?e.L:e.cargoL;
-    const w=Math.max(trk.baseWidCm,built?e.W:e.effWid);
-    const h=trk.deckCm+(built?e.totalAirHgt:e.roadCargoHgt);
+    const cargoReqW=built?e.W:e.effWid;
+    const cargoReqH=built?e.totalAirHgt:e.roadCargoHgt;
+    const w=Math.max(trk.baseWidCm,cargoReqW);
+    const h=trk.deckCm+cargoReqH;
     const guessRear=Math.max(0,l-trk.bedLenCm);
     const front=num('front'),rear=num('rear',guessRear),width=num('roadW',w),height=num('roadH',h);
     const length=num('vehicle',trk.vehicleLenCm);
@@ -1712,103 +1973,311 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     const high=exceeds(height,460);
     const required=exceeds(front,200)||exceeds(rear,300)?1000:910;
     const short=(wide||long)&&exceeds(required,length);
+    const hasStale=staleRoadFields.size>0;
+    const bedExceedWithManualRear=input('rear')!==''&&input('vehicle')===''&&exceeds(l-front-rear,trk.bedLenCm);
+    const conflict=exceeds(l,length+front+rear)||exceeds(cargoReqW,width)||exceeds(cargoReqH,height);
     const notes=[];
     if(high)notes.push('超高 '+meters(height)+' > 4.60 m');
     if(wide)notes.push('超宽 '+meters(width));
     if(exceeds(front,150))notes.push('前伸 '+meters(front));
     if(exceeds(rear,140))notes.push('后伸 '+meters(rear));
     if(short)notes.push('车长 '+meters(length)+' < '+meters(required));
-    const conflict=exceeds(l,length+front+rear)||exceeds(w,width)||exceeds(h,height);
-    if(conflict)notes.push('录入值小于模型所需外廓，请核装车图');
-    const tier=high||short?'fail':wide||long||conflict?'warn':'pass';
-    const tag=short?'车型不符':high?'超高待重配':wide||long?'核办 TD 290':conflict?'数据待核':'尺寸初筛';
+    if(hasStale)notes.push('货物尺寸已改，旧实测项待重核（模型估后伸 '+meters(guessRear)+'）');
+    else if(bedExceedWithManualRear)notes.push('货长 '+meters(l)+' 超示例货床 '+meters(trk.bedLenCm)+'（模型估后伸 '+meters(guessRear)+'），请核实车货床与装车图');
+    if(conflict)notes.push('录入值小于货物所需物理外廓，请核装车图');
+    const tier=high||short?'fail':wide||long||conflict||hasStale||bedExceedWithManualRear?'warn':'pass';
+    const tag=short?'车型不符':high?'超高待重配':hasStale?'实测待重核':wide||long?'核办 TD 290':conflict||bedExceedWithManualRear?'数据待核':'尺寸初筛';
     const text=(notes.length?notes.join('，'):'宽 '+meters(width)+'，高 '+meters(height)+'，未触发所列尺寸阈值')+'。'+
-      (wide||long?'须核办 TD 290。':'')+(high?'调整装载方案后重新实测。':'请复核车种、实测尺寸及沿途净空。');
-    return {trk,built,l,w,h,guessRear,width,height,front,rear,length,wide,high,long,short,required,conflict,tier,tag,text};
+      (wide||long?'须核办 TD 290（配前后闪灯护送车并预批青马/机场管制路）。':'')+(high?'调整装载方案后重新实测。':hasStale?'请更新或清空标黄的旧实测值。':'进货站禁上多层散货盘道，超规车须预约地面层超大件交收位。');
+    const overCrossBorderBox=exceeds(cargoReqW,235)||exceeds(cargoReqH,238)||exceeds(l,720);
+    return {trk,built,l,w,h,cargoReqW,cargoReqH,guessRear,width,height,front,rear,length,wide,high,long,short,required,conflict,hasStale,bedExceedWithManualRear,overCrossBorderBox,tier,tag,text};
   }
+
   function evaluateAllManuals(){
     const env=computeEffectiveEnvelope(),e=env;
     const road=roadRules(e);
+    const cvH=exceeds(e.totalAirHgt,118*2.54),noseHigh=exceeds(e.totalAirHgt,98*2.54),noseBand96to98=!noseHigh&&exceeds(e.totalAirHgt,96*2.54);
     const nose=NOSE.find(([height])=>!exceeds(e.totalAirHgt,height*2.54));
-    const noseOut=!nose||exceeds(e.W,nose[1]*2.54);
+    // Fix 96-98 in critical band: do NOT mark noseOut=true merely because NOSE table ends at 96 in; check width against 96-in arch top width (106 in)
+    const noseOut=noseHigh?false:(noseBand96to98?exceeds(e.W,106*2.54):(!nose||exceeds(e.W,nose[1]*2.54)));
     const cvSide=sideLookup(TABLE747,e.totalAirHgt,e.W,e.L);
     const lhSide=sideLookup(TABLE777,e.totalAirHgt,e.W,e.L);
+    const pivotEntered=num('pivotKg');
     const volWeightKg=e.cargoL*e.effWid*e.roadCargoHgt/num('divisor',6000);
-    const cost=Math.max(state.wgtKg,volWeightKg,num('pivotKg'));
+    const cost=Math.max(state.wgtKg,volWeightKg,pivotEntered);
     const tags={};
     const desc=[];
     if(e.over)desc.push('含板 '+fmtWgt(e.gross)+' 超限 '+fmtWgt(e.gross-e.mgw));
-    if(e.multi)desc.push('跨板载荷及联锁方案待设计');
-    if(e.overhang)desc.push('外廓超板底'+(exceeds(e.effWid,e.board.w)?'，居中时每侧约 '+fmtDim((e.effWid-e.board.w)/2):'，请核纵向外伸'));
-    if(e.mode==='pga'&&input('tare')==='')desc.push('按示例附重 500 kg 试算，LH PGE 含网标准重另按 539 kg 对照');
+    if(e.weightTriggeredPga)desc.push('因货重超单块 PMC 6,804 kg 自动改按 20 尺板试算（新增示例附重 500 kg，板位基重另核）');
+    if(e.multi)desc.push('跨板载荷、鞍座支承及联锁方案待设计（计费按实占多板位基重核收）');
+    if(e.overhang)desc.push('外廓超板底'+(e.lateralOverhang?'，横向每侧约 '+fmtDim((e.effWid-e.board.w)/2)+'（主舱双排并列可能废掉隔壁板位加收死舱基重）':'，请核纵向外伸与安全空位费'));
+    if(e.mainDeckOnly)desc.push('禁配客机腹舱（'+e.bellyReasons[0]+'），全航程各段须锁 Freighter main-deck');
+    if(e.mode==='pga'&&!pivotEntered)desc.push('20 尺板独占双板位，报价切勿仅按裸体积重 '+fmtWgt(cost)+'，须核航司 20 尺整板底重');
+    if(e.mode==='pga'&&input('tare')===''&&!e.weightTriggeredPga)desc.push('按示例附重 500 kg 试算，LH PGE 含网标准重另按 539 kg 对照');
     if(e.mode==='pmc'&&input('tare')==='')desc.push('附重按 120 kg 示例，待核板、网、垫材清单');
     if(e.isAog)desc.push(e.redWeight?'小于 32 kg，仅符合红袋重量条件':'未满足红袋 <32 kg 条件');
-    if(state.shape==='engine')desc.push('发动机须核燃料、残留物及托架');
+    if(state.shape==='engine')desc.push('发动机须核燃料、残留物、准装机型表及原厂托架');
     if(state.tiltDeg>0)desc.push('须核实允许倾斜方向、重心及支点');
     if(e.loose&&input('bup')==='yes')desc.push('散交未指定板型，不能校核自组板条件');
+
     const grossMsg=e.over?'含板总重 '+fmtWgt(e.gross)+'，超出 '+fmtWgt(e.mgw)+' 限制 '+fmtWgt(e.gross-e.mgw)+'。':'';
-    const common=e.multi?'跨板方案待核。':e.overhang?'货件超板底，须专项核查。':'';
-    function carrier(id,title,checks,info){
+    const common=e.multi?'跨板方案待核。':e.overhang?'货件超板底（另核隔壁死舱位）。':'';
+    function carrier(id,title,checks,info,failTag='触及限制',hardReject=false){
       const violations=checks.filter(Boolean);
       if(e.over)violations.unshift(grossMsg);
       const tier=violations.length?'fail':'warn';
-      tags[id]={tier,tag:e.over?'含板超重':violations.length?'触及限制':title,text:violations.join('')+common+info};
+      const tail=hardReject?'':(common+info);
+      tags[id]={tier,tag:e.over?'含板超重':violations.length?failTag:title,text:violations.join('')+tail};
     }
+
     const lhPge=e.mode==='pga'&&input('tare')==='';
     const lhGross=lhPge?plus(state.wgtKg,539):e.gross;
+    const cvBupLim=e.mode==='pmc'?6800:11340;
+    const lhBupLim=e.mode==='pmc'?5800:10000;
+
     function bupLimit(id){
       if(!e.bup||e.multi)return '';
-      const limit=id==='Cv'?(e.mode==='pmc'?6800:11340):(e.mode==='pmc'?5800:10000);
-      return exceeds(id==='Lh'?lhGross:e.gross,limit)?'超自组板 '+fmtWgt(limit)+' 限制。':'';
+      const limit=id==='Cv'?cvBupLim:lhBupLim;
+      const gVal=id==='Lh'?lhGross:e.gross;
+      return gVal!=null&&exceeds(gVal,limit)?'超自组板 '+fmtWgt(limit)+' 限制。':'';
     }
-    const cvH=exceeds(e.totalAirHgt,118*2.54),noseHigh=exceeds(e.totalAirHgt,98*2.54);
-    carrier('Cv','门型待核',[bupLimit('Cv'),cvH?'高于主舱 118 in 示意轮廓。':''],
-      (noseHigh?'高于鼻门 98 in 开口。':noseOut?'鼻门超参考范围。':'鼻门需核拱顶及轨道。')+
-      '侧门另核转弯与板位。');
+
+    // Universal Floor Area Load / Spreader Shoring Check (active across ALL modes including GHA build & multi-pallet!) + CV BUP 400 kg/m2 rule
+    const enteredArea=num('contactArea',0);
+    const loadMassKg=e.gross!=null?e.gross:state.wgtKg;
+    let floorLoadWarnAll='';
+    let cvBupFootprintFail='';
+    let cvBupFootprintInfo='';
+    if(enteredArea>0){
+      const loadPerSqm=loadMassKg/enteredArea;
+      if(exceeds(loadPerSqm,976)){
+        floorLoadWarnAll='按支承面折算集中面载 '+fmt(loadPerSqm,0)+' kg/m² 超货机主舱常规 ~976 kg/m²（200 lb/ft²）基准，须加铺通长枕木或钢梁跨机身地板梁分压，否则易被退仓。';
+        desc.unshift('集中面载 '+fmt(loadPerSqm,0)+' kg/m² > 主舱 ~976 kg/m² 基准，须加铺通长分压枕木');
+      }else if(!e.mainDeckOnly&&exceeds(loadPerSqm,732)){
+        floorLoadWarnAll='面载 '+fmt(loadPerSqm,0)+' kg/m² 超客机下货舱常规 ~732 kg/m²（150 lb/ft²）基准，若配客班 belly 须加铺分压垫木。';
+      }
+      if(e.bup&&!e.multi&&e.gross!=null){
+        const cvLoad=e.gross/enteredArea;
+        if(exceeds(cvLoad,400)){
+          cvBupFootprintFail='按支承面折算 '+fmt(cvLoad,0)+' kg/m² 超 CV 自组板重货 400 kg/m² 条件（除非与当地办事处另有约定）。';
+        }else{
+          cvBupFootprintInfo='支承面折算 '+fmt(cvLoad,0)+' kg/m²（≤ 400 kg/m²）。';
+        }
+      }
+    }else{
+      if(e.bup&&!e.multi&&e.gross!=null){
+        const boardArea=(e.board.l*e.board.w)/10000;
+        const reqArea400=e.gross/400;
+        const fullBoardLoad=e.gross/boardArea;
+        cvBupFootprintInfo='CV 自组板重货另核可用支承面 ≤ 400 kg/m²（需 ≥ '+fmt(reqArea400,2)+' m²'+(exceeds(fullBoardLoad,400)?'，整板满铺约 '+fmt(fullBoardLoad,0)+' kg/m² 已超该值':'')+'，除非与当地办事处另有约定）。';
+      }else if(loadMassKg>=2500){
+        const minMainDeckArea=loadMassKg/976;
+        desc.push('重货防四脚点载：按主舱 ~976 kg/m² 基准至少需铺设 ≥ '+fmt(minMainDeckArea,2)+' m² 分压枕木面');
+      }
+    }
+
+    const cvSideLoose=sideLookup(TABLE747,e.roadCargoHgt,e.effWid,e.cargoL);
+    const cvSideBothOver=cvSide.css!=='cell-active'&&cvSideLoose.css!=='cell-active';
+    const cvTurnFail=Boolean(cvSide.over&&cvSideLoose.over);
+    const cvBothDoorsBlocked=(noseHigh||noseOut)&&cvTurnFail;
+    const cvNoseOnlyOk=!noseHigh&&!noseOut&&cvTurnFail;
+    carrier('Cv',cvNoseOnlyOk?'仅限鼻门直进':'门型待核',[
+      bupLimit('Cv'),
+      cvBupFootprintFail,
+      cvH?'高于主舱 118 in 示意轮廓。':'',
+      cvBothDoorsBlocked?'高或宽超 B747F 鼻门，且货长 '+fmtDim(e.cargoL)+' 超 B747F 侧门转弯上限（无板 '+fmtDim(cvSideLoose.max)+'），常规波音货机双门均受阻。':''
+    ],
+      floorLoadWarnAll+cvBupFootprintInfo+
+      (noseHigh?'高于鼻门 98 in 开口（改核 340×305 cm 主舱侧门）。':noseBand96to98?'高处 96–98 in 临界区（超 Atlas 96 in 直放表，未超 CV -8F 98 in 门框，须专项送审拱顶净空）。':noseOut?'宽超鼻门该高度档拱形参考宽（改核 340×305 cm 主舱侧门）。':'鼻门需核拱顶及轨道。')+
+      (cvTurnFail?'侧门转弯超限（无板上限 '+fmtDim(cvSideLoose.max)+'），严禁配纯侧门航班，须锁 B747F 鼻门直进。':cvSideBothOver?'侧门超同机型参考表，优先核鼻门直进。':'侧门另核转弯与板位。'),
+      cvBothDoorsBlocked?'鼻侧双门超限':'触及限制',
+      cvBothDoorsBlocked);
+
     const lhHeight=exceeds(e.totalAirHgt,118*2.54);
     const lhWidth=exceeds(e.W,142*2.54);
     const area=e.mode==='pmc'?[304,231]:e.mode==='pga'?[593,231]:null;
     const outside=area&&(exceeds(e.cargoL,area[0])||exceeds(e.effWid,area[1]));
-    carrier('Lh',e.isAog?'时限待核':'装载待核',[bupLimit('Lh'),lhPge&&exceeds(lhGross,e.mgw)?'PGE 含网对照 '+fmtWgt(lhGross)+' 超限。':'',lhHeight?'含装具高 '+fmtDim(e.totalAirHgt)+' 超主舱 '+fmtDim(118*2.54)+'。':'',
-      lhWidth?'当前方向宽超侧门 142 in。':'',e.bup&&e.overhang?'自组板外伸受限。':''],
-      (outside?'外廓超 LH 同规格板可用区。':'')+(e.isAog?'td.Zoom 另核航段、运力和 LAT。':'核实板位轮廓、转弯及作业方式。'));
-    carrier('Ek',e.redWeight?'红袋仅核重量':'逐段核实',[],
+    const skip777Ref=state.shape==='engine';
+    // Dedicated oversized turbofan engine physical boundary on B777F side door (no nose door!)
+    const engine777Jam=skip777Ref&&exceeds(e.cargoL,760)&&exceeds(e.effWid,250);
+    const engine777LargeWarn=skip777Ref&&!engine777Jam&&(exceeds(e.cargoL,606)||exceeds(e.effWid,295)||exceeds(e.totalAirHgt,265));
+    const lhSideLoose=sideLookup(TABLE777,e.roadCargoHgt,e.effWid,e.cargoL);
+    const lhSideBothOver=!skip777Ref&&lhSide.css!=='cell-active'&&lhSideLoose.css!=='cell-active';
+    const lhTurnFail=(!skip777Ref&&Boolean(lhSide.over&&lhSideLoose.over))||engine777Jam;
+    const lhFailTag=(lhTurnFail&&!lhHeight&&!lhWidth&&!bupLimit('Lh'))?'侧门转弯超限':'触及限制';
+    carrier('Lh',e.isAog?'时限待核':(lhSideBothOver||engine777LargeWarn?'侧门超参·待核':'装载待核'),
+      [
+        bupLimit('Lh'),
+        lhPge&&exceeds(lhGross,e.mgw)?'PGE 含网对照 '+fmtWgt(lhGross)+' 超限。':'',
+        lhHeight?'含装具高 '+fmtDim(e.totalAirHgt)+' 超主舱 '+fmtDim(118*2.54)+'。':'',
+        lhWidth?'当前方向宽超侧门 142 in。':'',
+        engine777Jam?'特大发动机长 '+fmtDim(e.cargoL)+' × 宽 '+fmtDim(e.effWid)+' 超 B777F 侧门与舱宽转弯几何极限（无鼻门），须查分体拆运方案或改核 B747F / AN-124。':
+        (!skip777Ref&&lhTurnFail?'货长 '+fmtDim(e.cargoL)+' 超 B777F 侧门该宽高档转弯极限（带板 '+fmtDim(lhSide.max)+' / 无板 '+fmtDim(lhSideLoose.max)+'；LH 全 B777F 无鼻门，物理无法拐弯进舱，须改配 B747F 鼻门机型）。':''),
+        e.bup&&e.overhang?'自组板外伸受限。':''
+      ],
+      floorLoadWarnAll+
+      (engine777LargeWarn?'特大宽体发动机尺度（超 20 尺板或近侧门极限），部分型号（如 GE90）整机无法直接拐进 B777F 侧门，须核航司准装发动机型号表及分体拆运要求。':'')+
+      (!lhTurnFail&&lhSideBothOver?'货长超同机型 B777F 侧门参考表（无鼻门），须专项核实或改核鼻门机型。':'')+
+      (outside?'外廓超 LH 同规格板可用区。':'')+(e.isAog?'td.Zoom 另核航段、运力和 LAT。':'核实板位轮廓、转弯及作业方式。'),
+      lhFailTag,
+      lhTurnFail);
+
+    const ekDoorHigh=exceeds(e.totalAirHgt,120*2.54);
+    const ekDoorWide=exceeds(e.effWid,146.5*2.54);
+    const ekFailTag=(lhTurnFail&&!ekDoorHigh&&!ekDoorWide)?'侧门转弯超限':'触及限制';
+    const ekRoutingTail = e.mainDeckOnly
+      ? '超客机腹舱上限（'+e.bellyReasons.join('、')+'），禁配客班 widebody belly，全航程每一段均须锁 Freighter main-deck（若中转二程无货机，须改走直达货机或枢纽保税 RFS）。'
+      : '尺寸未超宽体客机 widebody belly 常规 160 cm 高度线（窄体客机腹舱禁装集装板），逐段核实当班下舱门尺寸、限重及中转衔接。';
+    carrier('Ek',e.redWeight?'红袋仅核重量':(lhSideBothOver||engine777LargeWarn?'侧门超参·待核':(e.mainDeckOnly?'限全货机主舱':'逐段核实')),
+      [
+        ekDoorHigh?'含装具高 '+fmtDim(e.totalAirHgt)+' 超 B777F 侧门 120 in 开口上限。':'',
+        ekDoorWide?'有效宽超 B777F 侧门 146.5 in 结构上限。':'',
+        engine777Jam?'特大发动机长 '+fmtDim(e.cargoL)+' × 宽 '+fmtDim(e.effWid)+' 超 B777F 侧门转弯几何极限（EK 自有全货机均为 B777F 无鼻门）。':
+        (!skip777Ref&&lhTurnFail?'货长 '+fmtDim(e.cargoL)+' 超 B777F 侧门该宽高档转弯极限（无板上限 '+fmtDim(lhSideLoose.max)+'；EK 自有全货机均为 B777F 无鼻门，无法拐弯装入，除非协调湿租 B747F 鼻门航班）。':'')
+      ],
+      floorLoadWarnAll+
       (e.isAog?(e.redWeight?'仅满足 <32 kg 重量条件。':'超出红袋重量范围。'):'')+
-      (state.shape==='engine'?'核燃料残留与托架，':'核内含物、包装，')+'逐段确认机型、腹舱或主舱及中转。');
+      (engine777LargeWarn?'特大发动机须核 EK B777F 准装型号清单及是否需拆风扇分运。':'')+
+      (!lhTurnFail&&lhSideBothOver?'长超同机型 B777F 侧门参考表（EK 自有货机无鼻门），':'')+
+      (state.shape==='engine'?'核燃料残留与原厂托架；':'核内含物与包装；')+ekRoutingTail,
+      ekFailTag,
+      lhTurnFail);
+
     tags.Hk=road;
     if(road.tier!=='pass')desc.push(road.text);
     const issue=['Cv','Lh','Ek'].some(id=>tags[id].tier==='fail');
     if(issue&&!e.over)desc.unshift('航司条件触及限制，查看上方分项');
-    if(state.activePresetKey==='pdf_radome')desc.push('案例为假设尺寸，需实测工装最外点并确认每一航段');
-    if(state.activePresetKey==='cv_nose_pipe')desc.push('钻杆核实支承与桥接，鼻门及侧门分别送审');
+    if(state.activePresetKey==='pdf_radome')desc.push('案例为假设尺寸，需实测工装最外点并逐段确认全货机主舱衔接');
+    if(state.activePresetKey==='cv_nose_pipe')desc.push('钻杆包装外廓示意，须核实鞍座支承与桥接，鼻门及侧门分别送审');
     const summary=desc.length?desc.join(' · '):'须核实包装、重心、载荷、安检及分段承运条件';
-    return {env,road,cvSide,lhSide,nose,noseOut,tags,volWeightKg,cost,summary,issue,
-      noseTier:tags.Cv.tier==='fail'||noseHigh?'fail':'warn',lhSideTier:tags.Lh.tier};
+
+    // Determine effective CV animation route: auto picks side door when EITHER noseHigh (>98 in) OR noseOut (too wide for nose arch) while side door fits!
+    const autoCvSideRoute=(noseHigh||noseOut)&&!cvH&&!cvTurnFail;
+    const effectiveCvRoute=state.cvRoute==='auto'?(autoCvSideRoute?'side':'nose'):state.cvRoute;
+
+    return {env,road,cvSide,cvSideLoose,cvTurnFail,lhSide,lhSideLoose,lhTurnFail,engine777Jam,nose,noseOut,noseHigh,noseBand96to98,cvH,cvBupLim,lhBupLim,lhGross,
+      floorLoadWarnAll,cvBupFootprintInfo,cvBupFootprintFail,pivotEntered,
+      tags,volWeightKg,cost,summary,issue,effectiveCvRoute,
+      noseTier:tags.Cv.tier==='fail'||noseHigh||noseOut?'fail':'warn',
+      cvSideAnimTier:tags.Cv.tier==='fail'||cvSideBothOver?'fail':'warn',
+      lhSideTier:tags.Lh.tier};
   }
 
-
-  const sceneLabels={cv:'747F 鼻门与侧门',lh:'777F 侧门转弯',ek:'雷达罩斜托与航电箱',hk:'货车与地面板车'};
-  const cameraLabels={iso:'等轴',front:'正视',top:'俯视',side:'侧视'};
   let current;
+  let studioReqId = 0;
+  let loadedStudioKey = null;
+
+  function loadStudioImageAtomic(studioKey) {
+    const item = STUDIO_CATALOG[studioKey];
+    if (!item) return;
+    const reqId = ++studioReqId;
+    const imgEl = $('blenderImg');
+    const statusBox = $('studioStatusBox');
+    const statusTxt = $('studioStatusText');
+    const errActions = $('studioErrorActions');
+    const layer = $('blenderLayer');
+
+    layer.style.backgroundColor = item.bg;
+    if (loadedStudioKey === studioKey && imgEl.complete && imgEl.naturalWidth > 0 && !imgEl.hidden) {
+      statusBox.hidden = true;
+      imgEl.style.opacity = '1';
+      show('bSceneTitle', item.label);
+      imgEl.alt = '案例棚拍 3D 图 · ' + item.label;
+      return;
+    }
+
+    loadedStudioKey = null;
+    imgEl.hidden = true;
+    imgEl.style.opacity = '0';
+    errActions.hidden = true;
+    statusTxt.textContent = '正在加载对应货物棚拍 3D 视图…';
+    statusBox.hidden = false;
+    show('bSceneTitle', '正在切换视图…');
+
+    const probe = new Image();
+    const finishOk = () => {
+      if (reqId !== studioReqId) return;
+      loadedStudioKey = studioKey;
+      imgEl.src = item.src;
+      imgEl.alt = '案例棚拍 3D 图 · ' + item.label;
+      imgEl.hidden = false;
+      show('bSceneTitle', item.label);
+      imgEl.style.opacity = '1';
+      statusBox.hidden = true;
+    };
+    const finishErr = () => {
+      if (reqId !== studioReqId) return;
+      loadedStudioKey = null;
+      imgEl.hidden = true;
+      imgEl.removeAttribute('src');
+      show('bSceneTitle', item.label + ' · 加载未完成');
+      statusTxt.textContent = '当前棚拍图未能加载，可重试或直接查看实时 360° 三维模型。';
+      errActions.hidden = false;
+      statusBox.hidden = false;
+    };
+    probe.onload = () => {
+      if (typeof probe.decode === 'function') {
+        probe.decode().then(finishOk).catch(finishOk);
+      } else {
+        finishOk();
+      }
+    };
+    probe.onerror = finishErr;
+    probe.src = item.src;
+  }
+
   function updateBlenderStageHUD(){
     lastRenderKey="";
-    const fixed=state.renderMode==='blender';
-    $('blenderLayer').hidden=!fixed;
-    $('backToBlenderBtn').hidden=fixed;
-    $('speedBoxWrap').hidden=fixed||!['lh','cv'].includes(state.scene);
-    for(const b of document.querySelectorAll('.eng-btn'))b.classList.toggle('active',b.dataset.eng===state.renderMode);
-    for(const b of document.querySelectorAll('.cam-btn'))b.classList.toggle('active',b.dataset.cam===state.camKey);
-    if(fixed){
-      const src=BLENDER_RENDERS[state.scene][state.camKey];
-      if($('blenderImg').getAttribute('src')!==src)$('blenderImg').src=src;
-      show('bSceneTitle',sceneLabels[state.scene]+' · '+cameraLabels[state.camKey]);
-      $('blenderImg').alt='固定演示图 · '+sceneLabels[state.scene];
-      $('bLiveVerdict').className='b-chip amber';
-      show('bLiveVerdict','固定图 · 不随参数变化');
-      $('bCalloutStrip').innerHTML='<span class="b-tag">查看当前货物，请切换至「实时 360° 调参」</span>';
+    const matchedKey = getMatchedStudioKey();
+    const btnStudio = $('btnEngStudio');
+    btnStudio.disabled = !matchedKey;
+    btnStudio.title = matchedKey
+      ? '查看当前案例在此场景的专属棚拍 3D 实景图'
+      : '当前货物在此手册无同名棚拍图（已自动切换实时三维模型；可点「场景图库 (7)」浏览全部参考图）';
+
+    // Never allow displaying a mismatched cargo image!
+    if (state.renderMode === 'blender' && !matchedKey) {
+      state.renderMode = 'live3d';
     }
-    show('stageHintText',fixed?'16 张固定示意图仅介绍作业场景。修改参数将切换实时模型。':'拖动旋转，滚轮缩放。场景与轨迹均为示意，不验证连续碰撞、装载姿态或绑扎方案。');
+
+    const fixed = state.renderMode === 'blender' && Boolean(matchedKey);
+    $('blenderLayer').hidden = !fixed;
+    $('backToBlenderBtn').hidden = fixed || !matchedKey;
+    $('speedBoxWrap').hidden = fixed || !['lh','cv'].includes(state.scene);
+    $('cvRouteSelect').hidden = fixed || state.scene !== 'cv';
+    $('camFreeChip').hidden = fixed || state.camKey !== 'free';
+
+    const cWrap = canvas.parentElement;
+    if (cWrap) cWrap.classList.toggle('is-live3d', !fixed);
+
+    for(const b of document.querySelectorAll('.eng-btn'))b.classList.toggle('active',b.dataset.eng===state.renderMode);
+    for(const b of document.querySelectorAll('.cam-btn')){
+      if(b.id==='openGalleryBtn')continue;
+      b.classList.toggle('active',b.dataset.cam===(fixed?'iso':state.camKey));
+    }
+
+    if(fixed){
+      loadStudioImageAtomic(matchedKey);
+      const tagIdMap = { cv: 'Cv', lh: 'Lh', ek: 'Ek', hk: 'Hk' };
+      const tagPrefixMap = { cv: 'CV 初筛', lh: 'LH 初筛', ek: 'EK 初筛', hk: '香港初筛' };
+      const tEntry = current && current.tags && current.tags[tagIdMap[state.scene]];
+      const chipColor = !tEntry ? 'amber' : (tEntry.tier === 'pass' ? 'green' : tEntry.tier === 'fail' ? 'red' : 'amber');
+      $('bLiveVerdict').className = 'b-chip ' + chipColor;
+      show('bLiveVerdict', tEntry ? (tagPrefixMap[state.scene] + '：' + tEntry.tag) : '当前案例专属棚拍图');
+      const customNote = matchedKey === 'radome_lh'
+        ? '20尺板 606 cm 长于 360 cm 侧门宽，须斜挤门框转弯并专项核准可用区 · 点画面可放大'
+        : '切其他手册若无同名棚拍图将自动保留该货物显示实时模型 · 点画面可放大';
+      $('bCalloutStrip').innerHTML = '<span class="b-tag">' + customNote + '</span>';
+      show('stageHintText','已绑定当前案例货物专属棚拍图；点「场景图库 (7)」可独立浏览全部 7 组参考场景。');
+    } else {
+      ++studioReqId;
+      const noMatchHint = !matchedKey && state.activePresetKey
+        ? '当前货物在此手册无对应静态图，已自动保留该货物显示实时三维模型。'
+        : '拖动旋转，滚轮缩放。场景与轨迹均为几何示意，不验证连续碰撞或绑扎方案。';
+      show('stageHintText', noMatchHint);
+    }
   }
+
   function renderMatrix(id,table,match){
     const cell=v=>state.unit==='cm'?fmt(v*2.54,3):fmt(v,2);
     const unit=state.unit==='cm'?'cm':'in';
@@ -1820,41 +2289,67 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
         return '<td class="'+cls+'">'+(v==null?'—':cell(v))+'</td>';
       }).join('')+'</tr>').join('');
   }
+
   function renderEvidence(r){
     const e=r.env;
     const dims=[e.L,e.W,e.totalAirHgt].map(fmtDim).join(' × ');
-    const caption=(e.multi?'跨板仅假设板宽 244 cm 及所示板厚，板长待设计，暂按货长':e.loose?'散交货件':'整板与货物合并外廓')+'　'+dims+'。';
+    const caption=(e.multi?'跨板仅假设板宽 244 cm 及所示板厚，板长与支承待设计，暂按货长':e.loose?'散交货件':'整板与货物合并外廓')+'　'+dims+'。';
     const legend=' 高亮对应首组外廓。蓝格为档内，红格为超出参考值，横线表示无数据。';
     const skip777=state.shape==='engine';
     const separate=table=>e.loose?'':' 如不带航空板进门，按 '+[e.cargoL,e.effWid,e.roadCargoHgt].map(fmtDim).join(' × ')+' 对照，'+sideLookup(table,e.roadCargoHgt,e.effWid,e.cargoL).note+'。';
-    show('cvNote',caption+' 鼻门'+(!r.nose?'超出直放表高度范围':(r.noseOut?'超出':'未超出')+'参考宽度 '+fmtDim(r.nose[1]*2.54))+'。侧门 '+r.cvSide.note+'。'+separate(TABLE747)+legend);
-    show('lhNote',caption+(skip777?' 发动机跳过普通包件对照，按托架、构型和航司专项评估。':' 侧门 '+r.lhSide.note+'。'+separate(TABLE777)+'按宽、高分别向上取档。'+legend));
+    const noseNoteTxt=!r.nose?(exceeds(e.totalAirHgt,98*2.54)?'高于 98 in 开口上限':'处于 96–98 in 临界区（超 Atlas 96 in 直放表上限，未超 CV -8F 98 in 开口）'):(r.noseOut?'超出':'未超出')+'参考宽度 '+fmtDim(r.nose[1]*2.54);
+    const cvBupExtra=(r.floorLoadWarnAll||r.cvBupFootprintFail||r.cvBupFootprintInfo)?' '+r.floorLoadWarnAll+r.cvBupFootprintFail+r.cvBupFootprintInfo:'';
+    show('cvNote',caption+' 鼻门'+noseNoteTxt+'。侧门 '+r.cvSide.note+'。'+separate(TABLE747)+cvBupExtra+legend);
+    show('lhNote',caption+(skip777?' 发动机跳过普通矩形包件表，按完整侧门尺寸（LH 142×120 in）、原厂托架及航司准装型号清单专项评估（特大发动机另核是否需拆风扇分运）。':' 侧门 '+r.lhSide.note+'。'+separate(TABLE777)+'按宽、高分别向上取档。'+legend));
     renderMatrix('tblCvSide',TABLE747,r.cvSide);
     renderMatrix('tblLhSide',TABLE777,skip777?null:r.lhSide);
     $('tblCvNose').tBodies[0].innerHTML=[...NOSE,...TILTED].map((row,i)=>{
-      const cls=row===r.nose?(r.noseOut?'cell-over':'cell-active'):'';
+      const isTopBandRow = r.noseBand96to98 && i === NOSE.length - 1;
+      const cls=row===r.nose?(r.noseOut?'cell-over':'cell-active'):(isTopBandRow?(r.noseOut?'cell-over':'cell-active'):'');
       return '<tr><td>'+fmtDim(row[0]*2.54)+'</td><td class="'+cls+'">'+fmtDim(row[1]*2.54)+'</td><td>'+(i<NOSE.length?'直放对照':'倾斜装载 · 仅列原表')+'</td></tr>';
     }).join('');
+
     const h=r.road;
-    const label=(id,v)=>meters(v)+(input(id)===''?' · 估':' · 录入');
+    const label=(id,v,modelEst)=>{
+      if(input(id)==='') return meters(v)+' · 模型估';
+      const st=staleRoadFields.has(id);
+      return meters(v)+(st?' · 旧录入待重核（模型估 '+meters(modelEst)+'）':' · 实测录入（模型估 '+meters(modelEst)+'）');
+    };
     const hk=[
-      ['车货总宽','2.50 m',label('roadW',h.width),h.wide?'超宽，核办特阔货物许可':'复核侧向外伸及工装'],
-      ['车货总高','中重型 4.60 m',label('roadH',h.height),h.high?'超高。暂停当前方案，核低板车及替代方案净空后重算':'仍须勘察沿线桥梁、电线和场站净高'],
-      ['前伸 / 后伸','1.50 / 1.40 m',label('front',h.front)+' / '+label('rear',h.rear),h.long?'超长，核办特长货物许可':'复核车辆端点及悬伸警示要求'],
-      ['申请车长','一般 ≥ 9.1 m。前伸 > 2 m 或后伸 > 3 m 且无法避免时 ≥ 10 m',label('vehicle',h.length),h.short?'车辆长度不足，须 ≥ '+meters(h.required):h.long||h.wide?'满足本项示例车长，许可条件另核':'未触发所列长宽许可条件'],
-      ['装车基准',h.built?'连航空板':'不含航空板',h.trk.name+' · 货床 '+meters(h.trk.bedLenCm),h.conflict?'数据与模型冲突，复核整车尺寸':'图示按货床前端齐放，实车按装车图复核']
+      ['车货总宽','2.50 m',label('roadW',h.width,h.w),staleRoadFields.has('roadW')?'货宽已改，请重核实测车宽':h.wide?'超宽，核办特阔货物许可证（须配前后闪灯护送车并预批青马/机场管制路段）':'复核侧向外伸及工装'],
+      ['车货总高','道路 4.60 m',label('roadH',h.height,h.h),staleRoadFields.has('roadH')?'货高或倾角已改，请重核实测总高':h.high?'超高。暂停当前方案，核矮排拖架及替代方案净空后重算':'另核沿途天桥净空；进货站禁上多层盘道，须预约地面超大件位'],
+      ['前伸 / 后伸','1.50（非拖车）/ 1.40 m',label('front',h.front,0)+' / '+label('rear',h.rear,h.guessRear),(staleRoadFields.has('front')||staleRoadFields.has('rear'))?'货长已改，原悬伸值已失效待重核':h.bedExceedWithManualRear?'货长超示例货床 '+meters(h.trk.bedLenCm)+'，请核实车货床长度与悬伸':h.long?'超长，核办特长货物许可证（须配前后护送车及尾挂 ≥1 m² 红旗/夜灯）':'复核车辆端点及悬伸警示要求'],
+      ['申请车长','中型或重型货车（含挂接拖车）≥ 9.1 m；前伸 > 2 m 或后伸 > 3 m 时 ≥ 10 m',meters(h.length)+(input('vehicle')===''?' · 示例车':' · 录入'),h.short?'车辆长度不足，须 ≥ '+meters(h.required):h.long||h.wide?'满足本项示例车长，另核护送车与管制路段条件':'未触发所列长宽许可条件'],
+      ['装车基准',h.built?'连航空板':'不含航空板',h.trk.name+' · 货床 '+meters(h.trk.bedLenCm),h.conflict?'录入值小于货物物理外廓，复核整车尺寸':'图示按货床前端齐放，实车按装车图复核'],
+      ['过港与进仓动线','常规中港封闭厢车内廓约 2.35×2.38 m；货站多层盘道严于 4.60 m',h.overCrossBorderBox?'超常规中港厢车内廓':'常规中港车内廓范围内',h.overCrossBorderBox?'珠三角出货须改中港特种平板（两地批文）或内河驳船换香港本地特车；货站须预约地面层超大件吊装位':'仍须核当班中港车门框净宽净高，自组整板走货站地面滚轴道']
     ];
     $('tblHkRulesBody').innerHTML=hk.map(([name,...fields])=>'<tr><th scope="row">'+name+'</th>'+fields.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('');
   }
+
   function renderCosts(r){
     const e=r.env;
-    const pivot=num('pivotKg');
+    const pivot=r.pivotEntered;
     const bill=['包装长宽高 '+[e.cargoL,e.effWid,e.roadCargoHgt].map(fmtDim).join(' × ')+'，不含航空板。',
-      '货重 '+fmtWgt(state.wgtKg)+' / 体积重 '+fmtWgt(r.volWeightKg)+' / 协议底重 '+(pivot?fmtWgt(pivot):'未套用'),
-      '三者取大约 '+fmtWgt(r.cost)+'。仅试算，另核实际计费口径及接受条件。'];
+      '货重 '+fmtWgt(state.wgtKg)+' / 单件裸体积重 '+fmtWgt(r.volWeightKg)+' / 协议底重 '+(pivot?fmtWgt(pivot):'未录入（仅显示裸重/体积重取大）'),
+      '当前取大试算 '+fmtWgt(r.cost)+'。'];
+    if(!pivot){
+      if(e.mode==='pga'){
+        bill.push('占板底重警示：20 尺板独占主舱 2 个连续板位，航司普遍执行 20 尺整板最低计费重（或双 Q7 基重＋长板操作费），远高于单件裸体积重，报价前必须向航司确认整板基重并填入下方！');
+      }else if(e.multi){
+        bill.push('跨板底重警示：长 '+fmtDim(e.cargoL)+' 跨越多个主舱板位，航司按实际占用板位数 × 单板基重（含安全隔离空位）核收，切勿仅按单件体积重报价！');
+      }else if(e.mode==='pmc'&&exceeds(e.totalAirHgt,160)){
+        bill.push('主舱高板提示：高 >160 cm 需占主舱高板位（Q6/Q7），请核实航司是否按整板最低计费重（Pivot）核收。');
+      }
+    }
+    if(e.lateralOverhang){
+      bill.push('横向超板死舱警示：有效宽 '+fmtDim(e.effWid)+' 超标准板宽 244 cm，主舱双排并列时若侵占隔壁板位净空，航司将加收隔壁死舱板位（Dead-Space）计费重！');
+    }else if(e.longOverhang){
+      bill.push('纵向超板警示：货长 '+fmtDim(e.cargoL)+' 超单板底长，若纵向伸出侵占相邻板位锁扣，须核收相邻空位死舱费。');
+    }
     $('billingBreakdownBox').innerHTML=bill.map(s=>'<div class="step-row">'+s+'</div>').join('');
     updateFeeSum();
   }
+
   function updateFeeSum(){
     let total=0;
     for(const box of document.querySelectorAll('.fee-item:checked')){
@@ -1864,6 +2359,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     }
     show('feeSumOut','地面项目合计 HK$'+fmt(total/100)+' · 仅汇总已勾选项');
   }
+
   function syncInputs(){
     for(const [id,prop,,min,max] of rowsForInputs){
       const scale=toDisplayFactor(id);
@@ -1877,20 +2373,50 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       show('val'+id,fmt(val,6)+' '+displayUnit(id));
       slider.setAttribute('aria-valuetext',$('val'+id).textContent);
     }
+    ['front','rear','roadW','roadH'].forEach((id)=>{
+      $(id).classList.toggle('is-stale-input', staleRoadFields.has(id));
+    });
+    $('staleRoadBanner').hidden = staleRoadFields.size === 0;
+    if (staleRoadFields.size > 0) $('roadSettings').open = true;
   }
+
   function updateAllUI(){
     syncInputs();
     const mode=getBoard();
     const board=boards[mode],loose=mode==='loose';
     for(const id of ['plateH','mgw','tare'])$(id).disabled=loose||(id==='mgw'&&mode==='multi');
+    $('contactArea').disabled=false;
     $('roadMode').disabled=loose;
-    $('tare').placeholder=board.tare==null?'待设计':'示例 '+board.tare;
-    $('plateH').placeholder=String(board.h);
-    $('jig').placeholder=String(state.tiltDeg?14:['radome','box'].includes(state.shape)?10:0);
+    $('tare').placeholder=board.tare==null?'待设计':'示例 '+board.tare+' kg';
+    $('plateH').placeholder=board.h+' cm';
+    $('jig').placeholder=(state.tiltDeg?14:['radome','box','pipe'].includes(state.shape)?10:0)+' cm';
+    const isImp=state.unit==='in';
+    $('airMetricTip').hidden=!isImp;
+    $('roadMetricTip').hidden=!isImp;
+
     const invalid=document.querySelector('#sliders input:invalid,.settings input:invalid,#pivotKg:invalid,#divisor:invalid');
     $('inputWarning').hidden=!invalid;
     if(invalid){
-      show('inputWarning','输入为空或超出范围，请修正标红字段。当前暂停试算。');
+      const parentDetails=invalid.closest('details');
+      if(parentDetails)parentDetails.open=true;
+      if((invalid.id==='pivotKg'||invalid.id==='divisor')&&state.activeTab!=='ek')activateManual('ek');
+      const lblEl=invalid.closest('label')||document.querySelector('label[for="'+invalid.id+'"]');
+      const fieldName=lblEl?lblEl.textContent.replace(/\s+/g,' ').trim().slice(0,24):invalid.id;
+      $('inputWarning').innerHTML='字段「<strong>'+fieldName+'</strong>」输入为空或超出允许范围，当前暂停试算。<button type="button" class="fix-invalid-btn" id="btnFixInvalid">恢复异常项默认</button>';
+      const fixBtn=$('btnFixInvalid');
+      if(fixBtn)fixBtn.onclick=()=>{
+        document.querySelectorAll('#sliders input:invalid,.settings input:invalid,#pivotKg:invalid,#divisor:invalid').forEach(el=>{
+          delete el.dataset.invalid;
+          if(el.id.startsWith('edit')){
+            const key=el.id.slice(4);
+            const rowDef=rowsForInputs.find(r=>r[0]===key);
+            if(rowDef)el.value=String(Number((state[rowDef[1]]/toDisplayFactor(key)).toFixed(6)));
+          }else{
+            el.value=el.defaultValue||'';
+          }
+        });
+        updateAllUI();
+      };
       for(const id of ['Cv','Lh','Ek','Hk']){
         show('vTag'+id,'待修正');$('vTag'+id).className='status-tag status-warn';show('vDesc'+id,'请检查输入。');
       }
@@ -1901,6 +2427,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       ctx.clearRect(0,0,canvas.width,canvas.height);
       return;
     }
+
     current=evaluateAllManuals();
     const r=current,e=r.env;
     for(const id of ['Cv','Lh','Ek','Hk']){
@@ -1910,29 +2437,50 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     }
     show('effWidOut',fmtDim(e.effWid));
     show('effHgtOut',fmtDim(e.totalAirHgt));
-    show('recUldOut',e.board.name);
+    show('recUldOut',e.board.name+(e.weightTriggeredPga?'（超单板重换板）':''));
     show('grossOut',e.gross===null?'待补板重':fmtWgt(e.gross)+(loose?'（未组板）':''));
-    show('limitOut',e.mgw==null?'未设板限':fmtWgt(e.mgw)+(e.over?' · 超限':''));
+
+    // Separate Equipment vs BUP Operator Weight Limits explicitly in #limitOut!
+    let limitText = e.mgw==null ? '未设板限' : fmtWgt(e.mgw)+(e.over?' · 超器材限':'');
+    if (e.bup && !e.multi && e.mgw != null) {
+      const cvOver = e.gross!=null && exceeds(e.gross, r.cvBupLim);
+      const lhOver = r.lhGross!=null && exceeds(r.lhGross, r.lhBupLim);
+      const bupWarn = (cvOver && lhOver) ? ' · 超 CV/LH 自组板' : cvOver ? ' · 超 CV 自组板' : lhOver ? ' · 超 LH 自组板' : '';
+      limitText = '器材 '+fmtWgt(e.mgw)+'｜自组板 CV '+fmtWgt(r.cvBupLim)+' / LH '+fmtWgt(r.lhBupLim)+bupWarn;
+    }
+    show('limitOut', limitText);
+
     show('airEnvelope',[e.L,e.W,e.totalAirHgt].map(fmtDim).join(' × '));
-    show('pivotOut',fmtWgt(r.cost));
-    show('airSummary',e.board.name+(e.loose?'':' · '+(e.uldTare==null?'皮重待核':'附重 '+fmtWgt(e.uldTare))));
-    show('roadSummary','宽 '+meters(r.road.width)+' / 高 '+meters(r.road.height));
+    let pivotBadge = fmtWgt(r.cost);
+    if (!r.pivotEntered) {
+      if (e.mode === 'pga' && e.lateralOverhang) pivotBadge += '（裸算·另核20尺底重+死舱）';
+      else if (e.mode === 'pga') pivotBadge += '（裸算·未含20尺双板位底重）';
+      else if (e.multi) pivotBadge += '（裸算·未含多板跨位底重）';
+      else if (e.overhang) pivotBadge += '（裸算·另核超板死舱基重）';
+      else if (e.mode === 'pmc' && exceeds(e.totalAirHgt, 160)) pivotBadge += '（裸算·另核高板基重）';
+    } else if (e.overhang) {
+      pivotBadge += '（另核超板死舱位）';
+    }
+    show('pivotOut', pivotBadge);
+    show('airSummary',e.board.name+(e.loose?'':' · '+(e.uldTare==null?'皮重待核':'附重 '+fmtWgt(e.uldTare)+(state.unit==='in'?' ('+fmt(e.uldTare,1)+' kg)':''))));
+    show('roadSummary','宽 '+meters(r.road.width)+' / 高 '+meters(r.road.height)+(staleRoadFields.size?' · 待重核':''));
     for(const [id,v] of Object.entries({vehicle:r.road.trk.vehicleLenCm,front:0,rear:r.road.guessRear,roadW:r.road.w,roadH:r.road.h}))
-      $(id).placeholder='估 '+fmt(v);
+      $(id).placeholder='估 '+fmt(v)+' cm';
     show('liveInsightBox',r.summary);
-    $('liveInsightBox').dataset.alert=r.issue||r.road.tier==='fail'?'fail':e.overhang||r.road.tier==='warn'?'warn':'info';
-    show('vTitleLh',e.isAog?'td.Zoom 与交运时限':'777F 主舱与侧门');
+    $('liveInsightBox').dataset.alert=r.issue||r.road.tier==='fail'?'fail':e.overhang||r.road.tier==='warn'||e.weightTriggeredPga?'warn':'info';
+    show('vTitleLh',e.isAog?'td.Zoom 与交运时限':'B777F 主舱与侧门');
     renderCosts(r);
     renderEvidence(r);
     updateBlenderStageHUD();
   }
 
-
-    let lastRenderKey="";  const canvas = document.getElementById('scene3d');
+  let lastRenderKey="";
+  const canvas = document.getElementById('scene3d');
   const ctx = canvas.getContext('2d');
 
   function resizeCanvas() {
-    lastRenderKey='';    const rect = canvas.parentElement.getBoundingClientRect();
+    lastRenderKey='';
+    const rect = canvas.parentElement.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.max(300, Math.floor(rect.width * dpr));
     canvas.height = Math.max(260, Math.floor(rect.height * dpr));
@@ -1945,7 +2493,8 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     const cy = Math.cos(state.camYaw), sy = Math.sin(state.camYaw);
     const cp = Math.cos(state.camPitch), sp = Math.sin(state.camPitch);
 
-    y-=Math.min(240,current.env.totalAirHgt*0.4+40); const x1=x*cy-z*sy;
+    y-=Math.min(240,current.env.totalAirHgt*0.4+40);
+    const x1=x*cy-z*sy;
     const z1 = x * sy + z * cy;
     const y2 = y * cp - z1 * sp;
     const z2 = y * sp + z1 * cp;
@@ -1997,7 +2546,6 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       let nz = ux * vy - uy * vx;
       const nl = Math.hypot(nx, ny, nz) || 1;
       nx /= nl; ny /= nl; nz /= nl;
-      // Studio Key Light + Rim Light directional shading
       const keyDot = Math.abs(nx * 0.45 + ny * 0.72 + nz * 0.52);
       const rimDot = Math.max(0, -nx * 0.52 + ny * 0.35 - nz * 0.75);
       const factor = 0.68 + keyDot * 0.48 + rimDot * 0.18;
@@ -2051,7 +2599,6 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     sorted.forEach((f) => drawPoly3D(f.pts, w, h, fillRgba, edgeColor, 1.4));
   }
 
-  // Queued 2D Anti-Collision 3D Callout Labels with Leader Lines
   const pendingLabels = [];
   function drawLabel3D(x, y, z, text, w, h, bg = 'rgba(15,23,42,0.90)', fg = '#f8fafc', border = '#38bdf8') {
     const p = project3D(x, y, z, w, h);
@@ -2140,11 +2687,11 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     }
   }
 
-  // statusTier: 'pass' (green) | 'warn' (amber) | 'fail' (red)
   function rotateSection(z,y,angle){
     const c=Math.cos(angle),s=Math.sin(angle);
     return [z*c+y*s,-z*s+y*c];
   }
+
   function drawCargoAssembly(cx,baseY,cz,rotY,statusTier,w,h,opts={}){
     const e=current.env;
     const board=opts.showUld!==false&&!e.loose;
@@ -2155,8 +2702,19 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     const deck=plate+e.jigHgtCm;
     const color={warn:'#ffbe4d',fail:'#ff7078',pass:'#4ade80'}[statusTier];
     const fill=statusTier==='fail'?'rgba(239,68,68,0.44)':statusTier==='pass'?'rgba(34,197,94,0.32)':'rgba(245,158,11,0.36)';
-    if(board)drawBox3D(cx,baseY,cz,e.multi?e.cargoL:e.board.l,plate,e.board.w,w,h,'rgba(148,163,184,0.44)','#e2e8f0',rotY);
-    if(e.jigHgtCm>0)drawBox3D(cx,baseY+plate,cz,e.cargoL,e.jigHgtCm,e.effWid,w,h,'rgba(172,106,47,0.52)','#e9aa62',rotY);
+
+    if(board){
+      if(e.multi){
+        // Unconfirmed multi-pallet bridging: dashed amber footprint frame rather than a fake confirmed solid board!
+        const hx=e.cargoL/2,hz=e.board.w/2;
+        const corners=[tr(-hx,plate,-hz),tr(hx,plate,-hz),tr(hx,plate,hz),tr(-hx,plate,hz)];
+        for(let i=0;i<4;i++)drawLine3D(corners[i],corners[(i+1)%4],w,h,'#fbbf24',2.0,[7,5]);
+      }else{
+        drawBox3D(cx,baseY,cz,e.board.l,plate,e.board.w,w,h,'rgba(148,163,184,0.44)','#e2e8f0',rotY);
+      }
+    }
+    if(e.jigHgtCm>0&&state.shape!=='pipe')drawBox3D(cx,baseY+plate,cz,e.cargoL,e.jigHgtCm,e.effWid,w,h,'rgba(172,106,47,0.52)','#e9aa62',rotY);
+
     const angle=state.tiltDeg*Math.PI/180;
     const a=B/2,curved=state.shape==='radome';
     const offset=curved?a*Math.cos(angle)-e.surfaceWidth/2:0;
@@ -2180,7 +2738,6 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       for(const x of [-0.36*L,0,0.36*L]){
         if(angle>0)drawPoly3D([point(x,0,a),point(x,0,-a),tr(x,deck,-a*c1+offset)],w,h,'rgba(217,119,6,0.35)','#ffbc4f');
       }
-      // Sample the two analytic extrema as well as the regular mesh.
       const angles=Array.from({length:25},(_,i)=>i*Math.PI/24);
       angles.push(Math.atan2(H*s1,a*c1),Math.atan2(H*c1,-a*s1));
       angles.sort((x,y)=>x-y);
@@ -2195,19 +2752,28 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       extrude([[-H/2,-a],[-H/2,a],[-H*.34,a],[-H*.34,-a]],-L/2,L/2,'rgba(144,159,178,0.48)','#cbd5e1');
       const profile=Array.from({length:24},(_,k)=>[H*(.08+.42*Math.sin(k*Math.PI/12)),.94*a*Math.cos(k*Math.PI/12)]);
       extrude(profile,-L*.43,L*.43,fill,color);
+    }else if(state.shape==='pipe'){
+      // Cylindrical drill pipe + wireframe outer bounding box envelope (no unverified bridging board!)
+      const rY=H*0.42,rZ=a*0.84;
+      const pipeProfile=Array.from({length:22},(_,k)=>[rY*Math.sin(k*Math.PI/11),rZ*Math.cos(k*Math.PI/11)]);
+      extrude(pipeProfile,-L/2,L/2,fill,color);
+      // Dashed bounding box envelope
+      const bx=L/2,by=e.effNetHgt,bz=e.effWid/2;
+      drawLine3D(tr(-bx,deck,-bz),tr(bx,deck,-bz),w,h,'rgba(125,211,252,0.55)',1.1,[5,4]);
+      drawLine3D(tr(-bx,deck,bz),tr(bx,deck,bz),w,h,'rgba(125,211,252,0.55)',1.1,[5,4]);
+      drawLine3D(tr(-bx,deck+by,-bz),tr(bx,deck+by,-bz),w,h,'rgba(125,211,252,0.55)',1.1,[5,4]);
+      drawLine3D(tr(-bx,deck+by,bz),tr(bx,deck+by,bz),w,h,'rgba(125,211,252,0.55)',1.1,[5,4]);
     }else{
       extrude([[-H/2,-a],[-H/2,a],[H/2,a],[H/2,-a]],-L/2,L/2,fill,color);
     }
-    if(board&&opts.showStraps!==false){
-      const span=Math.min(L,e.multi?L:e.board.l)*.32;
+    if(board&&!e.multi&&opts.showStraps!==false){
+      const span=Math.min(L,e.board.l)*.32;
       for(const x of [-span,span])for(const side of [-1,1])
         drawLine3D(tr(x,plate,side*e.board.w*.49),tr(x,deck+e.effNetHgt*.55,side*e.effWid*.35),w,h,'#fde047',1.6,[5,4]);
     }
   }
 
-
-
-  /* --- Scene 1: CV B747-400F / -8F Nose Door vs Side Door --- */
+  /* --- Scene 1: CV B747-400F / -8F Nose Door vs Side Door (Selectable Route!) --- */
   function renderSceneCv(w, h) {
     const res=current;
     drawFloorGrid(w, h, 880, 480);
@@ -2216,7 +2782,6 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       [[-120, 0, -296], [740, 0, -296], [740, 0, 296], [-120, 0, 296]],
       w, h, 'rgba(30,41,59,0.55)', '#475569', 1.5
     );
-    // Standard 96" (244 cm) centerline roller guide rails inside main deck
     drawLine3D([-120, 2, -122], [740, 2, -122], w, h, 'rgba(56,189,248,0.45)', 1.3, [6, 4]);
     drawLine3D([-120, 2, 122],  [740, 2, 122],  w, h, 'rgba(56,189,248,0.45)', 1.3, [6, 4]);
 
@@ -2225,6 +2790,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       [-120,248.92,-132.08],[-120,248.92,132.08],[-120,229,137],
       [-120,178,167],[-120,102,190.5],[-120,0,178]
     ];
+    const useSideRoute = res.effectiveCvRoute === 'side';
     const noseStroke = res.noseTier === 'pass' ? '#38bdf8' : (res.noseTier === 'warn' ? '#f59e0b' : '#ef4444');
     drawPoly3D(noseArchPts, w, h, 'rgba(56,189,248,0.11)', noseStroke, 2.6);
 
@@ -2248,16 +2814,44 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       }
     });
 
+    const sideFrameColor = useSideRoute ? '#38bdf8' : '#c084fc';
     drawPoly3D(
       [[260, 0, 296], [600, 0, 296], [600, 305, 296], [260, 305, 296]],
-      w, h, 'rgba(168,85,247,0.14)', '#c084fc', 2.2
+      w, h, useSideRoute ? 'rgba(56,189,248,0.22)' : 'rgba(168,85,247,0.14)', sideFrameColor, 2.5
     );
 
-    const slideX = -480 + state.animPhase * 720;
-    drawCargoAssembly(slideX, 0, 0, 0, res.noseTier, w, h, { showUld: true, showStraps: true });
-
-    drawLabel3D(-120,276,0,'鼻门开口参考 98 in',w,h);
-    drawLabel3D(420,325,296,'侧门轮廓示意',w,h);
+    if (useSideRoute) {
+      // Animate cargo entering through the 340x305 cm Side Door; if cvTurnFail, jam at the doorway (~48 deg) instead of ghosting through cabin walls!
+      const rawT = state.animPhase;
+      const sideJammed = res.cvTurnFail;
+      const t = sideJammed ? (0.22 + 0.34 * (0.5 - 0.5 * Math.cos(rawT * Math.PI * 2))) : rawT;
+      let cx, cz, rotY;
+      if (t < 0.45) {
+        const k = t / 0.45;
+        cx = 430;
+        cz = 490 - k * 390;
+        rotY = Math.PI / 2;
+      } else {
+        const k = (t - 0.45) / 0.55;
+        cx = 430 - k * 140;
+        cz = 100 - k * 100;
+        rotY = (1 - k) * (Math.PI / 2);
+      }
+      drawCargoAssembly(cx, 0, cz, rotY, res.cvSideAnimTier, w, h, { showUld: true, showStraps: true });
+      if (sideJammed) {
+        drawLabel3D(430, 328, 296, '侧门转弯卡死：长 ' + fmtDim(res.env.cargoL) + ' 超 B747F 侧门极限（须走鼻门直进）', w, h, 'rgba(127,29,29,0.94)', '#fef2f2', '#ef4444');
+      } else {
+        const autoReason = res.noseHigh ? '高于鼻门 98 in' : '宽超鼻门拱形上限';
+        drawLabel3D(430, 328, 296, state.cvRoute==='auto' ? (autoReason + ' · 已自动改走 340×305 cm 侧门路线') : '当前演示：B747F 主舱大侧门转弯路线', w, h);
+      }
+      drawLabel3D(-120, 276, 0, res.noseHigh ? '鼻门开口 98 in（超高不走此门）' : (res.noseOut ? '鼻门拱宽受限（超宽改走大侧门）' : '鼻门 98 in（超长件由此 0° 直进）'), w, h, 'rgba(120,53,15,0.9)', '#fef3c7', '#f59e0b');
+    } else {
+      const slideX = -480 + state.animPhase * 720;
+      drawCargoAssembly(slideX, 0, 0, 0, res.noseTier, w, h, { showUld: true, showStraps: true });
+      const noseLbl = (res.noseHigh || res.noseOut) ? '冲突演示：尝试走 B747F 鼻门（超高/超宽受阻，可切侧门路线）' : '当前演示：B747F 鼻门 0° 轴向直进路线';
+      drawLabel3D(-120, 276, 0, noseLbl, w, h, (res.noseHigh || res.noseOut) ? 'rgba(127,29,29,0.92)' : 'rgba(15,23,42,0.90)', '#f8fafc', (res.noseHigh || res.noseOut) ? '#ef4444' : '#38bdf8');
+      drawLabel3D(430, 325, 296, '主舱侧门 340×305 cm（可在上方切换演练）', w, h);
+    }
   }
 
   /* --- Scene 2: LH B777F Side Door 90° Turn-in Envelope --- */
@@ -2269,15 +2863,11 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       [[-450, 0, -291], [550, 0, -291], [550, 0, 291], [-450, 0, 291]],
       w, h, 'rgba(30,41,59,0.62)', '#475569', 1.6
     );
-
-
     drawPoly3D(
       [[-450, 0, -291], [550, 0, -291], [550, 305, -291], [-450, 305, -291]],
-      w, h,
-      'rgba(147,169,198,0.08)', '#64748b',1.4
+      w, h, 'rgba(147,169,198,0.08)', '#64748b', 1.4
     );
 
-    // Swept 90° turning arc reference on main-deck floor
     const sweepR = Math.hypot(res.env.L/2,res.env.W/2);
     for (let k = 0; k < 14; k++) {
       const a1 = (k / 14) * (Math.PI / 2);
@@ -2300,18 +2890,19 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       }
     });
 
-    const doorColor='#38bdf8';
     drawPoly3D(
       [[-180.34,0,291],[180.34,0,291],[180.34,304.8,291],[-180.34,304.8,291]],
-      w, h, 'rgba(56,189,248,0.14)', doorColor, 2.8
+      w, h, 'rgba(56,189,248,0.14)', '#38bdf8', 2.8
     );
-
     drawPoly3D(
       [[-210, 0, 295], [210, 0, 295], [210, 0, 620], [-210, 0, 620]],
       w, h, 'rgba(14,116,144,0.24)', '#0ea5e9', 1.5
     );
 
-    const t = state.animPhase;
+    const rawT = state.animPhase;
+    const jammed = res.lhTurnFail || res.lhSideTier === 'fail';
+    // Physically stop/jam at the doorway diagonal interference point instead of letting an 8.2m pipe ghost through cabin walls!
+    const t = jammed ? (0.20 + 0.35 * (0.5 - 0.5 * Math.cos(rawT * Math.PI * 2))) : rawT;
     let cx, cz, rotY;
     if (t < 0.45) {
       const k = t / 0.45;
@@ -2325,27 +2916,42 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       rotY = (1 - k) * (Math.PI / 2);
     }
 
-    const tierFor3d=res.lhSideTier;
-    drawCargoAssembly(cx, 0, cz, rotY, tierFor3d, w, h, { showUld: true, showStraps: true });
-
-    drawLabel3D(0,328,291,'LH 侧门 120 × 142 in（高 × 宽）',w,h);
-    drawLabel3D(0,210,-291,'舱壁及转弯路径仅示意',w,h);
+    drawCargoAssembly(cx, 0, cz, rotY, res.lhSideTier, w, h, { showUld: true, showStraps: true });
+    if (res.lhTurnFail) {
+      const limStr = res.engine777Jam ? '超 B777F 侧门与舱宽转弯极限' : ('超 B777F 侧门上限（无板 ' + fmtDim(res.lhSideLoose.max) + '）');
+      drawLabel3D(0, 332, 291, '转弯卡死：长 ' + fmtDim(res.env.cargoL) + ' ' + limStr, w, h, 'rgba(127,29,29,0.94)', '#fef2f2', '#ef4444');
+      drawLabel3D(0, 215, -291, '前端顶死对侧舱壁、后端卡门框 · 须改配 B747F 鼻门', w, h, 'rgba(127,29,29,0.90)', '#fecaca', '#f87171');
+    } else {
+      drawLabel3D(0,328,291,'LH 侧门 120 × 142 in（高 × 宽）',w,h);
+      drawLabel3D(0,210,-291,'舱壁及转弯轨迹仅示意',w,h);
+    }
   }
 
   function renderSceneEk(w,h){
     const e=current.env;
+    const ekFail=current.tags.Ek.tier==='fail';
+    const boxColor=ekFail?'#f87171':'#38bdf8';
     drawFloorGrid(w,h,Math.max(460,e.L*.6),Math.max(320,e.W*.65));
     drawCargoAssembly(0,0,0,0,current.tags.Ek.tier,w,h);
     const z=e.W/2,x=e.L/2,y=e.totalAirHgt;
     for(const end of [-x,x]){
-      drawLine3D([end,0,-z],[end,y,-z],w,h,'#38bdf8');
-      drawLine3D([end,0,z],[end,y,z],w,h,'#38bdf8');
-      drawLine3D([end,y,-z],[end,y,z],w,h,'#38bdf8');
-      for(const side of [-z,z])drawLine3D([-x,y,side],[x,y,side],w,h,'#38bdf8',1.4,[6,4]);
+      drawLine3D([end,0,-z],[end,y,-z],w,h,boxColor);
+      drawLine3D([end,0,z],[end,y,z],w,h,boxColor);
+      drawLine3D([end,y,-z],[end,y,z],w,h,boxColor);
+      for(const side of [-z,z])drawLine3D([-x,y,side],[x,y,side],w,h,boxColor,1.4,[6,4]);
     }
     drawLabel3D(0,y+40,0,'模型外廓 '+[e.L,e.W,e.totalAirHgt].map(fmtDim).join(' × '),w,h);
-    drawLabel3D(0,-24,z+55,e.board.name+' · '+(e.gross==null?'待核总重':fmtWgt(e.gross)),w,h);
+    const bottomTxt = e.gross==null
+      ? (current.lhTurnFail
+          ? ('跨板待设计 · 货重 '+fmtWgt(state.wgtKg)+'（超 B777F 侧门极限，EK 自有 777F 拒收）')
+          : ('跨板待设计 · 货重 '+fmtWgt(state.wgtKg)+'（鞍座与多板皮重待核）'))
+      : (e.board.name+' · '+fmtWgt(e.gross));
+    drawLabel3D(0,-24,z+55,bottomTxt,w,h,
+      ekFail?'rgba(127,29,29,0.92)':'rgba(15,23,42,0.90)',
+      ekFail?'#fef2f2':'#f8fafc',
+      ekFail?'#ef4444':'#38bdf8');
   }
+
   function renderSceneHk(w,h){
     const {road:r,env:e}=current,trk=r.trk;
     drawFloorGrid(w,h,970,520);
@@ -2358,14 +2964,16 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     const color=r.tier==='fail'?'#f87171':r.tier==='warn'?'#fbbf24':'#4ade80';
     drawPoly3D([[0,0,tz-125],[0,460,tz-125],[0,460,tz+125],[0,0,tz+125]],w,h,'rgba(56,189,248,0.07)',color,2.3);
     drawLine3D([-400,460,tz],[450,460,tz],w,h,color,1.5,[7,4]);
-    drawLabel3D(0,495,tz,'示例车 · 模型高 '+meters(r.h)+' / 后伸 '+meters(r.guessRear),w,h);
+    const rearNote = input('rear')!==''
+      ? ('实测后伸 '+meters(r.rear)+(r.hasStale?' (待重核·模型估 '+meters(r.guessRear)+')':' (模型估 '+meters(r.guessRear)+')'))
+      : ('模型估后伸 '+meters(r.guessRear));
+    drawLabel3D(0,495,tz,'示例车高 '+meters(r.h)+' · '+rearNote,w,h);
     drawLabel3D(bedFront+bedL/2,0,tz-130,'示例货床 '+meters(bedL),w,h);
     const dz=225;
     drawBox3D(0,12,dz,625,38,256,w,h,'rgba(220,38,38,0.52)','#fca5a5');
     drawCargoAssembly(0,50,dz,0,current.tags.Ek.tier,w,h);
-    drawLabel3D(0,18,dz+150,'地面板车示意 · 设备能力待核',w,h);
+    drawLabel3D(0,68,dz+85,'地面板车示意 · 设备能力待核',w,h);
   }
-
 
   function renderFrame() {
     const rect = canvas.parentElement.getBoundingClientRect();
@@ -2387,10 +2995,11 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     const dt = Math.min(0.05, (now - lastTs) / 1000);
     lastTs = now;
     if (state.renderMode === 'live3d' && current) {
-      const moving=state.animSpeed>0 && (state.scene==='cv'||state.scene==='lh'); if(moving){
+      const moving=state.animSpeed>0 && (state.scene==='cv'||state.scene==='lh');
+      if(moving){
         state.animPhase = (state.animPhase + dt * 0.14 * state.animSpeed) % 1;
       }
-      const key=[state.scene,state.camPitch,state.camYaw,state.camZoom,canvas.width,canvas.height].join('/');
+      const key=[state.scene,state.cvRoute,state.camPitch,state.camYaw,state.camZoom,canvas.width,canvas.height].join('/');
       if(moving||key!==lastRenderKey){renderFrame();lastRenderKey=key;}
     }
     requestAnimationFrame(tick);
@@ -2411,8 +3020,14 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     const dy = e.clientY - lastY;
     lastX = e.clientX;
     lastY = e.clientY;
-    state.camYaw += dx * 0.0075;
-    state.camPitch = Math.max(-0.15, Math.min(Math.PI / 2, state.camPitch + dy * 0.0075));
+    if (Math.abs(dx) + Math.abs(dy) > 1) {
+      state.camYaw += dx * 0.0075;
+      state.camPitch = Math.max(-0.15, Math.min(Math.PI / 2, state.camPitch + dy * 0.0075));
+      if (state.camKey !== 'free') {
+        state.camKey = 'free';
+        updateBlenderStageHUD();
+      }
+    }
   });
   canvas.addEventListener('pointerup', () => { dragging = false; });
   canvas.addEventListener('wheel', (e) => {
@@ -2422,23 +3037,53 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
 
   document.querySelectorAll('.eng-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
+      if (btn.disabled) return;
       state.renderMode = btn.dataset.eng;
+      state.userPinnedLive = (state.renderMode === 'live3d');
+      if (state.renderMode === 'blender') state.camKey = 'iso';
       updateAllUI();
     });
   });
   document.getElementById('backToBlenderBtn').addEventListener('click', () => {
+    if (!getMatchedStudioKey()) return;
     state.renderMode = 'blender';
+    state.userPinnedLive = false;
+    state.camKey = 'iso';
+    updateAllUI();
+  });
+  document.getElementById('btnRetryImg').addEventListener('click', () => {
+    const mk = getMatchedStudioKey();
+    if (mk) {
+      loadedStudioKey = null;
+      loadStudioImageAtomic(mk);
+    }
+  });
+  document.getElementById('btnFallbackLive').addEventListener('click', () => {
+    state.renderMode = 'live3d';
+    state.userPinnedLive = true;
+    updateAllUI();
+  });
+  document.getElementById('cvRouteSelect').addEventListener('change', (e) => {
+    state.cvRoute = e.target.value;
+    lastRenderKey = '';
     updateAllUI();
   });
 
+  // True Zero-Skew Orthographic Camera Presets + Free Orbit Badge
   document.querySelectorAll('.cam-btn').forEach((btn) => {
+    if (btn.id === 'openGalleryBtn') return;
     btn.addEventListener('click', () => {
       const mode = btn.dataset.cam;
+      if (mode === 'free') return;
       state.camKey = mode;
-      if (mode === 'iso')   { state.camYaw = -0.62; state.camPitch = 0.34; state.camZoom = 1.18; }
-      if (mode === 'front') { state.camYaw = -1.57; state.camPitch = 0.08; state.camZoom = 1.22; }
-      if (mode === 'top')   { state.camYaw = 0.0;   state.camPitch = 1.28; state.camZoom = 1.06; }
-      if (mode === 'side')  { state.camYaw = 0.0;   state.camPitch = 0.10; state.camZoom = 1.15; }
+      if (mode !== 'iso' && state.renderMode === 'blender') {
+        state.renderMode = 'live3d';
+        state.userPinnedLive = true;
+      }
+      if (mode === 'iso')   { state.camYaw = -0.62;          state.camPitch = 0.34;          state.camZoom = 1.18; }
+      if (mode === 'front') { state.camYaw = -Math.PI / 2;   state.camPitch = 0.0;           state.camZoom = 1.22; }
+      if (mode === 'top')   { state.camYaw = 0.0;            state.camPitch = Math.PI / 2;   state.camZoom = 1.06; }
+      if (mode === 'side')  { state.camYaw = 0.0;            state.camPitch = 0.0;           state.camZoom = 1.15; }
       updateAllUI();
     });
   });
@@ -2450,24 +3095,50 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       state.animSpeed === 0 ? '暂停' : `${state.animSpeed}x`;
   });
 
-  function activateManual(key, scrollTabIntoView = false) {
+  function centerInHorizontalScroller(scroller, child) {
+    if (!scroller || !child) return;
+    const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+    if (maxScroll <= 2) return;
+    const sr = scroller.getBoundingClientRect();
+    const cr = child.getBoundingClientRect();
+    const offsetInScroller = (cr.left - sr.left) + scroller.scrollLeft;
+    const target = offsetInScroller - (scroller.clientWidth - cr.width) / 2;
+    scroller.scrollTo({ left: Math.max(0, Math.min(maxScroll, Math.round(target))), behavior: 'instant' });
+  }
+
+  function activateManual(key) {
     state.scene = key;
     state.activeTab = key;
 
     document.querySelectorAll('.stage-btn').forEach((b) => {
       b.classList.toggle('active', b.dataset.scene === key);
     });
+    let activeCard = null;
     document.querySelectorAll('.v-card').forEach((c) => {
-      c.classList.toggle('active-manual', c.dataset.jumpTab === key);
+      const match = c.dataset.jumpTab === key;
+      c.classList.toggle('active-manual', match);
+      if (match) activeCard = c;
     });
+    let activeTabEl = null;
     document.querySelectorAll('.tab-btn').forEach((t) => {
       const sel = t.dataset.tab === key;
       t.setAttribute('aria-selected', sel ? 'true' : 'false');
-      if (sel && scrollTabIntoView) {
-        t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-      }
+      if (sel) activeTabEl = t;
     });
-    updateBlenderStageHUD();
+
+    // Zero vertical page jump! Only horizontally scroll mobile card/tab strips.
+    centerInHorizontalScroller(document.querySelector('.verdict-grid'), activeCard);
+    centerInHorizontalScroller(document.querySelector('.tablist-scroller'), activeTabEl);
+
+    // Auto-select matched cargo studio photo if available (and user didn't pin live3d), otherwise auto-switch to live3d!
+    const matched = getMatchedStudioKey();
+    if (matched && !state.userPinnedLive) {
+      state.renderMode = 'blender';
+      state.camKey = 'iso';
+    } else if (!matched) {
+      state.renderMode = 'live3d';
+    }
+
     ['cv', 'lh', 'ek', 'hk'].forEach((id) => {
       const panel = document.getElementById(`panel-${id}`);
       if (id === key) {
@@ -2478,39 +3149,60 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
         panel.removeAttribute('tabindex');
       }
     });
+    updateBlenderStageHUD();
   }
 
   document.querySelectorAll('.stage-btn').forEach((btn) => {
-    btn.addEventListener('click', () => activateManual(btn.dataset.scene, true));
+    btn.addEventListener('click', () => activateManual(btn.dataset.scene));
   });
   document.querySelectorAll('.v-card').forEach((card) => {
-    card.addEventListener('click', () => activateManual(card.dataset.jumpTab, true));
+    card.addEventListener('click', () => activateManual(card.dataset.jumpTab));
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        activateManual(card.dataset.jumpTab, true);
+        activateManual(card.dataset.jumpTab);
       }
     });
   });
   document.querySelectorAll('.tab-btn').forEach((tab) => {
-    tab.addEventListener('click', () => activateManual(tab.dataset.tab, true));
+    tab.addEventListener('click', () => activateManual(tab.dataset.tab));
   });
+
+  function markManualRoadStale() {
+    ['front', 'rear', 'roadW', 'roadH'].forEach((id) => {
+      if ($(id).value !== '') staleRoadFields.add(id);
+    });
+  }
 
   function clearPreset(){
     state.activePresetKey=null;
     document.querySelectorAll('.preset-btn').forEach(b=>b.classList.remove('active'));
   }
-  function refreshInputs(live=true){
-    clearPreset();
-    if(live)state.renderMode='live3d';
+  function refreshInputs(live=true, dimsChanged=true){
+    if(dimsChanged){
+      clearPreset();
+      markManualRoadStale();
+    }
+    if(live){
+      state.renderMode='live3d';
+      state.userPinnedLive=true;
+    }
     updateAllUI();
   }
   function clearRoad(){
     for(const id of ['front','rear','vehicle','roadW','roadH'])$(id).value='';
+    staleRoadFields.clear();
   }
   function resetBoard(){
-    for(const id of ['mgw','tare','plateH'])$(id).value='';
+    for(const id of ['mgw','tare','plateH','contactArea'])$(id).value='';
   }
+
+  $('btnClearStaleRoad').addEventListener('click', () => {
+    staleRoadFields.forEach((id) => { $(id).value = ''; });
+    staleRoadFields.clear();
+    updateAllUI();
+  });
+
   for(const [id,prop,label,min,max] of rowsForInputs){
     const row=document.createElement('div');
     row.className='measure ctrl-group';
@@ -2524,7 +3216,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       const before=getBoard();
       delete editor.dataset.invalid;state[prop]=Math.max(min,Math.min(max,value));
       if(before!==getBoard())resetBoard();
-      refreshInputs();
+      refreshInputs(true, prop!=='wgtKg');
     }
     slider.addEventListener('input',()=>{
       const n=slider.valueAsNumber;
@@ -2540,51 +3232,141 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     });
     editor.addEventListener('blur',()=>{if(editor.validity.valid)editor.value=String(Number((state[prop]/toDisplayFactor(id)).toFixed(6)))});
   }
+
   document.querySelectorAll('.unit-btn').forEach(b=>b.addEventListener('click',()=>{
-    const bad=document.querySelector('#sliders input:invalid');
-    if(bad){bad.reportValidity();return}
+    const bad=document.querySelector('#sliders input:invalid,.settings input:invalid,#pivotKg:invalid,#divisor:invalid');
+    if(bad){
+      const d=bad.closest('details');if(d)d.open=true;
+      bad.reportValidity();return;
+    }
     state.unit=b.dataset.unit;
     document.querySelectorAll('.unit-btn').forEach(t=>t.classList.toggle('active',t===b));
     updateAllUI();
   }));
+
   $('cargoShape').addEventListener('change',()=>{
     const before=getBoard();
     state.shape=input('cargoShape');
+    for(const id of ['jig','jigW','jigL','contactArea']){if(!$(id).validity.valid)$(id).value='';}
     if(before!==getBoard())resetBoard();
-    refreshInputs();
+    refreshInputs(true, true);
   });
+
   $('truckType').addEventListener('change',()=>{
-    state.truck=input('truckType');clearRoad();refreshInputs();
+    state.truck=input('truckType');
+    clearRoad();
+    refreshInputs(true, false);
   });
+
   document.querySelectorAll('.settings select,.settings input,#pivotKg,#divisor').forEach(el=>{
     el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{
+      if(['front','rear','roadW','roadH'].includes(el.id)){
+        staleRoadFields.delete(el.id);
+        updateAllUI();
+        return;
+      }
+      if(el.id==='vehicle'||el.id==='bup'||el.id==='contactArea'||el.id==='mgw'||el.id==='tare'){
+        if(['mgw','tare'].includes(el.id)&&input('boardMode')==='auto'&&el.value!=='')$('boardMode').value=getBoard();
+        updateAllUI();
+        return;
+      }
+      if(el.id==='pivotKg'||el.id==='divisor'){
+        updateAllUI();
+        return;
+      }
       if(el.id==='boardMode')resetBoard();
-      if(['mgw','tare','plateH'].includes(el.id)&&input('boardMode')==='auto'&&el.value!=='')
-        $('boardMode').value=getBoard();
-      if(el.id==='roadMode')clearRoad();
-      refreshInputs(!['pivotKg','divisor'].includes(el.id));
+      if(el.id==='plateH'&&input('boardMode')==='auto'&&el.value!=='')$('boardMode').value=getBoard();
+      if(el.id==='roadMode'){clearRoad();updateAllUI();return;}
+      refreshInputs(true, true);
     });
   });
-  document.querySelectorAll('.fee-item,.fee-num').forEach(el=>el.addEventListener('input',updateFeeSum));
-  function loadPreset(btn){
+
+  document.querySelectorAll('.fee-item').forEach(el=>el.addEventListener('change',updateFeeSum));
+  document.querySelectorAll('.fee-num').forEach(el=>el.addEventListener('input',updateFeeSum));
+
+  // Non-destructive preset switch: loads cargo & physical defaults while preserving user's commercial fee/divisor/pivot inputs!
+  function loadPreset(btn, resetCommercial = false){
     const key=btn.dataset.preset,p=PRESETS[key];
     for(const field of document.querySelectorAll('#sliders input'))delete field.dataset.invalid;
-    Object.assign(state,{activePresetKey:key,shape:p.shape,truck:p.truck,lenCm:p.len,widCm:p.wid,
-      hgtCm:p.hgt,tiltDeg:p.tilt,wgtKg:p.wgt,camKey:'iso',camYaw:-0.62,camPitch:0.34,
-      camZoom:1.18,animPhase:0.35,renderMode:key==='pdf_radome'?'blender':'live3d'});
+    staleRoadFields.clear();
+    Object.assign(state,{
+      activePresetKey:key, shape:p.shape, truck:p.truck, lenCm:p.len, widCm:p.wid,
+      hgtCm:p.hgt, tiltDeg:p.tilt, wgtKg:p.wgt, camKey:'iso', cvRoute:'auto',
+      camYaw:-0.62, camPitch:0.34, camZoom:1.18, animPhase:0.35,
+      renderMode:'blender', userPinnedLive:false
+    });
+    $('cvRouteSelect').value = 'auto';
     document.querySelectorAll('.preset-btn').forEach(b=>b.classList.toggle('active',b===btn));
-    $('cargoShape').value=p.shape;$('truckType').value=p.truck;
-    for(const el of document.querySelectorAll('.settings input,.settings select,.fee-num,.fee-item,#pivotKg,#divisor')){
+    centerInHorizontalScroller(document.querySelector('.preset-bar'), btn);
+    $('cargoShape').value=p.shape;
+    $('truckType').value=p.truck;
+    for(const el of document.querySelectorAll('.settings input,.settings select')){
       if(el.tagName==='SELECT')el.selectedIndex=0;
-      else if(el.type==='checkbox')el.checked=false;
       else el.value=el.defaultValue;
     }
-    activateManual(p.scene,false);
+    if(resetCommercial){
+      for(const el of document.querySelectorAll('.fee-num,.fee-item,#pivotKg,#divisor')){
+        if(el.type==='checkbox')el.checked=false;
+        else el.value=el.defaultValue;
+      }
+    }
+    activateManual(p.scene);
     updateAllUI();
   }
-  document.querySelectorAll('.preset-btn').forEach(btn=>btn.addEventListener('click',()=>loadPreset(btn)));
-  loadPreset(document.querySelector('.preset-btn.active'));
+
+  document.querySelectorAll('.preset-btn').forEach(btn=>btn.addEventListener('click',()=>loadPreset(btn, false)));
+  $('resetAllBtn').addEventListener('click', () => {
+    const activeBtn = document.querySelector('.preset-btn.active') || document.querySelector('.preset-btn');
+    loadPreset(activeBtn, true);
+  });
+
+  /* ===================== 7. 8-SCENE REFERENCE LIGHTBOX GALLERY ===================== */
+  const lbDialog = $('studioLightbox');
+  const lbTabsWrap = $('lbTabs');
+  let activeGalleryKey = 'radome_ek';
+
+  function selectGalleryItem(gKey) {
+    const item = STUDIO_CATALOG[gKey];
+    if (!item) return;
+    activeGalleryKey = gKey;
+    const lbImg = $('lbImg');
+    lbImg.src = item.src;
+    lbImg.alt = item.label;
+    lbImg.style.backgroundColor = item.bg;
+    lbImg.hidden = false;
+    show('lbTitle', '典型场景棚拍 3D 参考图库 · ' + item.label);
+    lbTabsWrap.querySelectorAll('.lb-tab').forEach((b) => {
+      b.classList.toggle('active', b.dataset.gkey === gKey);
+    });
+  }
+
+  Object.entries(STUDIO_CATALOG).forEach(([gKey, info], idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'lb-tab';
+    btn.dataset.gkey = gKey;
+    btn.textContent = `${idx + 1}. ${info.label.split('·')[1].trim()}`;
+    btn.addEventListener('click', () => selectGalleryItem(gKey));
+    lbTabsWrap.appendChild(btn);
+  });
+
+  function openStudioLightbox(initialKey) {
+    const k = initialKey || getMatchedStudioKey() || activeGalleryKey || 'radome_ek';
+    selectGalleryItem(k);
+    lbDialog.showModal();
+  }
+
+  $('openLightboxBtn').addEventListener('click', () => openStudioLightbox(getMatchedStudioKey()));
+  $('blenderImg').addEventListener('click', () => openStudioLightbox(getMatchedStudioKey()));
+  $('openGalleryBtn').addEventListener('click', () => openStudioLightbox(getMatchedStudioKey() || 'radome_ek'));
+  $('closeLightboxBtn').addEventListener('click', () => lbDialog.close());
+  lbDialog.addEventListener('click', (e) => {
+    if (e.target === lbDialog) lbDialog.close();
+  });
+
+  loadPreset(document.querySelector('.preset-btn.active'), true);
   requestAnimationFrame(tick);
+
 })();
 </script>
 <script src="feedback-board.js?v=20261223-3" defer></script>
