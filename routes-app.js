@@ -312,7 +312,8 @@
     '5X': { carrier: '5X' }, 'UPS': { carrier: '5X' }, '联合包裹': { carrier: '5X' }, '联合包裹航空': { carrier: '5X' }, '美国联合包裹': { carrier: '5X' }, 'UPS航空': { carrier: '5X' }, 'UPS AIRLINES': { carrier: '5X' },
     'A7': { carrier: 'A7' }, 'A7*': { carrier: 'A7' }, 'WIN': { carrier: 'A7' }, '奥胜': { carrier: 'A7' }, '奥胜航空': { carrier: 'A7' }, '墨西哥奥胜': { carrier: 'A7' }, '墨西哥奥胜航空': { carrier: 'A7' }, 'AWESOME': { carrier: 'A7' }, 'AWESOME CARGO': { carrier: 'A7' }, 'TM AEROLINEAS': { carrier: 'A7' },
     '2C': { carrier: '2C' }, 'CMA': { carrier: '2C' }, '达飞': { carrier: '2C' }, '达飞空运': { carrier: '2C' }, '达飞航空': { carrier: '2C' }, '达飞货运': { carrier: '2C' }, '达飞航空货运': { carrier: '2C' }, 'CMA CGM': { carrier: '2C' }, 'CMA CGM AIR CARGO': { carrier: '2C' },
-    'C6': { carrier: 'C6' }, 'MFX': { carrier: 'C6' }, 'MY FREIGHTER': { carrier: 'C6' }, 'MYFREIGHTER': { carrier: 'C6' }, 'CENTRUM': { carrier: 'C6' }, 'CENTRUM AIR': { carrier: 'C6' }, '乌兹别克货运': { carrier: 'C6' }
+    'C6': { carrier: 'C6' }, 'MFX': { carrier: 'C6' }, 'MY FREIGHTER': { carrier: 'C6' }, 'MYFREIGHTER': { carrier: 'C6' }, 'CENTRUM': { carrier: 'C6' }, 'CENTRUM AIR': { carrier: 'C6' }, '乌兹别克货运': { carrier: 'C6' },
+    'M7': { carrier: 'M7' }, '865': { carrier: 'M7', awb: '865' }, '马斯': { carrier: 'M7' }, '马斯货运': { carrier: 'M7' }, '马斯航空': { carrier: 'M7' }, '墨西哥马斯': { carrier: 'M7' }, '墨西哥马斯货运': { carrier: 'M7' }, '墨西哥马斯货运航空': { carrier: 'M7' }, 'MASAIR': { carrier: 'M7' }, 'MAS AIR': { carrier: 'M7' }, 'MAS CARGA': { carrier: 'M7' }, 'AEROTRANSPORTES MAS DE CARGA': { carrier: 'M7' }
   };
 
   function parseCarrierAndRemainderQuery(rawQ) {
@@ -2495,6 +2496,8 @@
         transferWarn = '<div class="transfer-tag">' + esc(hg.hub) + ' 纯 B747F 鼻门主舱同场直转（另配欧陆活跃 RFS 407 条）</div>';
       } else if (hg.carrier === '2C') {
         transferWarn = '<div class="transfer-tag">CDG 枢纽纯 B777F 侧货门空侧同场衔接（无鼻门；二程 CDG→VCP 属非固定机动班次，订舱前须单班确认联运排机）</div>';
+      } else if (hg.carrier === 'M7') {
+        transferWarn = '<div class="transfer-tag">NLU 高原母港（2,242m）全系 EFW A330P2F 纯侧货门空侧同场衔接（限装 Q6 <=2.44m 无鼻门；二程 LIM/PTY/SCL→UIO 及 MYC→VCP 为同机串飞共舱，SCL 等班次须逐票确认衔接日）</div>';
       } else if (hg.carrier === 'C6') {
         const c6HasFWide = hg.tracks.some(function (t) { return t.spokeGauge === 'F_WIDE'; });
         const c6HasFNarrow = hg.tracks.some(function (t) { return t.spokeGauge === 'F_NARROW'; });
@@ -3145,7 +3148,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'HFE', 'NNG', 'NTG', 'XMN', 'FOC', 'URC', 'LHW', 'SJW', 'TAS', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'CAI', 'ADD', 'KUL', 'PEN', 'KCH', 'BKI', 'SIN', 'CRK', 'ICN', 'NRT', 'HND', 'KIX', 'NGO', 'TPE', 'KTI', 'CGN', 'LEJ', 'EMA', 'OST', 'HHN', 'CWL', 'FRA', 'MUC', 'VIE', 'BEG', 'BSL', 'OTP', 'ALA', 'KGF', 'GYD', 'CDG', 'AMS', 'LGG', 'ZAZ', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'RFD', 'DFW', 'LAX', 'ONT', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'SCL', 'EZE', 'SYD', 'WSI'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'HFE', 'NNG', 'NTG', 'XMN', 'FOC', 'URC', 'LHW', 'SJW', 'TAS', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'CAI', 'ADD', 'KUL', 'PEN', 'KCH', 'BKI', 'SIN', 'CRK', 'ICN', 'NRT', 'HND', 'KIX', 'NGO', 'TPE', 'KTI', 'CGN', 'LEJ', 'EMA', 'OST', 'HHN', 'CWL', 'FRA', 'MUC', 'VIE', 'BEG', 'BSL', 'OTP', 'ALA', 'KGF', 'GYD', 'CDG', 'AMS', 'LGG', 'ZAZ', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'RFD', 'DFW', 'LAX', 'ONT', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'LIM', 'PTY', 'MYC', 'SCL', 'EZE', 'SYD', 'WSI'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;

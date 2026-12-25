@@ -168,6 +168,10 @@
         const cls = item.variant === 'secondary' ? 'reader-cta is-secondary' : 'reader-cta';
         const cta = el('a', item.text, cls);
         cta.href = item.href;
+        if (/^https?:\/\//i.test(item.href)) {
+          cta.target = '_blank';
+          cta.rel = 'noopener noreferrer';
+        }
         row.append(cta);
       });
       if (row.childNodes.length) body.append(row);
@@ -191,6 +195,9 @@
     if (block.type === 'table' && Array.isArray(block.headers) && Array.isArray(block.rows)) {
       const wrap = el('div', undefined, 'reader-table-wrap');
       const table = el('table', undefined, 'reader-table');
+      if (block.compact || (block.headers.length <= 3 && block.rows.every(r => Array.isArray(r) && r.every(c => String(c || '').length <= 14)))) {
+        table.style.minWidth = '0';
+      }
       const thead = document.createElement('thead');
       const headTr = document.createElement('tr');
       block.headers.forEach(h => headTr.append(el('th', h)));
