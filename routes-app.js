@@ -310,7 +310,8 @@
     'KL': { carrier: 'AFKLMP', awb: '074' }, 'KLM': { carrier: 'AFKLMP', awb: '074' }, '荷航': { carrier: 'AFKLMP', awb: '074' }, '荷兰皇家航空': { carrier: 'AFKLMP', awb: '074' }, '荷兰航空': { carrier: 'AFKLMP', awb: '074' },
     'MP': { carrier: 'AFKLMP', awb: '074' }, 'MPH': { carrier: 'AFKLMP', awb: '074' }, '马丁航空': { carrier: 'AFKLMP', awb: '074' }, '马丁货运': { carrier: 'AFKLMP', awb: '074' }, 'MARTINAIR': { carrier: 'AFKLMP', awb: '074' },
     '5X': { carrier: '5X' }, 'UPS': { carrier: '5X' }, '联合包裹': { carrier: '5X' }, '联合包裹航空': { carrier: '5X' }, '美国联合包裹': { carrier: '5X' }, 'UPS航空': { carrier: '5X' }, 'UPS AIRLINES': { carrier: '5X' },
-    'A7': { carrier: 'A7' }, 'A7*': { carrier: 'A7' }, 'WIN': { carrier: 'A7' }, '奥胜': { carrier: 'A7' }, '奥胜航空': { carrier: 'A7' }, '墨西哥奥胜': { carrier: 'A7' }, '墨西哥奥胜航空': { carrier: 'A7' }, 'AWESOME': { carrier: 'A7' }, 'AWESOME CARGO': { carrier: 'A7' }, 'TM AEROLINEAS': { carrier: 'A7' }
+    'A7': { carrier: 'A7' }, 'A7*': { carrier: 'A7' }, 'WIN': { carrier: 'A7' }, '奥胜': { carrier: 'A7' }, '奥胜航空': { carrier: 'A7' }, '墨西哥奥胜': { carrier: 'A7' }, '墨西哥奥胜航空': { carrier: 'A7' }, 'AWESOME': { carrier: 'A7' }, 'AWESOME CARGO': { carrier: 'A7' }, 'TM AEROLINEAS': { carrier: 'A7' },
+    '2C': { carrier: '2C' }, 'CMA': { carrier: '2C' }, '达飞': { carrier: '2C' }, '达飞空运': { carrier: '2C' }, '达飞航空': { carrier: '2C' }, '达飞货运': { carrier: '2C' }, '达飞航空货运': { carrier: '2C' }, 'CMA CGM': { carrier: '2C' }, 'CMA CGM AIR CARGO': { carrier: '2C' }
   };
 
   function parseCarrierAndRemainderQuery(rawQ) {
@@ -2491,6 +2492,8 @@
         transferWarn = '<div class="transfer-tag">' + esc(hg.hub) + ' 欧洲枢纽空侧直转（宽/窄体货机及保税 RFS 联运）</div>';
       } else if (hg.carrier === 'CV') {
         transferWarn = '<div class="transfer-tag">' + esc(hg.hub) + ' 纯 B747F 鼻门主舱同场直转（另配欧陆活跃 RFS 407 条）</div>';
+      } else if (hg.carrier === '2C') {
+        transferWarn = '<div class="transfer-tag">CDG 枢纽纯 B777F 侧货门空侧同场衔接（无鼻门；二程 CDG→VCP 属非固定机动班次，订舱前须单班确认联运排机）</div>';
       } else if (hg.carrier === '7L') {
         const swHasPureSide = hg.tracks.every(function (t) { return !t.spokeNose; });
         const swHasMixed = hg.tracks.some(function (t) { return t.spokeNoseMixed; });
