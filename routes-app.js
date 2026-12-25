@@ -309,7 +309,8 @@
     'AF': { carrier: 'AFKLMP', awb: '057' }, 'AFR': { carrier: 'AFKLMP', awb: '057' }, '法航': { carrier: 'AFKLMP', awb: '057' }, '法国航空': { carrier: 'AFKLMP', awb: '057' }, '法国航空货运': { carrier: 'AFKLMP', awb: '057' }, 'AIR FRANCE': { carrier: 'AFKLMP', awb: '057' },
     'KL': { carrier: 'AFKLMP', awb: '074' }, 'KLM': { carrier: 'AFKLMP', awb: '074' }, '荷航': { carrier: 'AFKLMP', awb: '074' }, '荷兰皇家航空': { carrier: 'AFKLMP', awb: '074' }, '荷兰航空': { carrier: 'AFKLMP', awb: '074' },
     'MP': { carrier: 'AFKLMP', awb: '074' }, 'MPH': { carrier: 'AFKLMP', awb: '074' }, '马丁航空': { carrier: 'AFKLMP', awb: '074' }, '马丁货运': { carrier: 'AFKLMP', awb: '074' }, 'MARTINAIR': { carrier: 'AFKLMP', awb: '074' },
-    '5X': { carrier: '5X' }, 'UPS': { carrier: '5X' }, '联合包裹': { carrier: '5X' }, '联合包裹航空': { carrier: '5X' }, '美国联合包裹': { carrier: '5X' }, 'UPS航空': { carrier: '5X' }, 'UPS AIRLINES': { carrier: '5X' }
+    '5X': { carrier: '5X' }, 'UPS': { carrier: '5X' }, '联合包裹': { carrier: '5X' }, '联合包裹航空': { carrier: '5X' }, '美国联合包裹': { carrier: '5X' }, 'UPS航空': { carrier: '5X' }, 'UPS AIRLINES': { carrier: '5X' },
+    'A7': { carrier: 'A7' }, 'A7*': { carrier: 'A7' }, 'WIN': { carrier: 'A7' }, '奥胜': { carrier: 'A7' }, '奥胜航空': { carrier: 'A7' }, '墨西哥奥胜': { carrier: 'A7' }, '墨西哥奥胜航空': { carrier: 'A7' }, 'AWESOME': { carrier: 'A7' }, 'AWESOME CARGO': { carrier: 'A7' }, 'TM AEROLINEAS': { carrier: 'A7' }
   };
 
   function parseCarrierAndRemainderQuery(rawQ) {
