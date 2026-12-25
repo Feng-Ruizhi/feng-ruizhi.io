@@ -1,16 +1,358 @@
 /* FRZ- Bot 增量快讯数据源（与 daily-news-data.js 实时联动去重；不被 daily-cargo-news.yml 覆盖） */
 window.BOT_NEWS_DATA = {
   "schemaVersion": "1.1",
-  "updatedAtUtc": "2026-12-24T00:43:05Z",
-  "updatedAtBjt": "2026-12-24 08:43",
+  "updatedAtUtc": "2026-12-25T00:36:50Z",
+  "updatedAtBjt": "2026-12-25 08:36",
   "timezone": "Asia/Shanghai",
   "maxFreshnessHours": 36,
   "stats": {
-    "keptIncremental": 48,
+    "keptIncremental": 68,
     "baselineDedupHidden": 28,
     "filteredUnverified": 11
   },
   "items": [
+    {
+      "id": "2026-12-25-ukmto-269-26-khasab-tanker-maritime-security",
+      "date": "2026-12-25",
+      "publishedBjt": "2026-12-25 01:55",
+      "title": "UKMTO第269-26号警告：阿曼哈萨卜东北约19海里一艘驶出霍尔木兹海峡的油轮遭遇海上安全事件",
+      "summary": "英国海上贸易行动办公室（UKMTO）第269-26号警告：事件时间12月24日16:34 UTC，即北京时间12月25日00:34，地点为阿曼哈萨卜东北19海里。船长报告，油轮在驶出霍尔木兹海峡时遭遇海上安全事件，船员全部安全，当时没有环境影响报告。警告没有写明是抛射物，也没有写船名。UKMTO于北京时间12月25日01:55发布。",
+      "highlight": "警告未写明是否为抛射物，也未写船名；船员全部安全。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO第269-26号警告",
+          "url": "https://x.com/UK_MTO/status/2136158722397179932"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-mahan-air-tehran-beijing-a340-600",
+      "date": "2026-12-25",
+      "publishedBjt": "2026-12-25 00:07",
+      "title": "马汉航空德黑兰—北京首都自12月15日起由777-200ER换为A340-600，维持每周3班",
+      "summary": "据AeroRoutes，马汉航空德黑兰—北京首都自2026-12-15起由777-200ER换为A340-600，维持每周3班。德黑兰—上海浦东维持每周5班A340-600。同期停飞曼谷（每周3班A340-600，12月14日起）和普吉（每周2班A340-300，12月15日起），并把777-200ER调往河内线，河内线12月24日起增至每周2班。班期备案显示已进入执行期，具体航班实飞率和腹舱载重未披露。",
+      "highlight": "北京段发生宽体机型替换，腹舱可售吨位变化未披露。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [
+        "IKA",
+        "PEK"
+      ],
+      "carriers": [
+        "马汉航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "AeroRoutes",
+          "url": "https://www.aeroroutes.com/eng/261224-w5nw26ea"
+        },
+        {
+          "name": "AeroRoutes X 帖",
+          "url": "https://x.com/aeroroutes/status/2136131636466958475"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-qatar-airways-hong-kong-doha-frequency",
+      "date": "2026-12-25",
+      "publishedBjt": "2026-12-25",
+      "title": "卡塔尔航空宣布加密香港—多哈航线，2027年3月4日起由每周14班增至16班",
+      "summary": "卡塔尔航空宣布加密香港（HKG）—多哈（DOH）航线：2027年3月4日起由每周14班增至16班，2027年6月15日起进一步增至每周21班。",
+      "highlight": "香港至多哈的客机班次计划增加，具体腹舱安排未披露。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "HKG",
+        "DOH"
+      ],
+      "carriers": [
+        "卡塔尔航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Qatar Airways",
+          "url": "https://x.com/qatarairways/status/2135996370758627359"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-tripoli-international-airport-resumes-commercial-flights",
+      "date": "2026-12-25",
+      "publishedBjt": "2026-12-25",
+      "title": "利比亚民族团结政府宣布关闭逾十年的的黎波里国际机场恢复商业航班",
+      "summary": "据Arab News，利比亚民族团结政府宣布，因战乱关闭逾十年的的黎波里国际机场（Tripoli International Airport）正式恢复商业航班。",
+      "highlight": "报道未披露货运业务安排。",
+      "category": "航线与运力",
+      "region": "非洲",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Arab News",
+          "url": "https://x.com/arabnews/status/2136188384469282846"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-us-china-trade-truce-extended-six-months",
+      "date": "2026-12-25",
+      "publishedBjt": "2026-12-25",
+      "title": "美国财政部长贝森特称中美同意将贸易休战期延长6个月",
+      "summary": "据Supply Chain Dive援引美国财政部长Scott Bessent的发文，中美双方已同意将贸易休战期延长6个月，以继续就长期贸易协议展开谈判。",
+      "highlight": "公开内容未给出新的税率或执行细则。",
+      "category": "海关与合规",
+      "region": "中国与亚太",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Supply Chain Dive",
+          "url": "https://x.com/SupplyChainDive/status/2135898423358279681"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-cbp-illegal-transshipment-ad-cvd-evasion",
+      "date": "2026-12-25",
+      "publishedBjt": "2026-12-25",
+      "title": "美国CBP贸易办公室称非法转运占其调查的反倾销反补贴规避案件的85%",
+      "summary": "美国海关与边境保护局贸易办公室（CBP Trade）指出，非法转运占其调查的反倾销/反补贴（AD/CVD）规避案件的85%，并点名涉嫌非法转运中国高尔夫球车的EAPA第8286号案件。",
+      "highlight": "经第三国中转输美货件的原产地核查仍是执法重点。",
+      "category": "海关与合规",
+      "region": "北美",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "CBP Trade",
+          "url": "https://x.com/CBPTradeGov/status/2136161285851009177"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-shipowners-refuse-fujairah-orders",
+      "date": "2026-12-25",
+      "publishedBjt": "2026-12-25",
+      "title": "多家船东开始拒绝阿联酋富查伊拉港订单，原因涉及伊朗袭击引发的租船合同纠纷",
+      "summary": "X-空运援引Lloyd's List等来源称，受伊朗袭击引发的租船合同纠纷影响，多家船东已开始拒绝阿联酋富查伊拉港（Fujairah）订单。",
+      "highlight": "该说法针对富查伊拉港租船订单，未说明空运航班是否受影响。",
+      "category": "市场与货代",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Lloyd's List",
+          "url": "https://x.com/LloydsList/status/2136066778228813883"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-freightwaves-us-mexico-high-value-shift-to-air",
+      "date": "2026-12-25",
+      "publishedBjt": "2026-12-25",
+      "title": "FreightWaves：美墨跨境贸易中高价值电子和硬件占比上升，部分货量转向空运",
+      "summary": "FreightWaves指出，美墨跨境贸易中计算机硬件及电子产品等高价值货占比攀升，部分货量转向空运，并推高埃尔帕索（El Paso）口岸拥堵。LinkedIn监控同日将该帖记为报道预告，未给出货量或运价数字。",
+      "highlight": "公开内容未给出转向空运的货量或运价数字。",
+      "category": "市场与货代",
+      "region": "北美",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "FreightWaves",
+          "url": "https://x.com/FreightWaves/status/2136228103235973569"
+        },
+        {
+          "name": "FreightWaves LinkedIn 帖",
+          "url": "https://www.linkedin.com/posts/record-cross-border-trade-isnt-just-about-ugcPost-7541993794586636289-IfIU/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-wisetech-cargowise-us-digital-certificate-of-origin",
+      "date": "2026-12-25",
+      "publishedBjt": "2026-12-25",
+      "title": "WiseTech Global通过CargoWise推出美国数字原产地证书",
+      "summary": "据Container News，WiseTech Global已通过CargoWise推出美国数字原产地证书。",
+      "highlight": "属于清关单证数字化工具，报道未披露覆盖的口岸或启用规模。",
+      "category": "海关与合规",
+      "region": "北美",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Container News",
+          "url": "https://x.com/container_news/status/2136084527659241659"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-uzbekistan-airways-ns27-china-schedule",
+      "date": "2026-12-24",
+      "publishedBjt": "2026-12-24 18:04",
+      "title": "乌兹别克斯坦航空2027夏秋初步中国班期：塔什干—广州拟增至每周3班787-8",
+      "summary": "据AeroRoutes，截至2026-12-24的初步班期显示，乌兹别克斯坦航空塔什干—广州计划2027-03-28起由每周2班增至每周3班，执飞787-8。塔什干—北京大兴计划2027-03-29起维持每周3班，执飞A321neo。塔什干—乌鲁木齐暂备案每周2班；2026年曾最高执飞每周4班，机型未披露。该班期为初步备案，后续仍可能调整。",
+      "highlight": "初步备案，后续仍可能调整；广州线计划增班不等于最终班期已确定。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [
+        "乌兹别克斯坦航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "AeroRoutes",
+          "url": "https://www.aeroroutes.com/eng/261224-hyns27cn"
+        },
+        {
+          "name": "AeroRoutes X 帖",
+          "url": "https://x.com/aeroroutes/status/2136040289202524546"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-indigo-riyadh-suspension-extended-dammam-restart",
+      "date": "2026-12-24",
+      "publishedBjt": "2026-12-24 17:41",
+      "title": "IndiGo官方将利雅得停航延至2027年1月15日（含），达曼计划2027年1月7日复航",
+      "summary": "IndiGo官方账号北京时间12月24日17:41发布沙特出行通告：利雅得航班停航延长至2027-01-15（含）；达曼往返航班计划自2027-01-07复航；吉达和麦地那仍有部分航班运行。此前口径是利雅得、达曼均至12月31日（含）。The National 12月24日的汇总写达曼取消至1月6日、利雅得停至1月15日，与官方「1月7日复航」一致。计划复航不等于已经执飞。",
+      "highlight": "利雅得停航延至2027年1月15日（含），达曼计划1月7日复航；计划复航不等于已经执飞。",
+      "category": "航线与运力",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "RUH"
+      ],
+      "carriers": [
+        "IndiGo"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "IndiGo官方通告",
+          "url": "https://x.com/IndiGo6E/status/2136034400911728759"
+        },
+        {
+          "name": "The National航司停航汇总",
+          "url": "https://www.thenationalnews.com/travel/2026/12/24/saudi-arabia-flight-cancellations-riyadh-dammam/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-ukmto-268-26-tanker-struck-north-of-sohar",
+      "date": "2026-12-24",
+      "publishedBjt": "2026-12-24 17:05",
+      "title": "UKMTO第268-26号警告：阿曼苏哈尔以北22海里一艘锚泊油轮被不明抛射物击中，多人伤亡",
+      "summary": "英国海上贸易行动办公室（UKMTO）第268-26号警告：事件时间12月24日07:00 UTC，即北京时间12月24日15:00，阿曼苏哈尔以北22海里。当地部门报告，一艘油轮锚泊时被不明抛射物击中，多人伤亡，没有环境影响报告。UKMTO于北京时间12月24日17:05发布，警告没有写船名。",
+      "highlight": "警告没有写船名；当地部门报告多人伤亡。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO第268-26号警告",
+          "url": "https://x.com/UK_MTO/status/2136025452787737044"
+        },
+        {
+          "name": "The Daily Star：阿曼附近油轮遇袭",
+          "url": "https://www.thedailystar.net/news/world/middle-east/news/two-tankers-attacked-oman-ukmto-4368976"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-ukmto-267-26-shinas-tug-damaged",
+      "date": "2026-12-24",
+      "publishedBjt": "2026-12-24 16:06",
+      "title": "UKMTO第267-26号警告：阿曼希纳斯附近最初报油轮被击中，随后更正为系泊拖轮受损",
+      "summary": "英国海上贸易行动办公室（UKMTO）第267-26号警告：事件时间12月24日05:00 UTC，即北京时间12月24日13:00，阿曼希纳斯附近。公司保安官最初报告，一艘油轮锚泊时被不明抛射物击中，船员全部安全，没有环境影响报告。UKMTO于北京时间12月24日16:06发布。更新001于北京时间18:00发布：UKMTO与该油轮的公司保安官核实后确认，油轮本身未被击中，受损的是系在船上的拖轮。",
+      "highlight": "更新后确认油轮本身未被击中，受损的是系在船上的拖轮。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO第267-26号警告",
+          "url": "https://x.com/UK_MTO/status/2136010573322113360"
+        },
+        {
+          "name": "UKMTO第267-26号更新",
+          "url": "https://x.com/UK_MTO/status/2136039345777787282"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-coalition-intercepts-ballistic-missile-eastern-saudi",
+      "date": "2026-12-24",
+      "publishedBjt": "2026-12-24 11:55",
+      "title": "沙特主导联军称12月24日拦截并摧毁一枚射向沙特东部的胡塞弹道导弹",
+      "summary": "沙特通讯社英文账号北京时间12月24日11:55发布联军通报：拦截并摧毁射向沙特东部的弹道导弹，拦截碎片落下，没有造成人员受伤。路透同日报道此事。该通报与利雅得机场夜间是否暂停没有官方关联。",
+      "highlight": "联军通报未提及机场关闭；进出沙特的航班仍以航司和官方通告为准。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "沙特通讯社拦截弹道导弹",
+          "url": "https://x.com/Spa_Eng/status/2135947340876022109"
+        },
+        {
+          "name": "路透：联军拦截胡塞导弹",
+          "url": "https://www.reuters.com/world/middle-east/saudi-led-coalition-intercepts-houthi-missile-group-claims-attacks-kingdom-2026-12-24/"
+        },
+        {
+          "name": "Arab News",
+          "url": "https://x.com/arabnews/status/2135917342869610849"
+        }
+      ]
+    },
     {
       "id": "2026-12-24-coalition-intercepts-five-drones-toward-riyadh",
       "date": "2026-12-24",
@@ -54,6 +396,152 @@ window.BOT_NEWS_DATA = {
         {
           "name": "UKMTO 266-26",
           "url": "https://x.com/UK_MTO/status/2135775919201505393"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-mt-al-tarf-struck-off-shinas-indian-crew-missing",
+      "date": "2026-12-24",
+      "publishedBjt": "2026-12-24",
+      "title": "印度方面称尼加拉瓜旗油轮MT AL TARF在阿曼希纳斯锚地遇袭，2名印度船员失踪",
+      "summary": "印度港口、航运和水道部长Sarbananda Sonowal称，12月24日尼加拉瓜旗油轮MT AL TARF载有13名印度船员，在阿曼湾希纳斯锚地被抛射物击中。8名印度船员和1名孟加拉船员已安全上岸，3名受伤的印度船员在苏哈尔和希纳斯医院治疗，2名印度船员失踪，阿曼海岸警卫队正在搜救。半岛电视台援引印度外交部谴责这次袭击。地点与UKMTO第267-26号警告的希纳斯接近，但267-26更新写明油轮本身未被击中、拖轮受损，UKMTO也没有写船名。印度方面称油轮被击中，与UKMTO更正后的说法不一致，不能直接认定AL TARF就是267-26或268-26中的船只。",
+      "highlight": "船名来自印度方面；与UKMTO第267-26号更正后的受损对象不一致，不能直接合并为同一艘船。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "The Hindu：希纳斯外海油轮遇袭",
+          "url": "https://www.thehindu.com/news/national/2-indian-seafarers-missing-after-oil-tanker-struck-by-projectile-off-oman-coast/article71853757.ece"
+        },
+        {
+          "name": "半岛电视台：两名印度船员失踪",
+          "url": "https://www.aljazeera.com/news/2026/12/24/two-indian-crew-missing-after-tankers-struck-off-oman-coast"
+        },
+        {
+          "name": "Gulf News：AL TARF与267-26更新",
+          "url": "https://gulfnews.com/world/gulf/oman/two-indian-crew-missing-three-injured-after-projectile-strikes-oil-tanker-off-oman-1.500795222"
+        },
+        {
+          "name": "Arab News船员失踪",
+          "url": "https://x.com/arabnews/status/2136208248671818005"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-kuwait-air-defence-intercepts-hostile-drones",
+      "date": "2026-12-24",
+      "publishedBjt": "2026-12-24",
+      "title": "科威特军队总参谋部经科威特通讯社通报12月24日防空系统正拦截敌对无人机",
+      "summary": "科威特军队总参谋部通过科威特通讯社（KUNA）通报，当地时间12月24日科威特防空系统正拦截敌对无人机袭击。通报未说明科威特国际机场是否停运。",
+      "highlight": "通报未说明机场是否停运，进出科威特的航班仍以民航局和航司通告为准。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Gulf News",
+          "url": "https://x.com/gulf_news/status/2136149518416535841"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-ascent-airways-first-767-200bdsf",
+      "date": "2026-12-24",
+      "publishedBjt": "2026-12-24",
+      "title": "乌兹别克斯坦货运航司Ascent Airways即将接收首架波音767-200BDSF货机",
+      "summary": "据Cargo Facts，乌兹别克斯坦初创货运航司Ascent Airways即将接收其首架全货机，为一架从East Meets West Aviation租赁的波音767-200BDSF客改货机。",
+      "highlight": "即将接收，尚未披露实际交付日期和执飞航线。",
+      "category": "航司与机队",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [
+        "Ascent Airways"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Cargo Facts",
+          "url": "https://x.com/CargoFacts/status/2135875643258687698"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-airrajasthan-plans-narrowbody-freighter-2027",
+      "date": "2026-12-24",
+      "publishedBjt": "2026-12-24",
+      "title": "印度新设货运航司AirRajasthan计划2027年2月启动窄体全货机运营",
+      "summary": "据Cargo Facts，印度新设货运航司AirRajasthan计划于2027年2月启动窄体全货机商业运营，面向印度国内及区域快件与普货空运市场。",
+      "highlight": "仍是计划启动，尚未披露机队数量和具体航线。",
+      "category": "航司与机队",
+      "region": "中国与亚太",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [
+        "AirRajasthan"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Cargo Facts",
+          "url": "https://x.com/CargoFacts/status/2135861992053170261"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-finland-shoots-down-suspected-drone",
+      "date": "2026-12-24",
+      "publishedBjt": "2026-12-24",
+      "title": "芬兰空军通报本国领空击落一架疑似无人机",
+      "summary": "据Arab News，芬兰空军通报称，芬兰战机在本国领空击落一架疑似无人机。",
+      "highlight": "通报未说明对民航航线或货运航班的影响。",
+      "category": "突发与异常",
+      "region": "欧洲",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Arab News",
+          "url": "https://x.com/arabnews/status/2135752168947007924"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-air-india-dense-fog-delhi-north-india",
+      "date": "2026-12-24",
+      "publishedBjt": "2026-12-24",
+      "title": "印度航空预警12月23日至24日德里及印度北部强浓雾影响航班运行",
+      "summary": "印度航空发布强浓雾预警称，12月23日至24日德里及印度北部能见度骤降，影响所有航司航班运行，可能引发网络级联延误。",
+      "highlight": "预警针对12月23日至24日，具体延误以机场和航司当日运行为准。",
+      "category": "突发与异常",
+      "region": "中国与亚太",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "DEL"
+      ],
+      "carriers": [
+        "印度航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Air India",
+          "url": "https://x.com/airindia/status/2135777771750396389"
         }
       ]
     },
