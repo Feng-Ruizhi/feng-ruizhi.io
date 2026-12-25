@@ -1319,6 +1319,54 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     #bLiveVerdict { display: none; }
   }
 
+#pipeLab{margin:0 0 16px;padding:16px;border:1px solid #b8d5e8;border-radius:14px;background:#f5faff;color:#183550;font-size:13px;line-height:1.6}
+#pipeLab h2{font-size:17px;margin:0}
+#pipeLab p,#pipeGuide p{margin:6px 0}
+#pipeChoices,#pipeFees{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#pipeChoices button,#pipeFees fieldset{min-width:0;padding:10px 12px;margin:0;text-align:left;border:1px solid #cbdbe8;border-radius:10px;background:white;color:inherit;font:inherit}
+#pipeChoices button{cursor:pointer}
+#pipeChoices button:hover,#pipeChoices [aria-pressed=true]{border-color:#0874aa;box-shadow:inset 0 0 0 1px #0874aa;background:#e4f5ff}
+#pipeChoices strong,#pipeLab summary,#pipeFees legend,#pipeFees output{font-weight:700;color:#045d8b}
+#pipeChoices span{display:block;font-variant-numeric:tabular-nums}
+#pipeLab summary{cursor:pointer}
+#pipeFees label{display:flex;justify-content:space-between;align-items:center;margin:4px 0}
+#pipeFees input{width:56%;min-width:0;padding:5px;border:1px solid #bbcdda;border-radius:5px;text-align:right}
+#pipeGuide{padding:9px 12px;border-left:3px solid #1284ba;background:#eef7fc;font-size:13px;color:#27425d;line-height:1.55}
+@media(max-width:850px){#pipeChoices,#pipeFees{grid-template-columns:1fr;gap:6px}#pipeLab{padding:10px;font-size:12px}#pipeChoices button{padding:6px 8px}#pipeChoices span:first-of-type{display:inline;margin-left:7px}}
+#drillControls{border-top:1px solid #d1e2ed;padding-top:10px;margin:10px 0}
+.drill-line,#drillModes{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.drill-line label,#drillAdvice strong{font-weight:700;color:#075985}
+#drillWidth{flex:1;min-width:90px;accent-color:#0276ad}
+#drillModes button{font:inherit;font-weight:600;border:1px solid #abc9de;border-radius:7px;padding:6px 12px;color:#075985;background:white;cursor:pointer}
+#drillModes button[aria-pressed=true]{background:#03699d;color:white;border-color:#03699d}
+#doorBars{display:grid;gap:7px;margin:10px 0;font-variant-numeric:tabular-nums}
+.door-line{display:grid;grid-template-columns:100px 1fr minmax(255px,auto);align-items:center;gap:10px}
+.door-track{border-radius:4px;background:#d8e5ef;height:10px;position:relative}
+.door-track i{display:block;height:100%;background:#087ba3;border-radius:4px}
+.door-track i.short{background:#bb4b29}
+.door-track b{position:absolute;top:-3px;height:16px;border-left:2px solid #142f46}
+.drill-caution{color:#814415;background:#fff4df;border-radius:6px;padding:7px 10px}
+#drillPair{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#drillPair div{background:white;border:1px solid #d1e2ed;padding:6px 9px;border-radius:6px}
+#drillPair span{display:block;font-variant-numeric:tabular-nums}
+#drillAdvice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 14px;margin-top:10px}
+#drillAdvice p{grid-column:1/-1;margin:0}
+#pipeLab details+details{border-top:1px solid #d6e4ee;margin-top:7px;padding-top:7px}
+#carrierCosts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#carrierCosts fieldset{min-width:0;margin:0;background:white;border:1px solid #cbdbe8;border-radius:10px;padding:12px}
+#carrierCosts legend,#carrierCosts output{font-weight:700;color:#045d8b}
+#carrierCosts label{display:flex;align-items:center;justify-content:space-between;margin:5px 0}
+#carrierCosts input{width:53%;min-width:0;padding:5px;border:1px solid #bbcdda;border-radius:5px;text-align:right}
+#carrierCosts output{display:block}
+#lhDrill{color:#952d1a;background:#fff0ed;border-left:3px solid #b83924;padding:10px;font-size:13px}
+@media(max-width:850px){
+  #drillAdvice,#carrierCosts{grid-template-columns:1fr}
+  .door-line{grid-template-columns:auto 1fr;gap:5px}
+  .door-line span{text-align:right}
+  .door-track{grid-column:1/-1;grid-row:2}
+  #drillModes{flex:1 0 100%;gap:4px}
+  #drillModes button{flex:1;padding:6px 2px}
+}
 </style>
 </head>
 <body>
@@ -1374,12 +1422,51 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
   <section class="preset-bar" aria-label="教学案例一键加载">
     <span class="preset-label">加载教学案例</span>
     <button type="button" class="preset-btn active" data-preset="pdf_radome">1. 斜托雷达罩 · HKG–DWC–AMD 假设</button>
-    <button type="button" class="preset-btn" data-preset="cv_nose_pipe">2. 油田钻杆 · 长 8.2 m</button>
+    <button type="button" class="preset-btn" data-preset="cv_nose_pipe">2. 石油钻杆 · 8.2 m 拆束对比</button>
     <button type="button" class="preset-btn" data-preset="lh_tall_q7">3. 超高设备 · 模型含板高 282 cm</button>
     <button type="button" class="preset-btn" data-preset="wide_engine">4. 带架发动机 · 宽 258 cm</button>
     <button type="button" class="preset-btn" data-preset="hk_overheight">5. 香港派车 · 估计总高 4.70 m</button>
   </section>
 
+  <section id="pipeLab" hidden aria-labelledby="pipeTitle">
+    <h2 id="pipeTitle">8.2 m 石油钻杆 · 包装优化与航司选型</h2>
+    <p>教学假设 · 36 根 × 200 kg，含护帽全长 820 cm。每束 6 层，净高 210 cm，鞍座再加 10 cm。点选方案重载尺寸与装板设置，报价按方案分别暂存。A 默认模拟跨板，B、C 默认散交。</p>
+    <div id="pipeChoices" role="group" aria-label="对比包装方案"></div>
+    <p id="pipeBasis" aria-live="polite"></p>
+    <div id="drillControls">
+      <div class="drill-line">
+        <label for="drillWidth">单束原宽 <output id="drillWidthText"></output></label>
+        <input id="drillWidth" type="range" min="1" max="390" step="0.1" aria-label="单束原宽，厘米">
+        <div id="drillModes" role="group" aria-label="比较进门方式">
+          <button type="button" data-board="loose">单束进门</button>
+          <button type="button" data-board="pga">连板进门</button>
+          <button type="button" data-board="multi">跨板专项</button>
+        </div>
+      </div>
+      <p id="drillBasis"></p>
+      <div id="doorBars" aria-label="当前进门外廓的 Atlas 侧门参考限长与余量"></div>
+      <div id="drillPair">
+        <div><strong>777F · 单束不带板</strong><span id="doorLoose"></span></div>
+        <div><strong>777F · 20 尺板示例</strong><span id="doorPga"></span></div>
+      </div>
+      <p class="drill-caution">Atlas 777F 表采用 146.5 in 门宽，<a href="https://www.skycargo.com/media/2021/eksc-fleet-sheet.pdf#page=10" target="_blank" rel="noopener noreferrer">EK</a> 和 <a href="https://www.lufthansa-cargo.com/en/fleet-ulds/fleet/b777f" target="_blank" rel="noopener noreferrer">LH</a> 公布的 777F 门宽均为 142 in。图中只比较参考档，实际转弯及净空须由执飞方复核。散交也须确认单束如何进门、在哪里组板。</p>
+      <div id="drillAdvice" aria-live="polite"></div>
+    </div>
+
+    <details>
+      <summary>比较三套包装的整票成本 · HKD</summary>
+      <p>按上方固定教学参数独立询价。每项填整票金额，已含或不收填 0，未报价留空。这里单独比较方案，不叠加下方报价。重置本案例会清空三套费用。</p>
+      <div id="pipeFees"></div>
+      <p id="pipeDelta" aria-live="polite"></p>
+    </details>
+    <details id="drillQuotes">
+      <summary>比较 CV、LH、EK 整票报价 · HKD</summary>
+      <p>固定比较 CV 整束与 LH、EK 各拆三束。按同一起讫点、服务范围及币种填报整票金额，已含或免收填 0，未知留空。每公斤成本均按原货净重 7,200 kg 折算，不影响计费重。</p>
+      <div id="carrierCosts"></div>
+      <p id="carrierDelta" aria-live="polite"></p>
+      <p>这组询价独立于上方自定义参数、包装费用表及下方单票试算。未确认装载、舱位与逐段接受前，金额仅供比较。重置案例清空三家报价。</p>
+    </details>
+  </section>
   <!-- 4 Simultaneous Live Verdict Cards -->
   <section class="verdict-grid" aria-label="四项初筛">
     <div class="v-card active-manual" data-jump-tab="cv" tabindex="0" role="button" aria-label="切换至 CV B747F 鼻门与侧门 3D 沙盘">
@@ -1523,6 +1610,17 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
         </div>
 
 <div id="sliders"></div>
+<div id="pipeGuide" hidden>
+<strong>单束进门 · 整票询价</strong>
+<p id="pipeLimits"></p>
+<p id="pipeLoad"></p>
+<details open><summary>三种承载方案</summary>
+<p><b>20 尺板外伸</b>　<span id="pipeExtension"></span></p>
+<p><b>跨板或桥接</b>　分板核支点反力、弯曲、联锁、同步移载和目的站卸货。虚线仅标示假设范围，板重与总长待定。</p>
+<p><b>散交专项评估</b>　先问能否单束移动、在哪里组板。按实测护帽外径、鞍座、重心、吊点和防滚固定图询价。超规货向 CV 当地办事处申请专项报价与装载评估。LH 普通 BUP500 禁止金属管棒自组板。</p>
+</details>
+<p>下方「空运装载方式」可对照三种情形。装架与支承图只作示意，逐段核可用门型与书面接受。</p>
+</div>
 <details class="settings" id="airSettings">
 <summary>装板、工装与限重 <span id="airSummary"></span></summary>
 <div class="metric-lock-tip" id="airMetricTip" hidden>提示：以下展开微调项固定按公制（cm / kg / m²）录入</div>
@@ -1563,9 +1661,9 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
 <div class="eff-item">货件有效宽　<strong id="effWidOut"></strong></div>
 <div class="eff-item">空运总高　<strong id="effHgtOut"></strong></div>
 <div class="eff-item">试算方案　<strong id="recUldOut"></strong></div>
-<div class="eff-item">组合总重　<strong id="grossOut"></strong></div>
+<div class="eff-item"><span id="grossLabel">组合总重</span>　<strong id="grossOut"></strong></div>
 <div class="eff-item">参考限重　<strong id="limitOut"></strong></div>
-<div class="eff-item">计费试算　<strong id="pivotOut"></strong></div>
+<div class="eff-item"><span id="billLabel">计费试算</span>　<strong id="pivotOut"></strong></div>
       </div>
 <div id="caseMass" class="reading" aria-live="polite" style="white-space:pre-line;margin:0"></div>
       <div class="audit-callout" id="liveInsightBox">
@@ -1639,6 +1737,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
           </div>
 
           <div class="sub-box">
+            <div id="lhDrill" hidden><strong>金属钻杆禁用普通 BUP500 自组板</strong>。拆束不会解除该限制。先询散交、货站组板或专项装载，经 FRA 中转时另核卸货、重组及二程装载。</div>
             <h4>紧急运输及装板核查</h4>
             <div class="step-list">
 <div class="step-row"><strong>时限　</strong><a href="https://www.lufthansa-cargo.com/en/web/guest/speed-zoom" target="_blank" rel="noopener noreferrer">td.Zoom</a> 的保障受航线、机型等条件限制。<a href="https://www.lufthansa-cargo.com/zh/l/104045454" target="_blank" rel="noopener noreferrer">Emergency</a> 自 2026 年 9 月 16 日起为附加服务，按可用运力预订至对应 LAT。另核实货、关务及文件交接时间。</div>
@@ -1654,15 +1753,28 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     <!-- Panel 3: EK -->
     <div role="tabpanel" id="panel-ek" aria-labelledby="tab-ek" hidden>
       <div class="panel-inner">
-        <div class="panel-header">
+        <div class="panel-header aog-only">
           <div>
             <h3>③ Emirates SkyCargo｜AOG 航材与费用试算</h3>
             <p><a href="https://www.skycargo.com/products/specialty/aog/" target="_blank" rel="noopener noreferrer">EK AOG 产品</a>的红袋面向小于 32 kg 的紧急航材，重量只是一项条件。包装、危险品限制、延后交运窗口、机场、中转与腹舱或主舱逐段确认。<a href="https://www.skycargo.com/media-centre/emirates-skycargo-scales-global-freighter-network-backed-by-expanding-fleet/" target="_blank" rel="noopener noreferrer">2026 年 12 月机队公告</a>也列有 B777-300ERSF。HKG–DWC–AMD 仅为教学假设。</p><p class="reading"><a href="https://www.skycargo.com/fleet/" target="_blank" rel="noopener noreferrer">EK 777F 公开规格</a>列主舱门宽 × 高 142 × 120 in，兼容客机衔接的下舱集装器限高 62 in（约 158 cm）。其他机型、散件与改装货机另核，不能按一条高度线判定全程舱位。</p>
           </div>
         </div>
-<p class="reading">核查依据　<a href="https://www.caac.gov.cn/xxgk/fdzdgknr/tzgg/art/2026/art_912157065.html" target="_blank" rel="noopener noreferrer">民航局 2026 年目录</a> · <a href="https://www.caac.gov.cn/cms_files/filemanager/2113174473/caachistory/XXGK/XXGK/TZTG/202601/P020260525415091448144.pdf#page=109" target="_blank" rel="noopener noreferrer">车辆 p.109</a> · <a href="https://www.caac.gov.cn/cms_files/filemanager/2113174473/caachistory/XXGK/XXGK/TZTG/202601/P020260525415091448144.pdf#page=135" target="_blank" rel="noopener noreferrer">发动机 p.135</a> · <a href="https://www.iata.org/contentassets/05e6d8742b0047259bf3a700bc9d42b9/lithium-battery-guidance-document.pdf" target="_blank" rel="noopener noreferrer">IATA 2026 电池指南</a>。须结合当期 ICAO 技术细则、IATA DGR、国家及航司差异，不能仅凭部件名称定类。</p>
+<p class="reading aog-only">核查依据　<a href="https://www.caac.gov.cn/xxgk/fdzdgknr/tzgg/art/2026/art_912157065.html" target="_blank" rel="noopener noreferrer">民航局 2026 年目录</a> · <a href="https://www.caac.gov.cn/cms_files/filemanager/2113174473/caachistory/XXGK/XXGK/TZTG/202601/P020260525415091448144.pdf#page=109" target="_blank" rel="noopener noreferrer">车辆 p.109</a> · <a href="https://www.caac.gov.cn/cms_files/filemanager/2113174473/caachistory/XXGK/XXGK/TZTG/202601/P020260525415091448144.pdf#page=135" target="_blank" rel="noopener noreferrer">发动机 p.135</a> · <a href="https://www.iata.org/contentassets/05e6d8742b0047259bf3a700bc9d42b9/lithium-battery-guidance-document.pdf" target="_blank" rel="noopener noreferrer">IATA 2026 电池指南</a>。须结合当期 ICAO 技术细则、IATA DGR、国家及航司差异，不能仅凭部件名称定类。</p>
+        <div id="ekIndustrial" hidden>
+          <h3>③ Emirates SkyCargo｜B777F 超长工业货</h3>
+          <p class="reading"><a href="https://www.skycargo.com/media/2021/eksc-fleet-sheet.pdf#page=10" target="_blank" rel="noopener noreferrer">EK 777F 主舱侧门</a>宽 × 高 142 × 120 in。以下使用 Atlas 146.5 in 门宽表对比，必须向 EK 申请当票装载评估。其他机型另核。</p>
+          <p id="ekDrillResult" class="drill-caution"></p>
+        </div>
         <div class="two-col-panels">
-          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-ek-dgr">
+          <div class="sub-box" id="ekIndustrialGuide" hidden>
+            <h4>向 EK 询价前逐项确认</h4>
+            <div class="step-list">
+              <div class="step-row"><strong>进门与组板　</strong>提交每束含护帽、鞍座的三视图、重心、吊点及防滚方案。确认单束移载设备、组板位置、连板转弯路径和实际板位。</div>
+              <div class="step-row"><strong>中转与二程　</strong>若经 DWC，确认卸机、临时存放、再吊装和重组能力，逐段核对执飞机型、主舱可用性与衔接时间。</div>
+              <div class="step-row"><strong>专项报价　</strong>分别询问占位损失、分压绑扎、特殊装卸、中转操作与改期费用。取得书面接受后再确认运输安排。</div>
+            </div>
+          </div>
+          <div class="table-wrapper aog-only" tabindex="0" role="region" aria-labelledby="cap-ek-dgr">
             <table class="data-tbl text-left-tbl">
               <caption id="cap-ek-dgr">隐性危险品核查清单 · 送交合资格人员判断</caption>
               <thead>
@@ -1684,8 +1796,8 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
           </div>
 
           <div class="sub-box">
-            <p class="reading"><strong>维修与退运交接</strong>　按新件、维修件或退运件记录件号 P/N、序号 S/N、可用状态和交接照片。核对原厂运输托架、排油排压与维护记录、危险品判定、维修复运或退运申报资料，交接双方记录防震及防倾指示器状态。</p>
-            <p class="reading"><strong>AOG 时效</strong>　从维修现场最迟收件时间倒排提货、出口报关、安检、货站交接、航司收运、实际装机、中转、到港清关和末端配送。各站标明当地时间、负责人及错过衔接的备选方案，以现场签收记录确认交付。</p>
+            <p class="reading aog-only"><strong>维修与退运交接</strong>　按新件、维修件或退运件记录件号 P/N、序号 S/N、可用状态和交接照片。核对原厂运输托架、排油排压与维护记录、危险品判定、维修复运或退运申报资料，交接双方记录防震及防倾指示器状态。</p>
+            <p class="reading aog-only"><strong>AOG 时效</strong>　从维修现场最迟收件时间倒排提货、出口报关、安检、货站交接、航司收运、实际装机、中转、到港清关和末端配送。各站标明当地时间、负责人及错过衔接的备选方案，以现场签收记录确认交付。</p>
             <h4>单票试算 · 币种 HKD，重量可切换</h4>
             <div class="step-list" id="billingBreakdownBox">
               <!-- Populated dynamically by JS -->
@@ -1816,7 +1928,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     radome_ek:     { src: 'media/oversize-aog/radome_ek.webp?v=20261224-3',     bg: '#0e1720', label: '案例 1 · 20尺板四垫木斜托雷达罩组板' },
     radome_lh:     { src: 'media/oversize-aog/radome_lh.webp?v=20261224-3',     bg: '#080f19', label: '案例 1 · B777F 侧门 20尺板斜进转弯核查' },
     radome_hk:     { src: 'media/oversize-aog/radome_hk.webp?v=20261224-3',     bg: '#0d1720', label: '案例 1 · 港式随车吊过限高架与货站板车' },
-    pipe_cv:       { src: 'media/oversize-aog/pipe_cv.webp?v=20261224-3',       bg: '#0e1720', label: '案例 2 · B747-8F 掀机头鼻门直进 8.2m 钻杆' },
+    pipe_cv:       { src: 'media/oversize-aog/pipe_cv.webp?v=20261225-2',       bg: '#0e1720', label: '案例 2 · 8.2 m 钻杆整束 · 6 层 × 6 根' },
     tall_q7_lh:    { src: 'media/oversize-aog/tall_q7_lh.webp?v=20261224-3',    bg: '#0a1117', label: '案例 3 · B777F 侧门高装车装载 282cm 超高箱' },
     engine_cv:     { src: 'media/oversize-aog/engine_cv.webp?v=20261224-3',     bg: '#0a1117', label: '案例 4 · B747-8F 鼻门高装车装载 258cm 带架发动机' },
     overheight_hk: { src: 'media/oversize-aog/overheight_hk.webp?v=20261224-3', bg: '#0d141a', label: '案例 5 · 香港 4.70m 高车超高受阻 vs 矮排车' }
@@ -1871,7 +1983,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
   const staleRoadFields = new Set();
 
   function getMatchedStudioKey() {
-    if (!state.activePresetKey) return null;
+    if (!state.activePresetKey || (state.activePresetKey===pipeCase && pipeIndex!==0)) return null;
     const map = CASE_SCENE_STUDIO[state.activePresetKey];
     return (map && map[state.scene]) || null;
   }
@@ -1924,6 +2036,169 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
   }
 
   // Board choice is an estimate. Check gross limits separately.
+  // Same 36 rods in all three teaching configurations. Dimensions and masses are hypothetical.
+  const pipePlans=[
+    {name:'A　整束',count:1,wid:195,rack:600},
+    {name:'B　拆两束',count:2,wid:110,rack:360},
+    {name:'C　拆三束',count:3,wid:80,rack:280}
+  ].map(p=>({...p,wgt:7200/p.count+p.rack}));
+  let pipeIndex=0;
+  const pipeCount=()=>state.shape==='pipe'?pipePlans[pipeIndex].count:1;
+  const pipeCase='cv_nose_pipe';
+
+  function initDrillControls(){
+    $('drillWidth').addEventListener('input',()=>{
+      // Use the existing editor so board changes and stale road measurements follow the same rules.
+      $('editWid').value=String($('drillWidth').valueAsNumber/toDisplayFactor('Wid'));
+      $('editWid').dispatchEvent(new Event('input'));
+    });
+    for(const btn of $('drillModes').children)btn.onclick=()=>{
+      const field=$('boardMode');
+      if(getBoard()===btn.dataset.board){
+        state.userPinnedLive=true;
+        state.renderMode='live3d';
+        updateBlenderStageHUD();
+        return;
+      }
+      field.value=btn.dataset.board;
+      field.dispatchEvent(new Event('change'));
+    };
+    const items=['航司运费','重新包装','占位损失','特殊装卸','中转操作'];
+    for(const [id,index] of [['CV',0],['LH',2],['EK',2]]){
+      const plan=pipePlans[index],group=document.createElement('fieldset');
+      group.innerHTML='<legend>'+id+' · '+plan.name+' · '+fmt(plan.count*plan.wgt)+' kg</legend>'+
+        items.map(item=>'<label>'+item+'<input type="number" min="0" step="0.01" placeholder="待询" aria-label="'+id+' '+item+' HKD"></label>').join('')+'<output></output>';
+      $('carrierCosts').append(group);
+    }
+    $('carrierCosts').addEventListener('input',compareCarrierCosts);
+    compareCarrierCosts();
+  }
+
+  function compareCarrierCosts(){
+    const totals=Array.from($('carrierCosts').children,group=>{
+      const amount=groupTotal(group);
+      group.querySelector('output').textContent=amount===null?'待补齐有效金额':
+        '合计 HK$'+fmt(amount/100)+' · 原货 HK$'+fmt(amount/100/7200,4)+'/kg';
+      return amount;
+    });
+    show('carrierDelta',['LH','EK'].map((id,i)=>{
+      const diff=totals[i+1]-totals[0];
+      return id+' 比 CV '+(totals[0]===null||totals[i+1]===null?'待报价':diff===0?'持平':(diff<0?'少':'多')+' HK$'+fmt(Math.abs(diff)/100));
+    }).join('　·　'));
+  }
+
+  function groupTotal(group){
+    const sum=Array.from(group.querySelectorAll('input')).reduce((sum,el)=>
+      el.validity.valid?sum+Math.round(el.valueAsNumber*100):NaN,0);
+    return Number.isSafeInteger(sum)?sum:null;
+  }
+
+  function drillVisibility(active){
+    $('drillControls').hidden=!active;
+    $('ekIndustrial').hidden=!active;
+    $('ekIndustrialGuide').hidden=!active;
+    $('lhDrill').hidden=!active;
+    for(const el of document.querySelectorAll('#panel-ek .aog-only'))el.hidden=active;
+    const ekCard=document.querySelector('[data-jump-tab="ek"]');
+    ekCard.setAttribute('aria-label',active?'切换至 EK 777F 长件侧门评估':'切换至 EK AOG 航材斜托与绑扎 3D 沙盘');
+    ekCard.querySelector('.v-carrier').textContent=active?'手册 ③ EK · B777F':'手册 ③ EK · Emirates AOG';
+    show('vTitleEk',active?'超长工业货与中转':'AOG 产品与航段条件');
+    show('tab-ek',active?'③ EK · 钻杆专项与费用':'③ EK · AOG、危险品与费用');
+    document.querySelector('[data-scene="ek"]').textContent=active?'③ EK B777F 侧门评估':'③ EK 斜托工装与绑扎';
+  }
+
+  function renderDrillDecision(r,baseline){
+    const e=r.env,plan=pipePlans[pipeIndex],entries=[r.cvSide,r.lhSide];
+    const dims=[e.L,e.W,e.totalAirHgt].map(fmtDim).join(' × ');
+    $('drillWidth').value=state.widCm;
+    show('drillWidthText',fmt(state.widCm,3)+' cm');
+    for(const btn of $('drillModes').children)btn.setAttribute('aria-pressed',String(e.mode===btn.dataset.board));
+    const method=e.loose?'单束不带板':e.multi?'跨板假设，暂按货长':e.board.name+' 连板';
+    show('drillBasis',method+' · '+dims+'。黑线为当前进门长度，色条为 Atlas 侧门参考限长。切换板型后重填板重、板厚和当票限重。');
+    const max=Math.max(e.L,...entries.map(x=>x.max||0))*1.04;
+    $('doorBars').innerHTML=entries.map((entry,i)=>{
+      const delta=entry.max-e.L;
+      const txt=entry.max?fmtDim(entry.max)+' · '+(entry.over?'超出 ':'余量 ')+fmtDim(Math.abs(delta)):'无适用档，须专项复核';
+      return '<div class="door-line"><strong>'+(i?'777F':'747-8F')+'</strong><div class="door-track"><i class="'+(entry.over?'short':'')+'" style="width:'+100*(entry.max||0)/max+'%"></i><b style="left:'+100*e.L/max+'%"></b></div><span>'+txt+'</span></div>';
+    }).join('');
+    const plate=boards.pga;
+    const annotate=(l,w,h)=>{
+      const match=sideLookup(TABLE777,h,w,l);
+      const result=match.max?'限长 '+fmtDim(match.max)+(match.over?' · 超档':' · 档内'):'无适用档';
+      return [l,w,h].map(v=>fmt(v,2)).join(' × ')+' cm · '+result;
+    };
+    show('doorLoose',annotate(e.cargoL,e.effWid,e.roadCargoHgt));
+    show('doorPga',annotate(Math.max(e.cargoL,plate.l),Math.max(e.effWid,plate.w),e.roadCargoHgt+(e.mode==='pga'?e.uldHgtCm:plate.h)));
+    const messages=['Cv','Lh','Ek'].map(id=>'<div><strong>'+id.toUpperCase()+'　</strong>'+r.tags[id].tag+'。'+
+      (id==='Cv'?'核实鼻门、支承及占位。':id==='Lh'?'普通 BUP500 禁金属管棒，另询货站组板。':'逐段核主舱和中转装卸。')+'</div>');
+    const added=plan.count*plan.rack-pipePlans[0].rack;
+    const extra=!baseline?'自定义尺寸或重量，重新询价。':added?'比整束多 '+fmtWgt(added)+' 工装，比较包装、占位及装卸差价。':'先询整束，再比较拆束成本。';
+    const action=r.issue?'先核下方触限原因，再调整方案。':r.lhTurnFail?
+      (r.cvTurnFail?'先核鼻门条件，另询能否缩窄包装或改变进门方式。':'优先询 CV 侧门，另核能否缩窄包装。'):
+      '向三家提交三视图询证，等待逐段书面接受。';
+    $('drillAdvice').innerHTML=messages.join('')+'<p><strong>询价建议　</strong>'+plan.count+' 束，每束 '+fmtWgt(state.wgtKg)+'。'+action+extra+'</p>';
+    show('ekDrillResult',method+' · '+dims+'。'+r.tags.Ek.text);
+  }
+
+  function buildPipeLab(){
+    const labels=['空运费','重新包装','占位损失','特殊操作'];
+    pipePlans.forEach((plan,index)=>{
+      const {name,wid,count,wgt,rack}=plan;
+      const button=document.createElement('button');
+      button.type='button';
+      const lengths=[TABLE747,TABLE777].map(table=>sideLookup(table,220,wid,820).max);
+      const hint=lengths.map((limit,i)=>(i?'777F':'747-8F')+' '+fmt(limit)+(limit<820?' 超档':' 档内')).join(' · ');
+      button.innerHTML='<strong>'+name+'　'+36/count+' 根/束</strong><span>宽 '+wid+' cm · 工装 '+rack+' kg/束</span><span>'+count+' × '+fmt(wgt)+' = '+fmt(count*wgt)+' kg</span><span>'+hint+'</span>';
+      button.onclick=()=>loadPreset(document.querySelector('[data-preset="'+pipeCase+'"]'),false,index);
+      $('pipeChoices').append(button);
+      const fees=document.createElement('fieldset');
+      fees.innerHTML='<legend>'+name+'</legend>'+labels.map(label=>'<label>'+label+'<input type="number" step="0.01" min="0" placeholder="待询"></label>').join('')+'<output></output>';
+      $('pipeFees').append(fees);
+    });
+    $('pipeFees').addEventListener('input',comparePipeCosts);
+    comparePipeCosts();
+  }
+
+  function comparePipeCosts(){
+    const totals=Array.from($('pipeFees').children,group=>{
+      const sum=groupTotal(group);
+      const valid=sum!==null;
+      group.querySelector('output').textContent=valid?'合计 HK$'+fmt(sum/100):'待补齐有效金额';
+      return valid?sum:null;
+    });
+    show('pipeDelta',totals.slice(1).map((sum,i)=>{
+      const label=i?'C 比 A':'B 比 A';
+      if(sum===null||totals[0]===null)return label+' 待报价';
+      const delta=sum-totals[0];
+      return label+(delta===0?' 持平':(delta>0?' 多':' 少')+' HK$'+fmt(Math.abs(delta)/100));
+    }).join('　·　'));
+  }
+
+  function widthLimit(table,height,length){
+    const row=table.rows.find(r=>!exceeds(height,lengthOf(r[0])));
+    if(!row)return '高度超表';
+    let col=table.widths.length-1;
+    while(col>=0&&(row[col+1]==null||exceeds(length,lengthOf(row[col+1]))))col--;
+    if(col<0)return '无匹配宽档';
+    const margin=lengthOf(row[col+1])-length;
+    return fmtDim(lengthOf(table.widths[col]))+'（该档长度余量 '+fmtDim(margin)+'）';
+  }
+
+  function renderPipe(r){
+    const e=r.env,p=pipePlans[pipeIndex];
+    const limits=[TABLE747,TABLE777].map(table=>widthLimit(table,e.roadCargoHgt,e.cargoL));
+    const total=state.wgtKg*p.count;
+    const baseline=state.lenCm===820&&state.widCm===p.wid&&state.hgtCm===210&&state.wgtKg===p.wgt&&!state.tiltDeg&&e.roadCargoHgt===220&&e.effWid===p.wid&&e.cargoL===820;
+    Array.from($('pipeChoices').children).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===pipeIndex)));
+    renderDrillDecision(r,baseline);
+    show('pipeBasis','卡片末行是 Atlas 不带航空板的侧门参考限长（cm）。当前 '+p.name+(baseline?'':' · 已自定义，卡片仍为原预设')+'，整票 '+p.count+' 束共 '+fmtWgt(total)+'，体积重 '+fmtWgt(r.volWeightKg)+'。模型、车辆与装板按单束演示，另核整票配载与车次。');
+    show('pipeLimits','按当前单束不带板 '+[e.cargoL,e.effWid,e.roadCargoHgt].map(fmtDim).join(' × ')+' 反查可覆盖该长度的最宽离散档。747-8F '+limits[0]+'，777F '+limits[1]+'。微小余量不能覆盖测量误差和操作间隙。带板须按组合外廓重查。');
+    const extension=Math.max(0,e.cargoL-boards.pga.l);
+    show('pipeExtension',extension?'单束居中放在 606 cm 板上，前后各伸出 '+fmtDim(extension/2)+'。另核相邻板位、悬臂受力和锁位。':'单束长度未超 606 cm，仍须核实可用区及支点。');
+    const area=e.cargoL*e.effWid/10000,pressure=state.wgtKg/area;
+    show('pipeLoad','单束外接底面积 '+fmt(area,3)+' m²，假设铺满均摊为 '+fmt(pressure)+' kg/m²。按 CV 重货 BUP/SMU 的 400 kg/m² 条件反推需 '+fmt(state.wgtKg/400,4)+' m²。'+(pressure>400?'即便铺满该外廓也超出条件，先询分压、另行组板或当地书面例外。':'仍须按有效支承面积复核。')+'外廓不代表实际受力面，不能据此设计垫材或推定机舱地板承载。');
+  }
+
   function getBoard(){
     if(input('boardMode')!=='auto')return input('boardMode');
     if(state.shape==='redbag')return 'loose';
@@ -2021,15 +2296,15 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     const cvSide=sideLookup(TABLE747,e.totalAirHgt,e.W,e.L);
     const lhSide=sideLookup(TABLE777,e.totalAirHgt,e.W,e.L);
     const pivotEntered=num('pivotKg');
-    const volWeightKg=e.cargoL*e.effWid*e.roadCargoHgt/num('divisor',6000);
-    const cost=Math.max(state.wgtKg,volWeightKg,pivotEntered);
+    const volWeightKg=pipeCount()*e.cargoL*e.effWid*e.roadCargoHgt/num('divisor',6000);
+    const cost=Math.max(pipeCount()*state.wgtKg,volWeightKg,pivotEntered);
     const tags={};
     const desc=[];
     if(e.over)desc.push('含板 '+fmtWgt(e.gross)+' 超限 '+fmtWgt(e.gross-e.mgw));
     if(e.weightTriggeredPga)desc.push('PMC 含板网 '+fmtWgt(plus(state.wgtKg,boards.pmc.tare))+'，超器材示例上限 '+fmtWgt(plus(state.wgtKg,boards.pmc.tare)-boards.pmc.mgw)+'，改试 20 尺板，须重核转弯、板位及占位费');
     if(e.multi)desc.push('跨板长度、支承、联锁及实际占位均待核');
     if(e.overhang)desc.push('超出板底'+(e.lateralOverhang?'，居中时每侧外伸约 '+fmtDim((e.effWid-e.board.w)/2):'')+'，核对相邻板位与费用');
-    if(e.mode==='pga')desc.push('货重 '+fmtWgt(state.wgtKg)+'，体积重 '+fmtWgt(volWeightKg)+'，'+(pivotEntered?'已计入协议底重':'协议底重未填'));
+    if(e.mode==='pga')desc.push('整票货重 '+fmtWgt(pipeCount()*state.wgtKg)+'，体积重 '+fmtWgt(volWeightKg)+'，'+(pivotEntered?'已计入协议底重':'协议底重未填'));
     if(e.mode==='pga'&&input('tare')==='')desc.push('按示例附重 500 kg 试算，LH PGE 含网标准重另按 539 kg 对照');
 
     if(e.mode==='pmc'&&input('tare')==='')desc.push('附重按 120 kg 示例，待核板、网、垫材清单');
@@ -2096,7 +2371,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       return '带板'+read(withBoard)+'，不带板'+read(without)+'。';
     };
     const cvSummary=noseHigh?'高于 -8F 鼻门 98 in 开口。':noseBand96to98?'超出鼻门直放表高度，须核拱顶。':noseOut?'宽度超出鼻门参考档。':'鼻门另核拱顶、支点与轨道。';
-    const cvPlan=engine?'':
+    const cvPlan=engine?'':pipe&&e.loose&&!cvTurnFail?'可送审侧门转弯，未验证连续路径。':
       noseReview&&cvTurnFail?'当前组合两门均待专项评估。':
       cvTurnFail?'优先送审鼻门方案。':noseReview?'优先核侧门转弯。':'两门均须核板位。';
     carrier('Cv',engine?'发动机专项':cvTurnFail&&noseReview?'两门待评估':cvTurnFail?'侧门超参待核':'门型待核',[
@@ -2121,8 +2396,21 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       floorLoadWarnAll,exceeds(e.totalAirHgt,120*2.54)?'高于 EK 777F 示例门高 120 in。':'',
       exceeds(e.W,142*2.54)?'当前方向超 EK 777F 示例门宽 142 in。':''
     ],(e.isAog?(e.redWeight?'仅满足 <32 kg 重量条件。':'不满足红袋重量条件。'):'')+
-      (engine?'先查型号、残留物与托架。':'')+routing+'按实际机型核查各段，不套用其他航司的结论。');
+      (pipe?'':(engine?'先查型号、残留物与托架。':'')+routing+'按实际机型核查各段，不套用其他航司的结论。'));
 
+    if(pipe){
+      // Atlas criteria are illustrative. Preserve hard restrictions separately from table mismatches.
+      const ref777=!lhSide.max?'侧门无参考档':lhSide.over?'侧门超参考档':null;
+      if(tags.Cv.tier!=='fail'){
+        tags.Cv.tag=cvTurnFail?(noseReview?'两门待专项核查':'鼻门优先送审'):
+          noseReview?'侧门转弯待核':'两门均可送审';
+      }
+      if(tags.Lh.tier!=='fail')tags.Lh.tag=ref777||(e.loose?'散交专项评估':'连板专项评估');
+      else if(e.bup&&!e.over)tags.Lh.tag='禁普通自组板';
+      if(!e.bup)tags.Lh.text+='金属管棒禁用普通 BUP500 自组板。';
+      if(tags.Ek.tier!=='fail')tags.Ek.tag=ref777||'专项装载评估';
+      tags.Ek.text+=compare(lhSide,lhSideLoose)+'另核单束移载、组板位置和二程主舱。';
+    }
     tags.Hk=road;
     if(road.tier!=='pass')desc.push(road.text);
     if(!road.high&&(cvH||lhHeight||exceeds(e.totalAirHgt,120*2.54)))desc.push('陆运总高虽未超 4.60 m，空运含装具高仍超主舱上限，换低板车不能解决上机高度限制');
@@ -2132,8 +2420,8 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     if(state.shape==='pipe')desc.push('LH 普通 BUP500 禁止金属管棒自组板，先询散交或货站组板。须核实鞍座支承与桥接，鼻门及侧门分别送审');
     const summary=desc.length?desc.join(' · '):'须核实包装、重心、载荷、安检及分段承运条件';
 
-    // Determine effective CV animation route: auto picks side door when EITHER noseHigh (>98 in) OR noseOut (too wide for nose arch) while side door fits!
-    const autoCvSideRoute=noseReview&&!cvH&&!cvTurnFail;
+    // Compare loose bundles at the side door without simulating an approved turn.
+    const autoCvSideRoute=(noseReview||(pipe&&e.loose))&&!cvH&&!cvTurnFail;
     const effectiveCvRoute=state.cvRoute==='auto'?(autoCvSideRoute?'side':'nose'):state.cvRoute;
 
     return {env,road,cvSide,cvSideLoose,cvTurnFail,lhSide,lhSideLoose,lhTurnFail,nose,noseOut,noseHigh,noseBand96to98,cvH,cvBupLim,lhBupLim,lhGross,
@@ -2224,7 +2512,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     const fixed = state.renderMode === 'blender' && Boolean(matchedKey);
     $('blenderLayer').hidden = !fixed;
     $('backToBlenderBtn').hidden = fixed || !matchedKey;
-    $('speedBoxWrap').hidden = fixed || !['lh','cv'].includes(state.scene);
+    $('speedBoxWrap').hidden = fixed || state.shape==='pipe' || !['lh','cv'].includes(state.scene);
     $('cvRouteSelect').hidden = fixed || state.scene !== 'cv';
     $('camFreeChip').hidden = fixed || state.camKey !== 'free';
 
@@ -2245,7 +2533,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       const chipColor = !tEntry ? 'amber' : (tEntry.tier === 'pass' ? 'green' : tEntry.tier === 'fail' ? 'red' : 'amber');
       $('bLiveVerdict').className = 'b-chip ' + chipColor;
       show('bLiveVerdict', tEntry ? (tagPrefixMap[state.scene] + '：' + tEntry.tag) : '当前案例专属示意图');
-      const customNote = matchedKey === 'radome_lh'
+      const customNote = matchedKey === 'pipe_cv' ? '管束与鞍座示意 · 未含航空板，支承及固定待专项核实' : matchedKey === 'radome_lh'
         ? '整板与单件分别送审，核实转弯路径及工装可用区 · 点画面可放大'
         : '切其他手册若无同名示意图将自动保留该货物显示实时模型 · 点画面可放大';
       $('bCalloutStrip').innerHTML = '<span class="b-tag">' + customNote + '</span>';
@@ -2255,7 +2543,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       const noMatchHint = !matchedKey && state.activePresetKey
         ? '当前货物在此手册无对应静态图，已自动保留该货物显示实时三维模型。'
         : '拖动旋转，滚轮缩放。场景与轨迹均为几何示意，不验证连续碰撞或绑扎方案。';
-      show('stageHintText', noMatchHint);
+      show('stageHintText', state.shape==='pipe'?'单束模型 · 支架与护帽仅作示意，未验证连续转弯、支承与绑扎。拖动可旋转。':noMatchHint);
     }
   }
 
@@ -2311,8 +2599,8 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
   function renderCosts(r){
     const e=r.env;
     const pivot=r.pivotEntered;
-    const bill=['包装长宽高 '+[e.cargoL,e.effWid,e.roadCargoHgt].map(fmtDim).join(' × ')+'，不含航空板。',
-      '含工装货重 '+fmtWgt(state.wgtKg)+' / 体积重 '+fmtWgt(r.volWeightKg)+' / 协议底重 '+(pivot?fmtWgt(pivot):'未录入'),
+    const bill=[(pipeCount()>1?'每束':'')+'包装长宽高 '+[e.cargoL,e.effWid,e.roadCargoHgt].map(fmtDim).join(' × ')+'，不含航空板。',
+      (pipeCount()>1?'整票 '+pipeCount()+' 束，':'')+'含工装货重 '+fmtWgt(pipeCount()*state.wgtKg)+' / 体积重 '+fmtWgt(r.volWeightKg)+' / 协议底重 '+(pivot?fmtWgt(pivot):'未录入'),
       '取大试算 '+fmtWgt(r.cost)+'。不含合同进位、额外占位或地面项目。'];
     if(e.multi||e.mode==='pga')bill.push('长板或跨板需核实际占位、可用锁位和协议最低计费重，不能按板数直接乘底重。');
     if(e.overhang)bill.push('外廓超板底。先核相邻舱位能否使用，再确认是否收费、计价方式及是否与底重叠加。');
@@ -2371,6 +2659,13 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
 
   function updateAllUI(){
     syncInputs();
+    const isPipe=state.shape==='pipe';
+    show('grossLabel',isPipe?'单束组合重':'组合总重');
+    show('billLabel',isPipe?'整票计费试算':'计费试算');
+    drillVisibility(isPipe);
+    $('pipeLab').hidden=!isPipe;
+    $('pipeGuide').hidden=!isPipe;
+    document.querySelector('label[for="editWgt"]').textContent=isPipe?'单束含工装重':'含工装货重';
     const mode=getBoard();
     const board=boards[mode],loose=mode==='loose';
     for(const id of ['plateH','mgw','tare'])$(id).disabled=loose||(id==='mgw'&&mode==='multi');
@@ -2420,6 +2715,10 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       $('tblHkRulesBody').replaceChildren();
       for(const el of document.querySelectorAll('.cell-over,.cell-active,.cell-missing'))el.className='';
       current=null;
+      $('pipeGuide').hidden=true;
+      $('drillControls').hidden=true;
+      show('ekDrillResult','请先修正输入，暂停试算。');
+      show('pipeBasis','请先修正输入，实时结果暂停。');
       updateFeeSum();
       ctx.clearRect(0,0,canvas.width,canvas.height);
     show('caseMass','');      return;
@@ -2471,7 +2770,8 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       $(id).placeholder='估 '+fmt(v)+' cm';
     show('liveInsightBox',r.summary);
     $('liveInsightBox').dataset.alert=r.issue||r.road.tier==='fail'?'fail':e.overhang||r.road.tier==='warn'||e.weightTriggeredPga?'warn':'info';
-    show('vTitleLh',e.isAog?'td.Zoom 与交运时限':'B777F 主舱与侧门');
+    show('vTitleLh',isPipe?'金属管棒与侧门转弯':e.isAog?'td.Zoom 与交运时限':'B777F 主舱与侧门');
+    if(isPipe)renderPipe(r);
     renderCosts(r);
     renderEvidence(r);
     updateBlenderStageHUD();
@@ -2497,13 +2797,20 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     const cp = Math.cos(state.camPitch), sp = Math.sin(state.camPitch);
 
     y-=Math.min(240,current.env.totalAirHgt*0.4+40);
+    const pipeDoor=state.shape==='pipe'&&state.scene!=='hk';
+    if(pipeDoor){
+      if(state.scene!=='cv'||current.effectiveCvRoute==='side'){
+        x-=state.scene==='cv'?250:0;
+        z-=current.env.L*.5;
+      }else x+=current.env.L*.25;
+    }
     const x1=x*cy-z*sy;
     const z1 = x * sy + z * cy;
     const y2 = y * cp - z1 * sp;
     const z2 = y * sp + z1 * cp;
 
     const env=current.env;
-    const span=state.scene==='ek'?Math.max(260,1.35*env.L,1.9*env.W,2*env.totalAirHgt):
+    const span=pipeDoor?Math.max(1370,env.L+800):state.scene==='ek'?Math.max(260,1.35*env.L,1.9*env.W,2*env.totalAirHgt):
       state.scene==='hk'?Math.max(1530,env.L*1.8):Math.max(1220,env.L*1.65);
     const scale=Math.min(w*.82,h*1.3)*state.camZoom/span;
     return {
@@ -2756,10 +3063,41 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       const profile=Array.from({length:24},(_,k)=>[H*(.08+.42*Math.sin(k*Math.PI/12)),.94*a*Math.cos(k*Math.PI/12)]);
       extrude(profile,-L*.43,L*.43,fill,color);
     }else if(state.shape==='pipe'){
-      // Cylindrical drill pipe + wireframe outer bounding box envelope (no unverified bridging board!)
-      const rY=H*0.42,rZ=a*0.84;
-      const pipeProfile=Array.from({length:22},(_,k)=>[rY*Math.sin(k*Math.PI/11),rZ*Math.cos(k*Math.PI/11)]);
-      extrude(pipeProfile,-L/2,L/2,fill,color);
+      // Scaled rack schematic. Each scene shows one bundle, without assuming ULD support.
+      const cols=6/pipeCount(),pitch=B/cols,step=H/6;
+      const radius=Math.min(step,pitch)*.22;
+      const stations=[-.405*L,0,.405*L];
+      for(const x of stations){
+        const [px,py,pz]=tr(x,plate,0);
+        if(e.jigHgtCm>0)drawBox3D(px,py,pz,L*.03,e.jigHgtCm,e.effWid,w,h,'#537b96','#9bb9c9',rotY);
+      }
+      const tubes=[];
+      for(let row=0;row<6;row++)for(let col=0;col<cols;col++){
+        const y=(row-2.5)*step,z=(col-(cols-1)/2)*pitch;
+        tubes.push({y,z,depth:project3D(...point(0,y,z),w,h).depth});
+      }
+      tubes.sort((a,b)=>a.depth-b.depth);
+      const end=L/2;
+      const near=project3D(...point(end,0,0),w,h).depth>project3D(...point(-end,0,0),w,h).depth?1:-1;
+      for(const {y,z} of tubes){
+        const ring=Array.from({length:10},(_,k)=>[y+radius*Math.sin(k*Math.PI/5),z+radius*Math.cos(k*Math.PI/5)]);
+        const silhouette=ring.map(([v,u])=>point(-end,v,u));
+        const other=ring.map(([v,u])=>point(end,v,u));
+        for(let i=0;i<10;i++){
+          const j=(i+1)%10;
+          drawPoly3D([silhouette[i],silhouette[j],other[j],other[i]],w,h,'rgba(132,168,195,1)',null);
+        }
+        const rim=(x,factor)=>ring.map(([v,u])=>point(x,y+(v-y)*factor,z+(u-z)*factor));
+        drawPoly3D(rim(near*end,1.35),w,h,'#ff953e','#faba77',.45);
+        drawPoly3D(rim(near*end,.83),w,h,'#152d46',null);
+      }
+      for(const x of stations){
+        for(let row=0;row<=6;row++){
+          const y=H*(row/6-.5);
+          drawLine3D(point(x,y,-a),point(x,y,a),w,h,'#cf995a',1.5);
+        }
+        for(const z of [-a,a])drawLine3D(point(x,-H/2,z),point(x,H/2,z),w,h,'#5085a7',3);
+      }
       // Dashed bounding box envelope
       const bx=L/2,by=e.effNetHgt,bz=e.effWid/2;
       drawLine3D(tr(-bx,deck,-bz),tr(bx,deck,-bz),w,h,'rgba(125,211,252,0.55)',1.1,[5,4]);
@@ -2826,7 +3164,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     if(useSideRoute){
       drawDoorApproach(res,true,w,h);
     }else{
-      const stop=res.noseTier==='fail'||res.env.multi||res.env.overhang||state.shape==='engine';
+      const stop=res.noseTier==='fail'||res.env.multi||res.env.overhang||state.shape==='engine'||state.shape==='pipe';
       const start=-145-res.env.L/2;
       const t=stop?0:(1-Math.cos(state.animPhase*Math.PI*2))/2;
       drawCargoAssembly(start+t*(res.env.L+60),0,0,0,res.noseTier,w,h);
@@ -2837,8 +3175,8 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
   }
   function drawDoorApproach(res,cv,w,h){
     const flag=cv?res.cvTurnFail:res.lhTurnFail;
-    const tier=cv?res.cvSideAnimTier:res.lhSideTier;
-    const stop=flag||tier==='fail'||res.env.multi||res.env.overhang||Math.hypot(res.env.L,res.env.W)>(cv?592:582);
+    const tier=cv?res.cvSideAnimTier:state.scene==='ek'?res.tags.Ek.tier:res.lhSideTier;
+    const stop=state.shape==='pipe'||flag||tier==='fail'||res.env.multi||res.env.overhang||Math.hypot(res.env.L,res.env.W)>(cv?592:582);
     const t=stop?0:(1-Math.cos(state.animPhase*2*Math.PI))/2;
     const x=cv?430:0,z=cv?296:291;
     const pos=(z+res.env.L/2+18)*(1-Math.min(1,t/.65));
@@ -2950,6 +3288,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
 
     if (state.scene === 'cv') renderSceneCv(w, h);
     else if (state.scene === 'lh') renderSceneLh(w, h);
+    else if (state.scene === 'ek' && state.shape==='pipe') renderSceneLh(w,h);
     else if (state.scene === 'ek') renderSceneEk(w, h);
     else renderSceneHk(w, h);
 
@@ -2961,7 +3300,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     const dt = Math.min(0.05, (now - lastTs) / 1000);
     lastTs = now;
     if (state.renderMode === 'live3d' && current) {
-      const moving=state.animSpeed>0 && (state.scene==='cv'||state.scene==='lh');
+      const moving=state.shape!=='pipe' && state.animSpeed>0 && (state.scene==='cv'||state.scene==='lh');
       if(moving){
         state.animPhase = (state.animPhase + dt * 0.14 * state.animSpeed) % 1;
       }
@@ -3212,6 +3551,10 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
 
   $('cargoShape').addEventListener('change',()=>{
     const before=getBoard();
+    if(pipeIndex&&input('cargoShape')!=='pipe'){
+      pipeIndex=0;
+      switchOffer(pipeCase+'-custom',true);
+    }
     state.shape=input('cargoShape');$('contactArea').value='';
     $('contactArea').value='';for(const id of ['jig','jigW','jigL','contactArea']){if(!$(id).validity.valid)$(id).value='';}
     if(before!==getBoard())resetBoard();
@@ -3254,7 +3597,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
 
   // Each case owns its own quote fields. Keep these drafts in memory only.
   const offers=new Map();
-  let offerKey=null;
+  let offerKey=null,loadedPreset=null;
   const offerFields=()=>Array.from(document.querySelectorAll('.fee-num,.fee-item,#pivotKg,#divisor,#quoteMode,#quoteFields input'));
   function switchOffer(key,reset){
     if(offerKey)offers.set(offerKey,offerFields().map(el=>el.type==='checkbox'?el.checked:el.value));
@@ -3266,8 +3609,16 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     });
     offerKey=key;
   }
-  function loadPreset(btn, resetCommercial = false){
-    const key=btn.dataset.preset,p=PRESETS[key];
+  function loadPreset(btn, resetCommercial = false, index=0){
+    const key=btn.dataset.preset;
+    loadedPreset=btn;
+    pipeIndex=key===pipeCase?index:0;
+    const p=key===pipeCase?{...PRESETS[key],...pipePlans[pipeIndex]}:PRESETS[key];
+    if(key===pipeCase&&resetCommercial){
+      document.querySelectorAll('#pipeFees input,#carrierCosts input').forEach(el=>el.value='');
+      compareCarrierCosts();
+      comparePipeCosts();
+    }
     for(const field of document.querySelectorAll('#sliders input'))delete field.dataset.invalid;
     staleRoadFields.clear();
     Object.assign(state,{
@@ -3285,7 +3636,13 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       if(el.tagName==='SELECT')el.selectedIndex=0;
       else el.value=el.defaultValue;
     }
-    switchOffer(key,resetCommercial);
+    if(pipeIndex)$('boardMode').value='loose';
+    switchOffer(pipeIndex?key+'-'+pipeIndex:key,resetCommercial);
+    if(key===pipeCase&&resetCommercial){
+      offers.delete(pipeCase+'-1');
+      offers.delete(pipeCase+'-2');
+      offers.delete(pipeCase+'-custom');
+    }
 
     activateManual(p.scene);
     updateAllUI();
@@ -3293,8 +3650,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
 
   document.querySelectorAll('.preset-btn').forEach(btn=>btn.addEventListener('click',()=>loadPreset(btn, false)));
   $('resetAllBtn').addEventListener('click', () => {
-    const activeBtn=document.querySelector('[data-preset="'+offerKey+'"]')||document.querySelector('.preset-btn');
-    if(confirm('恢复当前案例的初始参数，并清空本案例费用？'))loadPreset(activeBtn,true);
+    if(confirm('恢复当前案例的初始参数，并清空本案例费用？'))loadPreset(loadedPreset,true);
   });
 
   /* ===================== 7. 7-SCENE REFERENCE LIGHTBOX GALLERY ===================== */
@@ -3341,7 +3697,13 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     if (e.target === lbDialog) lbDialog.close();
   });
 
-  loadPreset(document.querySelector('.preset-btn.active'), true);
+  buildPipeLab();
+  initDrillControls();
+  const drillBtn=document.querySelector('[data-preset="cv_nose_pipe"]');
+  loadPreset(location.hash==='#drill'?drillBtn:document.querySelector('.preset-btn.active'),true);
+  window.addEventListener('hashchange',()=>{
+    if(location.hash==='#drill')loadPreset(drillBtn);
+  });
   requestAnimationFrame(tick);
 
 })();
