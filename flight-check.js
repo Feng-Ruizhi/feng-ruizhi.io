@@ -9,19 +9,18 @@
     CSN: 'CZ',
     CSS: 'O3',
     YZR: 'Y8', CHH: 'HU',
-    CSC: '3U',
-    CXA: 'MF',
+    CSC: '3U', CXA: 'MF', JDL: 'JG',
     CPA: 'CX', AHK: 'LD',
     CAL: 'CI', EVA: 'BR',
-    CLX: 'CV', ICV: 'C8',
+    CLX: 'CV', ICV: 'C8', AZG: '7L',
     GEC: 'LH', DLH: 'LH', BOX: '3S',
     AFR: 'AF', KLM: 'KL', MPH: 'MP',
     BAW: 'BA', IBE: 'IB', EIN: 'EI', AAL: 'AA',
     THY: 'TK', QTR: 'QR', UAE: 'EK', ETD: 'EY', SVA: 'SV', ETH: 'ET', MSR: 'MS', MSX: 'MS',
-    SIA: 'SQ', KAL: 'KE', AAR: 'OZ', AZP: 'KJ',
-    NCA: 'KZ', ANA: 'NH',
+    SIA: 'SQ', MAS: 'MH', KAL: 'KE', AAR: 'OZ', AZP: 'KJ',
+    NCA: 'KZ', ANA: 'NH', JAL: 'JL',
     GTI: '5Y', DHK: 'D0', BCS: 'QY',
-    FDX: 'FX', UPS: '5X', PAC: 'PO', CKS: 'K4', ICH: 'I9'
+    FDX: 'FX', UPS: '5X', PAC: 'PO', CKS: 'K4', ICH: 'I9', WIN: 'A7', CMA: '2C', MFX: 'C6'
   };
 
   var els = {
