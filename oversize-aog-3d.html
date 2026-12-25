@@ -799,6 +799,7 @@
     margin-top: 8px;
   }
 
+  .fee-num {width:74px;text-align:right;font-weight:700;border:1px solid #cbd5e1;border-radius:4px;padding:2px 4px}
   .fee-chk {
     display: flex;
     align-items: center;
@@ -1408,9 +1409,9 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       <div class="v-metric" id="vDescEk">--</div>
     </div>
 
-    <div class="v-card" data-jump-tab="hk" tabindex="0" role="button" aria-label="切换至香港 TD 290 与 Hactl 外场 3D 沙盘">
+    <div class="v-card" data-jump-tab="hk" tabindex="0" role="button" aria-label="切换至香港 TD 290 与货站外场 3D 沙盘">
       <div class="v-head">
-        <span class="v-carrier">手册 ④ 香港 TD 290 &amp; Hactl</span>
+        <span class="v-carrier">手册 ④ 香港 TD 290 &amp; 货站</span>
         <span class="status-tag status-pass" id="vTagHk">计算中</span>
       </div>
       <div class="v-title" id="vTitleHk">香港车货尺寸与许可条件</div>
@@ -1426,7 +1427,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
           <button type="button" class="stage-btn active" data-scene="cv">① CV B747F 鼻门/侧门</button>
           <button type="button" class="stage-btn" data-scene="lh">② LH B777F 侧门拐弯</button>
           <button type="button" class="stage-btn" data-scene="ek">③ EK 斜托工装与绑扎</button>
-          <button type="button" class="stage-btn" data-scene="hk">④ 香港 TD 290 卡车与 Hactl</button>
+          <button type="button" class="stage-btn" data-scene="hk">④ 香港 TD 290 卡车与货站</button>
         </div>
         <div class="cam-controls">
           <div class="engine-switch" role="group" aria-label="三维渲染引擎模式">
@@ -1506,7 +1507,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
             <select id="cargoShape" class="ctrl-select">
               <option value="radome" selected>曲壳航材 (雷达罩/短舱罩)</option>
               <option value="engine">带架航空发动机 (OEM 托架)</option>
-              <option value="pipe">圆柱管材 / 钻杆包装外廓</option>
+              <option value="pipe">金属管棒 / 钻杆包装外廓</option>
               <option value="box">矩形设备 / 包装箱</option>
               <option value="redbag">AOG 航电箱（核对红袋）</option>
             </select>
@@ -1515,7 +1516,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
             <label class="ctrl-label" for="truckType">香港本地提送车型</label>
             <select id="truckType" class="ctrl-select">
               <option value="crane" selected>随车吊平板车 (车板高 125cm)</option>
-              <option value="normal">普通高栏吨车 (车板高 135cm)</option>
+              <option value="normal">普通平板车 (车板高 135cm)</option>
               <option value="lowbed">矮排特种平板车 (车板高 85cm)</option>
             </select>
           </div>
@@ -1537,7 +1538,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
 <label>含工装最外长（cm）<input id="jigL" type="number" min="0" max="3000" step="any" placeholder="留空按货长估算"></label>
 <label style="grid-column:1/-1">实际有效支承面积（m²）<input id="contactArea" type="number" min="0.01" step="any" placeholder="按工装支承图填写，不能大于单板底面积"></label><span role="alert" id="areaError" style="color:#9f2217;grid-column:1/-1;font-size:13px" hidden></span>
 </div>
-<p class="reading">已包装矩形件请选包装箱，已含工装时增高填 0，重量仅加未计入部分。自动试算按长度选板，超过单板示例总重上限的货物也对照 20 尺板，AOG 箱默认散交。填入附重、板厚或总重限制后锁定当前板型。切换板型重置板重、板厚及当票限制，须重填。跨板承载不能按板数相加。</p><p class="reading">CV 自组板重货按单位可用支承面积承重核查。平均面载仅供筛查，机舱地板、局部支点、线载及垫材须按具体板位和工程方案确认。</p>
+<p class="reading">雷达罩模式仅适用理想半椭圆曲壳。法兰、偏心托架及附件按实测图复核，确认允许倾角。已包装矩形件请选包装箱，已含工装时增高填 0，重量仅加未计入部分。自动试算先看长度，再用货重加 PMC 示例附重 120 kg 对照 6,804 kg，超限改试 20 尺板。自组板限重分航司另列，AOG 箱默认散交。填入附重、板厚或总重限制后锁定当前板型。切换板型重置板重、板厚及当票限制，须重填。跨板承载不能按板数相加。</p><p class="reading">CV 自组板重货按单位可用支承面积承重核查。平均面载仅供筛查，机舱地板、局部支点、线载及垫材须按具体板位和工程方案确认。</p>
 </details>
 <details class="settings" id="roadSettings">
 <summary>香港派车与实测值 <span id="roadSummary"></span></summary>
@@ -1551,7 +1552,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
 <label>实测车货总宽（cm）<input type="number" min="1" step="any" id="roadW"></label>
 <label>实测车货总高（cm）<input type="number" min="1" step="any" id="roadH"></label>
 </div>
-<p class="reading">空白项按示例货床前端齐放估算。实测值按整车端点填写，图形仍为示例车。切换车型清空实测项，请核对路线、车种及装车图。</p>
+<p class="reading">派车前核实货床净宽、栏板与立柱、侧向支承、核载、轴荷、吊点及固定方案。固定高栏车须先验证能否装入。空白项按示例货床前端齐放估算。实测值按整车端点填写，图形仍为示例车。切换车型清空实测项，请核对路线、车种及装车图。</p>
 </details>
 <div id="inputWarning" role="alert" hidden></div>
 
@@ -1643,7 +1644,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
 <div class="step-row"><strong>时限　</strong><a href="https://www.lufthansa-cargo.com/en/web/guest/speed-zoom" target="_blank" rel="noopener noreferrer">td.Zoom</a> 的保障受航线、机型等条件限制。<a href="https://www.lufthansa-cargo.com/zh/l/104045454" target="_blank" rel="noopener noreferrer">Emergency</a> 自 2026 年 9 月 16 日起为附加服务，按可用运力预订至对应 LAT。另核实货、关务及文件交接时间。</div>
 <div class="step-row"><strong>中转　</strong>逐段确认机型、可用门型、转运时间、装卸能力及保障安排。FRA 机坪直驳须取得当票确认。</div>
 <div class="step-row"><strong>装板　</strong><a href="https://www.lufthansa-cargo.com/documents/d/guest/brochure_pallets_containers_and_fleet#page=6" target="_blank" rel="noopener noreferrer">器材册第 6–7 页</a>列 PMC / PGE 最大总重 6,804 / 11,340 kg。PMC 可用区 304 × 231 cm，标准重 101 kg 不含网。20 尺 PGE 可用区 593 × 231 cm，标准重 539 kg 含网。以实际铭牌与装具清单为准。</div>
-<div class="step-row"><strong>自组板　</strong><a href="https://www.lufthansa-cargo.com/documents/d/guest/bup-training-manual#page=32" target="_blank" rel="noopener noreferrer">BUP500 §4.3.2</a> 中 B777F 主舱 PMC / 20 尺板分别为 5,800 / 10,000 kg。按<a href="https://www.lufthansa-cargo.com/documents/d/guest/bup-training-manual" target="_blank" rel="noopener noreferrer">§2.2</a>另核超板、金属管棒等限制，勿套用于其他交运方式。</div>
+<div class="step-row"><strong>自组板　</strong><a href="https://www.lufthansa-cargo.com/documents/d/guest/bup-training-manual#page=32" target="_blank" rel="noopener noreferrer">BUP500 §4.3.2</a> 中 B777F 主舱 PMC / 20 尺板分别为 5,800 / 10,000 kg。按<a href="https://www.lufthansa-cargo.com/documents/d/guest/bup-training-manual#page=14" target="_blank" rel="noopener noreferrer">§2.2</a>，LH 普通 BUP500 禁止自组板装载金属管棒及超出板底的货物。金属钻杆先询散交、货站组板或专项方案，另取承运确认。</div>
             </div>
           </div>
         </div>
@@ -1683,18 +1684,39 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
           </div>
 
           <div class="sub-box">
+            <p class="reading"><strong>维修与退运交接</strong>　按新件、维修件或退运件记录件号 P/N、序号 S/N、可用状态和交接照片。核对原厂运输托架、排油排压与维护记录、危险品判定、维修复运或退运申报资料，交接双方记录防震及防倾指示器状态。</p>
+            <p class="reading"><strong>AOG 时效</strong>　从维修现场最迟收件时间倒排提货、出口报关、安检、货站交接、航司收运、实际装机、中转、到港清关和末端配送。各站标明当地时间、负责人及错过衔接的备选方案，以现场签收记录确认交付。</p>
             <h4>单票试算 · 币种 HKD，重量可切换</h4>
             <div class="step-list" id="billingBreakdownBox">
               <!-- Populated dynamically by JS -->
             </div><div class="extra"><label>协议整票最低计费重（kg）<input type="number" min="0" step="any" id="pivotKg" placeholder="留空不套底重"></label><label>协议体积除数（cm³/kg）<input type="number" min="0.01" step="any" id="divisor" value="6000" required></label></div>
-<p class="reading">协议底重、体积除数与地面费用按案例独立暂存，刷新清除。尺寸或装板条件变化后请重新确认报价。合同进位、超板占位和操作附加费另核。</p>
+<h4>航司专项报价 · HKD</h4>
+<label for="quoteMode" class="reading">运费口径</label>
+<select class="ctrl-select" id="quoteMode">
+  <option value="none">仅核计费重及附加费</option>
+  <option value="flat">整票包价</option>
+  <option value="base">单一基重运费 + 超基重费</option>
+</select>
+<div class="extra" id="quoteFields">
+  <label hidden>整票包价（HKD）<input id="flatPrice" type="number" min="0" step="0.01"></label>
+  <label hidden>协议基重（kg）<input id="baseKg" type="number" min="0.01" step="any"></label>
+  <label hidden>基重运费总额（HKD）<input id="basePrice" type="number" min="0" step="0.01"></label>
+  <label hidden>超基重单价（HKD/kg）<input id="overRate" type="number" min="0" step="any"></label>
+</div>
+<p class="reading">基重模式按上方取大计费重超出协议基重的部分计费，单位固定为 kg。整票最低计费重与板位基重分填，仅适用合同明确采用该算法的单一基重报价。超基重费试算至港分。多板、进位及最低作业费按书面报价复核。</p>
+<h4>另计费用 · 只勾选包价以外的项目</h4>
+<p class="reading">预填金额仅为示例。核对占位损失能否叠加、吊机或叉车最低作业费及中转拆装费用。报价按案例暂存，刷新清除，尺寸或装板变化后须重新询价。</p>
             <div class="fee-grid" aria-label="地面与外场特种杂费勾选与自定义金额试算">
-              <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee1"> 外场随车吊/重型吊机</span><input type="number" id="fee1" class="fee-num" value="3800" min="0" step="0.01" aria-label="吊机费港币" style="width:74px;text-align:right;font-weight:700;border:1px solid #cbd5e1;border-radius:4px;padding:2px 4px;"></label>
-              <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee2"> 合规垫木与斜托</span><input type="number" id="fee2" class="fee-num" value="2600" min="0" step="0.01" aria-label="方木工装费港币" style="width:74px;text-align:right;font-weight:700;border:1px solid #cbd5e1;border-radius:4px;padding:2px 4px;"></label>
-              <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee3"> 20尺板特种打板与绑带</span><input type="number" id="fee3" class="fee-num" value="2200" min="0" step="0.01" aria-label="特种打板费港币" style="width:74px;text-align:right;font-weight:700;border:1px solid #cbd5e1;border-radius:4px;padding:2px 4px;"></label>
-              <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee4"> 矮排/气垫专车、TD 290 与护送车</span><input type="number" id="fee4" class="fee-num" value="3200" min="0" step="0.01" aria-label="专车与办证费港币" style="width:74px;text-align:right;font-weight:700;border:1px solid #cbd5e1;border-radius:4px;padding:2px 4px;"></label>
+              <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee1"> 外场随车吊/重型吊机</span><input type="number" id="fee1" class="fee-num" value="3800" min="0" step="0.01" aria-label="吊机费港币"></label>
+              <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee2"> 合规垫木与斜托</span><input type="number" id="fee2" class="fee-num" value="2600" min="0" step="0.01" aria-label="方木工装费港币"></label>
+              <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee3"> 20尺板特种打板与绑带</span><input type="number" id="fee3" class="fee-num" value="2200" min="0" step="0.01" aria-label="特种打板费港币"></label>
+              <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee4"> 矮排/气垫专车、TD 290 与护送车</span><input type="number" id="fee4" class="fee-num" value="3200" min="0" step="0.01" aria-label="专车与办证费港币"></label>
+              <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee5"> 相邻舱位损失</span><input type="number" id="fee5" class="fee-num" min="0" step="0.01" placeholder="待填" aria-label="相邻舱位损失港币"></label>
+              <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee6"> 中转拆板与重组</span><input type="number" id="fee6" class="fee-num" min="0" step="0.01" placeholder="待填" aria-label="中转拆板与重组港币"></label>
+              <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee7"> 仓租与特殊操作</span><input type="number" id="fee7" class="fee-num" min="0" step="0.01" placeholder="待填" aria-label="仓租与特殊操作港币"></label>
+              <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee8"> 叉车作业</span><input type="number" id="fee8" class="fee-num" min="0" step="0.01" placeholder="待填" aria-label="叉车作业港币"></label>
             </div>
-            <div style="margin-top:8px;font-size:12px;font-weight:800;color:var(--accent);" id="feeSumOut">
+            <div style="margin-top:8px;font-size:12px;font-weight:800;color:var(--accent);" id="feeSumOut" aria-live="polite">
               地面项目合计 HK$0
             </div>
           </div>
@@ -1702,12 +1724,12 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       </div>
     </div>
 
-    <!-- Panel 4: HK TD 290 & Hactl -->
+    <!-- Panel 4: HK TD 290 & 货站 -->
     <div role="tabpanel" id="panel-hk" aria-labelledby="tab-hk" hidden>
       <div class="panel-inner">
         <div class="panel-header">
           <div>
-            <h3>④ 香港陆运｜TD 290、安检与 Hactl 交接</h3>
+            <h3>④ 香港陆运｜TD 290、安检与货站交接</h3>
             <p><a href="https://www.td.gov.hk/filemanager/common/td290_chi.pdf#page=7" target="_blank" rel="noopener noreferrer">TD 290 签发及许可条件</a> · <a href="https://www.td.gov.hk/tc/road_safety/road_users_code/index/chapter_6_for_professional_drivers/loads_/" target="_blank" rel="noopener noreferrer">运输署道路守则</a> · <a href="https://www.td.gov.hk/filemanager/common/td341_2_2026.pdf#page=3" target="_blank" rel="noopener noreferrer">服务收费表</a>。申请费参考 HK$240（提交时复核）。按 TD 290 第 7 页，申请车辆须为中型或重型货车（可挂接拖车），一般车长至少 9.1 m。前伸超过 2 m 或后伸超过 3 m 且无法避免时，车长至少 10 m。按许可条件安排前后护送车、琥珀色闪灯及警示标志。进入受限区域或私家路前须取得相关管理方批准。</p>
           </div>
         </div>
@@ -1731,7 +1753,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
           <div class="sub-box">
             <h4>货站及安检核对清单</h4>
             <div class="step-list">
-<div class="step-row"><strong>过港与进仓　</strong>核实实际车型、车厢和门框净空、路线、批文及交收楼层。需要吊装时，先向指定货站确认设备、作业位置与时间。不能从车货尺寸直接推断某条道路或楼层一律禁行。</div>
+<div class="step-row"><strong>过港与进仓　</strong>先确认当票指定地面代理。若由 Hactl 操作，按出口交货流程核对预约及交货文件，再书面确认交收位置、车辆入口、吊装时段、叉车在实际载荷中心的额定能力和截货时间。目的站及中转站另核卸货能力。参见 <a href="https://www.hactl.com/en/services/cargo-collection-delivery/delivery-procedure/" target="_blank" rel="noopener noreferrer">Hactl 出口交货流程</a> 和 <a href="https://www.hactl.com/en/contact-us/" target="_blank" rel="noopener noreferrer">货物操作查询</a>。核实实际车型、车厢和门框净空、路线、批文及交收楼层。需要吊装时，先向指定货站确认设备、作业位置与时间。不能从车货尺寸直接推断某条道路或楼层一律禁行。</div>
 <div class="step-row"><strong>香港安检　</strong><a href="https://www.cad.gov.hk/application/PCA/FAQs.pdf#page=6" target="_blank" rel="noopener noreferrer">香港民航处 RACSF 问答 13–14</a> 规定以 X 光为主。无法再拆小过机的超规件一般可考虑 ETD，须按获批场所程序处理。无法有效检查时不得放行。</div>
 <div class="step-row"><strong>内地安检　</strong>按<a href="https://xxgk.mot.gov.cn/2020/gz/202112/t20211227_3633450.html" target="_blank" rel="noopener noreferrer">《民用航空安全检查规则》第 49 条</a>，单体超大、超重等无法通过航空货物安检设备检查的适用航空货物，装机前应隔离停放至少 24 小时，并实施爆炸物探测检查。航空危险品另核适用要求。</div>
 <div class="step-row"><strong>地面交接　</strong>地面板车与航空 ULD 分开核定。以设备铭牌、实际总重、起降站装卸能力及承运人批准的作业方案为准。</div>
@@ -1793,7 +1815,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
   const STUDIO_CATALOG = {
     radome_ek:     { src: 'media/oversize-aog/radome_ek.webp?v=20261224-3',     bg: '#0e1720', label: '案例 1 · 20尺板四垫木斜托雷达罩组板' },
     radome_lh:     { src: 'media/oversize-aog/radome_lh.webp?v=20261224-3',     bg: '#080f19', label: '案例 1 · B777F 侧门 20尺板斜进转弯核查' },
-    radome_hk:     { src: 'media/oversize-aog/radome_hk.webp?v=20261224-3',     bg: '#0d1720', label: '案例 1 · 港式随车吊过限高架与 Hactl 板车' },
+    radome_hk:     { src: 'media/oversize-aog/radome_hk.webp?v=20261224-3',     bg: '#0d1720', label: '案例 1 · 港式随车吊过限高架与货站板车' },
     pipe_cv:       { src: 'media/oversize-aog/pipe_cv.webp?v=20261224-3',       bg: '#0e1720', label: '案例 2 · B747-8F 掀机头鼻门直进 8.2m 钻杆' },
     tall_q7_lh:    { src: 'media/oversize-aog/tall_q7_lh.webp?v=20261224-3',    bg: '#0a1117', label: '案例 3 · B777F 侧门高装车装载 282cm 超高箱' },
     engine_cv:     { src: 'media/oversize-aog/engine_cv.webp?v=20261224-3',     bg: '#0a1117', label: '案例 4 · B747-8F 鼻门高装车装载 258cm 带架发动机' },
@@ -1811,7 +1833,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
 
   const TRUCKS = {
     crane:  { name: '随车吊平板车', deckCm: 125, bedLenCm: 720, vehicleLenCm: 1050, baseWidCm: 250 },
-    normal: { name: '普通高栏吨车', deckCm: 135, bedLenCm: 680, vehicleLenCm: 960,  baseWidCm: 250 },
+    normal: { name: '普通平板车', deckCm: 135, bedLenCm: 680, vehicleLenCm: 960,  baseWidCm: 250 },
     lowbed: { name: '矮排特种平板车', deckCm: 85, bedLenCm: 920, vehicleLenCm: 1250, baseWidCm: 250 }
   };
 
@@ -1907,7 +1929,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     if(state.shape==='redbag')return 'loose';
     const len=Math.max(state.lenCm,num('jigL'));
     if(len>606)return 'multi';
-    return len>318||exceeds(state.wgtKg,6804)?'pga':'pmc';
+    return len>boards.pmc.l||exceeds(plus(state.wgtKg,boards.pmc.tare),boards.pmc.mgw)?'pga':'pmc';
   }
 
   const boards={
@@ -1928,7 +1950,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     const cargoL=Math.max(lenCm,num('jigL'));
     const jigHgtCm=num('jig',tiltDeg?14:curved||shape==='box'||shape==='pipe'?10:0);
     const mode=getBoard(),board=boards[mode],loose=mode==='loose',multi=mode==='multi';
-    const weightTriggeredPga=input('boardMode')==='auto'&&mode==='pga'&&!exceeds(cargoL,318)&&exceeds(state.wgtKg,6804);
+    const weightTriggeredPga=input('boardMode')==='auto'&&mode==='pga'&&!exceeds(cargoL,boards.pmc.l);
     const uldTare=loose?0:num('tare',board.tare);
     const uldHgtCm=loose?0:num('plateH',board.h);
     const mgw=board.mgw==null?null:Math.min(board.mgw,num('mgw',board.mgw));
@@ -1965,6 +1987,8 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     const wide=exceeds(width,250),long=exceeds(front,150)||exceeds(rear,140);
     const high=exceeds(height,460);
     const required=exceeds(front,200)||exceeds(rear,300)?1000:910;
+    const protrudes=front>0||rear>0||exceeds(cargoReqW,trk.baseWidCm)||exceeds(width,trk.baseWidCm);
+    const signal=protrudes?'货物伸悬车外，即使未达到特长或特阔许可门槛，日间能见度良好时也须在货尾挂至少 1 m² 红旗，夜间或能见度低时须在货物前端两旁亮白灯、后端亮红灯。':'核实是否侧伸或偏载。若有伸悬，须按能见度设置红旗或灯光。';
     const short=(wide||long)&&exceeds(required,length);
     const hasStale=staleRoadFields.size>0;
     const bedExceedWithManualRear=input('rear')!==''&&input('vehicle')===''&&exceeds(l-front-rear,trk.bedLenCm);
@@ -1978,12 +2002,13 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     if(hasStale)notes.push('货物尺寸已改，旧实测项待重核（模型估后伸 '+meters(guessRear)+'）');
     else if(bedExceedWithManualRear)notes.push('货长 '+meters(l)+' 超示例货床 '+meters(trk.bedLenCm)+'（模型估后伸 '+meters(guessRear)+'），请核实车货床与装车图');
     if(conflict)notes.push('录入小于示例车货外廓，须复核装车图。模型宽 '+meters(w)+'、高 '+meters(h));
-    const tier=high||short?'fail':wide||long||conflict||hasStale||bedExceedWithManualRear?'warn':'pass';
-    const tag=short?'车型不符':high?'超高待重配':hasStale?'实测待重核':wide||long?'核办 TD 290':conflict||bedExceedWithManualRear?'数据待核':'尺寸初筛';
+    if(protrudes)notes.push('货物伸悬，另核红旗或灯光');
+    const tier=high||short?'fail':wide||long||conflict||hasStale||bedExceedWithManualRear||protrudes?'warn':'pass';
+    const tag=short?'车型不符':high?'超高待重配':hasStale?'实测待重核':wide||long?'核办 TD 290':conflict||bedExceedWithManualRear?'数据待核':protrudes?'悬伸警示':'尺寸初筛';
     const text=(notes.length?notes.join('，'):'宽 '+meters(width)+'，高 '+meters(height)+'，未触发所列尺寸阈值')+'。'+
       (wide||long?'核办 TD 290，按许可安排前后护送，受限路段另核。':'')+(high?'调整方案后重新实测。':hasStale?'旧值不参与试算，请重新测量。':'核实路线净空与指定货站交收要求。');
 
-    return {trk,built,l,w,h,cargoReqW,cargoReqH,guessRear,width,height,front,rear,length,wide,high,long,short,required,conflict,hasStale,bedExceedWithManualRear,tier,tag,text};
+    return {trk,built,signal,protrudes,l,w,h,cargoReqW,cargoReqH,guessRear,width,height,front,rear,length,wide,high,long,short,required,conflict,hasStale,bedExceedWithManualRear,tier,tag,text};
   }
 
   function evaluateAllManuals(){
@@ -2001,7 +2026,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     const tags={};
     const desc=[];
     if(e.over)desc.push('含板 '+fmtWgt(e.gross)+' 超限 '+fmtWgt(e.gross-e.mgw));
-    if(e.weightTriggeredPga)desc.push('因货重超单块 PMC 6,804 kg 自动改按 20 尺板试算（新增示例附重 500 kg，板位基重另核）');
+    if(e.weightTriggeredPga)desc.push('PMC 含板网 '+fmtWgt(plus(state.wgtKg,boards.pmc.tare))+'，超器材示例上限 '+fmtWgt(plus(state.wgtKg,boards.pmc.tare)-boards.pmc.mgw)+'，改试 20 尺板，须重核转弯、板位及占位费');
     if(e.multi)desc.push('跨板长度、支承、联锁及实际占位均待核');
     if(e.overhang)desc.push('超出板底'+(e.lateralOverhang?'，居中时每侧外伸约 '+fmtDim((e.effWid-e.board.w)/2):'')+'，核对相邻板位与费用');
     if(e.mode==='pga')desc.push('货重 '+fmtWgt(state.wgtKg)+'，体积重 '+fmtWgt(volWeightKg)+'，'+(pivotEntered?'已计入协议底重':'协议底重未填'));
@@ -2103,8 +2128,8 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     if(!road.high&&(cvH||lhHeight||exceeds(e.totalAirHgt,120*2.54)))desc.push('陆运总高虽未超 4.60 m，空运含装具高仍超主舱上限，换低板车不能解决上机高度限制');
     const issue=['Cv','Lh','Ek'].some(id=>tags[id].tier==='fail');
     if(issue&&!e.over)desc.unshift('航司条件触及限制，查看上方分项');
-    if(state.activePresetKey==='pdf_radome')desc.push('案例为假设尺寸，需实测工装最外点并逐段确认原板直转或拆板重组条件');
-    if(state.shape==='pipe')desc.push('钻杆包装外廓示意，须核实鞍座支承与桥接，鼻门及侧门分别送审');
+    if(state.shape==='radome')desc.push('半椭圆曲壳估算，木箱请改选包装箱。实测工装最外点并逐段确认原板直转或拆板重组条件');
+    if(state.shape==='pipe')desc.push('LH 普通 BUP500 禁止金属管棒自组板，先询散交或货站组板。须核实鞍座支承与桥接，鼻门及侧门分别送审');
     const summary=desc.length?desc.join(' · '):'须核实包装、重心、载荷、安检及分段承运条件';
 
     // Determine effective CV animation route: auto picks side door when EITHER noseHigh (>98 in) OR noseOut (too wide for nose arch) while side door fits!
@@ -2274,7 +2299,8 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
     const hk=[
       ['车货总宽','2.50 m',label('roadW',h.width,h.w),staleRoadFields.has('roadW')?'货宽已改，请重核实测车宽':h.wide?'超宽，核办特阔货物许可证（按许可安排护送，实际途经受限区域时另核批准）':'复核侧向外伸及工装'],
       ['车货总高','道路 4.60 m',label('roadH',h.height,h.h),staleRoadFields.has('roadH')?'货高或倾角已改，请重核实测总高':h.high?'超高。暂停当前方案，核矮排拖架及替代方案净空后重算':'另核沿途净空和货站指定交收位置'],
-      ['前伸 / 后伸','1.50（非拖车）/ 1.40 m',label('front',h.front,0)+' / '+label('rear',h.rear,h.guessRear),(staleRoadFields.has('front')||staleRoadFields.has('rear'))?'货长已改，原悬伸值已失效待重核':h.bedExceedWithManualRear?'货长超示例货床 '+meters(h.trk.bedLenCm)+'，请核实车货床长度与悬伸':h.long?'超长，核办特长货物许可证（须配前后护送车及尾挂 ≥1 m² 红旗/夜灯）':'复核车辆端点及悬伸警示要求'],
+      ['前伸 / 后伸','1.50（非拖车）/ 1.40 m',label('front',h.front,0)+' / '+label('rear',h.rear,h.guessRear),(staleRoadFields.has('front')||staleRoadFields.has('rear'))?'货长已改，原悬伸值已失效待重核':h.bedExceedWithManualRear?'货长超示例货床 '+meters(h.trk.bedLenCm)+'，请核实车货床长度与悬伸':h.long?'超长，核办特长货物许可证（按许可安排前后护送，另核下行警示）':'复核车辆端点及悬伸警示要求'],
+      ['悬伸警示','独立于许可门槛',h.protrudes?'存在或疑似伸悬':'核实装车图',h.signal],
       ['申请车长','中型或重型货车（含挂接拖车）≥ 9.1 m；前伸 > 2 m 或后伸 > 3 m 且无法避免时 ≥ 10 m',meters(h.length)+(input('vehicle')===''?' · 示例车':' · 录入'),h.short?'车辆长度不足，须 ≥ '+meters(h.required):h.long||h.wide?'满足本项示例车长，另核护送车与管制路段条件':'未触发所列长宽许可条件'],
       ['装车基准',h.built?'连航空板':'不含航空板',h.trk.name+' · 货床 '+meters(h.trk.bedLenCm),h.conflict?'实测值与示例外廓冲突，请复核整车尺寸':'图示按货床前端齐放，实车按装车图复核'],
       ['过港与进仓','以实车和指定货站为准',h.trk.name,'确认厢门及货床、跨境批文、受限路段、交收楼层和吊装安排']
@@ -2296,13 +2322,31 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
   }
 
   function updateFeeSum(){
+    const mode=input('quoteMode');
+    const fields=mode==='flat'?['flatPrice']:mode==='base'?['baseKg','basePrice','overRate']:[];
+    for(const field of document.querySelectorAll('#quoteFields input')){
+      field.parentElement.hidden=!fields.includes(field.id);
+      field.disabled=field.parentElement.hidden;
+    }
+    const out=msg=>show('feeSumOut',msg);
+    if(!current)return out('请先修正货物或计费参数，暂停试算');
     let total=0;
     for(const box of document.querySelectorAll('.fee-item:checked')){
       const item=$(box.dataset.feeInput);
       if(!item.validity.valid||item.value===''||!Number.isSafeInteger(Math.round(item.valueAsNumber*100))){show('feeSumOut','请补齐已选项目的有效金额');return}
       total+=Math.round(item.valueAsNumber*100);
     }
-    show('feeSumOut','地面项目合计 HK$'+fmt(total/100)+' · 仅汇总已勾选项');
+    if(!Number.isSafeInteger(total))return out('附加费超出试算范围');
+    const fees='已选附加费 HK$'+fmt(total/100);
+    if(!fields.length)return out(fees+' · 未计空运费');
+    if(fields.some(id=>!$(id).validity.valid||input(id)===''))return out(fees+' · 请补齐有效的运费参数');
+    const excess=Math.max(0,current.cost-num('baseKg'));
+    const rawCents=excess*num('overRate')*100;
+    const overCents=Math.round(rawCents+Number.EPSILON*rawCents);
+    const freight=mode==='flat'?Math.round(num('flatPrice')*100):Math.round(num('basePrice')*100)+overCents;
+    if(!Number.isSafeInteger(freight+total))return out('报价超出试算范围');
+    const detail=mode==='flat'?'整票包价':'超基重 '+fmt(excess,3)+' kg（HK$'+fmt(overCents/100)+'） · 运费小计';
+    out(detail+' HK$'+fmt(freight/100)+' · '+fees+' · 试算合计 HK$'+fmt((freight+total)/100));
   }
 
   function syncInputs(){
@@ -2376,6 +2420,7 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       $('tblHkRulesBody').replaceChildren();
       for(const el of document.querySelectorAll('.cell-over,.cell-active,.cell-missing'))el.className='';
       current=null;
+      updateFeeSum();
       ctx.clearRect(0,0,canvas.width,canvas.height);
     show('caseMass','');      return;
     }
@@ -2410,6 +2455,9 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
       kgTips.push('组合总重 / 当前参考上限（'+(e.bup?'自组板':'器材试算')+'）');
       kgTips.push('CV '+fmtWgt(e.gross)+' / '+fmtWgt(cvLimit)+(exceeds(e.gross,cvLimit)?' · 超限':''));
       kgTips.push('LH '+fmtWgt(r.lhGross)+' / '+fmtWgt(lhLimit)+(exceeds(r.lhGross,lhLimit)?' · 超限':'')+(e.mode==='pga'&&input('tare')===''?'（含网 539 kg）':''));
+    }
+    if(e.mode==='pmc'&&(e.over||(e.bup&&(e.gross>r.cvBupLim||r.lhGross>r.lhBupLim)))){
+      kgTips.push('另试 20 尺板，CV 示例 '+fmtWgt(plus(state.wgtKg,boards.pga.tare))+' / '+fmtWgt(11340)+'，LH 含网 '+fmtWgt(plus(state.wgtKg,539))+' / '+fmtWgt(e.bup?10000:11340)+'。按新板重核当票限重、准装与占位费。');
     }
     show('caseMass',kgTips.join('\n'));
     let pivotBadge = fmtWgt(r.cost);
@@ -3201,19 +3249,20 @@ input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wr
   });
 
   document.querySelectorAll('.fee-item').forEach(el=>el.addEventListener('change',updateFeeSum));
-  document.querySelectorAll('.fee-num').forEach(el=>el.addEventListener('input',updateFeeSum));
+  $('quoteMode').addEventListener('change',updateFeeSum);
+  document.querySelectorAll('.fee-num,#quoteFields input').forEach(el=>el.addEventListener('input',updateFeeSum));
 
   // Each case owns its own quote fields. Keep these drafts in memory only.
   const offers=new Map();
   let offerKey=null;
-  const offerFields=()=>Array.from(document.querySelectorAll('.fee-num,.fee-item,#pivotKg,#divisor'));
+  const offerFields=()=>Array.from(document.querySelectorAll('.fee-num,.fee-item,#pivotKg,#divisor,#quoteMode,#quoteFields input'));
   function switchOffer(key,reset){
     if(offerKey)offers.set(offerKey,offerFields().map(el=>el.type==='checkbox'?el.checked:el.value));
     if(reset)offers.delete(key);
     const saved=offers.get(key);
     offerFields().forEach((el,i)=>{
       if(el.type==='checkbox')el.checked=saved?saved[i]:el.defaultChecked;
-      else el.value=saved?saved[i]:el.defaultValue;
+      else el.value=saved?saved[i]:(el.id==='quoteMode'?'none':el.defaultValue);
     });
     offerKey=key;
   }
