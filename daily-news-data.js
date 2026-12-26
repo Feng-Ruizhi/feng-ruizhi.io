@@ -1,8 +1,8 @@
 /* 全球空运每日动态自动生成数据源（支持离线 file:// 与线上静态秒开） */
 window.DAILY_CARGO_NEWS = {
   "schemaVersion": "1.2",
-  "updatedAtUtc": "2026-12-25T23:49:12Z",
-  "updatedAtBjt": "2026-12-26 07:49",
+  "updatedAtUtc": "2026-12-26T13:52:02Z",
+  "updatedAtBjt": "2026-12-26 21:52",
   "scheduleNote": "云端每日 07:45 / 21:45（北京时间）自动巡检全球信源并归并更新",
   "health": {
     "status": "healthy",
@@ -12,7 +12,7 @@ window.DAILY_CARGO_NEWS = {
     "activeCount": 360,
     "independentMultiCount": 91,
     "socialLeadCount": 3,
-    "totalArchived": 371
+    "totalArchived": 377
   },
   "categories": [
     "突发与异常",
@@ -35,10 +35,164 @@ window.DAILY_CARGO_NEWS = {
   "archiveMonths": [
     {
       "month": "2026-12",
-      "count": 371
+      "count": 377
     }
   ],
   "items": [
+    {
+      "id": "2026-12-26-3c240852",
+      "title": "海关没收裁定涉及邮政包裹与空运进口对比分析",
+      "rawTitle": "Customs Confiscation Ruling: Post Parcel vs Air Cargo Imports",
+      "summary": "据CAclubindia发布的信息显示，相关报道聚焦于邮政包裹与空运进口货物在海关没收裁定方面的监管差异。原文未披露具体涉案主体、裁定文号、货物类型、涉案金额、生效日期及所在口岸等细节，亦未提及受影响的特定机场或航司，后续合规边界需待完整裁定全文披露后确认。",
+      "highlight": "建议跨境电商及空运货代区分邮包与空运进口申报路径，持续关注官方裁定原文及清关合规风险。",
+      "category": "海关与合规",
+      "region": "中国与亚太",
+      "statusTag": "已生效/实飞",
+      "serviceType": "",
+      "publishedUtc": "2026-12-26T07:26:00Z",
+      "publishedDate": "2026-12-26",
+      "publishedBjt": "2026-12-26 15:26",
+      "pubTs": 1798269960,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "CAclubindia",
+          "url": "https://www.caclubindia.com/judiciary/customs-confiscation-and-valuation-of-post-parcel-imports-by-comparison-with-air-cargo-imports-set-aside-cestat-mumbai-14179.asp",
+          "date": "2026-12-26",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-26-ae1dc72f",
+      "title": "FedEx宣布将采购16架波音Freighter",
+      "rawTitle": "FedEx will acquire 16 Boeing freighters",
+      "summary": "据Aerospace Manufacturing and Design报道，FedEx将采购16架波音Freighter。当前信息仅确认采购数量与飞机制造商，原文未披露具体机型细分、订单性质（新机订单或改装等）、合同金额、预计交付周期及拟投放的枢纽机场与航线网络，尚待更多细节公布。",
+      "highlight": "关注后续具体机型、交付节奏及FedEx现有机队退役替代计划，评估中长期跨洲Freighter运力变化。",
+      "category": "航司与机队",
+      "region": "北美",
+      "statusTag": "机队/基建",
+      "serviceType": "",
+      "publishedUtc": "2026-12-26T07:00:00Z",
+      "publishedDate": "2026-12-26",
+      "publishedBjt": "2026-12-26 15:00",
+      "pubTs": 1798268400,
+      "airports": [],
+      "carriers": [
+        "FX"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Aerospace Manufacturing and Design",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNY1Utc0MzcDBTVkNGRkdna2stNEg2a1Vrd0I0VGYtaDhxVGhUX2piUW04TzhMNmtDUGVRREpLWDNpelNHV1VUNGJfSW5yaDd1cDBHRHVIUS1JdjUxRGhYenVnUW5SZzZub1hCajJpR2JNc29tYmJTY3RTZXFROXNibTJGTXdNeDlpVXUwVHItZmJHRWVkVzAtOQ?oc=5",
+          "date": "2026-12-26",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-23-30b8ac7f",
+      "title": "阿提哈德货运引入A330-200P2F全货机强化枢纽运力",
+      "rawTitle": "Etihad Cargo Strengthens Abu Dhabi Hub With New Airbus A330-200 Converted Freighter",
+      "summary": "阿提哈德货运宣布在其阿布扎比枢纽投入一架全新的A330-200P2F改装全货机，进一步增强其中东货运枢纽的运力网络与宽体机队实力。",
+      "highlight": "新增A330P2F改装全货机有效补充中东枢纽运力，提升航司在中东至亚欧等航线的货运保障能力。",
+      "category": "航司与机队",
+      "region": "中东与中亚",
+      "statusTag": "机队/基建",
+      "serviceType": "",
+      "publishedUtc": "2026-12-25T23:26:52Z",
+      "publishedDate": "2026-12-26",
+      "publishedBjt": "2026-12-26 07:26",
+      "pubTs": 1798241212,
+      "airports": [
+        "AUH",
+        "KHI"
+      ],
+      "carriers": [
+        "EY"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "avioradar.net",
+          "url": "https://avioradar.net/en/etihad-cargo-introduces-a330-200p2f-as-a321-freighter-gains-extended-range/",
+          "date": "2026-12-26",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "Payload Asia",
+          "url": "https://payloadasia.com/2026/12/etihad-cargo-airbus-a330-200p2f-strengthening-fleet-flexibility-regional-connectivity/",
+          "date": "2026-12-23",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "Aviation A2Z",
+          "url": "https://aviationa2z.com/index.php/2026/12/23/etihad-cargo-gets-new-airbus-a330-200-converted-freighter/",
+          "date": "2026-12-23",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "www.insideflyer.com",
+          "url": "https://www.insideflyer.com/posts/etihad-adds-converted-a330-freighter-for-regional-routes/",
+          "date": "2026-12-22",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "FlightGlobal",
+          "url": "https://www.flightglobal.com/fleets/2026/12/etihad-airways-introduces-converted-a330-200-freighter-to-optimise-777f-network/",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "STAT Times",
+          "url": "https://www.stattimes.com/air-cargo/etihad-cargo-adds-a330-200p2f-for-regional-freighter-operations-12932545",
+          "date": "2026-12-21",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 6,
+      "independentSourceCount": 6,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "EY 航司专馆",
+          "href": "carriers/ey.html",
+          "kind": "carrier"
+        },
+        {
+          "label": "AUH 航线检索",
+          "href": "routes.html#q=AUH",
+          "kind": "route"
+        },
+        {
+          "label": "KHI 航线检索",
+          "href": "routes.html#q=KHI",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
     {
       "id": "2026-12-26-3a8906c5",
       "title": "马凯特机场货机动态简讯",
@@ -223,11 +377,11 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
-      "id": "2026-12-25-8ec1b3f5",
-      "title": "11月全球空运即期运价同比涨32%至3.5美元/公斤",
+      "id": "2026-12-25-832e46d7",
+      "title": "11月全球空运即期运价同比涨32%，运力持平推高费率",
       "rawTitle": "尽管需求降温，11月全球航空货运费率飙升32%",
-      "summary": "Xeneta数据显示，11月全球空运需求增速放缓至3%，但运力连续两月持平、利用率升至63%，即期运价同比涨32%至3.5美元/公斤。受冬季belly缩减影响，欧美运价环比涨44%至3.3美元/公斤；中国及香港至欧Freighter运力降16%、至北美增16%。",
-      "highlight": "运力向跨太平洋倾斜且2027年新增运力集中下半年，建议货代关注上半年亚欧与跨太平洋舱位紧缺风险。",
+      "summary": "Xeneta数据显示，11月全球空运即期运价同比涨32%至3.5美元/公斤，需求增速放缓至3%，运力连续两月持平、利用率达63%。欧洲—北美运价环比涨44%至3.3美元/公斤；11月中港至欧Freighter运力降16%、至北美增16%，跨太平洋AI相关货运支撑需求。",
+      "highlight": "2027年运力扩张或集中于下半年，上半年运价仍存支撑；贸易流向分化下宜关注欧美及跨太平洋舱位变化。",
       "category": "市场与货代",
       "region": "全球",
       "statusTag": "数据/财报",
@@ -248,6 +402,13 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         },
         {
+          "name": "中华网新闻",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB2WGZDUjhiX0RxNkJ6Y2lDZGt0bWtnV3c3OTNSZ0g2YVlSSXN0NzYwM2NyM2ZCYWpZRjl6OHVCUVg3c1NwdzQ1ZEhmRFlIcEZnazFzN05Dc3Y0XzctNzZaTkRHUmF4emFE?oc=5",
+          "date": "2026-12-26",
+          "direct": false,
+          "social": false
+        },
+        {
           "name": "爱范儿",
           "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPa0xrQkczclc4V2dCcXFJQTNmMkZ2TG9zd2NvSEltTFhtVWdEdVNCZFBaa3hwdXVwYk1ndmVrcmNRbWJYZW50bHhENXBZeW90QXVGQzNaVy1wcmpjWC01Y3VrRGQwa3hUV2ppeGpnTVFsbm54TXpGWWFQaW5WS25CWTVYZ0NyOVFvY1NhSkNHLVBDWF9SNjhKLXAyOVM5SEYzb2FDSE9qY0dRRUpz?oc=5",
           "date": "2026-12-25",
@@ -255,8 +416,8 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         }
       ],
-      "sourceCount": 2,
-      "independentSourceCount": 2,
+      "sourceCount": 3,
+      "independentSourceCount": 3,
       "isSocialLead": false,
       "jumps": [],
       "curated": true
@@ -294,6 +455,46 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
+      "id": "2026-12-25-8c041beb",
+      "title": "PIK机场计划2027年推进航空货运货类多元化布局",
+      "rawTitle": "Glasgow Prestwick targets cargo diversification in 2027",
+      "summary": "据Air Cargo News报道，PIK近年电商空运货量快速增长，2026年多家航司新增自中国出发的航线以承接电商需求。面向2027年，PIK提出推动货运结构多元化的目标。原文关于截至2026年3月财年具体货量数据部分已被截断，未披露完整吨位与航司明细。",
+      "highlight": "PIK依托中国电商航线实现货量爬坡后寻求货类拓展，后续可关注其引进高附加值及非电商货种的进展。",
+      "category": "机场与口岸",
+      "region": "欧洲",
+      "statusTag": "意向/规划",
+      "serviceType": "",
+      "publishedUtc": "2026-12-25T09:01:31Z",
+      "publishedDate": "2026-12-25",
+      "publishedBjt": "2026-12-25 17:01",
+      "pubTs": 1798189291,
+      "airports": [
+        "PIK"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo News",
+          "url": "https://www.aircargonews.net/cargo-airport/2026/12/glasgow-prestwick-targets-cargo-diversification-in-2027/",
+          "date": "2026-12-25",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "PIK 航线检索",
+          "href": "routes.html#q=PIK",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
       "id": "2026-12-25-a428e2d1",
       "title": "DHL指出供应链成亚太数据中心扩建关键变量",
       "rawTitle": "DHL spotlights supply chains as deciding factor in Asia’s data centre race",
@@ -314,6 +515,38 @@ window.DAILY_CARGO_NEWS = {
         {
           "name": "Payload Asia",
           "url": "https://payloadasia.com/2026/12/dhl-supply-chains-deciding-factor-asia-data-centre-race/",
+          "date": "2026-12-25",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-25-3b301bd7",
+      "title": "印度4至8月航空货运量同比增长12%至186万吨",
+      "rawTitle": "Highway Projects Awarded Rise 62.9%, Air Cargo Traffic Grows 12%: MoSPI",
+      "summary": "印度统计与计划执行部（MoSPI）发布的PAIMANA监测仪表板最新数据显示，本财年4至8月印度航空货运量同比增长12%至186万吨。同期4至9月国家公路授标里程同比增长62.9%至2236.3公里，仪表板指标增至184项，覆盖民航等六大基建领域。",
+      "highlight": "印度空运货量与公路基建投资同步双位数增长，反映其国内与进出口供应链活跃度提升，可关注集疏运配套改善。",
+      "category": "市场与货代",
+      "region": "中国与亚太",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-25T04:40:24Z",
+      "publishedDate": "2026-12-25",
+      "publishedBjt": "2026-12-25 12:40",
+      "pubTs": 1798173624,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "DD News",
+          "url": "https://ddnews.gov.in/en/highway-projects-awarded-rise-62-9-air-cargo-traffic-grows-12-mospi/",
           "date": "2026-12-25",
           "direct": true,
           "social": false
@@ -496,6 +729,38 @@ window.DAILY_CARGO_NEWS = {
         {
           "name": "scanx.trade",
           "url": "https://scanx.trade/stock-market-news/companies/rico-auto-q2fy26-results-net-loss-widens-266-8-million/55497799",
+          "date": "2026-12-25",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-25-94016d90",
+      "title": "标普600航空货运与物流板块发布季节性收益表现图表",
+      "rawTitle": "S&P 600 Air Freight & Logistics (^SP600-20301010) Seasonal Returns Chart - Yahoo Finance",
+      "summary": "雅虎财经发布标普600航空货运与物流板块的季节性收益表现图表，展示了相关行业板块在资本市场的历史季节性回报走势与周期波动规律。",
+      "highlight": "关注资本市场物流板块指数走势，把握航空货运股的季节性投资周期。",
+      "category": "市场与货代",
+      "region": "北美",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-24T18:50:53Z",
+      "publishedDate": "2026-12-25",
+      "publishedBjt": "2026-12-25 02:50",
+      "pubTs": 1798138253,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Yahoo! Finance Canada",
+          "url": "https://ca.finance.yahoo.com/quote/%5ESP600-20301010/seasonality/",
           "date": "2026-12-25",
           "direct": true,
           "social": false
@@ -725,11 +990,11 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
-      "id": "2026-12-24-03516cac",
-      "title": "11月全球空运即期运价逆势大涨32%至每公斤3.5美元",
-      "rawTitle": "Global air cargo rates soared 32% in November despite cooling demand",
-      "summary": "尽管11月全球航空货运需求增速放缓至3%，且运力保持平滑，但全球空运即期运价仍大幅攀升32%至每公斤3.5美元，整体载运率上升1个百分点达到63%，反映出市场供需结构依然偏紧。",
-      "highlight": "需求放缓但运价逆势大涨，货代企业需密切关注旺季即期运价波动与舱位成本。",
+      "id": "2026-12-24-17aed54f",
+      "title": "11月全球空运即期均价同比上涨32%至3.5美元每公斤",
+      "rawTitle": "Global air cargo rates rose 32% in November — Anadolu Agency",
+      "summary": "Xeneta数据显示，11月全球空运即期运价同比上涨32%至3.5美元/公斤，需求增速放缓至3%，运力连续两月持平，航线利用率增至63%。欧洲至北美及东北亚至北美等主要航线运价均呈现显著上涨态势。",
+      "highlight": "冬季客机腹舱运力收紧推动全球运价攀升，货代需密切关注跨大西洋及亚美航线成本波动。",
       "category": "市场与货代",
       "region": "全球",
       "statusTag": "数据/财报",
@@ -743,15 +1008,15 @@ window.DAILY_CARGO_NEWS = {
       "ghas": [],
       "sources": [
         {
-          "name": "Anadolu Ajansı",
-          "url": "https://www.aa.com.tr/en/world/global-air-cargo-rates-soared-32-in-november-despite-cooling-demand/4169999",
+          "name": "UA.NEWS",
+          "url": "https://ua.news/en/dovkolo-svitu/svitovi-stavki-na-aviavantazhi-u-listopadi-zrosli-na-32-anadolu-agency",
           "date": "2026-12-24",
           "direct": true,
           "social": false
         },
         {
-          "name": "UA.NEWS",
-          "url": "https://ua.news/en/dovkolo-svitu/svitovi-stavki-na-aviavantazhi-u-listopadi-zrosli-na-32-anadolu-agency",
+          "name": "Anadolu Ajansı",
+          "url": "https://www.aa.com.tr/en/world/global-air-cargo-rates-soared-32-in-november-despite-cooling-demand/4169999",
           "date": "2026-12-24",
           "direct": true,
           "social": false
@@ -1509,6 +1774,46 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
+      "id": "2026-12-24-f943c784",
+      "title": "鄂州花湖国际机场入选湖北省六张网规划建设典型案例",
+      "rawTitle": "这个航空货运枢纽入选湖北“六张网”规划建设典型案例",
+      "summary": "EHU凭借智能分拣系统与高效通关入选湖北省“六张网”规划建设典型案例。随着机场高速二期、长江大桥及铁路联络线等交通配套推进，EHU已累计开通125条货运航线，前10月货邮吞吐量突破101.2万吨。",
+      "highlight": "多式联运基础设施持续完善，EHU全球航空货运枢纽集疏运能力进一步升级。",
+      "category": "机场与口岸",
+      "region": "中国与亚太",
+      "statusTag": "意向/规划",
+      "serviceType": "",
+      "publishedUtc": "2026-12-24T07:23:08Z",
+      "publishedDate": "2026-12-24",
+      "publishedBjt": "2026-12-24 15:23",
+      "pubTs": 1798096988,
+      "airports": [
+        "EHU"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "QQ News",
+          "url": "https://news.qq.com/rain/a/20261224A0C13500",
+          "date": "2026-12-24",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "EHU 航线检索",
+          "href": "routes.html#q=EHU",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
       "id": "2026-12-24-c442240e",
       "title": "EMA启动圣诞前夕夜间货运保障作业确保包裹准点交付",
       "rawTitle": "East Midlands Airport’s nocturnal operations to support ‘magical’ Christmas",
@@ -2237,10 +2542,17 @@ window.DAILY_CARGO_NEWS = {
           "date": "2026-12-23",
           "direct": true,
           "social": false
+        },
+        {
+          "name": "Star Concord",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOWDZzWUZVSDVtMTRPWVU5QTZfUk1Ba1NEekUxQUZxdjVBby1CUjFXZkREWUZ1QW55cndPNGRqMkVTNkJaQWR6OTNpUTJ3ZG9nNWk0c0xJc1RpcUpkajRaY3h6b0VQS3FuRURXTU9JTExsOUIzeE9YdUVYWkI0R3pKTFZ4aHktd2dVcWhzdThPczFMVW1idDFTS0xCZ2ZvVVd4cVVDZVpMVQ?oc=5",
+          "date": "2026-12-23",
+          "direct": false,
+          "social": false
         }
       ],
-      "sourceCount": 1,
-      "independentSourceCount": 1,
+      "sourceCount": 2,
+      "independentSourceCount": 2,
       "isSocialLead": false,
       "jumps": [
         {
@@ -2308,15 +2620,15 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         },
         {
-          "name": "AeroTime",
-          "url": "https://www.aerotime.aero/articles/qatar-airways-cargo-unveils-new-boeing-777-freighter-in-special-aerospace-livery",
+          "name": "Air Cargo News",
+          "url": "https://www.aircargonews.net/freighter-operator/2026/12/qatar-airways-cargo-adds-31st-boeing-777-freighter/",
           "date": "2026-12-23",
           "direct": true,
           "social": false
         },
         {
-          "name": "Air Cargo News",
-          "url": "https://www.aircargonews.net/freighter-operator/2026/12/qatar-airways-cargo-adds-31st-boeing-777-freighter/",
+          "name": "AeroTime",
+          "url": "https://www.aerotime.aero/articles/qatar-airways-cargo-unveils-new-boeing-777-freighter-in-special-aerospace-livery",
           "date": "2026-12-23",
           "direct": true,
           "social": false
@@ -2596,91 +2908,35 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
-      "id": "2026-12-23-2a3722a1",
-      "title": "阿提哈德货运A330-200P2F首飞KHI，强化AUH枢纽运力",
-      "rawTitle": "Etihad Cargo Strengthens Abu Dhabi Hub With New Airbus A330-200 Converted Freighter",
-      "summary": "阿提哈德货运将一架A330-200P2F投入机队，并于2026年12月21日完成至KHI的首航。该机型最大业载达60吨，主打AUH周边6至7小时航程的中短程及区域市场，主货舱可承运超尺寸、重货、时效敏感及特种货物，同时释放B777F运力聚焦远程主干航线。",
-      "highlight": "区域Freighter补位可释放B777F聚焦远程干线，提升AUH周边特种及重货的舱位调配弹性。",
-      "category": "航司与机队",
-      "region": "中东与中亚",
-      "statusTag": "已生效/实飞",
+      "id": "2026-12-23-d71321aa",
+      "title": "阿根廷节假日机场罢工悬而未决 ATE全国抗议引发地面运行预警",
+      "rawTitle": "Argentina's holiday airport strike is suspended, but ATE protests will still take place nationwide",
+      "summary": "阿根廷原定于节假日期间的机场罢工已宣布暂停，但ATE工会组织的全美抗议活动仍将继续进行。供应链相关方需密切关注机场地面代理及口岸通关可能受到的连锁影响。",
+      "highlight": "阿根廷机场及地面服务面临不确定性，货代企业需防范地面集疏运延误风险。",
+      "category": "突发与异常",
+      "region": "拉美",
+      "statusTag": "运行预警",
       "serviceType": "",
-      "publishedUtc": "2026-12-23T15:13:00Z",
+      "publishedUtc": "2026-12-23T15:07:19Z",
       "publishedDate": "2026-12-23",
-      "publishedBjt": "2026-12-23 23:13",
-      "pubTs": 1798038780,
-      "airports": [
-        "AUH",
-        "KHI"
-      ],
-      "carriers": [
-        "EY"
-      ],
+      "publishedBjt": "2026-12-23 23:07",
+      "pubTs": 1798038439,
+      "airports": [],
+      "carriers": [],
       "ghas": [],
       "sources": [
         {
-          "name": "Aviation A2Z",
-          "url": "https://aviationa2z.com/index.php/2026/12/23/etihad-cargo-gets-new-airbus-a330-200-converted-freighter/",
+          "name": "Latin Times",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOZjl4cmFtMkdDaFB0RmxycEdzQjJjSkh5eHM4UFI1WDgwZjZfRzZJMG05M3dWTVZIZ2hFWEd2eGpTMjBNazNPd2hqUUEyeDVSdkZMWWxxNExKemt5T0ZpcFRRSk56Mmk2VDNOV0tVQ1ZkYmxicWN1WF9PYXhmVThacURLV0dYcThKZVk0QzFHYktkbHM?oc=5",
           "date": "2026-12-23",
-          "direct": true,
-          "social": false
-        },
-        {
-          "name": "Payload Asia",
-          "url": "https://payloadasia.com/2026/12/etihad-cargo-airbus-a330-200p2f-strengthening-fleet-flexibility-regional-connectivity/",
-          "date": "2026-12-23",
-          "direct": true,
-          "social": false
-        },
-        {
-          "name": "www.insideflyer.com",
-          "url": "https://www.insideflyer.com/posts/etihad-adds-converted-a330-freighter-for-regional-routes/",
-          "date": "2026-12-22",
-          "direct": true,
-          "social": false
-        },
-        {
-          "name": "FlightGlobal",
-          "url": "https://www.flightglobal.com/fleets/2026/12/etihad-airways-introduces-converted-a330-200-freighter-to-optimise-777f-network/",
-          "date": "2026-12-21",
-          "direct": true,
-          "social": false
-        },
-        {
-          "name": "STAT Times",
-          "url": "https://www.stattimes.com/air-cargo/etihad-cargo-adds-a330-200p2f-for-regional-freighter-operations-12932545",
-          "date": "2026-12-21",
-          "direct": true,
-          "social": false
-        },
-        {
-          "name": "Air Cargo News",
-          "url": "https://www.aircargonews.net/airlines/2026/12/etihad-cargo-adds-airbus-a330-200p2f/",
-          "date": "2026-12-21",
-          "direct": true,
+          "direct": false,
           "social": false
         }
       ],
-      "sourceCount": 6,
-      "independentSourceCount": 6,
+      "sourceCount": 1,
+      "independentSourceCount": 1,
       "isSocialLead": false,
-      "jumps": [
-        {
-          "label": "EY 航司专馆",
-          "href": "carriers/ey.html",
-          "kind": "carrier"
-        },
-        {
-          "label": "AUH 航线检索",
-          "href": "routes.html#q=AUH",
-          "kind": "route"
-        },
-        {
-          "label": "KHI 航线检索",
-          "href": "routes.html#q=KHI",
-          "kind": "route"
-        }
-      ],
+      "jumps": [],
       "curated": true
     },
     {
@@ -3462,14 +3718,14 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
-      "id": "2026-12-23-f5441471",
-      "title": "NCA向Atlas Air转配两架B747-400F，总数增至7架",
+      "id": "2026-12-23-72413185",
+      "title": "日本货物航空向阿特拉斯航空再转租两架B747-400F全货机",
       "rawTitle": "NCA reassigns two 747-400Fs to Atlas Air, bringing total to 7",
-      "summary": "据Cargo Facts等媒体报道，日本货物航空（NCA）将两架B747-400F重新划拨给Atlas Air，使相关机队总数达到7架。目前公开信息有限，暂未披露具体合作模式、交接时间表、注册号及拟投放航线细节。",
-      "highlight": "B747-400F运力持续向Atlas Air集中，货代宜留意后续运力调配与执飞航线动向。",
+      "summary": "NCA（日本货物航空）近期重新部署并向 Atlas Air 转租了两架 B747-400F 全货机，至此交由该美籍航司运营的同型号货机总数已达到 7 架。",
+      "highlight": "B747-400F运力持续在跨太平洋及包机市场上进行资源优化与资产重组。",
       "category": "航司与机队",
       "region": "全球",
-      "statusTag": "机队/基建",
+      "statusTag": "签约/合作",
       "serviceType": "",
       "publishedUtc": "2026-12-23T09:44:00Z",
       "publishedDate": "2026-12-23",
@@ -3482,16 +3738,16 @@ window.DAILY_CARGO_NEWS = {
       "ghas": [],
       "sources": [
         {
-          "name": "Cargo Facts",
-          "url": "https://cargofacts.com/allposts/fleets/nca-reassigns-two-747-400fs-to-atlas-air-bringing-total-to-7/",
-          "date": "2026-12-23",
+          "name": "STAT Times",
+          "url": "https://www.stattimes.com/videos/short-haul/airbus-a350f-takes-flight-a-new-rival-in-the-freighter-market-12943212",
+          "date": "2026-12-24",
           "direct": true,
           "social": false
         },
         {
-          "name": "STAT Times",
-          "url": "https://www.stattimes.com/videos/short-haul/airbus-a350f-takes-flight-a-new-rival-in-the-freighter-market-12943212",
-          "date": "2026-12-24",
+          "name": "Cargo Facts",
+          "url": "https://cargofacts.com/allposts/fleets/nca-reassigns-two-747-400fs-to-atlas-air-bringing-total-to-7/",
+          "date": "2026-12-23",
           "direct": true,
           "social": false
         },
@@ -3503,16 +3759,9 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         },
         {
-          "name": "Aviation Business News",
-          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNb2xCSmdYUmhLLU9BNVhBNUExbjZYN2lyQ0d4Sll1UW8xUUZUbG9qUnFMVnVyVDFkS3JLd1V3ako1SmlVaHlfcnZPS2dzSVpUWmRrWVpRRkJ0TzNFQXdRWkl1a3N5Xy1Hem9oeUx4Ul9HSXJyX0hQRkdEcTMyc0RSajdzRVpjSC1CZThncnZDNjYwUEYtZkxOU3RsZjVmUEdMWnBtYVdzcGt6S0NOTTRaZ0JjYWNRQ1licmtydHVjcFd0UQ?oc=5",
-          "date": "2026-12-23",
-          "direct": false,
-          "social": false
-        },
-        {
           "name": "https://safariindia.com/",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9HSUYtUFlrdXBqTlZURkdXc1FmX3M3OFpzOW9fNmNTVk4zaGo3OUlhbmoydktpQU0tTElIczA2SlB1U2I1Q2MzQmJxcktRcVJ6dTg3Z2dyelhDTDYwRkc3NWltRG5lcDkxVk13WkpUZU9rWjJFT24xQw?oc=5",
-          "date": "2026-12-24",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5sTWxhdUhjWkpyc25WRWRXc3pucEd1eUpIa1VrUWkzQXpwMElqNlpzTGtVc0pIZ1pZa0RJcmhLaEctQ1VNbHVqTDZnc0NaVE8ya1FkSWJuV3RzcU1hUEVlTFFYbHFtSWdNbDdqcEtKUVNFQ0lQ?oc=5",
+          "date": "2026-12-25",
           "direct": false,
           "social": false
         },
@@ -3520,6 +3769,13 @@ window.DAILY_CARGO_NEWS = {
           "name": "The STAT Trade Times",
           "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbjB4YTU5OEVOemJKTWNoWEVYSlVrZjktaXVRLWp4eFBUajh0am5RaWY0dk51WU1ud1luOWg0UGpyajgxQUdpa25JdjRvN2I0RmVQaFd4V2pjMmNSSmlHOXNlMXBNLW5GMFRwaXR3ekFUelJfUzFFNVZRejREY3BBeUdNcmR4eXRvcGtWcnlOd0tUZklSWkNta0tyalhxSldpLXM4Z0VneURGdGFaWnZMTzV1ZULSAboBQVVfeXFMTl82YUFuZG93bEFWV3BkQWswQVp3WWZ1R0s3ZFA2NnlvcmZRZnJ1WDU3RkNSRnpjcURnZVUteEZDT3JXMGRYdnhnaHJxVWRkSVdVenVhSjVIODEtY0xySVRxSng1TDFyZUNxMVRFVTF5cG5KTFRJNzZGS1prWWRDMEtrUmxwWjdzWmdfR05ZZlNPd19UZnFySjhDSHZDTTBNN0ZMM3Q1djZBaTBKM1MwMkpMR1dHUU5KZldn?oc=5",
           "date": "2026-12-24",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "Aviation Business News",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNb2xCSmdYUmhLLU9BNVhBNUExbjZYN2lyQ0d4Sll1UW8xUUZUbG9qUnFMVnVyVDFkS3JLd1V3ako1SmlVaHlfcnZPS2dzSVpUWmRrWVpRRkJ0TzNFQXdRWkl1a3N5Xy1Hem9oeUx4Ul9HSXJyX0hQRkdEcTMyc0RSajdzRVpjSC1CZThncnZDNjYwUEYtZkxOU3RsZjVmUEdMWnBtYVdzcGt6S0NOTTRaZ0JjYWNRQ1licmtydHVjcFd0UQ?oc=5",
+          "date": "2026-12-23",
           "direct": false,
           "social": false
         }
@@ -3557,16 +3813,16 @@ window.DAILY_CARGO_NEWS = {
       "ghas": [],
       "sources": [
         {
-          "name": "Gulf Times",
-          "url": "https://www.gulf-times.com/article/740754/qatar/qatar-airways-cargo-adds-new-boeing-777-freighter-to-its-fleet",
-          "date": "2026-12-23",
+          "name": "Air Cargo News",
+          "url": "https://www.aircargonews.net/freighter-conversions-mro/2026/12/qatar-bound-mammoth-777-200-freighters-undergo-post-production-work/",
+          "date": "2026-12-24",
           "direct": true,
           "social": false
         },
         {
-          "name": "Air Cargo News",
-          "url": "https://www.aircargonews.net/freighter-conversions-mro/2026/12/qatar-bound-mammoth-777-200-freighters-undergo-post-production-work/",
-          "date": "2026-12-24",
+          "name": "Gulf Times",
+          "url": "https://www.gulf-times.com/article/740754/qatar/qatar-airways-cargo-adds-new-boeing-777-freighter-to-its-fleet",
+          "date": "2026-12-23",
           "direct": true,
           "social": false
         },
@@ -3776,9 +4032,9 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         },
         {
-          "name": "Asian Aviation",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPN1JUMFd0a2RBRmszajF3TGF6RnByUlVqSG9DZGtwMHY3a1dIRWtYeHc2cFNMRS1RYUg4SHhQTWVWaWdOZGJtMXMwUVh4aXUtWm9Yb1dsS3o5Um03YTFEOUFmRmhUcTdtbk5SYkZ4YlRpSFFGZlJWazU5WHk4aTJEV3pJT1BVWWJGRjFlTHdwQTNnenpydmxaV3VqWjlsdHJvblpuR2swSmtMM2c?oc=5",
-          "date": "2026-12-23",
+          "name": "The Business Standard",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQTkcxd0FHOUZXWlZVN3B4UzNLdHB0bXpHNXBkSmo4WHBCbTJleXoxTGg5T2EtUDdFVElIQlJXVWVLUDJrT016STlvTDJLZllSOFljcFRTMlIzX1BmOW9oWXBQSkJwb1RScWdsQ0VmZnZhVHlYa05DNE1LUk51Tjd2OUExVnNaMERnVXhCZ2poMUFXbFRQNF93dTFubmNOQzVEYi1DQkg4Qk5yLUl4NktV?oc=5",
+          "date": "2026-12-25",
           "direct": false,
           "social": false
         }
@@ -4247,6 +4503,75 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
+      "id": "2026-12-23-db733bba",
+      "title": "分析机构：联邦快递与UPS窄体及大型货机订单重塑市场格局",
+      "rawTitle": "How FedEx and UPS orders have reshaped large-freighter sector",
+      "summary": "Cirium发布行业分析指出，FedEx与UPS两大国际快递巨头近年来对大型全货机及机队结构的持续订单调整，对全球大型货机细分市场的供需格局产生了深远影响。",
+      "highlight": "主流integrator的机队策略直接引导着全球宽体全货机制造业与二手资产估值。",
+      "category": "市场与货代",
+      "region": "北美",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-22T16:34:44Z",
+      "publishedDate": "2026-12-23",
+      "publishedBjt": "2026-12-23 00:34",
+      "pubTs": 1797957284,
+      "airports": [],
+      "carriers": [
+        "5X",
+        "FX"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Payload Asia",
+          "url": "https://payloadasia.com/2026/12/ups-orders-20-boeing-777-and-777-8-freighters/",
+          "date": "2026-12-22",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "Stocktwits",
+          "url": "https://stocktwits.com/news-articles/markets/equity/boeing-lands-ups-freighter-order-boosting-777-8-f-firm-orders-past-100/cNdcVrlRa28",
+          "date": "2026-12-22",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "Cirium",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQSFdUR015NzJUbzJYSDNNbVhBbDFYOXJ5c3JqSnRhZVUwODFVTDRILUlldDJlRTl0d0RlRXlwUFBSWlNFdUx0ZUozMHNMMFlWazRoT3IyR2h6dWI2T21xX3BYV0gxZXp2ajNhNm9zYzhYclBNOHpydFk2VmZlQzNNNlc5YTZpSjNZRXpCNVBhZV9RUmRqVFNZZ0NJUWxkSkE?oc=5",
+          "date": "2026-12-23",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "Machine Maker",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNNkNscEFnN2pCYy1kbVBJTFdyQ1poX0dSemJOSVlXcGUxUUkyRzN0cXJUTTI3cGJXQVQ4OGROdFF4QkZJOXJhX3hndkhONmdkYk1IRGFjM2FrbmFCVnJkamgzMm03NnlLSE9yenZ6T3IwZ0JKYkg1X3czV0JobkUwXzZLVmlaWFFJaVYxelV2T3MzWUVTQTdpQlJpZmt4VmY0WV8w?oc=5",
+          "date": "2026-12-23",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "AD HOC NEWS",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWm1uQVVKQXhYdmFjU2oxOGVrRkl6dEZ2djNFZWlQXzVVV250RW5KNk9YVEN5MkUxQUZ5WFN0M3JWMmpzWmNnclhDRTBNRDZkS2ZCbUtJVWhNVVc2TDJiZmhlSXMtNWM3Q0hEWVdpUG0zS0FZY0cwaXpNZTRyOFM4Mk5XSVp2akwzbWxsMXU2ZkJGUkZwcnpmc1BTY0VaZ3loZ2RhU284UWJfUkdvRnIyejlfcEN3N1RZelJTeFJn?oc=5",
+          "date": "2026-12-19",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 5,
+      "independentSourceCount": 5,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "5X 航司专馆",
+          "href": "carriers/5x.html",
+          "kind": "carrier"
+        }
+      ],
+      "curated": true
+    },
+    {
       "id": "2026-12-22-96a4f0e9",
       "title": "SHF年内货邮吞吐量破2000吨，同比大增106.1%",
       "rawTitle": "新疆经济看点丨全货机+客机腹舱带货互补协同 石河子花园机场货邮吞吐量同比增长超1倍",
@@ -4359,16 +4684,16 @@ window.DAILY_CARGO_NEWS = {
       ],
       "sources": [
         {
-          "name": "STAT Times",
-          "url": "https://www.stattimes.com/latest-news/steven-polmans-to-exit-swissport-as-global-svp-cargo-at-year-end-12937086",
-          "date": "2026-12-22",
+          "name": "Air Cargo News",
+          "url": "https://www.aircargonews.net/people/2026/12/steven-polmans-to-leave-swissport-role/",
+          "date": "2026-12-23",
           "direct": true,
           "social": false
         },
         {
-          "name": "Air Cargo News",
-          "url": "https://www.aircargonews.net/people/2026/12/steven-polmans-to-leave-swissport-role/",
-          "date": "2026-12-23",
+          "name": "STAT Times",
+          "url": "https://www.stattimes.com/latest-news/steven-polmans-to-exit-swissport-as-global-svp-cargo-at-year-end-12937086",
+          "date": "2026-12-22",
           "direct": true,
           "social": false
         },
@@ -4433,11 +4758,11 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
-      "id": "2026-12-22-e0ed3561",
-      "title": "顺丰航空合肥至北欧货运航线顺利开航 打通欧洲生鲜进口通道",
-      "rawTitle": "看着这架顺丰货机落地，合肥通往北欧的生鲜通道正式打通|顺丰航空|挪威|合肥|货运航线_新浪新闻",
-      "summary": "顺丰航空一架全货机在合肥机场平稳落地，标志着合肥通往北欧的全新生鲜航空通道正式打通。该定期正班航线的开通为欧洲高品质生鲜及核心货物直达华东地区搭建了高效的物流空中走廊。",
-      "highlight": "合肥至北欧生鲜通道的打通，为华东地区进口冷链与高附加值货物提供直达运力。",
+      "id": "2026-12-22-77d4392c",
+      "title": "合肥至挪威奥斯陆首条直飞货运航线正式开通",
+      "rawTitle": "合肥首条直飞挪威货运航线开通",
+      "summary": "一架载重25.2吨机械零部件及跨境电商货品的货运航班从HFE起飞前往挪威奥斯陆，标志着合肥航空口岸首条直飞挪威的货运航线正式开通。海关部门配套实施7*24小时预约通关及提前申报等便利化措施保障首航。",
+      "highlight": "HFE新开直飞挪威货运航线，打通北欧空中物流通道，机电及跨境电商出口企业运输时效将显著缩短。",
       "category": "航线与运力",
       "region": "中国与亚太",
       "statusTag": "已生效/实飞",
@@ -4447,7 +4772,8 @@ window.DAILY_CARGO_NEWS = {
       "publishedBjt": "2026-12-22 20:50",
       "pubTs": 1797943839,
       "airports": [
-        "HFE"
+        "HFE",
+        "OSL"
       ],
       "carriers": [
         "O3"
@@ -4455,9 +4781,30 @@ window.DAILY_CARGO_NEWS = {
       "ghas": [],
       "sources": [
         {
-          "name": "新浪网",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9wTm50WTdNYUtjaDNvSzJ3WmJ3X1RjVHpET19ySUtHVkoxSGF6YTNqWXVIYlJ5MVh4bjJZWDhabFAySE1qQ0ZFV1dNWV9EcWJib0FsZ0VPTWxQMlZjc1laMlhCbw?oc=5",
+          "name": "安徽新闻联播",
+          "url": "http://ah.anhuinews.com/gdxw/202612/t20261222_9985555.html",
           "date": "2026-12-22",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "物流指闻",
+          "url": "https://www.headscm.com/Fingertip/detail/id/56719.html",
+          "date": "2026-12-22",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "QQ News",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1nRTBLcGZuRWhKR3BJemtXUHJpb1dzMFdzczNkUGlFVVVfQzVqeENoSDJYLVREdjc1cXhQaG04N0ZNN1Ftb2diUGc4Q241emtnZl9hSk1n?oc=5",
+          "date": "2026-12-23",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "中国民航网",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBvWDN6Ymk3ZjdjUnpwcUFIZEdCdVVSRXpHNld6eEYydVFxeHp1RXIzeGNUTm5TZXZNRGZJVUlvZG9keTFLSDFWaXFHbllkSTB5RlY3b0ZmWXNiLW0xSFV0b0E3blNUandQREQ0Ng?oc=5",
+          "date": "2026-12-23",
           "direct": false,
           "social": false
         },
@@ -4474,27 +4821,6 @@ window.DAILY_CARGO_NEWS = {
           "date": "2026-12-23",
           "direct": false,
           "social": false
-        },
-        {
-          "name": "中国民航网",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBvWDN6Ymk3ZjdjUnpwcUFIZEdCdVVSRXpHNld6eEYydVFxeHp1RXIzeGNUTm5TZXZNRGZJVUlvZG9keTFLSDFWaXFHbllkSTB5RlY3b0ZmWXNiLW0xSFV0b0E3blNUandQREQ0Ng?oc=5",
-          "date": "2026-12-23",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "QQ News",
-          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBiN0FhZ2Fienp2LTJnaXFBM2g0RUVjMm0waFlKTW1tZnEzMmlLSkhCX0ZHWlA0S2tSNnFpZHhSbGhZOTdWNmNDUlV5T0JjZ3VOSUQyMEdn?oc=5",
-          "date": "2026-12-22",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "凤凰视频",
-          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1SdFJMTnlORlJzRG9WSXhXSm1kY1FvT0xKWk5EeDc4UHVLdEVLZlZYdzVfN1hkTng4Z3VkeGR3NUY2R1Q0dXZhYg?oc=5",
-          "date": "2026-12-22",
-          "direct": false,
-          "social": false
         }
       ],
       "sourceCount": 6,
@@ -4509,6 +4835,11 @@ window.DAILY_CARGO_NEWS = {
         {
           "label": "HFE 航线检索",
           "href": "routes.html#q=HFE",
+          "kind": "route"
+        },
+        {
+          "label": "OSL 航线检索",
+          "href": "routes.html#q=OSL",
           "kind": "route"
         }
       ],
@@ -5215,87 +5546,6 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
-      "id": "2026-12-22-77d4392c",
-      "title": "合肥至挪威奥斯陆首条直飞货运航线正式开通",
-      "rawTitle": "合肥首条直飞挪威货运航线开通",
-      "summary": "一架载重25.2吨机械零部件及跨境电商货品的货运航班从HFE起飞前往挪威奥斯陆，标志着合肥航空口岸首条直飞挪威的货运航线正式开通。海关部门配套实施7*24小时预约通关及提前申报等便利化措施保障首航。",
-      "highlight": "HFE新开直飞挪威货运航线，打通北欧空中物流通道，机电及跨境电商出口企业运输时效将显著缩短。",
-      "category": "航线与运力",
-      "region": "中国与亚太",
-      "statusTag": "已生效/实飞",
-      "serviceType": "定期正班",
-      "publishedUtc": "2026-12-22T09:49:55Z",
-      "publishedDate": "2026-12-22",
-      "publishedBjt": "2026-12-22 17:49",
-      "pubTs": 1797932995,
-      "airports": [
-        "HFE",
-        "OSL"
-      ],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "安徽新闻联播",
-          "url": "http://ah.anhuinews.com/gdxw/202612/t20261222_9985555.html",
-          "date": "2026-12-22",
-          "direct": true,
-          "social": false
-        },
-        {
-          "name": "物流指闻",
-          "url": "https://www.headscm.com/Fingertip/detail/id/56719.html",
-          "date": "2026-12-22",
-          "direct": true,
-          "social": false
-        },
-        {
-          "name": "合肥海关",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQb0VZeHhLZkNyd3M0OC1IcVM2NTMydE9XTVFmcUd0WWZNTlVkMnRVOHFTcllURHFqNE5jR3hYUUlxR3lZVUJpTmxXelV2eS1zTnBOMkF5bGdHRUEyTVZNS3psTHZXaEY0eWs2VlFpOTc2YzE2TzF0TDZHOHU0LTROcGNvcUQyblRfMmdfY1h3?oc=5",
-          "date": "2026-12-25",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "凤凰网",
-          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5tUzctRmJRbU9Gbk15VzVmQ2dtQzVRak1VWUZreXJ1R0xoaXZxMWY0TVhQSVhvYkFKSXZ6dldmNnk0b1g5U3c2LVpkU0k?oc=5",
-          "date": "2026-12-23",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "中国民航网",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBvWDN6Ymk3ZjdjUnpwcUFIZEdCdVVSRXpHNld6eEYydVFxeHp1RXIzeGNUTm5TZXZNRGZJVUlvZG9keTFLSDFWaXFHbllkSTB5RlY3b0ZmWXNiLW0xSFV0b0E3blNUandQREQ0Ng?oc=5",
-          "date": "2026-12-23",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "https://www.ahcaijing.com/",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE4xNmNDS3piRzNuczRxenRyZXdDUHdpY3RaRHp1cGxuck44NEp2WlhSejdXbk9nSDB1Sm9kbEd3N3NSdU90SFVzRzVwVWpFQXNLYnVrbG5Id3ZuU2FYVXBzTjNzeEdmQXI0cmc?oc=5",
-          "date": "2026-12-23",
-          "direct": false,
-          "social": false
-        }
-      ],
-      "sourceCount": 6,
-      "independentSourceCount": 6,
-      "isSocialLead": false,
-      "jumps": [
-        {
-          "label": "HFE 航线检索",
-          "href": "routes.html#q=HFE",
-          "kind": "route"
-        },
-        {
-          "label": "OSL 航线检索",
-          "href": "routes.html#q=OSL",
-          "kind": "route"
-        }
-      ],
-      "curated": true
-    },
-    {
       "id": "2026-12-22-60208f01",
       "title": "印美贸易协议给予部分出口关税减免但多数仍面临时301条款",
       "rawTitle": "India-US trade deal offers tariff relief to 40% of Indian exports but 53% face Section 301 duties: GTRI",
@@ -5577,6 +5827,13 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         },
         {
+          "name": "The Economic Times",
+          "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxPdjE0dkNXclNyWXN4RTJZMS1HSjJtMjUtMnBJMEM2T1F0SmtieWN4TWdrRXFMMkNCc1BWQWRfWUtLeUxSdTVxeFdIX3hleFRCVXQ4WGNZcGJHU2VuNy00d1RGQ05hdHZPYWh0dkI4UVJuTWU3cGZxUEJBXzVZM1lCVVJraHFwNDQ1b0FzQWw0LUY4SFpLdU9DU0Q3cjJXY3lSWTFJNlZxRE5SQ3hXQ1JLbzR0M2NadnQ1MEZIT0Y2TkVKU3BVX0RtNE80OFpBVUR5eEljdjdKbFNnN0VuSUtwVnpIZzcxZ2VnZ2dBM041Tll3ckR4YTQ0ajRBeENJNWFfdUZMN2l6Wk3SAY4CQVVfeXFMT0FvLXJydE40VG0wMUlQVXgycXFIVF9fTFVETHluM255ZTZLb1IyQktkRVUyWWtKa21YTkp4SnJMQlBjUWQ0ei13Rl8xdjBKc3luY3NpdDBSWmpaRDllcGRRQUd1WHBvSV9sWWRsdWxjXzhUR0dLUUo4WTNxd1o0ZUZuZ1ZMZDl3ZHZWUW1WYnFSdG5JUE5NamtzcDdhSVpxdkV4Z0ZDazJ3MWxWWW12WnM3akJmdFF1b2ZVbkIyVmM3T0syR3pKaFFIWFVhcktHdW90ZnlDckotbnh5SlFrbzVwWDRDbG5QZGVnTE9WaEk3dXJCQ2NBclBRanM3RFRxVEFVMjVqSlJDeWd5bHh3?oc=5",
+          "date": "2026-12-23",
+          "direct": false,
+          "social": false
+        },
+        {
           "name": "Indian Transport & Logistics News",
           "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNc1BCTjBsNk1PSXAtdGdWcWpabjVBSlJLRl9fUWEyMl8xSkI1c21uQ2d0SzBsTnFTZVlxQ0VHdGt2aUZqZGNDZFR2aEt5VzhFVHBGQW9Oc0N3MlVodkgxdTVYQ1VEWGNhZWtuOVBLZWNzYko4Q0xYaURjU0VJU0ZiX0xDZkNOSDE4S0Jma3kxWXBXZGdadVZDaE5Ja202cER4bXBQMUt4OF9qSk3SAbABQVVfeXFMTzhfZnkxaTk0LTJzQzBrSzU5eFdIdHJtWEgzVHpYSXB0M0R4V2h5cXVtN0ZKLWhmd1lYMUlMZl92V3NaaS1jR0FUUXdjS2xWU20xcktxR2ROaEMzMmhWMGZEcFpxTk1aYVJkb181NDRMdEdMUEdLVzNZVnMyc2JmTFZMMlVmdXVvS1pZaDF2MFZlNmRzWDY1ODB0RDhpY1hUXzNRNjhjZnQ0aGRXUmt1YUo?oc=5",
           "date": "2026-12-22",
@@ -5586,13 +5843,6 @@ window.DAILY_CARGO_NEWS = {
         {
           "name": "Machine Maker",
           "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPbTlpZG5idU42STlrUmxYc3Mzb0RoSWE3eEJqVlhiajdWaVJ5eU5iLWI0WG9XTFdIV2tLa0VUSFhWZFRrbWhKLVVBd2Q1WERya3JYdGtLN2puTDJSTVZmUElGeUpBZGZhR3hPalJCNnJ6NkxOS05ZYXRSdzFCdUJZWHdNVjZxMlQ3MHJYeHBxWHRxZzFWaEZWN0ZpUnl0NEJBV1JudmhtbGZReTZWZkRCVG1iRQ?oc=5",
-          "date": "2026-12-22",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "TipRanks",
-          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQUWwtMFJlNTI0NDJTTkU3c0R5T1k5WUc4MXdJSTREdTBlMmZvWVJnS0ZuN2xhZlBySE5NMmJkQWo2NC1EVTEyUV9wamFZUDhONE1kZ0pFWk1aaVl5MHExbmtMLWlOYzVDMy1SZUZtQVJZRkd5UnlyajdoM2tReWVwVEZQUU9VSVBqRExGNmRpSGtVelZRVEJIMEdGMUo1c254dnJWX3Rmby1XUmhXdWdhYkJacjJVaF9lME1xcnZoWVZYcGpPUFE?oc=5",
           "date": "2026-12-22",
           "direct": false,
           "social": false
@@ -6650,66 +6900,6 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
-      "id": "2026-12-22-9d2e15ce",
-      "title": "UPS订购20架波音货机推动B777-8F累计确认订单突破百架",
-      "rawTitle": "Boeing Lands UPS Freighter Order, Boosting 777-8F Firm Orders Past 100",
-      "summary": "UPS与波音达成20架Freighter采购协议，包含8架B777F及12架新一代B777-8F，并附带8架B777-8F选股权。该订单推动B777-8F全球确认订单总数超过100架，覆盖全球三大货运航司，单机结构业载达118吨且油耗碳排降幅达30%。",
-      "highlight": "全球三大航空货运巨头全数锁定B777-8F，中远期远程干线运力能效与大载重供给格局进一步强化。",
-      "category": "航司与机队",
-      "region": "北美",
-      "statusTag": "签约/合作",
-      "serviceType": "",
-      "publishedUtc": "2026-12-21T21:20:06Z",
-      "publishedDate": "2026-12-22",
-      "publishedBjt": "2026-12-22 05:20",
-      "pubTs": 1797888006,
-      "airports": [],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Payload Asia",
-          "url": "https://payloadasia.com/2026/12/ups-orders-20-boeing-777-and-777-8-freighters/",
-          "date": "2026-12-22",
-          "direct": true,
-          "social": false
-        },
-        {
-          "name": "Stocktwits",
-          "url": "https://stocktwits.com/news-articles/markets/equity/boeing-lands-ups-freighter-order-boosting-777-8-f-firm-orders-past-100/cNdcVrlRa28",
-          "date": "2026-12-22",
-          "direct": true,
-          "social": false
-        },
-        {
-          "name": "Machine Maker",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNNkNscEFnN2pCYy1kbVBJTFdyQ1poX0dSemJOSVlXcGUxUUkyRzN0cXJUTTI3cGJXQVQ4OGROdFF4QkZJOXJhX3hndkhONmdkYk1IRGFjM2FrbmFCVnJkamgzMm03NnlLSE9yenZ6T3IwZ0JKYkg1X3czV0JobkUwXzZLVmlaWFFJaVYxelV2T3MzWUVTQTdpQlJpZmt4VmY0WV8w?oc=5",
-          "date": "2026-12-23",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "Cirium",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQSFdUR015NzJUbzJYSDNNbVhBbDFYOXJ5c3JqSnRhZVUwODFVTDRILUlldDJlRTl0d0RlRXlwUFBSWlNFdUx0ZUozMHNMMFlWazRoT3IyR2h6dWI2T21xX3BYV0gxZXp2ajNhNm9zYzhYclBNOHpydFk2VmZlQzNNNlc5YTZpSjNZRXpCNVBhZV9RUmRqVFNZZ0NJUWxkSkE?oc=5",
-          "date": "2026-12-23",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "AD HOC NEWS",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWm1uQVVKQXhYdmFjU2oxOGVrRkl6dEZ2djNFZWlQXzVVV250RW5KNk9YVEN5MkUxQUZ5WFN0M3JWMmpzWmNnclhDRTBNRDZkS2ZCbUtJVWhNVVc2TDJiZmhlSXMtNWM3Q0hEWVdpUG0zS0FZY0cwaXpNZTRyOFM4Mk5XSVp2akwzbWxsMXU2ZkJGUkZwcnpmc1BTY0VaZ3loZ2RhU284UWJfUkdvRnIyejlfcEN3N1RZelJTeFJn?oc=5",
-          "date": "2026-12-19",
-          "direct": false,
-          "social": false
-        }
-      ],
-      "sourceCount": 5,
-      "independentSourceCount": 5,
-      "isSocialLead": false,
-      "jumps": [],
-      "curated": true
-    },
-    {
       "id": "2026-12-22-d2fc0a09",
       "title": "ATSG向Warsaw Cargo交付第二架A321客改货机",
       "rawTitle": "Air Transport Services Group Delivers Second A321 Freighter to Warsaw Cargo",
@@ -6982,6 +7172,13 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         },
         {
+          "name": "The STAT Trade Times",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQbnBXRjBoMmZJb0wwbzVKeDVGa2tYLU1EcXlvbks0SmdkNW9GZjdyUzR3R3hqSk1RVVNUUGFFSUs4VTVxYzFUWTkxTm5XcE9XNGJHOUdvRWRET2RSM0ZSdnFmb3pkeHB4WkluWGEwNlo0aGJ1M0Yzem12eXpxR2VjMXNFVjVPWjBncWFmRmM5dk95TVFQVENGRGNQUdIBoAFBVV95cUxPRjFZYWI3djJYLTFtREpTWmVOZUlTN1RtUzExNVZSYWxhWmtxLXQxNUxVVUN2TXd5cENabDZJWEtMU1hrOG1Uam5uVzNrX01rRnhpNmNoZE1SeG1qMTdCU1k4Tll6Q203R1phOGw2ZGFlVHBTdExNcTIzZS1BRXRvRXRrWjZPLURDa1hxdGdrRF9qV2VGWGYwM2NCTkE4dkJ4?oc=5",
+          "date": "2026-12-22",
+          "direct": false,
+          "social": false
+        },
+        {
           "name": "PenangToday",
           "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPTF81amV2bGhNd2dpMmhBeWFSYkRXWlpDQzN2WDBNSC1OcHd6bkNzY0cxcDIwME43TlRHWjdJTExIVk16REkzbmI1M19PQVpCVlE3VXgxMXhtUG1qSkI0dU1hUjhzODRJVmRkR3FyM3BLRzh3cnM2THRSYWQ4cElLMktmcmxRM29UNzM5Y0JhM3RXc3ZCblE4N04wOTU?oc=5",
           "date": "2026-12-24",
@@ -6992,13 +7189,6 @@ window.DAILY_CARGO_NEWS = {
           "name": "WWD",
           "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPQXdEd2pDNUxZRlY3cmhVeGNxTzBJYmM2VEp2SEFSOVFpcEtjZF9xTWJSSHBHS2lMUGVaQlJNcnNQNFNncXRLX2JkUl9PQTI3QlV1YzRoenF6X0o3anFaQW9BRFFBbVdXN1RndXpITFdjQ1dMQm1ZdU9VaDhKYUlULU9CeXhIVUVqdjJEQ085TUdyajB6aXE4djNDV3E?oc=5",
           "date": "2026-12-23",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "The STAT Trade Times",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQbnBXRjBoMmZJb0wwbzVKeDVGa2tYLU1EcXlvbks0SmdkNW9GZjdyUzR3R3hqSk1RVVNUUGFFSUs4VTVxYzFUWTkxTm5XcE9XNGJHOUdvRWRET2RSM0ZSdnFmb3pkeHB4WkluWGEwNlo0aGJ1M0Yzem12eXpxR2VjMXNFVjVPWjBncWFmRmM5dk95TVFQVENGRGNQUdIBoAFBVV95cUxPRjFZYWI3djJYLTFtREpTWmVOZUlTN1RtUzExNVZSYWxhWmtxLXQxNUxVVUN2TXd5cENabDZJWEtMU1hrOG1Uam5uVzNrX01rRnhpNmNoZE1SeG1qMTdCU1k4Tll6Q203R1phOGw2ZGFlVHBTdExNcTIzZS1BRXRvRXRrWjZPLURDa1hxdGdrRF9qV2VGWGYwM2NCTkE4dkJ4?oc=5",
-          "date": "2026-12-22",
           "direct": false,
           "social": false
         },
@@ -7459,10 +7649,24 @@ window.DAILY_CARGO_NEWS = {
           "date": "2026-12-22",
           "direct": true,
           "social": false
+        },
+        {
+          "name": "Indian Transport & Logistics News",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQbVR0c204dEFmOFppVklnbzdUNi12N2tpZlloWkMtT2VlUUtNVnZhWm9pMU1oeGZPTks2VHBVamU5Y1dkMngyMXZ5MWxaYXU0Mnpub1JzaHNDYzdTbGpSR29sZkdwR0I2LTg4Q3JUaUlIT0JnMHpkTGxJSzQxc2Z5UUM5WHplYVlZMnpSUVFNYk5hMnFna0YzdGNR0gGfAUFVX3lxTE0wektaeDlnRWY3T2hxR2RsNnR3OWxQc3FSb3ltNXF0VG5YX2tsRHM0QnFyWTA3cXNkT0Y1SVFVd2NmdmlXY0VXVFVRWTNqX2tpQTNVcG5KMzBRTm43Z2F5SmlpaTJFdTZhM2Mzd3BhYlVrUWJfU212S1oweDNZNUd6VW1Ub1VRb2p5NXVjVmVLcnFpWi0yU0xORFBWenJDUQ?oc=5",
+          "date": "2026-12-23",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "Star Concord",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPSkljMjRKOF9DSjRmZ3A0aGtJUnZxWVJqdXJvZ2Z5ZFc1U3hvMnV2V2trZ1FCYi1nc1ozYlN6LTFuNDBsdF9XMzBUMVJIME1qODYxUmlPa1pXamFzT1FDZTVhNllZOVpGNno0UVVrMU95Y0xjZXA5RDdNSmJNcHp2Z2h3cTVPYV9LdUI3a25xQzdVT0FIQzNhU2VtTnIxMGFwd3lLeVIzNkFzNkV4MHdtcg?oc=5",
+          "date": "2026-12-23",
+          "direct": false,
+          "social": false
         }
       ],
-      "sourceCount": 3,
-      "independentSourceCount": 3,
+      "sourceCount": 5,
+      "independentSourceCount": 5,
       "isSocialLead": false,
       "jumps": [
         {
@@ -15187,239 +15391,6 @@ window.DAILY_CARGO_NEWS = {
       "curated": true,
       "isSocialLead": false,
       "independentSourceCount": 3,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-16-ba11afd7",
-      "title": "阿联酋投资机构 RMP Avia 收购 3 架安-124 切入全球超重件特种空运市场",
-      "rawTitle": "RMP Avia targets heavylift cargo with three Antonov An-124s",
-      "summary": "总部位于阿联酋的投资企业 RMP Avia Group 宣布从 Volga-Dnepr 集团荷兰关联实体收购 3 架安-124（An-124）超大型运输机，正式布局国际超大超重件（Heavylift）特种航空货运市场。",
-      "highlight": "全球商业可用 An-124 运力极度稀缺，若该批飞机顺利恢复适航商业运营，将显著缓解超重能源与工程设备包机瓶颈。",
-      "category": "航司与机队",
-      "region": "中东与中亚",
-      "statusTag": "签约/合作",
-      "publishedUtc": "2026-12-16T14:56:15Z",
-      "publishedDate": "2026-12-16",
-      "publishedBjt": "2026-12-16 22:56",
-      "pubTs": 1797432975,
-      "airports": [],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Air Cargo News",
-          "url": "https://www.aircargonews.net/freighter-operator/2026/12/rmp-avia-targets-heavylift-cargo-with-three-antonov-an-124s/",
-          "date": "2026-12-16",
-          "direct": true
-        }
-      ],
-      "sourceCount": 1,
-      "jumps": [],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 1,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-16-555329fb",
-      "title": "Infinity 360 Group 委任英国 AVICO 为官方合作伙伴推广航空地面与货运培训系统",
-      "rawTitle": "Infinity 360 Group appoints AVICO as Official Partner and Reseller",
-      "summary": "航空培训技术商 Infinity 360 Group 与英国 AVICO UK 签署官方合作与分销协议，向国际航司与地勤代理网络推广航空安保、危险品操作及地面人员行为评估数字化培训平台。",
-      "highlight": "欧洲 GHA 地勤与货站用工紧缺背景下，标准化线上合规培训采购需求稳步增加。",
-      "category": "GHA 与货站",
-      "region": "欧洲",
-      "statusTag": "签约/合作",
-      "publishedUtc": "2026-12-16T14:38:32Z",
-      "publishedDate": "2026-12-16",
-      "publishedBjt": "2026-12-16 22:38",
-      "pubTs": 1797431912,
-      "airports": [],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Air Cargo Week",
-          "url": "https://aircargoweek.com/infinity-360-avico-official-partner-reseller/",
-          "date": "2026-12-16",
-          "direct": true
-        }
-      ],
-      "sourceCount": 1,
-      "jumps": [],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 1,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-16-97c6251a",
-      "title": "FRA 公布 11 月货运吞吐量 18.03 万吨，受跨境电商下滑拖累同比微降 3.4%",
-      "rawTitle": "Frankfurt Airport cargo volumes take e-commerce hit in November",
-      "summary": "法兰克福机场集团（Fraport）发布 2026 年 11 月运行数据，当月 FRA 货邮吞吐量为 180,268 吨，同比下降 3.4%。机场方面指出，近期跨境电商包裹货量回落是拉低当月空运吞吐与航班架次的主要因素。",
-      "highlight": "欧盟小包新规与关税费用落地后，欧洲传统门户 FRA 的电商直发增量明显降温，普货与工业品占比回升。",
-      "category": "机场与口岸",
-      "region": "欧洲",
-      "statusTag": "数据/财报",
-      "publishedUtc": "2026-12-16T14:17:36Z",
-      "publishedDate": "2026-12-16",
-      "publishedBjt": "2026-12-16 22:17",
-      "pubTs": 1797430656,
-      "airports": [
-        "FRA"
-      ],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Air Cargo Week",
-          "url": "https://aircargoweek.com/frankfurt-airport-cargo-volumes-take-e-commerce-hit-in-november/",
-          "date": "2026-12-16",
-          "direct": true
-        }
-      ],
-      "sourceCount": 1,
-      "jumps": [
-        {
-          "label": "FRA 航线检索",
-          "href": "routes.html#q=FRA",
-          "kind": "route"
-        },
-        {
-          "label": "FRA 地面与GHA档案",
-          "href": "airports.html#airport=FRA",
-          "kind": "airport"
-        }
-      ],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 1,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-16-6bec2bc5",
-      "title": "拉美与加勒比地区 10 月航空运输量微降 0.4%，秘鲁与巴拿马市场保持领涨",
-      "rawTitle": "Latin American and Caribbean air traffic falls",
-      "summary": "区域航空统计显示，拉美及加勒比地区 10 月航空运输总量同比微降 0.4%，主要受部分国家国内线缩减及墨西哥市场下滑 2% 拖累；但秘鲁、PTY与多米尼加市场录得显著正增长。",
-      "highlight": "拉美各国腹舱运力冷热不均，PTY 与LIM 枢纽衔接保持活跃。",
-      "category": "市场与货代",
-      "region": "拉美",
-      "statusTag": "数据/财报",
-      "publishedUtc": "2026-12-16T14:15:53Z",
-      "publishedDate": "2026-12-16",
-      "publishedBjt": "2026-12-16 22:15",
-      "pubTs": 1797430553,
-      "airports": [
-        "PTY",
-        "LIM",
-        "MEX"
-      ],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Air Cargo Week",
-          "url": "https://aircargoweek.com/latin-american-and-caribbean-air-traffic-falls/",
-          "date": "2026-12-16",
-          "direct": true
-        }
-      ],
-      "sourceCount": 1,
-      "jumps": [
-        {
-          "label": "PTY 航线检索",
-          "href": "routes.html#q=PTY",
-          "kind": "route"
-        },
-        {
-          "label": "LIM 航线检索",
-          "href": "routes.html#q=LIM",
-          "kind": "route"
-        },
-        {
-          "label": "MEX 航线检索",
-          "href": "routes.html#q=MEX",
-          "kind": "route"
-        }
-      ],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 1,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-16-bf671010",
-      "title": "CTU 持续加密国际 Freighter 通道带动川渝电子与生鲜产业出海",
-      "rawTitle": "天上建起 “出海口”！双流货机飞出产业新惊喜 | 奋斗正当时 幸福来敲门",
-      "summary": "CTU依托驻场宽窄体 Freighter 网络与国际快件中心，持续织密连接欧洲、北美及东南亚的全货机航线，为西南高端制造设备出口与生鲜冷链进口提供高频主舱保障。",
-      "highlight": "成都双场分工明确：CTU 聚焦主舱 Freighter 集散，TFU 承载主力国际宽体客机 belly 网络。",
-      "category": "机场与口岸",
-      "region": "中国与亚太",
-      "statusTag": "已生效/实飞",
-      "publishedUtc": "2026-12-16T13:38:08Z",
-      "publishedDate": "2026-12-16",
-      "publishedBjt": "2026-12-16 21:38",
-      "pubTs": 1797428288,
-      "airports": [
-        "CTU",
-        "TFU"
-      ],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "腾讯新闻",
-          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE44ZGo2b2RiejZoSGpqZXctMlNQc1NGZ2xRa3VBc2tqQnJhUDJ1X1haT09naTVvWXpVOUVZaE9xc2NyYTBYTS1ieGgzS20wMXpiak10VGN3?oc=5",
-          "date": "2026-12-16",
-          "direct": false
-        }
-      ],
-      "sourceCount": 1,
-      "jumps": [
-        {
-          "label": "CTU 航线检索",
-          "href": "routes.html#q=CTU",
-          "kind": "route"
-        },
-        {
-          "label": "TFU 航线检索",
-          "href": "routes.html#q=TFU",
-          "kind": "route"
-        }
-      ],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 1,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-16-333ac09e",
-      "title": "英国危险品协会警示：锂电池单证差错与托运人培训缺口暴露空运瞒报风险",
-      "rawTitle": "Dangerous goods compliance exposed by undeclared shipments and training gaps",
-      "summary": "英国危险品专业协会（BADGP）指出，英国潜在涉及空运的发货企业约 22 万家，但持有效 IATA DGR 认证的专业人员仅约 1 万人。跨境电商激增叠加托运人培训不足，导致锂电池参数填报错误及未申报危险品隐患突出。",
-      "highlight": "欧美口岸与航司对锂电池 PI 分类、SoC≤30% 及 UN38.3 抽查趋严，出货前务必逐票核准 PAX/CAO 限重红线。",
-      "category": "海关与合规",
-      "region": "欧洲",
-      "statusTag": "运行预警",
-      "publishedUtc": "2026-12-16T12:38:50Z",
-      "publishedDate": "2026-12-16",
-      "publishedBjt": "2026-12-16 20:38",
-      "pubTs": 1797424730,
-      "airports": [],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Air Cargo Week",
-          "url": "https://aircargoweek.com/dangerous-goods-compliance-exposed-shipments/",
-          "date": "2026-12-16",
-          "direct": true
-        }
-      ],
-      "sourceCount": 1,
-      "jumps": [],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 1,
       "serviceType": ""
     }
   ]
