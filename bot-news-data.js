@@ -1,16 +1,60 @@
 /* FRZ- Bot 增量快讯数据源（与 daily-news-data.js 实时联动去重；不被 daily-cargo-news.yml 覆盖） */
 window.BOT_NEWS_DATA = {
   "schemaVersion": "1.1",
-  "updatedAtUtc": "2026-12-25T00:36:50Z",
-  "updatedAtBjt": "2026-12-25 08:36",
+  "updatedAtUtc": "2026-12-26T00:34:15Z",
+  "updatedAtBjt": "2026-12-26 08:34",
   "timezone": "Asia/Shanghai",
   "maxFreshnessHours": 36,
   "stats": {
-    "keptIncremental": 68,
+    "keptIncremental": 76,
     "baselineDedupHidden": 28,
     "filteredUnverified": 11
   },
   "items": [
+    {
+      "id": "2026-12-25-ukmto-270-26-jubail-tanker-projectile",
+      "date": "2026-12-25",
+      "publishedBjt": "2026-12-25 23:08",
+      "title": "UKMTO第270-26号警告：沙特朱拜勒东北约66海里一艘油轮被不明抛射物击中",
+      "summary": "英国海上贸易行动办公室（UKMTO）第270-26号警告：事件时间12月25日12:30 UTC，即北京时间12月25日20:30，地点为沙特朱拜勒东北66海里。第三方报告一艘油轮被不明抛射物击中，引起的火已被扑灭，船员全部安全，当时没有环境影响报告。警告没有写船名、船旗或货物。UKMTO于北京时间12月25日23:08发布。",
+      "highlight": "警告未写船名、船旗或货物；火已扑灭，船员全部安全。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO第270-26号警告",
+          "url": "https://x.com/UK_MTO/status/2136479080287490282"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-coalition-intercepts-houthi-drone-riyadh-dec25",
+      "date": "2026-12-25",
+      "publishedBjt": "2026-12-25 15:56",
+      "title": "沙特主导联军称12月25日拦截并摧毁一架射向利雅得地区的胡塞无人机",
+      "summary": "沙特通讯社12月25日报道，联军发言人图尔基·马利基称，防空系统拦截并摧毁射向利雅得地区的无人机。报道所标时间为当地10:56、格林尼治07:56，即北京时间12月25日15:56。",
+      "highlight": "联军通报拦截射向利雅得地区的无人机；报道未将其与机场运行变化关联。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "RUH"
+      ],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "沙特通讯社：拦截射向利雅得地区的无人机",
+          "url": "https://www.spa.gov.sa/en/N2764706"
+        }
+      ]
+    },
     {
       "id": "2026-12-25-ukmto-269-26-khasab-tanker-maritime-security",
       "date": "2026-12-25",
@@ -59,6 +103,81 @@ window.BOT_NEWS_DATA = {
         {
           "name": "AeroRoutes X 帖",
           "url": "https://x.com/aeroroutes/status/2136131636466958475"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-etihad-extends-riyadh-dammam-cancellations-jan20",
+      "date": "2026-12-25",
+      "publishedBjt": "2026-12-25",
+      "title": "阿提哈德将阿布扎比往返利雅得、达曼的客运和货运取消延至2027年1月20日（含）",
+      "summary": "Gulf News 12月25日援引阿提哈德最新出行通告：因持续的地区扰动，阿布扎比与达曼、利雅得之间的航班仍受影响，取消适用于双向，至2027年1月20日周三（含）；阿布扎比与沙特其他目的地之间的航班继续按计划运行。此前口径是客运和货运至12月31日。通告写明情况仍在变化，航司尚未确认何时复航。",
+      "highlight": "取消延至2027年1月20日（含），不等于届时已经复航。",
+      "category": "航线与运力",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [
+        "AUH",
+        "RUH",
+        "DMM"
+      ],
+      "carriers": [
+        "阿提哈德航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Gulf News：阿提哈德延至1月20日",
+          "url": "https://gulfnews.com/business/aviation/uae-saudi-arabia-travel-update-etihad-extends-flight-cancellations-to-riyadh-dammam-until-january-20-1.500795813"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-ras-isa-vessel-struck-reuters",
+      "date": "2026-12-25",
+      "publishedBjt": "2026-12-25",
+      "title": "路透：也门拉斯伊萨港一艘准备卸油的船只周五遭空袭，伤亡口径不一致",
+      "summary": "路透援引两名也门政府军方消息人士称，周五也门胡塞控制的拉斯伊萨港有一艘正准备卸载燃油的船只遭空袭。胡塞方面马西拉电视台称，这次被其称为沙特袭击的事件初步造成2人死亡、10人受伤。另有转述称胡塞萨巴通讯社援引当地消息说1人死亡、10人受伤。联军通过沙特国际传播中心否认有关在该港针对平民的说法，并称重视平民伤害报告。拉斯伊萨是胡塞控制区燃油进口的主要入口。港口作业是否完全停止，目前只有记者说法，未见港口官方公告。",
+      "highlight": "伤亡数字来源不一致；港口是否停摆未见官方公告。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "路透：拉斯伊萨船只遇袭",
+          "url": "https://www.reuters.com/world/middle-east/vessel-struck-yemens-ras-isa-port-military-sources-say-2026-12-25/"
+        },
+        {
+          "name": "Devdiscourse 转载路透",
+          "url": "https://www.devdiscourse.com/article/international/4025916-vessel-was-struck-at-yemens-ras-isa-port-yemeni-government-military-sources-say"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-glasgow-prestwick-cargo-diversification-2027",
+      "date": "2026-12-25",
+      "publishedBjt": "2026-12-25",
+      "title": "格拉斯哥普雷斯特威克机场称中国电商直飞带动货运量增长，2027年推进货盘多元化",
+      "summary": "英国格拉斯哥普雷斯特威克机场（Glasgow Prestwick）业务发展总监 Nico Le Roux 向 Air Cargo News（12月25日）披露，受中国电商直飞需求推动，该机场截至2026年3月的财年货运量增长逾四倍至4.6万余吨、营业利润增长11%，2026年7—9月货量再增43%。机场目前每周处理20余班定期及包机货运航班，直连上海、成都、广州和乌鲁木齐四城，苏格兰三文鱼空运出口预计2026年底超3500吨；2027年正洽谈新增南京航线，并将重点拓展医药、生命科学与航空航天出口货盘。",
+      "highlight": "机场直连上海、成都、广州和乌鲁木齐，2027年正洽谈新增南京航线。",
+      "category": "航线与运力",
+      "region": "欧洲",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [
+        "PIK"
+      ],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Air Cargo News：格拉斯哥普雷斯特威克机场2027年推进货盘多元化",
+          "url": "https://www.aircargonews.net/cargo-airport/2026/12/glasgow-prestwick-targets-cargo-diversification-in-2027/"
         }
       ]
     },
@@ -396,6 +515,27 @@ window.BOT_NEWS_DATA = {
         {
           "name": "UKMTO 266-26",
           "url": "https://x.com/UK_MTO/status/2135775919201505393"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-drewry-december-air-freight-index",
+      "date": "2026-12-24",
+      "publishedBjt": "2026-12-24",
+      "title": "Drewry公布2026年12月空运价格指数：全球均价环比上涨2%至4.56美元/公斤",
+      "summary": "Drewry官网12月24日发布2026年12月空运价格指数（44条主要东西向航线、1000公斤以上标准机场到机场全包买入价加权均值）：全球均价环比11月上涨2%至4.56美元/公斤，高于2025年12月的3.92美元/公斤。官网同一段对跨太平洋东向价格的前后表述不一致。亚欧航线环比持平，跨大西洋双向均环比回落。同期航空燃油价格指数已由10月23日的537.7点回落至12月11日的357.7点。",
+      "highlight": "全球均价4.56美元/公斤，环比上涨2%；跨太平洋东向的官网表述前后不一致。",
+      "category": "市场与货代",
+      "region": "全球",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Drewry官方空运价格指数（2026年12月）",
+          "url": "https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/airfreight-index"
         }
       ]
     },
@@ -1205,6 +1345,56 @@ window.BOT_NEWS_DATA = {
         {
           "name": "Reuters",
           "url": "https://www.reuters.com/world/middle-east/kuwaits-army-says-it-is-responding-hostile-drone-missile-threats-2026-12-21/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-cbp-foreign-ior-phased-enforcement-csms-70738275",
+      "date": "2026-12-22",
+      "publishedBjt": "2026-12-22",
+      "title": "美国CBP公布外国登记进口人新规分阶段执法安排，拒单起点为2027年5月6日",
+      "summary": "美国海关与边境保护局（CBP）官网已公布外国登记进口人（Foreign IOR）新规的分阶段执法安排，并指向12月22日的第70738275号CSMS更正通知。该通知写明，CBP最迟在2027年1月5日前发布一份临时最终规则，说明分阶段执法；通知本身不是这份规则已经刊出。规则生效日仍为2027年1月5日。1月5日起，所有进口商须在ACE系统申报美国或外国登记进口人身份，未申报将直接拒单；外国登记进口人须经报关行申报，此时仍可使用任何报关行，使用未经CTPAT验证报关行的只发警告、不拒单。拟申请临时CTPAT豁免的外国登记进口人或非CTPAT报关行，须于2027年1月31日前提交申请。知情合规期到2027年5月5日结束，5月6日起对未达CTPAT要求的相关申报正式拒单；临时豁免期至2028年7月5日止。此前诉讼文件中的预期条款曾写5月5日起执行、临时豁免至2028年7月27日。",
+      "highlight": "官方通知将正式拒单起点写为2027年5月6日，临时豁免截止写为2028年7月5日。",
+      "category": "海关与合规",
+      "region": "北美",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "美国海关与边境保护局（CBP）：外国登记进口人新规分阶段执法说明",
+          "url": "https://www.cbp.gov/trade/strengthening-customs-enforcement"
+        },
+        {
+          "name": "CBP CSMS第70738275号更正通知",
+          "url": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/4376163"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-sgl-2027-freight-market-outlook",
+      "date": "2026-12-22",
+      "publishedBjt": "2026-12-22",
+      "title": "Scan Global Logistics发布2027年货运市场展望：新增运力难直接匹配跨太平洋需求",
+      "summary": "Scan Global Logistics（SGL）官网12月22日发布2027年货运市场展望，The Loadstar于12月25日转载。报告援引Rotate数据称，欧盟3欧元小包税生效后中欧电商空运货量初期下滑48%、10月仍较6月低39%，SHEIN欧洲订单已有超40%转为当地海外仓发货；同时援引Aevean数据指2026年前7个月高科技空运货量达300万吨，超过中国电商的280万吨，数据中心相关空运全年预计达180万—190万吨（同比增50%—60%）。SGL指出2027年新增运力主要来自中东航司在海湾冲突后的恢复，难以直接匹配跨太平洋需求增长，叠加冬航季令跨大西洋11月运力环比降约15%且持续至3月下旬、2027年春节提前至2月6日，一季度运价难以全面回落。",
+      "highlight": "SGL认为2027年一季度运价难以全面回落，新增运力难以直接匹配跨太平洋需求。",
+      "category": "市场与货代",
+      "region": "全球",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Scan Global Logistics：2027年货运市场展望",
+          "url": "https://www.scangl.com/news/more-capacity-less-certainty-the-freight-market-paradox-heading-into-2027/"
+        },
+        {
+          "name": "The Loadstar转载",
+          "url": "https://theloadstar.com/scan-global-the-freight-market-paradox-heading-into-2027/"
         }
       ]
     },
