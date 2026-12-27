@@ -1,8 +1,8 @@
 /* 全球空运每日动态自动生成数据源（支持离线 file:// 与线上静态秒开） */
 window.DAILY_CARGO_NEWS = {
   "schemaVersion": "1.2",
-  "updatedAtUtc": "2026-12-27T13:51:37Z",
-  "updatedAtBjt": "2026-12-27 21:51",
+  "updatedAtUtc": "2026-12-27T23:50:35Z",
+  "updatedAtBjt": "2026-12-28 07:50",
   "scheduleNote": "云端每日 07:45 / 21:45（北京时间）自动巡检全球信源并归并更新",
   "health": {
     "status": "healthy",
@@ -10,9 +10,9 @@ window.DAILY_CARGO_NEWS = {
     "feedsSucceeded": 30,
     "feedsTotal": 30,
     "activeCount": 360,
-    "independentMultiCount": 88,
+    "independentMultiCount": 85,
     "socialLeadCount": 1,
-    "totalArchived": 394
+    "totalArchived": 400
   },
   "categories": [
     "突发与异常",
@@ -35,10 +35,56 @@ window.DAILY_CARGO_NEWS = {
   "archiveMonths": [
     {
       "month": "2026-12",
-      "count": 394
+      "count": 400
     }
   ],
   "items": [
+    {
+      "id": "2026-12-28-02e94ae0",
+      "title": "Trinity Airways计划于2027年一季度开通首尔至开罗直飞定期航班",
+      "rawTitle": "Trinity Airways Schedules Seoul – Cairo Flights in 1Q27",
+      "summary": "韩国Trinity Airways计划在2027年第一季度运营开往埃及的航班，开通ICN至CAI的不经停直飞航线。该航线计划于2027年1月4日至2月15日期间按每周1班的频次执行，由Airbus A330-200客机执飞（包含TW413/TW414航班），为亚非跨洲市场提供腹舱运力支持。",
+      "highlight": "该航线采用A330-200执飞，班期为每週1班，属于短期季节性运营，有相关航线货运需求的代理需注意班期截关时间。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "statusTag": "官宣定档",
+      "serviceType": "定期正班",
+      "publishedUtc": "2026-12-27T23:00:08Z",
+      "publishedDate": "2026-12-28",
+      "publishedBjt": "2026-12-28 07:00",
+      "pubTs": 1798412408,
+      "airports": [
+        "ICN",
+        "CAI"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "AeroRoutes",
+          "url": "https://www.aeroroutes.com/eng/261227-tw1q27cai",
+          "date": "2026-12-28",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "ICN 航线检索",
+          "href": "routes.html#q=ICN",
+          "kind": "route"
+        },
+        {
+          "label": "CAI 航线检索",
+          "href": "routes.html#q=CAI",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
     {
       "id": "2026-12-27-8558dae2",
       "title": "鄂州花湖国际机场正式开通至阿克苏红旗坡全货机航线",
@@ -233,6 +279,78 @@ window.DAILY_CARGO_NEWS = {
           "label": "ICN 航线检索",
           "href": "routes.html#q=ICN",
           "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-27-de2350ea",
+      "title": "天津东疆综合保税区顺利完成累计100架货机租赁业务交付",
+      "rawTitle": "东疆完成100架货机租赁业务",
+      "summary": "天津东疆综合保税区在航空金融与飞机资产管理领域取得重要里程碑，正式宣布完成累计100架货机的租赁业务。该项业务的集聚进一步巩固了东疆作为国内核心飞机租赁聚集地的地位，为境内外航司及租赁公司开展全货机资产交易与运力引入提供了完善的金融与通关支持。",
+      "highlight": "东疆实现100架货机租赁交付标志着我国航空金融资产结构持续优化，为国内宽体及中型货机运力扩张提供了坚实的融资与租赁渠道。",
+      "category": "航司与机队",
+      "region": "中国与亚太",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-26T20:08:31Z",
+      "publishedDate": "2026-12-27",
+      "publishedBjt": "2026-12-27 04:08",
+      "pubTs": 1798315711,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "新浪财经",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFB2elRNaGZfR3pOd1BzeXV2UDY5MGdkSlREUzA1WmV0QnB1MnZtVjFqZEV0WnQyUzZ3V0JiM0hLejh0RHFZNnNsLTNxX2puMmpNUGdxZVQ4OW10QWU1TVBIOWE2cnpUdEszay1RU0xJNi00c0VmY0tnTnR0d3o?oc=5",
+          "date": "2026-12-27",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-27-4438bdf1",
+      "title": "阿联酋航空货运及自由区物流服务规范解析",
+      "rawTitle": "拉亚航空货运数年之久发展专业知识对运输行业有深入的了解 QQ:1253339202",
+      "summary": "文章介绍了国际货运代理服务专业知识及铁路、海运、综合物流与仓储等业务流程，同时明确了阿联酋自由区货物的关税与增值税政策，指出除运往大陆及海湾合作委员会地区的货物需缴纳5%的CIF关税外，特定区域及特定产品享有免税或差异化税率政策。",
+      "highlight": "深入了解阿联酋自由区与大陆之间的关税政策，合理规划货物仓储与转运节点，有助于降低综合物流成本。",
+      "category": "海关与合规",
+      "region": "中东与中亚",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-26T20:05:38Z",
+      "publishedDate": "2026-12-27",
+      "publishedBjt": "2026-12-27 04:05",
+      "pubTs": 1798315538,
+      "airports": [],
+      "carriers": [
+        "EK"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "1111775.xyz",
+          "url": "http://www.1111775.xyz/%E5%9B%BD%E9%99%85%E6%B5%B7%E8%BF%90%E6%8C%AA%E5%A8%81%E6%B8%AF/79.html",
+          "date": "2026-12-27",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "EK 航司专馆",
+          "href": "carriers/ek.html",
+          "kind": "carrier"
         }
       ],
       "curated": true
@@ -571,6 +689,58 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
+      "id": "2026-12-26-6e5facb1",
+      "title": "嘉兴南湖机场投运满周年：加速构建长三角专业货运枢纽",
+      "rawTitle": "嘉兴南湖机场投运周年观察：长三角首个专业货运枢纽的爬坡之路",
+      "summary": "嘉兴南湖机场迎来投运一周年，作为长三角首个专业航空货运枢纽，已累计开通9条国际全货机航线，辐射亚洲与欧美市场。机场通过优化口岸配套、推进综合保税区扩区与多式联运，有效降低了周边制造业企业的物流成本，成为串联长三角产业带的重要空中出海通道。",
+      "highlight": "南湖机场通过常态化卡车航班与多元化航线网络，持续提升华东地区小单快返及跨境电商货物的直发效能。",
+      "category": "机场与口岸",
+      "region": "中国与亚太",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-26T04:32:31Z",
+      "publishedDate": "2026-12-26",
+      "publishedBjt": "2026-12-26 12:32",
+      "pubTs": 1798259551,
+      "airports": [
+        "JNH",
+        "PVG",
+        "HGH"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "腾讯新闻",
+          "url": "https://news.qq.com/rain/a/20261226A09F7W00",
+          "date": "2026-12-26",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "JNH 航线检索",
+          "href": "routes.html#q=JNH",
+          "kind": "route"
+        },
+        {
+          "label": "PVG 航线检索",
+          "href": "routes.html#q=PVG",
+          "kind": "route"
+        },
+        {
+          "label": "HGH 航线检索",
+          "href": "routes.html#q=HGH",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
       "id": "2026-12-26-64302db9",
       "title": "韩国珍岛附近海域油化船碰撞泄漏422千升重油",
       "rawTitle": "Freighter Collision off Jindo Spills 422 Kiloliters of Bunker C Oil Near Farms",
@@ -603,14 +773,14 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
-      "id": "2026-12-23-2a3722a1",
-      "title": "阿提哈德货运引入新A330-200P2F强化AUH枢纽运力",
-      "rawTitle": "Etihad Cargo Strengthens Abu Dhabi Hub With New Airbus A330-200 Converted Freighter",
-      "summary": "据Aviation A2Z报道，阿提哈德货运通过新增一架A330-200P2F强化其AUH枢纽运力配置。原文仅披露机型与强化AUH枢纽的核心信息，未公布该机具体的改装方、机号、载量参数、租赁或购买结构及后续拟投入航线与班期。",
-      "highlight": "A330-200P2F适配区域及中程货运市场，货代可关注阿提哈德货运后续围绕AUH枢纽公布的航线部署。",
+      "id": "2026-12-26-69905fc1",
+      "title": "阿提哈德航空货运接收首架A330-200P2F并投入商业运营",
+      "rawTitle": "Etihad Cargo introduces A330-200P2F as A321 freighter gains extended range",
+      "summary": "阿提哈德航空货运正式引入首架A330-200P2F客改货飞机，并执行由阿布扎比飞往卡拉奇的商业航班。该机型载荷达60吨，将主要服务于中短程区域航线，从而释放B777F机队专注于长途核心货运走廊。此外，EFW获得的A321客改货增设油箱认证也将进一步丰富中短程货机运力。",
+      "highlight": "A330-200P2F的投运优化了阿提哈德的区域运力配置，使B777F得以集中发力远程洲际干线。",
       "category": "航司与机队",
       "region": "中东与中亚",
-      "statusTag": "机队/基建",
+      "statusTag": "已生效/实飞",
       "serviceType": "",
       "publishedUtc": "2026-12-25T23:26:52Z",
       "publishedDate": "2026-12-26",
@@ -906,12 +1076,12 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
-      "id": "2026-12-25-832e46d7",
-      "title": "11月全球航空货运即期费率同比大涨三成至3.5美元",
+      "id": "2026-12-25-8ec1b3f5",
+      "title": "11月全球航空货运即期费率同比飙升32% 运力收紧推高舱位成本",
       "rawTitle": "尽管需求降温，11月全球航空货运费率飙升32%",
-      "summary": "挪威货运分析公司Xeneta数据显示，尽管11月全球航空货运需求增速从6%放缓至3%，但由于运力同比持平且利用率升至63%，全球即期费率同比飙升32%至平均每公斤3.5美元。其中欧洲至北美费率环比大涨44%至3.3美元，主要受冬季客运时刻表削减腹舱运力影响；东北亚与东南亚至北美航线受人工智能相关货运支撑保持坚挺。",
-      "highlight": "供给侧运力持平叠加冬季客运航班削减腹舱导致11月全球航空货运即期费率同比飙升32%，欧美航线涨幅显著。",
-      "category": "航司与机队",
+      "summary": "根据Xeneta数据，尽管11月全球航空货运需求增速放缓至3%，但由于运力同比持平且利用率升至63%，即期费率仍同比大幅飙升32%至平均每公斤3.5美元。其中欧洲至北美费率环比大涨44%，主要受冬季客运时刻表压缩腹舱运力影响；同时贸易流向自亚欧向跨太平洋转移，人工智能相关货运需求持续强劲。",
+      "highlight": "冬季客运班次增加导致腹舱运力收紧，叠加跨太平洋AI货运需求旺盛，导致11月全球即期运价大幅上涨。",
+      "category": "市场与货代",
       "region": "全球",
       "statusTag": "数据/财报",
       "serviceType": "",
@@ -931,8 +1101,8 @@ window.DAILY_CARGO_NEWS = {
           "social": false
         },
         {
-          "name": "1111775.xyz",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOQkctRnVidFlkZVNjUllxRExRLW00MXo0X2Qtb0FncHpSZ1d1bll0czJSemUxMmhZcWZPVEdwQl84U1ZuTF9UOHlnS3JsQ1ZaRlQ1ZVlTYWcydUt6YkZNb21jbHlfZmktd1E2eGRNZWkxLUNJdERWVmtOX3FoZEt5U1lVSFdxWjlHT3VKa3VXeWE2Rzl0OWxBaWdB?oc=5",
+          "name": "kllxg.com",
+          "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5HeDd2cHVKN2lRZGphMDFtQTdMaDNfSXR1cEY1QUtBYW9mdEp6a2NUb3E2djBCd0RlcG5lRjZCNHMteTFUbG9xOEl3?oc=5",
           "date": "2026-12-27",
           "direct": false,
           "social": false
@@ -941,6 +1111,13 @@ window.DAILY_CARGO_NEWS = {
           "name": "爱范儿",
           "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPa0xrQkczclc4V2dCcXFJQTNmMkZ2TG9zd2NvSEltTFhtVWdEdVNCZFBaa3hwdXVwYk1ndmVrcmNRbWJYZW50bHhENXBZeW90QXVGQzNaVy1wcmpjWC01Y3VrRGQwa3hUV2ppeGpnTVFsbm54TXpGWWFQaW5WS25CWTVYZ0NyOVFvY1NhSkNHLVBDWF9SNjhKLXAyOVM5SEYzb2FDSE9qY0dRRUpz?oc=5",
           "date": "2026-12-25",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "1111775.xyz",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOQkctRnVidFlkZVNjUllxRExRLW00MXo0X2Qtb0FncHpSZ1d1bll0czJSemUxMmhZcWZPVEdwQl84U1ZuTF9UOHlnS3JsQ1ZaRlQ1ZVlTYWcydUt6YkZNb21jbHlfZmktd1E2eGRNZWkxLUNJdERWVmtOX3FoZEt5U1lVSFdxWjlHT3VKa3VXeWE2Rzl0OWxBaWdB?oc=5",
+          "date": "2026-12-27",
           "direct": false,
           "social": false
         },
@@ -954,13 +1131,6 @@ window.DAILY_CARGO_NEWS = {
         {
           "name": "hebei.shenzhenkongyun.cn",
           "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9nWlNycXR1Z2dwVjdEdFYwaFc5ZVM3aHllVnlGTFpBZTRkZHlab1JSNkVCa1JwcTFNZXNhemR5SV9fWjJNWHFGMA?oc=5",
-          "date": "2026-12-26",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "中华网新闻",
-          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB2WGZDUjhiX0RxNkJ6Y2lDZGt0bWtnV3c3OTNSZ0g2YVlSSXN0NzYwM2NyM2ZCYWpZRjl6OHVCUVg3c1NwdzQ1ZEhmRFlIcEZnazFzN05Dc3Y0XzctNzZaTkRHUmF4emFE?oc=5",
           "date": "2026-12-26",
           "direct": false,
           "social": false
@@ -1117,14 +1287,14 @@ window.DAILY_CARGO_NEWS = {
       "curated": true
     },
     {
-      "id": "2026-12-25-8d37f02a",
-      "title": "国货航吸收合并全资子公司凤凰天津，整合天津地面服务资源",
-      "rawTitle": "国货航吸并凤凰天津，为啥不构成重大资产重组？",
-      "summary": "国货航于2026年12月24日公告吸收合并全资子公司凤凰天津，无对价支付，完成后后者注销法人资格，资产、业务及人员由国货航承继。截至2026年9月30日，凤凰天津总资产1439.28万元、前三季度营收1770.6万元，远低于国货航同期190.15亿元营收，不构成重大资产重组。",
-      "highlight": "此次内部整合意在优化管理架构并集约天津地区航空货运地面服务资源，对国货航合并报表与日常运力运营影响有限。",
+      "id": "2026-12-24-9e4c826c",
+      "title": "国货航推进内部整合 拟吸收合并全资子公司",
+      "rawTitle": "国货航(001391):吸收合并全资子公司",
+      "summary": "国货航（001391）发布公告，为优化企业内部资源配置及组织架构，提升整体运营效率，公司计划实施吸收合并全资子公司的重大企业运作。此次整合将进一步精简管理链条，增强其航空货运主业的综合竞争力。",
+      "highlight": "国货航启动吸收合并全资子公司程序，持续优化内部组织与资源配置。",
       "category": "航司与机队",
       "region": "中国与亚太",
-      "statusTag": "官宣定档",
+      "statusTag": "签约/合作",
       "serviceType": "",
       "publishedUtc": "2026-12-25T06:56:34Z",
       "publishedDate": "2026-12-25",
@@ -1137,16 +1307,16 @@ window.DAILY_CARGO_NEWS = {
       "ghas": [],
       "sources": [
         {
-          "name": "新浪财经_金融信息服务商",
-          "url": "https://cj.sina.com.cn/articles/view/9165030560/2224744a007201ow02",
-          "date": "2026-12-25",
+          "name": "中财网",
+          "url": "https://www.cfi.net.cn/p20261224000605.html",
+          "date": "2026-12-24",
           "direct": true,
           "social": false
         },
         {
-          "name": "中财网",
-          "url": "https://www.cfi.net.cn/p20261224000605.html",
-          "date": "2026-12-24",
+          "name": "新浪财经_金融信息服务商",
+          "url": "https://cj.sina.com.cn/articles/view/9165030560/2224744a007201ow02",
+          "date": "2026-12-25",
           "direct": true,
           "social": false
         },
@@ -1768,6 +1938,38 @@ window.DAILY_CARGO_NEWS = {
       ],
       "sourceCount": 3,
       "independentSourceCount": 3,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-24-03516cac",
+      "title": "11月全球空运运价逆势大涨32% 需求呈现降温态势",
+      "rawTitle": "Global air cargo rates soared 32% in November despite cooling demand",
+      "summary": "最新市场数据显示，尽管全球空运市场需求出现降温，但11月份整体空运运价仍大幅攀升32%。运价走势与需求背离，反映出旺季运力结构性紧张及成本推高效应，货代企业需密切关注市场价格波动对供应链利润的挤压。",
+      "highlight": "旺季需求降温但运价逆势飙升32%，货代企业需警惕价格剧烈波动风险。",
+      "category": "市场与货代",
+      "region": "全球",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-24T12:39:21Z",
+      "publishedDate": "2026-12-24",
+      "publishedBjt": "2026-12-24 20:39",
+      "pubTs": 1798115961,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Anadolu Ajansı",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVzFpclB6SjFuSWlzYkpJMGxpeU5wUXc5dWlMNUJxcE5Xc0dUZXhuckU5QnJDdFplMmN1a21acjVJVmlpc2V6bTdSald0NmpwRnJFTFdPRlRJSmRSSGs5VzNha0VReWd0MUVPbTdVVk9TNlhHeEpmWEpnWnpvMV9DR2Y4XzBOd3YyUkR1MVhkTVB0TW5ESGNDYXFYbXdqYnBKbFd3MHhSWnBldw?oc=5",
+          "date": "2026-12-24",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
       "curated": true
@@ -2408,6 +2610,46 @@ window.DAILY_CARGO_NEWS = {
       "independentSourceCount": 2,
       "isSocialLead": false,
       "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-24-f6ce43ee",
+      "title": "湖北国际航空货运保税物流项目发布机械租赁采购公告",
+      "rawTitle": "亚洲基础设施投资银行贷款湖北国际航空货运保税物流、仓库（六）项目挖机、汽车吊机、洒水车机械租赁服务采购公告",
+      "summary": "依托亚洲基础设施投资银行贷款支持，湖北国际航空货运保税物流项目正式发布仓库及相关配套工程的机械租赁服务采购公告。本次招标涵盖挖机、汽车吊机及洒水车等施工机械，标志着该航空物流枢纽基建持续推进。",
+      "highlight": "亚投行贷款支持的湖北国际航空货运保税物流项目推进基建设备租赁采购。",
+      "category": "机场与口岸",
+      "region": "中国与亚太",
+      "statusTag": "机队/基建",
+      "serviceType": "",
+      "publishedUtc": "2026-12-24T08:00:00Z",
+      "publishedDate": "2026-12-24",
+      "publishedBjt": "2026-12-24 16:00",
+      "pubTs": 1798099200,
+      "airports": [
+        "EHU"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "zhengzhoubiaoxin.com",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE54djZGUXAxVkZYMGRmNjNxN3NmY0VtRzNEVFhmUUE1dXdLdDhOUW4yMVZvbnBUaVBzUnVXbUpXcTlUVEhnQWhrUmQ2QjlIZGdlMFVVV1B5cGoyNm9pZWFmaDRR?oc=5",
+          "date": "2026-12-24",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "EHU 航线检索",
+          "href": "routes.html#q=EHU",
+          "kind": "route"
+        }
+      ],
       "curated": true
     },
     {
@@ -14966,273 +15208,6 @@ window.DAILY_CARGO_NEWS = {
       "isSocialLead": false,
       "jumps": [],
       "curated": true
-    },
-    {
-      "id": "2026-12-17-6af0f7f1",
-      "title": "TAC Index：旺季需求收紧推动全球空运运价触及年内高位",
-      "rawTitle": "Air cargo rates hit 2026 highs as peak season intensifies",
-      "summary": "据TAC Index市场数据通报，随着传统空运旺季出货需求集中释放，波罗的海航空货运指数（BAI）单周环比上扬，舱位趋紧推动全球空运运价升至年内高位区间。",
-      "highlight": "指数反映前期旺季市场整体趋势，不等同当日航司实盘报价。",
-      "category": "市场与货代",
-      "region": "全球",
-      "statusTag": "数据/财报",
-      "serviceType": "",
-      "publishedUtc": "2026-12-17T08:39:21Z",
-      "publishedDate": "2026-12-17",
-      "publishedBjt": "2026-12-17 16:39",
-      "pubTs": 1797496761,
-      "airports": [],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "The Bangladesh Monitor",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPTGVtOHFZZ1lSaVZLdlNoYzR6dVJPNC1aVjRHZ2pfZGpyVThNMkE1NExlV2pCdnM1WjVyOFROX181c2JUY0x6eHVyQVVKZUJCMjdZLTNnY3h4WXJoRFN5UmxqSUROUzZOVDh2eUswVGhvTHdpTWxKcGlUNldsa04zTXdNMV9tVHVZczdmMDFPUzAtQXpkTXpEcQ?oc=5",
-          "date": "2026-12-17",
-          "direct": false,
-          "social": false
-        }
-      ],
-      "sourceCount": 1,
-      "independentSourceCount": 1,
-      "isSocialLead": false,
-      "jumps": [],
-      "curated": true
-    },
-    {
-      "id": "2026-12-17-c2ea946e",
-      "title": "地勤巨头 dnata 在 DXB 投入年底节假高峰保障，统筹客货机坪高密度周转",
-      "rawTitle": "dnata to support 4.3 million passengers at DXB during festive travel period",
-      "summary": "中东主力地勤与货站服务商 dnata 宣布启动年底节假日运行保障方案，在 DXB 高峰期应对超 430 万人次旅客航班及高密度宽体客机腹舱行李与货物装卸周转压力。",
-      "highlight": "12 月下旬欧美及中东圣诞新年出行高峰期间，DXB 客机行李舱容占比较高，宽体 belly 散货需提防被行李挤占拉货。",
-      "category": "GHA 与货站",
-      "region": "中东与中亚",
-      "statusTag": "运行预警",
-      "publishedUtc": "2026-12-17T08:32:36Z",
-      "publishedDate": "2026-12-17",
-      "publishedBjt": "2026-12-17 16:32",
-      "pubTs": 1797496356,
-      "airports": [
-        "DXB"
-      ],
-      "carriers": [],
-      "ghas": [
-        "dnata"
-      ],
-      "sources": [
-        {
-          "name": "Dubai Week",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPbXhGNjNtTDJwbEF0U0xZMUtyQ3hKVkVjdmZvV1lKRk9aZWpuaUp4ckUyakpLM1RLbkpIV1BoYUlRczhkbDVEMUJmdjhnZEdSenlJMkFIWjVXMHYyU1BMdWlwVk5Gdk16UlpydE96eFk2Uy1kRjV0ZWlYRlhLSGtBNVZxQ3U?oc=5",
-          "date": "2026-12-17",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "www.wam.ae",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQeGVad1FFaW9DRWdTajdUVVVaRUREcVN1dFNQckRyUFFiX29zVnh2T0FvUldxdlZVNkZwczlRc2NCOW9LUm9xMHB5Y2lYdHhUNG1RTzYteDZ0WlI0UThiQW9pTnJBbXlOQnJxbDVUQ2tzZFdfMElqbXU0bFNobWVhQzNWeFN1ekNSVm1LTg?oc=5",
-          "date": "2026-12-17",
-          "direct": false,
-          "social": false
-        }
-      ],
-      "sourceCount": 2,
-      "jumps": [
-        {
-          "label": "DXB 航线检索",
-          "href": "routes.html#q=DXB",
-          "kind": "route"
-        },
-        {
-          "label": "DXB 地面与GHA档案",
-          "href": "airports.html#airport=DXB",
-          "kind": "airport"
-        }
-      ],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 2,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-17-ba4440ba",
-      "title": "Cathay Cargo 将BOM / NMI Freighter 航班迁至新机场 NMI 运营",
-      "rawTitle": "Cathay Cargo Moves Mumbai Freighter Operations to Navi Mumbai Airport",
-      "summary": "国泰货运（Cathay Cargo）宣布将其印度BOM / NMI的 Freighter 货运航班转移至NMI运作，以避开BOM 的时刻与地面货站拥堵瓶颈。",
-      "highlight": "大中华经 HKG 发往 BOM / NMI的主舱大货订舱与目的港清关提货地址须严格区分 BOM 与NMI，避免卡车派送跑错口岸。",
-      "category": "航线与运力",
-      "region": "中国与亚太",
-      "statusTag": "已生效/实飞",
-      "publishedUtc": "2026-12-17T08:23:26Z",
-      "publishedDate": "2026-12-17",
-      "publishedBjt": "2026-12-17 16:23",
-      "pubTs": 1797495806,
-      "airports": [
-        "HKG",
-        "NMI",
-        "BOM"
-      ],
-      "carriers": [
-        "CX"
-      ],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "scanx.trade",
-          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNODV0Z3l1T1BOcFpMVlRiTnJZbEJKMElvZHN1cTl0WGx4bktpbC1nOFhJVFRyTXIzeDFLaUhIakpUcTdEQ0NRSm0xNWxPd2ViQ1NrbnNuNjN0TFJMNno1U2NDWXA0UE9WS3YzNUlQYWJFQnNaUTNVblBrTUczaEIxcVNZNkJWN2daOENSaERjb2QyUkVXaDlqWkRNeTc1NjJqenFwZG9oZlhGcnl1T2s5a29JZ0RyYWtuQVdtSkQwbUo?oc=5",
-          "date": "2026-12-19",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "https://safariindia.com/",
-          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA5NmlIamV5T19VMjlNN1FCQ0hTQ1JCUzQ2cWJUTER6aVhLTVJZZHpPWHRhOFpLTGRhZDZfRlN2RjF2UmNBSTFqQ0NQWWZrVVpzTlhnb3BoLTZLandYeWJkOGtTdHo0QnBjX2lNeE1DNmI5ZVo3TER6a3V3?oc=5",
-          "date": "2026-12-19",
-          "direct": false,
-          "social": false
-        }
-      ],
-      "sourceCount": 2,
-      "jumps": [
-        {
-          "label": "CX 航司专馆",
-          "href": "carriers/cx.html",
-          "kind": "carrier"
-        },
-        {
-          "label": "HKG 航线检索",
-          "href": "routes.html#q=HKG",
-          "kind": "route"
-        },
-        {
-          "label": "HKG 地面与GHA档案",
-          "href": "airports.html#airport=HKG",
-          "kind": "airport"
-        },
-        {
-          "label": "NMI 航线检索",
-          "href": "routes.html#q=NMI",
-          "kind": "route"
-        },
-        {
-          "label": "BOM 航线检索",
-          "href": "routes.html#q=BOM",
-          "kind": "route"
-        }
-      ],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 2,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-17-7bcf5ad3",
-      "title": "前沿航空技术观察：6 马赫高超音速货运概念探讨跨太平洋极速物流商业可行性",
-      "rawTitle": "6马赫高超音速货运90分钟飞越太平洋 谁将为极速航空物流买单",
-      "summary": "科技商业媒体探讨高超音速飞行器在跨太平洋极速货运领域的应用设想（宣称 90 分钟跨越太平洋），并分析其在适航法规、音爆限制、单公斤极高燃油成本及超窄特种货舱尺寸下的商业买单场景。",
-      "highlight": "属远期前沿概念探讨，中短期内跨洲际高时效空运仍将 100% 由亚音速宽体 Freighter 与客腹主导。",
-      "category": "航司与机队",
-      "region": "全球",
-      "statusTag": "意向/规划",
-      "publishedUtc": "2026-12-17T08:18:00Z",
-      "publishedDate": "2026-12-17",
-      "publishedBjt": "2026-12-17 16:18",
-      "pubTs": 1797495480,
-      "airports": [],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "36Kr",
-          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBiaE1nd3F4RGRMNFg5X3FSajg5dEMyYm1SZ3YzeUR3U3laME9tcmZ3RWktbE4xQ1VqRjZFX2hLbG9lalZ4d1lRVmtvR0tMRG1BWTNV?oc=5",
-          "date": "2026-12-17",
-          "direct": false
-        }
-      ],
-      "sourceCount": 1,
-      "jumps": [],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 1,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-17-8428cd0e",
-      "title": "肯尼亚航空业工会威胁自 12 月 23 日起罢工，或冲击 NBO 节前鲜活出港",
-      "rawTitle": "Kenya aviation workers threaten strike from December 23",
-      "summary": "据路透社报道，肯尼亚航空业工人工会发出罢工预告，威胁自 12 月 23 日起发起工业行动。若谈判未果，东非核心航空枢纽 NBO 的地面保障、空管衔接及圣诞新年鲜花果蔬空运出港或面临延误。",
-      "highlight": "12 月下旬有东非 NBO 直飞或中转欧洲生鲜冷链计划的货主与代理，需紧盯 12 月 23 日前劳资磋商进展。",
-      "category": "突发与异常",
-      "region": "非洲",
-      "statusTag": "运行预警",
-      "publishedUtc": "2026-12-17T07:35:02Z",
-      "publishedDate": "2026-12-17",
-      "publishedBjt": "2026-12-17 15:35",
-      "pubTs": 1797492902,
-      "airports": [
-        "NBO"
-      ],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPMUx2emg4OFg0b21IUVA5al9RY3JCNUVOS1BZMzdXbXUtajN6Nmc5SVNDQVQ2R2hSeV9EUkdIOXl6NkZ5ZzZRMEFlWmMyVVNEenBBMkExU29lZjF0UmxyOG5iQUhQeUU5TTZyMlFFZkVVTjgwaG80NFd3VTlRQndhczVkbDB4T09MaEtTMHZvQ2gxeTVWb09ZQk9VaVZNTVE4bi1NMXAtQnBOZTYzc3c?oc=5",
-          "date": "2026-12-17",
-          "direct": false,
-          "social": false
-        },
-        {
-          "name": "The Eastleigh Voice",
-          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPZ1JvWmlvU1o0ZE9VNXpQUGpWbzNQa3NreUZjLXlpaXAyeWt1cVBlUy1nSWphR2pWVWpqczVWeExqUE1vaGVVQ3pqcFlSLWpITVRYdGZOVXl1elFxZ09oR2V0MFczdU1WSC1ZSTZnUDV6V0RIUGJsQ2RVTVpDZnUzNEwtSFVOcTR0SC1nWVJxaDlmNjJCUEliOU5aMGlGMEZPajJYeklvRHI5MkNFeldHYWQ5WHVxcTI2UHZJcTEyaWdLRmpnOWRYa1F3LWJ0dw?oc=5",
-          "date": "2026-12-16",
-          "direct": false,
-          "social": false
-        }
-      ],
-      "sourceCount": 2,
-      "jumps": [
-        {
-          "label": "NBO 航线检索",
-          "href": "routes.html#q=NBO",
-          "kind": "route"
-        }
-      ],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 2,
-      "serviceType": ""
-    },
-    {
-      "id": "2026-12-17-1fe27013",
-      "title": "Chapman Freeborn 发布人道主义应急空运指南：呼吁危机前建立包机运力预案",
-      "rawTitle": "Chapman Freeborn: How humanitarian organisations can plan airlifts before a crisis",
-      "summary": "Payload Asia 报道，Chapman Freeborn 结合应急救援实战经验建议国际人道主义机构在灾害危机发生前预先评估可用宽窄体货机机型、备降机场跑道装卸条件与包机成本基线，以缩短突发危机初期的物资起运响应时间。",
-      "highlight": "突发救灾包机往往在 24–48 小时内临时抽调市场现货 B747F / B777F / Il-76 运力。",
-      "category": "市场与货代",
-      "region": "中国与亚太",
-      "statusTag": "已生效/实飞",
-      "publishedUtc": "2026-12-17T07:26:33Z",
-      "publishedDate": "2026-12-17",
-      "publishedBjt": "2026-12-17 15:26",
-      "pubTs": 1797492393,
-      "airports": [],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Payload Asia",
-          "url": "https://payloadasia.com/2026/12/chapman-freeborn-humanitarian-organisations-plan-airlifts-before-crisis/",
-          "date": "2026-12-17",
-          "direct": true,
-          "social": false
-        }
-      ],
-      "sourceCount": 1,
-      "jumps": [],
-      "curated": true,
-      "isSocialLead": false,
-      "independentSourceCount": 1,
-      "serviceType": ""
     }
   ]
 };
