@@ -1,16 +1,111 @@
 /* FRZ- Bot 增量快讯数据源（与 daily-news-data.js 实时联动去重；不被 daily-cargo-news.yml 覆盖） */
 window.BOT_NEWS_DATA = {
   "schemaVersion": "1.1",
-  "updatedAtUtc": "2026-12-26T00:34:15Z",
-  "updatedAtBjt": "2026-12-26 08:34",
+  "updatedAtUtc": "2026-12-27T00:33:22Z",
+  "updatedAtBjt": "2026-12-27 08:33",
   "timezone": "Asia/Shanghai",
   "maxFreshnessHours": 36,
   "stats": {
-    "keptIncremental": 76,
+    "keptIncremental": 79,
     "baselineDedupHidden": 28,
     "filteredUnverified": 11
   },
   "items": [
+    {
+      "id": "2026-12-26-riyadh-intercepted-missile-debris-casualties",
+      "date": "2026-12-26",
+      "publishedBjt": "2026-12-26 22:35",
+      "title": "沙特民防称利雅得遭拦截的胡塞巡航导弹残骸造成2人死亡、24人受伤",
+      "summary": "沙特通讯社12月26日报道，民防总局称，胡塞武装周六射向利雅得的一枚巡航导弹被拦截摧毁后，坠落残骸造成2名女性死亡，一人为埃及籍、一人为叙利亚籍，另有24人受伤，其中8名沙特人，并对民宅造成有限损坏。报道所标时间为当地17:35、格林尼治14:35，即北京时间12月26日22:35。路透称，这是10月以来利雅得首次有与战事相关的死亡。民防声明没有说残骸落在机场，也没有机场关闭公告。",
+      "highlight": "未见因此关闭机场的公告；利雅得机场是否受影响不能由这份民防声明推出。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "沙特通讯社：民防公布伤亡",
+          "url": "https://www.spa.gov.sa/en/N2765327"
+        },
+        {
+          "name": "路透：利雅得两人死于拦截导弹残骸",
+          "url": "https://www.reuters.com/world/middle-east/two-women-killed-by-shrapnel-intercepted-houthi-missile-riyadh-region-saudi-2026-12-26/"
+        },
+        {
+          "name": "半岛电视台：残骸致死",
+          "url": "https://www.aljazeera.com/news/2026/12/26/missile-debris-kills-two-women-in-riyadh-as-yemen-fighting-intensifies"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-beirut-airport-flights-suspended-sunday-morning",
+      "date": "2026-12-26",
+      "publishedBjt": "2026-12-26",
+      "title": "贝鲁特机场宣布12月27日当地时间06:00至12:00暂停所有进出港航班",
+      "summary": "黎巴嫩民航局和贝鲁特机场方面周六晚发表声明，因示威者封锁通往拉菲克·哈里里国际机场的道路，机组、航司员工和机场工作人员无法到达工作岗位，被迫暂停12月27日周日当地时间06:00至12:00，即北京时间12:00至18:00，所有进出港航班。这是道路封锁引发的运行暂停，不是机场遭袭。路透称，中东航空取消了30多班周日进出港航班；法新社称，中东航空周六晚宣布取消36班进出贝鲁特的航班。两个数字口径不同。12月23日早上贝鲁特机场进出道路也曾被封，当时没有空侧关闭；这次是新的封路，并且当局已宣布周日上午停航。",
+      "highlight": "停航窗口为北京时间12月27日12:00至18:00，进出贝鲁特的航班在该时段暂停。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "BEY"
+      ],
+      "carriers": [
+        "中东航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "L'Orient Today：周日上午暂停所有航班",
+          "url": "https://today.lorientlejour.com/article/1558898/all-flights-to-and-from-beirut-airport-suspended-sunday-morning.html"
+        },
+        {
+          "name": "Arab News 转载法新社：周日上午停航",
+          "url": "https://www.arabnews.com/middle-east/beirut-airport-suspends-sunday-morning-flights-due-to-hezbollah-protests-3017849"
+        },
+        {
+          "name": "路透：机场外静坐并取消航班",
+          "url": "https://www.reuters.com/world/middle-east/hezbollah-stages-longest-sit-in-yet-outside-beirut-airport-disrupting-travelers-2026-12-26/"
+        },
+        {
+          "name": "新华社：周日暂停6小时",
+          "url": "https://english.news.cn/20261227/3cd536d2965645699fbae7e314e9c100/c.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-coalition-action-four-vessels-ras-isa",
+      "date": "2026-12-26",
+      "publishedBjt": "2026-12-26",
+      "title": "沙特主导联军称12月26日对4艘被指为胡塞走私物资的船只采取行动",
+      "summary": "沙特通讯社12月26日报道，联军发言人图尔基·马利基称，联合部队司令部周六对4艘向胡塞控制的拉斯伊萨港走私和运送重要物资的船只采取了行动。声明称这些船违反联合国核查与检查机制，未经许可进入也门领海并停留在锚地。声明没有写明是打击、扣押还是其他措施。半岛电视台也写发言人没有说明采取了什么行动。12月25日拉斯伊萨港一艘准备卸油的船只遭空袭，是另一事件。",
+      "highlight": "声明未说明具体措施，不能写成击沉或击毁。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "沙特通讯社：联军称处理4艘船",
+          "url": "https://www.spa.gov.sa/N2765331"
+        },
+        {
+          "name": "Arab News：联军对4艘船采取行动",
+          "url": "https://www.arabnews.com/saudi-arabia/coalition-takes-action-against-four-vessels-accused-of-smuggling-supplies-to-houthis-3017861"
+        },
+        {
+          "name": "半岛电视台：发言人未说明具体行动",
+          "url": "https://www.aljazeera.com/news/2026/12/26/missile-debris-kills-two-women-in-riyadh-as-yemen-fighting-intensifies"
+        }
+      ]
+    },
     {
       "id": "2026-12-25-ukmto-270-26-jubail-tanker-projectile",
       "date": "2026-12-25",
