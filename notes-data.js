@@ -1,5 +1,244 @@
 window.NOTES_DATA = [
   {
+    "id": "2026-12-ek-coe-rigid-piercing-cargo",
+    "title": "EK Rigid Cargo（坚硬刚性货物）与 Piercing（穿透性货物）预先审批标准（V1.2.1）",
+    "date": "2026-12-28",
+    "category": "口岸实操",
+    "summary": "阿联酋航空货运（EK）运营工程部（COE）预先批准（Pre-approval）标准完整整理：涵盖需预先批准货物（a–g）、货代报批必填四项资料、不可接受与可接受包装照片示例，以及免于预先批准的货物范围（i–v）。",
+    "airports": [
+      "DXB",
+      "DWC"
+    ],
+    "tags": [
+      "EK",
+      "阿联酋航空货运",
+      "176",
+      "EK COE",
+      "Rigid Cargo",
+      "Piercing Cargo",
+      "PGA"
+    ],
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "以下货物需要从阿联酋货运（运营工程部）预先批准（COMMODITIES THAT REQUIRE EK COE APPROVAL）"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Item",
+          "适用货物\nApplicable Commodity",
+          "规则标准\nDetails"
+        ],
+        "rows": [
+          [
+            "a.",
+            "汽车\nVehicles",
+            "符合以下一项或多项条件的汽车运输：\nAutomobile shipments meeting one or more of the following conditions:"
+          ],
+          [
+            "a(i).",
+            "汽车\nVehicles",
+            "汽车尺寸 - 长度（Length）超过 584 cm 和/或 宽度（Width）超过 238 cm 和/或 高度（Height）超过 221 cm\nDimensions exceeding Length 584 cm (230 inches) and/or Width 238 cm (94 inches) and/or Height 221 cm (87 inches);"
+          ],
+          [
+            "a(ii).",
+            "汽车\nVehicles",
+            "汽车单辆超过 4,800 kg\nGross Weight exceeding 4800 kg (10582 lbs.);"
+          ],
+          [
+            "a(iii).",
+            "汽车\nVehicles",
+            "超过 11 辆汽车装载在同一架货机（Freighter）上，需要 EK COE approval\nWhen there are more than 11 automobiles to be carried on a single freighter aircraft."
+          ],
+          [
+            "b(i)",
+            "任何货物 · 重量\nAny commodity - weight per piece",
+            "每件等于或超过 2,000 kg\nAny shipment weighing equal or more than 2000 kg (4409 lbs.) per individual piece."
+          ],
+          [
+            "b(ii)",
+            "任何货物 · 长度\nAny commodity - Length",
+            "长度（Length）超过 606 cm（238.5 inch）和/或\nLength more than 606 cm (238.5 inches) and/or"
+          ],
+          [
+            "b(ii)",
+            "任何货物 · 宽度\nAny commodity - Width",
+            "宽度（Width）超过 244 cm（96 inch）和/或\nWidth more than 244 cm (96 inches) and/or"
+          ],
+          [
+            "b(ii)",
+            "任何货物 · 高度\nAny commodity - Height",
+            "高度（Height）超过 290 cm（114.1 inch）\nHeight more than 290 cm (114.1 inches);"
+          ],
+          [
+            "c.",
+            "飞机引擎 / 无人机\nAircraft Engine / Drones",
+            "飞机引擎（Aircraft Engine）/ 无人机（Drone）等于或超过 1,000 kg\nAny Aircraft Engine / drone ≥ 1000 kg / 2205 lbs."
+          ],
+          [
+            "d.",
+            "任何货物\nAny Commodity",
+            "任何货件超过飞机的结构线性负载限制或面积负载限制的货物\nAny cargo exceeding the linear load or area load limitation of aircraft structure."
+          ],
+          [
+            "e.",
+            "液体货物\nLiquid Shipment",
+            "当一架货机（Freighter）运送总重量超过 42,000 kg 的液体货物（IBC、圆桶、罐等）\nWhen there are liquid shipments (in IBC, drums, jerrican, etc.) with a combined total weight exceeding 42,000 kg to be carried in a freighter aircraft."
+          ],
+          [
+            "f.",
+            "穿透性货物\nPiercing Cargo",
+            "穿透性货物（Piercing Cargo）具有尖刺或穿透性质的货物，例如：i. 金属棒（Metal Rods）；ii. 管类（Pipes）；iii. 长身结构建材（structural extrusions）；iv. 长金属横梁（long fabricated metal beams）；v. 油田 / 矿业设备（oilfield or mining equipment）；vi. 或任何类似性质的货物等\nAny cargo that is of a piercing or penetrating nature (Piercing Cargo), such as metal rods, pipes, poles, structural extrusions, long fabricated metal beams, other long fabricated structural sections, oilfield, mining equipment, etc."
+          ],
+          [
+            "g.",
+            "坚硬刚性货物（每件 ≥ 1,000 kg）\nRigid Cargo",
+            "由一个或多个物品组成的任何货件，这些物品在承受达到极限载荷时不会逐渐贴合飞机轮廓（坚硬刚性货物 - Rigid Cargo），及每件等于或超过 1,000 kg\nAny cargo consisting of an item or items, which will not progressively conform to the airplane contour when subjected to loads up to limit load (Rigid Cargo) and weighing 1000kgs and above."
+          ]
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "货代请提供货物详细信息（Agent please provide below details for EK COE Approval）"
+      },
+      {
+        "type": "p",
+        "text": "货代请提供货物详细信息，包括但不限于（Agent please provide below details for EK COE Approval）："
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          {
+            "lead": "商品 / 商品性质，附照片：",
+            "text": "Commodity Name with photos."
+          },
+          {
+            "lead": "总共件数 / 每件重量和尺寸：",
+            "text": "Total Pieces and the dimensions and weight of each piece."
+          },
+          {
+            "lead": "包装类型，附照片（外观、内观）：",
+            "text": "Packing Type with Outer Appearance and Inner Appearance Photos."
+          },
+          {
+            "lead": "可堆叠与否：",
+            "text": "Stackable or not."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "tone": "reject",
+        "badge": "✕",
+        "cols": 2,
+        "title": "不可接受的示例",
+        "images": [
+          {
+            "src": "media/notes/ek-coe-unacceptable-1.webp",
+            "width": 204,
+            "height": 205,
+            "alt": "不可接受示例 1：管材端头无加厚防穿刺挡板及纵向限位"
+          },
+          {
+            "src": "media/notes/ek-coe-unacceptable-2.webp",
+            "width": 564,
+            "height": 196,
+            "alt": "不可接受示例 2：长金属杆件仅裹软泡棉且尖端裸露外伸"
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "tone": "accept",
+        "badge": "✓",
+        "cols": 3,
+        "title": "可接受的示例",
+        "images": [
+          {
+            "src": "media/notes/ek-coe-acceptable-1.webp",
+            "width": 300,
+            "height": 190,
+            "alt": "可接受示例 1：木箱端头多层实木防穿刺挡板与两侧木块限位"
+          },
+          {
+            "src": "media/notes/ek-coe-acceptable-2.webp",
+            "width": 371,
+            "height": 186,
+            "alt": "可接受示例 2：木箱四周高密度泡沫满填缓冲限位"
+          },
+          {
+            "src": "media/notes/ek-coe-acceptable-3.webp",
+            "width": 207,
+            "height": 182,
+            "alt": "可接受示例 3：长木箱全程等距横向木档卡固"
+          },
+          {
+            "src": "media/notes/ek-coe-open-crate-sample.webp",
+            "width": 955,
+            "height": 1176,
+            "tall": true,
+            "alt": "可接受示例 4：合盖前透明膜裸露管体、前端护帽、白色弧形鞍座与右侧木箱顶盖同框"
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "以下货物不需要阿联酋货运（运营工程部）预先批准（COMMODITIES THAT DO NOT REQUIRE EK COE APPROVAL）"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Item",
+          "适用货物\nApplicable Commodity",
+          "规则标准\nDetails"
+        ],
+        "rows": [
+          [
+            "i.",
+            "汽车\nVehicles - Passenger cars",
+            "一般尺寸 4,800 kg 以下的所有客车\nAll passenger cars with usual dimensions below 4800 KG"
+          ],
+          [
+            "ii.",
+            "普通货物\nGeneral Cargo",
+            "所有重量低于 2,000 kg 的普通货物\nAll general cargo weighing below 2000 KG"
+          ],
+          [
+            "iii.",
+            "坚硬刚性货物\nRigid Cargo",
+            "所有每件重量低于 1,000 kg 的坚硬刚性货物\nAll rigid cargo weighing below 1000 KG per piece"
+          ],
+          [
+            "iv.",
+            "所有尺寸\nAll Dimensions",
+            "所有尺寸 - 如果不超过 PGA 尺寸（长 606 cm / 宽 244 cm / 高 290 cm）\nAll dimensions if it's not exceeding PGA size length 606 CM / width 244 CM / height 290 CM"
+          ],
+          [
+            "v.",
+            "液体货物\nLiquid Shipment",
+            "当一架货机（Freighter）运送总重量低于 42,000 kg 的液体货物（IBC、圆桶、罐等）\nAll liquid shipments on a single freighter below 42,000 KG"
+          ]
+        ]
+      },
+      {
+        "type": "links",
+        "items": [
+          {
+            "text": "查看 EK（176）DXB / DWC 航线专馆 →",
+            "href": "carriers/ek.html",
+            "variant": "primary"
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "来源说明：EK Rigid Cargo (坚硬刚性货物) and Piercing (穿透性货物) 中文译本 V1.2.1（只供参考）。"
+      }
+    ]
+  },
+  {
     "id": "2026-12-28-f1-six-garages",
     "title": "一支F1车队，为什么要买六套一样的车库设备？",
     "date": "2026-12-28",

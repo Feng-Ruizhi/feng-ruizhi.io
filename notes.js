@@ -15,6 +15,14 @@
     const parts = [];
     if (block.text) parts.push(block.text);
     if (block.title) parts.push(block.title);
+    if (block.caption) parts.push(block.caption);
+    if (block.alt) parts.push(block.alt);
+    if (Array.isArray(block.images)) {
+      block.images.forEach(im => {
+        if (im && im.caption) parts.push(im.caption);
+        if (im && im.alt) parts.push(im.alt);
+      });
+    }
     if (Array.isArray(block.headers)) parts.push(block.headers.join(' '));
     if (Array.isArray(block.rows)) {
       block.rows.forEach(row => {
@@ -198,9 +206,27 @@
       if (block.compact || (block.headers.length <= 3 && block.rows.every(r => Array.isArray(r) && r.every(c => String(c || '').length <= 14)))) {
         table.style.minWidth = '0';
       }
+      const appendMultiline = (cellNode, raw) => {
+        const lines = String(raw ?? '').split('\n');
+        lines.forEach((ln, idx) => {
+          if (idx > 0) cellNode.append(document.createElement('br'));
+          const isEn = idx === lines.length - 1 && lines.length > 1 && /^[A-Za-z0-9("'≥(]/.test(ln.trim());
+          if (isEn) {
+            const sub = el('span', ln, 'reader-cell-sub');
+            cellNode.append(sub);
+          } else {
+            cellNode.append(document.createTextNode(ln));
+          }
+        });
+      };
+
       const thead = document.createElement('thead');
       const headTr = document.createElement('tr');
-      block.headers.forEach(h => headTr.append(el('th', h)));
+      block.headers.forEach(h => {
+        const th = document.createElement('th');
+        appendMultiline(th, h);
+        headTr.append(th);
+      });
       thead.append(headTr);
       table.append(thead);
 
@@ -208,7 +234,11 @@
       block.rows.forEach(r => {
         if (!Array.isArray(r)) return;
         const tr = document.createElement('tr');
-        r.forEach(cell => tr.append(el('td', cell)));
+        r.forEach(cell => {
+          const td = document.createElement('td');
+          appendMultiline(td, cell);
+          tr.append(td);
+        });
         tbody.append(tr);
       });
       table.append(tbody);
@@ -227,6 +257,57 @@
         box.append(ul);
       }
       body.append(box);
+      return;
+    }
+    if ((block.type === 'image' || block.type === 'figure') && block.src) {
+      const fig = el('figure', undefined, 'reader-figure');
+      const img = document.createElement('img');
+      img.src = block.src;
+      img.alt = block.alt || block.caption || '';
+      if (block.width) img.width = block.width;
+      if (block.height) img.height = block.height;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      fig.append(img);
+      if (block.caption) {
+        fig.append(el('figcaption', block.caption, 'reader-figcaption'));
+      }
+      body.append(fig);
+      return;
+    }
+    if (block.type === 'gallery' && Array.isArray(block.images) && block.images.length) {
+      const toneCls = block.tone === 'reject' ? 'is-reject' : (block.tone === 'accept' ? 'is-accept' : '');
+      const panel = el('div', undefined, `reader-gallery ${toneCls}`.trim());
+      if (block.title) {
+        const head = el('div', undefined, 'reader-gallery-head');
+        if (block.badge) head.append(el('span', block.badge, 'reader-gallery-icon'));
+        head.append(el('strong', block.title));
+        panel.append(head);
+      }
+      const grid = el('div', undefined, `reader-gallery-grid cols-${Math.min(block.cols || block.images.length, 3)}`);
+      block.images.forEach(item => {
+        if (!item || !item.src) return;
+        const card = el('figure', undefined, item.tall ? 'reader-gallery-item is-tall' : 'reader-gallery-item');
+        const frame = el('div', undefined, 'reader-gallery-frame');
+        const img = document.createElement('img');
+        img.src = item.src;
+        img.alt = item.alt || item.caption || block.title || '';
+        if (item.width) img.width = item.width;
+        if (item.height) img.height = item.height;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        frame.append(img);
+        if (block.badge) {
+          frame.append(el('span', block.badge, 'reader-corner-mark'));
+        }
+        card.append(frame);
+        if (item.caption) {
+          card.append(el('figcaption', item.caption, 'reader-gallery-cap'));
+        }
+        grid.append(card);
+      });
+      panel.append(grid);
+      body.append(panel);
       return;
     }
     if (block.text) {

@@ -15,8 +15,151 @@
   <meta property="og:url" content="https://fengruizhi.cc/notes.html">
   <meta property="og:type" content="website">
   <style>
+    .reader-cell-sub {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .reader-figure {
+      margin: 22px 0 24px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background-color: var(--surface);
+    }
+    .reader-figure img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      max-height: 520px;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+    .reader-figcaption {
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px dashed var(--line);
+      font-size: var(--text-sm);
+      line-height: 1.68;
+      color: var(--muted);
+    }
+    .reader-gallery {
+      margin: 18px 0 22px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background-color: var(--surface);
+    }
+    .reader-gallery.is-reject {
+      border-color: #FECACA;
+      background-color: #FEF2F2;
+    }
+    .reader-gallery.is-accept {
+      border-color: #BBF7D0;
+      background-color: #F0FDF4;
+    }
+    .reader-gallery-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .reader-gallery-icon,
+    .reader-corner-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      background-color: var(--muted);
+      flex: 0 0 auto;
+    }
+    .reader-gallery.is-reject .reader-gallery-icon,
+    .reader-gallery.is-reject .reader-corner-mark {
+      background-color: #DC2626;
+    }
+    .reader-gallery.is-accept .reader-gallery-icon,
+    .reader-gallery.is-accept .reader-corner-mark {
+      background-color: #16A34A;
+    }
+    .reader-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+    .reader-gallery-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .reader-gallery-item {
+      margin: 0;
+      background-color: #FFFFFF;
+      border: 1px solid rgba(15, 28, 46, 0.1);
+      border-radius: 8px;
+      padding: 8px;
+    }
+    .reader-gallery-item.is-tall {
+      grid-column: 1 / -1;
+    }
+    .reader-gallery-frame {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #F8FAFC;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .reader-gallery-frame img {
+      display: block;
+      width: 100%;
+      height: 185px;
+      object-fit: contain;
+    }
+    .reader-gallery-item.is-tall .reader-gallery-frame img {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 460px;
+    }
+    .reader-corner-mark {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+    }
+    .reader-gallery-cap {
+      margin-top: 7px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
     @media (max-width: 600px) {
       .notes-toolbar .segmented label:first-child { grid-column: 1 / -1; }
+      .reader-figure, .reader-gallery { padding: 12px; }
+      .reader-figure img { max-height: none; width: 100%; }
+      .reader-gallery-grid, .reader-gallery-grid.cols-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .reader-gallery-frame img {
+        height: auto;
+        max-height: 240px;
+      }
+      .reader-gallery-item.is-tall .reader-gallery-frame img {
+        width: 100%;
+        max-height: none;
+      }
     }
   </style>
 </head>
@@ -93,8 +236,8 @@
     </div>
   </footer>
 
-  <script src="notes-data.js?v=e8fa208f730b" defer></script>
-  <script src="notes.js?v=20261225-1" defer></script>
+  <script src="notes-data.js?v=c1d91969ee03" defer></script>
+  <script src="notes.js?v=20261228-2" defer></script>
   <script src="feedback-board.js?v=20261225-4" defer></script>
   <script src="site-analytics.js?v=20261220-2" defer></script>
 </body>
