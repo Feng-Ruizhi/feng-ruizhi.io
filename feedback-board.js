@@ -8,6 +8,14 @@
   /* 近期已核实入库的真实数据校准记录（严禁编造虚构航班或虚构署名） */
   var CALIBRATION_LOG = [
     {
+      date: "2026-12-28",
+      scope: "YG (860)",
+      tag: "新专馆并网与转场校准",
+      tone: "blue",
+      title: "圆通航空 (YG·860) 专馆并网：12 架全侧门机队、JNH 东方天地港宽体转场与三口岸出境网络入库",
+      detail: "新增 YG(860) 时刻专馆（在册 12 架纯侧货门 Freighter：当期国际活跃 2×B767-300BDSF 宽体 B-221F/B-221H + 5×B757-200PCF 窄体 PAG 板，0 客机 belly；标注 B-2859 已改挂 B-MBV 调赴 MFM、B-2862 已转 CO）；收录大陆 KMG / WNZ / JNH 三口岸直飞南亚（DAC/KHI/DEL/LHE/MAA）与 ICN/MNL 共 8 条出境正班（排 30/W · W52 完飞 29/W），隔离 HGH 历史残留空槽与圣诞暂停的 JNH→BUD 间歇欧线。"
+    },
+    {
       date: "2026-12-23",
       scope: "JG (619)",
       tag: "新专馆并网与代码校准",
@@ -695,7 +703,7 @@
         '<div class="frz-fb-body">' +
           '<div class="frz-fb-pane" id="frzFbPaneBoard" role="tabpanel">' +
             '<div class="frz-fb-strip">' +
-              '<span class="frz-fb-stat-pill is-good">在库 39 家航司集团持续核验</span>' +
+              '<span class="frz-fb-stat-pill is-good">在库 40 家航司集团持续核验</span>' +
               '<span class="frz-fb-stat-pill">核实即更 · 支持署名或匿名致谢</span>' +
               '<span class="frz-fb-stat-pill">免登录零门槛</span>' +
             '</div>' +
