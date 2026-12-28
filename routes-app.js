@@ -963,6 +963,12 @@
     const hNeed = state.cargoHeightCm > 0 ? state.cargoHeightCm : 0;
     const hasFitSet = state.fitAcSet && state.fitAcSet.size > 0;
     if (!hNeed && !hasFitSet) return true;
+    const hasUnconfirmedSpa = gauge === 'SPA_TBD' || (Array.isArray(acList) && acList.some(function (a) { return /SPA/.test(String(a)); }));
+    if (hasUnconfirmedSpa) {
+      if (hNeed > 244) return false;
+      if (hasFitSet && state.fitAcSet.size === 1 && state.fitAcSet.has('B747F')) return false;
+      return true;
+    }
     const hasSurfaceRfs = gauge === 'RFS' || (Array.isArray(acList) && acList.indexOf('RFS') !== -1);
     if (hasSurfaceRfs) {
       // 保税卡车 RFS 头程（如 CAN*→SZX/HKG）受厢式滚轮卡车净高（~240cm）及车厢宽度长度约束，不可承接仅限 B747F 鼻门或超高件
@@ -1058,12 +1064,12 @@
         shortCap: '二程保税卡转'
       };
     }
-    if (spoke.op === 'SPA' && spoke.gauge === 'NB') {
+    if (spoke.op === 'SPA' || spoke.gauge === 'SPA_TBD') {
       return {
-        e2eLevel: 'NB',
-        e2eLabel: '二程外航 SPA 联运（窄体散舱为主 · 禁盲接宽体大板）',
-        e2eClass: 'badge-warn',
-        shortCap: '外航SPA散舱'
+        e2eLevel: 'SPA_TBD',
+        e2eLabel: '二程外航 SPA 联运（可接宽/窄体货机主舱或客腹 · 收板前必核二程航司与板高）',
+        e2eClass: 'badge-caution',
+        shortCap: '外航SPA·待核机型'
       };
     }
     if (hasFeedFWide && spoke.gauge === 'F_WIDE') {
@@ -1343,7 +1349,7 @@
   });
 
   const SVC_ORDER = { 'F': 3, 'WB': 2, 'NB': 1 };
-  const E2E_ORDER = { 'MAIN_DECK': 5, 'WB_TO_F': 4, 'F_NARROW': 3.5, 'F_TO_WB': 3, 'WIDE_ULD': 2, 'RFS_FEED': 1.5, 'RFS': 1.4, 'NB': 1 };
+  const E2E_ORDER = { 'MAIN_DECK': 5, 'WB_TO_F': 4, 'F_NARROW': 3.5, 'F_TO_WB': 3, 'WIDE_ULD': 2, 'RFS_FEED': 1.5, 'SPA_TBD': 1.45, 'RFS': 1.4, 'NB': 1 };
 
   function computeFilteredResults() {
     const rawTrimmed = state.query.trim();
@@ -1968,8 +1974,8 @@
     if (gauge === 'RFS') {
       return '<span class="svc-tag is-nb">保税卡转 RFS</span>';
     }
-    if (op === 'SPA' && service !== 'F') {
-      return '<span class="svc-tag is-nb">外航 SPA 联运</span>';
+    if (gauge === 'SPA_TBD' || (op === 'SPA' && service !== 'F')) {
+      return '<span class="svc-tag is-wb">外航 SPA（待核机型）</span>';
     }
     if (service === 'F') {
       if (nose && noseMixed) {
@@ -2527,7 +2533,7 @@
         } else if (a7HasFWide) {
           transferWarn = '<div class="transfer-tag">NLU 高原母港空转 3/W（A7 自营 A330-202P2F 西向首段实飞 2–3/W 限装 Q6 <=2.44m；接 PMC/PAG 整板前必书面锁本牌 A7961/967 主舱顺带而非拆转国内客班）</div>';
         } else {
-          transferWarn = '<div class="transfer-tag is-truck">NLU 转 480 外航 SPA 二程联运（A7 自有机队 0/W 飞拉美加勒比；二程多为 B737/A320 单通道窄体散舱或经 PTY/BOG 二转，严禁盲接宽体高板，必核 SPA 承运航司与单件限尺）</div>';
+          transferWarn = '<div class="transfer-tag is-truck">NLU 转 480 外航 SPA 二程联运（A7 自有机队 0/W 飞中南美；NLU 同场具备 QT/6R/M7 宽体 A330F、经 MIA 转 QT/M6/UC 宽体主舱、经 PTY 转 WH B737F 单通道主舱及区域客腹，收大板前必核二程 SPA 航司代码与板高边界）</div>';
         }
       } else if (hg.carrier === 'M7') {
         transferWarn = '<div class="transfer-tag">NLU 高原母港（2,242m）全系 EFW A330P2F 纯侧货门空侧同场衔接（限装 Q6 <=2.44m 无鼻门；二程 LIM/PTY/SCL→UIO 及 MYC→VCP 为同机串飞共舱，SCL 等班次须逐票确认衔接日）</div>';
@@ -2789,7 +2795,9 @@
 
       const hubBottleneckUldIds = (best.e2eLevel === 'WB_TO_F')
         ? ['B777_PAX']
-        : ((best.e2eLevel === 'NB') ? ['A320_PAX'] : mapRouteAcListToUldIds(best.spokeService, best.spokeNose, best.spokeGauge, best.spokeAc));
+        : ((best.e2eLevel === 'SPA_TBD')
+          ? ['A330F', 'B767F', 'B737F']
+          : ((best.e2eLevel === 'NB') ? ['A320_PAX'] : mapRouteAcListToUldIds(best.spokeService, best.spokeNose, best.spokeGauge, best.spokeAc)));
       const hubUldHref = buildRouteUldHref(hubBottleneckUldIds);
 
       const trClasses = [];
