@@ -836,7 +836,7 @@
       "icao": "KAC",
       "cn": "科威特航空",
       "en": "Kuwait Airways",
-      "page": "awb.html#q=229",
+      "page": "carriers/ku.html",
       "portalUrl": "https://fengruizhi.cc/awb.html#q=229",
       "portalName": "科威特航空 运单查询参考"
     },

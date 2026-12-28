@@ -290,6 +290,7 @@
     '7L': { carrier: '7L' }, 'AZG': { carrier: '7L' }, '丝绸之路': { carrier: '7L' }, '丝绸之路航空': { carrier: '7L' }, '丝绸之路西部': { carrier: '7L' }, '丝绸之路西部航空': { carrier: '7L' }, 'SILK WAY': { carrier: '7L' }, 'SILK WAY WEST': { carrier: '7L' },
     'BR': { carrier: 'BR' }, 'EVA': { carrier: 'BR' }, '长荣': { carrier: 'BR' }, '长荣航空': { carrier: 'BR' }, '长荣货运': { carrier: 'BR' }, 'EVA AIR': { carrier: 'BR' },
     'SV': { carrier: 'SV' }, 'SVA': { carrier: 'SV' }, '沙特航': { carrier: 'SV' }, '沙特航空': { carrier: 'SV' }, '沙特货运': { carrier: 'SV' }, 'SAUDIA': { carrier: 'SV' },
+    'KU': { carrier: 'KU' }, 'KAC': { carrier: 'KU' }, '229': { carrier: 'KU', awb: '229' }, '科航': { carrier: 'KU' }, '科威特航空': { carrier: 'KU' }, '科威特货运': { carrier: 'KU' }, 'KUWAIT AIRWAYS': { carrier: 'KU' },
     'CX': { carrier: 'CX' }, 'CPA': { carrier: 'CX' }, 'AHK': { carrier: 'CX' }, '国泰': { carrier: 'CX' }, '国泰航空': { carrier: 'CX' }, '国泰货运': { carrier: 'CX' }, '华民': { carrier: 'CX' }, '华民航空': { carrier: 'CX' }, 'CATHAY': { carrier: 'CX' }, 'CATHAY CARGO': { carrier: 'CX' },
     'KJ': { carrier: 'KJ' }, 'AIH': { carrier: 'KJ' }, '仁川航空': { carrier: 'KJ' }, '仁川货运': { carrier: 'KJ' }, 'AIR INCHEON': { carrier: 'KJ' },
     'NH_KZ': { carrier: 'NH_KZ' }, 'NH/KZ': { carrier: 'NH_KZ' }, 'NH': { carrier: 'NH_KZ', awb: '205' }, 'ANA': { carrier: 'NH_KZ' }, '全日空': { carrier: 'NH_KZ' },
@@ -2566,6 +2567,19 @@
         transferWarn = '<div class="transfer-tag">TPE 主枢纽空侧同场中转（9 架 B777F 主舱 + 宽体腹舱；SHA→TSA 与 PVG/HKG/MFM→KHH 副枢纽已隔离）</div>';
       } else if (hg.carrier === 'SV') {
         transferWarn = '<div class="transfer-tag">' + esc(hg.hub) + ' 枢纽同场空侧衔接（严分沙特 RUH / JED / DMM 三城同场配接，未做跨城混拼）</div>';
+      } else if (hg.carrier === 'KU') {
+        const kuHasWb = hg.tracks.some(function (t) { return t.spokeGauge === 'WB' || t.spokeService === 'WB'; });
+        const kuHasNb = hg.tracks.some(function (t) { return t.spokeGauge === 'NB' || t.spokeService === 'NB'; });
+        const kuEuOvernight = ['LHR', 'CDG', 'MXP', 'MAN', 'FCO', 'MAD', 'BCN', 'GVA', 'AMS', 'CMN', 'FRA', 'MUC'].indexOf(hg.dest) !== -1;
+        if (!kuHasWb && kuHasNb) {
+          transferWarn = '<div class="transfer-tag is-truck">KWI (T4) 母港转单通道窄体散货舱（无宽体 PMC/PAG 板位，头程整板须拆板或仅接小件散箱' + (kuEuOvernight ? '；早班早于 KU420 落地必隔夜' : '') + '）</div>';
+        } else if (kuHasWb && kuHasNb) {
+          transferWarn = '<div class="transfer-tag">KWI (T4) 单枢纽同场中转（0 货机；二程含宽体与窄体混排，装 PMC 大板必锁宽体班号' + ((hg.dest === 'JED' || hg.dest === 'CAI') ? '；下午宽体班可同日顺接 KU420' : '') + '）</div>';
+        } else if (kuEuOvernight) {
+          transferWarn = '<div class="transfer-tag">KWI (T4) 单枢纽宽体空侧同场中转（0 货机，下舱限高 ~158–160cm；二程早班 05:00–09:40 早于 KU420 09:45 落地，须在 KWI 隔夜 19–47h）</div>';
+        } else {
+          transferWarn = '<div class="transfer-tag">KWI (T4) 单枢纽宽体空侧同场中转（0 货机，全段双通道下舱限高 ~158–160cm，免跨场陆运）</div>';
+        }
       } else if (hg.carrier === 'CX') {
         transferWarn = '<div class="transfer-tag">HKG 超级母港空侧同场中转（20 架鼻门 B747F 主舱 + 142 架宽体腹舱；CSX/HAK/TAO/WNZ/XIY 头程为 A321neo 窄体，华民 AHK A330F 无鼻门）</div>';
       } else if (hg.carrier === 'KJ') {
@@ -3189,7 +3203,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'HFE', 'NNG', 'NTG', 'XMN', 'FOC', 'URC', 'LHW', 'SJW', 'TAS', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'CAI', 'ADD', 'KUL', 'PEN', 'KCH', 'BKI', 'SIN', 'CRK', 'ICN', 'NRT', 'HND', 'KIX', 'NGO', 'TPE', 'KTI', 'CGN', 'LEJ', 'EMA', 'OST', 'HHN', 'CWL', 'FRA', 'MUC', 'VIE', 'BEG', 'BSL', 'OTP', 'ALA', 'KGF', 'GYD', 'CDG', 'AMS', 'LGG', 'ZAZ', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'RFD', 'DFW', 'LAX', 'ONT', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'MTY', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'LIM', 'PTY', 'SDQ', 'SJO', 'GUA', 'MYC', 'SCL', 'EZE', 'SYD', 'WSI'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'HFE', 'NNG', 'NTG', 'XMN', 'FOC', 'URC', 'LHW', 'SJW', 'TAS', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'KWI', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'CAI', 'SPX', 'ADD', 'KUL', 'PEN', 'KCH', 'BKI', 'SIN', 'CRK', 'ICN', 'NRT', 'HND', 'KIX', 'NGO', 'TPE', 'KTI', 'CGN', 'LEJ', 'EMA', 'OST', 'HHN', 'CWL', 'FRA', 'MUC', 'VIE', 'BEG', 'BSL', 'OTP', 'ALA', 'KGF', 'GYD', 'CDG', 'AMS', 'LGG', 'ZAZ', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'RFD', 'DFW', 'LAX', 'ONT', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'MTY', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'LIM', 'PTY', 'SDQ', 'SJO', 'GUA', 'MYC', 'SCL', 'EZE', 'SYD', 'WSI'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;

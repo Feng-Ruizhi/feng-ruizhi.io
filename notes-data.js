@@ -1340,7 +1340,7 @@ window.NOTES_DATA = [
         "type": "links",
         "items": [
           {
-            "text": "进入全球航线库查 38 大航司时刻表 →",
+            "text": "进入全球航线库查 39 大航司时刻表 →",
             "href": "routes.html",
             "variant": "primary"
           },
@@ -3122,7 +3122,7 @@ window.NOTES_DATA = [
             "variant": "primary"
           },
           {
-            "text": "去全球航线库看 38 航司直飞与第六航权 →",
+            "text": "去全球航线库看 39 航司直飞与第六航权 →",
             "href": "routes.html",
             "variant": "secondary"
           }
@@ -3361,7 +3361,7 @@ window.NOTES_DATA = [
         "type": "links",
         "items": [
           {
-            "text": "打开全球航线库（38 航司运力实查） →",
+            "text": "打开全球航线库（39 航司运力实查） →",
             "href": "routes.html",
             "variant": "primary"
           },
