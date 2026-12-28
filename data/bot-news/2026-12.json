@@ -1,15 +1,256 @@
 {
   "schemaVersion": "1.1",
-  "updatedAtUtc": "2026-12-27T00:33:22Z",
-  "updatedAtBjt": "2026-12-27 08:33",
+  "updatedAtUtc": "2026-12-28T00:39:26Z",
+  "updatedAtBjt": "2026-12-28 08:39",
   "timezone": "Asia/Shanghai",
   "maxFreshnessHours": 36,
   "stats": {
-    "keptIncremental": 79,
+    "keptIncremental": 88,
     "baselineDedupHidden": 28,
     "filteredUnverified": 11
   },
   "items": [
+    {
+      "id": "2026-12-28-coalition-intercepts-houthi-drone-riyadh-dec28",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28 07:20",
+      "title": "沙特主导联军称12月28日拦截并摧毁一架射向利雅得地区的胡塞无人机",
+      "summary": "沙特通讯社英文账号北京时间12月28日07:20发布联军通报：拦截并摧毁一架射向利雅得地区的无人机。通报没有把这次拦截和利雅得机场运行变化联系起来。",
+      "highlight": "通报未提及机场关闭；利雅得机场是否受影响不能由这份拦截通报推出。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "RUH"
+      ],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "沙特通讯社：拦截射向利雅得地区的无人机",
+          "url": "https://x.com/Spa_Eng/status/2137327716685000760"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-ukmto-273-26-khasab-tanker-projectile",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28 05:30",
+      "title": "UKMTO第273-26号警告：阿曼哈萨卜东北约18海里一艘油轮被不明抛射物击中",
+      "summary": "英国海上贸易行动办公室（UKMTO）第273-26号警告：事件时间12月27日19:02 UTC，即北京时间12月28日03:02，地点为阿曼哈萨卜东北18海里。船长报告油轮在驶入霍尔木兹海峡时被不明抛射物击中，船员全部安全，没有环境影响报告。警告没有写船名。UKMTO于北京时间12月28日05:30发布。路透和阿纳多卢通讯社报道的是这起事件。",
+      "highlight": "警告未写船名；船员全部安全，没有环境影响报告。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 273-26",
+          "url": "https://x.com/UK_MTO/status/2137300044411723777"
+        },
+        {
+          "name": "Arab News 转载路透：哈萨卜附近油轮遇袭",
+          "url": "https://www.arabnews.com/world/tanker-struck-by-unknown-projectile-off-omans-khasab-ukmto-says-3017985"
+        },
+        {
+          "name": "阿纳多卢：霍尔木兹附近油轮遇袭",
+          "url": "https://aa.com.tr/en/middle-east/tanker-struck-by-unknown-projectile-near-oman-in-strait-of-hormuz-ukmto/4172797"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-cathay-cargo-hk-export-fuel-surcharge-jan1-15",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28",
+      "title": "国泰货运公布2027年1月1日至15日香港出口货物燃油附加费下调",
+      "summary": "国泰货运官网的香港出口货物燃油附加费表列出，2027年1月1日至15日，国泰及香港快运香港出口货物的燃油附加费为短途每公斤2.2港元、中途每公斤3.9港元、长途每公斤7.8港元。同一历史表中，2026年12月16日至31日的对应水平为2.6、4.8和9.5港元。官网备注写明，长途指北美和南美、欧洲和西南太平洋、中东和非洲；中途指南亚，包括印度、孟加拉、尼泊尔和斯里兰卡；短途指亚洲其他目的地。这是燃油附加费，不是基础运价。1月15日之后的水平，官网尚未列出。",
+      "highlight": "这是燃油附加费，不是基础运价；1月15日之后的水平官网尚未列出。",
+      "category": "市场与货代",
+      "region": "中国与亚太",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "HKG"
+      ],
+      "carriers": [
+        "国泰货运",
+        "香港快运"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "国泰货运：香港出口货物燃油附加费",
+          "url": "https://www.cathaycargo.com/en-us/help-and-support/cargo-fuel-surcharge.html"
+        },
+        {
+          "name": "国泰货运：货物燃油附加费历史",
+          "url": "https://www.cathaycargo.com/en-us/help-and-support/cargo-fuel-surcharge/cargo-fuel-surcharge-history.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-emirates-cancels-dubai-beirut-flights-dec27-28",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28",
+      "title": "阿联酋航空通知取消12月27日和28日迪拜往返贝鲁特的EK957/958、EK953/954",
+      "summary": "Gulf News和Khaleej Times援引阿联酋航空通知：EK957、EK958、EK953、EK954在12月27日和12月28日均取消，两天合计8班。Flightradar24显示，12月27日这四班均为取消；12月28日EK953、EK954为取消，但EK957、EK958标为预计延误起飞，不是取消。贝鲁特机场官网航班板更新于当地时间12月28日01:27，即北京时间07:27，仍把当天的EK957、EK953进港和EK958、EK954离港标为当日取消。12月29日的航班板上，这四个航班号没有标取消。这是客运航班安排，不能写成贝鲁特机场当天关闭。",
+      "highlight": "12月28日EK957/958在机场航班板和Flightradar24上的状态不一致，不能把这两班写成已经取消。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [
+        "DXB",
+        "BEY"
+      ],
+      "carriers": [
+        "阿联酋航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Gulf News：阿联酋航空取消迪拜—贝鲁特",
+          "url": "https://gulfnews.com/world/mena/beirut-airport-reopens-after-hezbollah-blockade-emirates-cancels-flights-flydubai-reports-delays-1.500797035"
+        },
+        {
+          "name": "Khaleej Times：阿联酋航空取消贝鲁特航班",
+          "url": "https://www.khaleejtimes.com/business/aviation/emirates-flights-beirut-suspended-blockade-december-27-28"
+        },
+        {
+          "name": "贝鲁特机场离港",
+          "url": "https://www.beirutairport.gov.lb/_flight.php?lang=en&type=dprtr"
+        },
+        {
+          "name": "贝鲁特机场进港",
+          "url": "https://www.beirutairport.gov.lb/_flight.php?lang=en&type=arrvl"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-uniuni-stops-canada-parcel-delivery",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28",
+      "title": "FreightWaves：UniUni退出美国市场后停止加拿大包裹派送",
+      "summary": "FreightWaves报道，UniUni在退出美国市场后停止了加拿大的包裹派送；此前该公司因无力偿还加拿大皇家银行3000万美元贷款，在不列颠哥伦比亚省进入接管程序。",
+      "highlight": "报道所述为包裹派送停止，未给出对空运舱位的影响数字。",
+      "category": "市场与货代",
+      "region": "北美",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "FreightWaves",
+          "url": "https://x.com/FreightWaves/status/2136899792030613735"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-ukmto-272-26-hormuz-tanker-projectile-late",
+      "date": "2026-12-27",
+      "publishedBjt": "2026-12-27 16:12",
+      "title": "UKMTO第272-26号警告：12月26日一艘油轮驶入霍尔木兹海峡时被不明抛射物击中",
+      "summary": "英国海上贸易行动办公室（UKMTO）第272-26号警告为迟报：事件时间12月25日19:18 UTC，即北京时间12月26日03:18，地点为霍尔木兹海峡。船长报告油轮在驶入海峡时被不明抛射物击中，船员安全，船舶继续航行，没有环境影响报告。UKMTO于北京时间12月27日16:12发布，警告没有写船名，正文也没有写距哈萨卜的距离。",
+      "highlight": "这是迟报；警告未写船名，船员安全，船舶继续航行。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 272-26",
+          "url": "https://x.com/UK_MTO/status/2137099235183243377"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-ukmto-271-26-jubail-tanker-projectile",
+      "date": "2026-12-27",
+      "publishedBjt": "2026-12-27 15:44",
+      "title": "UKMTO第271-26号警告：沙特朱拜勒东北69海里一艘油轮机舱被不明抛射物击中",
+      "summary": "英国海上贸易行动办公室（UKMTO）第271-26号警告：事件时间12月26日22:45 UTC，即北京时间12月27日06:45，地点为沙特朱拜勒东北69海里。船长报告油轮机舱被不明抛射物击中，上层甲板起火，船员全部安全，当时没有环境影响报告。UKMTO于北京时间12月27日15:44发布，警告没有写船名。第270-26号警告是12月25日朱拜勒东北66海里的另一起袭击，不是同一次事件。",
+      "highlight": "与第270-26号警告不是同一次事件；船员全部安全。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 271-26",
+          "url": "https://x.com/UK_MTO/status/2137092204967391463"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-coalition-intercepts-two-houthi-drones-western-saudi",
+      "date": "2026-12-27",
+      "publishedBjt": "2026-12-27 15:37",
+      "title": "沙特主导联军称拦截并摧毁两架射向沙特西部的胡塞无人机",
+      "summary": "沙特通讯社英文账号北京时间12月27日15:37发布：防空系统拦截并摧毁两架射向沙特西部的胡塞无人机。Arab News 12月28日汇总写联军击落沙特西部两架无人机和利雅得一架无人机。通报没有写成机场关闭。",
+      "highlight": "通报没有提到机场关闭。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "沙特通讯社：拦截射向沙特西部的两架无人机",
+          "url": "https://x.com/Spa_Eng/status/2137090512620495192"
+        },
+        {
+          "name": "Arab News：联军称摧毁射向沙特西部和首都的无人机",
+          "url": "https://www.arabnews.com/saudi-arabia/coalition-destroys-drones-targeting-saudi-west-capital-3017988"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-beirut-airport-resumes-operations-after-sunday-suspension",
+      "date": "2026-12-27",
+      "publishedBjt": "2026-12-27",
+      "title": "贝鲁特机场周日上午停航后已恢复运行",
+      "summary": "黎巴嫩民航局和贝鲁特机场方面周日确认恢复进出港航班。此前宣布的暂停是12月27日周日当地时间06:00至12:00，即北京时间12:00至18:00，原因是封路导致机组和员工无法到岗。民航局长穆罕默德·阿齐兹对L'Orient说，道路重新开放后，机场运行在当地中午前恢复，值机柜台约当地09:00重新开放。The National称至少53班取消，其中中东航空取消36班，机场网站当时另列其他航司取消17班。周日晚通往机场的道路再次被封，黎巴嫩军方随后宣布重新打开；未见当局再次宣布停航。",
+      "highlight": "周日的机场停航已经结束；周日晚封路不能写成再次关闭空侧。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [
+        "BEY"
+      ],
+      "carriers": [
+        "中东航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "The National：贝鲁特恢复运行",
+          "url": "https://www.thenationalnews.com/travel/2026/12/27/beirut-airport-resumes-operations-after-protests-force-at-least-53-flight-cancellations/"
+        },
+        {
+          "name": "L'Orient Today：中午前恢复",
+          "url": "https://today.lorientlejour.com/article/1558909/hezbollah-suspends-beirut-airport-blockade-to-allow-military-chiefs-funeral.html"
+        },
+        {
+          "name": "SANA：军方周日晚重新打开机场路",
+          "url": "https://sana.sy/en/middle-east/2372002/"
+        }
+      ]
+    },
     {
       "id": "2026-12-26-riyadh-intercepted-missile-debris-casualties",
       "date": "2026-12-26",
