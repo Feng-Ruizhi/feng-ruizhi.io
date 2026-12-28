@@ -1,16 +1,151 @@
 /* FRZ- Bot 增量快讯数据源（与 daily-news-data.js 实时联动去重；不被 daily-cargo-news.yml 覆盖） */
 window.BOT_NEWS_DATA = {
   "schemaVersion": "1.1",
-  "updatedAtUtc": "2026-12-28T00:39:26Z",
-  "updatedAtBjt": "2026-12-28 08:39",
+  "updatedAtUtc": "2026-12-28T01:41:50Z",
+  "updatedAtBjt": "2026-12-28 09:41",
   "timezone": "Asia/Shanghai",
   "maxFreshnessHours": 36,
   "stats": {
-    "keptIncremental": 88,
+    "keptIncremental": 93,
     "baselineDedupHidden": 28,
     "filteredUnverified": 11
   },
   "items": [
+    {
+      "id": "2026-12-28-dot-nyc-weather-warning",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28",
+      "title": "纽约及新泽西强风正式警报升级，关注JFK/EWR",
+      "summary": "美国NWS预计纽约东南部、新泽西东北部等区域当地12月28日04:00–19:00 EST强风（北京28日17:00至29日08:00），阵风最高约97 km/h。南Queens另有当地28日10:00–14:00沿海洪水警报。FAA北京28日07:55快照未列JFK/EWR机场级延误项目。",
+      "highlight": "气象预警不等于货班取消或货站关闭；关注卡车提货及货物中转。",
+      "category": "突发与异常",
+      "region": "北美",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "JFK",
+        "EWR"
+      ],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "NWS Queens警报",
+          "url": "https://beta.weather.gov/forecast/county/36081/"
+        },
+        {
+          "name": "FAA空管状态",
+          "url": "https://www.fly.faa.gov/ois/oisedit/summary_pub"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-dot-sfo-ground-delay",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28",
+      "title": "FAA公布12月28日SFO限流，预计平均延误147分钟",
+      "summary": "FAA北京12月28日07:55状态列SFO地面延误计划，预计实施时段北京28日09:30–15:59，原因为空管人员配置；平均预计147分钟。09:11更新仍列同一计划。",
+      "highlight": "空管计划平均值非单票货运时效，以实际航班和中转状态为准。",
+      "category": "突发与异常",
+      "region": "北美",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "SFO"
+      ],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "FAA实时状态",
+          "url": "https://www.fly.faa.gov/ois/oisedit/summary_pub"
+        },
+        {
+          "name": "FAA运行计划",
+          "url": "https://www.fly.faa.gov/adv/adv_spt"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-dot-cargolux-dwc-resumption",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28",
+      "title": "Cargolux计划2027年1月7日恢复DWC货运航班",
+      "summary": "截至12月28日核查，Cargolux官网时刻表公告计划于2027年1月7日恢复DWC；阿曼服务仍运行，AMM、BAH、DMM、DOH、KWI、RUH复航日期待定。机型、班次及具体始发航段未公布。",
+      "highlight": "计划复航不等于实际执飞，也未证实大陆或香港出港可售舱位。",
+      "category": "航线与运力",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "DWC",
+        "AMM",
+        "BAH",
+        "DMM",
+        "DOH",
+        "KWI",
+        "RUH"
+      ],
+      "carriers": [
+        "Cargolux"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Cargolux官方时刻表",
+          "url": "https://www.cargolux.com/flight-scheduler"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-dot-chip-export-control",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28 05:39",
+      "title": "美国芯片出口管制法案：总统称将允许法案不经签署成为法律",
+      "summary": "美国众议院12月21日通过《Export Controls Modernization Act of 2026》。据Reuters 12月27日报道，美国总统最新表态为允许法案在未签署情况下成为法律。正式法律状态、生效日期及执行细则尚待核实。",
+      "highlight": "先进芯片及相关受控贸易可能面临更严格审核；新禁令并未确认生效，普通电子货物应按具体商品及交易核实。",
+      "category": "海关与合规",
+      "region": "全球",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "美国众议院12月21日公告",
+          "url": "https://foreignaffairs.house.gov/news/press-releases/chairman-mast-applauds-house-passage-of-the-export-controls-modernization-act-of-2026"
+        },
+        {
+          "name": "Reuters 12月27报道",
+          "url": "https://www.reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-dot-ams-weather-forecast",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28",
+      "title": "EUROCONTROL预报12月28日AMS强风气象风险",
+      "summary": "EUROCONTROL 12月27日发布次日气象预测，AMS风力风险在28日00至12 UTC的预测时点标为橙色（北京08至20点），CDG早段有低能见度风险。",
+      "highlight": "气象预测不代表已发生航班取消；货运中转及实际运力待核实。",
+      "category": "突发与异常",
+      "region": "欧洲",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "AMS",
+        "CDG"
+      ],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "EUROCONTROL气象预报",
+          "url": "https://www.public.nm.eurocontrol.int/PUBPORTAL/gateway/spec/PORTAL.30.0.0.1.186/_res/1798378827579_20261227_20261228_1300_1345Z.pdf#page=2"
+        }
+      ]
+    },
     {
       "id": "2026-12-28-coalition-intercepts-houthi-drone-riyadh-dec28",
       "date": "2026-12-28",
