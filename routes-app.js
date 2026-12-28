@@ -1050,6 +1050,22 @@
     let e2eClass = 'badge-warn';
     let shortCap = '窄体散舱';
 
+    if (spoke.gauge === 'RFS') {
+      return {
+        e2eLevel: 'RFS',
+        e2eLabel: '二程海关保税 RFS 卡车转关（0 空中航班 · 整板须锁滚轮车并核转关条款）',
+        e2eClass: 'badge-caution',
+        shortCap: '二程保税卡转'
+      };
+    }
+    if (spoke.op === 'SPA' && spoke.gauge === 'NB') {
+      return {
+        e2eLevel: 'NB',
+        e2eLabel: '二程外航 SPA 联运（窄体散舱为主 · 禁盲接宽体大板）',
+        e2eClass: 'badge-warn',
+        shortCap: '外航SPA散舱'
+      };
+    }
     if (hasFeedFWide && spoke.gauge === 'F_WIDE') {
       e2eLevel = 'MAIN_DECK';
       if (hasFeedNose && spoke.nose) {
@@ -1290,6 +1306,7 @@
 
     return {
       carrier: spoke.carrier,
+      spokeOp: spoke.op || '',
       awb: spoke.awb,
       hub: spoke.hub,
       dest: spoke.dest,
@@ -1326,7 +1343,7 @@
   });
 
   const SVC_ORDER = { 'F': 3, 'WB': 2, 'NB': 1 };
-  const E2E_ORDER = { 'MAIN_DECK': 5, 'WB_TO_F': 4, 'F_NARROW': 3.5, 'F_TO_WB': 3, 'WIDE_ULD': 2, 'RFS_FEED': 1.5, 'NB': 1 };
+  const E2E_ORDER = { 'MAIN_DECK': 5, 'WB_TO_F': 4, 'F_NARROW': 3.5, 'F_TO_WB': 3, 'WIDE_ULD': 2, 'RFS_FEED': 1.5, 'RFS': 1.4, 'NB': 1 };
 
   function computeFilteredResults() {
     const rawTrimmed = state.query.trim();
@@ -1947,7 +1964,13 @@
     }
   }
 
-  function svcBadgeHtml(service, nose, noseMixed) {
+  function svcBadgeHtml(service, nose, noseMixed, gauge, op) {
+    if (gauge === 'RFS') {
+      return '<span class="svc-tag is-nb">保税卡转 RFS</span>';
+    }
+    if (op === 'SPA' && service !== 'F') {
+      return '<span class="svc-tag is-nb">外航 SPA 联运</span>';
+    }
     if (service === 'F') {
       if (nose && noseMixed) {
         return '<span class="svc-tag is-f">Freighter · 含747F鼻门混飞</span>';
@@ -2420,7 +2443,7 @@
         return '<div class="spoke-track-box' + (tr.spokeService === 'F' && !(hasDayFilter && !isTbdRow && tr.dayTbd) ? ' is-f-track' : '') + '">' +
           '<div class="spoke-track-top">' +
             '<code>' + esc(tr.hub) + '</code> → <button type="button" class="port-chip is-dest" data-pick-dest="' + esc(tr.dest) + '">' + esc(tr.dest) + '</button>' +
-            ' ' + svcBadgeHtml(tr.spokeService, tr.spokeNose, tr.spokeNoseMixed) +
+            ' ' + svcBadgeHtml(tr.spokeService, tr.spokeNose, tr.spokeNoseMixed, tr.spokeGauge, tr.spokeOp) +
             ' <strong class="freq-main">' + freqVal + '/W</strong> ' + verifyPill + mixNosePill + tbdTrackPill +
           '</div>' +
           '<div class="spoke-track-ac">' + esc((tr.spokeAc || []).join(' / ')) + awbTxt + viaTxt + '</div>' +
@@ -2496,6 +2519,16 @@
         transferWarn = '<div class="transfer-tag">' + esc(hg.hub) + ' 纯 B747F 鼻门主舱同场直转（另配欧陆活跃 RFS 407 条）</div>';
       } else if (hg.carrier === '2C') {
         transferWarn = '<div class="transfer-tag">CDG 枢纽纯 B777F 侧货门空侧同场衔接（无鼻门；二程 CDG→VCP 属非固定机动班次，订舱前须单班确认联运排机）</div>';
+      } else if (hg.carrier === 'A7') {
+        const a7HasRfs = hg.tracks.some(function (t) { return t.spokeGauge === 'RFS'; });
+        const a7HasFWide = hg.tracks.some(function (t) { return t.spokeGauge === 'F_WIDE'; });
+        if (a7HasRfs) {
+          transferWarn = '<div class="transfer-tag is-truck">NLU → ' + esc(hg.dest) + ' 墨西哥海关 T3 保税 RFS 卡车转关（0/W 空中航班；交单前须锁清 T3 转关费归属、整板滚轮车及电池陆运限制）</div>';
+        } else if (a7HasFWide) {
+          transferWarn = '<div class="transfer-tag">NLU 高原母港空转 3/W（A7 自营 A330-202P2F 西向首段实飞 2–3/W 限装 Q6 <=2.44m；接 PMC/PAG 整板前必书面锁本牌 A7961/967 主舱顺带而非拆转国内客班）</div>';
+        } else {
+          transferWarn = '<div class="transfer-tag is-truck">NLU 转 480 外航 SPA 二程联运（A7 自有机队 0/W 飞拉美加勒比；二程多为 B737/A320 单通道窄体散舱或经 PTY/BOG 二转，严禁盲接宽体高板，必核 SPA 承运航司与单件限尺）</div>';
+        }
       } else if (hg.carrier === 'M7') {
         transferWarn = '<div class="transfer-tag">NLU 高原母港（2,242m）全系 EFW A330P2F 纯侧货门空侧同场衔接（限装 Q6 <=2.44m 无鼻门；二程 LIM/PTY/SCL→UIO 及 MYC→VCP 为同机串飞共舱，SCL 等班次须逐票确认衔接日）</div>';
       } else if (hg.carrier === 'C6') {
@@ -3148,7 +3181,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'HFE', 'NNG', 'NTG', 'XMN', 'FOC', 'URC', 'LHW', 'SJW', 'TAS', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'CAI', 'ADD', 'KUL', 'PEN', 'KCH', 'BKI', 'SIN', 'CRK', 'ICN', 'NRT', 'HND', 'KIX', 'NGO', 'TPE', 'KTI', 'CGN', 'LEJ', 'EMA', 'OST', 'HHN', 'CWL', 'FRA', 'MUC', 'VIE', 'BEG', 'BSL', 'OTP', 'ALA', 'KGF', 'GYD', 'CDG', 'AMS', 'LGG', 'ZAZ', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'RFD', 'DFW', 'LAX', 'ONT', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'LIM', 'PTY', 'MYC', 'SCL', 'EZE', 'SYD', 'WSI'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'HFE', 'NNG', 'NTG', 'XMN', 'FOC', 'URC', 'LHW', 'SJW', 'TAS', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'CAI', 'ADD', 'KUL', 'PEN', 'KCH', 'BKI', 'SIN', 'CRK', 'ICN', 'NRT', 'HND', 'KIX', 'NGO', 'TPE', 'KTI', 'CGN', 'LEJ', 'EMA', 'OST', 'HHN', 'CWL', 'FRA', 'MUC', 'VIE', 'BEG', 'BSL', 'OTP', 'ALA', 'KGF', 'GYD', 'CDG', 'AMS', 'LGG', 'ZAZ', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'RFD', 'DFW', 'LAX', 'ONT', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'MTY', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'LIM', 'PTY', 'SDQ', 'SJO', 'GUA', 'MYC', 'SCL', 'EZE', 'SYD', 'WSI'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;
