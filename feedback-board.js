@@ -209,6 +209,18 @@
     if (path.indexOf("awb.html") !== -1) return "AWB 三字前缀与 SHC 速查";
     if (path.indexOf("battery-check.html") !== -1) return "锂电池 PAX / CAO 合规自检";
     if (path.indexOf("flight-check.html") !== -1) return "航班动态批量核查";
+    if (path.indexOf("dual-use.html") !== -1) return "两用物项与出口管制自查";
+    if (path.indexOf("airports.html") !== -1) return "机场地面操作档案";
+    if (path.indexOf("track.html") !== -1) return "空运主单起飞通知";
+    if (path.indexOf("szx-iccs-ct.html") !== -1) return "深圳货站大型CT过机自检";
+    if (path.indexOf("fuel-anchor-2027.html") !== -1) return "2027燃油联动锚点比价看板";
+    if (path.indexOf("ca-cargo-2027.html") !== -1) return "国货航2027固定舱位看板";
+    if (path.indexOf("cz-can-") !== -1) return "南航CAN腹舱整板看板";
+    if (path.indexOf("hu-belly-") !== -1) return "海航2027宽体腹舱整板看板";
+    if (path.indexOf("hkg-widebody.html") !== -1) return "HKG宽体航司与板位盘点";
+    if (path.indexOf("cv-bup-guidelines.html") !== -1) return "卢森堡货运BUP标准看板";
+    if (path.indexOf("oversize-aog-3d.html") !== -1) return "超大货与航材3D装载初筛";
+    if (path.indexOf("freighter-weekly.html") !== -1) return "欧美Freighter周班期作战台";
     if (path.indexOf("winds.html") !== -1) return "四季高空风载损看板";
     if (path.indexOf("notes.html") !== -1) return "空运实务笔记";
     return "fengruizhi.cc 站点内容";

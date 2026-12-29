@@ -45,6 +45,12 @@
     if (p.indexOf("airports.html") !== -1) return "工具09:机场地面档案";
     if (p.indexOf("dual-use.html") !== -1) return "工具10:两用物项自查";
     if (p.indexOf("szx-iccs-ct.html") !== -1) return "专题工具:深圳货站过机自检";
+    if (p.indexOf("fuel-anchor-2027.html") !== -1) return "专题看板:2027燃油联动比价台";
+    if (p.indexOf("ca-cargo-2027.html") !== -1) return "专题看板:国货航2027舱位看板";
+    if (p.indexOf("hkg-widebody.html") !== -1) return "专题看板:香港宽体航司盘点";
+    if (p.indexOf("cv-bup-guidelines.html") !== -1) return "专题看板:卢森堡货运BUP核查";
+    if (p.indexOf("oversize-aog-3d.html") !== -1) return "专题看板:超大货与航材3D初筛";
+    if (p.indexOf("freighter-weekly.html") !== -1) return "专题看板:欧美全货机周班期台";
     if (p.indexOf("freedoms.html") !== -1) return "专题图解:航权图解看板";
     if (p.indexOf("cz-can-") !== -1) return "专题图解:南航整板看板";
     if (p.indexOf("hu-belly-") !== -1) return "专题图解:海航腹舱看板";
