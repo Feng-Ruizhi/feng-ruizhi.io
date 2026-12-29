@@ -248,7 +248,10 @@
     if (block.type === 'table' && Array.isArray(block.headers) && Array.isArray(block.rows)) {
       const wrap = el('div', undefined, 'reader-table-wrap');
       const table = el('table', undefined, 'reader-table');
-      if (block.compact || (block.headers.length <= 3 && block.rows.every(r => Array.isArray(r) && r.every(c => String(c || '').length <= 14)))) {
+      if (block.headers.length >= 5) {
+        wrap.classList.add('is-wide-table');
+        table.classList.add('is-wide-table');
+      } else if (block.compact || (block.headers.length <= 3 && block.rows.every(r => Array.isArray(r) && r.every(c => String(c || '').length <= 14)))) {
         table.style.minWidth = '0';
       }
       const appendMultiline = (cellNode, raw) => {
@@ -393,7 +396,21 @@
     });
 
     const meta = el('p', `${target.date || ''} · ${target.category || '笔记'}`, 'reader-meta');
-    const title = el('h1', target.title || '');
+    const title = document.createElement('h1');
+    const rawTitle = target.title || '';
+    const phraseRe = /(202[0-9]|国内|货航|固定|舱位：?|燃油|联动|锚点|对齐|实运|比价|宽体|腹舱|整板|航线|运力|国际|出口|干线|定价)/g;
+    let lastIdx = 0;
+    let m;
+    while ((m = phraseRe.exec(rawTitle)) !== null) {
+      if (m.index > lastIdx) {
+        title.append(document.createTextNode(rawTitle.slice(lastIdx, m.index)));
+      }
+      title.append(el('span', m[0], 'h1-phrase'));
+      lastIdx = phraseRe.lastIndex;
+    }
+    if (lastIdx < rawTitle.length) {
+      title.append(document.createTextNode(rawTitle.slice(lastIdx)));
+    }
     const body = el('div', undefined, 'reader-body');
 
     (Array.isArray(target.blocks) ? target.blocks : []).forEach(block => appendBlock(body, block));

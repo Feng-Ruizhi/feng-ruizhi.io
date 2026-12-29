@@ -178,6 +178,25 @@
       background: center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2357697d' stroke-width='1.8'%3E%3Cpath d='M1.5 12Q12 -3 22.5 12Q12 27 1.5 12Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
     }
     .note-readers + .reader-body { margin-top: 22px; }
+    .h1-phrase { display: inline-block; }
+    @media (min-width: 860px) {
+      .reader-table-wrap.is-wide-table {
+        width: min(968px, calc(100vw - 72px));
+      }
+      .reader-table.is-wide-table {
+        min-width: 0;
+        font-size: 0.83rem;
+        line-height: 1.5;
+      }
+      .reader-table.is-wide-table th,
+      .reader-table.is-wide-table td {
+        padding: 9px 10px;
+      }
+      .reader-table.is-wide-table th,
+      .reader-table.is-wide-table tbody td:first-child {
+        white-space: normal;
+      }
+    }
   </style>
 </head>
 <body>
@@ -253,8 +272,8 @@
     </div>
   </footer>
 
-  <script src="notes-data.js?v=d75d389c630b" defer></script>
-  <script src="notes.js?v=20261229-read1" defer></script>
+  <script src="notes-data.js?v=682fd67ce4c8" defer></script>
+  <script src="notes.js?v=20261229-read2" defer></script>
   <script src="feedback-board.js?v=20261229-4" defer></script>
   <script src="site-analytics.js?v=20261229-4" defer></script>
 </body>
