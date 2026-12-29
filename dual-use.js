@@ -186,6 +186,9 @@
         primaryCardKey = it.cardKey;
       }
     }
+    if (/^(?:8501|850440)/.test(normalizeHs(q)) && db.paramCards && db.paramCards.motor_esc) {
+      primaryCardKey = 'motor_esc';
+    }
 
     // Determine initial overall verdict before user ticks interactive parameter card
     var verdict = 'green';
