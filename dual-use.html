@@ -1,0 +1,1531 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>两用物项与出口管制合规自查台｜学习工具｜冯瑞智 · 深圳大运</title>
+  <meta name="description" content="面向国际空运与外贸出口的两用物项合规自查工作台：全量收录商务部现行 208 个五位管制主编码（含 2026-12-29 腿式机器人新规）、159 项核出口物项、117 项易制毒化学品、781 个参考海关 HS 编码与 170 家境外管控/关注实体，支持俗称排雷、大白话参数勾选与报关单备注栏防质疑话术生成。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=20261220-2">
+  <link rel="canonical" href="https://fengruizhi.cc/dual-use.html">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="两用物项与出口管制合规自查台｜冯瑞智 · 深圳大运">
+  <meta property="og:description" content="输入品名、空运俗称、海关 HS 税号或 5 位管制编码一键初筛红黄绿风险，内置 14 张高频货品大白话核参卡、170 家境外管控/关注实体筛查与报关单备注栏标准话术生成。">
+  <meta property="og:image" content="https://fengruizhi.cc/og-cover.png">
+  <meta property="og:url" content="https://fengruizhi.cc/dual-use.html">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141A" media="(prefers-color-scheme: dark)">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "中华人民共和国两用物项与出口管制合规自查台", "url": "https://fengruizhi.cc/dual-use.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "zh-CN", "description": "基于商务部《中华人民共和国两用物项出口管制清单》（含 2026-11-18 整合版及 2026-12-29 第63号腿式机器人新规共 208 个五位管制主编码）与 2026 年度《两用物项和技术进出口许可证管理目录》（含 159 项核出口物项、117 项易制毒化学品、781 个参考海关商品编号及 170 家境外管控与关注名单实体）构建的国际空运接单前置排雷工作台。", "author": {"@type": "Person", "name": "冯瑞智", "url": "https://fengruizhi.cc/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "海关 HS 编码不在《两用物项和技术进出口许可证管理目录》里，就一定不受出口管制吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。商务部与海关总署明确规定，清单与目录所列海关商品编号仅供通关申报参考，不论该物项是否列明海关商品编号，只要物项实质和技术指标达到《中华人民共和国两用物项出口管制清单》标准，均须依法向商务部申领出口许可证。"}}, {"@type": "Question", "name": "参数接近管制门槛但实际不受管制的工业品（如消费级无人机、普通磁钢、双足展示机器人），报关单备注栏怎么填？", "acceptedAnswer": {"@type": "Answer", "text": "依据商务部、海关总署 2026 年第 49、50、51、52、63 号等公告要求：属于管制物项的，须在报关单备注栏注明“属于两用物项”并列明 5 位两用物项出口管制编码；不属于管制物项但参数、性能接近的，必须在报关单备注栏注明“不属于管制物项”并如实填写具体技术参数指标。信息存疑触发海关质疑的，质疑与鉴别期间（7+15 个工作日）货物不予放行。"}}, {"@type": "Question", "name": "2026 年 12 月 29 日起正式生效的腿式机器人出口管制（2026 年第 63 号公告）主要管哪些产品？", "acceptedAnswer": {"@type": "Answer", "text": "主要涵盖 4 类：1. 满足特定载重（含电池≥80kg或不含电池≥65kg）、宽温（≥55℃或≤-30℃）、电台/卫星通讯、高速（足式≥20km/h、轮足≥25km/h）、续航或越障任一特性的足式与轮足机器人（2B905.a，参考税号 8479897010）；2. 同时满足最大扭矩>200 N*m 且扭矩密度>100 N*m/kg 的专用一体化关节（2B905.b，参考税号 8479909040）；3. 所有腿式机器人专用操作系统、仿真、云边端协同与训练软件（2D905）；4. 灵巧手、多机集群等 10 项专用技术（2E905）。"}}, {"@type": "Question", "name": "空运常接的钕铁硼强磁（磁钢）为什么也会涉及两用物项出口管制？", "acceptedAnswer": {"@type": "Answer", "text": "纯钕铁硼（仅含钕、铁、硼）本身不受中重稀土条目直接管制；但耐高温电机磁瓦（如 N45SH、N50UH、N52EH 等牌号）常添加镝（1C905）、铽（1C904）或钐（1C902）以提升矫顽力。根据商务部 2025 年第 18 号公告及整合清单，含钐、钆、铽、镝、镥、钪、钇的永磁材料初级加工品（磁块、磁瓦、磁环、毛坯、靶材）均须申领两用物项出口许可证。"}}, {"@type": "Question", "name": "商务部“出口管制管控名单”与“关注名单”在实操上有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "列入“管控名单”的境外实体，禁止向其出口两用物项，且禁止任何国家/地区将原产中国的两用物项转移给该实体；列入“关注名单”的境外实体（如未配合最终用户核查的企业），不得适用通用许可，申请单项出口许可时必须额外提交最终用户和最终用途风险评估报告及书面承诺，接受商务部从严审查。"}}]}]}</script>
+  <style>
+    :root {
+      --du-red: #B42318;
+      --du-red-bg: #FEF2F2;
+      --du-red-bd: #FCA5A5;
+      --du-yellow: #9A3412;
+      --du-yellow-bg: #FFF7ED;
+      --du-yellow-bd: #FDBA74;
+      --du-amber: #854D0E;
+      --du-amber-bg: #FEFCE8;
+      --du-amber-bd: #FDE047;
+      --du-green: #046C4E;
+      --du-green-bg: #ECFDF5;
+      --du-green-bd: #A7F3D0;
+      --du-blue: #0052CC;
+      --du-blue-bg: #EBF2FC;
+      --du-blue-bd: #93C5FD;
+    }
+
+    .du-kpi-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin-bottom: 16px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+    .du-kpi-pill {
+      flex: 0 0 auto;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 13px;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .du-kpi-pill strong {
+      font-size: 0.9rem;
+      line-height: 1.2;
+      color: var(--accent);
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+    }
+    .du-kpi-pill span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .du-kpi-pill.is-hot {
+      border-color: var(--du-red-bd);
+      background-color: var(--du-red-bg);
+    }
+    .du-kpi-pill.is-hot strong,
+    .du-kpi-pill.is-hot span {
+      color: var(--du-red);
+    }
+
+    .du-tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .du-tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+    }
+    .du-tab-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--surface-tint);
+    }
+    .du-tab-btn.is-active {
+      border-color: var(--accent);
+      background-color: var(--surface-tint);
+      box-shadow: 0 0 0 1px var(--accent) inset;
+    }
+    .du-tab-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      min-height: 1.1rem;
+    }
+    .du-tab-btn.is-active .du-tab-num {
+      color: var(--accent);
+    }
+    .du-tab-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .du-tab-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .du-panel[hidden] {
+      display: none !important;
+    }
+
+    .du-search-header {
+      padding: 20px 24px 18px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--surface-tint) 0%, var(--surface) 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+    .du-form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(190px, 0.85fr) auto auto;
+      gap: 10px;
+      align-items: end;
+    }
+    .du-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+    .du-field label {
+      font-size: 0.78rem;
+      font-weight: 650;
+      color: var(--muted);
+    }
+    .du-input,
+    .du-select {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 13px;
+      border-radius: 9px;
+      border: 1.5px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9375rem;
+    }
+    .du-input:focus,
+    .du-select:focus {
+      outline: 2px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-color: var(--accent);
+    }
+    .du-btn-group {
+      display: contents;
+    }
+    .du-submit-btn,
+    .du-reset-btn {
+      min-height: 42px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .du-submit-btn {
+      border: 1px solid var(--accent);
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .du-submit-btn:hover {
+      background-color: #003E9C;
+    }
+    .du-reset-btn {
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+    }
+    .du-reset-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .du-presets-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+    .du-presets-lbl {
+      flex: 0 0 auto;
+      font-size: 0.78rem;
+      font-weight: 650;
+      color: var(--muted);
+    }
+    .du-chip-btn {
+      flex: 0 0 auto;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 550;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+    }
+    .du-chip-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--surface-tint);
+      color: var(--accent);
+    }
+    .du-chip-btn.is-hot {
+      border-color: var(--du-red-bd);
+      background-color: var(--du-red-bg);
+      color: var(--du-red);
+    }
+
+    .du-stage-body {
+      padding: 20px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .du-alert-banner {
+      position: relative;
+      padding: 13px 16px 13px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--du-yellow-bd);
+      background-color: var(--du-yellow-bg);
+    }
+    .du-alert-banner::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 4px;
+      border-radius: 0 3px 3px 0;
+      background-color: var(--du-yellow);
+    }
+    .du-alert-banner.is-err {
+      border-color: var(--du-red-bd);
+      background-color: var(--du-red-bg);
+    }
+    .du-alert-banner.is-err::before {
+      background-color: var(--du-red);
+    }
+    .du-alert-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 5px;
+      font-size: 0.85rem;
+    }
+    .du-alert-head strong {
+      color: var(--du-red);
+    }
+    .du-alert-banner:not(.is-err) .du-alert-head strong {
+      color: var(--du-yellow);
+    }
+    .du-alert-head span {
+      font-size: 0.75rem;
+      font-weight: 650;
+      color: var(--muted);
+    }
+    .du-alert-banner p {
+      margin: 0;
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .du-idle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .du-idle-step {
+      padding: 15px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .du-idle-step h3 {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+    .du-idle-step p {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .du-step-badge {
+      align-self: flex-start;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .du-step-badge.is-red {
+      background-color: var(--du-red-bg);
+      color: var(--du-red);
+      border: 1px solid var(--du-red-bd);
+    }
+    .du-step-badge.is-warn {
+      background-color: var(--du-yellow-bg);
+      color: var(--du-yellow);
+      border: 1px solid var(--du-yellow-bd);
+    }
+    .du-step-badge.is-info {
+      background-color: var(--du-blue-bg);
+      color: var(--du-blue);
+      border: 1px solid var(--du-blue-bd);
+    }
+
+    .du-code-decode {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--du-blue-bd);
+      background-color: var(--du-blue-bg);
+      font-size: 0.82rem;
+      color: var(--ink);
+    }
+    .du-decode-pill {
+      font-weight: 700;
+      color: var(--du-blue);
+    }
+
+    .du-verdict-card {
+      position: relative;
+      padding: 16px 18px 16px 22px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background-color: var(--surface);
+    }
+    .du-verdict-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      bottom: 12px;
+      width: 4px;
+      border-radius: 0 3px 3px 0;
+      background-color: var(--muted);
+    }
+    .du-verdict-card.is-red {
+      border-color: var(--du-red-bd);
+      background-color: var(--du-red-bg);
+    }
+    .du-verdict-card.is-red::before { background-color: var(--du-red); }
+    .du-verdict-card.is-yellow {
+      border-color: var(--du-yellow-bd);
+      background-color: var(--du-yellow-bg);
+    }
+    .du-verdict-card.is-yellow::before { background-color: var(--du-yellow); }
+    .du-verdict-card.is-amber {
+      border-color: var(--du-amber-bd);
+      background-color: var(--du-amber-bg);
+    }
+    .du-verdict-card.is-amber::before { background-color: var(--du-amber); }
+    .du-verdict-card.is-green {
+      border-color: var(--du-green-bd);
+      background-color: var(--du-green-bg);
+    }
+    .du-verdict-card.is-green::before { background-color: var(--du-green); }
+
+    .du-verdict-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin-bottom: 7px;
+    }
+    .du-verdict-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 750;
+      background-color: rgba(255, 255, 255, 0.85);
+      color: var(--ink);
+      border: 1px solid rgba(15, 28, 46, 0.14);
+    }
+    .du-verdict-card.is-red .du-verdict-pill { color: var(--du-red); border-color: var(--du-red-bd); }
+    .du-verdict-card.is-yellow .du-verdict-pill { color: var(--du-yellow); border-color: var(--du-yellow-bd); }
+    .du-verdict-card.is-amber .du-verdict-pill { color: var(--du-amber); border-color: var(--du-amber-bd); }
+    .du-verdict-card.is-green .du-verdict-pill { color: var(--du-green); border-color: var(--du-green-bd); }
+
+    .du-verdict-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .du-jump-pill {
+      font-size: 0.78rem;
+      font-weight: 650;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--du-blue-bd);
+      color: var(--du-blue);
+      text-decoration: none;
+    }
+    .du-jump-pill:hover {
+      background-color: var(--du-blue);
+      color: #FFFFFF;
+    }
+    .du-verdict-card h2 {
+      margin: 0 0 6px;
+      font-size: 1.06rem;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .du-verdict-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.58;
+      color: var(--ink);
+    }
+
+    .du-param-card {
+      border: 1.5px solid var(--du-blue-bd);
+      border-radius: 12px;
+      background-color: var(--surface);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .du-param-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .du-param-eyebrow {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--du-blue);
+      margin-bottom: 2px;
+    }
+    .du-param-head h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+    .du-btn-subtle {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--du-green-bd);
+      background-color: var(--du-green-bg);
+      color: var(--du-green);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .du-btn-subtle:hover {
+      border-color: var(--du-green);
+    }
+    .du-param-tip {
+      margin: 0;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background-color: var(--bg);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .du-chk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .du-chk-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .du-chk-row:hover {
+      border-color: var(--accent);
+    }
+    .du-chk-row.is-hit {
+      border-color: var(--du-red-bd);
+      background-color: var(--du-red-bg);
+    }
+    .du-chk-row.is-pause-hit {
+      border-color: var(--du-amber-bd);
+      background-color: var(--du-amber-bg);
+    }
+    .du-chk-row input[type="checkbox"] {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      accent-color: var(--du-red);
+    }
+    .du-chk-body {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .du-chk-txt {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .du-chk-code {
+      font-size: 0.76rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .du-decl-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--line);
+    }
+    .du-decl-box label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .du-decl-box textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .du-action-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .du-copy-fallback {
+      padding: 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg);
+    }
+    .du-copy-fallback label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 650;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .du-copy-fallback textarea {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      font-family: inherit;
+      font-size: 0.82rem;
+    }
+
+    .du-hits-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .du-hits-bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 0.84rem;
+    }
+    .du-hits-bar span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .du-hits-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .du-hit-card {
+      padding: 14px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .du-hit-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+    .du-hit-codes {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .du-eccn-badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: #0F1C2E;
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .du-tier-tag,
+    .du-tbl-tier {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .du-tier-tag.is-red, .du-tbl-tier.is-red { background-color: var(--du-red-bg); color: var(--du-red); border: 1px solid var(--du-red-bd); }
+    .du-tier-tag.is-yellow, .du-tbl-tier.is-yellow { background-color: var(--du-yellow-bg); color: var(--du-yellow); border: 1px solid var(--du-yellow-bd); }
+    .du-tier-tag.is-amber, .du-tbl-tier.is-amber { background-color: var(--du-amber-bg); color: var(--du-amber); border: 1px solid var(--du-amber-bd); }
+    .du-new-tag {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      background-color: var(--du-blue-bg);
+      color: var(--du-blue);
+      border: 1px solid var(--du-blue-bd);
+    }
+    .du-new-tag.is-today {
+      background-color: #7F1D1D;
+      color: #FFFFFF;
+      border-color: #7F1D1D;
+    }
+    .du-match-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 650;
+      background-color: var(--du-green-bg);
+      color: var(--du-green);
+      border: 1px solid var(--du-green-bd);
+    }
+    .du-hit-src {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .du-hit-title {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .du-hit-hs-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-size: 0.8rem;
+    }
+    .du-hit-lbl {
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .du-hs-chip {
+      padding: 1px 7px;
+      border-radius: 5px;
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+      font-size: 0.78rem;
+    }
+    .du-hs-chip.is-hit {
+      background-color: var(--du-yellow-bg);
+      border-color: var(--du-yellow-bd);
+      color: var(--du-yellow);
+      font-weight: 700;
+    }
+    .du-no-hs, .du-more-hs, .du-hit-ref {
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+    .du-hit-details summary {
+      font-size: 0.81rem;
+      font-weight: 650;
+      color: var(--accent);
+      cursor: pointer;
+      user-select: none;
+    }
+    .du-full-text {
+      margin: 8px 0 0;
+      padding: 11px 13px;
+      border-radius: 8px;
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+      font-family: inherit;
+      font-size: 0.81rem;
+      line-height: 1.62;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--ink);
+    }
+
+    /* Module 2: Foreign Entities */
+    .du-filter-bar {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--line);
+      background-color: var(--surface-tint);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(150px, 0.8fr) minmax(170px, 0.9fr) auto;
+      gap: 10px;
+      align-items: end;
+    }
+    .du-ent-meta-bar {
+      padding: 12px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .du-ent-grid {
+      padding: 14px 24px 24px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .du-ent-card {
+      position: relative;
+      padding: 14px 16px 14px 20px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .du-ent-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      bottom: 12px;
+      width: 4px;
+      border-radius: 0 3px 3px 0;
+      background-color: var(--du-red);
+    }
+    .du-ent-card.is-watch::before { background-color: var(--du-yellow); }
+    .du-ent-card.is-paused::before { background-color: var(--du-amber); }
+    .du-ent-card.is-removed::before { background-color: var(--du-green); }
+    .du-ent-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .du-ent-region {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+    .du-ent-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--du-red);
+    }
+    .du-ent-card.is-watch .du-ent-badge { color: var(--du-yellow); }
+    .du-ent-card.is-paused .du-ent-badge { color: var(--du-amber); }
+    .du-ent-card.is-removed .du-ent-badge { color: var(--du-green); }
+    .du-ent-card h3 {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink);
+      word-break: break-word;
+    }
+    .du-ent-en {
+      margin: 0;
+      font-size: 0.8rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+      word-break: break-word;
+    }
+    .du-ent-note {
+      margin: 0;
+      font-size: 0.8rem;
+      line-height: 1.52;
+      color: var(--ink);
+    }
+    .du-ent-foot {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Module 3: Timeline & Responsive Catalog Table (Modern Web Guidance @container pattern) */
+    .du-cat-filter-bar {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--line);
+      background-color: var(--surface-tint);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(200px, 1fr) auto;
+      gap: 10px;
+      align-items: end;
+    }
+    .du-timeline-wrap {
+      padding: 18px 24px 8px;
+    }
+    .du-timeline-wrap h2 {
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+    .du-timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .du-timeline-grid > .du-time-card:nth-child(odd):last-child {
+      grid-column: 1 / -1;
+    }
+    .du-time-card {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .du-time-card.is-red { border-color: var(--du-red-bd); background-color: var(--du-red-bg); }
+    .du-time-card.is-amber { border-color: var(--du-amber-bd); background-color: var(--du-amber-bg); }
+    .du-time-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .du-time-tag {
+      padding: 1px 8px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.85);
+      color: var(--ink);
+    }
+    .du-time-card h3 {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .du-time-card p {
+      margin: 0;
+      font-size: 0.79rem;
+      line-height: 1.52;
+      color: var(--muted);
+    }
+
+    .du-cat-table-sec {
+      padding: 14px 24px 24px;
+    }
+    .du-cat-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .du-table-wrapper {
+      overflow-y: auto;
+      overflow-x: hidden;
+      max-inline-size: 100%;
+      max-block-size: 620px;
+      container-type: inline-size;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background-color: var(--surface);
+    }
+    .du-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: fixed;
+      font-size: 0.83rem;
+      --label-2: "管控分级";
+      --label-3: "物项名称";
+      --label-4: "参考税号";
+      --label-5: "所属类别";
+    }
+    .du-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background-color: var(--bg);
+    }
+    .du-table th,
+    .du-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      word-break: break-word;
+    }
+    .du-table thead th:nth-child(1) { width: 14%; }
+    .du-table thead th:nth-child(2) { width: 12%; }
+    .du-table thead th:nth-child(3) { width: 34%; }
+    .du-table thead th:nth-child(4) { width: 20%; }
+    .du-table thead th:nth-child(5) { width: 20%; }
+    .du-tbl-jump {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      color: var(--accent);
+      text-align: left;
+      font-family: inherit;
+    }
+    .du-tbl-jump:hover code {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .du-tbl-cat {
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+    .du-mini-new {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background-color: var(--du-red-bg);
+      color: var(--du-red);
+    }
+    .du-empty-box {
+      grid-column: 1 / -1;
+      padding: 24px;
+      text-align: center;
+      border-radius: 10px;
+      border: 1px dashed var(--line-strong);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @container (width < 680px) {
+      .du-table, .du-table thead, .du-table tbody, .du-table tr, .du-table th, .du-table td {
+        display: block;
+        width: 100% !important;
+      }
+      .du-table thead {
+        display: none;
+      }
+      .du-table tr {
+        border-bottom: 2px solid var(--line);
+        padding: 8px 0;
+      }
+      .du-table tbody th,
+      .du-table tbody td {
+        border-bottom: 0;
+        padding: 5px 12px;
+      }
+      .du-table tbody td:nth-child(2)::before { content: var(--label-2) "："; font-weight: 650; color: var(--muted); }
+      .du-table tbody td:nth-child(3)::before { content: var(--label-3) "："; font-weight: 650; color: var(--muted); }
+      .du-table tbody td:nth-child(4)::before { content: var(--label-4) "："; font-weight: 650; color: var(--muted); }
+      .du-table tbody td:nth-child(5)::before { content: var(--label-5) "："; font-weight: 650; color: var(--muted); }
+    }
+
+    @media (max-width: 900px) {
+      .du-form-grid,
+      .du-filter-bar,
+      .du-cat-filter-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .du-btn-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .du-idle-grid,
+      .du-ent-grid,
+      .du-timeline-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .du-kpi-strip,
+      .du-presets-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+      }
+      .du-tab-btn {
+        padding: 9px 10px;
+      }
+      .du-tab-title {
+        font-size: 0.84rem;
+      }
+      .du-tab-sub {
+        display: none;
+      }
+      .du-search-header,
+      .du-stage-body,
+      .du-filter-bar,
+      .du-ent-meta-bar,
+      .du-ent-grid,
+      .du-cat-filter-bar,
+      .du-timeline-wrap,
+      .du-cat-table-sec {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">冯瑞智</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="daily-news.html">每日新闻动态</a>
+        <a href="notes.html">笔记</a>
+        <a href="routes.html">航线库</a>
+        <a href="tools.html" aria-current="page">学习工具</a>
+        <a href="wechat.html">关于联系</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <div class="page-head">
+      <h1 style="text-wrap:balance;"><span style="display:inline-block;">两用物项与出口管制</span><span style="display:inline-block;">合规自查台</span></h1>
+      <p style="text-wrap:pretty;">同步商务部与海关总署截至 <strong>2026-12-29</strong> 现行底表（含今日正式施行的第 63 号腿式机器人新规及 2027 年 1 月暂停到期窗口）。不靠税号一刀切，按“红黄绿分级 + 大白话参数勾选 + 收货人双名单 + 报关备注栏防质疑模板”四步完成空运接单前置排雷。</p>
+    </div>
+
+    <div class="du-kpi-strip" aria-label="底库数据覆盖指标">
+      <div class="du-kpi-pill is-hot"><strong>2026-12-29</strong><span>第63号机器人新规已入库</span></div>
+      <div class="du-kpi-pill"><strong>208</strong><span>五位两用管制编码</span></div>
+      <div class="du-kpi-pill"><strong>159 + 117</strong><span>核出口与易制毒目录</span></div>
+      <div class="du-kpi-pill"><strong>781</strong><span>参考海关商品编号</span></div>
+      <div class="du-kpi-pill"><strong>170 家</strong><span>境外管控与关注名单实体</span></div>
+      <div class="du-kpi-pill"><strong>7 + 15 工作日</strong><span>海关质疑/鉴别暂停放行红线</span></div>
+    </div>
+
+    <div class="du-tabs-bar" role="tablist" aria-label="两用物项合规功能切换">
+      <button type="button" class="du-tab-btn is-active" role="tab" aria-selected="true" data-du-tab="check">
+        <span class="du-tab-num">01 · 接单初筛</span>
+        <span class="du-tab-title">品名 / 税号自查</span>
+        <span class="du-tab-sub">支持空运俗称、HS编码与备注生成</span>
+      </button>
+      <button type="button" class="du-tab-btn" role="tab" aria-selected="false" data-du-tab="entities">
+        <span class="du-tab-num">02 · 收货人红线</span>
+        <span class="du-tab-title">管控 / 关注名单</span>
+        <span class="du-tab-sub">美/日/欧/台 170 家涉敏实体</span>
+      </button>
+      <button type="button" class="du-tab-btn" role="tab" aria-selected="false" data-du-tab="catalog">
+        <span class="du-tab-num">03 · 官方底表</span>
+        <span class="du-tab-title">全量编码总表</span>
+        <span class="du-tab-sub">489 条目录总览与暂停到期表</span>
+      </button>
+    </div>
+
+    <section class="workbench-section is-standalone" aria-label="两用物项合规自查工作台">
+      <div class="workbench-sheet">
+
+        <!-- MODULE 01: 品名 / 税号 / 俗称红绿灯核参台 -->
+        <div id="du-panel-check" class="du-panel" role="tabpanel">
+          <div class="du-search-header">
+            <form id="du-check-form" class="du-form-grid" autocomplete="off">
+              <div class="du-field">
+                <label for="du-search-input">输入货物中英文品名、空运俗称、8/10位 HS 编码或 5 位管制编码</label>
+                <input id="du-search-input" class="du-input" type="search" placeholder="输入品名、空运俗称、税号或5位编码…" data-clarity-mask="true">
+              </div>
+              <div class="du-field">
+                <label for="du-dest-select">目的国 / 地区专项红线叠加</label>
+                <select id="du-dest-select" class="du-select">
+                  <option value="ALL">常规目的国（通用清单基准）</option>
+                  <option value="US">美国 US（46号涉军禁令 + 1/27窗口）</option>
+                  <option value="JP">日本 JP（2026第1号禁令 + 80家名单）</option>
+                  <option value="EU">欧盟 EU（13家管控名单核查）</option>
+                  <option value="TW">中国台湾地区（8家防务管控名单）</option>
+                  <option value="PRE_SPEC">墨/加/缅/老/阿（易制毒特定国目录）</option>
+                </select>
+              </div>
+              <div class="du-btn-group">
+                <button type="submit" class="du-submit-btn">立即排查</button>
+                <button type="button" id="du-clear-btn" class="du-reset-btn">清空重置</button>
+              </div>
+            </form>
+
+            <div class="du-presets-row" aria-label="空运高频敏感货一键实测">
+              <span class="du-presets-lbl">高频实测：</span>
+              <button type="button" class="du-chip-btn is-hot" data-du-preset="机器狗">机器狗 / 关节(今日新规)</button>
+              <button type="button" class="du-chip-btn" data-du-preset="钕铁硼 强磁">钕铁硼强磁 / 磁钢</button>
+              <button type="button" class="du-chip-btn" data-du-preset="无人机">航拍 / 工业无人机</button>
+              <button type="button" class="du-chip-btn" data-du-preset="飞控">飞控 / 无刷电机</button>
+              <button type="button" class="du-chip-btn" data-du-preset="锂亚电池">锂亚水表电池 ER14505</button>
+              <button type="button" class="du-chip-btn" data-du-preset="300Wh/kg">高比能锂电(1/10到期窗)</button>
+              <button type="button" class="du-chip-btn" data-du-preset="红外热像仪">红外热像仪</button>
+              <button type="button" class="du-chip-btn" data-du-preset="氮化镓" data-du-dest="US">氮化镓 / 锗(发美国)</button>
+              <button type="button" class="du-chip-btn" data-du-preset="丙酮">丙酮 / 洗板水</button>
+              <button type="button" class="du-chip-btn" data-du-preset="盾构机">盾构刀盘 / 挖泥泵</button>
+            </div>
+          </div>
+
+          <div id="du-result-stage" class="du-stage-body" aria-live="polite"></div>
+        </div>
+
+        <!-- MODULE 02: 境外收货人管控名单与关注名单 -->
+        <div id="du-panel-entities" class="du-panel" role="tabpanel" hidden>
+          <div class="du-filter-bar">
+            <div class="du-field">
+              <label for="du-ent-input">检索国外收货人 / 最终用户（中英文企业名，如 Mitsubishi / SUBARU / General Dynamics）</label>
+              <input id="du-ent-input" class="du-input" type="search" placeholder="输入收货人英文或中文名称关键词…" data-clarity-mask="true">
+            </div>
+            <div class="du-field">
+              <label for="du-ent-region">国家 / 地区</label>
+              <select id="du-ent-region" class="du-select">
+                <option value="ALL">全部地区（171条记录）</option>
+                <option value="JP">日本 JP（80家）</option>
+                <option value="US">美国 US（69家）</option>
+                <option value="EU">欧盟 EU（14家·含1家移出）</option>
+                <option value="TW">中国台湾地区（8家）</option>
+              </select>
+            </div>
+            <div class="du-field">
+              <label for="du-ent-type">名单性质</label>
+              <select id="du-ent-type" class="du-select">
+                <option value="ALL">全部名单状态</option>
+                <option value="control_active">现行管控名单（禁止出口）</option>
+                <option value="watch_active">现行关注名单（禁通用许可·严审）</option>
+                <option value="adjusted">阶段性暂停 / 已移出记录</option>
+              </select>
+            </div>
+            <button type="button" id="du-ent-clear" class="du-reset-btn">重置筛选</button>
+          </div>
+
+          <div class="du-ent-meta-bar">
+            <strong id="du-ent-count">共匹配 171 家境外实体</strong>
+            <span>提示：依据商务部规定，向管控名单和关注名单实体控股 50% 及以上的子公司、分公司出口两用物项亦原则上不予许可。</span>
+          </div>
+
+          <div id="du-ent-grid" class="du-ent-grid"></div>
+        </div>
+
+        <!-- MODULE 03: 全量官方编码总表与近期政策时间窗 -->
+        <div id="du-panel-catalog" class="du-panel" role="tabpanel" hidden>
+          <div class="du-cat-filter-bar">
+            <div class="du-field">
+              <label for="du-cat-input">在 489 条官方记录中按编码、品名或税号过滤</label>
+              <input id="du-cat-input" class="du-input" type="search" placeholder="如 1C902、847989、钨、石墨、离心泵…">
+            </div>
+            <div class="du-field">
+              <label for="du-cat-scope">切换十大行业类别 / 专项许可证目录</label>
+              <select id="du-cat-scope" class="du-select">
+                <option value="ALL">全部官方目录（共 489 条）</option>
+                <option value="1">第1类 · 专用材料、稀土、化学品与毒素</option>
+                <option value="2">第2类 · 材料加工、机床、盾构与腿式机器人</option>
+                <option value="3">第3类 · 电子与半导体材料</option>
+                <option value="4">第4类 · 高性能计算机</option>
+                <option value="5">第5类 · 电信与信息安全</option>
+                <option value="6">第6类 · 传感器、热像仪与激光器</option>
+                <option value="7">第7类 · 导航、惯导与飞控航电</option>
+                <option value="8">第8类 · 船舶与挖泥疏浚装备</option>
+                <option value="9">第9类 · 航空航天、无人机与推进</option>
+                <option value="0">第0类 · 其他物项（反无人机/水炮等）</option>
+                <option value="nuclear">核出口管制清单（159 项）</option>
+                <option value="precursor">易制毒化学品出口目录（117 项）</option>
+                <option value="paused_20270110">暂停实施至 2027-01-10 预警（5 组）</option>
+              </select>
+            </div>
+            <button type="button" id="du-cat-clear" class="du-reset-btn">清空过滤</button>
+          </div>
+
+          <div class="du-timeline-wrap">
+            <h2>2026 年末至 2027 年 1 月关键政策生效与暂停到期时间窗</h2>
+            <div class="du-timeline-grid">
+            <article class="du-time-card is-red">
+              <div class="du-time-meta">
+                <span class="du-time-date">2026-12-29（今日生效）</span>
+                <span class="du-time-tag">今日新规施行</span>
+              </div>
+              <h3>商务部、海关总署公告 2026 年第 63 号：部分腿式机器人相关物项正式纳入管制</h3>
+              <p>新增 2B905.a（特定载重/温限/通讯/速度/越障指标的足式与轮足机器人，参考税号 8479897010）、2B905.b（扭矩&gt;200 N*m 且扭矩密度&gt;100 N*m/kg 专用一体化关节，参考税号 8479909040）、2D905（专用操作系统/仿真/训练软件）与 2E905 技术。</p>
+            </article>
+            <article class="du-time-card is-blue">
+              <div class="du-time-meta">
+                <span class="du-time-date">2026-12-14</span>
+                <span class="du-time-tag">管控名单动态调整</span>
+              </div>
+              <h3>德国辛德豪瑟材料有限公司正式移出出口管制管控名单</h3>
+              <p>经审查评估，将 2026 年 7 月列入的德国辛德豪瑟材料有限公司移出管控名单，出口经营者可依法正常向商务部申请两用物项出口许可；同批其余 13 家欧盟实体维持管控。</p>
+            </article>
+            <article class="du-time-card is-blue">
+              <div class="du-time-meta">
+                <span class="du-time-date">2026-11-18</span>
+                <span class="du-time-tag">统一清单大更与质疑新规</span>
+              </div>
+              <h3>新版整合《两用物项出口管制清单》落地（融入第 49 无人机 / 50 盾构机 / 51 挖泥船公告）及第 52 号海关质疑鉴别新规施行</h3>
+              <p>全面整合 205 个五位管制编码；同步执行第 52 号公告：未交验许可证且涉嫌两用物项的，海关下发质疑通知后企业须在 7 个工作日内补齐合同、流向运输单据与技术资料，质疑与商务部鉴别期间货物一律不予放行。</p>
+            </article>
+            <article class="du-time-card is-amber">
+              <div class="du-time-meta">
+                <span class="du-time-date">2027-01-10（12天后窗口）</span>
+                <span class="du-time-tag">暂停到期预警</span>
+              </div>
+              <h3>2026 年第 58 号公告暂停期届满窗口（超硬材料 / 稀土设备 / 5种稀土 / 300Wh/kg锂电与石墨负极）</h3>
+              <p>2025 年第 55、56、57、58、61、62 号共 6 项公告当前继续暂停实施至 2027-01-10（另有 2025 年第 21 号 16 家美企管控措施自 2026-11-10 起暂停 2 个月亦于 1 月初届满），跨期出运航班务必紧盯商务部后续公告。</p>
+            </article>
+            <article class="du-time-card is-amber">
+              <div class="du-time-meta">
+                <span class="du-time-date">2027-01-27（下月窗口）</span>
+                <span class="du-time-tag">对美条款到期预警</span>
+              </div>
+              <h3>2026 年第 59 号公告暂停期届满窗口（涉美第 46 号公告第二款镓、锗、锑、超硬材料、石墨专项条款）</h3>
+              <p>2024 年第 46 号公告第二款继续暂停实施至 2027-01-27；第一款『禁止所有两用物项对美国军事用户或军事用途出口』始终严格执行。</p>
+            </article>
+            </div>
+          </div>
+
+          <div class="du-cat-table-sec">
+            <div class="du-cat-bar">
+              <strong id="du-cat-count">当前显示 489 / 489 条官方记录</strong>
+              <span>点击左侧任意蓝色编码即可一键跳回“模块 01”展开完整条文与核参话术</span>
+            </div>
+            <div tabindex="0" role="region" aria-label="两用物项与出口许可证官方目录总表" class="du-table-wrapper">
+              <table class="du-table">
+                <thead>
+                  <tr>
+                    <th>管制编码 / 目录号</th>
+                    <th>风险分级</th>
+                    <th>官方物项名称摘要</th>
+                    <th>参考海关商品编号</th>
+                    <th>所属大类</th>
+                  </tr>
+                </thead>
+                <tbody id="du-cat-tbody">
+                <tr><th><code>1A202</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>管状复合结构</strong></td><td><span style="color:var(--muted);font-size:0.78rem;">按技术指标定性</span></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1A225</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>为从重水中回收氚或为生产重水而专门设计或制备，用于加速氢和水之间的氢同位素交换反应的镀铂催化剂</strong></td><td><code>3815120010</code></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1A226</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>用于从天然水中分离出重水的专用填料</strong></td><td><span style="color:var(--muted);font-size:0.78rem;">按技术指标定性</span></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1A227</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>高密度（铅玻璃或其他材料）辐射屏蔽窗，以及为其专门设计的框架</strong></td><td><span style="color:var(--muted);font-size:0.78rem;">按技术指标定性</span></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1B003</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>为制造航空器结构件或航天器结构件而专门设计的工具、模具、夹具等工艺装备 / 为制造航空发动机或航天发动机而专…</strong></td><td><code>8203200010</code> <code>8204110010</code> <code>8204120010</code></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1B101</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>生产复合材料部件的设备及相关部件、配件</strong></td><td><code>8479899955</code></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1B102</code></th><td><span class="du-tbl-tier is-red">红灯直管</span></td><td><strong>用于在受控环境中生产1C111.b 所管制雾化或球状金属粉末的设备</strong></td><td><span style="color:var(--muted);font-size:0.78rem;">按技术指标定性</span></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1B115</code></th><td><span class="du-tbl-tier is-red">红灯直管</span></td><td><strong>液体推进剂和固体推进剂生产设备</strong></td><td><span style="color:var(--muted);font-size:0.78rem;">按技术指标定性</span></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1B116</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>专门设计的喷嘴</strong></td><td><span style="color:var(--muted);font-size:0.78rem;">按技术指标定性</span></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1B117</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>用于生产1C111.b 所管制物项的间歇式搅拌机</strong></td><td><code>8479820010</code></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1B118</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>用于生产1C111.b 所管制物项的连续式搅拌机</strong></td><td><code>8479820010</code></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1B119</code></th><td><span class="du-tbl-tier is-red">红灯直管</span></td><td><strong>用于生产1C111.b 所管制物项的流体能粉碎机</strong></td><td><span style="color:var(--muted);font-size:0.78rem;">按技术指标定性</span></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1B201</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>绕线机和相关设备</strong></td><td><code>8479899960</code> <code>8537101110</code> <code>8479909010</code></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1B225</code></th><td><span class="du-tbl-tier is-red">红灯直管</span></td><td><strong>每小时能产250 g 以上氟的电解槽</strong></td><td><code>8543300020</code></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1B226</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>为一个或多个离子源设计或配备，能够提供总的离子束电流大于等于50 mA 的电磁同位素分离器</strong></td><td><code>8401200000</code></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1B228</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>氢-低温蒸馏塔</strong></td><td><code>8419409010</code></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1B229</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>水-硫化氢交换板式塔及其内接触器</strong></td><td><span style="color:var(--muted);font-size:0.78rem;">按技术指标定性</span></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1B230</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>能够循环液态氨（KNH2/NH3）中被稀释或被浓缩的钾酰胺催化剂溶液的泵</strong></td><td><span style="color:var(--muted);font-size:0.78rem;">按技术指标定性</span></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1B231</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>氚设施、工厂及其设备</strong></td><td><code>8418612010</code> <code>8418692010</code></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1B232</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>涡轮蒸发器或涡轮蒸发器-压缩机装置</strong></td><td><span style="color:var(--muted);font-size:0.78rem;">按技术指标定性</span></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1B233</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>锂同位素分离设施、工厂、系统和设备</strong></td><td><code>8401200000</code></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1B234</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>为测试高能炸药或爆炸装置而设计的高爆炸药安全壳、爆室、容器和其他类似封隔装置</strong></td><td><span style="color:var(--muted);font-size:0.78rem;">按技术指标定性</span></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1C004</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>钨镍铁合金或钨镍铜合金</strong></td><td><code>8101940001</code> <code>8101991001</code> <code>8101999001</code></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1C102</code></th><td><span class="du-tbl-tier is-red">红灯直管</span></td><td><strong>多次浸渍的热解碳-碳复合材料</strong></td><td><span style="color:var(--muted);font-size:0.78rem;">按技术指标定性</span></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1C107</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>在100～10000 Hz 的频率范围内，“介电常数”小于6 的陶瓷复合材料</strong></td><td><span style="color:var(--muted);font-size:0.78rem;">按技术指标定性</span></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1C108</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>石墨及其制品</strong></td><td><code>3801100040</code> <code>3801909010</code> <code>6815190020</code></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1C111</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>纯度70%以上的肼 / 偏二甲肼 / 甲基肼</strong></td><td><code>2825101010</code> <code>2928000010</code> <code>2928000020</code></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1C117</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>钼粉 / 固态钨 / 仲钨酸铵</strong></td><td><code>8102100001</code> <code>8101940001</code> <code>8101991001</code></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1C118</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>钛稳定双相不锈钢</strong></td><td><span style="color:var(--muted);font-size:0.78rem;">按技术指标定性</span></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1C202</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>铝合金和钛合金</strong></td><td><code>7604291010</code> <code>7608201010</code> <code>7608209110</code></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1C210</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>“纤维或纤丝材料”、预浸料坯和复合结构</strong></td><td><code>6815110010</code> <code>7019110010</code> <code>7019120020</code></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1C216</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>极限抗拉强度能够在20 ℃下达到1950 MPa 或更高的马氏体时效钢</strong></td><td><span style="color:var(--muted);font-size:0.78rem;">按技术指标定性</span></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1C225</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>硼材料</strong></td><td><code>2845200010</code> <code>2845900001</code></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1C226</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>钨、碳化钨和含钨90%以上（按重量计）的合金</strong></td><td><code>3824300010</code> <code>3824999923</code></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1C227</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>钙</strong></td><td><code>2805120010</code></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1C228</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>镁</strong></td><td><span style="color:var(--muted);font-size:0.78rem;">按技术指标定性</span></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1C229</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>铋</strong></td><td><code>8106101011</code> <code>8106101019</code> <code>8106109010</code></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1C230</code></th><td><span class="du-tbl-tier is-yellow">黄灯核参</span></td><td><strong>铍金属、铍合金、铍的化合物和上述材料的制品，以及上述材料和制品的废料或碎屑</strong></td><td><code>8112120000</code> <code>8112130000</code> <code>8112190000</code></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1C231</code></th><td><span class="du-tbl-tier is-red">红灯直管</span></td><td><strong>铪金属、铪合金、铪化合物和上述材料的制品</strong></td><td><code>8112310011</code> <code>8112310091</code> <code>8112390010</code></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                <tr><th><code>1C232</code></th><td><span class="du-tbl-tier is-red">红灯直管</span></td><td><strong>氦-3（3He）、含有氦-3 的混合物和含有上述任一种物质的产品或装置</strong></td><td><code>2845400000</code> <code>2845900040</code></td><td><span class="du-tbl-cat">第1类 · 专用材料、化学品、微生物和毒素</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <nav class="tools-switcher" style="margin-top: 28px;" aria-label="更多学习工具切换">
+      <a class="tool-card" href="track.html">
+        <div>
+          <h2><span class="tool-seq-badge">1、</span>空运主单起飞通知</h2>
+          <p>提交 11 位主单号与邮箱（支持外航/港澳台及 999 · 112 · 880 · 871 · 921 等 122 家航司），单邮箱每日 30 票，起飞、分批与拉货状态邮件送达。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入主单起飞通知 →</span>
+          <span>航司 × 邮件通知</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="calculator.html">
+        <div>
+          <h2><span class="tool-seq-badge">2、</span>空运分泡、阶梯靠级与双渠道比价计算器</h2>
+          <p>支持多规箱单秒贴、1:167 与 ÷6000 主单切换、分 8 成至不分泡全档总价测算、+45～+1000kg 自动靠级比选与 A/B 渠道 PK。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入分泡计算器 →</span>
+          <span>1:167 / ÷6000</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="uld.html">
+        <div>
+          <h2><span class="tool-seq-badge">3、</span>空运 ULD 板型 3D 与客/货机舱门限重看板</h2>
+          <p>8 种常规集装板 360° 模型与实拍图、15 款主流机型 1:1 舱门过门模拟、不可叠放占板数与算垫木工作台。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入宽屏交互看板 →</span>
+          <span>8 板型 × 15 机型</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="routes.html">
+        <div>
+          <h2><span class="tool-seq-badge">4、</span>全球航司运力与航点检索引擎</h2>
+          <p>融合 41 家航司集团时刻表与航线网络，支持航点反查、货带 O-D 比选与 main-deck 舱门反向筛线。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入全球航线库 →</span>
+          <span>41 航司 × 501 目的站</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="winds.html">
+        <div>
+          <h2><span class="tool-seq-badge">5、</span>中国出港四季高空风向与 MTOW 载量看板</h2>
+          <p>动态可视化五大洲际货运走廊西风急流季节规律，以及欧线冬季顶风增油挤占商业 payload 算账模拟器。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入风向与载量看板 →</span>
+          <span>四季风场 × 载损模拟</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="flight-check.html">
+        <div>
+          <h2><span class="tool-seq-badge">6、</span>当日航班起降动态与延误批量核查台</h2>
+          <p>支持 Excel 航班列秒贴、3 字 ICAO 航司码自动转换、跨夜红眼 Freighter 回溯及一键生成交接简报。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入航班起降核查台 →</span>
+          <span>STD / ETD / ATD · ATA</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="battery-check.html">
+        <div>
+          <h2><span class="tool-seq-badge">7、</span>带电空运 PAX / CAO 合规自检台</h2>
+          <p>覆盖锂离子、锂金属与钠离子（PI965–970 / 976–978），含单箱电池净重反算与 2026 SoC 红线校验。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入带电合规自检台 →</span>
+          <span>PI965–970 / 976–978</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="awb.html">
+        <div>
+          <h2><span class="tool-seq-badge">8、</span>空运主单（AWB）反查校验与 SHC / 实务术语词典</h2>
+          <p>3 位前缀反查全球 146 家航司、11 位主单 Mod 7 校验位查错，内置 54 个 SHC 特货代码与 79 条空运实务术语。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入 AWB 与术语速查台 →</span>
+          <span>146 前缀 × Mod 7 × SHC</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="airports.html">
+        <div>
+          <h2><span class="tool-seq-badge">9、</span>全球货运机场地面实操档案与滞仓试算台</h2>
+          <p>拆解 12 座核心货运口岸的口岸格局、货站拆板、RFS 卡转、旺季拉货与清关红线，内置滞仓费试算与多口岸对比。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>进入机场地面档案 →</span>
+          <span>12 口岸 × 6 维骨架</span>
+        </div>
+      </a>
+
+      <div class="tool-card is-current" aria-current="true">
+        <div>
+          <h2><span class="tool-seq-badge">10、</span>两用物项与出口管制合规自查台</h2>
+          <p>收录 208 个五位管制编码、核出口与易制毒目录及 170 家管控/关注实体，支持俗称核参与报关备注话术生成。</p>
+        </div>
+        <div class="tool-card-foot">
+          <span>正在上方工作台展开 ↑</span>
+          <span>208 编码 × 781 税号</span>
+        </div>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 冯瑞智 · 深圳大运国际航空货运 · 合规初筛仅供参考，法定定性以商务部与海关审单为准</span>
+      <div class="footer-links">
+        <a href="index.html">返回首页</a>
+        <a href="daily-news.html">空运每日动态</a>
+        <a href="notes.html">实务笔记</a>
+        <a href="routes.html">全球航线库</a>
+        <a href="track.html">主单起飞通知</a>
+        <a href="calculator.html">分泡计算器</a>
+        <a href="uld.html">ULD 舱门看板</a>
+        <a href="winds.html">高空风场看板</a>
+        <a href="flight-check.html">航班动态核查</a>
+        <a href="battery-check.html">带电 PAX/CAO 自检</a>
+        <a href="awb.html">AWB 反查与词典</a>
+        <a href="airports.html">机场地面档案</a>
+        <a href="dual-use.html">两用物项自查</a>
+        <a href="wechat.html">关于与联系</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var nav = document.querySelector('.site-nav');
+    if (!nav) return;
+    function sync() {
+      nav.classList.toggle('is-at-end', nav.scrollWidth <= nav.clientWidth + 3 || nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 4);
+    }
+    nav.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  })();
+  </script>
+  <script src="dual-use-data.js?v=20261229-1" defer></script>
+  <script src="dual-use.js?v=20261229-1" defer></script>
+  <script src="feedback-board.js?v=20261229-1" defer></script>
+  <script src="site-analytics.js?v=20261229-1" defer></script>
+</body>
+</html>

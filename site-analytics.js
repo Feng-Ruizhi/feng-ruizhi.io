@@ -43,6 +43,7 @@
     if (p.indexOf("battery-check.html") !== -1) return "工具07:带电合规自检";
     if (p.indexOf("awb.html") !== -1) return "工具08:AWB与词典";
     if (p.indexOf("airports.html") !== -1) return "工具09:机场地面档案";
+    if (p.indexOf("dual-use.html") !== -1) return "工具10:两用物项自查";
     if (p.indexOf("szx-iccs-ct.html") !== -1) return "专题工具:深圳货站过机自检";
     if (p.indexOf("freedoms.html") !== -1) return "专题图解:航权图解看板";
     if (p.indexOf("cz-can-") !== -1) return "专题图解:南航整板看板";
@@ -62,6 +63,7 @@
     if (h.indexOf("battery-check.html") !== -1) return "07-带电合规自检";
     if (h.indexOf("awb.html") !== -1) return "08-AWB与词典";
     if (h.indexOf("airports.html") !== -1) return "09-机场地面档案";
+    if (h.indexOf("dual-use.html") !== -1) return "10-两用物项自查";
     if (h.indexOf("szx-iccs-ct.html") !== -1) return "专题-深圳货站过机自检";
     if (h.indexOf("tools.html") !== -1) return "学习工具总台";
     return "";
@@ -300,7 +302,7 @@
             }
           }
 
-          /* 5e. 九大实务工具卡片与切换栏 */
+          /* 5e. 十大实务工具卡片与切换栏 */
           if (link.closest(".home-tools-bento, .tools-switcher, .hero-tools-bar, .home-stat-grid")) {
             var toolName = resolveToolName(href);
             if (toolName) {
