@@ -264,6 +264,10 @@
     if (batchTag) {
       batchTag.textContent = "CAPACITY PATROL · " + wk.week_label + " 巡检批次";
     }
+    var scopeTag = $("#patrolScopeTag");
+    if (scopeTag && wk.summary && wk.summary.cn_ports) {
+      scopeTag.textContent = "大陆 " + wk.summary.cn_ports + " 口岸 → 美加 / 欧陆 / 英国 / 墨西哥 ｜ 每周滚动更新";
+    }
 
     // 记分牌按除走廊外的其它通用筛选动态聚合，保证分母 100% 闭合
     var scopedForCards = evalRows.filter(function (r) {
