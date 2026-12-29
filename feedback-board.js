@@ -9,6 +9,14 @@
   var CALIBRATION_LOG = [
     {
       date: "2026-12-29",
+      scope: "QF (081)",
+      tag: "新专馆并网与四级舱门校准",
+      tone: "blue",
+      title: "澳洲航空 / 澳航货运 (QF·081) 专馆并网：49 架活跃宽体、13 架货机四级舱门标尺与第五航权美线 B747-400F 入库",
+      detail: "新增 QF(081，QFA 本线 + EFA 全资货运子公司 + 专职湿租) 全球时刻专馆：覆盖窗内活跃 49 架国际宽体（9×A380 + 14×B787-9 + 12×A330-300 + 14×A330-200）、51 架越洋窄体子机队及 13 架活跃 Freighter（2×Atlas 专职湿租原厂鼻门 B747-400F N409MC/N492MC 飞 CKG→PVG→ANC→ORD 1/W 与 PVG→ANC→JFK 2/W 第五航权美线［周六虚挂 QF7557 零执飞已拦截］+ 2×EFA 自营 A330-202P2F VH-EBE/VH-EBF 飞 PVG→SIN→SYD 与 HKG→SYD［左前主舱门净高 256.5cm 仅接 Q6 ≤244cm，禁装 Q7 超高板］+ ZK-TLL B737-400SF 88×125in 窄板跨塔斯曼 + 8×A321P2F 境内 WSI 夜航）；同步区分 QF7526 周日 18:25 白班与 D4/D6 凌晨班交仓时限、标出 SYD→AKL D2/D7 全天零宽体排班，并清理澳洲境内退役 BAe 146QT 残留空号 QF74xx 与停航客班 MEL→HNL / DRW→SIN 共 16 项排雷清单。"
+    },
+    {
+      date: "2026-12-29",
       scope: "CF (804)",
       tag: "新专馆并网与双源补盲",
       tone: "blue",
@@ -727,7 +735,7 @@
         '<div class="frz-fb-body">' +
           '<div class="frz-fb-pane" id="frzFbPaneBoard" role="tabpanel">' +
             '<div class="frz-fb-strip">' +
-              '<span class="frz-fb-stat-pill is-good">在库 43 家航司集团持续核验</span>' +
+              '<span class="frz-fb-stat-pill is-good">在库 44 家航司集团持续核验</span>' +
               '<span class="frz-fb-stat-pill">核实即更 · 支持署名或匿名致谢</span>' +
               '<span class="frz-fb-stat-pill">免登录零门槛</span>' +
             '</div>' +
