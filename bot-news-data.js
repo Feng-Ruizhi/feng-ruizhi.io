@@ -1,12 +1,12 @@
 /* FRZ- Bot 增量快讯数据源（与 daily-news-data.js 实时联动去重；不被 daily-cargo-news.yml 覆盖） */
 window.BOT_NEWS_DATA = {
   "schemaVersion": "1.1",
-  "updatedAtUtc": "2026-12-29T00:40:00Z",
-  "updatedAtBjt": "2026-12-29 08:40",
+  "updatedAtUtc": "2026-12-29T01:43:13Z",
+  "updatedAtBjt": "2026-12-29 09:43",
   "timezone": "Asia/Shanghai",
   "maxFreshnessHours": 36,
   "stats": {
-    "keptIncremental": 105,
+    "keptIncremental": 107,
     "baselineDedupHidden": 28,
     "filteredUnverified": 11
   },
@@ -238,6 +238,50 @@ window.BOT_NEWS_DATA = {
       ]
     },
     {
+      "id": "2026-12-29-dot-sfo-wind-gdp",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28 22:11",
+      "title": "SFO限流原因转为强风，FAA公布新一轮地面延误计划",
+      "summary": "FAA第072号通报显示，SFO新一轮到港地面延误计划自北京时间12月29日00:00至14:59，原因是强风，预计平均延误90分钟。不同于此前人员配置导致的限流。FAA北京09:15状态仍列该计划；北京时间2026-12-29 09:43复核，后续可能动态调整。",
+      "highlight": "计划适用范围及平均延误并非单票货运延误，货机和腹舱时效以实际航班为准。",
+      "category": "突发与异常",
+      "region": "北美",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "SFO"
+      ],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "FAA第072号运行通报（12月28日）",
+          "url": "https://www.fly.faa.gov/ois/oisedit/adv_oisedit_dis?day=12282026&gdp=129317&gstop=-1&number=72"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-dot-us-november-goods-trade",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28 21:30",
+      "title": "美国11月货物贸易逆差环比扩大8.7%，进口额升至3736亿美元",
+      "summary": "美国人口普查局12月28日发布11月季节调整后的货物贸易初值：进口3736亿美元，较10月增加65亿；出口2109亿美元，减少66亿；逆差1627亿美元，较10月1497亿扩大8.7%。统计为名义货值、覆盖所有来源地及运输方式。北京时间2026-12-29 09:43核实。",
+      "highlight": "进口增长是需求观察指标，不能直接换算为中国始发航空货量或运价。",
+      "category": "市场与货代",
+      "region": "北美",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "美国人口普查局11月初值（12月28日）",
+          "url": "https://www.census.gov/econ/indicators/2026/advance_report2611.pdf"
+        }
+      ]
+    },
+    {
       "id": "2026-12-28-air-china-szx-fra-a350-900-jan-feb-2027",
       "date": "2026-12-28",
       "publishedBjt": "2026-12-28 18:04",
@@ -316,6 +360,83 @@ window.BOT_NEWS_DATA = {
         {
           "name": "UKMTO 274-26",
           "url": "https://x.com/UK_MTO/status/2137445576731963678"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-coalition-intercepts-houthi-drone-riyadh-dec28",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28 07:20",
+      "title": "沙特主导联军称12月28日拦截并摧毁一架射向利雅得地区的胡塞无人机",
+      "summary": "沙特通讯社英文账号北京时间12月28日07:20发布联军通报：拦截并摧毁一架射向利雅得地区的无人机。通报没有把这次拦截和利雅得机场运行变化联系起来。",
+      "highlight": "通报未提及机场关闭；利雅得机场是否受影响不能由这份拦截通报推出。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "RUH"
+      ],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "沙特通讯社：拦截射向利雅得地区的无人机",
+          "url": "https://x.com/Spa_Eng/status/2137327716685000760"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-dot-chip-export-control",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28 05:39",
+      "title": "美国芯片出口管制法案：总统称将允许法案不经签署成为法律",
+      "summary": "美国众议院12月21日通过《Export Controls Modernization Act of 2026》。据Reuters 12月27日报道，美国总统最新表态为允许法案在未签署情况下成为法律。正式法律状态、生效日期及执行细则尚待核实。",
+      "highlight": "先进芯片及相关受控贸易可能面临更严格审核；新禁令并未确认生效，普通电子货物应按具体商品及交易核实。",
+      "category": "海关与合规",
+      "region": "全球",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "美国众议院12月21日公告",
+          "url": "https://foreignaffairs.house.gov/news/press-releases/chairman-mast-applauds-house-passage-of-the-export-controls-modernization-act-of-2026"
+        },
+        {
+          "name": "Reuters 12月27报道",
+          "url": "https://www.reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-ukmto-273-26-khasab-tanker-projectile",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28 05:30",
+      "title": "UKMTO第273-26号警告：阿曼哈萨卜东北约18海里一艘油轮被不明抛射物击中",
+      "summary": "英国海上贸易行动办公室（UKMTO）第273-26号警告：事件时间12月27日19:02 UTC，即北京时间12月28日03:02，地点为阿曼哈萨卜东北18海里。船长报告油轮在驶入霍尔木兹海峡时被不明抛射物击中，船员全部安全，没有环境影响报告。警告没有写船名。UKMTO于北京时间12月28日05:30发布。路透和阿纳多卢通讯社报道的是这起事件。",
+      "highlight": "警告未写船名；船员全部安全，没有环境影响报告。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 273-26",
+          "url": "https://x.com/UK_MTO/status/2137300044411723777"
+        },
+        {
+          "name": "Arab News 转载路透：哈萨卜附近油轮遇袭",
+          "url": "https://www.arabnews.com/world/tanker-struck-by-unknown-projectile-off-omans-khasab-ukmto-says-3017985"
+        },
+        {
+          "name": "阿纳多卢：霍尔木兹附近油轮遇袭",
+          "url": "https://aa.com.tr/en/middle-east/tanker-struck-by-unknown-projectile-near-oman-in-strait-of-hormuz-ukmto/4172797"
         }
       ]
     },
@@ -406,31 +527,6 @@ window.BOT_NEWS_DATA = {
       ]
     },
     {
-      "id": "2026-12-28-dot-chip-export-control",
-      "date": "2026-12-28",
-      "publishedBjt": "2026-12-28 05:39",
-      "title": "美国芯片出口管制法案：总统称将允许法案不经签署成为法律",
-      "summary": "美国众议院12月21日通过《Export Controls Modernization Act of 2026》。据Reuters 12月27日报道，美国总统最新表态为允许法案在未签署情况下成为法律。正式法律状态、生效日期及执行细则尚待核实。",
-      "highlight": "先进芯片及相关受控贸易可能面临更严格审核；新禁令并未确认生效，普通电子货物应按具体商品及交易核实。",
-      "category": "海关与合规",
-      "region": "全球",
-      "verification": "媒体报道",
-      "serviceType": "",
-      "airports": [],
-      "carriers": [],
-      "jumps": [],
-      "sources": [
-        {
-          "name": "美国众议院12月21日公告",
-          "url": "https://foreignaffairs.house.gov/news/press-releases/chairman-mast-applauds-house-passage-of-the-export-controls-modernization-act-of-2026"
-        },
-        {
-          "name": "Reuters 12月27报道",
-          "url": "https://www.reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/"
-        }
-      ]
-    },
-    {
       "id": "2026-12-28-dot-ams-weather-forecast",
       "date": "2026-12-28",
       "publishedBjt": "2026-12-28",
@@ -451,58 +547,6 @@ window.BOT_NEWS_DATA = {
         {
           "name": "EUROCONTROL气象预报",
           "url": "https://www.public.nm.eurocontrol.int/PUBPORTAL/gateway/spec/PORTAL.30.0.0.1.186/_res/1798378827579_20261227_20261228_1300_1345Z.pdf#page=2"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-28-coalition-intercepts-houthi-drone-riyadh-dec28",
-      "date": "2026-12-28",
-      "publishedBjt": "2026-12-28 07:20",
-      "title": "沙特主导联军称12月28日拦截并摧毁一架射向利雅得地区的胡塞无人机",
-      "summary": "沙特通讯社英文账号北京时间12月28日07:20发布联军通报：拦截并摧毁一架射向利雅得地区的无人机。通报没有把这次拦截和利雅得机场运行变化联系起来。",
-      "highlight": "通报未提及机场关闭；利雅得机场是否受影响不能由这份拦截通报推出。",
-      "category": "突发与异常",
-      "region": "中东与中亚",
-      "verification": "官方证实",
-      "serviceType": "",
-      "airports": [
-        "RUH"
-      ],
-      "carriers": [],
-      "jumps": [],
-      "sources": [
-        {
-          "name": "沙特通讯社：拦截射向利雅得地区的无人机",
-          "url": "https://x.com/Spa_Eng/status/2137327716685000760"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-28-ukmto-273-26-khasab-tanker-projectile",
-      "date": "2026-12-28",
-      "publishedBjt": "2026-12-28 05:30",
-      "title": "UKMTO第273-26号警告：阿曼哈萨卜东北约18海里一艘油轮被不明抛射物击中",
-      "summary": "英国海上贸易行动办公室（UKMTO）第273-26号警告：事件时间12月27日19:02 UTC，即北京时间12月28日03:02，地点为阿曼哈萨卜东北18海里。船长报告油轮在驶入霍尔木兹海峡时被不明抛射物击中，船员全部安全，没有环境影响报告。警告没有写船名。UKMTO于北京时间12月28日05:30发布。路透和阿纳多卢通讯社报道的是这起事件。",
-      "highlight": "警告未写船名；船员全部安全，没有环境影响报告。",
-      "category": "突发与异常",
-      "region": "中东与中亚",
-      "verification": "官方证实",
-      "serviceType": "",
-      "airports": [],
-      "carriers": [],
-      "jumps": [],
-      "sources": [
-        {
-          "name": "UKMTO 273-26",
-          "url": "https://x.com/UK_MTO/status/2137300044411723777"
-        },
-        {
-          "name": "Arab News 转载路透：哈萨卜附近油轮遇袭",
-          "url": "https://www.arabnews.com/world/tanker-struck-by-unknown-projectile-off-omans-khasab-ukmto-says-3017985"
-        },
-        {
-          "name": "阿纳多卢：霍尔木兹附近油轮遇袭",
-          "url": "https://aa.com.tr/en/middle-east/tanker-struck-by-unknown-projectile-near-oman-in-strait-of-hormuz-ukmto/4172797"
         }
       ]
     },
