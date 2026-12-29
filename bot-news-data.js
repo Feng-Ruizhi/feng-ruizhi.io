@@ -1,16 +1,324 @@
 /* FRZ- Bot 增量快讯数据源（与 daily-news-data.js 实时联动去重；不被 daily-cargo-news.yml 覆盖） */
 window.BOT_NEWS_DATA = {
   "schemaVersion": "1.1",
-  "updatedAtUtc": "2026-12-28T01:41:50Z",
-  "updatedAtBjt": "2026-12-28 09:41",
+  "updatedAtUtc": "2026-12-29T00:40:00Z",
+  "updatedAtBjt": "2026-12-29 08:40",
   "timezone": "Asia/Shanghai",
   "maxFreshnessHours": 36,
   "stats": {
-    "keptIncremental": 93,
+    "keptIncremental": 105,
     "baselineDedupHidden": 28,
     "filteredUnverified": 11
   },
   "items": [
+    {
+      "id": "2026-12-29-ukmto-276-26-khasab-tanker-projectile",
+      "date": "2026-12-29",
+      "publishedBjt": "2026-12-29 05:50",
+      "title": "UKMTO第276-26号警告：阿曼哈萨卜以北7海里一艘油轮被不明抛射物击中",
+      "summary": "英国海上贸易行动办公室（UKMTO）第276-26号警告：事件时间12月29日02:18，地点为阿曼哈萨卜以北7海里。船长报告油轮被不明抛射物击中，船员安全，没有环境影响报告。警告没有写船名，也没有指明袭击方。UKMTO于12月29日05:50发布。通报称该油轮为驶出霍尔木兹海峡的油轮。",
+      "highlight": "警告未写船名；船员安全，没有环境影响报告。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 276-26",
+          "url": "https://x.com/UK_MTO/status/2137667520152678703"
+        },
+        {
+          "name": "Arab News 转载路透：阿曼附近两艘油轮遇袭",
+          "url": "https://www.arabnews.com/middle-east/2-tankers-struck-by-projectiles-near-oman-while-transiting-hormuz-ukmto-says-3018102"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-air-france-cdg-pek-a350-900",
+      "date": "2026-12-29",
+      "publishedBjt": "2026-12-29 01:14",
+      "title": "法国航空计划自2027年5月24日起将巴黎戴高乐—北京首都每日航班由787-9改飞A350-900",
+      "summary": "据AeroRoutes，法国航空计划自2027年5月24日起，在巴黎戴高乐—北京首都每日1班（AF202/AF201）上以324座空客A350-900替代波音787-9。该安排属于2027年北半球夏秋航季，尚未到执行日，实际执行未披露。腹舱可售吨位未披露。",
+      "highlight": "计划换装宽体机型，尚未执行；腹舱吨位未披露。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [
+        "CDG",
+        "PEK"
+      ],
+      "carriers": [
+        "法国航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "AeroRoutes",
+          "url": "https://www.aeroroutes.com/eng/261228-afns27pek"
+        },
+        {
+          "name": "AeroRoutes X 帖",
+          "url": "https://x.com/aeroroutes/status/2137598146402255275"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-ukmto-275-26-kumzar-tanker-projectile",
+      "date": "2026-12-29",
+      "publishedBjt": "2026-12-29 00:47",
+      "title": "UKMTO第275-26号警告：阿曼库姆扎尔以东9海里一艘油轮驾驶台右舷被不明抛射物击中，1名船员受伤",
+      "summary": "英国海上贸易行动办公室（UKMTO）第275-26号警告（迟报）：事件时间12月28日18:10，地点为阿曼库姆扎尔以东9海里。船长报告油轮驾驶台右舷被不明抛射物击中，1名船员受伤，船舶能够依靠自身动力继续航行，没有环境影响报告。警告没有写船名，也没有指明袭击方。UKMTO于12月29日00:47发布。通报称该油轮为驶出霍尔木兹海峡的油轮。",
+      "highlight": "1名船员受伤；船舶能够依靠自身动力继续航行。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 275-26",
+          "url": "https://x.com/UK_MTO/status/2137591185564991691"
+        },
+        {
+          "name": "Arab News 转载路透：阿曼附近两艘油轮遇袭",
+          "url": "https://www.arabnews.com/middle-east/2-tankers-struck-by-projectiles-near-oman-while-transiting-hormuz-ukmto-says-3018102"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-etihad-china-eastern-new-mainland-routes-2027",
+      "date": "2026-12-29",
+      "publishedBjt": "2026-12-29",
+      "title": "阿提哈德航空将于2027年3月通过与中国东航扩大的联营新开广州、深圳、杭州和成都航线",
+      "summary": "据Khaleej Times报道，阿提哈德航空将于2027年3月23日起通过与中国东航扩大的联营协议，新开阿布扎比至广州（每日1班）、深圳（每周5班）、杭州（每周5班）航线，3月24日再开成都（每周4班）。届时其中国内地航点增至6个、每周合计35班。这是计划开航，实际执行未披露。",
+      "highlight": "计划新增深圳每周5班、广州每日1班，以及杭州和成都航线；尚未执行。",
+      "category": "航线与运力",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [
+        "AUH",
+        "CAN",
+        "SZX",
+        "HGH",
+        "CTU"
+      ],
+      "carriers": [
+        "阿提哈德航空",
+        "中国东航"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Khaleej Times",
+          "url": "https://x.com/khaleejtimes/status/2137609525859389923"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-etihad-cuts-middle-east-regional-frequencies-q1-2027",
+      "date": "2026-12-29",
+      "publishedBjt": "2026-12-29",
+      "title": "阿提哈德航空下调2027年一季度多条中东区域航线班次",
+      "summary": "据AeroRoutes报道，阿提哈德航空下调2027年一季度多条中东区域航线班次：2月阿布扎比—贝鲁特由每周7班减至5班、阿布扎比—卡拉奇由每日4班减至2班；1月11日起阿布扎比—马斯喀特与科威特城维持每日2班，低于原计划的每日4班。",
+      "highlight": "贝鲁特、卡拉奇班次下调；马斯喀特与科威特城维持每日2班，低于原计划每日4班。",
+      "category": "航线与运力",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [
+        "AUH",
+        "BEY",
+        "KHI",
+        "MCT",
+        "KWI"
+      ],
+      "carriers": [
+        "阿提哈德航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "AeroRoutes",
+          "url": "https://x.com/aeroroutes/status/2137656278377717839"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-scan-global-approved-to-acquire-oia-global",
+      "date": "2026-12-29",
+      "publishedBjt": "2026-12-29",
+      "title": "Scan Global Logistics获监管批准收购美国波特兰货代OIA Global",
+      "summary": "据FreightWaves报道，丹麦货代Scan Global Logistics（SGL）已获监管批准收购美国波特兰货代OIA Global，为SGL史上最大一笔投资。交易预计2027年一季度交割，完成后将跻身全球前20大货代。",
+      "highlight": "交易预计2027年一季度交割。",
+      "category": "市场与货代",
+      "region": "欧洲",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "FreightWaves",
+          "url": "https://x.com/FreightWaves/status/2137560940832862465"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-motherson-jafza-logistics-subsidiary",
+      "date": "2026-12-29",
+      "publishedBjt": "2026-12-29",
+      "title": "Samvardhana Motherson在迪拜杰贝阿里自贸区注册成立物流子公司",
+      "summary": "据STAT Times报道，Samvardhana Motherson International于12月24日在阿联酋迪拜杰贝阿里自贸区（JAFZA）注册成立新物流子公司MHSCL JVC Logistics Services FZE，关联Hellmann Worldwide Logistics合作布局。",
+      "highlight": "新物流子公司注册于迪拜杰贝阿里自贸区。",
+      "category": "市场与货代",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "STAT Times",
+          "url": "https://x.com/stat_times/status/2137485658725949464"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-zaysan-airport-opens-plans-china-routes",
+      "date": "2026-12-29",
+      "publishedBjt": "2026-12-29",
+      "title": "东哈萨克斯坦州斋桑县新机场12月27日正式通航，近期计划开通飞往中国的航线",
+      "summary": "据哈通社报道，东哈萨克斯坦州斋桑县新机场于12月27日正式通航并具备接收国际航班条件，近期计划开通飞往中国的航线。计划开通不等于已经执飞。",
+      "highlight": "机场已通航；飞往中国的航线仍是计划。",
+      "category": "航线与运力",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "哈通社中文",
+          "url": "https://x.com/kazinform_chn/status/2137411028472545479"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-beirut-damascus-airport-contingency-plan",
+      "date": "2026-12-29",
+      "publishedBjt": "2026-12-29",
+      "title": "叙利亚与黎巴嫩当局同意制定应急预案，贝鲁特主机场中断时可临时转用大马士革国际机场",
+      "summary": "据Arab News报道，叙利亚与黎巴嫩当局同意制定应急预案，一旦贝鲁特主机场运行中断，允许航司临时转用大马士革国际机场。这是应急预案，不是贝鲁特机场当前关闭。",
+      "highlight": "应急预案针对贝鲁特主机场运行中断的情形，不是当前停航。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [
+        "BEY",
+        "DAM"
+      ],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Arab News 应急方案",
+          "url": "https://x.com/arabnews/status/2137603271846138239"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-air-china-szx-fra-a350-900-jan-feb-2027",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28 18:04",
+      "title": "国航计划2027年1月2日至2月27日将深圳—法兰克福由777-300ER改飞A350-900",
+      "summary": "据AeroRoutes，国航计划2027年1月2日至2月27日将深圳—法兰克福由777-300ER改飞A350-900。该航线每周1班（周六CA771/CA772）。计划生效，实际执行未披露。具体腹舱可售吨位未披露。",
+      "highlight": "计划换装，尚未执行；腹舱吨位未披露。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [
+        "SZX",
+        "FRA"
+      ],
+      "carriers": [
+        "中国国际航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "AeroRoutes",
+          "url": "https://www.aeroroutes.com/eng/261228-ca1q27fra"
+        },
+        {
+          "name": "AeroRoutes X 帖",
+          "url": "https://x.com/aeroroutes/status/2137489813209034979"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-air-china-pek-mad-gru-777-300er-early-jan-2027",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28 17:04",
+      "title": "国航计划2027年1月初将北京首都—马德里—圣保罗2个往返班次由787-9临时改飞777-300ER",
+      "summary": "据AeroRoutes，国航计划2027年1月初将北京首都—马德里—圣保罗2个往返班次由787-9临时改飞777-300ER。去程CA897为2027年1月3日、1月6日，返程CA898为2027年1月4日、1月7日，使用三舱777-300ER。计划生效，实际执行未披露。腹舱吨位未披露。",
+      "highlight": "临时换装仅覆盖1月初2个往返；腹舱吨位未披露。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [
+        "PEK",
+        "MAD",
+        "GRU"
+      ],
+      "carriers": [
+        "中国国际航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "AeroRoutes",
+          "url": "https://www.aeroroutes.com/eng/261228-cajan27br"
+        },
+        {
+          "name": "AeroRoutes X 帖",
+          "url": "https://x.com/aeroroutes/status/2137474799861452880"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-ukmto-274-26-hormuz-tanker-projectile-late",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28 15:08",
+      "title": "UKMTO第274-26号警告：12月26日一艘油轮在霍尔木兹海峡被不明抛射物击中",
+      "summary": "英国海上贸易行动办公室（UKMTO）第274-26号警告（迟报）：事件时间12月26日14:00。一艘油轮在霍尔木兹海峡被不明抛射物击中，全体船员安全，船舶能够继续航行，没有环境影响报告。警告没有写船名，也没有指明袭击方。UKMTO于12月28日15:08发布。通报称该油轮为驶出霍尔木兹海峡的油轮。",
+      "highlight": "迟报12月26日事件；全体船员安全，船舶能够继续航行。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 274-26",
+          "url": "https://x.com/UK_MTO/status/2137445576731963678"
+        }
+      ]
+    },
     {
       "id": "2026-12-28-dot-nyc-weather-warning",
       "date": "2026-12-28",
