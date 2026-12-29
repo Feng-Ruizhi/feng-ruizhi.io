@@ -24,7 +24,8 @@ const ICAO_TO_IATA = {
   SIA: 'SQ', MAS: 'MH', KAL: 'KE', AAR: 'OZ', AZP: 'KJ',
   NCA: 'KZ', ANA: 'NH', JAL: 'JL',
   GTI: '5Y', DHK: 'D0', BCS: 'QY',
-  FDX: 'FX', UPS: '5X', PAC: 'PO', CKS: 'K4', ICH: 'I9', WIN: 'A7', CMA: '2C', MFX: 'C6', MAA: 'M7'
+  FDX: 'FX', UPS: '5X', PAC: 'PO', CKS: 'K4', ICH: 'I9', WIN: 'A7', CMA: '2C', MFX: 'C6', MAA: 'M7',
+  LCO: 'UC', LAE: 'L7', LTG: 'M3', LNE: 'XL', LAN: 'LA', TAM: 'JJ', LPE: 'LP'
 };
 
 // 进程内缓存与滑动窗口限流（Vercel 热实例共享，大幅节省飞常准积分消耗）

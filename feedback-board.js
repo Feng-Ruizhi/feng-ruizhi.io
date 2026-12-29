@@ -8,6 +8,14 @@
   /* 近期已核实入库的真实数据校准记录（严禁编造虚构航班或虚构署名） */
   var CALIBRATION_LOG = [
     {
+      date: "2026-12-29",
+      scope: "UC / LA (145 · 045)",
+      tag: "新专馆并网与分母校准",
+      tone: "blue",
+      title: "南美航空货运 LATAM Cargo (145/985/549/045) 专馆并网：20 架 B767F 双排 PAG 红线、BRU 12进12出守恒与 23 门户联运入库",
+      detail: "新增 UC(145/985/549/462/045) 全球时刻专馆（中国及亚太自营 0/W，经美 6 港、墨 2 港、欧 10 港、澳新 3 港及南非 2 港共 23 个公开门户承接外航 SPA 头程）；硬拆物理去重南下离港架次（W01 84/W → W03 95/W 主舱 + 259/W 宽体）与 O-D 触达班次，校准欧洲南向经 SID 补油当日晚抵 VCP（AMS 当前 0/W Freighter）、B767-300F/BCF 双排 224cm PAG 窄板底红线，并剥离 ATL 官网误标 Freighter 的达美客班及 MIA→BOG/UIO 窄体 A320 散舱。"
+    },
+    {
       date: "2026-12-28",
       scope: "YG (860)",
       tag: "新专馆并网与转场校准",
@@ -703,7 +711,7 @@
         '<div class="frz-fb-body">' +
           '<div class="frz-fb-pane" id="frzFbPaneBoard" role="tabpanel">' +
             '<div class="frz-fb-strip">' +
-              '<span class="frz-fb-stat-pill is-good">在库 40 家航司集团持续核验</span>' +
+              '<span class="frz-fb-stat-pill is-good">在库 41 家航司集团持续核验</span>' +
               '<span class="frz-fb-stat-pill">核实即更 · 支持署名或匿名致谢</span>' +
               '<span class="frz-fb-stat-pill">免登录零门槛</span>' +
             '</div>' +

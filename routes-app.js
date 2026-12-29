@@ -315,7 +315,8 @@
     'A7': { carrier: 'A7' }, 'A7*': { carrier: 'A7' }, 'WIN': { carrier: 'A7' }, '奥胜': { carrier: 'A7' }, '奥胜航空': { carrier: 'A7' }, '墨西哥奥胜': { carrier: 'A7' }, '墨西哥奥胜航空': { carrier: 'A7' }, 'AWESOME': { carrier: 'A7' }, 'AWESOME CARGO': { carrier: 'A7' }, 'TM AEROLINEAS': { carrier: 'A7' },
     '2C': { carrier: '2C' }, 'CMA': { carrier: '2C' }, '达飞': { carrier: '2C' }, '达飞空运': { carrier: '2C' }, '达飞航空': { carrier: '2C' }, '达飞货运': { carrier: '2C' }, '达飞航空货运': { carrier: '2C' }, 'CMA CGM': { carrier: '2C' }, 'CMA CGM AIR CARGO': { carrier: '2C' },
     'C6': { carrier: 'C6' }, 'MFX': { carrier: 'C6' }, 'MY FREIGHTER': { carrier: 'C6' }, 'MYFREIGHTER': { carrier: 'C6' }, 'CENTRUM': { carrier: 'C6' }, 'CENTRUM AIR': { carrier: 'C6' }, '乌兹别克货运': { carrier: 'C6' },
-    'M7': { carrier: 'M7' }, '865': { carrier: 'M7', awb: '865' }, '马斯': { carrier: 'M7' }, '马斯货运': { carrier: 'M7' }, '马斯航空': { carrier: 'M7' }, '墨西哥马斯': { carrier: 'M7' }, '墨西哥马斯货运': { carrier: 'M7' }, '墨西哥马斯货运航空': { carrier: 'M7' }, 'MASAIR': { carrier: 'M7' }, 'MAS AIR': { carrier: 'M7' }, 'MAS CARGA': { carrier: 'M7' }, 'AEROTRANSPORTES MAS DE CARGA': { carrier: 'M7' }
+    'M7': { carrier: 'M7' }, '865': { carrier: 'M7', awb: '865' }, '马斯': { carrier: 'M7' }, '马斯货运': { carrier: 'M7' }, '马斯航空': { carrier: 'M7' }, '墨西哥马斯': { carrier: 'M7' }, '墨西哥马斯货运': { carrier: 'M7' }, '墨西哥马斯货运航空': { carrier: 'M7' }, 'MASAIR': { carrier: 'M7' }, 'MAS AIR': { carrier: 'M7' }, 'MAS CARGA': { carrier: 'M7' }, 'AEROTRANSPORTES MAS DE CARGA': { carrier: 'M7' },
+    'UC': { carrier: 'UC' }, 'LCO': { carrier: 'UC' }, '145': { carrier: 'UC' }, 'L7': { carrier: 'UC' }, 'LAE': { carrier: 'UC' }, '985': { carrier: 'UC' }, 'M3': { carrier: 'UC' }, 'LTG': { carrier: 'UC' }, '549': { carrier: 'UC' }, 'XL': { carrier: 'UC' }, 'LNE': { carrier: 'UC' }, '462': { carrier: 'UC' }, 'LA': { carrier: 'UC' }, 'LAN': { carrier: 'UC' }, '045': { carrier: 'UC' }, 'JJ': { carrier: 'UC' }, 'TAM': { carrier: 'UC' }, '957': { carrier: 'UC' }, 'LP': { carrier: 'UC' }, 'LPE': { carrier: 'UC' }, '544': { carrier: 'UC' }, 'LATAM': { carrier: 'UC' }, 'LATAM CARGO': { carrier: 'UC' }, '南美航空': { carrier: 'UC' }, '南美航空货运': { carrier: 'UC' }, '南美货运': { carrier: 'UC' }, '拉塔姆': { carrier: 'UC' }, '拉塔姆航空': { carrier: 'UC' }, '拉塔姆货运': { carrier: 'UC' }
   };
 
   function parseCarrierAndRemainderQuery(rawQ) {
@@ -1036,6 +1037,32 @@
 
   // #07 头二程木桶效应计算函数（支持整组及逐个中国起运口岸独立定级）
   function computeE2ECapability(feedSubset, spoke) {
+    const isAllOalSpa = feedSubset.length > 0 && feedSubset.every(function (f) { return !!f.isOalSpa; });
+    if (isAllOalSpa) {
+      const hasSpaF = feedSubset.some(function (f) { return f.gauge === 'F_WIDE'; });
+      if (spoke.gauge === 'F_WIDE' && hasSpaF) {
+        return {
+          e2eLevel: 'SPA_MAIN_DECK',
+          e2eLabel: '外航 SPA 主舱头程 → 二程 B767F 主舱（中国自营 0/W · 双排限 224cm PAG 切角板 ≤244cm）',
+          e2eClass: 'badge-caution',
+          shortCap: '外航SPA主舱→767F'
+        };
+      }
+      if (spoke.gauge === 'F_WIDE') {
+        return {
+          e2eLevel: 'SPA_BELLY',
+          e2eLabel: '外航 SPA 腹舱头程 → 二程 B767F 主舱（中国自营 0/W · 受头程下舱限高 ≤160cm 约束）',
+          e2eClass: 'badge-info',
+          shortCap: '外航腹舱≤160cm'
+        };
+      }
+      return {
+        e2eLevel: 'SPA_BELLY',
+        e2eLabel: '外航 SPA 头程 → 二程 LATAM 宽体下舱（中国自营 0/W · 下舱限高 ≤160cm）',
+        e2eClass: 'badge-info',
+        shortCap: '外航SPA→宽体腹'
+      };
+    }
     const airFeeds = feedSubset.filter(function (f) { return !isOriginRfsLeg(f); });
     const hasOnlyRfsFeeds = !airFeeds.length && feedSubset.some(isOriginRfsLeg);
     if (hasOnlyRfsFeeds) {
@@ -1284,7 +1311,7 @@
     const rawFeedsByPort = {};
     fitFeeds.forEach(function (f) {
       if (!byPort[f.origin]) {
-        byPort[f.origin] = { port: f.origin, fFreq: 0, pFreq: 0, rfsFreq: 0, hasNose: false, hasEarlyCco: false, earlyEtd: '' };
+        byPort[f.origin] = { port: f.origin, fFreq: 0, pFreq: 0, rfsFreq: 0, isOalSpa: !!f.isOalSpa, hasNose: false, hasEarlyCco: false, earlyEtd: '' };
         rawFeedsByPort[f.origin] = [];
       }
       rawFeedsByPort[f.origin].push(f);
@@ -1349,9 +1376,50 @@
       carrierHubFeeds[l.carrier].push(l);
     }
   });
+  // 为中国区自营 0/W 的全球门户 SPA 联运航司（如 UC LATAM Cargo）按真实在库直飞外航头程构建门户喂给池（显式标记 isOalSpa: true，绝不写入 direct_legs）
+  Object.keys(DATA.carriers || {}).forEach(function (cid) {
+    const cm = DATA.carriers[cid];
+    if (!cm || cm.model !== 'SPA_GATEWAY') return;
+    const activeHubs = new Set();
+    (DATA.hub_spokes || []).forEach(function (s) {
+      if (s.carrier === cid && s.hub) activeHubs.add(s.hub);
+    });
+    const spaPool = {};
+    DATA.direct_legs.forEach(function (l) {
+      if (!activeHubs.has(l.dest) || isOriginRfsLeg(l)) return;
+      if (l.service !== 'F' && l.service !== 'WB') return;
+      const k = l.origin + '|' + l.dest + '|' + l.service;
+      const fq = l.freq_act > 0 ? l.freq_act : l.freq_plan;
+      if (!spaPool[k]) {
+        spaPool[k] = {
+          carrier: cid,
+          origin: l.origin,
+          dest: l.dest,
+          service: l.service,
+          gauge: l.service === 'F' ? 'F_WIDE' : 'WB',
+          high_deck: l.service === 'F',
+          nose: false,
+          ac: l.service === 'F' ? ['B777F'] : ['B777-300ER'],
+          freq_act: l.freq_act > 0 ? fq : 0,
+          freq_plan: fq,
+          days: Array.isArray(l.days) ? l.days.slice() : [],
+          early_cco: false,
+          isOalSpa: true
+        };
+      } else {
+        spaPool[k].freq_plan += fq;
+        if (l.freq_act > 0) spaPool[k].freq_act += fq;
+        (l.days || []).forEach(function (d) {
+          if (spaPool[k].days.indexOf(d) === -1) spaPool[k].days.push(d);
+        });
+        spaPool[k].days.sort();
+      }
+    });
+    carrierHubFeeds[cid] = Object.keys(spaPool).map(function (k) { return spaPool[k]; });
+  });
 
   const SVC_ORDER = { 'F': 3, 'WB': 2, 'NB': 1 };
-  const E2E_ORDER = { 'MAIN_DECK': 5, 'WB_TO_F': 4, 'F_NARROW': 3.5, 'F_TO_WB': 3, 'WIDE_ULD': 2, 'RFS_FEED': 1.5, 'SPA_TBD': 1.45, 'RFS': 1.4, 'NB': 1 };
+  const E2E_ORDER = { 'MAIN_DECK': 5, 'WB_TO_F': 4, 'F_NARROW': 3.5, 'F_TO_WB': 3, 'WIDE_ULD': 2, 'RFS_FEED': 1.5, 'SPA_MAIN_DECK': 1.49, 'SPA_BELLY': 1.47, 'SPA_TBD': 1.45, 'RFS': 1.4, 'NB': 1 };
 
   function computeFilteredResults() {
     const rawTrimmed = state.query.trim();
@@ -1458,6 +1526,7 @@
           fFreq: f.fFreq,
           pFreq: f.pFreq,
           rfsFreq: f.rfsFreq || 0,
+          isOalSpa: !!f.isOalSpa,
           hasEarlyCco: !!f.hasEarlyCco,
           earlyEtd: f.earlyEtd || '',
           e2eLevel: f.e2eLevel,
@@ -2370,8 +2439,9 @@
 
     function renderFeedPillHtml(f, showSubCap) {
       const parts = [];
-      if (f.fFreq > 0) parts.push('F ' + f.fFreq + '/W');
-      if (f.pFreq > 0) parts.push('belly ' + f.pFreq + '/W');
+      const pfx = f.isOalSpa ? '外航' : '';
+      if (f.fFreq > 0) parts.push(pfx + 'F ' + f.fFreq + '/W');
+      if (f.pFreq > 0) parts.push(pfx + 'belly ' + f.pFreq + '/W');
       if ((f.rfsFreq || 0) > 0 && f.fFreq === 0 && f.pFreq === 0) parts.push('卡转 ' + f.rfsFreq + '/W');
       const ccoTag = f.hasEarlyCco
         ? ' <em class="cco-mini-tag" title="该口岸含凌晨 00:00–06:00 起飞头程货机' + (f.earlyEtd ? (' (' + esc(f.earlyEtd) + ')') : '') + '，通常须前一日 D-1 晚间截单">D-1 CCO</em>'
@@ -2539,6 +2609,11 @@
         }
       } else if (hg.carrier === 'M7') {
         transferWarn = '<div class="transfer-tag">NLU 高原母港（2,242m）全系 EFW A330P2F 纯侧货门空侧同场衔接（限装 Q6 <=2.44m 无鼻门；二程 LIM/PTY/SCL→UIO 及 MYC→VCP 为同机串飞共舱，SCL 等班次须逐票确认衔接日）</div>';
+      } else if (hg.carrier === 'UC') {
+        const ucHasFWide = hg.tracks.some(function (t) { return t.spokeGauge === 'F_WIDE'; });
+        transferWarn = ucHasFWide
+          ? '<div class="transfer-tag is-truck">中国区自营 0/W（合作外航 SPA 头程喂给 ' + esc(hg.hub) + ' 换装 LATAM B767-300F/BCF 纯侧货门主舱）：双排仅容 224cm 宽 PAG 切角板（≤244cm / ≤4t），244cm 方正 PMC 高板直转易拆板或加收单排超规费；异航司换单建议留 ≥18–24h</div>'
+          : '<div class="transfer-tag is-truck">中国区自营 0/W（合作外航 SPA 头程喂给 ' + esc(hg.hub) + ' 换装 LA 双通道宽体下舱）：下舱限高 ≤160cm（飞 LIM 主力 B767-300ER 为窄机身下舱，交整板前须向 GSA 确认板型与联运签单）</div>';
       } else if (hg.carrier === 'C6') {
         const c6HasFWide = hg.tracks.some(function (t) { return t.spokeGauge === 'F_WIDE'; });
         const c6HasFNarrow = hg.tracks.some(function (t) { return t.spokeGauge === 'F_NARROW'; });
@@ -3204,7 +3279,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'HFE', 'NNG', 'NTG', 'JNH', 'WNZ', 'XMN', 'FOC', 'URC', 'LHW', 'SJW', 'TAS', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'KWI', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'CAI', 'SPX', 'ADD', 'KUL', 'PEN', 'KCH', 'BKI', 'SIN', 'CRK', 'ICN', 'NRT', 'HND', 'KIX', 'NGO', 'TPE', 'KTI', 'CGN', 'LEJ', 'EMA', 'OST', 'HHN', 'CWL', 'FRA', 'MUC', 'VIE', 'BEG', 'BSL', 'OTP', 'ALA', 'KGF', 'GYD', 'CDG', 'AMS', 'LGG', 'ZAZ', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'RFD', 'DFW', 'LAX', 'ONT', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'MTY', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'LIM', 'PTY', 'SDQ', 'SJO', 'GUA', 'MYC', 'SCL', 'EZE', 'SYD', 'WSI'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'HFE', 'NNG', 'NTG', 'JNH', 'WNZ', 'XMN', 'FOC', 'URC', 'LHW', 'SJW', 'TAS', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'KWI', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'CAI', 'SPX', 'ADD', 'KUL', 'PEN', 'KCH', 'BKI', 'SIN', 'CRK', 'ICN', 'NRT', 'HND', 'KIX', 'NGO', 'TPE', 'KTI', 'CGN', 'LEJ', 'EMA', 'OST', 'HHN', 'CWL', 'FRA', 'MUC', 'VIE', 'BEG', 'BSL', 'OTP', 'ALA', 'KGF', 'GYD', 'CDG', 'AMS', 'BRU', 'LGG', 'ZAZ', 'LIS', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'RFD', 'DFW', 'LAX', 'ONT', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'MTY', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'LIM', 'MAO', 'AGT', 'ASU', 'MVD', 'PTY', 'SDQ', 'SJO', 'GUA', 'MYC', 'SCL', 'EZE', 'SYD', 'MEL', 'AKL', 'WSI'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;
@@ -3737,7 +3812,9 @@
       const st = stats[cid];
       const modelLabel = m.model === 'DIRECT'
         ? '中国直飞 / 串飞网络'
-        : (m.model === 'HYBRID' ? '第五航权直达 + 枢纽第六航权' : '第六航权超级枢纽中转');
+        : (m.model === 'HYBRID'
+          ? '第五航权直达 + 枢纽第六航权'
+          : (m.model === 'SPA_GATEWAY' ? '全球门户 SPA 联运（中国自营 0/W）' : '第六航权超级枢纽中转'));
       const exportCnt = st.exportDests.size;
       const globalCnt = Number(m.global_outstations) || exportCnt;
       let stationText = '';
