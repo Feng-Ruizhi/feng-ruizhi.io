@@ -277,6 +277,7 @@
     'O3': { carrier: 'O3' }, 'CSS': { carrier: 'O3' }, '顺丰': { carrier: 'O3' }, '顺丰航空': { carrier: 'O3' }, 'SF AIRLINES': { carrier: 'O3' },
     'JG': { carrier: 'JG' }, 'JDL': { carrier: 'JG' }, '京东': { carrier: 'JG' }, '京东航空': { carrier: 'JG' }, '京东货运': { carrier: 'JG' }, '京东物流': { carrier: 'JG' }, 'JD AIRLINES': { carrier: 'JG' },
     'YG': { carrier: 'YG' }, 'HYT': { carrier: 'YG' }, '860': { carrier: 'YG', awb: '860' }, '圆通': { carrier: 'YG' }, '圆通航空': { carrier: 'YG' }, '圆通货航': { carrier: 'YG' }, '圆通货运': { carrier: 'YG' }, 'YTO': { carrier: 'YG' }, 'YTO CARGO': { carrier: 'YG' }, 'YTO CARGO AIRLINES': { carrier: 'YG' },
+    'CF': { carrier: 'CF' }, 'CYZ': { carrier: 'CF' }, '804': { carrier: 'CF', awb: '804' }, '邮航': { carrier: 'CF' }, '邮政航空': { carrier: 'CF' }, '中国邮政': { carrier: 'CF' }, '中国邮政航空': { carrier: 'CF' }, 'CHINA POST': { carrier: 'CF' }, 'CHINA POSTAL': { carrier: 'CF' }, 'CHINA POSTAL AIRLINES': { carrier: 'CF' },
     'MF': { carrier: 'MF' }, 'CXA': { carrier: 'MF' }, '厦航': { carrier: 'MF' }, '厦门航空': { carrier: 'MF' }, '商舟': { carrier: 'MF' }, '商舟物流': { carrier: 'MF' }, '商舟航空物流': { carrier: 'MF' }, 'XIAMEN AIRLINES': { carrier: 'MF' }, 'XIAMEN AIR': { carrier: 'MF' }, 'AIR ROAD CARGO': { carrier: 'MF' },
     'TK': { carrier: 'TK' }, 'THY': { carrier: 'TK' }, '土航': { carrier: 'TK' }, '土耳其航空': { carrier: 'TK' }, '土耳其货运': { carrier: 'TK' }, 'TURKISH CARGO': { carrier: 'TK' }, 'TURKISH AIRLINES': { carrier: 'TK' },
     'EK': { carrier: 'EK' }, 'UAE': { carrier: 'EK' }, '阿航': { carrier: 'EK' }, '阿联酋航空': { carrier: 'EK' }, '阿联酋货运': { carrier: 'EK' }, 'EMIRATES': { carrier: 'EK' }, 'SKYCARGO': { carrier: 'EK' },
@@ -1460,7 +1461,8 @@
       leg._acText = (leg.ac || []).join(' ');
       const m = matchDestinationByQuery(leg.dest, q, leg);
       if (!m.matched) {
-        if (targetViaCode && !PURE_TECH_VIA_MAP[targetViaCode] && Array.isArray(leg.via) && leg.via.indexOf(targetViaCode) !== -1) {
+        const PURE_TECH_VIA = { 'ANC': 1, 'ASB': 1, 'NQZ': 1, 'ESB': 1, 'KGF': 1, 'CEI': 1, 'SID': 1 };
+        if (targetViaCode && !PURE_TECH_VIA[targetViaCode] && Array.isArray(leg.via) && leg.via.indexOf(targetViaCode) !== -1) {
           viaRefLegs.push(leg);
         }
         return;

@@ -9,6 +9,14 @@
   var CALIBRATION_LOG = [
     {
       date: "2026-12-29",
+      scope: "CF (804)",
+      tag: "新专馆并网与双源补盲",
+      tone: "blue",
+      title: "中国邮政航空 (CF·804) 专馆并网：自有 36 架全侧门机队、补回 CTU→RGN (757F) 与 11 口岸 16 线逐班校准入库",
+      detail: "新增 CF(804) 时刻专馆（自有 B- 在册 36 架纯波音侧货门 Freighter：2×B777F 宽体 B-221X/B-221Y + 5×B757-200PCF + 18×B737-800BCF + 11×B737-300/400SF，0 客机 belly；硬隔离美籍 5Y［主单 369］邮政涂装湿租 B747-400F N438GT 外航串号）；收录大陆 11 口岸直飞 LUX / LGG、缅甸 RGN（双源补回 CTU→RGN CF239 B757-200PCF，常态 D4/D7 上午飞）及日韩菲与 TPE 共 16 条正班（申报槽位 56/W［YIW 单机周二夜航隔 40 分钟最高并发 55/W］，12/18–24 基准周完飞 48/W），拆清 NKG→LUX CF255 与周六准点 CF263、提示 FOC→CRK 凌晨抢飞与 CAN→BKK CF281 冬春在册休航槽客运软件自动滚延误陷阱，并校准 B737-800BCF 原厂 88×125 / 96×125 弧顶双板规与 EMS 邮件优先边界。"
+    },
+    {
+      date: "2026-12-29",
       scope: "CB (550)",
       tag: "新专馆并网与航路校准",
       tone: "blue",
@@ -719,7 +727,7 @@
         '<div class="frz-fb-body">' +
           '<div class="frz-fb-pane" id="frzFbPaneBoard" role="tabpanel">' +
             '<div class="frz-fb-strip">' +
-              '<span class="frz-fb-stat-pill is-good">在库 42 家航司集团持续核验</span>' +
+              '<span class="frz-fb-stat-pill is-good">在库 43 家航司集团持续核验</span>' +
               '<span class="frz-fb-stat-pill">核实即更 · 支持署名或匿名致谢</span>' +
               '<span class="frz-fb-stat-pill">免登录零门槛</span>' +
             '</div>' +
