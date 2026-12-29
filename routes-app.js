@@ -314,6 +314,7 @@
     '5X': { carrier: '5X' }, 'UPS': { carrier: '5X' }, '联合包裹': { carrier: '5X' }, '联合包裹航空': { carrier: '5X' }, '美国联合包裹': { carrier: '5X' }, 'UPS航空': { carrier: '5X' }, 'UPS AIRLINES': { carrier: '5X' },
     'A7': { carrier: 'A7' }, 'A7*': { carrier: 'A7' }, 'WIN': { carrier: 'A7' }, '奥胜': { carrier: 'A7' }, '奥胜航空': { carrier: 'A7' }, '墨西哥奥胜': { carrier: 'A7' }, '墨西哥奥胜航空': { carrier: 'A7' }, 'AWESOME': { carrier: 'A7' }, 'AWESOME CARGO': { carrier: 'A7' }, 'TM AEROLINEAS': { carrier: 'A7' },
     '2C': { carrier: '2C' }, 'CMA': { carrier: '2C' }, '达飞': { carrier: '2C' }, '达飞空运': { carrier: '2C' }, '达飞航空': { carrier: '2C' }, '达飞货运': { carrier: '2C' }, '达飞航空货运': { carrier: '2C' }, 'CMA CGM': { carrier: '2C' }, 'CMA CGM AIR CARGO': { carrier: '2C' },
+    'CB': { carrier: 'CB' }, 'ABB': { carrier: 'CB' }, '550': { carrier: 'CB', awb: '550' }, '比利时航空': { carrier: 'CB' }, '比利时货运': { carrier: 'CB' }, '比利时航空货运': { carrier: 'CB' }, 'AIR BELGIUM': { carrier: 'CB' },
     'C6': { carrier: 'C6' }, 'MFX': { carrier: 'C6' }, 'MY FREIGHTER': { carrier: 'C6' }, 'MYFREIGHTER': { carrier: 'C6' }, 'CENTRUM': { carrier: 'C6' }, 'CENTRUM AIR': { carrier: 'C6' }, '乌兹别克货运': { carrier: 'C6' },
     'M7': { carrier: 'M7' }, '865': { carrier: 'M7', awb: '865' }, '马斯': { carrier: 'M7' }, '马斯货运': { carrier: 'M7' }, '马斯航空': { carrier: 'M7' }, '墨西哥马斯': { carrier: 'M7' }, '墨西哥马斯货运': { carrier: 'M7' }, '墨西哥马斯货运航空': { carrier: 'M7' }, 'MASAIR': { carrier: 'M7' }, 'MAS AIR': { carrier: 'M7' }, 'MAS CARGA': { carrier: 'M7' }, 'AEROTRANSPORTES MAS DE CARGA': { carrier: 'M7' },
     'UC': { carrier: 'UC' }, 'LCO': { carrier: 'UC' }, '145': { carrier: 'UC' }, 'L7': { carrier: 'UC' }, 'LAE': { carrier: 'UC' }, '985': { carrier: 'UC' }, 'M3': { carrier: 'UC' }, 'LTG': { carrier: 'UC' }, '549': { carrier: 'UC' }, 'XL': { carrier: 'UC' }, 'LNE': { carrier: 'UC' }, '462': { carrier: 'UC' }, 'LA': { carrier: 'UC' }, 'LAN': { carrier: 'UC' }, '045': { carrier: 'UC' }, 'JJ': { carrier: 'UC' }, 'TAM': { carrier: 'UC' }, '957': { carrier: 'UC' }, 'LP': { carrier: 'UC' }, 'LPE': { carrier: 'UC' }, '544': { carrier: 'UC' }, 'LATAM': { carrier: 'UC' }, 'LATAM CARGO': { carrier: 'UC' }, '南美航空': { carrier: 'UC' }, '南美航空货运': { carrier: 'UC' }, '南美货运': { carrier: 'UC' }, '拉塔姆': { carrier: 'UC' }, '拉塔姆航空': { carrier: 'UC' }, '拉塔姆货运': { carrier: 'UC' }
@@ -356,6 +357,7 @@
     return true;
   }
 
+  const PURE_TECH_VIA_MAP = { 'ANC': 1, 'ASB': 1, 'NQZ': 1, 'ESB': 1, 'KGF': 1, 'CEI': 1, 'SID': 1 };
   const EU_BASE_PORTS = new Set(['FRA', 'HHN', 'AMS', 'MST', 'LGG', 'LUX', 'LHR', 'STN', 'MAN', 'CDG', 'MXP', 'BRU', 'MUC', 'LEJ', 'VIE', 'MAD', 'ZAZ', 'BUD', 'ZRH']);
   const US_BASE_PORTS = new Set(['LAX', 'ONT', 'ORD', 'RFD', 'JFK', 'EWR', 'MIA', 'DFW', 'ATL', 'SFO', 'SEA', 'IAH', 'CVG']);
 
@@ -1458,7 +1460,7 @@
       leg._acText = (leg.ac || []).join(' ');
       const m = matchDestinationByQuery(leg.dest, q, leg);
       if (!m.matched) {
-        if (targetViaCode && targetViaCode !== 'ANC' && targetViaCode !== 'NQZ' && Array.isArray(leg.via) && leg.via.indexOf(targetViaCode) !== -1) {
+        if (targetViaCode && !PURE_TECH_VIA_MAP[targetViaCode] && Array.isArray(leg.via) && leg.via.indexOf(targetViaCode) !== -1) {
           viaRefLegs.push(leg);
         }
         return;
@@ -1814,7 +1816,7 @@
       ? ('按「' + subReg.shortName + '」覆盖 ' + activeCarriers.size + ' 家航司集团')
       : (state.query.trim()
         ? ('当前检索覆盖 ' + activeCarriers.size + ' 家航司集团')
-        : '不含 ANC 纯技术补油经停点');
+        : '不含 ANC / ASB 等纯技术补油经停点');
 
     $('#kpiDirectCount').textContent = res.directGroups.length + ' 组';
     if (state.cargoFit === 'NOSE_DOOR' && res.directGroups.length > 0) {
@@ -2240,10 +2242,11 @@
       grp.tracks.forEach(function (t) {
         (t.via || []).forEach(function (v) { if (vias.indexOf(v) === -1) vias.push(v); });
       });
+      const allPureTechVia = vias.length > 0 && vias.every(function (v) { return !!PURE_TECH_VIA_MAP[v]; });
       const viaHtml = grpAllOriginRfs
         ? ('<div class="via-line">保税卡车驳运' + (vias.length ? (' · 经 <code>' + esc(vias.join(' / ')) + '</code>') : ' · 驳 <code>SZX / HKG</code> 装机') + '</div>')
         : (vias.length
-            ? '<div class="via-line">经停 <code>' + esc(vias.join(' / ')) + '</code></div>'
+            ? ('<div class="via-line">' + (allPureTechVia ? '技术补油 ' : '经停 ') + '<code>' + esc(vias.join(' / ')) + '</code></div>')
             : '<div class="via-line is-nonstop">跨境直飞</div>');
 
       // 分轨渲染机型、周频与班期（Freighter 永远在第一轨）
@@ -2331,7 +2334,7 @@
         rowOrigin: grp.origin,
         dest: grp.dest,
         carrierLabel: carrierLabel,
-        wechatLine: grp.origin + '→' + grp.dest + '｜' + carrierLabel + '｜' + (vias.length ? ('直达经停 ' + vias.join('/')) : '直飞') + '｜' + leadSvcTxt + '｜' + leadFreqTxt + '｜全周 ' + formatDaysCompact(leadTrack.days) + (filterBadgeSuffix ? ('｜所选条件' + filterBadgeSuffix) : '') + leadCcoTxt
+        wechatLine: grp.origin + '→' + grp.dest + '｜' + carrierLabel + '｜' + (vias.length ? ((allPureTechVia ? '技术补油 ' : '直达经停 ') + vias.join('/')) : '直飞') + '｜' + leadSvcTxt + '｜' + leadFreqTxt + '｜全周 ' + formatDaysCompact(leadTrack.days) + (filterBadgeSuffix ? ('｜所选条件' + filterBadgeSuffix) : '') + leadCcoTxt
       };
 
       const directUldHref = buildRouteUldHref(mapRouteAcListToUldIds(leadTrack.service, leadTrack.nose, leadTrack.gauge, leadTrack.ac));
@@ -3152,11 +3155,12 @@
     function markPin(code, role, hasF, weight) {
       if (!DATA.airports[code] || !DATA.airports[code].coord) return;
       if (!pinInfo[code]) {
-        pinInfo[code] = { code: code, hasF: false, isHub: false, isGw: false, isTech: false, weight: 0 };
+        pinInfo[code] = { code: code, hasF: false, isHub: false, isGw: false, isDest: false, isTech: false, weight: 0 };
       }
       if (hasF) pinInfo[code].hasF = true;
       if (role === 'hub') pinInfo[code].isHub = true;
       if (role === 'gw') pinInfo[code].isGw = true;
+      if (role === 'dest') pinInfo[code].isDest = true;
       if (role === 'tech') pinInfo[code].isTech = true;
       pinInfo[code].weight += (weight || 1);
     }
@@ -3241,8 +3245,9 @@
     Object.keys(pinInfo).forEach(function (code) {
       const info = pinInfo[code];
       const xy = portXY(code);
+      const isPureTech = info.isTech && !info.isDest && !info.isHub && !info.isGw;
       const g = document.createElementNS(ns, 'g');
-      g.setAttribute('class', 'map-pin' + (info.hasF ? ' is-f' : ' is-b') + (info.isHub ? ' is-hub' : ''));
+      g.setAttribute('class', 'map-pin' + (info.hasF ? ' is-f' : ' is-b') + (info.isHub ? ' is-hub' : '') + (isPureTech ? ' is-tech' : ''));
       g.setAttribute('transform', 'translate(' + xy[0].toFixed(1) + ' ' + xy[1].toFixed(1) + ')');
       g.setAttribute('data-code', code);
 
@@ -3279,7 +3284,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'HFE', 'NNG', 'NTG', 'JNH', 'WNZ', 'XMN', 'FOC', 'URC', 'LHW', 'SJW', 'TAS', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'KWI', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'CAI', 'SPX', 'ADD', 'KUL', 'PEN', 'KCH', 'BKI', 'SIN', 'CRK', 'ICN', 'NRT', 'HND', 'KIX', 'NGO', 'TPE', 'KTI', 'CGN', 'LEJ', 'EMA', 'OST', 'HHN', 'CWL', 'FRA', 'MUC', 'VIE', 'BEG', 'BSL', 'OTP', 'ALA', 'KGF', 'GYD', 'CDG', 'AMS', 'BRU', 'LGG', 'ZAZ', 'LIS', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'RFD', 'DFW', 'LAX', 'ONT', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'MTY', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'LIM', 'MAO', 'AGT', 'ASU', 'MVD', 'PTY', 'SDQ', 'SJO', 'GUA', 'MYC', 'SCL', 'EZE', 'SYD', 'MEL', 'AKL', 'WSI'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'HFE', 'NNG', 'NTG', 'JNH', 'WNZ', 'XMN', 'FOC', 'URC', 'LHW', 'SJW', 'TAS', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'KWI', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'CAI', 'SPX', 'ADD', 'KUL', 'PEN', 'KCH', 'BKI', 'SIN', 'CRK', 'ICN', 'NRT', 'HND', 'KIX', 'NGO', 'TPE', 'KTI', 'CGN', 'LEJ', 'EMA', 'OST', 'HHN', 'CWL', 'FRA', 'MUC', 'VIE', 'BEG', 'BSL', 'OTP', 'ALA', 'KGF', 'ASB', 'GYD', 'CDG', 'AMS', 'BRU', 'LGG', 'ZAZ', 'LIS', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'RFD', 'DFW', 'LAX', 'ONT', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'MTY', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'LIM', 'MAO', 'AGT', 'ASU', 'MVD', 'PTY', 'SDQ', 'SJO', 'GUA', 'MYC', 'SCL', 'EZE', 'SYD', 'MEL', 'AKL', 'WSI'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;

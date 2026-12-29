@@ -9,6 +9,14 @@
   var CALIBRATION_LOG = [
     {
       date: "2026-12-29",
+      scope: "CB (550)",
+      tag: "新专馆并网与航路校准",
+      tone: "blue",
+      title: "比利时航空货运 (CB·550) 专馆并网：2 架纯原厂鼻门 B747-87UF、三源四窗对账与 BRU/LGG 落地场校准入库",
+      detail: "新增达飞集团旗下独立比利时 AOC 纯 Freighter 承运人 Air Belgium (CB/ABB，IATA 记录主单前缀 550，同集团 2C 为 003，旧 KF 142 已作废，出单须逐票确认) 时刻专馆：覆盖现役 2 架纯原厂机头鼻门 B747-87UF（OO-LFC / OE-LFD，鼻门物理开口高 249 cm、标准板轮廓 244 cm，后侧门开口高 305 cm、Q7 高板轮廓 300 cm，0 客机 belly）；收录大陆 CTU / CGO 直通比利时 BRU / LGG 2 座商业目的站（达飞官网列 7/W，12/18–24 节前基准周实飞 8 班，12/22–28 近 7 天受圣诞假与 OO-LFC 停场影响实飞 3 班），将 ASB 对齐为与跨太 ANC 一致的纯技术补油经停点（非商业卸货站），并校准外部静态表虚挂 GYD 及误将 CB886 标落 BRU（实飞全落 90 km 外的 LGG）风险。"
+    },
+    {
+      date: "2026-12-29",
       scope: "UC / LA (145 · 045)",
       tag: "新专馆并网与分母校准",
       tone: "blue",
@@ -711,7 +719,7 @@
         '<div class="frz-fb-body">' +
           '<div class="frz-fb-pane" id="frzFbPaneBoard" role="tabpanel">' +
             '<div class="frz-fb-strip">' +
-              '<span class="frz-fb-stat-pill is-good">在库 41 家航司集团持续核验</span>' +
+              '<span class="frz-fb-stat-pill is-good">在库 42 家航司集团持续核验</span>' +
               '<span class="frz-fb-stat-pill">核实即更 · 支持署名或匿名致谢</span>' +
               '<span class="frz-fb-stat-pill">免登录零门槛</span>' +
             '</div>' +
