@@ -10,6 +10,51 @@
     return node;
   };
 
+  const totals = new Map();
+  const endpoint = '/api/note-readers';
+  function paint(node) {
+    const n = totals.get(node.dataset.readers);
+    if (n === undefined) return;
+    node.textContent = n.toLocaleString('zh-CN') + ' 人浏览';
+    node.hidden = false;
+  }
+  function badge(id) {
+    const node = el('small', '', 'note-readers');
+    node.hidden = true;
+    node.dataset.readers = id;
+    node.title = '自 2026 年 12 月 29 日起，同一浏览器每篇计一次';
+    paint(node);
+    return node;
+  }
+  async function refresh(options) {
+    try {
+      const r = await fetch(endpoint, options);
+      if (!r.ok) return false;
+      const data = await r.json();
+      for (const [id,n] of Object.entries(data)) {
+        if (Number.isSafeInteger(n) && n >= 0) totals.set(id, Math.max(n, totals.get(id) || 0));
+      }
+      document.querySelectorAll('[data-readers]').forEach(paint);
+      return true;
+    } catch { return false; }
+  }
+  async function countReader(id) {
+    try {
+      if (navigator.webdriver || localStorage.getItem('umami.disabled') === '1' ||
+          !['fengruizhi.cc','www.fengruizhi.cc'].includes(location.hostname)) return;
+      const key = 'frz.read.v1.' + id;
+      let token = localStorage.getItem(key);
+      if (token?.startsWith('ok:')) return;
+      if (!token) {
+        token = crypto.randomUUID().replace(/-/g,'');
+        localStorage.setItem(key,token);
+      }
+      if (await refresh({method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({id,token}),keepalive:true})) localStorage.setItem(key,'ok:'+token);
+    } catch { /* No persistent storage, skip counting. */ }
+  }
+  refresh();
+
   function extractBlockSearchText(block) {
     if (!block) return '';
     const parts = [];
@@ -95,7 +140,7 @@
     link.append(
       el('p', `${item.date || ''} · ${item.category || '笔记'}`, 'note-row-meta'),
       el('h3', item.title || '未命名笔记'),
-      el('p', item.summary || '')
+      el('p', item.summary || ''), badge(item.id)
     );
     return link;
   }
@@ -353,7 +398,12 @@
 
     (Array.isArray(target.blocks) ? target.blocks : []).forEach(block => appendBlock(body, block));
 
-    readerView.append(back, meta, title, body);
+    readerView.append(back, meta, title, badge(target.id), body);
+    const record = () => {
+      if (readerView.contains(title) && !readerView.hidden) countReader(target.id);
+    };
+    if (document.hidden) document.addEventListener('visibilitychange', record, {once:true});
+    else record();
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 

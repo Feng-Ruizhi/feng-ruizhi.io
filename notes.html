@@ -161,6 +161,23 @@
         max-height: none;
       }
     }
+    .note-readers:not([hidden]) {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: .8125rem;
+      line-height: 1.5;
+      margin: 10px 0 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .note-readers::before {
+      content: "";
+      width: 15px;
+      height: 15px;
+      background: center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2357697d' stroke-width='1.8'%3E%3Cpath d='M1.5 12Q12 -3 22.5 12Q12 27 1.5 12Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+    }
+    .note-readers + .reader-body { margin-top: 22px; }
   </style>
 </head>
 <body>
@@ -237,7 +254,7 @@
   </footer>
 
   <script src="notes-data.js?v=59a3942158fc" defer></script>
-  <script src="notes.js?v=20261228-2" defer></script>
+  <script src="notes.js?v=20261229-read1" defer></script>
   <script src="feedback-board.js?v=20261229-1" defer></script>
   <script src="site-analytics.js?v=20261229-1" defer></script>
 </body>

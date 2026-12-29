@@ -42,6 +42,7 @@
     }
   ],
   "functions": {
+    "api/note-readers.js": { "includeFiles": "notes-data.js", "maxDuration": 30 },
     "api/flight-check.js": {
       "maxDuration": 30
     },
