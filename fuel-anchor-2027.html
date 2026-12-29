@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 国内货航固定舱位燃油联动锚点对齐与实运比价看板｜笔记｜冯瑞智</title>
+<meta name="description" content="将 2027 年度国内主流货航国际出口固定舱位长协的四套燃油联动机制（布伦特高位双向浮动、航煤裂解宽带触发、ICE 布伦特低位整板基重加收、起飞站含税油价净运费 2.5% 封顶）拉平至同一油价、裂解价差与半月 EQ 实装率坐标，实时测算实运单价、30% 空舱跳档反转临界线及单板最高竞拍出价上限。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://fengruizhi.cc/fuel-anchor-2027.html">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="2027 国内货航固定舱位燃油联动锚点对齐与实运比价看板｜冯瑞智">
+<meta property="og:description" content="四套燃油联动机制同坐标拉平 + 原油与航煤裂解价差换算 + 半月 EQ 空舱 30% 跳档反转曲线 + 单板最高出价倒推器。">
+<meta property="og:image" content="https://fengruizhi.cc/og-cover.png">
+<meta property="og:url" content="https://fengruizhi.cc/fuel-anchor-2027.html">
+<meta property="og:type" content="article">
+<style>
+:root {
+  --bg-hero-0: #071527;
+  --bg-hero-1: #0C223F;
+  --bg-hero-2: #102A4C;
+  --paper: #F3F6FA;
+  --surface: #FFFFFF;
+  --surface-alt: #F8FAFC;
+  --ink: #0F1C2E;
+  --ink-2: #334155;
+  --ink-muted: #556578;
+  --line: #CBD5E1;
+  --line-soft: #E2E8F0;
+  --brand: #0052CC;
+  --brand-soft: #EFF6FF;
+  --brand-bd: #BFDBFE;
+  --green: #0A755C;
+  --green-soft: #ECFDF5;
+  --green-bd: #A7F3D0;
+  --amber: #9A5806;
+  --amber-soft: #FEF3C7;
+  --amber-bd: #FDE68A;
+  --red: #BE2E24;
+  --red-soft: #FEE2E2;
+  --red-bd: #FECACA;
+  --purple: #6D28D9;
+  --purple-soft: #EDE9FE;
+  --purple-bd: #DDD6FE;
+  --ca-col: #0052CC;
+  --cz-col: #D97706;
+  --y8-col: #0A755C;
+  --hu-col: #7C3AED;
+  --sz-h1: 1.62rem;
+  --sz-h2: 1.24rem;
+  --sz-body: 0.92rem;
+  --sz-sm: 0.825rem;
+  --radius: 9px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-size: var(--sz-body);
+  line-height: 1.56;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-x: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.nowrap { white-space: nowrap; }
+
+/* ===== 个人站统一顶导、面包屑与底栏（对齐 ca-cargo-2027.html / hu-belly-bsa.html） ===== */
+.site-skip { position: absolute; left: 12px; top: -48px; z-index: 200; padding: 8px 14px; border-radius: 8px; background: var(--brand); color: #FFFFFF; text-decoration: none; }
+.site-skip:focus { top: 12px; }
+.site-top-header { background-color: var(--paper); border-bottom: 1px solid var(--line); }
+.site-top-inner, .site-bottom-inner { width: 100%; max-width: 1380px; margin: 0 auto; padding-left: 18px; padding-right: 18px; }
+.site-top-inner { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.site-brand { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.site-nav-links { display: flex; align-items: center; gap: 24px; font-size: 0.875rem; font-weight: 500; color: var(--ink-muted); flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+.site-nav-links::-webkit-scrollbar { display: none; }
+.site-nav-links a { position: relative; padding: 8px 0; color: inherit; text-decoration: none; white-space: nowrap; flex: 0 0 auto; }
+.site-nav-links a:hover, .site-nav-links a[aria-current="page"] { color: var(--ink); }
+.site-nav-links a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background-color: var(--brand); }
+
+.tool-breadcrumb-bar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 8px 14px; padding: 10px 18px; max-width: 1380px; margin: 0 auto;
+  font-size: var(--sz-sm); color: var(--ink-muted);
+}
+.tool-breadcrumb-trail { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.tool-breadcrumb-trail a { color: var(--brand); text-decoration: none; font-weight: 600; }
+.tool-breadcrumb-trail a:hover { text-decoration: underline; }
+.tool-breadcrumb-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.tool-switch-link {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px;
+  border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
+  color: var(--ink); font-size: 0.8rem; font-weight: 600; text-decoration: none;
+  flex: 0 0 auto;
+}
+.tool-switch-link:hover { border-color: var(--brand); color: var(--brand); }
+
+.wrap { width: 100%; max-width: 1380px; margin: 0 auto; padding: 0 18px; }
+
+/* Sticky Section Subnav */
+.subnav {
+  position: sticky; top: 0; z-index: 85;
+  background: rgba(7, 21, 39, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+}
+.subnav-inner {
+  max-width: 1380px; margin: 0 auto; padding: 8px 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.brand-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: #F8FAFC; font-weight: 700; font-size: 0.88rem; white-space: nowrap;
+}
+.brand-badge {
+  background: #2563EB; color: #FFFFFF; padding: 2px 8px;
+  border-radius: 5px; font-size: 0.78rem; font-weight: 700;
+}
+.nav-links {
+  display: flex; align-items: center; gap: 6px;
+  overflow-x: auto; max-width: 100%; min-width: 0; scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a, .nav-links button {
+  flex: 0 0 auto; color: #E2E8F0; background: transparent; text-decoration: none;
+  font-size: 0.8rem; font-weight: 600; padding: 4px 10px; border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.26); cursor: pointer; white-space: nowrap;
+}
+.nav-links a:hover, .nav-links button:hover { background: rgba(59, 130, 246, 0.3); color: #FFFFFF; }
+.nav-links button.is-copied { background: #0A755C; border-color: #34D399; color: #FFFFFF; }
+
+/* Hero & Preset Strip */
+.hero {
+  background: linear-gradient(180deg, var(--bg-hero-0) 0%, var(--bg-hero-1) 62%, var(--bg-hero-2) 100%);
+  color: #F8FAFC; padding: 20px 0 22px; border-bottom: 1px solid #1E3A5F;
+}
+.hero-top {
+  display: flex; flex-wrap: wrap; align-items: flex-end;
+  justify-content: space-between; gap: 14px; margin-bottom: 14px;
+}
+.eyebrow { font-size: 0.8rem; color: #93C5FD; font-weight: 700; letter-spacing: 0.03em; }
+.hero h1 {
+  margin: 4px 0 6px; font-size: var(--sz-h1); line-height: 1.28;
+  text-wrap: balance; color: #FFFFFF;
+}
+.hero-sub { margin: 0; color: #CBD5E1; font-size: 0.9rem; max-width: 880px; }
+
+.preset-strip-wrap {
+  width: 100%; max-width: 100%; min-width: 0; margin-bottom: 14px;
+}
+.preset-strip-lbl {
+  font-size: 0.78rem; color: #93C5FD; font-weight: 600; margin-bottom: 6px;
+}
+.preset-strip {
+  display: flex; align-items: center; gap: 7px;
+  flex-wrap: nowrap; overflow-x: auto; width: 100%; max-width: 100%; min-width: 0;
+  padding-bottom: 2px; scrollbar-width: none;
+}
+.preset-strip::-webkit-scrollbar { display: none; }
+.preset-chip {
+  flex: 0 0 auto; background: rgba(15, 31, 56, 0.82); color: #E2E8F0;
+  border: 1px solid rgba(148, 163, 184, 0.32); border-radius: 999px;
+  padding: 6px 13px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  white-space: nowrap; transition: all 0.15s ease;
+}
+.preset-chip:hover { border-color: #60A5FA; color: #FFFFFF; }
+.preset-chip.active { background: #2563EB; border-color: #93C5FD; color: #FFFFFF; box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25); }
+
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px; margin-bottom: 12px;
+}
+.kpi-card {
+  background: rgba(15, 31, 56, 0.78); border: 1px solid rgba(148, 163, 184, 0.26);
+  border-radius: var(--radius); padding: 11px 12px; min-width: 0;
+}
+.kpi-lbl { font-size: 0.78rem; color: #CBD5E1; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi-val { font-size: 1.24rem; font-weight: 800; color: #FFFFFF; line-height: 1.24; }
+.kpi-val.is-neg { color: #34D399; }
+.kpi-val.is-pos { color: #FBBF24; }
+.kpi-val.is-warn { color: #F87171; }
+.kpi-sub { font-size: 0.76rem; color: #93C5FD; margin-top: 3px; }
+
+.notice-strip {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 12px; background: rgba(30, 58, 95, 0.65); border: 1px solid rgba(96, 165, 250, 0.36);
+  border-radius: var(--radius); padding: 8px 13px; font-size: 0.8rem; color: #F1F5F9;
+}
+
+/* Sections & Panels */
+.sec { padding: 22px 0 6px; scroll-margin-top: 56px; }
+.sec-head {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  justify-content: space-between; gap: 8px 12px; margin-bottom: 12px;
+}
+.sec-head h2 { margin: 0; font-size: var(--sz-h2); color: var(--ink); text-wrap: balance; }
+.sec-desc { margin: 0; font-size: var(--sz-sm); color: var(--ink-muted); }
+
+.panel {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 16px; min-width: 0; max-width: 100%;
+  box-shadow: 0 1px 3px rgba(15, 28, 46, 0.04);
+}
+
+/* Workbench Layout */
+.wb-grid {
+  display: grid; grid-template-columns: 420px minmax(0, 1fr);
+  gap: 16px; align-items: start;
+}
+.ctrl-group { margin-bottom: 14px; }
+.ctrl-group:last-child { margin-bottom: 0; }
+.ctrl-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 8px; margin-bottom: 5px;
+}
+.ctrl-lbl { font-size: 0.85rem; font-weight: 700; color: var(--ink); }
+.ctrl-readout { font-size: 0.86rem; font-weight: 800; color: var(--brand); }
+.ctrl-sub { font-size: 0.77rem; color: var(--ink-muted); margin-top: 3px; line-height: 1.45; }
+
+select.form-sel, input.form-num {
+  width: 100%; padding: 8px 10px; border-radius: 7px;
+  border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); font-size: 0.87rem; font-weight: 600;
+}
+select.form-sel:focus, input.form-num:focus {
+  outline: 2px solid rgba(0, 82, 204, 0.25); border-color: var(--brand);
+}
+input[type="range"] {
+  width: 100%; accent-color: var(--brand); cursor: pointer; margin: 4px 0 2px;
+}
+.range-ticks {
+  display: flex; justify-content: space-between; font-size: 0.73rem; color: var(--ink-muted);
+}
+
+.inline-2col {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px; align-items: end;
+}
+
+.synth-box {
+  background: var(--surface-alt); border: 1px solid var(--line-soft);
+  border-radius: 7px; padding: 10px 12px; margin-top: 10px; font-size: 0.8rem;
+}
+.synth-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; padding: 3px 0;
+}
+.synth-row + .synth-row { border-top: 1px dashed var(--line-soft); }
+
+/* Right Output Cards */
+.carrier-cards {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px; margin-bottom: 14px;
+}
+.c-card {
+  position: relative; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 13px 14px 13px 17px;
+  display: flex; flex-direction: column; min-width: 0;
+}
+.c-card::before {
+  content: ""; position: absolute; left: 0; top: 12px; bottom: 12px;
+  width: 4px; border-radius: 0 3px 3px 0; background: var(--brand);
+}
+.c-card.is-ca::before { background: var(--ca-col); }
+.c-card.is-cz::before { background: var(--cz-col); }
+.c-card.is-y8::before { background: var(--y8-col); }
+.c-card.is-hu::before { background: var(--hu-col); }
+.c-card.is-best {
+  border-color: #10B981; background: #F8FFFC;
+  box-shadow: 0 2px 10px rgba(10, 117, 92, 0.09);
+}
+
+.c-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px;
+}
+.c-title-wrap { min-width: 0; }
+.c-code {
+  display: inline-block; padding: 1px 7px; border-radius: 4px;
+  font-size: 0.75rem; font-weight: 800; color: #FFFFFF; background: var(--brand);
+  margin-right: 6px; vertical-align: middle;
+}
+.is-ca .c-code { background: var(--ca-col); }
+.is-cz .c-code { background: var(--cz-col); }
+.is-y8 .c-code { background: var(--y8-col); }
+.is-hu .c-code { background: var(--hu-col); }
+.c-name { font-weight: 800; font-size: 0.92rem; color: var(--ink); }
+.c-route-sub { font-size: 0.77rem; color: var(--ink-muted); margin-top: 2px; }
+
+.rank-pill {
+  flex: 0 0 auto; padding: 2px 8px; border-radius: 999px;
+  font-size: 0.74rem; font-weight: 700; white-space: nowrap;
+  background: var(--surface-alt); color: var(--ink-muted); border: 1px solid var(--line-soft);
+}
+.rank-pill.is-top { background: var(--green-soft); color: var(--green); border-color: var(--green-bd); }
+.rank-pill.is-alert { background: var(--red-soft); color: var(--red); border-color: var(--red-bd); }
+
+.c-main-price {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 8px; padding: 7px 10px; background: var(--surface-alt);
+  border-radius: 6px; margin-bottom: 8px;
+}
+.c-price-big { font-size: 1.32rem; font-weight: 800; color: var(--ink); }
+.c-price-unit { font-size: 0.77rem; color: var(--ink-muted); font-weight: 600; }
+
+.bar-track {
+  width: 100%; height: 7px; background: #E2E8F0; border-radius: 999px;
+  overflow: hidden; margin-bottom: 8px;
+}
+.bar-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
+.is-ca .bar-fill { background: var(--ca-col); }
+.is-cz .bar-fill { background: var(--cz-col); }
+.is-y8 .bar-fill { background: var(--y8-col); }
+.is-hu .bar-fill { background: var(--hu-col); }
+
+.c-metrics {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px; font-size: 0.76rem; margin-bottom: 8px;
+}
+.c-m-box {
+  background: var(--surface-alt); border: 1px solid var(--line-soft);
+  border-radius: 5px; padding: 5px 7px;
+}
+.c-m-lbl { color: var(--ink-muted); font-size: 0.71rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c-m-val { font-weight: 700; color: var(--ink); margin-top: 1px; }
+
+.c-foot {
+  margin-top: auto; padding-top: 7px; border-top: 1px dashed var(--line-soft);
+  font-size: 0.76rem; color: var(--ink-2); line-height: 1.45;
+}
+
+/* Verdict & Bid Cap Box */
+.verdict-grid {
+  display: grid; grid-template-columns: 1.25fr 1fr;
+  gap: 12px;
+}
+.verdict-box {
+  position: relative; background: var(--brand-soft); border: 1px solid var(--brand-bd);
+  border-radius: var(--radius); padding: 12px 14px 12px 17px;
+}
+.verdict-box::before {
+  content: ""; position: absolute; left: 0; top: 10px; bottom: 10px;
+  width: 4px; border-radius: 0 3px 3px 0; background: var(--brand);
+}
+.bidcap-box {
+  position: relative; background: var(--purple-soft); border: 1px solid var(--purple-bd);
+  border-radius: var(--radius); padding: 12px 14px 12px 17px;
+}
+.bidcap-box::before {
+  content: ""; position: absolute; left: 0; top: 10px; bottom: 10px;
+  width: 4px; border-radius: 0 3px 3px 0; background: var(--purple);
+}
+.v-title { font-weight: 800; font-size: 0.88rem; color: var(--ink); margin-bottom: 5px; }
+.v-body { font-size: 0.82rem; color: var(--ink-2); line-height: 1.54; }
+
+.act-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px;
+}
+.btn-act {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 7px 13px; border-radius: 7px; font-size: 0.81rem; font-weight: 700;
+  cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.btn-act.primary { background: var(--brand); border-color: var(--brand); color: #FFFFFF; }
+.btn-act.primary:hover { background: #0043A8; }
+.btn-act:hover { border-color: var(--brand); }
+
+.copy-fallback {
+  width: 100%; margin-top: 8px; padding: 8px 10px; border-radius: 6px;
+  border: 1px solid var(--line); font-size: 0.78rem; font-family: inherit;
+  background: var(--surface); color: var(--ink); resize: vertical;
+}
+
+/* Charts Grid */
+.charts-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.chart-card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 15px; min-width: 0;
+}
+.chart-title { font-weight: 800; font-size: 0.94rem; color: var(--ink); margin: 0 0 3px; }
+.chart-sub { font-size: 0.78rem; color: var(--ink-muted); margin: 0 0 10px; }
+.svg-stage {
+  width: 100%; background: var(--surface-alt); border: 1px solid var(--line-soft);
+  border-radius: 7px; padding: 8px; overflow: hidden;
+}
+.svg-stage svg { display: block; width: 100%; height: auto; }
+.chart-legend {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  margin-top: 9px; font-size: 0.78rem; color: var(--ink-2); max-width: 100%;
+}
+.leg-item { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; max-width: 100%; min-width: 0; }
+.leg-dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex: 0 0 auto; }
+
+/* Tables */
+.tbl-wrap {
+  width: 100%; overflow-x: auto; border: 1px solid var(--line);
+  border-radius: var(--radius); background: var(--surface);
+}
+table.data-tbl {
+  width: 100%; border-collapse: collapse; font-size: 0.83rem; min-width: 760px;
+}
+table.data-tbl th, table.data-tbl td {
+  padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+}
+table.data-tbl th {
+  background: var(--surface-alt); font-weight: 700; color: var(--ink);
+  white-space: nowrap; border-bottom: 1px solid var(--line);
+}
+table.data-tbl tr:last-child td { border-bottom: none; }
+table.data-tbl tr.is-highlight td { background: #EFF6FF; }
+
+.badge-tag {
+  display: inline-block; padding: 1px 7px; border-radius: 4px;
+  font-weight: 700; font-size: 0.74rem; white-space: nowrap;
+}
+.badge-blue { background: #DBEAFE; color: #1E40AF; }
+.badge-green { background: #D1FAE5; color: #065F46; }
+.badge-amber { background: #FEF3C7; color: #92400E; }
+.badge-purple { background: #EDE9FE; color: #5B21B6; }
+.badge-red { background: #FEE2E2; color: #991B1B; }
+
+/* Guardrails 4-Card Grid */
+.guard-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.guard-card {
+  position: relative; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 13px 15px 13px 18px;
+}
+.guard-card::before {
+  content: ""; position: absolute; left: 0; top: 12px; bottom: 12px;
+  width: 4px; border-radius: 0 3px 3px 0; background: var(--brand);
+}
+.guard-card h3 { margin: 0 0 5px; font-size: 0.92rem; color: var(--ink); }
+.guard-card p { margin: 0; font-size: 0.83rem; color: var(--ink-2); line-height: 1.56; }
+
+.disclaimer-box {
+  position: relative; margin: 18px 0 10px; padding: 12px 15px 12px 18px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); font-size: 0.8rem; color: var(--ink-muted);
+}
+.disclaimer-box::before {
+  content: ""; position: absolute; left: 0; top: 10px; bottom: 10px;
+  width: 4px; border-radius: 0 3px 3px 0; background: var(--brand);
+}
+
+.site-bottom-footer {
+  background: var(--surface); border-top: 1px solid var(--line);
+  padding: 22px 0; margin-top: 18px; font-size: 0.8rem; color: var(--ink-muted);
+}
+.site-bottom-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.site-bottom-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.site-bottom-links a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
+.site-bottom-links a:hover { color: var(--brand); }
+
+@media (max-width: 1024px) {
+  .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wb-grid { grid-template-columns: minmax(0, 1fr); }
+  .charts-grid { grid-template-columns: minmax(0, 1fr); }
+  .verdict-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .site-top-inner { min-height: auto; flex-direction: column; align-items: flex-start; padding-top: 10px; padding-bottom: 8px; gap: 4px; }
+  .site-brand { font-size: 1.15rem; }
+  .site-nav-links { width: 100%; gap: 10px; font-size: 0.8125rem; }
+  .subnav { position: static; }
+  .subnav-inner { flex-wrap: wrap; }
+  .kpi-grid {
+    display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px;
+    padding-bottom: 4px; scrollbar-width: none;
+  }
+  .kpi-grid::-webkit-scrollbar { display: none; }
+  .kpi-card { flex: 0 0 168px; }
+  .carrier-cards { grid-template-columns: minmax(0, 1fr); }
+  .guard-grid { grid-template-columns: minmax(0, 1fr); }
+  .inline-2col { grid-template-columns: minmax(0, 1fr); }
+  .act-row .btn-act { flex: 1 1 auto; }
+}
+</style>
+</head>
+<body>
+<a class="site-skip" href="#workbench">跳至测算工作台</a>
+
+<div class="site-top-header">
+  <div class="site-top-inner">
+    <a class="site-brand" href="index.html">冯瑞智</a>
+    <nav class="site-nav-links" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="daily-news.html">每日新闻动态</a>
+      <a href="notes.html" aria-current="page">笔记</a>
+      <a href="routes.html">航线库</a>
+      <a href="tools.html">学习工具</a>
+      <a href="wechat.html">关于联系</a>
+    </nav>
+  </div>
+</div>
+
+<div class="tool-breadcrumb-bar">
+  <div class="tool-breadcrumb-trail">
+    <a href="notes.html">笔记</a>
+    <span aria-hidden="true">/</span>
+    <a href="notes.html#cat=%E5%B8%82%E5%9C%BA%E8%A7%82%E5%AF%9F">市场观察</a>
+    <span aria-hidden="true">/</span>
+    <span>2027 燃油联动锚点对齐与实运比价看板</span>
+  </div>
+  <div class="tool-breadcrumb-actions">
+    <a class="tool-switch-link" href="notes.html#note=2026-12-29-2027-fuel-anchor-alignment">← 返回文字版笔记</a>
+    <a class="tool-switch-link" href="ca-cargo-2027.html">国货航 2027 舱位看板 →</a>
+    <a class="tool-switch-link" href="hu-belly-bsa.html">海航 2027 宽体整板看板 →</a>
+    <a class="tool-switch-link" href="calculator.html">分泡靠级计算器 →</a>
+  </div>
+</div>
+
+<nav class="subnav" aria-label="看板章节导航">
+  <div class="subnav-inner">
+    <div class="brand-pill">
+      <span class="brand-badge">2027 FUEL &amp; EQ</span>
+      <span>四套燃油联动机制对齐与实运比价台</span>
+    </div>
+    <div class="nav-links">
+      <a href="#workbench">实时测算台</a>
+      <a href="#curveSec">移档与跳档曲线</a>
+      <a href="#tierSec">四套分档总表</a>
+      <a href="#scenarioSec">五大情景比价</a>
+      <a href="#guardSec">签约核对清单</a>
+      <button type="button" id="shareUrlBtn">复制当前参数链接</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">2027 ANNUAL FIXED-SPACE BENCHMARK · FUEL ANCHOR &amp; LOAD-FACTOR ALIGNMENT</div>
+        <h1>2027 国内货航固定舱位燃油联动锚点对齐与实运比价看板</h1>
+        <p class="hero-sub">将布伦特高位基准（100–109.99）、亚太航煤裂解基准（150–179.99）、ICE 布伦特低位整板基重基准（≤79.99）与起飞站含税油价净运费 2.5% 封顶四套公式拉齐至同一坐标，穿透纸面单价幻觉。</p>
+      </div>
+    </div>
+
+    <div class="preset-strip-wrap">
+      <div class="preset-strip-lbl">一键切换典型油价与航煤裂解市场坐标（点击联动全页图表）：</div>
+      <div class="preset-strip" id="presetStrip">
+        <button type="button" class="preset-chip active" data-preset="spot2612">2026-12 跨年现货实盘 (Brent $93 / 裂解 $36)</button>
+        <button type="button" class="preset-chip" data-preset="eia2027">EIA 2027 全年均价预测 (Brent $85 / 裂解 $40)</button>
+        <button type="button" class="preset-chip" data-preset="eia27q4">EIA 2027 Q4 累库回落 (Brent $77 / 裂解 $35)</button>
+        <button type="button" class="preset-chip" data-preset="iata2027">IATA 2027 高裂解预测 (Brent $102 / 裂解 $60)</button>
+        <button type="button" class="preset-chip" data-preset="spike">地缘断供双冲高 (Brent $115 / 裂解 $70)</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-lbl">当前对齐油价与航煤坐标</div>
+        <div class="kpi-val mono" id="kpiOilCoord">$93 / $129</div>
+        <div class="kpi-sub" id="kpiOilSub">Brent / MOPS 航煤 (裂解 $36)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">CA 远程航线燃油移档</div>
+        <div class="kpi-val mono is-neg" id="kpiCaDelta">-1.00 元/kg</div>
+        <div class="kpi-sub">锚定 Brent 100–109.99 双向浮动</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">CZ 远程航线航煤移档</div>
+        <div class="kpi-val mono" id="kpiCzDelta">0.00 元/kg</div>
+        <div class="kpi-sub" id="kpiCzSub">锚定 MOPS 150–179.99 基准</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">HU 洲际宽体整板加收</div>
+        <div class="kpi-val mono is-pos" id="kpiHuDelta">+2.00 元×基重</div>
+        <div class="kpi-sub" id="kpiHuSub">按当前实装率折 +2.50 元/实运kg</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Y8 净运价百分比补收</div>
+        <div class="kpi-val mono" id="kpiY8Delta">+0.0% (0.00)</div>
+        <div class="kpi-sub" id="kpiY8Sub">单价扣 16.2 后最高 2.5% 封顶</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">当前走廊实运最优方案</div>
+        <div class="kpi-val mono" id="kpiWinner">CZ 52.00</div>
+        <div class="kpi-sub" id="kpiWinnerSub">CA/CZ 反转临界实装率 82.35%</div>
+      </div>
+    </div>
+
+    <div class="notice-strip">
+      <span><strong>观察口径说明：</strong>基础参数整理自 2026 年四季度国内货航公开发布的 2027 年度国际出口固定舱位竞标方案及 IATA / EIA 2026 年 12 月公开能源报告；不含非公开成交底单。</span>
+      <span class="nowrap">示意数字以航司确认为准</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Section 1: Interactive Alignment Workbench -->
+  <section class="sec" id="workbench">
+    <div class="sec-head">
+      <h2>一、三维联动实运单价对齐工作台与整板最高出价倒推器</h2>
+      <p class="sec-desc">统一以“当期实际出运货量”为分母，同步叠加燃油锚点移档、半月 EQ 空舱计费阶梯与竞拍/接驳附加成本</p>
+    </div>
+
+    <div class="wb-grid">
+      <!-- Left Controls -->
+      <div class="panel">
+        <div class="ctrl-group">
+          <div class="ctrl-head">
+            <label class="ctrl-lbl" for="routeSelect">1. 选择对标干线走廊与周签约量档</label>
+          </div>
+          <select id="routeSelect" class="form-sel">
+            <option value="LAX_81">PVG—LAX｜美西主力档 (8.1 t/周 · 3×Q5 平板对齐)</option>
+            <option value="LAX_54">PVG—LAX｜美西起步档 (5.4 t/周 · 2×Q5 平板对齐)</option>
+            <option value="LAX_162">PVG—LAX｜美西大宗档 (16.2 t/周 · 6×Q5 平板对齐)</option>
+            <option value="ORD_54">PVG—ORD｜美中干线 (5.4 t/周 · CA / CZ / Y8 三方对标)</option>
+            <option value="AMS_54">PVG—AMS｜欧洲干线 (5.4 t/周 · CA / CZ / Y8 / HU 四方对标)</option>
+            <option value="FRA_81">PVG—FRA｜欧洲核心档 (8.1 t/周 · 对照 PEK—BER—FRA 宽体板)</option>
+          </select>
+          <div class="ctrl-sub" id="routeRuleHint">当前走廊：CA 方案价 43 元/kg（欠量全额补收） vs CZ 方案价 45 元/kg（空舱 &lt;30% 按 28 元/kg 计收，≥30% 跳回全价）。</div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-head">
+            <label class="ctrl-lbl" for="brentSlider">2. 布伦特原油均价 (Brent Crude)</label>
+            <span class="ctrl-readout mono" id="brentReadout">$93.0 / 桶</span>
+          </div>
+          <input type="range" id="brentSlider" min="52" max="132" step="1" value="93">
+          <div class="range-ticks mono">
+            <span>$52 (封底区)</span>
+            <span>$80 (HU起征)</span>
+            <span>$100 (CA基准)</span>
+            <span>$132</span>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-head">
+            <label class="ctrl-lbl" for="crackSlider">3. 航煤裂解价差 (Jet Crack Spread)</label>
+            <span class="ctrl-readout mono" id="crackReadout">+$36.0 / 桶</span>
+          </div>
+          <input type="range" id="crackSlider" min="15" max="90" step="1" value="36">
+          <div class="range-ticks mono">
+            <span>$15 (低裂解)</span>
+            <span>$24 (五年常态)</span>
+            <span>$60 (IATA预测)</span>
+            <span>$90 (2026峰值)</span>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-head">
+            <label class="ctrl-lbl" for="utilSlider">4. 单个半月 EQ 预计基重实装率</label>
+            <span class="ctrl-readout mono" id="utilReadout">80% (空舱 20%)</span>
+          </div>
+          <input type="range" id="utilSlider" min="65" max="100" step="1" value="80">
+          <div class="range-ticks mono">
+            <span>65% (高空舱)</span>
+            <span>70% (CZ 30%跳档线)</span>
+            <span>85%</span>
+            <span>100% (满基重)</span>
+          </div>
+        </div>
+
+        <div class="inline-2col">
+          <div>
+            <div class="ctrl-head">
+              <label class="ctrl-lbl" for="bidAddInput">竞拍溢价/二程卡转</label>
+            </div>
+            <input type="number" id="bidAddInput" class="form-num mono" min="0" max="15" step="0.5" value="0">
+            <div class="ctrl-sub">叠加至 Y8/HU 底价 (元/kg)</div>
+          </div>
+          <div>
+            <div class="ctrl-head">
+              <label class="ctrl-lbl" for="targetCapInput">目标实运成本上限</label>
+            </div>
+            <input type="number" id="targetCapInput" class="form-num mono" min="20" max="80" step="0.5" value="42">
+            <div class="ctrl-sub">倒推 HU 单板最高出价</div>
+          </div>
+        </div>
+
+        <div class="synth-box">
+          <div class="synth-row">
+            <span>合成亚太 MOPS 航煤 FOB 价格：</span>
+            <strong class="mono" id="synMops">$129.0 / 桶</strong>
+          </div>
+          <div class="synth-row">
+            <span>较 2026-11 起飞站含税航油估算波动：</span>
+            <strong class="mono" id="synDomTon">-290 元/吨 (Y8 免补收)</strong>
+          </div>
+          <div class="synth-row">
+            <span>CZ 低航煤 (&lt;$150) 向下保护假设：</span>
+            <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:700;color:var(--brand)">
+              <input type="checkbox" id="czDownToggle"> 模拟每降 $10 减 0.7 元
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Live Comparison Output -->
+      <div>
+        <div class="carrier-cards" id="carrierCardsMount"></div>
+
+        <div class="verdict-grid">
+          <div class="verdict-box">
+            <div class="v-title" id="verdictTitle">当前参数对标结论</div>
+            <div class="v-body" id="verdictBody">加载测算引擎中…</div>
+            <div class="act-row">
+              <button type="button" class="btn-act primary" id="copyBriefBtn">复制【发团队/客户比价测算摘要】</button>
+              <button type="button" class="btn-act" id="resetDefaultBtn">重置为 2026-12 现货实盘</button>
+            </div>
+            <textarea id="copyFallbackBox" class="copy-fallback" rows="4" hidden readonly aria-label="比价测算摘要文本"></textarea>
+          </div>
+
+          <div class="bidcap-box">
+            <div class="v-title">HU 宽体闭口板最高竞拍出价倒推器</div>
+            <div class="v-body" id="bidCapBody">加载倒推模型中…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive SVG Charts -->
+  <section class="sec" id="curveSec">
+    <div class="sec-head">
+      <h2>二、燃油移档剪刀差曲线与 30% 空舱跳档反转图谱</h2>
+      <p class="sec-desc">左图展示当前选定走廊随布伦特油价（$55–$130）变化的实运单价轨迹；右图展示当前油价下不同实装率（65%–100%）的成本交叉与跳档断崖</p>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-title" id="oilChartTitle">图 1：同走廊实运单价随布伦特油价移档轨迹（固定当前裂解与实装率）</div>
+        <p class="chart-sub" id="oilChartSub">竖向虚线为当前设定的布伦特油价点位；阶梯折点对应各航司 10 美元分档阈值</p>
+        <div class="svg-stage">
+          <svg id="oilCurveSvg" viewBox="0 0 600 280" role="img" aria-label="燃油移档实运单价对比曲线"></svg>
+        </div>
+        <div class="chart-legend" id="oilChartLegend"></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-title" id="utilChartTitle">图 2：半月 EQ 基重实装率敏感性与 30% 空舱跳档反转曲线（固定当前油价）</div>
+        <p class="chart-sub" id="utilChartSub">70% 实装率（即 30% 空舱）处出现费率跳档断崖；圆点标示两家方案的成本反转临界点 u*</p>
+        <div class="svg-stage">
+          <svg id="utilCurveSvg" viewBox="0 0 600 280" role="img" aria-label="实装率与空舱跳档成本反转曲线"></svg>
+        </div>
+        <div class="chart-legend" id="utilChartLegend"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Four Mechanisms Full Tier Matrix -->
+  <section class="sec" id="tierSec">
+    <div class="sec-head">
+      <h2>三、2027 年国内三大航系（四套机制）燃油联动底层参数与分档总表</h2>
+      <p class="sec-desc">高亮行代表当前上方滑块所处油价档位；东航系中货航（CK）在公域征询函仅列全含指导价，联动细则置于竞价系统内未公开</p>
+    </div>
+
+    <div class="tbl-wrap" style="margin-bottom:14px;">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th>核心机制维度</th>
+            <th>国货航 (CA) 2027 方案</th>
+            <th>南航物流 (CZ) 2027 方案</th>
+            <th>海航货运 (HU) 洲际宽体闭口板</th>
+            <th>金鹏航空 (Y8) 欧美 Freighter</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>挂钩油品指数</strong></td>
+            <td>布伦特原油均价 (USD/桶)</td>
+            <td>亚太 MOPS 航煤 FOB (USD/桶)</td>
+            <td>ICE 布伦特近月期货官方收盘结算价</td>
+            <td>起飞站 2026 年 11 月国际航班含税航油价 (元/吨)</td>
+          </tr>
+          <tr>
+            <td><strong>零调整基准带</strong></td>
+            <td><span class="badge-tag badge-blue">100.00 – 109.99 USD/桶</span></td>
+            <td><span class="badge-tag badge-amber">150.00 至 &lt;180.00 USD/桶</span></td>
+            <td><span class="badge-tag badge-purple">≤ 79.99 USD/桶</span> (亚洲预售另表)</td>
+            <td><span class="badge-tag badge-green">涨幅 &lt; 300 元/吨</span> (较 2026-11 基准)</td>
+          </tr>
+          <tr>
+            <td><strong>计价取值与通知时滞</strong></td>
+            <td>上上月 26 日至上月 25 日均价，事前锁定当月单价</td>
+            <td>按协议约定周期航煤均值对应当期结算档位</td>
+            <td>每月 26 日通知次月整板加价金额（事前锁定）</td>
+            <td>按当月各站点实际执行含税油价核算，次月追补本月</td>
+          </tr>
+          <tr>
+            <td><strong>涨跌对称与封顶保护</strong></td>
+            <td><strong>双向对称浮动</strong>：低于 100 自动减价（&lt;55 封底）</td>
+            <td>≥180 分档加收，≥220 可书面协商；公开摘要未列 &lt;150 下调</td>
+            <td><strong>单边上浮无封顶</strong>：≥80 起每 10 美元递增，&lt;80 不减价</td>
+            <td><strong>单边上浮 + 硬封顶</strong>：下跌不退，最高按净运费 <strong>2.5%</strong> 封顶</td>
+          </tr>
+          <tr>
+            <td><strong>计费乘数与空舱连带</strong></td>
+            <td>直接增减协议全含单价（欠量按调后当期协议价全额补收）</td>
+            <td>远程长航线按元/kg 调整（空舱 &lt;30% 享固定优惠空舱费率）</td>
+            <td><strong>按 元/kg × 整板基重 刚性计收</strong>（未装满基重部分照付燃油加价）</td>
+            <td>按 <strong>(协议单价 - 16.2 元/kg) × 补收比例</strong>（先剥离 15 燃油 + 1.2 安检）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="data-tbl" id="tierMatrixTable">
+        <thead>
+          <tr>
+            <th>布伦特原油区间 (USD/桶)</th>
+            <th>CA 欧美远程移档 (元/kg)</th>
+            <th>CA 亚太区域移档 (元/kg)</th>
+            <th>HU 洲际宽体整板移档</th>
+            <th>CZ 成品航煤档位与 Y8 站点含税油价五档封顶规则</th>
+          </tr>
+        </thead>
+        <tbody id="tierMatrixBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 4: Five Authoritative Market Scenarios -->
+  <section class="sec" id="scenarioSec">
+    <div class="sec-head">
+      <h2>四、五大油价与裂解情景下的欧美主力干线对齐比价表</h2>
+      <p class="sec-desc">基于 EIA 2026 年 12 月《短期能源展望》、IATA 2026 年 12 月《航油报告》及年末现货实盘坐标拉平测算（点击任意行可将该情景载入上方工作台）</p>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="data-tbl" id="scenarioTable">
+        <thead>
+          <tr>
+            <th>市场坐标情景 (点击载入)</th>
+            <th>Brent / MOPS 坐标</th>
+            <th>PVG—AMS (5.4t/W 满载)<br><span style="font-weight:400;font-size:0.76rem">CA 36 | CZ 36 | Y8底 34 | HU(BRU)底 29</span></th>
+            <th>PVG—ORD (5.4t/W 满载)<br><span style="font-weight:400;font-size:0.76rem">CA 49 | CZ 50 | Y8底 48</span></th>
+            <th>PVG—LAX (8.1t/W 80%实装)<br><span style="font-weight:400;font-size:0.76rem">CA 43 vs CZ 45 (空舱&lt;30%按28)</span></th>
+            <th>LAX 成本反转临界实装率 u*</th>
+          </tr>
+        </thead>
+        <tbody id="scenarioTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 5: Practical Procurement Guardrails -->
+  <section class="sec" id="guardSec">
+    <div class="sec-head">
+      <h2>五、2027 年度固定舱位签约与议价四项核对清单</h2>
+      <p class="sec-desc">落笔签约或提交二轮竞拍报价前，围绕燃油联动与 EQ 考核闭环核实的四项关键细节</p>
+    </div>
+
+    <div class="guard-grid">
+      <div class="guard-card">
+        <h3>1. 核清低油价区间的“向下对等性”</h3>
+        <p>2026 年 12 月中下旬亚太 MOPS 航煤现货（125–129 美元/桶）已低于 CZ 基准下限（150 美元/桶）逾 20 美元。签约前重点核对合同正文对 MOPS &lt;150 美元/桶是否设置向下减价阶梯，以及 CA 远程 Freighter 在布伦特 &lt;90 美元/桶时是否与洲际标书一致按 60–79.99 并档减 3.00 元/kg，这直接决定 2027 年两家真实结算价差能否拉开 1–3 元/kg。</p>
+      </div>
+      <div class="guard-card">
+        <h3>2. 投报低油锚整板前预扣“基重乘数底座”</h3>
+        <p>HU 洲际宽体闭口板锚在 ICE 布伦特 ≤79.99 美元/桶，在 85–102 美元/桶的主流预期带内，每块 3,000 kg 重板常态化背负 3,000–9,000 元燃油加价，且未装满基重的空舱部分照付不误。设定单板竞拍上限时，应先从目标可接受总额中全额扣除预计燃油档位增量与境外二程卡转费。</p>
+      </div>
+      <div class="guard-card">
+        <h3>3. 按团队对 2027 油价与裂解走向匹配对冲结构</h3>
+        <p>若采信 EIA 全球累库回落判断（2027 年布伦特逐季回落至 77–92 美元/桶），高基准双向浮动的 CA 可自动兑现 1–3 元/kg 减价红利；若防范地缘摩擦带动原油与炼厂裂解同步飙升，Y8 剥离 16.2 元附加费后的 2.5% 净运费硬封顶（封顶加幅仅 0.45–0.80 元/kg）及 CZ 180 美元航煤免调上限具备更强锁顶能力。</p>
+      </div>
+      <div class="guard-card">
+        <h3>4. 盯紧每月 25 / 26 日计价切点排布跨月货量</h3>
+        <p>CA（取上上月 26 日至上月 25 日均价）与 HU（每月 26 日通知次月整板加价）均在每月 25–26 日锁定次月整月燃油档位，而 Y8 按当月实际执行站点油价在次月追补。遇月中油价跨档急跌时，可在每月 26 日准确预判次月 CA 与 HU 的降档幅度，提前优化跨月大宗货与泡货排仓节奏。</p>
+      </div>
+    </div>
+
+    <div class="disclaimer-box">
+      <strong>数据来源与免责声明：</strong>本看板所涉航司基准方案价、板型基重、EQ 考核及燃油联动阶梯均整理自 2026 年第四季度公开发布的 2027 年度国际出口固定舱位竞标公告与行业公开比较资料；原油与航煤参考坐标引自美国能源信息署（EIA）2026 年 12 月《Short-Term Energy Outlook》、国际航协（IATA）2026 年 12 月《Fuel Fact Sheet》及年末公开现货监测数据。所有测算仅供采购比价方法论推演，不构成商业报价或订舱承诺，示意数字以航司确认为准。
+    </div>
+  </section>
+</main>
+
+<footer class="site-bottom-footer">
+  <div class="site-bottom-inner">
+    <span>© 2026 冯瑞智 · 深圳大运国际航空货运｜示意数字以航司确认为准</span>
+    <div class="site-bottom-links">
+      <a href="index.html">返回首页</a>
+      <a href="daily-news.html">空运每日动态</a>
+      <a href="notes.html">全部笔记</a>
+      <a href="routes.html">全球航线库</a>
+      <a href="tools.html">学习工具</a>
+      <a href="wechat.html">关于与联系</a>
+      <a href="https://www.linkedin.com/in/%E7%91%9E%E6%99%BA-%E5%86%AF-088648386/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function (root, factory) {
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = factory();
+  } else {
+    root.FuelAnchorEngine = factory();
+  }
+})(typeof window !== "undefined" ? window : globalThis, function () {
+  "use strict";
+
+  var ROUTES = {
+    LAX_81: {
+      id: "LAX_81",
+      label: "PVG—LAX｜美西主力档 (8.1 t/周 · 3×Q5)",
+      shortRoute: "PVG—LAX (8.1t/W)",
+      caBase: 43.0,
+      czBase: 45.0,
+      czEmptyLow: 28.0,
+      y8Base: null,
+      huBase: null,
+      huPivotKg: 3000,
+      huRouteCode: "PEK—NLU 参考重板",
+      huRefBase: 40.0,
+      hint: "当前走廊：CA 方案价 43.00 元/kg（欠量按当期协议价全额补收） vs CZ 方案价 45.00 元/kg（空舱 <30% 按 28.00 元/kg 优惠费率计收，≥30% 跳回全含签约价）。右侧倒推器默认以 PEK—NLU (3,000kg 重板底价 12.00 万元/板) 作美洲宽体闭口板测算参考。"
+    },
+    LAX_54: {
+      id: "LAX_54",
+      label: "PVG—LAX｜美西起步档 (5.4 t/周 · 2×Q5)",
+      shortRoute: "PVG—LAX (5.4t/W)",
+      caBase: 45.0,
+      czBase: 46.0,
+      czEmptyLow: 28.0,
+      y8Base: null,
+      huBase: null,
+      huPivotKg: 3000,
+      huRouteCode: "PEK—NLU 参考重板",
+      huRefBase: 40.0,
+      hint: "当前走廊：美西 5.4 t/周 起步档，CA 方案价 45.00 元/kg vs CZ 方案价 46.00 元/kg（空舱 <30% 按 28.00 元/kg 计收）。"
+    },
+    LAX_162: {
+      id: "LAX_162",
+      label: "PVG—LAX｜美西大宗档 (16.2 t/周 · 6×Q5)",
+      shortRoute: "PVG—LAX (16.2t/W)",
+      caBase: 41.0,
+      czBase: 44.0,
+      czEmptyLow: 28.0,
+      y8Base: null,
+      huBase: null,
+      huPivotKg: 3000,
+      huRouteCode: "PEK—NLU 参考重板",
+      huRefBase: 40.0,
+      hint: "当前走廊：美西 16.2 t/周 大宗量档，CA 标示价差较 CZ 拉大至 3.00 元/kg（41.00 vs 44.00 元/kg）。"
+    },
+    ORD_54: {
+      id: "ORD_54",
+      label: "PVG—ORD｜美中干线 (5.4 t/周 · 三方对标)",
+      shortRoute: "PVG—ORD (5.4t/W)",
+      caBase: 49.0,
+      czBase: 50.0,
+      czEmptyLow: 31.0,
+      y8Base: 48.0,
+      huBase: null,
+      huPivotKg: 2000,
+      huRouteCode: "PEK—BOS 参考平板",
+      huRefBase: 35.0,
+      hint: "当前走廊：CA 49.00 元/kg vs CZ 50.00 元/kg vs Y8 竞标底价 48.00 元/kg（Y8 需配不低于 1:1 浮动价板量，两周 EQ 且单班须完成 80%–120%）。"
+    },
+    AMS_54: {
+      id: "AMS_54",
+      label: "PVG—AMS｜欧洲干线 (5.4 t/周 · 四方对标)",
+      shortRoute: "PVG—AMS (5.4t/W)",
+      caBase: 36.0,
+      czBase: 36.0,
+      czEmptyLow: 22.0,
+      y8Base: 34.0,
+      huBase: 29.0,
+      huPivotKg: 3000,
+      huRouteCode: "PVG—BRU 宽体闭口重板",
+      huRefBase: 29.0,
+      hint: "当前走廊：CA 与 CZ 纸面同报 36.00 元/kg，Y8 竞标底价 34.00 元/kg，HU PVG—BRU 宽体闭口重板底价 8.70 万元/板（基重 3,000kg 折 29.00 元/kg，需另计欧洲二程卡转与竞拍加价）。"
+    },
+    FRA_81: {
+      id: "FRA_81",
+      label: "PVG—FRA｜欧洲核心档 (8.1 t/周 · 三方对标)",
+      shortRoute: "PVG—FRA (8.1t/W)",
+      caBase: 34.0,
+      czBase: 34.0,
+      czEmptyLow: 21.0,
+      y8Base: null,
+      huBase: 24.0,
+      huPivotKg: 3000,
+      huRouteCode: "PEK—BER—FRA 宽体闭口重板",
+      huRefBase: 24.0,
+      hint: "当前走廊：CA 与 CZ 8.1 t/周 档纸面同报 34.00 元/kg；对照 HU PEK—BER—AMS/FRA 宽体闭口重板底价 7.20 万元/板（基重 3,000kg 折 24.00 元/kg，BER 后段卡转）。"
+    }
+  };
+
+  var PRESETS = {
+    spot2612: { label: "2026-12 跨年现货实盘", brent: 93, crack: 36, util: 80 },
+    eia2027:  { label: "EIA 2027 全年均价预测", brent: 85, crack: 40, util: 80 },
+    eia27q4:  { label: "EIA 2027 Q4 累库回落", brent: 77, crack: 35, util: 80 },
+    iata2027: { label: "IATA 2027 高裂解预测", brent: 102, crack: 60, util: 80 },
+    spike:    { label: "地缘断供双冲高", brent: 115, crack: 70, util: 80 }
+  };
+
+  // CA 2027 官方分档计算（对齐 ca-cargo-2027.html：100-109.99 基准，60-79.99 并档，55-59.99 与 <55 封底）
+  function calcCaDelta(brentUsd, isAsia) {
+    var slope = isAsia ? 0.5 : 1.0;
+    if (brentUsd >= 110) {
+      var stepsUp = Math.floor((brentUsd - 100) / 10);
+      return stepsUp * slope;
+    }
+    if (brentUsd >= 100) return 0.0;
+    if (brentUsd >= 90) return -1.0 * slope;
+    if (brentUsd >= 80) return -2.0 * slope;
+    if (brentUsd >= 60) return -3.0 * slope;
+    if (brentUsd >= 55) return isAsia ? -1.63 : -3.25;
+    return isAsia ? -1.76 : -3.50;
+  }
+
+  // CZ 2027 MOPS 航煤分档计算（150 至 <180 基准；180 至 <190 +0.7/kg，往上每 10 美元 +0.7；可选模拟 <150 下调）
+  function calcCzDelta(mopsUsd, simulateDownward) {
+    if (mopsUsd >= 180) {
+      var steps = Math.floor((mopsUsd - 180) / 10) + 1;
+      return Math.round(steps * 0.7 * 100) / 100;
+    }
+    if (mopsUsd >= 150 || !simulateDownward) {
+      return 0.0;
+    }
+    var downSteps = Math.floor((150 - mopsUsd - 0.0001) / 10) + 1;
+    return -Math.round(downSteps * 0.7 * 100) / 100;
+  }
+
+  // HU 2027 ICE 布伦特近月期货分档计算（≤79.99 为 0；80 起每 10 美元 +1 元/kg × 整板基重）
+  function calcHuDeltaPerPivotKg(brentUsd) {
+    if (brentUsd < 80) return 0.0;
+    return Math.floor((brentUsd - 80) / 10) + 1.0;
+  }
+
+  // Y8 2027 起飞站含税航油较 2026-11 基准（2026-11 MOPS 约 $134/桶）涨幅折算与 5 档 2.5% 封顶
+  // 1 桶航煤按完税到站综合传导约 64.5 元/吨/美元（$10/桶 ≈ 645 元/吨）
+  function estimateDomFuelDiffRmbPerTon(mopsUsd) {
+    var nov2026BaseMops = 134.0;
+    return Math.round((mopsUsd - nov2026BaseMops) * 64.5);
+  }
+
+  function calcY8Pct(domDiffRmbTon) {
+    if (domDiffRmbTon < 300) return 0.0;
+    if (domDiffRmbTon <= 600) return 0.010;
+    if (domDiffRmbTon <= 900) return 0.015;
+    if (domDiffRmbTon <= 1200) return 0.020;
+    return 0.025; // >1200 元/吨（含 ≥1500 元/吨）硬封顶 2.5%
+  }
+
+  function calcY8SurchargeKg(baseRate, domDiffRmbTon) {
+    var pct = calcY8Pct(domDiffRmbTon);
+    var netRate = Math.max(0, baseRate - 16.2);
+    return {
+      pct: pct,
+      netRate: netRate,
+      addKg: Math.round(netRate * pct * 100) / 100
+    };
+  }
+
+  // 计算单航线在给定参数下的各航司实运单价（分母统一为实际承运货量）
+  function evaluateScenario(params) {
+    var route = ROUTES[params.routeId] || ROUTES.LAX_81;
+    var brent = Number(params.brent);
+    var crack = Number(params.crack);
+    var mops = brent + crack;
+    var util = Math.min(1.0, Math.max(0.5, Number(params.utilPct) / 100));
+    var emptyRatio = 1.0 - util;
+    var bidAdd = Math.max(0, Number(params.bidAdd || 0));
+    var simCzDown = Boolean(params.czDown);
+
+    var caDelta = calcCaDelta(brent, false);
+    var czDelta = calcCzDelta(mops, simCzDown);
+    var huDeltaPivot = calcHuDeltaPerPivotKg(brent);
+    var domDiffTon = estimateDomFuelDiffRmbPerTon(mops);
+
+    var list = [];
+
+    // 1. CA: 欠量按当期执行协议价 100% 补收 => 实运每公斤 = 当期执行协议价 / util
+    var caExec = route.caBase + caDelta;
+    var caReal = caExec / util;
+    list.push({
+      key: "CA",
+      cls: "is-ca",
+      code: "CA · 999",
+      name: "国货航 远程硬包",
+      sub: route.shortRoute + " · 半月 EQ 欠量全价补收",
+      base: route.caBase,
+      fuelDelta: caDelta,
+      execFull: caExec,
+      emptyPenaltyKg: caReal - caExec,
+      realKg: caReal,
+      note: "布伦特 " + brent + " 美元/桶触发 " + (caDelta >= 0 ? "+" : "") + caDelta.toFixed(2) + " 元/kg；实装 " + Math.round(util * 100) + "% 下按整板基重全价核算。"
+    });
+
+    // 2. CZ: 空舱 <30% (即 util > 70% — 注意材料原文“低于30%按航线费率，达到30%按全含签约价”)
+    // emptyRatio < 0.299999 => util > 0.70
+    var czExec = route.czBase + czDelta;
+    var czJumpTriggered = emptyRatio >= 0.299999;
+    var czEmptyRate = czJumpTriggered ? czExec : route.czEmptyLow;
+    var czReal = (czExec * util + czEmptyRate * emptyRatio) / util;
+    list.push({
+      key: "CZ",
+      cls: "is-cz",
+      code: "CZ · 784",
+      name: "南航物流 华东整板",
+      sub: route.shortRoute + (czJumpTriggered ? " · 已触 ≥30% 空舱跳档!" : " · 空舱 <30% 享优惠费率"),
+      base: route.czBase,
+      fuelDelta: czDelta,
+      execFull: czExec,
+      emptyPenaltyKg: czReal - czExec,
+      realKg: czReal,
+      jumpAlert: czJumpTriggered,
+      note: "MOPS 航煤 " + mops.toFixed(0) + " 美元/桶触发 " + (czDelta >= 0 ? "+" : "") + czDelta.toFixed(2) + " 元/kg" + (mops >= 220 ? "（≥220 触发书面重谈预警）" : "") + "；空舱按 " + czEmptyRate.toFixed(2) + " 元/kg 计收。"
+    });
+
+    // 3. Y8 (if available on corridor)
+    if (route.y8Base != null) {
+      var y8Info = calcY8SurchargeKg(route.y8Base + bidAdd, domDiffTon);
+      var y8Exec = route.y8Base + bidAdd + y8Info.addKg;
+      // Y8 单班须完成 80%–120%，若实装 >=80% 在两周 EQ 内达标按实装结算，低于 80% 需补足至 80% 门槛
+      var y8PaidFactor = Math.max(util, 0.80);
+      var y8Real = (y8Exec * y8PaidFactor) / util;
+      list.push({
+        key: "Y8",
+        cls: "is-y8",
+        code: "Y8 · 871",
+        name: "金鹏航空 固浮双轨",
+        sub: route.shortRoute + " · 竞标底价 + 1:1 浮动板",
+        base: route.y8Base + bidAdd,
+        fuelDelta: y8Info.addKg,
+        execFull: y8Exec,
+        emptyPenaltyKg: y8Real - y8Exec,
+        realKg: y8Real,
+        jumpAlert: util < 0.80,
+        note: "站点油价估算波动 " + (domDiffTon >= 0 ? "+" : "") + domDiffTon + " 元/吨，净基数补收 " + (y8Info.pct * 100).toFixed(1) + "%（+" + y8Info.addKg.toFixed(2) + " 元/kg）；单班考核下限 80%。"
+      });
+    }
+
+    // 4. HU (if available on corridor)
+    if (route.huBase != null) {
+      var huExec = route.huBase + bidAdd + huDeltaPivot;
+      var huReal = huExec / util;
+      list.push({
+        key: "HU",
+        cls: "is-hu",
+        code: "HU · 880",
+        name: "海航货运 宽体闭口板",
+        sub: route.huRouteCode + " (" + route.huPivotKg + "kg 基重)",
+        base: route.huBase + bidAdd,
+        fuelDelta: huDeltaPivot,
+        execFull: huExec,
+        emptyPenaltyKg: huReal - huExec,
+        realKg: huReal,
+        note: "ICE 布伦特触发 +" + huDeltaPivot.toFixed(2) + " 元/kg×整板基重（每板 +" + Math.round(huDeltaPivot * route.huPivotKg) + " 元）；实装 " + Math.round(util * 100) + "% 下折燃油 +" + (huDeltaPivot / util).toFixed(2) + " 元/实运kg。"
+      });
+    }
+
+    // CA vs CZ 空舱优惠区间(<30% 空舱，即 util > 70%) 成本反转临界实装率 u*
+    // caExec = czExec * u + route.czEmptyLow * (1 - u) => u* = (caExec - czEmptyLow) / (czExec - czEmptyLow)
+    var denom = czExec - route.czEmptyLow;
+    var uCross = denom > 0 ? (caExec - route.czEmptyLow) / denom : null;
+
+    var sorted = list.slice().sort(function (a, b) { return a.realKg - b.realKg; });
+
+    // HU 最高单板出价倒推（针对当前走廊 HU 标的或参考美洲/欧洲重板）
+    var targetCap = Number(params.targetCap || 42);
+    var refPivot = route.huPivotKg || 3000;
+    var refFloorKg = route.huBase != null ? route.huBase : route.huRefBase;
+    var refFloorWan = (refFloorKg * refPivot) / 10000;
+    var actualFlownKg = Math.round(refPivot * util);
+    var fuelBoardYuan = huDeltaPivot * refPivot;
+    var extraBoardYuan = bidAdd * actualFlownKg;
+    var maxBidYuan = actualFlownKg * targetCap - fuelBoardYuan - extraBoardYuan;
+    var maxBidWan = maxBidYuan / 10000;
+
+    return {
+      route: route,
+      brent: brent,
+      crack: crack,
+      mops: mops,
+      util: util,
+      domDiffTon: domDiffTon,
+      caDelta: caDelta,
+      czDelta: czDelta,
+      huDeltaPivot: huDeltaPivot,
+      y8Sample: calcY8SurchargeKg(route.y8Base || 48.0, domDiffTon),
+      items: list,
+      winner: sorted[0],
+      runnerUp: sorted[1] || null,
+      uCross: uCross,
+      bidCap: {
+        refCode: route.huRouteCode,
+        pivotKg: refPivot,
+        actualKg: actualFlownKg,
+        floorWan: refFloorWan,
+        fuelYuan: fuelBoardYuan,
+        extraYuan: extraBoardYuan,
+        maxBidWan: maxBidWan,
+        headroomWan: maxBidWan - refFloorWan,
+        targetCap: targetCap
+      }
+    };
+  }
+
+  return {
+    ROUTES: ROUTES,
+    PRESETS: PRESETS,
+    calcCaDelta: calcCaDelta,
+    calcCzDelta: calcCzDelta,
+    calcHuDeltaPerPivotKg: calcHuDeltaPerPivotKg,
+    estimateDomFuelDiffRmbPerTon: estimateDomFuelDiffRmbPerTon,
+    calcY8Pct: calcY8Pct,
+    calcY8SurchargeKg: calcY8SurchargeKg,
+    evaluateScenario: evaluateScenario
+  };
+});
+
+(function () {
+  if (typeof document === "undefined") return;
+  var E = window.FuelAnchorEngine;
+
+  var state = {
+    routeId: "LAX_81",
+    brent: 93,
+    crack: 36,
+    utilPct: 80,
+    bidAdd: 0,
+    targetCap: 52,
+    czDown: false,
+    activePreset: "spot2612"
+  };
+
+  function parseHash() {
+    var h = (window.location.hash || "").replace(/^#/, "");
+    if (!h) return;
+    var sp = new URLSearchParams(h);
+    if (sp.get("route") && E.ROUTES[sp.get("route")]) state.routeId = sp.get("route");
+    if (sp.get("brent")) state.brent = Math.min(132, Math.max(52, Number(sp.get("brent")) || 93));
+    if (sp.get("crack")) state.crack = Math.min(90, Math.max(15, Number(sp.get("crack")) || 36));
+    if (sp.get("util")) state.utilPct = Math.min(100, Math.max(65, Number(sp.get("util")) || 80));
+    if (sp.get("bid")) state.bidAdd = Math.min(15, Math.max(0, Number(sp.get("bid")) || 0));
+    if (sp.get("cap")) state.targetCap = Math.min(80, Math.max(20, Number(sp.get("cap")) || 52));
+    if (sp.get("czd") === "1") state.czDown = true;
+  }
+
+  function syncInputsFromState() {
+    document.getElementById("routeSelect").value = state.routeId;
+    document.getElementById("brentSlider").value = state.brent;
+    document.getElementById("crackSlider").value = state.crack;
+    document.getElementById("utilSlider").value = state.utilPct;
+    document.getElementById("bidAddInput").value = state.bidAdd;
+    document.getElementById("targetCapInput").value = state.targetCap;
+    document.getElementById("czDownToggle").checked = state.czDown;
+  }
+
+  function fmtSign(n) {
+    return (n > 0 ? "+" : "") + n.toFixed(2);
+  }
+
+  function renderTierMatrix(currentBrent) {
+    var tiers = [
+      { min: 120, max: 999, lbl: "120.00 – 129.99 (及以上递增)", caEu: "+2.00 元/kg", caAp: "+1.00 元/kg", hu: "+5.00 元 × 整板基重 (3t 板 +15,000 元)", czY8: "MOPS ≥220 美元/桶时 CZ 可触发书面协商；Y8 触及 +1,200~1,500 元/吨上限后维持净运费 × 2.5% 硬封顶。" },
+      { min: 110, max: 119.99, lbl: "110.00 – 119.99", caEu: "+1.00 元/kg", caAp: "+0.50 元/kg", hu: "+4.00 元 × 整板基重 (3t 板 +12,000 元)", czY8: "MOPS 180.00–189.99 时 CZ 远程长航线 +0.70 元/kg；Y8 涨幅 900–1,200 元/吨收净运费 × 2.0%。" },
+      { min: 100, max: 109.99, lbl: "100.00 – 109.99 [CA 零调基准带]", caEu: "0.00 (基准档)", caAp: "0.00 (基准档)", hu: "+3.00 元 × 整板基重 (3t 板 +9,000 元)", czY8: "MOPS 150.00 至 <180.00 时 CZ 为 0.00 (基准档)；Y8 涨幅 300–600 元/吨收净运费 × 1.0%。" },
+      { min: 90, max: 99.99, lbl: "90.00 – 99.99 [2026-12 现货所处档]", caEu: "-1.00 元/kg", caAp: "-0.50 元/kg", hu: "+2.00 元 × 整板基重 (3t 板 +6,000 元)", czY8: "2026-12 实盘 MOPS 约 125–129 美元/桶，CZ 低于 180 免加收；Y8 低于 2026-11 基准免补收 (0%)。" },
+      { min: 80, max: 89.99, lbl: "80.00 – 89.99 [EIA 2027 预测均价档]", caEu: "-2.00 元/kg", caAp: "-1.00 元/kg", hu: "+1.00 元 × 整板基重 (3t 板 +3,000 元)", czY8: "MOPS 约 115–130 美元/桶，CZ 与 Y8 均为 +0（若 CZ 无 <150 下调条款则保持签约单价不变）。" },
+      { min: 60, max: 79.99, lbl: "60.00 – 79.99 [CA 20美元并档 / HU 免调顶]", caEu: "-3.00 元/kg", caAp: "-1.50 元/kg", hu: "0.00 (≤79.99 免加价天花板)", czY8: "低油价回落区：CA 累计下调达 3.00 元/kg；HU 退回原始底价 +0；Y8 与 CZ 维持底线单价。" },
+      { min: 55, max: 59.99, lbl: "55.00 – 59.99", caEu: "-3.25 元/kg", caAp: "-1.63 元/kg", hu: "0.00 (维持协议价)", czY8: "CA 进入低油价缓降过渡档；其余三套机制维持原协议底价。" },
+      { min: 0, max: 54.99, lbl: "55.00 (不含) 以下 [CA 封底档]", caEu: "-3.50 元/kg", caAp: "-1.76 元/kg", hu: "0.00 (维持协议价)", czY8: "CA 达向下减价封底极值；其余三套机制维持原协议底价。" }
+    ];
+
+    var tbody = document.getElementById("tierMatrixBody");
+    tbody.innerHTML = tiers.map(function (t) {
+      var hit = currentBrent >= t.min && currentBrent <= t.max;
+      return '<tr class="' + (hit ? 'is-highlight' : '') + '">' +
+        '<td class="mono"><strong>' + t.lbl + '</strong>' + (hit ? ' <span class="badge-tag badge-blue">当前滑块</span>' : '') + '</td>' +
+        '<td class="mono">' + t.caEu + '</td>' +
+        '<td class="mono">' + t.caAp + '</td>' +
+        '<td class="mono">' + t.hu + '</td>' +
+        '<td>' + t.czY8 + '</td>' +
+      '</tr>';
+    }).join("");
+  }
+
+  function renderScenarioTable() {
+    var rows = [
+      { key: "eia27q4", name: "情景 1：EIA 2027 Q4 累库回落带", brent: 77, crack: 35 },
+      { key: "eia2027", name: "情景 2：EIA 2027 全年均价预测", brent: 85, crack: 40 },
+      { key: "spot2612", name: "情景 3：2026-12 跨年现货实盘", brent: 93, crack: 36 },
+      { key: "iata2027", name: "情景 4：IATA 2027 高裂解预测", brent: 102, crack: 60 },
+      { key: "spike", name: "情景 5：地缘断供原油航煤双冲高", brent: 115, crack: 70 }
+    ];
+
+    var tbody = document.getElementById("scenarioTableBody");
+    tbody.innerHTML = rows.map(function (s) {
+      var ams = E.evaluateScenario({ routeId: "AMS_54", brent: s.brent, crack: s.crack, utilPct: 100, bidAdd: 0, czDown: state.czDown });
+      var ord = E.evaluateScenario({ routeId: "ORD_54", brent: s.brent, crack: s.crack, utilPct: 100, bidAdd: 0, czDown: state.czDown });
+      var lax = E.evaluateScenario({ routeId: "LAX_81", brent: s.brent, crack: s.crack, utilPct: 80, bidAdd: 0, czDown: state.czDown });
+
+      var mapBy = function (res) {
+        var m = {};
+        res.items.forEach(function (it) { m[it.key] = it.realKg.toFixed(2); });
+        return m;
+      };
+      var mAms = mapBy(ams);
+      var mOrd = mapBy(ord);
+      var mLax = mapBy(lax);
+      var uTxt = lax.uCross != null ? (lax.uCross * 100).toFixed(2) + "%" : "—";
+      var isCur = Math.round(state.brent) === s.brent && Math.round(state.crack) === s.crack;
+
+      return '<tr class="' + (isCur ? 'is-highlight' : '') + '" style="cursor:pointer" data-load-preset="' + s.key + '">' +
+        '<td><strong>' + s.name + '</strong>' + (isCur ? ' <span class="badge-tag badge-blue">当前</span>' : '') + '</td>' +
+        '<td class="mono">$' + s.brent + ' / $' + (s.brent + s.crack) + ' <span style="color:var(--ink-muted)">(裂解$' + s.crack + ')</span></td>' +
+        '<td class="mono">CA <strong>' + mAms.CA + '</strong> ｜ CZ ' + mAms.CZ + ' ｜ Y8 ' + mAms.Y8 + ' ｜ HU ' + mAms.HU + '</td>' +
+        '<td class="mono">CA <strong>' + mOrd.CA + '</strong> ｜ CZ ' + mOrd.CZ + ' ｜ Y8 ' + mOrd.Y8 + '</td>' +
+        '<td class="mono">CA <strong>' + mLax.CA + '</strong> vs CZ <strong>' + mLax.CZ + '</strong> (' + lax.winner.key + ' 占优)</td>' +
+        '<td class="mono"><strong>' + uTxt + '</strong></td>' +
+      '</tr>';
+    }).join("");
+  }
+
+  function drawCharts(res) {
+    var COLORS = { CA: "#0052CC", CZ: "#D97706", Y8: "#0A755C", HU: "#7C3AED" };
+    var NAMES = { CA: "CA 国货航", CZ: "CZ 南航物流", Y8: "Y8 金鹏航空", HU: "HU 海航宽体" };
+
+    // Chart 1: Real price vs Brent ($55 .. $130)
+    var svg1 = document.getElementById("oilCurveSvg");
+    var bPoints = [];
+    for (var b = 55; b <= 130; b += 1) bPoints.push(b);
+
+    var keys = res.items.map(function (it) { return it.key; });
+    var series1 = {};
+    keys.forEach(function (k) { series1[k] = []; });
+
+    var minY1 = Infinity, maxY1 = -Infinity;
+    bPoints.forEach(function (b) {
+      var r = E.evaluateScenario({
+        routeId: state.routeId,
+        brent: b,
+        crack: state.crack,
+        utilPct: state.utilPct,
+        bidAdd: state.bidAdd,
+        czDown: state.czDown
+      });
+      r.items.forEach(function (it) {
+        series1[it.key].push({ x: b, y: it.realKg });
+        if (it.realKg < minY1) minY1 = it.realKg;
+        if (it.realKg > maxY1) maxY1 = it.realKg;
+      });
+    });
+
+    minY1 = Math.floor(minY1 - 1.5);
+    maxY1 = Math.ceil(maxY1 + 1.5);
+    if (maxY1 - minY1 < 6) maxY1 = minY1 + 6;
+
+    var stage1W = svg1.parentElement ? Math.max(300, Math.round(svg1.parentElement.clientWidth - 16)) : 600;
+    var isCompact1 = stage1W < 430;
+    var W = stage1W, H = isCompact1 ? 235 : 275;
+    svg1.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var padL = 46, padR = 18, padT = 22, padB = 34;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var x1 = function (v) { return padL + ((v - 55) / (130 - 55)) * plotW; };
+    var y1 = function (v) { return padT + (1 - (v - minY1) / (maxY1 - minY1)) * plotH; };
+
+    var html1 = [];
+    for (var g = 0; g <= 4; g++) {
+      var yv = minY1 + ((maxY1 - minY1) * g) / 4;
+      var yp = y1(yv).toFixed(1);
+      html1.push('<line x1="' + padL + '" y1="' + yp + '" x2="' + (W - padR) + '" y2="' + yp + '" stroke="#CBD5E1" stroke-dasharray="3,3" stroke-width="1"/>');
+      html1.push('<text x="' + (padL - 6) + '" y="' + (Number(yp) + 4) + '" text-anchor="end" font-size="13" fill="#556578">' + yv.toFixed(1) + '</text>');
+    }
+    (isCompact1 ? [60, 80, 100, 120] : [60, 70, 80, 90, 100, 110, 120, 130]).forEach(function (xv) {
+      var xp = x1(xv).toFixed(1);
+      html1.push('<line x1="' + xp + '" y1="' + padT + '" x2="' + xp + '" y2="' + (H - padB) + '" stroke="#E2E8F0" stroke-width="1"/>');
+      html1.push('<text x="' + xp + '" y="' + (H - 10) + '" text-anchor="middle" font-size="13" fill="#556578">$' + xv + '</text>');
+    });
+
+    // Current Brent cursor
+    var curX1 = x1(Math.min(130, Math.max(55, state.brent))).toFixed(1);
+    var curAnchor1 = state.brent > 118 ? "end" : (state.brent < 65 ? "start" : "middle");
+    html1.push('<line x1="' + curX1 + '" y1="' + padT + '" x2="' + curX1 + '" y2="' + (H - padB) + '" stroke="#0F1C2E" stroke-dasharray="4,3" stroke-width="1.5"/>');
+    html1.push('<text x="' + curX1 + '" y="' + (padT - 6) + '" text-anchor="' + curAnchor1 + '" font-size="13" font-weight="700" fill="#0F1C2E">当前 $' + state.brent + '</text>');
+
+    keys.forEach(function (k) {
+      var d = series1[k].map(function (pt, idx) {
+        return (idx === 0 ? "M" : "L") + x1(pt.x).toFixed(1) + "," + y1(pt.y).toFixed(1);
+      }).join(" ");
+      html1.push('<path d="' + d + '" fill="none" stroke="' + COLORS[k] + '" stroke-width="2.4"/>');
+      var curItem = res.items.find(function (it) { return it.key === k; });
+      if (curItem) {
+        html1.push('<circle cx="' + curX1 + '" cy="' + y1(curItem.realKg).toFixed(1) + '" r="4.2" fill="' + COLORS[k] + '" stroke="#FFFFFF" stroke-width="1.5"/>');
+      }
+    });
+    svg1.innerHTML = html1.join("");
+
+    document.getElementById("oilChartLegend").innerHTML = keys.map(function (k) {
+      var curItem = res.items.find(function (it) { return it.key === k; });
+      return '<span class="leg-item"><span class="leg-dot" style="background:' + COLORS[k] + '"></span><strong>' + NAMES[k] + '</strong>: 当前 ' + (curItem ? curItem.realKg.toFixed(2) : "—") + ' 元/实运kg</span>';
+    }).join("");
+
+    // Chart 2: Real price vs Utilization (65% .. 100%) at current oil
+    var svg2 = document.getElementById("utilCurveSvg");
+    var uPoints = [];
+    for (var u = 65; u <= 100; u += 0.5) uPoints.push(u);
+
+    var series2 = {};
+    keys.forEach(function (k) { series2[k] = []; });
+    var minY2 = Infinity, maxY2 = -Infinity;
+
+    uPoints.forEach(function (u) {
+      var r = E.evaluateScenario({
+        routeId: state.routeId,
+        brent: state.brent,
+        crack: state.crack,
+        utilPct: u,
+        bidAdd: state.bidAdd,
+        czDown: state.czDown
+      });
+      r.items.forEach(function (it) {
+        series2[it.key].push({ x: u, y: it.realKg });
+        if (it.realKg < minY2) minY2 = it.realKg;
+        if (it.realKg > maxY2) maxY2 = it.realKg;
+      });
+    });
+
+    minY2 = Math.floor(minY2 - 1.5);
+    maxY2 = Math.ceil(maxY2 + 1.5);
+
+    var stage2W = svg2.parentElement ? Math.max(300, Math.round(svg2.parentElement.clientWidth - 16)) : 600;
+    var isCompact2 = stage2W < 430;
+    var W2 = stage2W, H2 = isCompact2 ? 235 : 275;
+    svg2.setAttribute("viewBox", "0 0 " + W2 + " " + H2);
+    var plotW2 = W2 - padL - padR, plotH2 = H2 - padT - padB;
+    var x2 = function (v) { return padL + ((v - 65) / (100 - 65)) * plotW2; };
+    var y2 = function (v) { return padT + (1 - (v - minY2) / (maxY2 - minY2)) * plotH2; };
+
+    var html2 = [];
+    for (var g2 = 0; g2 <= 4; g2++) {
+      var yv2 = minY2 + ((maxY2 - minY2) * g2) / 4;
+      var yp2 = y2(yv2).toFixed(1);
+      html2.push('<line x1="' + padL + '" y1="' + yp2 + '" x2="' + (W2 - padR) + '" y2="' + yp2 + '" stroke="#CBD5E1" stroke-dasharray="3,3" stroke-width="1"/>');
+      html2.push('<text x="' + (padL - 6) + '" y="' + (Number(yp2) + 4) + '" text-anchor="end" font-size="13" fill="#556578">' + yv2.toFixed(1) + '</text>');
+    }
+    (isCompact2 ? [65, 70, 80, 90, 100] : [65, 70, 75, 80, 85, 90, 95, 100]).forEach(function (uv) {
+      var xp2 = x2(uv).toFixed(1);
+      var isJump = uv === 70;
+      html2.push('<line x1="' + xp2 + '" y1="' + padT + '" x2="' + xp2 + '" y2="' + (H2 - padB) + '" stroke="' + (isJump ? '#DC2626' : '#E2E8F0') + '" stroke-dasharray="' + (isJump ? '3,3' : '') + '" stroke-width="' + (isJump ? '1.4' : '1') + '"/>');
+      html2.push('<text x="' + xp2 + '" y="' + (H2 - 10) + '" text-anchor="middle" font-size="13" fill="' + (isJump ? '#BE2E24' : '#556578') + '">' + uv + '%</text>');
+    });
+    html2.push('<text x="' + (x2(70) + 5).toFixed(1) + '" y="' + (padT + 14) + '" font-size="13" font-weight="700" fill="#BE2E24">70% 跳档线</text>');
+
+    var curX2 = x2(state.utilPct).toFixed(1);
+    html2.push('<line x1="' + curX2 + '" y1="' + padT + '" x2="' + curX2 + '" y2="' + (H2 - padB) + '" stroke="#0F1C2E" stroke-dasharray="4,3" stroke-width="1.5"/>');
+
+    keys.forEach(function (k) {
+      var d2 = series2[k].map(function (pt, idx) {
+        return (idx === 0 ? "M" : "L") + x2(pt.x).toFixed(1) + "," + y2(pt.y).toFixed(1);
+      }).join(" ");
+      html2.push('<path d="' + d2 + '" fill="none" stroke="' + COLORS[k] + '" stroke-width="2.4"/>');
+      var curItem2 = res.items.find(function (it) { return it.key === k; });
+      if (curItem2) {
+        html2.push('<circle cx="' + curX2 + '" cy="' + y2(curItem2.realKg).toFixed(1) + '" r="4.2" fill="' + COLORS[k] + '" stroke="#FFFFFF" stroke-width="1.5"/>');
+      }
+    });
+
+    // Mark CA vs CZ crossover point u* if within (70%, 100%)
+    if (res.uCross != null && res.uCross > 0.70 && res.uCross < 1.0) {
+      var uxPct = res.uCross * 100;
+      var caItem = res.items.find(function (i) { return i.key === "CA"; });
+      if (caItem) {
+        var crossYVal = caItem.execFull / res.uCross;
+        var cxP = x2(uxPct).toFixed(1);
+        var cyP = y2(crossYVal).toFixed(1);
+        html2.push('<circle cx="' + cxP + '" cy="' + cyP + '" r="6" fill="#FEF3C7" stroke="#0F1C2E" stroke-width="2"/>');
+        var anchor = uxPct > 84 ? "end" : "start";
+        var dx = uxPct > 84 ? -8 : 8;
+        html2.push('<text x="' + (Number(cxP) + dx) + '" y="' + (Number(cyP) - 9) + '" text-anchor="' + anchor + '" font-size="13" font-weight="800" fill="#0F1C2E">u*=' + uxPct.toFixed(1) + '%</text>');
+      }
+    }
+
+    svg2.innerHTML = html2.join("");
+    document.getElementById("utilChartLegend").innerHTML =
+      '<span class="leg-item">当前设定实装率: <strong>' + state.utilPct + '%</strong> (空舱 ' + (100 - state.utilPct) + '%)</span>' +
+      (res.uCross != null && res.uCross > 0.70 && res.uCross < 1.0
+        ? '<span class="leg-item"><strong>CA/CZ 反转临界点 u* = ' + (res.uCross * 100).toFixed(2) + '%</strong>（70.1%–' + (res.uCross * 100).toFixed(2) + '% 区间 CZ 实运单价更低）</span>'
+        : '<span class="leg-item">当前油价坐标下 CA 在 >70% 常规装载区间全程低于或持平 CZ</span>');
+  }
+
+  var latestBriefText = "";
+
+  function updateAll() {
+    var res = E.evaluateScenario(state);
+
+    // Readouts
+    document.getElementById("routeRuleHint").textContent = res.route.hint;
+    document.getElementById("brentReadout").textContent = "$" + state.brent.toFixed(1) + " / 桶";
+    document.getElementById("crackReadout").textContent = "+$" + state.crack.toFixed(1) + " / 桶";
+    document.getElementById("utilReadout").textContent = state.utilPct + "% (空舱 " + (100 - state.utilPct) + "%)";
+    document.getElementById("synMops").textContent = "$" + res.mops.toFixed(1) + " / 桶" + (res.mops >= 220 ? " (触发 CZ ≥220 书面重谈)" : "");
+    document.getElementById("synDomTon").textContent =
+      (res.domDiffTon >= 0 ? "+" : "") + res.domDiffTon + " 元/吨 (Y8 补收 " + (res.y8Sample.pct * 100).toFixed(1) + "%)";
+
+    // Top KPIs
+    document.getElementById("kpiOilCoord").textContent = "$" + state.brent + " / $" + Math.round(res.mops);
+    document.getElementById("kpiOilSub").textContent = "Brent / MOPS 航煤 (裂解 $" + state.crack + ")";
+
+    var elCa = document.getElementById("kpiCaDelta");
+    elCa.textContent = fmtSign(res.caDelta) + " 元/kg";
+    elCa.className = "kpi-val mono " + (res.caDelta < 0 ? "is-neg" : res.caDelta > 0 ? "is-pos" : "");
+
+    var elCz = document.getElementById("kpiCzDelta");
+    elCz.textContent = fmtSign(res.czDelta) + " 元/kg";
+    elCz.className = "kpi-val mono " + (res.czDelta < 0 ? "is-neg" : res.czDelta > 0 ? "is-pos" : "");
+    document.getElementById("kpiCzSub").textContent = res.mops >= 220 ? "≥220 触发双方书面重谈!" : "锚定 MOPS 150–179.99 基准";
+
+    var elHu = document.getElementById("kpiHuDelta");
+    elHu.textContent = "+" + res.huDeltaPivot.toFixed(2) + " 元×基重";
+    elHu.className = "kpi-val mono " + (res.huDeltaPivot >= 3 ? "is-warn" : res.huDeltaPivot > 0 ? "is-pos" : "");
+    document.getElementById("kpiHuSub").textContent = state.utilPct + "% 实装折 +" + (res.huDeltaPivot / res.util).toFixed(2) + " 元/实运kg";
+
+    document.getElementById("kpiY8Delta").textContent = "+" + (res.y8Sample.pct * 100).toFixed(1) + "% (+" + res.y8Sample.addKg.toFixed(2) + ")";
+    document.getElementById("kpiWinner").textContent = res.winner.key + " " + res.winner.realKg.toFixed(2);
+    document.getElementById("kpiWinnerSub").textContent =
+      (res.uCross != null && res.uCross > 0.70 && res.uCross < 1.0)
+        ? ("CA/CZ 反转临界实装率 " + (res.uCross * 100).toFixed(2) + "%")
+        : (res.runnerUp ? ("较次优 " + res.runnerUp.key + " 省 " + (res.runnerUp.realKg - res.winner.realKg).toFixed(2) + " 元/kg") : "");
+
+    // Render Carrier Cards
+    var maxPrice = Math.max.apply(null, res.items.map(function (i) { return i.realKg; })) * 1.06;
+    var mount = document.getElementById("carrierCardsMount");
+    mount.innerHTML = res.items.map(function (it) {
+      var isBest = it.key === res.winner.key;
+      var diffBest = it.realKg - res.winner.realKg;
+      var pctW = Math.min(100, Math.max(15, (it.realKg / maxPrice) * 100)).toFixed(1);
+      var pillHtml = isBest
+        ? '<span class="rank-pill is-top">当前实运最低</span>'
+        : (it.jumpAlert
+            ? '<span class="rank-pill is-alert">已触跳档红线 (+' + diffBest.toFixed(2) + ')</span>'
+            : '<span class="rank-pill">较最优 +' + diffBest.toFixed(2) + ' 元/kg</span>');
+
+      return '<article class="c-card ' + it.cls + (isBest ? ' is-best' : '') + '">' +
+        '<div class="c-head">' +
+          '<div class="c-title-wrap">' +
+            '<div><span class="c-code">' + it.code + '</span><span class="c-name">' + it.name + '</span></div>' +
+            '<div class="c-route-sub">' + it.sub + '</div>' +
+          '</div>' +
+          pillHtml +
+        '</div>' +
+        '<div class="c-main-price">' +
+          '<span class="c-price-unit">折算实运结算单价</span>' +
+          '<span class="c-price-big mono">' + it.realKg.toFixed(2) + ' <small style="font-size:0.78rem;font-weight:600">元/实运kg</small></span>' +
+        '</div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + pctW + '%"></div></div>' +
+        '<div class="c-metrics mono">' +
+          '<div class="c-m-box"><div class="c-m-lbl">纸面基准/底价</div><div class="c-m-val">' + it.base.toFixed(2) + '</div></div>' +
+          '<div class="c-m-box"><div class="c-m-lbl">当期燃油移档</div><div class="c-m-val">' + fmtSign(it.fuelDelta) + '</div></div>' +
+          '<div class="c-m-box"><div class="c-m-lbl">空舱摊薄损耗</div><div class="c-m-val">+' + it.emptyPenaltyKg.toFixed(2) + '</div></div>' +
+        '</div>' +
+        '<div class="c-foot">' + it.note + '</div>' +
+      '</article>';
+    }).join("");
+
+    // Verdict summary & Copy text
+    var caIt = res.items.find(function (x) { return x.key === "CA"; });
+    var czIt = res.items.find(function (x) { return x.key === "CZ"; });
+    var crossSentence = "";
+    if (caIt && czIt) {
+      if (res.uCross != null && res.uCross > 0.70 && res.uCross < 1.0) {
+        crossSentence = "在当前油价坐标下，CA 与 CZ 的空舱成本反转临界实装率 u* 为 " + (res.uCross * 100).toFixed(2) + "%：当单个半月 EQ 实装率介于 70.1% 与 " + (res.uCross * 100).toFixed(2) + "% 之间时 CZ 实运单价更低；超过 " + (res.uCross * 100).toFixed(2) + "% 或跌破 70%（触发 30% 空舱跳档）后 CA 占优。";
+      } else if (res.uCross != null && res.uCross <= 0.70) {
+        crossSentence = "因当前布伦特油价下 CA 自动享受 " + fmtSign(res.caDelta) + " 元/kg 向下减价，反转临界点已下移至 70% 跳档线以内，CA 在全装载率区间均低于 CZ。";
+      }
+    }
+
+    document.getElementById("verdictTitle").textContent =
+      res.route.shortRoute + " 对标结论：" + res.winner.name + " 实运成本最低 (" + res.winner.realKg.toFixed(2) + " 元/实运kg)";
+    document.getElementById("verdictBody").textContent =
+      "对齐至布伦特 $" + state.brent + "/桶 + 裂解 $" + state.crack + "/桶（MOPS 航煤 $" + Math.round(res.mops) + "/桶）及 " + state.utilPct + "% 实装率后，" +
+      res.winner.key + " 较次优方案 " + (res.runnerUp ? res.runnerUp.key + " (" + res.runnerUp.realKg.toFixed(2) + " 元/实运kg) 每公斤节省 " + (res.runnerUp.realKg - res.winner.realKg).toFixed(2) + " 元。" : "") +
+      " " + crossSentence;
+
+    latestBriefText =
+      "【2027 固定舱位燃油对齐与实运比价摘要】\n" +
+      "1. 对标走廊：" + res.route.label + "\n" +
+      "2. 油价坐标：Brent $" + state.brent + "/桶 ｜ 航煤裂解 $" + state.crack + "/桶 ｜ 合成 MOPS 航煤 $" + Math.round(res.mops) + "/桶 ｜ 半月 EQ 预计实装率 " + state.utilPct + "%\n" +
+      "3. 各方案折算实运单价：" + res.items.map(function (i) { return i.key + " " + i.realKg.toFixed(2) + " 元/实运kg (基准" + i.base.toFixed(1) + "/燃油" + fmtSign(i.fuelDelta) + ")"; }).join("；") + "\n" +
+      "4. 采购判定：" + res.winner.name + " 最优；" + (crossSentence || "示意数字以航司确认为准。") + "（示意数字以航司确认为准）";
+
+    var fb = document.getElementById("copyFallbackBox");
+    if (!fb.hidden) fb.value = latestBriefText;
+
+    // Bid Cap Output
+    var bc = res.bidCap;
+    var okCap = bc.headroomWan >= 0;
+    document.getElementById("bidCapBody").innerHTML =
+      '<div>参考标的：<strong>' + bc.refCode + '</strong>（基重 <span class="mono">' + bc.pivotKg + ' kg</span>，底价 <span class="mono">' + bc.floorWan.toFixed(2) + ' 万元/板</span>）</div>' +
+      '<div style="margin-top:4px">按实装 <span class="mono">' + state.utilPct + '% (' + bc.actualKg + ' kg)</span> 与目标上限 <span class="mono">' + bc.targetCap.toFixed(2) + ' 元/实运kg</span>，扣除整板燃油增量 <span class="mono">+' + bc.fuelYuan.toLocaleString("zh-CN") + ' 元/板</span>' + (bc.extraYuan > 0 ? ' 及附加 <span class="mono">' + Math.round(bc.extraYuan).toLocaleString("zh-CN") + ' 元</span>' : '') + ' 后：</div>' +
+      '<div style="margin-top:6px;padding:6px 9px;border-radius:6px;background:' + (okCap ? 'var(--green-soft)' : 'var(--red-soft)') + ';color:' + (okCap ? 'var(--green)' : 'var(--red)') + ';font-weight:800" class="mono">' +
+        '单板最高可出价上限：' + bc.maxBidWan.toFixed(2) + ' 万元/板（' + (okCap ? '较底价最多可加 +' + (bc.headroomWan * 10000).toFixed(0) + ' 元/板' : '已低于起拍底价 ' + Math.abs(bc.headroomWan * 10000).toFixed(0) + ' 元，不可跟拍!') + '）' +
+      '</div>';
+
+    renderTierMatrix(state.brent);
+    renderScenarioTable();
+    drawCharts(res);
+  }
+
+  function clearActivePreset() {
+    state.activePreset = "";
+    document.querySelectorAll(".preset-chip").forEach(function (btn) { btn.classList.remove("active"); });
+  }
+
+  function applyPreset(key) {
+    var p = E.PRESETS[key];
+    if (!p) return;
+    state.brent = p.brent;
+    state.crack = p.crack;
+    state.utilPct = p.util;
+    state.activePreset = key;
+    document.querySelectorAll(".preset-chip").forEach(function (btn) {
+      btn.classList.toggle("active", btn.dataset.preset === key);
+    });
+    syncInputsFromState();
+    updateAll();
+  }
+
+  parseHash();
+  syncInputsFromState();
+  updateAll();
+  window.addEventListener("resize", function () {
+    drawCharts(E.evaluateScenario(state));
+  });
+
+  document.getElementById("routeSelect").addEventListener("change", function (e) {
+    state.routeId = e.target.value;
+    // Adjust reasonable targetCap default when switching between EU and US
+    if (state.routeId.indexOf("AMS") === 0 || state.routeId.indexOf("FRA") === 0) {
+      state.targetCap = 36;
+    } else {
+      state.targetCap = 52;
+    }
+    document.getElementById("targetCapInput").value = state.targetCap;
+    updateAll();
+  });
+
+  document.getElementById("brentSlider").addEventListener("input", function (e) {
+    state.brent = Number(e.target.value);
+    clearActivePreset();
+    updateAll();
+  });
+  document.getElementById("crackSlider").addEventListener("input", function (e) {
+    state.crack = Number(e.target.value);
+    clearActivePreset();
+    updateAll();
+  });
+  document.getElementById("utilSlider").addEventListener("input", function (e) {
+    state.utilPct = Number(e.target.value);
+    clearActivePreset();
+    updateAll();
+  });
+  document.getElementById("bidAddInput").addEventListener("input", function (e) {
+    state.bidAdd = Math.max(0, Number(e.target.value) || 0);
+    updateAll();
+  });
+  document.getElementById("targetCapInput").addEventListener("input", function (e) {
+    state.targetCap = Math.max(10, Number(e.target.value) || 40);
+    updateAll();
+  });
+  document.getElementById("czDownToggle").addEventListener("change", function (e) {
+    state.czDown = e.target.checked;
+    updateAll();
+  });
+
+  document.getElementById("presetStrip").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-preset]");
+    if (btn) applyPreset(btn.dataset.preset);
+  });
+
+  document.getElementById("scenarioTableBody").addEventListener("click", function (e) {
+    var tr = e.target.closest("[data-load-preset]");
+    if (tr) {
+      applyPreset(tr.dataset.loadPreset);
+      document.getElementById("workbench").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
+  document.getElementById("resetDefaultBtn").addEventListener("click", function () {
+    state.bidAdd = 0;
+    state.czDown = false;
+    applyPreset("spot2612");
+  });
+
+  document.getElementById("copyBriefBtn").addEventListener("click", function () {
+    var btn = document.getElementById("copyBriefBtn");
+    var fb = document.getElementById("copyFallbackBox");
+    fb.value = latestBriefText;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(latestBriefText).then(function () {
+        btn.textContent = "已复制比价测算摘要 ✓";
+        setTimeout(function () { btn.textContent = "复制【发团队/客户比价测算摘要】"; }, 2000);
+      }).catch(function () {
+        fb.hidden = false;
+        fb.select();
+      });
+    } else {
+      fb.hidden = false;
+      fb.focus();
+      fb.select();
+      btn.textContent = "已在下方展开可复制文本 ↓";
+    }
+  });
+
+  document.getElementById("shareUrlBtn").addEventListener("click", function () {
+    var hp = new URLSearchParams();
+    hp.set("route", state.routeId);
+    hp.set("brent", String(state.brent));
+    hp.set("crack", String(state.crack));
+    hp.set("util", String(state.utilPct));
+    if (state.bidAdd > 0) hp.set("bid", String(state.bidAdd));
+    hp.set("cap", String(state.targetCap));
+    if (state.czDown) hp.set("czd", "1");
+    window.history.replaceState(null, "", "#" + hp.toString());
+    var shareUrl = "https://fengruizhi.cc/fuel-anchor-2027.html#" + hp.toString();
+    var sBtn = document.getElementById("shareUrlBtn");
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(shareUrl).catch(function () {});
+    }
+    sBtn.textContent = "参数链接已更新 ✓";
+    sBtn.classList.add("is-copied");
+    setTimeout(function () {
+      sBtn.textContent = "复制当前参数链接";
+      sBtn.classList.remove("is-copied");
+    }, 1800);
+  });
+})();
+</script>
+<script src="feedback-board.js?v=20261229-3" defer></script>
+<script src="site-analytics.js?v=20261229-3" defer></script>
+</body>
+</html>
