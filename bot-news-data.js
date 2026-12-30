@@ -1,16 +1,419 @@
 /* FRZ- Bot 增量快讯数据源（与 daily-news-data.js 实时联动去重；不被 daily-cargo-news.yml 覆盖） */
 window.BOT_NEWS_DATA = {
   "schemaVersion": "1.1",
-  "updatedAtUtc": "2026-12-29T01:43:13Z",
-  "updatedAtBjt": "2026-12-29 09:43",
+  "updatedAtUtc": "2026-12-30T00:42:00Z",
+  "updatedAtBjt": "2026-12-30 08:42",
   "timezone": "Asia/Shanghai",
   "maxFreshnessHours": 36,
   "stats": {
-    "keptIncremental": 107,
+    "keptIncremental": 129,
     "baselineDedupHidden": 28,
     "filteredUnverified": 11
   },
   "items": [
+    {
+      "id": "2026-12-30-ukmto-279-26-hormuz-inbound-tanker",
+      "date": "2026-12-30",
+      "publishedBjt": "2026-12-30 06:10",
+      "title": "UKMTO第279-26号警告：一艘驶入霍尔木兹海峡的油轮被不明抛射物击中",
+      "summary": "英国海上贸易行动办公室（UKMTO）第279-26号警告：事件时间12月30日04:30，UKMTO于12月30日06:10发布。一艘正在驶入霍尔木兹海峡的油轮被不明抛射物击中，船员安全，没有环境影响报告。警告没有写船名，也没有指明袭击方。",
+      "highlight": "警告未写船名；船员安全，没有环境影响报告。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 279-26",
+          "url": "https://x.com/UK_MTO/status/2138034924515143850"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-amazon-zipline-drone-delivery",
+      "date": "2026-12-30",
+      "publishedBjt": "2026-12-30",
+      "title": "亚马逊与Zipline签署合作，在美国多地通过外部无人机网络履约订单",
+      "summary": "STAT Times报道，亚马逊与无人机配送运营商Zipline签署合作协议，将在美国多地通过外部无人机网络履约客户订单，与自有Prime Air并行扩张超快配送能力。",
+      "highlight": "合作覆盖美国多地的无人机配送履约。",
+      "category": "市场与货代",
+      "region": "北美",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "STAT Times",
+          "url": "https://x.com/stat_times/status/2137846400297922902"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-american-airlines-dfw-dub-777-300er",
+      "date": "2026-12-30",
+      "publishedBjt": "2026-12-30",
+      "title": "美国航空计划2027年9月以波音777-300ER执飞达拉斯—都柏林航线",
+      "summary": "AeroRoutes报道，美国航空（American Airlines）计划在2027年9月以波音777-300ER宽体机执飞达拉斯—都柏林航线。",
+      "highlight": "计划安排；腹舱吨位未披露。",
+      "category": "航线与运力",
+      "region": "北美",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [
+        "DFW",
+        "DUB"
+      ],
+      "carriers": [
+        "美国航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "AeroRoutes X 帖",
+          "url": "https://x.com/aeroroutes/status/2138033908138521000"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-ariana-afghan-three-737-300f",
+      "date": "2026-12-30",
+      "publishedBjt": "2026-12-30",
+      "title": "阿富汗阿里亚纳航空从中国购入3架波音737-300F货机",
+      "summary": "Arab News Pakistan报道，阿富汗阿里亚纳航空（Ariana Afghan Airlines）从中国购入3架波音737-300F货机，以在阿巴陆路边境贸易受阻之际扩充航空货运运力。",
+      "highlight": "报道未披露交付时间和具体运力数字。",
+      "category": "航司与机队",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [
+        "阿里亚纳航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Arab News Pakistan",
+          "url": "https://x.com/arabnewspk/status/2138002112344707457"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-freightos-global-air-rates-down-11",
+      "date": "2026-12-30",
+      "publishedBjt": "2026-12-30",
+      "title": "Freightos：全球空运基准运价一周下跌11%，回到10月下旬水平",
+      "summary": "Freightos的LinkedIn帖显示，旺季结束后全球空运基准运价一周下跌11%，回到10月下旬水平。跨大西洋运价跌11%，至3.30美元/公斤；远东到北美跌14%，中欧再跌4%。远东到北美和中欧这两条线的具体报价原帖未披露。",
+      "highlight": "远东到北美和中欧的具体报价原帖未披露。",
+      "category": "市场与货代",
+      "region": "全球",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Freightos LinkedIn 帖",
+          "url": "https://www.linkedin.com/posts/freightosterminal-freightrates-ugcPost-7543698572295270400-avJx/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-gulf-news-53-tankers-stranded-hormuz",
+      "date": "2026-12-30",
+      "publishedBjt": "2026-12-30",
+      "title": "Gulf News：报道称有53艘油轮在海军封锁下滞留霍尔木兹海峡附近",
+      "summary": "Gulf News报道称，有53艘油轮在海军封锁下滞留。报道同时提到美方称在海峡摧毁一架疑似布雷的伊朗无人机并宣称“完全控制”海峡。滞留油轮的具体位置、船东和滞留起始时间未在该条推送中披露。",
+      "highlight": "报道称有53艘油轮滞留；具体船东和滞留起始时间未披露。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Gulf News 滞留油轮",
+          "url": "https://x.com/gulf_news/status/2137749464072790227"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-indian-seafarer-killed-hormuz",
+      "date": "2026-12-30",
+      "publishedBjt": "2026-12-30",
+      "title": "印度政府谴责霍尔木兹海峡一艘船只遇袭致一名印度海员身亡",
+      "summary": "Gulf News报道，印度政府谴责霍尔木兹海峡一艘船只遇袭致一名印度海员身亡，其余16名印度船员安全。报道未写船名，也未说明该事件对应哪一份UKMTO警告。",
+      "highlight": "一名印度海员身亡，其余16名印度船员安全。报道未写船名。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Gulf News 印度表态",
+          "url": "https://x.com/gulf_news/status/2137927376600285644"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-indigo-dubai-india-routes-nmi",
+      "date": "2026-12-30",
+      "publishedBjt": "2026-12-30",
+      "title": "靛蓝航空计划2027年1月开通迪拜至坎努尔、勒克瑙和艾哈迈达巴德，并调整部分阿联酋航班至新孟买",
+      "summary": "Gulf News报道，印度靛蓝航空（IndiGo）将于2027年1月起开通迪拜至印度坎努尔、勒克瑙和艾哈迈达巴德航线，并自2027年2月起将其阿联酋富查伊拉及哈伊马角航班转场至印度新孟买国际机场。",
+      "highlight": "报道未披露具体班次、机型或腹舱吨位。",
+      "category": "航线与运力",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [
+        "DXB",
+        "NMI"
+      ],
+      "carriers": [
+        "靛蓝航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Gulf News 转场",
+          "url": "https://x.com/gulf_news/status/2137960750903599359"
+        },
+        {
+          "name": "Gulf News 新线",
+          "url": "https://x.com/gulf_news/status/2137791107081593304"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-logipoint-riyadh-logistics-parks-loan",
+      "date": "2026-12-30",
+      "publishedBjt": "2026-12-30",
+      "title": "沙特LogiPoint获得1.51亿沙特里亚尔贷款，推进利雅得物流园区建设",
+      "summary": "Logistics Middle East报道，沙特物流园区开发商LogiPoint获得科威特国民银行（NBK）1.51亿沙特里亚尔贷款，用于推进利雅得物流园区（Riyadh Logistics Parks）建设。",
+      "highlight": "贷款用于推进利雅得物流园区建设。",
+      "category": "市场与货代",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Logistics Middle East",
+          "url": "https://x.com/Logistics__ME/status/2137960337014231544"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-wco-uzbekistan-customs-open-dialogue",
+      "date": "2026-12-30",
+      "publishedBjt": "2026-12-30",
+      "title": "世界海关组织介绍乌兹别克斯坦海关面向企业的季度开放对话机制",
+      "summary": "世界海关组织（WCO）最新一期《WCO News》介绍，乌兹别克斯坦海关委员会推出面向企业的季度“开放对话”机制，由海关委员会主席牵头与商界代表沟通通关与贸易便利化议题。",
+      "highlight": "机制面向企业沟通通关与贸易便利化议题。",
+      "category": "海关与合规",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "WCO",
+          "url": "https://x.com/WCO_OMD/status/2137836036696977749"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-ukmto-278-26-hormuz-outbound-tanker-fire",
+      "date": "2026-12-29",
+      "publishedBjt": "2026-12-29 20:57",
+      "title": "UKMTO第278-26号警告：一艘驶出霍尔木兹海峡的油轮被不明抛射物击中并起火",
+      "summary": "英国海上贸易行动办公室（UKMTO）第278-26号警告为迟报：事件时间12月29日02:32，UKMTO于12月29日20:57发布。一艘正在驶出霍尔木兹海峡的油轮左舷被不明抛射物击中并起火，火势随后扑灭。没有报告人员伤亡或环境影响。警告没有写船名，也没有指明袭击方。这起事件比第276-26号警告所报事件晚14分钟，两份警告都没有写船名，无法确认是否为同一艘船。",
+      "highlight": "迟报；火势随后扑灭。无法确认是否与第276-26号警告为同一艘船。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 278-26",
+          "url": "https://x.com/UK_MTO/status/2137895817469989159"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-ukmto-277-26-faw-tanker-projectile",
+      "date": "2026-12-29",
+      "publishedBjt": "2026-12-29 19:47",
+      "title": "UKMTO第277-26号警告：伊拉克法奥以南42海里一枚不明抛射物在油轮右舷近处爆炸",
+      "summary": "英国海上贸易行动办公室（UKMTO）第277-26号警告：事件时间12月29日18:55，UKMTO于12月29日19:47发布。在伊拉克法奥以南42海里，一枚不明抛射物在一艘油轮右舷近处爆炸。没有报告船舶损坏、人员伤亡或环境影响。警告没有写船名，也没有指明袭击方。",
+      "highlight": "没有报告船舶损坏、人员伤亡或环境影响。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 277-26",
+          "url": "https://x.com/UK_MTO/status/2137878250382889205"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-kenya-airways-nbo-bkk-can-daily",
+      "date": "2026-12-29",
+      "publishedBjt": "2026-12-29 19:06",
+      "title": "肯尼亚航空计划自2027年3月28日起将内罗毕—曼谷—广州由每周4班增至每日1班",
+      "summary": "AeroRoutes报道，肯尼亚航空计划自2027年3月28日起，将内罗毕—曼谷素万那普—广州由每周4班增至每日1班。KQ886/KQ887在2027夏秋航季计划执飞波音787-8，每周7班。截至2026年12月27日的2027/28冬春初步班期显示，计划自2027年11月2日起将每周7班中的3班由787-8换飞波音777-300ER：去程KQ886为周二、周四、周六，广州返程KQ887为周三、周五、周日。报道注明后续几个月仍可能调整。腹舱可售吨位未披露。",
+      "highlight": "计划生效，实际执行未披露；腹舱可售吨位未披露。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [
+        "NBO",
+        "BKK",
+        "CAN"
+      ],
+      "carriers": [
+        "肯尼亚航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "AeroRoutes 增班原报道",
+          "url": "https://www.aeroroutes.com/eng/261229-kqns27bkkcan"
+        },
+        {
+          "name": "AeroRoutes 增班 X 原帖",
+          "url": "https://x.com/aeroroutes/status/2137867793022280170"
+        },
+        {
+          "name": "AeroRoutes 换机型原报道",
+          "url": "https://www.aeroroutes.com/eng/261228-kqnw2777w"
+        },
+        {
+          "name": "AeroRoutes 换机型 X 原帖",
+          "url": "https://x.com/aeroroutes/status/2137701428248363373"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-china-southern-can-add-continued-ns27",
+      "date": "2026-12-29",
+      "publishedBjt": "2026-12-29 18:04",
+      "title": "南航计划将广州—亚的斯亚贝巴直飞延续至2027年10月底，维持每周2班787-9",
+      "summary": "AeroRoutes报道，南航计划将广州—亚的斯亚贝巴直飞延续至2027年10月底。此前该直飞计划于2027年1月27日开通。新报道显示，2027夏秋航季计划自2027年3月28日起继续运营至10月底，广州出发的CZ5039每周三、周日各1班，返程为CZ5040，使用波音787-9。班次和机型没有变化，腹舱可售吨位未披露。",
+      "highlight": "计划延续，实际执行未披露；班次和机型没有变化。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [
+        "CAN",
+        "ADD"
+      ],
+      "carriers": [
+        "南方航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "AeroRoutes",
+          "url": "https://www.aeroroutes.com/eng/261229-czns27canadd"
+        },
+        {
+          "name": "AeroRoutes X 原帖",
+          "url": "https://x.com/aeroroutes/status/2137852348164698201"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-loadstar-us-parcel-market-fedex-ups",
+      "date": "2026-12-29",
+      "publishedBjt": "2026-12-29 18:00",
+      "title": "The Loadstar：美国包裹市场运费上涨，FedEx与UPS转向B2B和高收益业务",
+      "summary": "The Loadstar报道，FedEx于8月29日宣布2027年一般运价上调5.9%，货主根据以往经验预计UPS会同样上调。Reveel数据显示，两家公司2026年公布的5.9%涨幅，实际对应的中位涨幅分别为7.5%和6.4%。两家正减少低毛利B2C业务、侧重B2B和高收益B2C货件。UPS首席执行官Carol Tomé称，亚洲出港的AI硬件货流是一个可延续数十年、年营收达150亿美元的机会。",
+      "highlight": "原文主要讲美国包裹市场，没有给出华南出港中欧或中东的运价变化。",
+      "category": "市场与货代",
+      "region": "北美",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [
+        "FedEx",
+        "UPS"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "The Loadstar",
+          "url": "https://theloadstar.com/rising-costs-drive-opposing-trends-in-the-us-parcel-market/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-loadstar-asia-europe-booking-week50-51",
+      "date": "2026-12-29",
+      "publishedBjt": "2026-12-29 17:00",
+      "title": "The Loadstar：亚欧海运第50周订舱需求达计划运力的122%，第51周降至76%",
+      "summary": "The Loadstar在2026年集装箱海运市场回顾中称，中东冲突、燃油成本、关税不确定性和提前出货推动全年海运运价上涨。尽管预计更多船舶将重返苏伊士运河，12月亚欧海运仍因港口拥堵、季节性需求和春节偏早而得到支撑。CargoWise订舱数据显示，亚欧需求在第50周达到计划运力的122%，第51周随运力恢复降至76%。Linerlytica在12月中旬称，亚欧全年合约价较上年每40英尺柜上涨200至500美元。",
+      "highlight": "第51周订舱需求回落，显示海运紧张程度有所缓解。原文讲的是海运。",
+      "category": "市场与货代",
+      "region": "全球",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "The Loadstar",
+          "url": "https://theloadstar.com/how-shipping-lines-turned-global-disruption-into-pricing-power/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-centcom-destroys-suspected-iranian-mine-drone-boat",
+      "date": "2026-12-29",
+      "publishedBjt": "2026-12-29 07:31",
+      "title": "美国中央司令部称12月28日在霍尔木兹海峡摧毁一艘疑似企图布雷的伊朗无人艇",
+      "summary": "美国中央司令部于北京时间12月29日07:31发帖称，12月28日在霍尔木兹海峡摧毁一艘伊朗无人艇。该司令部称，该无人艇由伊朗伊斯兰革命卫队从伊朗中部沿岸发射，美军飞机使用精确弹药将其击毁。美方只说怀疑该艇企图布雷，没有说确认它已经布雷。",
+      "highlight": "美方只说怀疑该艇企图布雷，没有说确认它已经布雷。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "美国中央司令部通报",
+          "url": "https://x.com/CENTCOM/status/2137692876062515306"
+        }
+      ]
+    },
     {
       "id": "2026-12-29-ukmto-276-26-khasab-tanker-projectile",
       "date": "2026-12-29",
@@ -92,6 +495,55 @@ window.BOT_NEWS_DATA = {
       ]
     },
     {
+      "id": "2026-12-29-air-india-delhi-transfer-time-under-8-hours",
+      "date": "2026-12-29",
+      "publishedBjt": "2026-12-29",
+      "title": "STAT Times：印度航空把德里中转时间从最长48小时缩短到8小时以内",
+      "summary": "STAT Times主编Reji John称，印度航空把德里中转时间从最长48小时缩短到8小时以内。他还称，印度航空目前仍没有自有全货机，印度国际空运约四分之三由外航承运；受巴基斯坦对印航关闭领空影响，印航正转向德里、孟买、班加罗尔多枢纽布局。",
+      "highlight": "德里中转时间缩短到8小时以内。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [
+        "DEL"
+      ],
+      "carriers": [
+        "印度航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Reji John 的 LinkedIn 帖",
+          "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543339660110884865/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-beirut-damascus-airport-contingency-plan",
+      "date": "2026-12-29",
+      "publishedBjt": "2026-12-29",
+      "title": "叙利亚与黎巴嫩当局同意制定应急预案，贝鲁特主机场中断时可临时转用大马士革国际机场",
+      "summary": "据Arab News报道，叙利亚与黎巴嫩当局同意制定应急预案，一旦贝鲁特主机场运行中断，允许航司临时转用大马士革国际机场。这是应急预案，不是贝鲁特机场当前关闭。",
+      "highlight": "应急预案针对贝鲁特主机场运行中断的情形，不是当前停航。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [
+        "BEY",
+        "DAM"
+      ],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Arab News 应急方案",
+          "url": "https://x.com/arabnews/status/2137603271846138239"
+        }
+      ]
+    },
+    {
       "id": "2026-12-29-etihad-china-eastern-new-mainland-routes-2027",
       "date": "2026-12-29",
       "publishedBjt": "2026-12-29",
@@ -151,27 +603,6 @@ window.BOT_NEWS_DATA = {
       ]
     },
     {
-      "id": "2026-12-29-scan-global-approved-to-acquire-oia-global",
-      "date": "2026-12-29",
-      "publishedBjt": "2026-12-29",
-      "title": "Scan Global Logistics获监管批准收购美国波特兰货代OIA Global",
-      "summary": "据FreightWaves报道，丹麦货代Scan Global Logistics（SGL）已获监管批准收购美国波特兰货代OIA Global，为SGL史上最大一笔投资。交易预计2027年一季度交割，完成后将跻身全球前20大货代。",
-      "highlight": "交易预计2027年一季度交割。",
-      "category": "市场与货代",
-      "region": "欧洲",
-      "verification": "媒体报道",
-      "serviceType": "",
-      "airports": [],
-      "carriers": [],
-      "jumps": [],
-      "sources": [
-        {
-          "name": "FreightWaves",
-          "url": "https://x.com/FreightWaves/status/2137560940832862465"
-        }
-      ]
-    },
-    {
       "id": "2026-12-29-motherson-jafza-logistics-subsidiary",
       "date": "2026-12-29",
       "publishedBjt": "2026-12-29",
@@ -193,6 +624,48 @@ window.BOT_NEWS_DATA = {
       ]
     },
     {
+      "id": "2026-12-29-scan-global-approved-to-acquire-oia-global",
+      "date": "2026-12-29",
+      "publishedBjt": "2026-12-29",
+      "title": "Scan Global Logistics获监管批准收购美国波特兰货代OIA Global",
+      "summary": "据FreightWaves报道，丹麦货代Scan Global Logistics（SGL）已获监管批准收购美国波特兰货代OIA Global，为SGL史上最大一笔投资。交易预计2027年一季度交割，完成后将跻身全球前20大货代。",
+      "highlight": "交易预计2027年一季度交割。",
+      "category": "市场与货代",
+      "region": "欧洲",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "FreightWaves",
+          "url": "https://x.com/FreightWaves/status/2137560940832862465"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-us-mission-saudi-security-alert-dec29",
+      "date": "2026-12-29",
+      "publishedBjt": "2026-12-29",
+      "title": "美国驻沙特使团12月29日发布安全警告，提醒留意空域关闭、航班取消和出行中断",
+      "summary": "美国驻沙特使团12月29日发布安全警告。警告称伊朗支持的胡塞武装发动袭击的威胁上升，伊朗也企图针对该地区的美国政府官员和设施，提醒美国公民注意空域关闭、航班取消和出行中断。警告还重申，在沙特工作的美国政府人员使用沙特任何机场，仍需获得使团长的特别批准。这是安全警告，不是民航禁飞令。",
+      "highlight": "这是安全警告，不是民航禁飞令。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "美国驻沙特使团12月29日安全警告",
+          "url": "https://sa.usembassy.gov/security-alert-u-s-mission-to-saudi-arabia-december-29-2026/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-29-zaysan-airport-opens-plans-china-routes",
       "date": "2026-12-29",
       "publishedBjt": "2026-12-29",
@@ -210,30 +683,6 @@ window.BOT_NEWS_DATA = {
         {
           "name": "哈通社中文",
           "url": "https://x.com/kazinform_chn/status/2137411028472545479"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-29-beirut-damascus-airport-contingency-plan",
-      "date": "2026-12-29",
-      "publishedBjt": "2026-12-29",
-      "title": "叙利亚与黎巴嫩当局同意制定应急预案，贝鲁特主机场中断时可临时转用大马士革国际机场",
-      "summary": "据Arab News报道，叙利亚与黎巴嫩当局同意制定应急预案，一旦贝鲁特主机场运行中断，允许航司临时转用大马士革国际机场。这是应急预案，不是贝鲁特机场当前关闭。",
-      "highlight": "应急预案针对贝鲁特主机场运行中断的情形，不是当前停航。",
-      "category": "突发与异常",
-      "region": "中东与中亚",
-      "verification": "媒体报道",
-      "serviceType": "",
-      "airports": [
-        "BEY",
-        "DAM"
-      ],
-      "carriers": [],
-      "jumps": [],
-      "sources": [
-        {
-          "name": "Arab News 应急方案",
-          "url": "https://x.com/arabnews/status/2137603271846138239"
         }
       ]
     },
@@ -441,6 +890,115 @@ window.BOT_NEWS_DATA = {
       ]
     },
     {
+      "id": "2026-12-28-cathay-cargo-hk-export-fuel-surcharge-jan1-15",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28",
+      "title": "国泰货运公布2027年1月1日至15日香港出口货物燃油附加费下调",
+      "summary": "国泰货运官网的香港出口货物燃油附加费表列出，2027年1月1日至15日，国泰及香港快运香港出口货物的燃油附加费为短途每公斤2.2港元、中途每公斤3.9港元、长途每公斤7.8港元。同一历史表中，2026年12月16日至31日的对应水平为2.6、4.8和9.5港元。官网备注写明，长途指北美和南美、欧洲和西南太平洋、中东和非洲；中途指南亚，包括印度、孟加拉、尼泊尔和斯里兰卡；短途指亚洲其他目的地。这是燃油附加费，不是基础运价。1月15日之后的水平，官网尚未列出。",
+      "highlight": "这是燃油附加费，不是基础运价；1月15日之后的水平官网尚未列出。",
+      "category": "市场与货代",
+      "region": "中国与亚太",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "HKG"
+      ],
+      "carriers": [
+        "国泰货运",
+        "香港快运"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "国泰货运：香港出口货物燃油附加费",
+          "url": "https://www.cathaycargo.com/en-us/help-and-support/cargo-fuel-surcharge.html"
+        },
+        {
+          "name": "国泰货运：货物燃油附加费历史",
+          "url": "https://www.cathaycargo.com/en-us/help-and-support/cargo-fuel-surcharge/cargo-fuel-surcharge-history.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-ch-aviation-q3-widebody-freighter-deliveries",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28",
+      "title": "ch-aviation：2026年三季度新宽体机和全货机交付同比双降",
+      "summary": "ch-aviation 12月28日发布：2026年三季度全球交付新宽体机46架（波音31架、空客15架），去年同期56架；新全货机9架，去年同期12架，其中UPS接收了全部4架767-300F，National Airlines接收2架777-200F。",
+      "highlight": "三季度新宽体机交付46架，新全货机交付9架，均低于去年同期。",
+      "category": "航司与机队",
+      "region": "全球",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [
+        "UPS",
+        "National Airlines"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "ch-aviation LinkedIn 帖",
+          "url": "https://www.linkedin.com/posts/orderbook-fleetdata-aviationdata-share-7543056162947153921-w2lj/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-dot-ams-weather-forecast",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28",
+      "title": "EUROCONTROL预报12月28日AMS强风气象风险",
+      "summary": "EUROCONTROL 12月27日发布次日气象预测，AMS风力风险在28日00至12 UTC的预测时点标为橙色（北京08至20点），CDG早段有低能见度风险。",
+      "highlight": "气象预测不代表已发生航班取消；货运中转及实际运力待核实。",
+      "category": "突发与异常",
+      "region": "欧洲",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "AMS",
+        "CDG"
+      ],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "EUROCONTROL气象预报",
+          "url": "https://www.public.nm.eurocontrol.int/PUBPORTAL/gateway/spec/PORTAL.30.0.0.1.186/_res/1798378827579_20261227_20261228_1300_1345Z.pdf#page=2"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-dot-cargolux-dwc-resumption",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28",
+      "title": "Cargolux计划2027年1月7日恢复DWC货运航班",
+      "summary": "截至12月28日核查，Cargolux官网时刻表公告计划于2027年1月7日恢复DWC；阿曼服务仍运行，AMM、BAH、DMM、DOH、KWI、RUH复航日期待定。机型、班次及具体始发航段未公布。",
+      "highlight": "计划复航不等于实际执飞，也未证实大陆或香港出港可售舱位。",
+      "category": "航线与运力",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "DWC",
+        "AMM",
+        "BAH",
+        "DMM",
+        "DOH",
+        "KWI",
+        "RUH"
+      ],
+      "carriers": [
+        "Cargolux"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Cargolux官方时刻表",
+          "url": "https://www.cargolux.com/flight-scheduler"
+        }
+      ]
+    },
+    {
       "id": "2026-12-28-dot-nyc-weather-warning",
       "date": "2026-12-28",
       "publishedBjt": "2026-12-28",
@@ -496,91 +1054,6 @@ window.BOT_NEWS_DATA = {
       ]
     },
     {
-      "id": "2026-12-28-dot-cargolux-dwc-resumption",
-      "date": "2026-12-28",
-      "publishedBjt": "2026-12-28",
-      "title": "Cargolux计划2027年1月7日恢复DWC货运航班",
-      "summary": "截至12月28日核查，Cargolux官网时刻表公告计划于2027年1月7日恢复DWC；阿曼服务仍运行，AMM、BAH、DMM、DOH、KWI、RUH复航日期待定。机型、班次及具体始发航段未公布。",
-      "highlight": "计划复航不等于实际执飞，也未证实大陆或香港出港可售舱位。",
-      "category": "航线与运力",
-      "region": "中东与中亚",
-      "verification": "官方证实",
-      "serviceType": "",
-      "airports": [
-        "DWC",
-        "AMM",
-        "BAH",
-        "DMM",
-        "DOH",
-        "KWI",
-        "RUH"
-      ],
-      "carriers": [
-        "Cargolux"
-      ],
-      "jumps": [],
-      "sources": [
-        {
-          "name": "Cargolux官方时刻表",
-          "url": "https://www.cargolux.com/flight-scheduler"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-28-dot-ams-weather-forecast",
-      "date": "2026-12-28",
-      "publishedBjt": "2026-12-28",
-      "title": "EUROCONTROL预报12月28日AMS强风气象风险",
-      "summary": "EUROCONTROL 12月27日发布次日气象预测，AMS风力风险在28日00至12 UTC的预测时点标为橙色（北京08至20点），CDG早段有低能见度风险。",
-      "highlight": "气象预测不代表已发生航班取消；货运中转及实际运力待核实。",
-      "category": "突发与异常",
-      "region": "欧洲",
-      "verification": "官方证实",
-      "serviceType": "",
-      "airports": [
-        "AMS",
-        "CDG"
-      ],
-      "carriers": [],
-      "jumps": [],
-      "sources": [
-        {
-          "name": "EUROCONTROL气象预报",
-          "url": "https://www.public.nm.eurocontrol.int/PUBPORTAL/gateway/spec/PORTAL.30.0.0.1.186/_res/1798378827579_20261227_20261228_1300_1345Z.pdf#page=2"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-28-cathay-cargo-hk-export-fuel-surcharge-jan1-15",
-      "date": "2026-12-28",
-      "publishedBjt": "2026-12-28",
-      "title": "国泰货运公布2027年1月1日至15日香港出口货物燃油附加费下调",
-      "summary": "国泰货运官网的香港出口货物燃油附加费表列出，2027年1月1日至15日，国泰及香港快运香港出口货物的燃油附加费为短途每公斤2.2港元、中途每公斤3.9港元、长途每公斤7.8港元。同一历史表中，2026年12月16日至31日的对应水平为2.6、4.8和9.5港元。官网备注写明，长途指北美和南美、欧洲和西南太平洋、中东和非洲；中途指南亚，包括印度、孟加拉、尼泊尔和斯里兰卡；短途指亚洲其他目的地。这是燃油附加费，不是基础运价。1月15日之后的水平，官网尚未列出。",
-      "highlight": "这是燃油附加费，不是基础运价；1月15日之后的水平官网尚未列出。",
-      "category": "市场与货代",
-      "region": "中国与亚太",
-      "verification": "官方证实",
-      "serviceType": "",
-      "airports": [
-        "HKG"
-      ],
-      "carriers": [
-        "国泰货运",
-        "香港快运"
-      ],
-      "jumps": [],
-      "sources": [
-        {
-          "name": "国泰货运：香港出口货物燃油附加费",
-          "url": "https://www.cathaycargo.com/en-us/help-and-support/cargo-fuel-surcharge.html"
-        },
-        {
-          "name": "国泰货运：货物燃油附加费历史",
-          "url": "https://www.cathaycargo.com/en-us/help-and-support/cargo-fuel-surcharge/cargo-fuel-surcharge-history.html"
-        }
-      ]
-    },
-    {
       "id": "2026-12-28-emirates-cancels-dubai-beirut-flights-dec27-28",
       "date": "2026-12-28",
       "publishedBjt": "2026-12-28",
@@ -619,6 +1092,31 @@ window.BOT_NEWS_DATA = {
       ]
     },
     {
+      "id": "2026-12-28-phmsa-hm-215r-hazmat-harmonization",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28",
+      "title": "美国PHMSA发布危险品运输最终规则HM-215R，与国际航空危险品标准接轨",
+      "summary": "美国交通部管道与危险品安全管理局（PHMSA）12月28日发布最终规则HM-215R，使美国危险品运输法规（包括航空运输规定）与2025–2026版国际民航组织《危险品航空安全运输技术细则》及联合国示范规章接轨。规则自2027年1月27日生效，一般延迟合规截止日期为2027年12月28日。主要变化包括新增钠离子电池（UN3551、UN3552）等条目、细化电池驱动车辆分类，以及更新货物追踪器和数据记录仪的规定。部分钠离子电池及电池驱动车辆的空运也须遵守不超过30%荷电状态的要求；电池容量在100瓦时及以下的车辆，这只是建议。小批量生产、原型电池以及单重超过35公斤的电池，需经全货机运输审批，并在审批时评估荷电状态。",
+      "highlight": "规则自2027年1月27日生效；涉及钠离子电池、电池驱动车辆及货物追踪器等规定。",
+      "category": "海关与合规",
+      "region": "北美",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "美国《联邦公报》：PHMSA 最终规则 HM-215R",
+          "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26340/hazardous-materials-harmonization-with-international-standards"
+        },
+        {
+          "name": "FreightWaves",
+          "url": "https://www.freightwaves.com/news/battery-boom-drives-overhaul-of-us-hazmat-transport-rules"
+        }
+      ]
+    },
+    {
       "id": "2026-12-28-uniuni-stops-canada-parcel-delivery",
       "date": "2026-12-28",
       "publishedBjt": "2026-12-28",
@@ -636,6 +1134,31 @@ window.BOT_NEWS_DATA = {
         {
           "name": "FreightWaves",
           "url": "https://x.com/FreightWaves/status/2136899792030613735"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-nakilat-bu-samra-hormuz",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28",
+      "title": "卡塔尔Nakilat确认液化天然气船Bu Samra在霍尔木兹海峡受损",
+      "summary": "卡塔尔Nakilat声明落款为12月28日。Nakilat称，液化天然气船Bu Samra于12月28日通过霍尔木兹海峡时被多个不明物体击中，船员无人受伤，船舶受损程度以及是否造成污染或环境影响仍在评估。声明没有指明责任方。目前无法确认这艘船是否对应UKMTO已发布的某份警告。叙利亚阿拉伯通讯社于12月29日报道了此事。",
+      "highlight": "船员无人受伤；受损程度及环境影响仍在评估。无法确认是否对应某份UKMTO警告。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Nakilat 声明",
+          "url": "https://www.nakilat.com/bu-samra-vessel-incident-in-the-strait-of-hormuz/"
+        },
+        {
+          "name": "叙利亚阿拉伯通讯社报道",
+          "url": "https://sana.sy/en/middle-east/2372349/"
         }
       ]
     },
@@ -930,6 +1453,27 @@ window.BOT_NEWS_DATA = {
       ]
     },
     {
+      "id": "2026-12-25-cbp-illegal-transshipment-ad-cvd-evasion",
+      "date": "2026-12-25",
+      "publishedBjt": "2026-12-25",
+      "title": "美国CBP贸易办公室称非法转运占其调查的反倾销反补贴规避案件的85%",
+      "summary": "美国海关与边境保护局贸易办公室（CBP Trade）指出，非法转运占其调查的反倾销/反补贴（AD/CVD）规避案件的85%，并点名涉嫌非法转运中国高尔夫球车的EAPA第8286号案件。",
+      "highlight": "经第三国中转输美货件的原产地核查仍是执法重点。",
+      "category": "海关与合规",
+      "region": "北美",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "CBP Trade",
+          "url": "https://x.com/CBPTradeGov/status/2136161285851009177"
+        }
+      ]
+    },
+    {
       "id": "2026-12-25-etihad-extends-riyadh-dammam-cancellations-jan20",
       "date": "2026-12-25",
       "publishedBjt": "2026-12-25",
@@ -957,14 +1501,14 @@ window.BOT_NEWS_DATA = {
       ]
     },
     {
-      "id": "2026-12-25-ras-isa-vessel-struck-reuters",
+      "id": "2026-12-25-freightwaves-us-mexico-high-value-shift-to-air",
       "date": "2026-12-25",
       "publishedBjt": "2026-12-25",
-      "title": "路透：也门拉斯伊萨港一艘准备卸油的船只周五遭空袭，伤亡口径不一致",
-      "summary": "路透援引两名也门政府军方消息人士称，周五也门胡塞控制的拉斯伊萨港有一艘正准备卸载燃油的船只遭空袭。胡塞方面马西拉电视台称，这次被其称为沙特袭击的事件初步造成2人死亡、10人受伤。另有转述称胡塞萨巴通讯社援引当地消息说1人死亡、10人受伤。联军通过沙特国际传播中心否认有关在该港针对平民的说法，并称重视平民伤害报告。拉斯伊萨是胡塞控制区燃油进口的主要入口。港口作业是否完全停止，目前只有记者说法，未见港口官方公告。",
-      "highlight": "伤亡数字来源不一致；港口是否停摆未见官方公告。",
-      "category": "突发与异常",
-      "region": "中东与中亚",
+      "title": "FreightWaves：美墨跨境贸易中高价值电子和硬件占比上升，部分货量转向空运",
+      "summary": "FreightWaves指出，美墨跨境贸易中计算机硬件及电子产品等高价值货占比攀升，部分货量转向空运，并推高埃尔帕索（El Paso）口岸拥堵。LinkedIn监控同日将该帖记为报道预告，未给出货量或运价数字。",
+      "highlight": "公开内容未给出转向空运的货量或运价数字。",
+      "category": "市场与货代",
+      "region": "北美",
       "verification": "媒体报道",
       "serviceType": "",
       "airports": [],
@@ -972,12 +1516,12 @@ window.BOT_NEWS_DATA = {
       "jumps": [],
       "sources": [
         {
-          "name": "路透：拉斯伊萨船只遇袭",
-          "url": "https://www.reuters.com/world/middle-east/vessel-struck-yemens-ras-isa-port-military-sources-say-2026-12-25/"
+          "name": "FreightWaves",
+          "url": "https://x.com/FreightWaves/status/2136228103235973569"
         },
         {
-          "name": "Devdiscourse 转载路透",
-          "url": "https://www.devdiscourse.com/article/international/4025916-vessel-was-struck-at-yemens-ras-isa-port-yemeni-government-military-sources-say"
+          "name": "FreightWaves LinkedIn 帖",
+          "url": "https://www.linkedin.com/posts/record-cross-border-trade-isnt-just-about-ugcPost-7541993794586636289-IfIU/"
         }
       ]
     },
@@ -1031,6 +1575,52 @@ window.BOT_NEWS_DATA = {
       ]
     },
     {
+      "id": "2026-12-25-ras-isa-vessel-struck-reuters",
+      "date": "2026-12-25",
+      "publishedBjt": "2026-12-25",
+      "title": "路透：也门拉斯伊萨港一艘准备卸油的船只周五遭空袭，伤亡口径不一致",
+      "summary": "路透援引两名也门政府军方消息人士称，周五也门胡塞控制的拉斯伊萨港有一艘正准备卸载燃油的船只遭空袭。胡塞方面马西拉电视台称，这次被其称为沙特袭击的事件初步造成2人死亡、10人受伤。另有转述称胡塞萨巴通讯社援引当地消息说1人死亡、10人受伤。联军通过沙特国际传播中心否认有关在该港针对平民的说法，并称重视平民伤害报告。拉斯伊萨是胡塞控制区燃油进口的主要入口。港口作业是否完全停止，目前只有记者说法，未见港口官方公告。",
+      "highlight": "伤亡数字来源不一致；港口是否停摆未见官方公告。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "路透：拉斯伊萨船只遇袭",
+          "url": "https://www.reuters.com/world/middle-east/vessel-struck-yemens-ras-isa-port-military-sources-say-2026-12-25/"
+        },
+        {
+          "name": "Devdiscourse 转载路透",
+          "url": "https://www.devdiscourse.com/article/international/4025916-vessel-was-struck-at-yemens-ras-isa-port-yemeni-government-military-sources-say"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-shipowners-refuse-fujairah-orders",
+      "date": "2026-12-25",
+      "publishedBjt": "2026-12-25",
+      "title": "多家船东开始拒绝阿联酋富查伊拉港订单，原因涉及伊朗袭击引发的租船合同纠纷",
+      "summary": "X-空运援引Lloyd's List等来源称，受伊朗袭击引发的租船合同纠纷影响，多家船东已开始拒绝阿联酋富查伊拉港（Fujairah）订单。",
+      "highlight": "该说法针对富查伊拉港租船订单，未说明空运航班是否受影响。",
+      "category": "市场与货代",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Lloyd's List",
+          "url": "https://x.com/LloydsList/status/2136066778228813883"
+        }
+      ]
+    },
+    {
       "id": "2026-12-25-tripoli-international-airport-resumes-commercial-flights",
       "date": "2026-12-25",
       "publishedBjt": "2026-12-25",
@@ -1069,73 +1659,6 @@ window.BOT_NEWS_DATA = {
         {
           "name": "Supply Chain Dive",
           "url": "https://x.com/SupplyChainDive/status/2135898423358279681"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-25-cbp-illegal-transshipment-ad-cvd-evasion",
-      "date": "2026-12-25",
-      "publishedBjt": "2026-12-25",
-      "title": "美国CBP贸易办公室称非法转运占其调查的反倾销反补贴规避案件的85%",
-      "summary": "美国海关与边境保护局贸易办公室（CBP Trade）指出，非法转运占其调查的反倾销/反补贴（AD/CVD）规避案件的85%，并点名涉嫌非法转运中国高尔夫球车的EAPA第8286号案件。",
-      "highlight": "经第三国中转输美货件的原产地核查仍是执法重点。",
-      "category": "海关与合规",
-      "region": "北美",
-      "verification": "官方证实",
-      "serviceType": "",
-      "airports": [],
-      "carriers": [],
-      "jumps": [],
-      "sources": [
-        {
-          "name": "CBP Trade",
-          "url": "https://x.com/CBPTradeGov/status/2136161285851009177"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-25-shipowners-refuse-fujairah-orders",
-      "date": "2026-12-25",
-      "publishedBjt": "2026-12-25",
-      "title": "多家船东开始拒绝阿联酋富查伊拉港订单，原因涉及伊朗袭击引发的租船合同纠纷",
-      "summary": "X-空运援引Lloyd's List等来源称，受伊朗袭击引发的租船合同纠纷影响，多家船东已开始拒绝阿联酋富查伊拉港（Fujairah）订单。",
-      "highlight": "该说法针对富查伊拉港租船订单，未说明空运航班是否受影响。",
-      "category": "市场与货代",
-      "region": "中东与中亚",
-      "verification": "媒体报道",
-      "serviceType": "",
-      "airports": [],
-      "carriers": [],
-      "jumps": [],
-      "sources": [
-        {
-          "name": "Lloyd's List",
-          "url": "https://x.com/LloydsList/status/2136066778228813883"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-25-freightwaves-us-mexico-high-value-shift-to-air",
-      "date": "2026-12-25",
-      "publishedBjt": "2026-12-25",
-      "title": "FreightWaves：美墨跨境贸易中高价值电子和硬件占比上升，部分货量转向空运",
-      "summary": "FreightWaves指出，美墨跨境贸易中计算机硬件及电子产品等高价值货占比攀升，部分货量转向空运，并推高埃尔帕索（El Paso）口岸拥堵。LinkedIn监控同日将该帖记为报道预告，未给出货量或运价数字。",
-      "highlight": "公开内容未给出转向空运的货量或运价数字。",
-      "category": "市场与货代",
-      "region": "北美",
-      "verification": "媒体报道",
-      "serviceType": "",
-      "airports": [],
-      "carriers": [],
-      "jumps": [],
-      "sources": [
-        {
-          "name": "FreightWaves",
-          "url": "https://x.com/FreightWaves/status/2136228103235973569"
-        },
-        {
-          "name": "FreightWaves LinkedIn 帖",
-          "url": "https://www.linkedin.com/posts/record-cross-border-trade-isnt-just-about-ugcPost-7541993794586636289-IfIU/"
         }
       ]
     },
@@ -1342,6 +1865,77 @@ window.BOT_NEWS_DATA = {
       ]
     },
     {
+      "id": "2026-12-24-air-india-dense-fog-delhi-north-india",
+      "date": "2026-12-24",
+      "publishedBjt": "2026-12-24",
+      "title": "印度航空预警12月23日至24日德里及印度北部强浓雾影响航班运行",
+      "summary": "印度航空发布强浓雾预警称，12月23日至24日德里及印度北部能见度骤降，影响所有航司航班运行，可能引发网络级联延误。",
+      "highlight": "预警针对12月23日至24日，具体延误以机场和航司当日运行为准。",
+      "category": "突发与异常",
+      "region": "中国与亚太",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "DEL"
+      ],
+      "carriers": [
+        "印度航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Air India",
+          "url": "https://x.com/airindia/status/2135777771750396389"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-airrajasthan-plans-narrowbody-freighter-2027",
+      "date": "2026-12-24",
+      "publishedBjt": "2026-12-24",
+      "title": "印度新设货运航司AirRajasthan计划2027年2月启动窄体全货机运营",
+      "summary": "据Cargo Facts，印度新设货运航司AirRajasthan计划于2027年2月启动窄体全货机商业运营，面向印度国内及区域快件与普货空运市场。",
+      "highlight": "仍是计划启动，尚未披露机队数量和具体航线。",
+      "category": "航司与机队",
+      "region": "中国与亚太",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [
+        "AirRajasthan"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Cargo Facts",
+          "url": "https://x.com/CargoFacts/status/2135861992053170261"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-ascent-airways-first-767-200bdsf",
+      "date": "2026-12-24",
+      "publishedBjt": "2026-12-24",
+      "title": "乌兹别克斯坦货运航司Ascent Airways即将接收首架波音767-200BDSF货机",
+      "summary": "据Cargo Facts，乌兹别克斯坦初创货运航司Ascent Airways即将接收其首架全货机，为一架从East Meets West Aviation租赁的波音767-200BDSF客改货机。",
+      "highlight": "即将接收，尚未披露实际交付日期和执飞航线。",
+      "category": "航司与机队",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [
+        "Ascent Airways"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Cargo Facts",
+          "url": "https://x.com/CargoFacts/status/2135875643258687698"
+        }
+      ]
+    },
+    {
       "id": "2026-12-24-drewry-december-air-freight-index",
       "date": "2026-12-24",
       "publishedBjt": "2026-12-24",
@@ -1359,6 +1953,48 @@ window.BOT_NEWS_DATA = {
         {
           "name": "Drewry官方空运价格指数（2026年12月）",
           "url": "https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/airfreight-index"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-finland-shoots-down-suspected-drone",
+      "date": "2026-12-24",
+      "publishedBjt": "2026-12-24",
+      "title": "芬兰空军通报本国领空击落一架疑似无人机",
+      "summary": "据Arab News，芬兰空军通报称，芬兰战机在本国领空击落一架疑似无人机。",
+      "highlight": "通报未说明对民航航线或货运航班的影响。",
+      "category": "突发与异常",
+      "region": "欧洲",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Arab News",
+          "url": "https://x.com/arabnews/status/2135752168947007924"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-kuwait-air-defence-intercepts-hostile-drones",
+      "date": "2026-12-24",
+      "publishedBjt": "2026-12-24",
+      "title": "科威特军队总参谋部经科威特通讯社通报12月24日防空系统正拦截敌对无人机",
+      "summary": "科威特军队总参谋部通过科威特通讯社（KUNA）通报，当地时间12月24日科威特防空系统正拦截敌对无人机袭击。通报未说明科威特国际机场是否停运。",
+      "highlight": "通报未说明机场是否停运，进出科威特的航班仍以民航局和航司通告为准。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Gulf News",
+          "url": "https://x.com/gulf_news/status/2136149518416535841"
         }
       ]
     },
@@ -1392,119 +2028,6 @@ window.BOT_NEWS_DATA = {
         {
           "name": "Arab News船员失踪",
           "url": "https://x.com/arabnews/status/2136208248671818005"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-24-kuwait-air-defence-intercepts-hostile-drones",
-      "date": "2026-12-24",
-      "publishedBjt": "2026-12-24",
-      "title": "科威特军队总参谋部经科威特通讯社通报12月24日防空系统正拦截敌对无人机",
-      "summary": "科威特军队总参谋部通过科威特通讯社（KUNA）通报，当地时间12月24日科威特防空系统正拦截敌对无人机袭击。通报未说明科威特国际机场是否停运。",
-      "highlight": "通报未说明机场是否停运，进出科威特的航班仍以民航局和航司通告为准。",
-      "category": "突发与异常",
-      "region": "中东与中亚",
-      "verification": "官方证实",
-      "serviceType": "",
-      "airports": [],
-      "carriers": [],
-      "jumps": [],
-      "sources": [
-        {
-          "name": "Gulf News",
-          "url": "https://x.com/gulf_news/status/2136149518416535841"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-24-ascent-airways-first-767-200bdsf",
-      "date": "2026-12-24",
-      "publishedBjt": "2026-12-24",
-      "title": "乌兹别克斯坦货运航司Ascent Airways即将接收首架波音767-200BDSF货机",
-      "summary": "据Cargo Facts，乌兹别克斯坦初创货运航司Ascent Airways即将接收其首架全货机，为一架从East Meets West Aviation租赁的波音767-200BDSF客改货机。",
-      "highlight": "即将接收，尚未披露实际交付日期和执飞航线。",
-      "category": "航司与机队",
-      "region": "中东与中亚",
-      "verification": "媒体报道",
-      "serviceType": "",
-      "airports": [],
-      "carriers": [
-        "Ascent Airways"
-      ],
-      "jumps": [],
-      "sources": [
-        {
-          "name": "Cargo Facts",
-          "url": "https://x.com/CargoFacts/status/2135875643258687698"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-24-airrajasthan-plans-narrowbody-freighter-2027",
-      "date": "2026-12-24",
-      "publishedBjt": "2026-12-24",
-      "title": "印度新设货运航司AirRajasthan计划2027年2月启动窄体全货机运营",
-      "summary": "据Cargo Facts，印度新设货运航司AirRajasthan计划于2027年2月启动窄体全货机商业运营，面向印度国内及区域快件与普货空运市场。",
-      "highlight": "仍是计划启动，尚未披露机队数量和具体航线。",
-      "category": "航司与机队",
-      "region": "中国与亚太",
-      "verification": "媒体报道",
-      "serviceType": "",
-      "airports": [],
-      "carriers": [
-        "AirRajasthan"
-      ],
-      "jumps": [],
-      "sources": [
-        {
-          "name": "Cargo Facts",
-          "url": "https://x.com/CargoFacts/status/2135861992053170261"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-24-finland-shoots-down-suspected-drone",
-      "date": "2026-12-24",
-      "publishedBjt": "2026-12-24",
-      "title": "芬兰空军通报本国领空击落一架疑似无人机",
-      "summary": "据Arab News，芬兰空军通报称，芬兰战机在本国领空击落一架疑似无人机。",
-      "highlight": "通报未说明对民航航线或货运航班的影响。",
-      "category": "突发与异常",
-      "region": "欧洲",
-      "verification": "媒体报道",
-      "serviceType": "",
-      "airports": [],
-      "carriers": [],
-      "jumps": [],
-      "sources": [
-        {
-          "name": "Arab News",
-          "url": "https://x.com/arabnews/status/2135752168947007924"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-24-air-india-dense-fog-delhi-north-india",
-      "date": "2026-12-24",
-      "publishedBjt": "2026-12-24",
-      "title": "印度航空预警12月23日至24日德里及印度北部强浓雾影响航班运行",
-      "summary": "印度航空发布强浓雾预警称，12月23日至24日德里及印度北部能见度骤降，影响所有航司航班运行，可能引发网络级联延误。",
-      "highlight": "预警针对12月23日至24日，具体延误以机场和航司当日运行为准。",
-      "category": "突发与异常",
-      "region": "中国与亚太",
-      "verification": "官方证实",
-      "serviceType": "",
-      "airports": [
-        "DEL"
-      ],
-      "carriers": [
-        "印度航空"
-      ],
-      "jumps": [],
-      "sources": [
-        {
-          "name": "Air India",
-          "url": "https://x.com/airindia/status/2135777771750396389"
         }
       ]
     },
@@ -1862,35 +2385,6 @@ window.BOT_NEWS_DATA = {
       ]
     },
     {
-      "id": "2026-12-23-three-tankers-attacked-south-of-basra",
-      "date": "2026-12-23",
-      "publishedBjt": "2026-12-23",
-      "title": "伊拉克方面称12月23日巴士拉港以南三艘油轮遭无人机袭击，出口是否中断说法不一",
-      "summary": "路透援引伊拉克国家安全信息部门称，三艘油轮于12月23日在巴士拉港以南伊拉克水域遭无人机袭击，没有人员伤亡，其中一艘轻微受损；三名港口和石油业官员称南部码头石油出口仍正常。半岛电视台援引伊拉克安全媒体中心称，遇袭船只为「Floria」、「MT Wildbeast」和「Stella」；半岛电视台另援引一名伊拉克安全官员称伊拉克当天无法出口石油，与路透所引官员说法冲突。UKMTO第266-26号警告时间与其中一艘接近，但未写船名，不能直接等同。",
-      "highlight": "南部码头出口是否中断尚无一致说法，目前不能当作已经停出口。",
-      "category": "突发与异常",
-      "region": "中东与中亚",
-      "verification": "媒体报道",
-      "serviceType": "",
-      "airports": [],
-      "carriers": [],
-      "jumps": [],
-      "sources": [
-        {
-          "name": "路透：巴士拉外海油轮遇袭",
-          "url": "https://www.reuters.com/business/energy/two-oil-tankers-attacked-off-iraqs-basra-port-2026-12-23/"
-        },
-        {
-          "name": "半岛电视台：巴士拉附近三艘油轮遇袭",
-          "url": "https://www.aljazeera.com/news/2026/12/23/drone-attacks-target-three-oil-tankers-near-basra-iraq-halts-oil-exports"
-        },
-        {
-          "name": "Arab News",
-          "url": "https://x.com/arabnews/status/2135734613095977023"
-        }
-      ]
-    },
-    {
       "id": "2026-12-23-beirut-airport-access-roads-blocked-reopened",
       "date": "2026-12-23",
       "publishedBjt": "2026-12-23",
@@ -1914,6 +2408,31 @@ window.BOT_NEWS_DATA = {
         {
           "name": "Flightradar24 贝鲁特进港",
           "url": "https://www.flightradar24.com/data/airports/bey/arrivals"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-freightos-weekly-china-europe-air-rate-down-7",
+      "date": "2026-12-23",
+      "publishedBjt": "2026-12-23",
+      "title": "Freightos周度运价：中国—欧洲空运现货价周环比跌7%至4.18美元/公斤，中国—北美跌14%",
+      "summary": "Freightos 12月23日发布的周度运价更新（网页标题误标为12月15日；未披露具体统计起止日与重量档）显示，随着多数主要航线货量环比回落、旺季临近尾声，Freightos Air Index现货运价普遍走软：中国—北美周环比跌14%（原文未披露绝对美元/公斤均价），中国—欧洲（要点栏写作中国—北欧）跌7%至4.18美元/公斤，北欧—北美回落8%至3.69美元/公斤，东南亚—北欧回落5%至5.00美元/公斤以下；东南亚—北美上周逆势涨13%至9.60美元/公斤以上，本周日度运价已开始回吐。",
+      "highlight": "中国出港干线短期现货价格在回落，具体报价仍宜按始发机场、货型和出运日核对。",
+      "category": "市场与货代",
+      "region": "全球",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Freightos 周度运价更新",
+          "url": "https://www.freightos.com/freight-resources/transpac-ocean-rates-rebounding-on-possible-frontloading-december-15-2026-update/"
+        },
+        {
+          "name": "Freightos LinkedIn 帖",
+          "url": "https://www.linkedin.com/posts/freightosterminal-freightrate-aircargo-ugcPost-7541510187023593472-q793/"
         }
       ]
     },
@@ -1943,27 +2462,31 @@ window.BOT_NEWS_DATA = {
       ]
     },
     {
-      "id": "2026-12-23-freightos-weekly-china-europe-air-rate-down-7",
+      "id": "2026-12-23-three-tankers-attacked-south-of-basra",
       "date": "2026-12-23",
       "publishedBjt": "2026-12-23",
-      "title": "Freightos周度运价：中国—欧洲空运现货价周环比跌7%至4.18美元/公斤，中国—北美跌14%",
-      "summary": "Freightos 12月23日发布的周度运价更新（网页标题误标为12月15日；未披露具体统计起止日与重量档）显示，随着多数主要航线货量环比回落、旺季临近尾声，Freightos Air Index现货运价普遍走软：中国—北美周环比跌14%（原文未披露绝对美元/公斤均价），中国—欧洲（要点栏写作中国—北欧）跌7%至4.18美元/公斤，北欧—北美回落8%至3.69美元/公斤，东南亚—北欧回落5%至5.00美元/公斤以下；东南亚—北美上周逆势涨13%至9.60美元/公斤以上，本周日度运价已开始回吐。",
-      "highlight": "中国出港干线短期现货价格在回落，具体报价仍宜按始发机场、货型和出运日核对。",
-      "category": "市场与货代",
-      "region": "全球",
-      "verification": "官方证实",
+      "title": "伊拉克方面称12月23日巴士拉港以南三艘油轮遭无人机袭击，出口是否中断说法不一",
+      "summary": "路透援引伊拉克国家安全信息部门称，三艘油轮于12月23日在巴士拉港以南伊拉克水域遭无人机袭击，没有人员伤亡，其中一艘轻微受损；三名港口和石油业官员称南部码头石油出口仍正常。半岛电视台援引伊拉克安全媒体中心称，遇袭船只为「Floria」、「MT Wildbeast」和「Stella」；半岛电视台另援引一名伊拉克安全官员称伊拉克当天无法出口石油，与路透所引官员说法冲突。UKMTO第266-26号警告时间与其中一艘接近，但未写船名，不能直接等同。",
+      "highlight": "南部码头出口是否中断尚无一致说法，目前不能当作已经停出口。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
       "serviceType": "",
       "airports": [],
       "carriers": [],
       "jumps": [],
       "sources": [
         {
-          "name": "Freightos 周度运价更新",
-          "url": "https://www.freightos.com/freight-resources/transpac-ocean-rates-rebounding-on-possible-frontloading-december-15-2026-update/"
+          "name": "路透：巴士拉外海油轮遇袭",
+          "url": "https://www.reuters.com/business/energy/two-oil-tankers-attacked-off-iraqs-basra-port-2026-12-23/"
         },
         {
-          "name": "Freightos LinkedIn 帖",
-          "url": "https://www.linkedin.com/posts/freightosterminal-freightrate-aircargo-ugcPost-7541510187023593472-q793/"
+          "name": "半岛电视台：巴士拉附近三艘油轮遇袭",
+          "url": "https://www.aljazeera.com/news/2026/12/23/drone-attacks-target-three-oil-tankers-near-basra-iraq-halts-oil-exports"
+        },
+        {
+          "name": "Arab News",
+          "url": "https://x.com/arabnews/status/2135734613095977023"
         }
       ]
     },
@@ -2197,6 +2720,27 @@ window.BOT_NEWS_DATA = {
       ]
     },
     {
+      "id": "2026-12-22-ophelia1-struck-at-basra-port",
+      "date": "2026-12-22",
+      "publishedBjt": "2026-12-22",
+      "title": "路透：巴拿马籍OPHELIA1在巴士拉港被不明抛射物击中，无人受伤",
+      "summary": "路透援引两名安全官员和一名港口官员称，巴拿马籍OPHELIA1于12月22日在巴士拉港被不明抛射物击中，附近一艘油轮遭无人机袭击后的碎片也落到该船，损坏限于玻璃破碎，没有人员受伤报告。",
+      "highlight": "巴士拉港内商船也出现遇袭报告，涉及海湾海运及海空联运的货物宜关注后续港口与航运通报。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Reuters（经 Investing.com 转载）",
+          "url": "https://www.investing.com/news/commodities-news/several-tankers-hit-off-iraq-and-uae-in-latest-gulf-escalation-5100526"
+        }
+      ]
+    },
+    {
       "id": "2026-12-22-sgl-2027-freight-market-outlook",
       "date": "2026-12-22",
       "publishedBjt": "2026-12-22",
@@ -2218,27 +2762,6 @@ window.BOT_NEWS_DATA = {
         {
           "name": "The Loadstar转载",
           "url": "https://theloadstar.com/scan-global-the-freight-market-paradox-heading-into-2027/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-22-ophelia1-struck-at-basra-port",
-      "date": "2026-12-22",
-      "publishedBjt": "2026-12-22",
-      "title": "路透：巴拿马籍OPHELIA1在巴士拉港被不明抛射物击中，无人受伤",
-      "summary": "路透援引两名安全官员和一名港口官员称，巴拿马籍OPHELIA1于12月22日在巴士拉港被不明抛射物击中，附近一艘油轮遭无人机袭击后的碎片也落到该船，损坏限于玻璃破碎，没有人员受伤报告。",
-      "highlight": "巴士拉港内商船也出现遇袭报告，涉及海湾海运及海空联运的货物宜关注后续港口与航运通报。",
-      "category": "突发与异常",
-      "region": "中东与中亚",
-      "verification": "媒体报道",
-      "serviceType": "",
-      "airports": [],
-      "carriers": [],
-      "jumps": [],
-      "sources": [
-        {
-          "name": "Reuters（经 Investing.com 转载）",
-          "url": "https://www.investing.com/news/commodities-news/several-tankers-hit-off-iraq-and-uae-in-latest-gulf-escalation-5100526"
         }
       ]
     },
@@ -2412,6 +2935,31 @@ window.BOT_NEWS_DATA = {
       ]
     },
     {
+      "id": "2026-12-21-jazan-port-terminal-attack-saudi-energy-ministry",
+      "date": "2026-12-21",
+      "publishedBjt": "2026-12-21",
+      "title": "沙特能源部确认吉赞工业城港口一座码头遇袭，1名工人死亡、2人受伤",
+      "summary": "沙特能源部周一（12月21日）表示，吉赞工业城港口一座码头周日遇袭，1名菲律宾籍工人死亡、2人受伤；有限火灾随即被扑灭，港口作业未受影响。联军发言人把袭击归咎于胡塞武装。路透对此作了报道。",
+      "highlight": "此前胡塞威胁打击沙特红海港口，这次是沙特方面确认的港口遇袭；红海东岸港口与航运风险上升，涉及红海海运及海空联运的货物宜关注后续通报。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/saudi-arabia-says-one-killed-two-wounded-attack-jazan-port-2026-12-21/"
+        },
+        {
+          "name": "沙特通讯社（能源部通报）",
+          "url": "https://x.com/Spa_Eng/status/2134942390322643252"
+        }
+      ]
+    },
+    {
       "id": "2026-12-21-lufthansa-group-riyadh-dammam-suspension-march-2027",
       "date": "2026-12-21",
       "publishedBjt": "2026-12-21",
@@ -2447,31 +2995,6 @@ window.BOT_NEWS_DATA = {
         {
           "name": "Condé Nast Traveller Middle East",
           "url": "https://www.cntravellerme.com/story/dubai-and-middle-east-flight-disruption-saudi-arabia-faces-more-attacks-and-dxb-issues-advice-to-passengers"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-21-jazan-port-terminal-attack-saudi-energy-ministry",
-      "date": "2026-12-21",
-      "publishedBjt": "2026-12-21",
-      "title": "沙特能源部确认吉赞工业城港口一座码头遇袭，1名工人死亡、2人受伤",
-      "summary": "沙特能源部周一（12月21日）表示，吉赞工业城港口一座码头周日遇袭，1名菲律宾籍工人死亡、2人受伤；有限火灾随即被扑灭，港口作业未受影响。联军发言人把袭击归咎于胡塞武装。路透对此作了报道。",
-      "highlight": "此前胡塞威胁打击沙特红海港口，这次是沙特方面确认的港口遇袭；红海东岸港口与航运风险上升，涉及红海海运及海空联运的货物宜关注后续通报。",
-      "category": "突发与异常",
-      "region": "中东与中亚",
-      "verification": "官方证实",
-      "serviceType": "",
-      "airports": [],
-      "carriers": [],
-      "jumps": [],
-      "sources": [
-        {
-          "name": "Reuters",
-          "url": "https://www.reuters.com/world/saudi-arabia-says-one-killed-two-wounded-attack-jazan-port-2026-12-21/"
-        },
-        {
-          "name": "沙特通讯社（能源部通报）",
-          "url": "https://x.com/Spa_Eng/status/2134942390322643252"
         }
       ]
     },
