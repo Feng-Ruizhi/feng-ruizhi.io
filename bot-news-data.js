@@ -1,12 +1,12 @@
 /* FRZ- Bot 增量快讯数据源（与 daily-news-data.js 实时联动去重；不被 daily-cargo-news.yml 覆盖） */
 window.BOT_NEWS_DATA = {
   "schemaVersion": "1.1",
-  "updatedAtUtc": "2026-12-30T00:42:00Z",
-  "updatedAtBjt": "2026-12-30 08:42",
+  "updatedAtUtc": "2026-12-30T01:12:01Z",
+  "updatedAtBjt": "2026-12-30 09:12",
   "timezone": "Asia/Shanghai",
   "maxFreshnessHours": 36,
   "stats": {
-    "keptIncremental": 129,
+    "keptIncremental": 134,
     "baselineDedupHidden": 28,
     "filteredUnverified": 11
   },
@@ -29,6 +29,63 @@ window.BOT_NEWS_DATA = {
         {
           "name": "UKMTO 279-26",
           "url": "https://x.com/UK_MTO/status/2138034924515143850"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-dot-faa-cuba-a0062",
+      "date": "2026-12-30",
+      "publishedBjt": "2026-12-30 02:47",
+      "title": "FAA A0062/26收窄古巴限航范围，EASA全区避飞建议仍有效",
+      "summary": "FAA于北京时间12月30日02:47创建A0062/26通告，限制范围从此前哈瓦那飞行情报区收窄至古巴部分空域，适用于通告规定的美国承运人及其他相关运营人，当前有效至北京时间12月31日03:00。EASA 12月28日发布的CZIB-2026-10仍建议适用航空运营人避开整个哈瓦那FIR，预计有效至2027年1月4日（除非提前更新）。北京时间2026-12-30 09:12核实。",
+      "highlight": "限制收窄并不代表全面恢复；加勒比货运连接仍需逐班确认。",
+      "category": "突发与异常",
+      "region": "拉美",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "MIA",
+        "HAV"
+      ],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "FAA A0062/26 NOTAM",
+          "url": "https://www.faa.gov/air_traffic/publications/us_restrictions/KICZ_NOTAM_A0062_26_CUBA.pdf"
+        },
+        {
+          "name": "FAA现行通告目录",
+          "url": "https://www.faa.gov/air_traffic/publications/us_restrictions/"
+        },
+        {
+          "name": "EASA CZIB-2026-10",
+          "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/czib-2026-10"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-dot-iata-jet-fuel-week-dec25",
+      "date": "2026-12-30",
+      "publishedBjt": "2026-12-30",
+      "title": "IATA：截至12月25日全球航油周均125.77美元/桶，环比上涨1.2%",
+      "summary": "IATA Jet Fuel Price Monitor发布的最近一周全球炼厂航油均价为125.77美元/桶，较前一周上涨1.2%。数据统计周截至2026年12月25日，具体发布日期未载明；北京时间2026-12-30 09:12核实。该指标由S&P Global Platts提供，反映炼厂航油价格，并非航司具体燃油采购价。",
+      "highlight": "航油成本边际回升；燃油附加费与空运实际成交价仍需单独核实。",
+      "category": "市场与货代",
+      "region": "全球",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "IATA Jet Fuel Price Monitor",
+          "url": "https://www.iata.org/en/publications/economics/fuel-monitor/"
+        },
+        {
+          "name": "IATA周度数据图",
+          "url": "https://www.iata.org/contentassets/9036deaf9c984009a3515fd6aa1c5e24/fuel_price_analysis.jpg"
         }
       ]
     },
@@ -234,6 +291,29 @@ window.BOT_NEWS_DATA = {
         {
           "name": "WCO",
           "url": "https://x.com/WCO_OMD/status/2137836036696977749"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-dot-sfo-wind-gdp-199",
+      "date": "2026-12-29",
+      "publishedBjt": "2026-12-29 22:08",
+      "title": "SFO强风新一轮GDP平均预计延误199分钟，较前轮明显扩大",
+      "summary": "FAA第065号通报于北京时间12月29日22:08发布，新一轮SFO到港地面延误计划自北京时间12月30日00:00至15:59，原因是强风，预计平均199分钟（前轮90分钟）。FAA北京时间12月30日08:50状态仍列该计划；2026-12-30 09:12复核。通告涉及适用的美国国内及部分加拿大始发航班，时段及延误预测可能动态调整。",
+      "highlight": "199分钟是计划平均值，不是每票货物延误；国际直达货运与中转衔接须另行核实。",
+      "category": "突发与异常",
+      "region": "北美",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "SFO"
+      ],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "FAA第065号运行通报",
+          "url": "https://www.fly.faa.gov/ois/oisedit/adv_oisedit_dis?day=12292026&gdp=129327&gstop=-1&number=65"
         }
       ]
     },
@@ -495,6 +575,47 @@ window.BOT_NEWS_DATA = {
       ]
     },
     {
+      "id": "2026-12-29-dot-hu409-batam-first-operation",
+      "date": "2026-12-29",
+      "publishedBjt": "2026-12-29",
+      "title": "HU409首班抵达BTH：第三方飞行记录显示737 MAX 8，机型与排班存在差异",
+      "summary": "AeroRoutes 12月28日报道海南航空SZX–BTH计划12月29日起每周二、六两班，排班列737-800；Flightera第三方飞行跟踪记录显示12月29日HU409已抵达巴淡岛，当班记录机型为737 MAX 8。北京时间2026-12-30 09:12复核。首班实际飞行与未来排班须分开看，航线是否转为定期运营及实际货运收运条件仍未获得航司确认。",
+      "highlight": "实飞记录是新增事实；尚不能据此确认定期可售腹舱或具体吨位。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [
+        "SZX",
+        "BTH"
+      ],
+      "carriers": [
+        "HU"
+      ],
+      "jumps": [
+        {
+          "label": "SZX 航线检索",
+          "href": "routes.html#q=SZX",
+          "kind": "route"
+        },
+        {
+          "label": "BTH 航线检索",
+          "href": "routes.html#q=BTH",
+          "kind": "route"
+        }
+      ],
+      "sources": [
+        {
+          "name": "AeroRoutes 12月28日排班报道",
+          "url": "https://www.aeroroutes.com/eng/261228-hudec26szxbth"
+        },
+        {
+          "name": "Flightera 12月29日飞行记录",
+          "url": "https://www.flightera.net/en/flight/Hainan+Airlines-Shenzhen-Batam/HU409"
+        }
+      ]
+    },
+    {
       "id": "2026-12-29-air-india-delhi-transfer-time-under-8-hours",
       "date": "2026-12-29",
       "publishedBjt": "2026-12-29",
@@ -706,6 +827,31 @@ window.BOT_NEWS_DATA = {
         {
           "name": "FAA第072号运行通报（12月28日）",
           "url": "https://www.fly.faa.gov/ois/oisedit/adv_oisedit_dis?day=12282026&gdp=129317&gstop=-1&number=72"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-dot-doe-bulk-power-proposed-rule",
+      "date": "2026-12-28",
+      "publishedBjt": "2026-12-28 21:45",
+      "title": "美国DOE电网设备交易审查拟议规则公开预览，尚未设定即时进口禁令",
+      "summary": "美国能源部12月23日发布拟议规则，联邦公报文件2026-26453于12月28日美国东部08:45公开预览，计划12月29日刊载。规则拟审查符合条件、2026年8月26日后启动的外国生产大电网设备及相关组件交易，可能采取个案限制或附条件许可。征求意见期为正式刊载后60日；北京时间2026-12-30 09:12仍仅核实公开预览版本，非已生效规则。",
+      "highlight": "特定电力设备及零部件采购可能面临更高合规不确定性；不等于普通电子货物、锂电池或所有进口设备已禁运。",
+      "category": "海关与合规",
+      "region": "北美",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "DOE 12月23日公告",
+          "url": "https://www.energy.gov/articles/energy-department-implements-president-trumps-executive-order-protect-americas-electric"
+        },
+        {
+          "name": "Federal Register公开预览文件2026-26453",
+          "url": "https://public-inspection.federalregister.gov/2026-26453.pdf"
         }
       ]
     },
