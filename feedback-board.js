@@ -8,6 +8,14 @@
   /* 近期已核实入库的真实数据校准记录（严禁编造虚构航班或虚构署名） */
   var CALIBRATION_LOG = [
     {
+      date: "2026-12-30",
+      scope: "UX (996)",
+      tag: "新专馆并网与南美宽体净载校准",
+      tone: "blue",
+      title: "欧罗巴航空货运 (UX·996) 专馆并网：MAD 单枢纽 56 站、全机队 62 机 168.0h 守恒与 HAV 空域预警入库",
+      detail: "新增 UX(996，AEA 母公司 + OVA 支线) 全球时刻专馆：覆盖在册 62 架纯客机（29×B787 宽体完飞 339 段/2,640.3h + 33×B737 窄体完飞 1,223 段/1,577.3h，0 货机，旧 A330 全清退）以 MAD (WFS) 辐射的 56 座直通航点（60 条宽窄航段：拉美 22 点、MIA/JFK、JNB 与 TLV 共 26 座远程点全系纯 B787 宽体，含 12-18 首航 SAL 3/W 与 BAQ 3/W，GYE 与 UIO 独立拆环直飞）；明确下舱 PMC 按 11.5 CBM 核算与南锥体 B787-9 满客净载 8–13t 边界、AMS 特定 6/W 星期锁宽体铁律、EASA CZIB-2026-10 古巴 HAV 连停预警及回程 PUJ 补油，并物理剥离 Azul 577 湿租线 AD8755/54 VCP 与自营 0/W 的 CDG/LHR/LGG/BER/MEX/NLU/TFS/REC。"
+    },
+    {
       date: "2026-12-29",
       scope: "QF (081)",
       tag: "新专馆并网与四级舱门校准",
@@ -747,7 +755,7 @@
         '<div class="frz-fb-body">' +
           '<div class="frz-fb-pane" id="frzFbPaneBoard" role="tabpanel">' +
             '<div class="frz-fb-strip">' +
-              '<span class="frz-fb-stat-pill is-good">在库 44 家航司集团持续核验</span>' +
+              '<span class="frz-fb-stat-pill is-good">在库 45 家航司集团持续核验</span>' +
               '<span class="frz-fb-stat-pill">核实即更 · 支持署名或匿名致谢</span>' +
               '<span class="frz-fb-stat-pill">免登录零门槛</span>' +
             '</div>' +

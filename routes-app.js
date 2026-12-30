@@ -319,7 +319,8 @@
     'C6': { carrier: 'C6' }, 'MFX': { carrier: 'C6' }, 'MY FREIGHTER': { carrier: 'C6' }, 'MYFREIGHTER': { carrier: 'C6' }, 'CENTRUM': { carrier: 'C6' }, 'CENTRUM AIR': { carrier: 'C6' }, '乌兹别克货运': { carrier: 'C6' },
     'M7': { carrier: 'M7' }, '865': { carrier: 'M7', awb: '865' }, '马斯': { carrier: 'M7' }, '马斯货运': { carrier: 'M7' }, '马斯航空': { carrier: 'M7' }, '墨西哥马斯': { carrier: 'M7' }, '墨西哥马斯货运': { carrier: 'M7' }, '墨西哥马斯货运航空': { carrier: 'M7' }, 'MASAIR': { carrier: 'M7' }, 'MAS AIR': { carrier: 'M7' }, 'MAS CARGA': { carrier: 'M7' }, 'AEROTRANSPORTES MAS DE CARGA': { carrier: 'M7' },
     'UC': { carrier: 'UC' }, 'LCO': { carrier: 'UC' }, '145': { carrier: 'UC' }, 'L7': { carrier: 'UC' }, 'LAE': { carrier: 'UC' }, '985': { carrier: 'UC' }, 'M3': { carrier: 'UC' }, 'LTG': { carrier: 'UC' }, '549': { carrier: 'UC' }, 'XL': { carrier: 'UC' }, 'LNE': { carrier: 'UC' }, '462': { carrier: 'UC' }, 'LA': { carrier: 'UC' }, 'LAN': { carrier: 'UC' }, '045': { carrier: 'UC' }, 'JJ': { carrier: 'UC' }, 'TAM': { carrier: 'UC' }, '957': { carrier: 'UC' }, 'LP': { carrier: 'UC' }, 'LPE': { carrier: 'UC' }, '544': { carrier: 'UC' }, 'LATAM': { carrier: 'UC' }, 'LATAM CARGO': { carrier: 'UC' }, '南美航空': { carrier: 'UC' }, '南美航空货运': { carrier: 'UC' }, '南美货运': { carrier: 'UC' }, '拉塔姆': { carrier: 'UC' }, '拉塔姆航空': { carrier: 'UC' }, '拉塔姆货运': { carrier: 'UC' },
-    'QF': { carrier: 'QF' }, 'QFA': { carrier: 'QF' }, 'EFA': { carrier: 'QF' }, '081': { carrier: 'QF', awb: '081' }, '澳航': { carrier: 'QF' }, '澳洲航空': { carrier: 'QF' }, '澳航货运': { carrier: 'QF' }, '澳洲航空货运': { carrier: 'QF' }, 'QANTAS': { carrier: 'QF' }, 'QANTAS AIRWAYS': { carrier: 'QF' }, 'QANTAS FREIGHT': { carrier: 'QF' }, 'EXPRESS FREIGHTERS': { carrier: 'QF' }, 'EXPRESS FREIGHTERS AUSTRALIA': { carrier: 'QF' }
+    'QF': { carrier: 'QF' }, 'QFA': { carrier: 'QF' }, 'EFA': { carrier: 'QF' }, '081': { carrier: 'QF', awb: '081' }, '澳航': { carrier: 'QF' }, '澳洲航空': { carrier: 'QF' }, '澳航货运': { carrier: 'QF' }, '澳洲航空货运': { carrier: 'QF' }, 'QANTAS': { carrier: 'QF' }, 'QANTAS AIRWAYS': { carrier: 'QF' }, 'QANTAS FREIGHT': { carrier: 'QF' }, 'EXPRESS FREIGHTERS': { carrier: 'QF' }, 'EXPRESS FREIGHTERS AUSTRALIA': { carrier: 'QF' },
+    'UX': { carrier: 'UX' }, 'AEA': { carrier: 'UX' }, 'OVA': { carrier: 'UX' }, '996': { carrier: 'UX', awb: '996' }, '欧罗巴': { carrier: 'UX' }, '欧罗巴航空': { carrier: 'UX' }, '欧罗巴货运': { carrier: 'UX' }, '欧罗巴航空货运': { carrier: 'UX' }, '西班牙欧罗巴': { carrier: 'UX' }, '西班牙欧罗巴航空': { carrier: 'UX' }, 'AIR EUROPA': { carrier: 'UX' }, 'AIR EUROPA CARGO': { carrier: 'UX' }, 'AIREUROPA': { carrier: 'UX' }
   };
 
   function parseCarrierAndRemainderQuery(rawQ) {
@@ -1059,6 +1060,22 @@
           e2eLabel: '外航 SPA 腹舱头程 → 二程 B767F 主舱（中国自营 0/W · 受头程下舱限高 ≤160cm 约束）',
           e2eClass: 'badge-info',
           shortCap: '外航腹舱≤160cm'
+        };
+      }
+      if (spoke.gauge === 'NB' || spoke.service === 'NB') {
+        return {
+          e2eLevel: 'NB',
+          e2eLabel: '外航头程直飞 ' + spoke.hub + ' → 二程 ' + spoke.carrier + ' 单通道 B737 窄体散舱（中国自营 0/W · 禁装宽体集装板，单件限高 ≤86cm）',
+          e2eClass: 'badge-warn',
+          shortCap: '二程窄体散舱'
+        };
+      }
+      if (spoke.carrier === 'UX') {
+        return {
+          e2eLevel: 'SPA_BELLY',
+          e2eLabel: '外航头程直飞 MAD → 二程 UX B787 宽体下舱（中国自营 0/W · 下舱 PMC 按 11.5 CBM / 限高 ≤160cm，须核 996 SPA 或 T1 双单）',
+          e2eClass: 'badge-info',
+          shortCap: '外航头程→787宽体'
         };
       }
       return {
@@ -2625,6 +2642,16 @@
         transferWarn = ucHasFWide
           ? '<div class="transfer-tag is-truck">中国区自营 0/W（合作外航 SPA 头程喂给 ' + esc(hg.hub) + ' 换装 LATAM B767-300F/BCF 纯侧货门主舱）：双排仅容 224cm 宽 PAG 切角板（≤244cm / ≤4t），244cm 方正 PMC 高板直转易拆板或加收单排超规费；异航司换单建议留 ≥18–24h</div>'
           : '<div class="transfer-tag is-truck">中国区自营 0/W（合作外航 SPA 头程喂给 ' + esc(hg.hub) + ' 换装 LA 双通道宽体下舱）：下舱限高 ≤160cm（飞 LIM 主力 B767-300ER 为窄机身下舱，交整板前须向 GSA 确认板型与联运签单）</div>';
+      } else if (hg.carrier === 'UX') {
+        const uxHasWb = hg.tracks.some(function (t) { return t.spokeGauge === 'WB' || t.spokeService === 'WB'; });
+        const uxHasNb = hg.tracks.some(function (t) { return t.spokeGauge === 'NB' || t.spokeService === 'NB'; });
+        if (uxHasWb && uxHasNb) {
+          transferWarn = '<div class="transfer-tag is-truck">中国区自营 0/W（外航头程飞抵 MAD WFS 货站衔接 UX 二程，须向 GSA 核清 996 一单 SPA 或欧盟 T1 双单换单 +12~24h）：该站含 B787 宽体与 B737 窄体散舱混排，装 PMC/PAG 整板必锁 B787 宽体班号</div>';
+        } else if (uxHasWb) {
+          transferWarn = '<div class="transfer-tag is-truck">中国区自营 0/W（外航头程飞抵 MAD WFS 货站换装 UX B787 宽体下舱，亦支持经 AMS 6/W 或 BCN 14/W 自营 B787 宽体桥双跳喂给）：下舱 PMC 低板按 11.5 CBM（限高 ≤160cm）核算，Wave 3 深夜波次可同日顺接、Wave 2 午后波次须提前一日进港；订舱前必核 996 SPA 或 T1 换单</div>';
+        } else {
+          transferWarn = '<div class="transfer-tag is-truck">中国区自营 0/W（MAD 二程为单通道 B737 窄体散货舱，无集装板锁扣、单件限高 ≤80–86cm；头程宽体整板抵 MAD 必拆板分箱或改走欧陆保税 RFS 卡班）</div>';
+        }
       } else if (hg.carrier === 'QF') {
         const qfHasWb = hg.tracks.some(function (t) { return t.spokeGauge === 'WB' || t.spokeService === 'WB'; });
         const qfHasFNarrow = hg.tracks.some(function (t) { return t.spokeGauge === 'F_NARROW'; });
@@ -3303,7 +3330,7 @@
     const svgFontSize = 13.8 / scale;
     const strokeW = 1.2 / scale;
 
-    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'HFE', 'NNG', 'NTG', 'JNH', 'WNZ', 'XMN', 'FOC', 'URC', 'LHW', 'SJW', 'TAS', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'KWI', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'CAI', 'SPX', 'ADD', 'KUL', 'PEN', 'KCH', 'BKI', 'SIN', 'CRK', 'ICN', 'NRT', 'HND', 'KIX', 'NGO', 'TPE', 'KTI', 'CGN', 'LEJ', 'EMA', 'OST', 'HHN', 'CWL', 'FRA', 'MUC', 'VIE', 'BEG', 'BSL', 'OTP', 'ALA', 'KGF', 'ASB', 'GYD', 'CDG', 'AMS', 'BRU', 'LGG', 'ZAZ', 'LIS', 'LHR', 'LGW', 'STN', 'MAD', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'RFD', 'DFW', 'LAX', 'ONT', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'MTY', 'NMI', 'VCP', 'GRU', 'BOG', 'UIO', 'LIM', 'MAO', 'AGT', 'ASU', 'MVD', 'PTY', 'SDQ', 'SJO', 'GUA', 'MYC', 'SCL', 'EZE', 'SYD', 'MEL', 'BNE', 'PER', 'AKL', 'WLG', 'ZQN', 'NAN', 'NOU', 'TBU', 'WSI'];
+    const coreAnchors = ['HKG', 'PVG', 'CAN', 'SZX', 'PEK', 'TFU', 'CTU', 'CKG', 'KMG', 'CGO', 'EHU', 'WUX', 'HFE', 'NNG', 'NTG', 'JNH', 'WNZ', 'XMN', 'FOC', 'URC', 'LHW', 'SJW', 'TAS', 'LUX', 'MXP', 'IST', 'DWC', 'DXB', 'DOH', 'AUH', 'KWI', 'RUH', 'JED', 'DMM', 'SHJ', 'MCT', 'CAI', 'SPX', 'ADD', 'KUL', 'PEN', 'KCH', 'BKI', 'SIN', 'CRK', 'ICN', 'NRT', 'HND', 'KIX', 'NGO', 'TPE', 'KTI', 'CGN', 'LEJ', 'EMA', 'OST', 'HHN', 'CWL', 'FRA', 'MUC', 'VIE', 'BEG', 'BSL', 'OTP', 'ALA', 'KGF', 'ASB', 'GYD', 'CDG', 'AMS', 'BRU', 'LGG', 'ZAZ', 'LIS', 'LHR', 'LGW', 'STN', 'MAD', 'BCN', 'DUB', 'SNN', 'NBO', 'LOS', 'LFW', 'FIH', 'JNB', 'ORD', 'RFD', 'DFW', 'LAX', 'ONT', 'PDX', 'JFK', 'PHL', 'CLT', 'MIA', 'CVG', 'SDF', 'YYZ', 'NLU', 'GDL', 'MTY', 'CUN', 'NMI', 'VCP', 'GRU', 'BOG', 'BAQ', 'UIO', 'LIM', 'VVI', 'MAO', 'AGT', 'ASU', 'COR', 'MVD', 'PTY', 'SAL', 'SDQ', 'SJO', 'GUA', 'MYC', 'SCL', 'EZE', 'SYD', 'MEL', 'BNE', 'PER', 'AKL', 'WLG', 'ZQN', 'NAN', 'NOU', 'TBU', 'WSI'];
     const candidates = Object.keys(pinInfo).map(function (code) {
       const xy = portXY(code);
       const sx = (xy[0] - vb[0]) * scale;
