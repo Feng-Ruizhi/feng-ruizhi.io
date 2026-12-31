@@ -1,0 +1,39 @@
+{
+  "month": "2027-01",
+  "updatedAtBjt": "2027-01-01 07:49",
+  "count": 1,
+  "items": [
+    {
+      "id": "2027-01-01-d279a129",
+      "title": "Cargojet报121.88加元，运营逻辑异于客运",
+      "rawTitle": "Cargojet (TSX:CJT) Air Cargo Utilisation Differs From Passenger Travel",
+      "summary": "加拿大货运航司Cargojet（TSX:CJT）于12月22日缩短交易时段收报121.88加元，走势略弱于大盘。报道指出其聚焦时效空运与快递网络，Freighter经济性取决于利用率、货载结构、燃油及客户合同条款，需依靠机队可用率与分拣地面保障协同。",
+      "highlight": "旺季流量结构异于客运，合同覆盖率与Freighter利用率是跟踪北美时效空运的关键指标。",
+      "category": "市场与货代",
+      "region": "北美",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2026-12-31T16:50:00Z",
+      "publishedDate": "2027-01-01",
+      "publishedBjt": "2027-01-01 00:50",
+      "pubTs": 1798735800,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Kalkine Media",
+          "url": "https://kalkinemedia.com/ca/stocks/industrial/cargojet-tsxcjt-air-cargo-utilisation-differs-from-passenger-travel",
+          "date": "2027-01-01",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    }
+  ]
+}
