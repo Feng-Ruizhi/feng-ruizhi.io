@@ -1,16 +1,318 @@
 /* FRZ- Bot 增量快讯数据源（与 daily-news-data.js 实时联动去重；不被 daily-cargo-news.yml 覆盖） */
 window.BOT_NEWS_DATA = {
   "schemaVersion": "1.1",
-  "updatedAtUtc": "2026-12-30T01:12:01Z",
-  "updatedAtBjt": "2026-12-30 09:12",
+  "updatedAtUtc": "2026-12-31T00:40:00Z",
+  "updatedAtBjt": "2026-12-31 08:40",
   "timezone": "Asia/Shanghai",
   "maxFreshnessHours": 36,
   "stats": {
-    "keptIncremental": 134,
+    "keptIncremental": 151,
     "baselineDedupHidden": 28,
     "filteredUnverified": 11
   },
   "items": [
+    {
+      "id": "2026-12-31-heathrow-runway-capacity-cargo",
+      "date": "2026-12-31",
+      "publishedBjt": "2026-12-31",
+      "title": "伦敦希思罗机场引述Logistics UK称跑道容量瓶颈制约货运潜力",
+      "summary": "伦敦希思罗机场官方新闻号引述英国物流协会（Logistics UK）首席执行官的表态称，跑道容量瓶颈正制约其货运潜力。希思罗去年处理159万吨货物，货值2930亿英镑，占全英贸易额超四分之一，其中约95%依赖客机腹舱运输。该表态呼吁推进扩建以释放空运运力。",
+      "highlight": "约95%的希思罗货运依赖客机腹舱运输。",
+      "category": "航线与运力",
+      "region": "欧洲",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "LHR"
+      ],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Heathrow News",
+          "url": "https://x.com/HeathrowNews/status/2138183307557024181"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-corsia-mandatory-phase-saf-requirements",
+      "date": "2026-12-31",
+      "publishedBjt": "2026-12-31",
+      "title": "STAT Times：CORSIA强制阶段将于2027年1月1日启动，可持续航空燃料要求也将扩大",
+      "summary": "STAT Times称，国际民航组织（ICAO）的国际航空碳抵消和减排计划（CORSIA）将于2027年1月1日进入强制阶段。除欧盟和英国已强制掺混可持续航空燃料（SAF）外，新加坡和印度也设定了2027年生效的目标。报道称SAF供应有限且价格较高，预计会推高空运成本，具体附加费幅度未披露。",
+      "highlight": "具体附加费幅度未披露。",
+      "category": "海关与合规",
+      "region": "全球",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "STAT Times LinkedIn",
+          "url": "https://www.linkedin.com/feed/update/urn:li:share:7543935783402115073/"
+        },
+        {
+          "name": "STAT Times X",
+          "url": "https://x.com/stat_times/status/2138168732732293260"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-spicejet-suspension-extended-jan21",
+      "date": "2026-12-31",
+      "publishedBjt": "2026-12-31",
+      "title": "香料航空因财务危机将停飞期限延长至2027年1月21日",
+      "summary": "Khaleej Times报道，印度低成本航司香料航空（SpiceJet）因财务危机将停飞期限延长至2027年1月21日。",
+      "highlight": "停飞期限延长至2027年1月21日。",
+      "category": "航司与机队",
+      "region": "中国与亚太",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [
+        "香料航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Khaleej Times",
+          "url": "https://x.com/khaleejtimes/status/2138150590165217527"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-dachser-acquires-chabas",
+      "date": "2026-12-31",
+      "publishedBjt": "2026-12-31",
+      "title": "德国物流商Dachser推进收购法国食品物流专家Chabas",
+      "summary": "Container News报道，德国物流商Dachser推进收购法国食品物流专家Chabas，持续加码欧洲本土温控与食品供应链网络。",
+      "highlight": "交易针对欧洲本土温控与食品供应链网络。",
+      "category": "市场与货代",
+      "region": "欧洲",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Container News",
+          "url": "https://x.com/container_news/status/2138326791324328321"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-cbp-eapa-8224-citric-acid",
+      "date": "2026-12-31",
+      "publishedBjt": "2026-12-31",
+      "title": "美国CBP公布EAPA第8224号反规避调查结案结果，认定进口商规避中国产柠檬酸反倾销反补贴税",
+      "summary": "美国海关与边境保护局（CBP）公布EAPA第8224号反规避调查结案结果，认定一家进口商通过错报报关类型和原产国，规避对中国产柠檬酸及部分柠檬酸盐的反倾销和反补贴税令。",
+      "highlight": "认定涉及错报报关类型和原产国。",
+      "category": "海关与合规",
+      "region": "北美",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "CBP Trade",
+          "url": "https://x.com/CBPTradeGov/status/2138334465239695742"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-spain-truck-driver-strike-threat-jan15",
+      "date": "2026-12-31",
+      "publishedBjt": "2026-12-31",
+      "title": "西班牙七大工会宣布自2027年1月15日起可能发起全国卡车与客车司机无限期罢工",
+      "summary": "Trasporto Europa报道，西班牙七大工会因提前退休政策延迟兑现，宣布自2027年1月15日起可能发起全国卡车与客车司机无限期罢工。这是罢工威胁，不是已经开始的停运。",
+      "highlight": "目前是可能发起的罢工威胁，不是已经开始的停运。",
+      "category": "突发与异常",
+      "region": "欧洲",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Trasporto Europa",
+          "url": "https://x.com/TrasportoEuropa/status/2138240049544147287"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-uae-flydubai-hijack-plot-trial",
+      "date": "2026-12-31",
+      "publishedBjt": "2026-12-31",
+      "title": "阿联酋下令将涉嫌策划针对迪拜航空客机恐怖劫机阴谋的嫌疑人移交刑事审判",
+      "summary": "Gulf News和Khaleej Times报道，阿联酋下令将涉嫌策划针对迪拜航空（flydubai）客机恐怖劫机阴谋的嫌疑人移交刑事审判，案件涉及民航乘客、机组及航空安全。",
+      "highlight": "案件涉及民航乘客、机组及航空安全。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [
+        "迪拜航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Gulf News",
+          "url": "https://x.com/gulf_news/status/2138209559802007704"
+        },
+        {
+          "name": "Khaleej Times",
+          "url": "https://x.com/khaleejtimes/status/2138199145622245717"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-ukmto-282-26-somalia-fishing-boat-hijack",
+      "date": "2026-12-30",
+      "publishedBjt": "2026-12-30 18:35",
+      "title": "UKMTO第282-26号警告：索马里Durdura外海一艘传统木质渔船被疑似海盗劫持",
+      "summary": "英国海上贸易行动办公室（UKMTO）第282-26号警告为迟报：事件时间12月29日19:00，UKMTO于12月30日18:35发布。第三方来源报告，8名未经授权的武装人员在索马里Durdura外海登上并劫持一艘传统木质渔船，疑似海盗。警告没有写船名。UKMTO提示，这可能意味着该海域还有更大范围的海盗行动。",
+      "highlight": "警告未写船名；UKMTO提示该海域可能还有更大范围的海盗行动。",
+      "category": "突发与异常",
+      "region": "非洲",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 282-26",
+          "url": "https://x.com/UK_MTO/status/2138222312998543725"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-ukmto-281-26-fujairah-car-carrier",
+      "date": "2026-12-30",
+      "publishedBjt": "2026-12-30 17:02",
+      "title": "UKMTO第281-26号警告：阿联酋富查伊拉以东5海里一艘汽车运输船被不明抛射物击中并起火",
+      "summary": "英国海上贸易行动办公室（UKMTO）第281-26号警告：事件时间12月30日15:00，UKMTO于12月30日17:02发布。第三方来源报告，一艘汽车运输船在阿联酋富查伊拉以东5海里被不明抛射物击中并起火。UKMTO未说明船员伤亡情况，也未指明袭击方，警告没有写船名。",
+      "highlight": "警告未写船名，也未说明船员伤亡或指明袭击方。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 281-26",
+          "url": "https://x.com/UK_MTO/status/2138199064055582848"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-chicago-rockford-2027-asia-europe-middle-east",
+      "date": "2026-12-30",
+      "publishedBjt": "2026-12-30 17:00",
+      "title": "芝加哥罗克福德机场计划2027年继续拓展与亚洲、欧洲和中东的连接",
+      "summary": "Air Cargo News报道，芝加哥罗克福德国际机场（RFD）2025年货运落地重量超过150万吨，同比增长9.2%；2026年7月按这一指标在美国联邦航空管理局的全美货运机场年度排名中由第14位升至第12位。机场执行董事Zack Oakley称，亚洲来货中电商占相当大比例，预计这一趋势将延续到2027年。机场已与DSV、Challenge Group和Rich Sale International合作扩大国际货机网络，后续重点是建设机场内温控货运设施和用于二级货物处理的场外仓库，并拓展与亚洲、欧洲和中东的连接。原文没有公布具体新增航线。",
+      "highlight": "原文没有公布具体新增航线。",
+      "category": "航线与运力",
+      "region": "北美",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [
+        "RFD"
+      ],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Air Cargo News",
+          "url": "https://www.aircargonews.net/cargo-airport/2026/12/chicago-rockford-aims-to-maintain-momentum-in-2027/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-gemini-far-east-europe-schedule-reliability",
+      "date": "2026-12-30",
+      "publishedBjt": "2026-12-30 17:00",
+      "title": "The Loadstar：Gemini远东至欧洲海运准班率下降，中国和韩国装货港离港延误增加",
+      "summary": "The Loadstar援引Xeneta数据称，Gemini Cooperation远东至欧洲航线按原定船期计算的准班率从7月的53%降至11月的2%，11月船舶从中国和韩国装货港离港时平均延误10.9天，6月为1.3天。Sea-Intelligence的统计口径和时段不同，数据显示9月至10月Gemini亚洲至北欧准班率为83.1%，高于MSC的75.8%和海洋联盟的31.2%。马士基12月宣布计划将整个网络的挂靠港数量减少约10%，以应对亚洲港口拥堵。",
+      "highlight": "两种统计口径和时段不同，准班率数字不能直接对比。",
+      "category": "市场与货代",
+      "region": "全球",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "The Loadstar",
+          "url": "https://theloadstar.com/the-gemini-paradox-the-premium-network-that-became-a-price-disruptor/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-cz-can-lhr-777-300er-ns27",
+      "date": "2026-12-30",
+      "publishedBjt": "2026-12-30 16:04",
+      "title": "南航计划自2027年3月29日起将广州—伦敦希思罗每周4班由787-9换飞777-300ER",
+      "summary": "AeroRoutes报道，南航计划自2027年3月29日起，在2027夏秋航季将广州—伦敦希思罗每周7班中的4班由787-9换飞777-300ER。该航线仍计划每日1班，航班为CZ303/CZ304。周一、周三、周五、周六计划换飞777-300ER，周二、周四、周日维持787-9。腹舱可售吨位未披露。计划生效不等于已经执飞。",
+      "highlight": "班次不变；腹舱可售吨位未披露。",
+      "category": "航线与运力",
+      "region": "欧洲",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [
+        "CAN",
+        "LHR"
+      ],
+      "carriers": [
+        "南方航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "AeroRoutes",
+          "url": "https://www.aeroroutes.com/eng/261230-czns27lhr"
+        },
+        {
+          "name": "AeroRoutes X",
+          "url": "https://x.com/aeroroutes/status/2138184444708020453"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-ukmto-280-26-jazan-refinery-tanker",
+      "date": "2026-12-30",
+      "publishedBjt": "2026-12-30 11:37",
+      "title": "UKMTO第280-26号警告：沙特吉赞炼油厂内一艘油轮被不明抛射物击中",
+      "summary": "英国海上贸易行动办公室（UKMTO）第280-26号警告：事件时间12月30日09:46，UKMTO于12月30日11:37发布。沙特吉赞炼油厂内一艘油轮被不明抛射物击中，船员安全，未发现环境影响。UKMTO将该来源标为已核实。警告没有写船名。",
+      "highlight": "船员安全，未发现环境影响；警告未写船名。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 280-26",
+          "url": "https://x.com/UK_MTO/status/2138117207531847761"
+        },
+        {
+          "name": "Investing.com转载路透",
+          "url": "https://www.investing.com/news/commodities-news/saudi-arabia-lifts-jazan-alert-ukmto-says-tanker-hit-at-refinery-5107086"
+        }
+      ]
+    },
     {
       "id": "2026-12-30-ukmto-279-26-hormuz-inbound-tanker",
       "date": "2026-12-30",
@@ -61,6 +363,31 @@ window.BOT_NEWS_DATA = {
         {
           "name": "EASA CZIB-2026-10",
           "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/czib-2026-10"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-coalition-intercepts-cruise-missiles-drones-dec30",
+      "date": "2026-12-30",
+      "publishedBjt": "2026-12-30",
+      "title": "沙特联军称12月30日拦截并摧毁胡塞武装发射的2枚巡航导弹与2架无人机",
+      "summary": "沙特通讯社援引联军通报称，沙特联军防空部队于北京时间12月30日在沙特南部及西部方向拦截并摧毁胡塞武装发射的2枚巡航导弹与2架无人机。通报没有把这次拦截和机场关闭联系起来。",
+      "highlight": "通报未提及机场关闭。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "沙特通讯社：导弹拦截",
+          "url": "https://x.com/Spa_Eng/status/2138194997442916483"
+        },
+        {
+          "name": "沙特通讯社：无人机拦截",
+          "url": "https://x.com/Spa_Eng/status/2138194776214118671"
         }
       ]
     },
@@ -571,6 +898,31 @@ window.BOT_NEWS_DATA = {
         {
           "name": "Arab News 转载路透：阿曼附近两艘油轮遇袭",
           "url": "https://www.arabnews.com/middle-east/2-tankers-struck-by-projectiles-near-oman-while-transiting-hormuz-ukmto-says-3018102"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-us-embassy-bahrain-kuwait-security-alerts",
+      "date": "2026-12-29",
+      "publishedBjt": "2026-12-29",
+      "title": "美国驻巴林和驻科威特使馆12月29日发布安全警告，提醒可能出现航班取消、空域关闭和出行中断",
+      "summary": "美国驻巴林使馆和美国驻科威特使馆均发布12月29日安全警告。两份警告提醒，胡塞和伊朗相关袭击威胁上升，可能出现航班取消、空域关闭和出行中断，内容与美国驻沙特使团同日警告相近。这是安全警告，不是民航禁飞令。",
+      "highlight": "这是安全警告，不是民航禁飞令。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "美国驻巴林使馆安全警告",
+          "url": "https://bh.usembassy.gov/security-alert-u-s-embassy-manama-december-29-2026/"
+        },
+        {
+          "name": "美国驻科威特使馆安全警告",
+          "url": "https://kw.usembassy.gov/security-alert-u-s-embassy-kuwait-december-29-2026/"
         }
       ]
     },
@@ -2007,6 +2359,52 @@ window.BOT_NEWS_DATA = {
         {
           "name": "UKMTO 266-26",
           "url": "https://x.com/UK_MTO/status/2135775919201505393"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-dhl-pharma-cold-chain-singapore-hub",
+      "date": "2026-12-24",
+      "publishedBjt": "2026-12-24",
+      "title": "Air Cargo Week：DHL扩充医药冷链，规划新加坡冷链枢纽",
+      "summary": "Air Cargo Week 12月24日报道，DHL扩充了货机和医药冷链网络，包括6条新医药航空走廊，并规划建设覆盖2–8°C和15–25°C的新加坡冷链枢纽。同帖提到的DP World拟在乌兹别克斯坦投资2.88亿美元建设多式联运场站，以及DHL香港—纳维孟买—列日每周两班货机，此前已有报道。",
+      "highlight": "规划覆盖2–8°C和15–25°C的新加坡冷链枢纽。",
+      "category": "航司与机队",
+      "region": "全球",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [
+        "DHL"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Air Cargo Week LinkedIn",
+          "url": "https://www.linkedin.com/posts/dp-worlds-planned-us288-million-multimodal-share-7541864382557884416-ghRz/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-global-air-trade-september-growth-dhl-cee",
+      "date": "2026-12-24",
+      "publishedBjt": "2026-12-24",
+      "title": "Air Cargo Week：全球空运贸易9月增速达到16%，DHL Express正扩大中东欧运力",
+      "summary": "Air Cargo Week援引Accenture Cargo汇总的海关数据称，2025年10月以来全球空运贸易持续增长，峰值在2026年9月，增速达到16%，近期月份数据未披露。DHL Express首席执行官John Pearson表示，公司正投资增加中东欧尤其是波兰的国际运力，投资额未披露。",
+      "highlight": "近期月份数据未披露，DHL投资额未披露。",
+      "category": "市场与货代",
+      "region": "欧洲",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [
+        "DHL"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Air Cargo Week LinkedIn",
+          "url": "https://www.linkedin.com/feed/update/urn:li:share:7541866669313454080/"
         }
       ]
     },
