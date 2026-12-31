@@ -1,16 +1,67 @@
 /* FRZ- Bot 增量快讯数据源（与 daily-news-data.js 实时联动去重；不被 daily-cargo-news.yml 覆盖） */
 window.BOT_NEWS_DATA = {
   "schemaVersion": "1.1",
-  "updatedAtUtc": "2026-12-31T00:40:00Z",
-  "updatedAtBjt": "2026-12-31 08:40",
+  "updatedAtUtc": "2026-12-31T01:21:05Z",
+  "updatedAtBjt": "2026-12-31 09:21",
   "timezone": "Asia/Shanghai",
   "maxFreshnessHours": 36,
   "stats": {
-    "keptIncremental": 151,
+    "keptIncremental": 157,
     "baselineDedupHidden": 28,
     "filteredUnverified": 11
   },
   "items": [
+    {
+      "id": "2026-12-31-dot-las-gdp-75",
+      "date": "2026-12-31",
+      "publishedBjt": "2026-12-31 06:36",
+      "title": "LAS强风地面延误计划修订，预计平均延误75分钟",
+      "summary": "FAA第113号通报于北京时间12月31日06:36发布，修订LAS到港GDP，预计到港安排时段为12月31日06:45–15:59，平均预计延误75分钟，涵盖适用的美国本土始发航班。FAA北京时间09:07仍列该计划。北京时间2026-12-31 09:21复核。",
+      "highlight": "经LAS接驳的货物应按实际航班及陆运状态评估时效，不能把GDP平均值等同单票延误。",
+      "category": "突发与异常",
+      "region": "北美",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "LAS"
+      ],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "FAA第113号运行通告",
+          "url": "https://www.fly.faa.gov/ois/oisedit/adv_oisedit_dis?day=12302026&gdp=129337&gstop=-1&number=113"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-dot-faa-cuba-a0064",
+      "date": "2026-12-31",
+      "publishedBjt": "2026-12-31 00:07",
+      "title": "FAA A0064/26将古巴部分空域限制延续至1月2日北京时间03:00",
+      "summary": "FAA于北京时间12月31日00:07创建A0064/26通告，对适用的美国承运人等延续古巴部分空域限制至2027年1月2日03:00；此前A0062/26有效期至12月31日03:00。并非全岛重新关闭。EASA此前针对哈瓦那FIR的避飞建议仍需遵循适用范围。北京时间2026-12-31 09:21复核。",
+      "highlight": "加勒比中转货运仍须按承运人最新运行安排确认，空域局部开放不代表货运服务全面恢复。",
+      "category": "突发与异常",
+      "region": "拉美",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "MIA",
+        "HAV"
+      ],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "FAA A0064/26",
+          "url": "https://www.faa.gov/air_traffic/publications/us_restrictions/KICZ_NOTAM_A0064_26_CUBA.pdf"
+        },
+        {
+          "name": "EASA CZIB-2026-10",
+          "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/czib-2026-10"
+        }
+      ]
+    },
     {
       "id": "2026-12-31-heathrow-runway-capacity-cargo",
       "date": "2026-12-31",
@@ -173,6 +224,59 @@ window.BOT_NEWS_DATA = {
       ]
     },
     {
+      "id": "2026-12-30-dot-sfo-gdp-100",
+      "date": "2026-12-30",
+      "publishedBjt": "2026-12-30 21:53",
+      "title": "SFO新一轮强风地面延误计划预计平均100分钟，较前轮199分钟收窄",
+      "summary": "FAA第067号通报于北京时间12月30日21:53发布，SFO到港GDP计划时段为12月30日22:45至12月31日15:59，平均预计延误100分钟；此前一轮为199分钟。FAA北京时间12月31日09:07状态仍列该计划，适用于通告范围内美国国内及部分加拿大始发航班。北京时间2026-12-31 09:21复核。",
+      "highlight": "预计延误收窄不代表地面货站恢复或实际货运到港时效保证。",
+      "category": "突发与异常",
+      "region": "北美",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "SFO"
+      ],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "FAA第067号运行通告",
+          "url": "https://www.fly.faa.gov/ois/oisedit/adv_oisedit_dis?day=12302026&gdp=129334&gstop=-1&number=67"
+        },
+        {
+          "name": "FAA NAS状态",
+          "url": "https://www.fly.faa.gov/ois/oisedit/summary_pub"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-dot-bi-pvg-bwn-resume",
+      "date": "2026-12-30",
+      "publishedBjt": "2026-12-30 21:00",
+      "title": "文莱皇家航空计划2027年4月26日恢复上海浦东—斯里巴加湾航线",
+      "summary": "AeroRoutes 12月30日报道，文莱皇家航空（BI）计划在停航七年后恢复BWN–PVG航线，2027年4月26日起逢周一、三、五使用A320neo客机每周3班，始发PVG航班BI614，回程BI613。为计划航班，尚无实际执飞或可销售腹舱披露。北京时间2026-12-31 09:21复核。",
+      "highlight": "上海新增东南亚直连机会；窄体腹舱实际可用载重、尺寸及航司收运政策须另核实。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "verification": "媒体报道",
+      "serviceType": "定期正班",
+      "airports": [
+        "PVG",
+        "BWN"
+      ],
+      "carriers": [
+        "BI"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "AeroRoutes",
+          "url": "https://www.aeroroutes.com/eng/261230-bins27pvg"
+        }
+      ]
+    },
+    {
       "id": "2026-12-30-ukmto-282-26-somalia-fishing-boat-hijack",
       "date": "2026-12-30",
       "publishedBjt": "2026-12-30 18:35",
@@ -289,6 +393,32 @@ window.BOT_NEWS_DATA = {
       ]
     },
     {
+      "id": "2026-12-30-dot-cz-hrb-khv-resume",
+      "date": "2026-12-30",
+      "publishedBjt": "2026-12-30 15:00",
+      "title": "南航计划2027年3月4日恢复哈尔滨—哈巴罗夫斯克每周2班",
+      "summary": "AeroRoutes于12月30日报道，CZ计划自2027年3月4日恢复HRB–KHV航线，A320neo客机每周2班，哈尔滨始发CZ8035逢周四、周日，回程CZ8036。该航线此前于2011年1月停航。为计划安排，未披露实际货运接收能力。北京时间2026-12-31 09:21复核。",
+      "highlight": "东北地区新增潜在俄罗斯远东腹舱连接，实际货物接收及适用贸易合规要求仍需确认。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "verification": "媒体报道",
+      "serviceType": "定期正班",
+      "airports": [
+        "HRB",
+        "KHV"
+      ],
+      "carriers": [
+        "CZ"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "AeroRoutes",
+          "url": "https://www.aeroroutes.com/eng/261230-czmar27hrbkhv"
+        }
+      ]
+    },
+    {
       "id": "2026-12-30-ukmto-280-26-jazan-refinery-tanker",
       "date": "2026-12-30",
       "publishedBjt": "2026-12-30 11:37",
@@ -363,6 +493,31 @@ window.BOT_NEWS_DATA = {
         {
           "name": "EASA CZIB-2026-10",
           "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/czib-2026-10"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-dot-mexico-rgce-2027-sat-advance",
+      "date": "2026-12-30",
+      "publishedBjt": "2026-12-30",
+      "title": "墨西哥2027年外贸规则：SAT公布低报估值扣押条款提前修订版本",
+      "summary": "TLC Asociados英文解读称，墨西哥12月29日正式刊载RGCE 2027，将于2027年1月1日生效；原3.7.37条对税则第50–64章商品未设置最低估价差额，其他货物为较同类交易价值低50%或以上。12月30日SAT提前发布修订版本，拟在SAT核查中将其他货物的差额调整为30%或以上；ANAM按其独立规定执行。修订版本标明1月1日生效，但尚待正式公报及ANAM对应规则进一步核实。北京时间2026-12-31 09:21复核。",
+      "highlight": "服装、纺织品及鞋类等申报估价风险值得关注；30%与50%均不能视作全口岸通用安全线，应确保真实交易单证完整。",
+      "category": "海关与合规",
+      "region": "拉美",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "TLC Asociados 12月29日英文规则解读",
+          "url": "https://tlcasociados.com/general-foreign-trade-rules-for-2027-part-i/"
+        },
+        {
+          "name": "TLC Asociados 12月30日英文更新",
+          "url": "https://tlcasociados.com/alert-for-importers-sat-lowers-seizure-threshold-from-50-to-30-and-separates-from-anam-in/"
         }
       ]
     },
@@ -1186,8 +1341,8 @@ window.BOT_NEWS_DATA = {
       "id": "2026-12-30-dot-doe-bulk-power-proposed-rule",
       "date": "2026-12-28",
       "publishedBjt": "2026-12-28 21:45",
-      "title": "美国DOE电网设备交易审查拟议规则公开预览，尚未设定即时进口禁令",
-      "summary": "美国能源部12月23日发布拟议规则，联邦公报文件2026-26453于12月28日美国东部08:45公开预览，计划12月29日刊载。规则拟审查符合条件、2026年8月26日后启动的外国生产大电网设备及相关组件交易，可能采取个案限制或附条件许可。征求意见期为正式刊载后60日；北京时间2026-12-30 09:12仍仅核实公开预览版本，非已生效规则。",
+      "title": "美国DOE电网设备交易审查拟议规则已正式刊载，意见征集至2027年3月1日",
+      "summary": "美国能源部12月23日发布拟议规则，联邦公报文件2026-26453于12月28日美国东部08:45公开预览，计划12月29日刊载。规则拟审查符合条件、2026年8月26日后启动的外国生产大电网设备及相关组件交易，可能采取个案限制或附条件许可。征求意见期为正式刊载后60日；北京时间2026-12-30 09:12仍仅核实公开预览版本，非已生效规则。 更新：美国《联邦公报》2026年12月29日第86881页已正式刊载该拟议规则，书面意见截止2027年3月1日，1月27日安排公开线上会议。仍是拟议规则，尚未成为即时进口禁令。北京时间2026-12-31 09:21复核。",
       "highlight": "特定电力设备及零部件采购可能面临更高合规不确定性；不等于普通电子货物、锂电池或所有进口设备已禁运。",
       "category": "海关与合规",
       "region": "北美",
@@ -1204,6 +1359,10 @@ window.BOT_NEWS_DATA = {
         {
           "name": "Federal Register公开预览文件2026-26453",
           "url": "https://public-inspection.federalregister.gov/2026-26453.pdf"
+        },
+        {
+          "name": "Federal Register 2026-26453 正式刊载",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/pdf/2026-26453.pdf"
         }
       ]
     },
