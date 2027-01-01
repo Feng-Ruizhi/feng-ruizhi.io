@@ -1,8 +1,55 @@
 {
   "month": "2027-01",
-  "updatedAtBjt": "2027-01-01 21:47",
-  "count": 6,
+  "updatedAtBjt": "2027-01-02 07:47",
+  "count": 8,
   "items": [
+    {
+      "id": "2027-01-02-a5163bc1",
+      "title": "土耳其货运航空将莫斯科Freighter运行迁至VKO",
+      "rawTitle": "Turkish Cargo shifts Moscow freighter ops to Vnukovo",
+      "summary": "据ch-aviation报道，Turkish Cargo将其莫斯科方向的Freighter运行转移至VKO。原文未披露具体切换日期、此前执飞机场、涉及机型及周班频等细节，目前仅确认其莫斯科Freighter起降机场已调整至VKO。",
+      "highlight": "涉及莫斯科方向货物的货代需核实目的站三字码变更为VKO，并提前确认当地地面操作、货站衔接及清关提货流程。",
+      "category": "航线与运力",
+      "region": "欧洲",
+      "statusTag": "已生效/实飞",
+      "serviceType": "",
+      "publishedUtc": "2027-01-01T16:20:09Z",
+      "publishedDate": "2027-01-02",
+      "publishedBjt": "2027-01-02 00:20",
+      "pubTs": 1798820409,
+      "airports": [
+        "VKO"
+      ],
+      "carriers": [
+        "TK"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "ch-aviation",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQeERmOXh6UTJkaWJrWUFpY2Y5eDJIRXE5WGp0OTJyUDJVS3R5aldRWG1nTlBIQmpoRUVUN2tkU3FHdzMzS2tVa1Z3RTNaWnZsRW0zMW1nUUh6Y0F0RGpzc2J6YkhxRUFmc0NCRVZwRGMtYkV2SGhlLVhrX2dmOWtQNmlsVlk3Y193Mk1JQk9tUUJkSXFEUVpv?oc=5",
+          "date": "2027-01-02",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "TK 航司专馆",
+          "href": "carriers/tk.html",
+          "kind": "carrier"
+        },
+        {
+          "label": "VKO 航线检索",
+          "href": "routes.html#q=VKO",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
     {
       "id": "2027-01-01-26be066e",
       "title": "BOM空运保障能力受限，BLR迎来货源承接机遇",
@@ -139,6 +186,13 @@
           "social": false
         },
         {
+          "name": "Air Cargo News",
+          "url": "https://www.aircargonews.net/freight-forwarder/2026/12/dhls-most-unusual-deliveries-of-2026/",
+          "date": "2026-12-29",
+          "direct": true,
+          "social": false
+        },
+        {
           "name": "The STAT Trade Times",
           "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNenhqSDhVTzRoMFJyMGZoUkZoYjdDYVdLakVqdlB1RWczQk4xaHhFUEwtdzJIbUg1ZUlROVZRMDl5YjNZMUQ1aHNudkpxZzUxeWpGbGZvaVdpNnc4bjdza3B3SUx6aTRMWnVwakJEbHJrWXVNbDdER1pWQXdoM3VidWJMd3JMV1BTSFBHZVU1NGZ1bjdyQW03Vkg1NUYta1A2OTBVOTVNeExrMExPYWg3MncwMHRTandkTUVxRmtTdzNiVHPSAcgBQVVfeXFMTzRjQnlmZy1hZkhvSFhMQ09pT0plZ2g3XzB1UUJ5VmE2NUJidGVMSVlzXzZWRkw1Y3JST2RZWXlPNmw5clBReUQyUXdCM19IQ1dBU2tVcVhfRmpxdTNaYUdRTlRvckFmcVRjNWpRRmp1UTRJTW9xRnM1d1BlVmFRZjM2UDJuMFFnRkxjSFEzOWhKMDBsd0lGdjY3czZ3SjVSaG1lRzJTNTBqQzIyTmp0dlFYRUFGUFNwUnU1RlhTRXJqbEd2RC1LeV8?oc=5",
           "date": "2027-01-01",
@@ -146,10 +200,50 @@
           "social": false
         }
       ],
-      "sourceCount": 2,
-      "independentSourceCount": 2,
+      "sourceCount": 3,
+      "independentSourceCount": 3,
       "isSocialLead": false,
       "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2027-01-01-969c9ecb",
+      "title": "土耳其航空转订25架A350-1000并增订A350F",
+      "rawTitle": "Turkish Airlines switches batch of A350s to -1000 variant and expands A350F order",
+      "summary": "据FlightGlobal报道，土耳其航空董事会于12月17日批准修订2023年底发布的战略机队规划，涉及数百架确认与意向飞机订单。该航司将25架A350-900订单转换为A350-1000，并扩大A350F订购协议；原文未披露具体增订数量。",
+      "highlight": "A350F扩容与更大机型widebody belly转换，将进一步夯实其中长期洲际货运运力储备。",
+      "category": "航司与机队",
+      "region": "欧洲",
+      "statusTag": "机队/基建",
+      "serviceType": "",
+      "publishedUtc": "2026-12-31T19:03:15Z",
+      "publishedDate": "2027-01-01",
+      "publishedBjt": "2027-01-01 03:03",
+      "pubTs": 1798743795,
+      "airports": [],
+      "carriers": [
+        "TK"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "FlightGlobal",
+          "url": "https://www.flightglobal.com/fleets/2026/12/turkish-airlines-switches-batch-of-a350s-to-1000-variant-and-expands-a350f-order/",
+          "date": "2027-01-01",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "TK 航司专馆",
+          "href": "carriers/tk.html",
+          "kind": "carrier"
+        }
+      ],
       "curated": true
     },
     {
