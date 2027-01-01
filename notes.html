@@ -160,6 +160,8 @@
         width: 100%;
         max-height: none;
       }
+      .reader-details summary { padding: 12px 14px; }
+      .reader-details-body { padding: 6px 12px 4px; }
     }
     .note-readers:not([hidden]) {
       display: flex;
@@ -179,6 +181,34 @@
     }
     .note-readers + .reader-body { margin-top: 22px; }
     .h1-phrase { display: inline-block; }
+    .reader-details {
+      margin: 22px 0 8px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background-color: var(--surface);
+      overflow: hidden;
+    }
+    .reader-details summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 14px 16px;
+      font-weight: 700;
+      color: var(--ink);
+      background-color: var(--surface-tint);
+    }
+    .reader-details summary::-webkit-details-marker { display: none; }
+    .reader-details summary::after {
+      content: "展开";
+      float: right;
+      font-weight: 600;
+      color: var(--accent);
+      font-size: var(--text-sm);
+    }
+    .reader-details[open] summary::after { content: "收起"; }
+    .reader-details-body {
+      padding: 8px 16px 6px;
+    }
+    .reader-details-body h2:first-child { margin-top: 12px; }
     @media (min-width: 860px) {
       .reader-table-wrap.is-wide-table {
         width: min(968px, calc(100vw - 72px));
@@ -272,8 +302,8 @@
     </div>
   </footer>
 
-  <script src="notes-data.js?v=11eacd99e103" defer></script>
-  <script src="notes.js?v=20261229-read2" defer></script>
+  <script src="notes-data.js?v=b1ee27f023d7" defer></script>
+  <script src="notes.js?v=20270101-gcs" defer></script>
   <script src="feedback-board.js?v=20261230-1" defer></script>
   <script src="site-analytics.js?v=20261230-1" defer></script>
 </body>
