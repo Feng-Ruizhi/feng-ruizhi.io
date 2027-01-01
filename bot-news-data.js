@@ -1,16 +1,200 @@
 /* FRZ- Bot 增量快讯数据源（与 daily-news-data.js 实时联动去重；不被 daily-cargo-news.yml 覆盖） */
 window.BOT_NEWS_DATA = {
   "schemaVersion": "1.1",
-  "updatedAtUtc": "2027-01-01T00:39:09Z",
-  "updatedAtBjt": "2027-01-01 08:39",
+  "updatedAtUtc": "2027-01-01T01:14:00Z",
+  "updatedAtBjt": "2027-01-01 09:14",
   "timezone": "Asia/Shanghai",
   "maxFreshnessHours": 36,
   "stats": {
-    "keptIncremental": 175,
+    "keptIncremental": 183,
     "baselineDedupHidden": 28,
     "filteredUnverified": 11
   },
   "items": [
+    {
+      "id": "2027-01-01-dot-nws-la-ventura-flood-risk",
+      "date": "2027-01-01",
+      "publishedBjt": "2027-01-01 08:44",
+      "title": "美国NWS：洛杉矶及文图拉县1月1日面临显著洪涝高风险",
+      "summary": "NWS洛杉矶12月31日16:44 PST更新，预计当地1月1日02:00–18:00（北京时间1月1日18:00至2日10:00）是重点风险时段；道路积水、封闭及机场延误均有可能。尚无LAX货站停运确认。 北京时间2027-01-01 09:14复核。",
+      "highlight": "经LAX的卡车提送及衔接航班应核实实时道路与航司状态。",
+      "category": "突发与异常",
+      "region": "北美",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "LAX"
+      ],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "NWS Los Angeles",
+          "url": "https://www.weather.gov/lox/"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-dot-las-gdp-49",
+      "date": "2027-01-01",
+      "publishedBjt": "2027-01-01 05:19",
+      "title": "LAS新一轮强风GDP预计平均延误49分钟",
+      "summary": "FAA第100号通告签发于北京时间1月1日05:19；计划到港安排为05:13–11:59，适用美国本土始发航班，平均预计49分钟，较12月31日前轮75分钟降低。北京时间08:54 FAA状态仍列该计划。 北京时间2027-01-01 09:14复核。",
+      "highlight": "GDP是到港流量控制，不代表每个航班或货物均延误49分钟。",
+      "category": "突发与异常",
+      "region": "北美",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "LAS"
+      ],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "FAA第100号运行通告",
+          "url": "https://www.fly.faa.gov/ois/oisedit/adv_oisedit_dis?day=12312026&gdp=129342&gstop=-1&number=100"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-dot-sfo-low-ceilings-gdp-48",
+      "date": "2027-01-01",
+      "publishedBjt": "2027-01-01 08:45",
+      "title": "SFO因低云底高度新设GDP，预计平均延误48分钟",
+      "summary": "FAA第011号通告于北京时间1月1日08:45签发，预计到港计划11:00–14:59，平均48分钟；影响规定范围内美国国内及指定加拿大始发航班。不同于此前强风限流。 北京时间2027-01-01 09:14复核。",
+      "highlight": "转接航班及RFS提货应核实实际运作，不能直接推算洲际货机延误。",
+      "category": "突发与异常",
+      "region": "北美",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "SFO"
+      ],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "FAA第011号运行通告",
+          "url": "https://www.fly.faa.gov/ois/oisedit/adv_oisedit_dis?day=01012027&gdp=129343&gstop=-1&number=11"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-dot-tg-772-extended-jan1",
+      "date": "2026-12-31",
+      "publishedBjt": "2026-12-31 18:00",
+      "title": "泰航777-200ER客机计划服务延至1月1日BKK—TPE",
+      "summary": "AeroRoutes于12月31日报道，TG的777-200ER计划服务延长一天：此前12月31日执飞BKK–KMG TG612/613，1月1日计划执飞BKK–TPE TG632/633；报道时无后续该机型班期，仍可能临时调整。 北京时间2027-01-01 09:14复核。",
+      "highlight": "这是机型班期变化，不代表航线停航，也没有实际可销售腹舱吨位数据。",
+      "category": "航司与机队",
+      "region": "中国与亚太",
+      "verification": "媒体报道",
+      "serviceType": "定期正班",
+      "airports": [
+        "BKK",
+        "TPE",
+        "KMG"
+      ],
+      "carriers": [
+        "TG"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "AeroRoutes",
+          "url": "https://www.aeroroutes.com/eng/261231-tgjan27772"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-dot-us-canada-auto-tariffs",
+      "date": "2027-01-01",
+      "publishedBjt": "2026-12-31",
+      "title": "美国宣布加拿大乘用车及核心汽车零部件税率调整",
+      "summary": "白宫当地12月31日发布公告，加拿大乘用车税率拟由25%上调至35%，核心零部件35%；符合USMCA优惠条件的相关商品只对非美国价值部分征税。税率在商务部联邦公报通知刊登后一周内生效，具体执行日尚未确认。 北京时间2027-01-01 09:14复核。",
+      "highlight": "汽车零部件供应链成本可能变化；未证实空运需求变化。",
+      "category": "海关与合规",
+      "region": "北美",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "白宫公告",
+          "url": "https://www.whitehouse.gov/presidential-actions/2026/12/strengthening-actions-taken-to-adjust-imports-of-automobiles-and-their-parts-into-the-united-states/"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-dot-us-refined-copper-232",
+      "date": "2027-01-01",
+      "publishedBjt": "2026-12-30",
+      "title": "美国精炼铜Section 232额外关税15%将在北京时间1月1日13:01生效",
+      "summary": "白宫12月30日公布，附件指定精炼铜产品自美国东部时间2027年1月1日00:01起适用15%额外关税，2028年1月1日起为30%，按进口消费申报或保税仓提货消费时间判定。截至本次核实，尚未到生效时间。 北京时间2027-01-01 09:14复核。",
+      "highlight": "适用范围取决于附件HTSUS税号，不是所有含铜制成品；尚无空运货量影响证据。",
+      "category": "海关与合规",
+      "region": "北美",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "白宫Section 232公告",
+          "url": "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-dot-eu-cbam-2027-start",
+      "date": "2027-01-01",
+      "publishedBjt": "2026-12-17",
+      "title": "欧盟CBAM进入2027年新阶段：证书每周定价，挪威和冰岛纳入",
+      "summary": "欧盟委员会12月17日公告，2027年1月1日起CBAM证书采用每周EU ETS价格计算；挪威和冰岛完整纳入机制。铝、钢铁、化肥及水泥年50吨豁免门槛跨欧盟、挪威、冰岛累计计算；电力与氢另有适用规则。 北京时间2027-01-01 09:14复核。",
+      "highlight": "关注适用税号、进口人累计数量及授权；50吨不是单票空运免税标准。",
+      "category": "海关与合规",
+      "region": "欧洲",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "欧盟委员会Access2Markets",
+          "url": "https://trade.ec.europa.eu/access-to-markets/en/news/recent-and-upcoming-developments-cbam-eu"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-dot-iata-dgr68-effective",
+      "date": "2027-01-01",
+      "publishedBjt": "2027-01-01",
+      "title": "IATA第68版危险品规则自2027年1月1日生效",
+      "summary": "IATA官方DG资料页确认2027版DGR自1月1日生效（公告页未标原始发布时间，此处为生效日期）；2027版BSR列出混合锂/钠电池、包装指令及电池标记变化。 北京时间2027-01-01 09:14复核。",
+      "highlight": "承运时核对新版规则、适用包装指令及航司差异；不要把单一标记变化解释为普遍拒收。",
+      "category": "海关与合规",
+      "region": "全球",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "IATA DGR官方更新",
+          "url": "https://www.iata.org/dgr-updates"
+        },
+        {
+          "name": "IATA Battery Shipping Regulations",
+          "url": "https://www.iata.org/bsr"
+        }
+      ]
+    },
     {
       "id": "2027-01-01-suez-canal-surcharge-march",
       "date": "2027-01-01",
@@ -36,21 +220,27 @@ window.BOT_NEWS_DATA = {
       "id": "2027-01-01-shandong-airlines-xiamen-hanoi",
       "date": "2027-01-01",
       "publishedBjt": "2027-01-01",
-      "title": "山东航空将于2027年第一季度新增厦门—河内航线",
-      "summary": "AeroRoutes 报道，山东航空将于2027年第一季度新增厦门—河内航线。",
-      "highlight": "计划在2027年第一季度新增，实际执行未披露。",
+      "title": "山东航空计划2027年1月27日开通济南—厦门—河内每日1班",
+      "summary": "AeroRoutes于北京时间12月31日19:00公布，SC计划自2027年1月27日起以737-800执飞TNA–XMN–HAN每日1班，SC8409/8410。原1月1日快讯仅披露第一季度开通厦门至河内，本次补充完整班期和机型；实际执飞与可销售腹舱未披露。 北京时间2027-01-01 09:14复核。",
+      "highlight": "新增越南客机腹舱连接属计划；应核对实际载量、货运收运及航班落地。",
       "category": "航线与运力",
       "region": "中国与亚太",
       "verification": "媒体报道",
-      "serviceType": "",
+      "serviceType": "定期正班",
       "airports": [
-        "XMN"
+        "TNA",
+        "XMN",
+        "HAN"
       ],
       "carriers": [
-        "山东航空"
+        "SC"
       ],
       "jumps": [],
       "sources": [
+        {
+          "name": "AeroRoutes原文",
+          "url": "https://www.aeroroutes.com/eng/261231-sc1q27xmnhan"
+        },
         {
           "name": "AeroRoutes 山东航空",
           "url": "https://x.com/aeroroutes/status/2138592581143458154"
@@ -180,19 +370,26 @@ window.BOT_NEWS_DATA = {
       "id": "2027-01-01-air-premia-seoul-tashkent-ns27",
       "date": "2027-01-01",
       "publishedBjt": "2027-01-01",
-      "title": "韩国Air Premia计划于2027年3月底开通首尔—塔什干航线",
-      "summary": "AeroRoutes 报道，韩国 Air Premia 计划于2027年3月底开通首尔—塔什干航线。",
-      "highlight": "计划生效时间在2027年3月底，实际执行未披露。",
+      "title": "Air Premia计划2027年3月31日开通ICN—TAS每周4班787-9",
+      "summary": "AeroRoutes于北京时间12月31日15:00披露，YP计划从2027年3月31日起逢周三、四、六、日以787-9执飞ICN–TAS，YP291/292；政府审批仍待完成，GDS客票可订。原快讯仅披露3月底开通，本次补充频次、机型与审批状态。 北京时间2027-01-01 09:14复核。",
+      "highlight": "客运订位可用不等于货运已经可订，也不是已获批或实际执飞。",
       "category": "航线与运力",
       "region": "中东与中亚",
       "verification": "媒体报道",
-      "serviceType": "",
-      "airports": [],
+      "serviceType": "定期正班",
+      "airports": [
+        "ICN",
+        "TAS"
+      ],
       "carriers": [
-        "Air Premia"
+        "YP"
       ],
       "jumps": [],
       "sources": [
+        {
+          "name": "AeroRoutes原文",
+          "url": "https://www.aeroroutes.com/eng/261231-ypns27tas"
+        },
         {
           "name": "AeroRoutes Air Premia",
           "url": "https://x.com/aeroroutes/status/2138531593341776295"
@@ -497,17 +694,21 @@ window.BOT_NEWS_DATA = {
       "id": "2026-12-31-corsia-mandatory-phase-saf-requirements",
       "date": "2026-12-31",
       "publishedBjt": "2026-12-31",
-      "title": "STAT Times：CORSIA强制阶段将于2027年1月1日启动，可持续航空燃料要求也将扩大",
-      "summary": "STAT Times称，国际民航组织（ICAO）的国际航空碳抵消和减排计划（CORSIA）将于2027年1月1日进入强制阶段。除欧盟和英国已强制掺混可持续航空燃料（SAF）外，新加坡和印度也设定了2027年生效的目标。报道称SAF供应有限且价格较高，预计会推高空运成本，具体附加费幅度未披露。",
-      "highlight": "具体附加费幅度未披露。",
+      "title": "ICAO CORSIA于2027年进入第二阶段，适用国家对及豁免须核实",
+      "summary": "此前STAT Times报道CORSIA及部分国家SAF要求变化。ICAO确认2027–2035为CORSIA第二阶段，国家参与范围根据2018年RTK确定；2027年列有134个参与国，适用抵消义务按ICAO国家对清单及相关规则判定。SAF掺混要求属于另行制定的政策，不能与CORSIA混同。 北京时间2027-01-01 09:14复核。",
+      "highlight": "不是所有航班统一加收碳费；具体适用范围、附加费及SAF要求须以实际政策及航司公告为准。",
       "category": "海关与合规",
       "region": "全球",
-      "verification": "媒体报道",
+      "verification": "官方证实",
       "serviceType": "",
       "airports": [],
       "carriers": [],
       "jumps": [],
       "sources": [
+        {
+          "name": "ICAO 2027适用国家对",
+          "url": "https://www.icao.int/CORSIA/corsia-states-chapter-3-state-pairs"
+        },
         {
           "name": "STAT Times LinkedIn",
           "url": "https://www.linkedin.com/feed/update/urn:li:share:7543935783402115073/"
@@ -1070,9 +1271,9 @@ window.BOT_NEWS_DATA = {
       "id": "2026-12-30-dot-mexico-rgce-2027-sat-advance",
       "date": "2026-12-30",
       "publishedBjt": "2026-12-30",
-      "title": "墨西哥2027年外贸规则：SAT公布低报估值扣押条款提前修订版本",
-      "summary": "TLC Asociados英文解读称，墨西哥12月29日正式刊载RGCE 2027，将于2027年1月1日生效；原3.7.37条对税则第50–64章商品未设置最低估价差额，其他货物为较同类交易价值低50%或以上。12月30日SAT提前发布修订版本，拟在SAT核查中将其他货物的差额调整为30%或以上；ANAM按其独立规定执行。修订版本标明1月1日生效，但尚待正式公报及ANAM对应规则进一步核实。北京时间2026-12-31 09:21复核。",
-      "highlight": "服装、纺织品及鞋类等申报估价风险值得关注；30%与50%均不能视作全口岸通用安全线，应确保真实交易单证完整。",
+      "title": "墨西哥2027外贸规则3.7.37修订正式公布：SAT与ANAM区分、其他货物扣押估价差额30%",
+      "summary": "12月29日初始RGCE规定非第50–64章货物的估价差额为50%或以上；12月30日提前修订版本已报道。TLC Asociados于12月31日英文公告确认，第一修订决议当天在DOF刊载，2027年1月1日起生效（墨西哥当地日期）。SAT核查第50–64章纺织服装鞋类不设最低估价差额；其他货物为较依法确定的同类交易价值低30%或以上；ANAM按独立规则执行。 北京时间2027-01-01 09:14复核。",
+      "highlight": "仅SAT适用该30%规则，不是所有墨西哥口岸的统一安全线。ANAM执行细则须另核。",
       "category": "海关与合规",
       "region": "拉美",
       "verification": "媒体报道",
@@ -1081,6 +1282,10 @@ window.BOT_NEWS_DATA = {
       "carriers": [],
       "jumps": [],
       "sources": [
+        {
+          "name": "TLC Asociados 12月31日正式修订英文解读",
+          "url": "https://tlcasociados.com/en/2027-rgce-rule-3-7-37-reform-tougher-customs-valuation-and-sat-anam-split/"
+        },
         {
           "name": "TLC Asociados 12月29日英文规则解读",
           "url": "https://tlcasociados.com/general-foreign-trade-rules-for-2027-part-i/"
