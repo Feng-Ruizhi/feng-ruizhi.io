@@ -1,7 +1,7 @@
 window.NOTES_DATA = [
   {
     "id": "2027-01-01-afkl-cargo-gcs-key-points",
-    "title": "法荷航货运（AF-KLM Cargo）2025 一般销售条款（GCS）重点拆解",
+    "title": "法荷航货运（AF-KLM Cargo）一般销售条款（GCS）重点拆解",
     "date": "2027-01-01",
     "category": "口岸实操",
     "summary": "面向空运货代拆解 AF-KLM Cargo 自 2025 年 1 月 1 日生效的 GCS：文件效力按 AWB 背面条款、GCC、GCS、特别销售条件、当地条件排序；订舱未交货与取消费最高可达 All-in 100%，少交货按订舱计费重 80% 计收；并整理制裁筛查、反腐禁通融费、荷兰法与阿姆斯特丹管辖，以及 PA/PL 不保舱、BSA 承诺重量、5 天异议期、14/7 天与 7/5 天调价解约窗口。附完整中文译本在线阅读与 PDF 下载。",
