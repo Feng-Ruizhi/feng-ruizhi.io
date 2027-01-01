@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "1.1",
+  "updatedAtUtc": "2027-01-01T00:39:09Z",
+  "updatedAtBjt": "2027-01-01 08:39",
+  "timezone": "Asia/Shanghai",
+  "maxFreshnessHours": 36,
+  "stats": {
+    "keptIncremental": 8,
+    "baselineDedupHidden": 0,
+    "filteredUnverified": 0
+  },
+  "items": [
+    {
+      "id": "2027-01-01-suez-canal-surcharge-march",
+      "date": "2027-01-01",
+      "publishedBjt": "2027-01-01",
+      "title": "苏伊士运河管理局将于2027年3月起上调通行附加费",
+      "summary": "Container News 报道，苏伊士运河管理局（SCA）将于2027年3月起上调通行附加费，且年末集装箱海运运价出现走高。",
+      "highlight": "上调自2027年3月起。",
+      "category": "市场与货代",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Container News 苏伊士附加费",
+          "url": "https://x.com/container_news/status/2138696819194442150"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-shandong-airlines-xiamen-hanoi",
+      "date": "2027-01-01",
+      "publishedBjt": "2027-01-01",
+      "title": "山东航空将于2027年第一季度新增厦门—河内航线",
+      "summary": "AeroRoutes 报道，山东航空将于2027年第一季度新增厦门—河内航线。",
+      "highlight": "计划在2027年第一季度新增，实际执行未披露。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [
+        "XMN"
+      ],
+      "carriers": [
+        "山东航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "AeroRoutes 山东航空",
+          "url": "https://x.com/aeroroutes/status/2138592581143458154"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-pif-global-ports-and-logistics",
+      "date": "2027-01-01",
+      "publishedBjt": "2027-01-01",
+      "title": "沙特公共投资基金宣布成立Global Ports and Logistics Co.",
+      "summary": "Logistics Middle East 报道，沙特公共投资基金（PIF）宣布成立 Global Ports and Logistics Co.，整合沙特海运港口与内陆物流基础设施。",
+      "highlight": "整合沙特海运港口与内陆物流基础设施。",
+      "category": "市场与货代",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Logistics Middle East",
+          "url": "https://x.com/Logistics__ME/status/2138541932263751776"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-maersk-uk-port-charges-asia-shuttle",
+      "date": "2027-01-01",
+      "publishedBjt": "2027-01-01",
+      "title": "马士基公布新的英国进出口港口费用标准，并发布春节后亚洲穿梭航线停航计划",
+      "summary": "Container News 报道，马士基公布新的英国进出口港口费用标准，并针对农历春节后淡季发布亚洲穿梭航线（Asia shuttle）停航计划。",
+      "highlight": "涉及英国清关后端费用及节后亚洲海运运力安排。",
+      "category": "市场与货代",
+      "region": "欧洲",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [
+        "Maersk"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Container News 英国港杂费",
+          "url": "https://x.com/container_news/status/2138560829494575260"
+        },
+        {
+          "name": "Container News 节后停航",
+          "url": "https://x.com/container_news/status/2138651513337655579"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-italy-hgv-road-ban",
+      "date": "2027-01-01",
+      "publishedBjt": "2027-01-01",
+      "title": "意大利在2027年1月1日、3日及6日实施重型货车公路禁行",
+      "summary": "Trasporto Europa 报道，意大利在2027年1月1日、3日及6日的当地时间09:00–22:00（北京时间1月1日、3日及6日16:00至次日05:00）实施重型货车公路禁行，2027年1月5日下午不再禁行。",
+      "highlight": "影响清关后的地面转运衔接。",
+      "category": "突发与异常",
+      "region": "欧洲",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "Trasporto Europa",
+          "url": "https://x.com/TrasportoEuropa/status/2138537416944222632"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-eu-cn-2027-applicable",
+      "date": "2027-01-01",
+      "publishedBjt": "2027-01-01",
+      "title": "欧盟2027年版组合税则和共同关税今日起正式适用",
+      "summary": "根据欧盟委员会第2026/2163号实施条例，2027年版欧盟组合税则（CN）和共同关税自2027年1月1日起适用于欧盟进出口货物申报。新版主要更新了锂离子蓄电池、永磁体及含稀土废料、风力涡轮机部件、废铝和PET瓶片等类别，并新增牛肉切块、树皮和原木的编码，以支持欧盟零毁林法案（EUDR）的追溯要求。",
+      "highlight": "2027年1月1日起适用于欧盟进出口货物申报。",
+      "category": "海关与合规",
+      "region": "欧洲",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "欧盟 Access2Markets：2027年起适用的欧盟组合税则与共同关税",
+          "url": "https://trade.ec.europa.eu/access-to-markets/en/news/combined-nomenclature-and-common-customs-tariff-applicable-eu-1-january-2027"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-coalition-intercepts-cruise-missile-drone-jan1",
+      "date": "2027-01-01",
+      "publishedBjt": "2027-01-01",
+      "title": "沙特联军称1月1日凌晨在利雅得方向拦截胡塞巡航导弹与无人机，并在红海南部摧毁爆炸无人艇",
+      "summary": "沙特通讯社援引联军通报称，北京时间1月1日凌晨，联军在利雅得方向拦截并摧毁胡塞武装发射的1枚巡航导弹与1架无人机；联军海军同时在红海南部摧毁一艘载有爆炸物的胡塞武装无人艇。通报未说明机场关闭。",
+      "highlight": "通报未提及机场关闭。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "沙特通讯社 SPA 巡航导弹拦截",
+          "url": "https://x.com/Spa_Eng/status/2138749231712330203"
+        },
+        {
+          "name": "沙特通讯社 SPA 无人机拦截",
+          "url": "https://x.com/Spa_Eng/status/2138749240054595867"
+        },
+        {
+          "name": "Arab News",
+          "url": "https://x.com/arabnews/status/2138740203913105661"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-air-premia-seoul-tashkent-ns27",
+      "date": "2027-01-01",
+      "publishedBjt": "2027-01-01",
+      "title": "韩国Air Premia计划于2027年3月底开通首尔—塔什干航线",
+      "summary": "AeroRoutes 报道，韩国 Air Premia 计划于2027年3月底开通首尔—塔什干航线。",
+      "highlight": "计划生效时间在2027年3月底，实际执行未披露。",
+      "category": "航线与运力",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [
+        "Air Premia"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "AeroRoutes Air Premia",
+          "url": "https://x.com/aeroroutes/status/2138531593341776295"
+        }
+      ]
+    }
+  ]
+}
