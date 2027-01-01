@@ -1,8 +1,157 @@
 {
   "month": "2027-01",
-  "updatedAtBjt": "2027-01-01 07:49",
-  "count": 1,
+  "updatedAtBjt": "2027-01-01 21:47",
+  "count": 6,
   "items": [
+    {
+      "id": "2027-01-01-26be066e",
+      "title": "BOM空运保障能力受限，BLR迎来货源承接机遇",
+      "rawTitle": "Mumbai air cargo constraints open up opportunity for Bengaluru",
+      "summary": "据The Financial Express报道，BOM空运业务面临约束与限制，这为BLR承接外溢航空货运需求创造了机会。报道聚焦印度主要枢纽间的能力制约与替代效应，原文暂未披露BOM具体受限细节、运力缺口规模或BLR后续扩建及承接方案。",
+      "highlight": "货代布局印度线可关注BOM运行瓶颈，适时评估经BLR分流或中转的可行性。",
+      "category": "机场与口岸",
+      "region": "中国与亚太",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2027-01-01T12:14:50Z",
+      "publishedDate": "2027-01-01",
+      "publishedBjt": "2027-01-01 20:14",
+      "pubTs": 1798805690,
+      "airports": [
+        "BOM",
+        "BLR"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "The Financial Express",
+          "url": "https://www.financialexpress.com/business/airlines-aviation/mumbai-air-cargo-constraints-open-up-opportunity-for-bengaluru/4423794/",
+          "date": "2027-01-01",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "BOM 航线检索",
+          "href": "routes.html#q=BOM",
+          "kind": "route"
+        },
+        {
+          "label": "BLR 航线检索",
+          "href": "routes.html#q=BLR",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2027-01-01-8af8630b",
+      "title": "Allied Aviation计划把握印度空运市场演变机遇",
+      "rawTitle": "Allied Aviation aims to capitalise on India’s evolving air cargo market",
+      "summary": "据Air Cargo News报道，Allied Aviation计划把握印度不断演变的航空货运市场机遇。面对印度空运市场格局的变化，该公司正着眼于当地市场潜力以谋求业务发展。原文未披露其具体投资规模、合作方、涉及机场及详细推进时间表。",
+      "highlight": "印度空运市场持续演变，货代及供应链企业可关注当地服务商业务动态与衔接布局。",
+      "category": "市场与货代",
+      "region": "中国与亚太",
+      "statusTag": "意向/规划",
+      "serviceType": "",
+      "publishedUtc": "2027-01-01T09:05:22Z",
+      "publishedDate": "2027-01-01",
+      "publishedBjt": "2027-01-01 17:05",
+      "pubTs": 1798794322,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo News",
+          "url": "https://www.aircargonews.net/gssa/2027/01/allied-aviation-aims-to-capitalise-on-indias-evolving-air-cargo-market/",
+          "date": "2027-01-01",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2027-01-01-de78d935",
+      "title": "航空货运春节及元宵节邮件签名横幅设计素材发布",
+      "rawTitle": "航空货运春节元宵邮件签名横幅设计",
+      "summary": "来源AiPy发布主题为“航空货运春节元宵邮件签名横幅设计”的内容，属于节日营销视觉与邮件签名设计类素材。该条目不涉及具体航线运力调整、机场运行保障、机队变动或合规政策更新，亦无相关货量、航司或机场业务数据披露，仅供日常宣传参考。",
+      "highlight": "该内容属非情报类节庆设计素材，无实操影响，货代业务与航线排班可忽略此条目。",
+      "category": "市场与货代",
+      "region": "中国与亚太",
+      "statusTag": "意向/规划",
+      "serviceType": "",
+      "publishedUtc": "2027-01-01T05:37:26Z",
+      "publishedDate": "2027-01-01",
+      "publishedBjt": "2027-01-01 13:37",
+      "pubTs": 1798781846,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "AiPy",
+          "url": "https://www.aipyaipy.com/case-view/1519",
+          "date": "2027-01-01",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2027-01-01-3373fe87",
+      "title": "STAT Times盘点2026年全球空运特殊货物运输案例",
+      "rawTitle": "The cargo manifest of the impossible: Air cargo's most unusual shipments of 2026",
+      "summary": "据STAT Times报道，该媒体发布2026年度航空货运非常规运输回顾文章，聚焦全年最具挑战性或罕见的空运货单。文章开篇从机场停机坪与机库飞机观察切入引出话题，但当前摘要信息截断，暂未呈现具体承运货品类别、执飞航司、机型及涉及机场等明细。",
+      "highlight": "属年度特种货运盘点综述，无新增航线或运力变动，关注特种货操作者可查阅原文。",
+      "category": "市场与货代",
+      "region": "全球",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2027-01-01T05:00:37Z",
+      "publishedDate": "2027-01-01",
+      "publishedBjt": "2027-01-01 13:00",
+      "pubTs": 1798779637,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "STAT Times",
+          "url": "https://www.stattimes.com/latest-news/the-cargo-manifest-of-the-impossible-air-cargos-most-unusual-shipments-of-2026-12971613",
+          "date": "2027-01-01",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "The STAT Trade Times",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNenhqSDhVTzRoMFJyMGZoUkZoYjdDYVdLakVqdlB1RWczQk4xaHhFUEwtdzJIbUg1ZUlROVZRMDl5YjNZMUQ1aHNudkpxZzUxeWpGbGZvaVdpNnc4bjdza3B3SUx6aTRMWnVwakJEbHJrWXVNbDdER1pWQXdoM3VidWJMd3JMV1BTSFBHZVU1NGZ1bjdyQW03Vkg1NUYta1A2OTBVOTVNeExrMExPYWg3MncwMHRTandkTUVxRmtTdzNiVHPSAcgBQVVfeXFMTzRjQnlmZy1hZkhvSFhMQ09pT0plZ2g3XzB1UUJ5VmE2NUJidGVMSVlzXzZWRkw1Y3JST2RZWXlPNmw5clBReUQyUXdCM19IQ1dBU2tVcVhfRmpxdTNaYUdRTlRvckFmcVRjNWpRRmp1UTRJTW9xRnM1d1BlVmFRZjM2UDJuMFFnRkxjSFEzOWhKMDBsd0lGdjY3czZ3SjVSaG1lRzJTNTBqQzIyTmp0dlFYRUFGUFNwUnU1RlhTRXJqbEd2RC1LeV8?oc=5",
+          "date": "2027-01-01",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 2,
+      "independentSourceCount": 2,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
     {
       "id": "2027-01-01-d279a129",
       "title": "Cargojet报121.88加元，运营逻辑异于客运",
@@ -26,6 +175,38 @@
           "url": "https://kalkinemedia.com/ca/stocks/industrial/cargojet-tsxcjt-air-cargo-utilisation-differs-from-passenger-travel",
           "date": "2027-01-01",
           "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2027-01-01-3d6860d1",
+      "title": "恒鸿（广州）航空货运招聘运行监控中心调度席",
+      "rawTitle": "运行监控中心调度席- 恒鸿（广州）航空货运有限公司",
+      "summary": "据高校就业信息平台job.bitzh.edu.cn显示，恒鸿（广州）航空货运有限公司发布运行监控中心调度席岗位招聘信息。原文无正文详情，未披露具体招聘人数、岗位职责、执飞机型及航线网络等运营数据，仅反映该企业存在运行控制端人员配置需求。",
+      "highlight": "属企业常规人才招聘信息，无新增运力或航班变更信号，仅供关注华南航空货运企业运行团队动态。",
+      "category": "航司与机队",
+      "region": "中国与亚太",
+      "statusTag": "意向/规划",
+      "serviceType": "",
+      "publishedUtc": "2026-12-31T16:07:36Z",
+      "publishedDate": "2027-01-01",
+      "publishedBjt": "2027-01-01 00:07",
+      "pubTs": 1798733256,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "job.bitzh.edu.cn",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFB0RGxtS0RhVmxlY19BRXZSYVhlZjRxOTU4aXJCSE9vTmNFajUzVG1pVklYWmhPYVc2X1J0WkQzLWhQX2hkc3pfMFpmTUZQNEVMa1haNWV3TERfU0l4bW0yZkNEZlJTTzQ1bElqM2pmNmE2RW8?oc=5",
+          "date": "2027-01-01",
+          "direct": false,
           "social": false
         }
       ],
