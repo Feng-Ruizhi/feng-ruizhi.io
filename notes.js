@@ -83,7 +83,24 @@
         }
       });
     }
+    if (Array.isArray(block.blocks)) {
+      block.blocks.forEach(child => parts.push(extractBlockSearchText(child)));
+    }
     return parts.join(' ');
+  }
+
+  function isBlankTargetHref(href) {
+    return /^https?:\/\//i.test(href) || /\.pdf($|[?#])/i.test(href);
+  }
+
+  function applyLinkAttrs(anchor, href, downloadName) {
+    anchor.href = href;
+    if (downloadName) {
+      anchor.setAttribute('download', downloadName === true ? '' : String(downloadName));
+    } else if (isBlankTargetHref(href)) {
+      anchor.target = '_blank';
+      anchor.rel = 'noopener noreferrer';
+    }
   }
 
   function buildEmptyState(isFiltered) {
@@ -209,7 +226,7 @@
     if (block.type === 'link' && block.text && block.href) {
       const wrap = el('p', undefined, 'reader-cta-wrap');
       const cta = el('a', block.text, 'reader-cta');
-      cta.href = block.href;
+      applyLinkAttrs(cta, block.href, block.download);
       wrap.append(cta);
       body.append(wrap);
       return;
@@ -220,14 +237,22 @@
         if (!item || !item.text || !item.href) return;
         const cls = item.variant === 'secondary' ? 'reader-cta is-secondary' : 'reader-cta';
         const cta = el('a', item.text, cls);
-        cta.href = item.href;
-        if (/^https?:\/\//i.test(item.href)) {
-          cta.target = '_blank';
-          cta.rel = 'noopener noreferrer';
-        }
+        applyLinkAttrs(cta, item.href, item.download);
         row.append(cta);
       });
       if (row.childNodes.length) body.append(row);
+      return;
+    }
+    if (block.type === 'details' && Array.isArray(block.blocks) && block.blocks.length) {
+      const details = document.createElement('details');
+      details.className = 'reader-details';
+      const summary = document.createElement('summary');
+      summary.textContent = block.title || '展开阅读全文';
+      details.append(summary);
+      const inner = el('div', undefined, 'reader-details-body');
+      block.blocks.forEach(child => appendBlock(inner, child));
+      details.append(inner);
+      body.append(details);
       return;
     }
     if (block.type === 'list' && Array.isArray(block.items) && block.items.length) {
