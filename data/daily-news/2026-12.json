@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
-  "updatedAtBjt": "2027-01-02 07:47",
-  "count": 554,
+  "updatedAtBjt": "2027-01-02 21:51",
+  "count": 559,
   "items": [
     {
       "id": "2026-12-31-b0bc8925",
@@ -300,11 +300,11 @@
       "curated": true
     },
     {
-      "id": "2026-12-31-3863e300",
-      "title": "埃塞俄比亚航空签署波音Freighter协议",
-      "rawTitle": "Ethiopian Airlines Signs Boeing Freighter Deal",
-      "summary": "据safariindia.com报道，埃塞俄比亚航空已与波音签署Freighter相关协议。原文暂未披露此次协议涉及的具体Freighter机型、机队数量、合同金额、交易条款及计划交付时间等细节，后续运力增量有待官方进一步公布。",
-      "highlight": "非洲核心货运枢纽承运人持续推进机队布局，后续可重点关注具体机型与交付节奏对中非及欧非运力的影响。",
+      "id": "2026-12-30-5f8c8d73",
+      "title": "埃塞俄比亚航空签署长期协议接管莫桑比克国家航空管理运营",
+      "rawTitle": "Ethiopian Airlines to manage Mozambique national carrier",
+      "summary": "埃塞俄比亚航空集团与莫桑比克国有企业管理研究所（IGEPE）正式签署长期航空管理协议，埃塞航将全面接管莫桑比克国家航空的管理与运营，进一步拓展其在非洲大陆的航空业务布局与战略合作。",
+      "highlight": "非洲航空市场整合加剧，埃塞俄比亚航空通过输出管理与托管模式持续扩大其在区域内的航空主导地位与网络协同。",
       "category": "航司与机队",
       "region": "非洲",
       "statusTag": "签约/合作",
@@ -566,11 +566,11 @@
       "curated": true
     },
     {
-      "id": "2026-12-31-c42b339b",
-      "title": "印度航空推出国内医药专属货运产品覆盖GDP认证站点",
+      "id": "2026-12-31-f9744186",
+      "title": "印度航空推出Pharma Domestic国内冷链温控医药航空货运产品",
       "rawTitle": "Air India introduces dedicated cargo product for large-scale events",
-      "summary": "印度航空推出面向印度国内市场的医药专属货运产品Pharma Domestic，已在航司旗下通过良好分销规范（GDP）认证的站点上线。该服务针对医药及医疗健康行业的专业运输需求设计，可承运药品、阿育吠陀与顺势疗法产品、疫苗、人体活体器官及医疗物资等品类。",
-      "highlight": "印度本土医药与医疗物流需求旺盛，依托GDP认证网络拓展特种货运产品有助于航司提升高附加值货源占比。",
+      "summary": "印度航空正式上线国内温控专用医药货运产品Pharma Domestic，依托旗下获得GDP认证的机场站点网络，承运包括疫苗、活体器官、医疗耗材及温控药品在内的全品类生命科学与医药冷链货物。",
+      "highlight": "印度境内全温控医药空运产品升级，货代需对接GDP站点及合规包装标准。",
       "category": "航线与运力",
       "region": "中国与亚太",
       "statusTag": "已生效/实飞",
@@ -682,46 +682,6 @@
       "curated": true
     },
     {
-      "id": "2026-12-31-68aa257d",
-      "title": "NBO货运博览会将重点聚焦空运成本飙升议题",
-      "rawTitle": "Nairobi cargo expo to focus on soaring air freight costs",
-      "summary": "据standardmedia.co.ke报道，一场在NBO举行的货运博览会将把焦点放在飙升的空运成本上。原文未披露展会具体举办日期、主办机构、参展企业名单以及具体的空运运价涨幅或市场统计数据，仅明确成本上升成为当地航空货运界关注的核心议题。",
-      "highlight": "东非航空货运成本压力受关注，涉及NBO进出口货物的货代需密切跟踪当地市场运价走势及航司舱位报价调整。",
-      "category": "市场与货代",
-      "region": "非洲",
-      "statusTag": "意向/规划",
-      "serviceType": "",
-      "publishedUtc": "2026-12-31T09:49:30Z",
-      "publishedDate": "2026-12-31",
-      "publishedBjt": "2026-12-31 17:49",
-      "pubTs": 1798710570,
-      "airports": [
-        "NBO"
-      ],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "www.standardmedia.co.ke",
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQTFhaU3RNV2dWX2wxN0NBZzhuRWNBeGhDdmlVVkVNY0xDUE5ZWEVpOVh5STJDMC1hQ0lkbUNycDhMR0FHVmsxaDlNcVlWTmUtaGZOSGVaZTRTSUxpQjZmV3RVZlhTN0hoOG1yaGZEcFI3NmhQekE0NHp0QUIxSU1VTGhJYmpkUmhXbVV1SDh5VTlCVlJWenBqcXV5c3ZsVWtzakFZRDNYVDRsdUlLcXNyUFMzajl1Nkk?oc=5",
-          "date": "2026-12-31",
-          "direct": false,
-          "social": false
-        }
-      ],
-      "sourceCount": 1,
-      "independentSourceCount": 1,
-      "isSocialLead": false,
-      "jumps": [
-        {
-          "label": "NBO 航线检索",
-          "href": "routes.html#q=NBO",
-          "kind": "route"
-        }
-      ],
-      "curated": true
-    },
-    {
       "id": "2026-12-29-2eb2656c",
       "title": "南航物流启动2026年欧洲航空货运博览会展台搭建采购",
       "rawTitle": "南航物流2026年欧洲航空货运博览会搭建服务采购项目谈判采购公告",
@@ -804,6 +764,53 @@
       "curated": true
     },
     {
+      "id": "2026-12-31-68aa257d",
+      "title": "NBO货运博览会将重点聚焦空运成本飙升议题",
+      "rawTitle": "Nairobi cargo expo to focus on soaring air freight costs",
+      "summary": "据standardmedia.co.ke报道，一场在NBO举行的货运博览会将把焦点放在飙升的空运成本上。原文未披露展会具体举办日期、主办机构、参展企业名单以及具体的空运运价涨幅或市场统计数据，仅明确成本上升成为当地航空货运界关注的核心议题。",
+      "highlight": "东非航空货运成本压力受关注，涉及NBO进出口货物的货代需密切跟踪当地市场运价走势及航司舱位报价调整。",
+      "category": "市场与货代",
+      "region": "非洲",
+      "statusTag": "意向/规划",
+      "serviceType": "",
+      "publishedUtc": "2026-12-31T09:49:30Z",
+      "publishedDate": "2026-12-31",
+      "publishedBjt": "2026-12-31 17:49",
+      "pubTs": 1798710570,
+      "airports": [
+        "NBO"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "www.standardmedia.co.ke",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQTFhaU3RNV2dWX2wxN0NBZzhuRWNBeGhDdmlVVkVNY0xDUE5ZWEVpOVh5STJDMC1hQ0lkbUNycDhMR0FHVmsxaDlNcVlWTmUtaGZOSGVaZTRTSUxpQjZmV3RVZlhTN0hoOG1yaGZEcFI3NmhQekE0NHp0QUIxSU1VTGhJYmpkUmhXbVV1SDh5VTlCVlJWenBqcXV5c3ZsVWtzakFZRDNYVDRsdUlLcXNyUFMzajl1Nkk?oc=5",
+          "date": "2026-12-31",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "The Standard",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOa2VYLVFFRkpQR3JYM2YySGU3eVVaajI0dHlENjJueThXZkgxMldUUHQ5RzduY2xrcncyLThTZExiWVhyN3JsLXJtdEtGY21XbGJZRkduUHlaZmtkZ2tUWS15aHoyNGluVXJHbHM3dmlYOV90ajRYZko2TlhwMnRDR3o0M1JXdlYwWlJEOE00eElfU0VmblFCUUZhajZYNXJzQVlud1JJN2pCWmxuX1NZNWVveGVKWF80TzBjZ2I0VWw0Vzg?oc=5",
+          "date": "2026-12-31",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 2,
+      "independentSourceCount": 2,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "NBO 航线检索",
+          "href": "routes.html#q=NBO",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
       "id": "2026-12-31-ea2458be",
       "title": "ECS集团CEO复盘年度空运市场挑战与机遇",
       "rawTitle": "ECS: A year of challenges and opportunities",
@@ -868,6 +875,38 @@
       "curated": true
     },
     {
+      "id": "2026-12-31-061f0d24",
+      "title": "青岛空港口岸聚力增强货物集聚辐射功能 支撑山东国际航空物流中心建设",
+      "rawTitle": "青岛空港口岸聚力增强货物集聚辐射功能 全力支撑山东国际航空物流中心建设",
+      "summary": "青岛空港口岸近期正全力增强航空货物集聚辐射功能，通过优化口岸营商环境与物流通道，持续支撑山东国际航空物流中心建设，进一步提升区域跨境航空货运综合保障能力。",
+      "highlight": "关注青岛空港后续在货站资源、航线网络拓展及口岸通关便利化方面的具体配套举措。",
+      "category": "机场与口岸",
+      "region": "中国与亚太",
+      "statusTag": "意向/规划",
+      "serviceType": "",
+      "publishedUtc": "2026-12-31T07:01:00Z",
+      "publishedDate": "2026-12-31",
+      "publishedBjt": "2026-12-31 15:01",
+      "pubTs": 1798700460,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "青岛新闻网",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1kVlZudHNCU1c4VDNHb3VXNC1jajZNN2gwSnhkOGNHZVFFOVlMa0JySWdCdE9OLUFIRnpwTGVCcUFmT1BCTzM2Z0JKRVhxYk52aDFNWWROb294dGZNdXNONHI1S1JSSFI1N2hMdklyWGliTFNaRmw4?oc=5",
+          "date": "2026-12-31",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
       "id": "2026-12-31-36d8b596",
       "title": "青岛机场2026年货邮吞吐量达23.19万吨 在飞全货机航线周达81班",
       "rawTitle": "每周81班！青岛机场在飞货运航线直达11个城市",
@@ -899,7 +938,7 @@
         },
         {
           "name": "凤凰网",
-          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5PUDdnS3JDT0MxUjhteDNYWTU0TWp5N3JNZjB4RU10bUlZV3I0N2R4aTlqUHBnMndvT0d4V2R3aTl6Wk5hNVFsX0RfQnQ?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE8xemNiRVdZLUNZa25YSm9zU0JfOVYyUU02YzdVY3V5dmlfa1hoZG9zRjRlUHQtSjJBSTF1NVRfU0EwaHZTaGxhTnczY2c?oc=5",
           "date": "2026-12-31",
           "direct": false,
           "social": false
@@ -997,6 +1036,103 @@
       "independentSourceCount": 1,
       "isSocialLead": false,
       "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2026-12-31-f5b49484",
+      "title": "顺丰国际正式开通深圳至曼谷定期国际全货运航线",
+      "rawTitle": "稳供应，促流通丨顺丰国际开通“深圳=曼谷”定期全货运航线",
+      "summary": "顺丰国际近日正式开通“深圳=曼谷”定期全货运航线，进一步加密华南地区至东南亚的货运航线网络，助力区域供应链稳定及跨境电商物流高效流通。",
+      "highlight": "华南至东南亚跨境电商及一般贸易出口货主可关注该全货机航班的舱位与班期配置。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "statusTag": "已生效/实飞",
+      "serviceType": "定期正班",
+      "publishedUtc": "2026-12-31T01:51:44Z",
+      "publishedDate": "2026-12-31",
+      "publishedBjt": "2026-12-31 09:51",
+      "pubTs": 1798681904,
+      "airports": [
+        "SZX",
+        "BKK"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "十大品牌网",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBlVFJOZER0N1g3Uk1NTTgwLXFFLXM1dnpUWS1KV1hzT205SVZCbjVYNlN4YVpGVy1FQVhhMGlDQ0FsQVpWTlpGLWhscTNHLTg?oc=5",
+          "date": "2026-12-31",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "SZX 航线检索",
+          "href": "routes.html#q=SZX",
+          "kind": "route"
+        },
+        {
+          "label": "BKK 航线检索",
+          "href": "routes.html#q=BKK",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2026-12-31-1908846e",
+      "title": "万翔现代携手卡利塔航空新开厦门至迈阿密定期货运航线",
+      "rawTitle": "万翔现代携手卡利塔航空开通“厦门—迈阿密”定期国际货运航线",
+      "summary": "万翔现代联合卡利塔航空正式开通“厦门—迈阿密”定期国际货运航线，打通连接中国东南沿海与北美南部的货运大通道，满足长距离跨洲际高附加值货物的运输需求。",
+      "highlight": "该航线为厦门连接北美提供全新直达运力，货代企业可重点关注其对美洲转运枢纽的辐射能力。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "statusTag": "已生效/实飞",
+      "serviceType": "定期正班",
+      "publishedUtc": "2026-12-31T01:33:00Z",
+      "publishedDate": "2026-12-31",
+      "publishedBjt": "2026-12-31 09:33",
+      "pubTs": 1798680780,
+      "airports": [
+        "XMN",
+        "MIA"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "https://www.parkworld.net/",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBqVlBPYWVmM3YxZlpzeVJlbjlRZUZqLW1oZ1dKTTZxMEZMbjlQTlVmMFlXRGtIUDgwcnBfNDFlMzdnQ19WMU9XaE8wNGg3NllYazZheU9PZDQ1Zw?oc=5",
+          "date": "2026-12-31",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "XMN 航线检索",
+          "href": "routes.html#q=XMN",
+          "kind": "route"
+        },
+        {
+          "label": "MIA 航线检索",
+          "href": "routes.html#q=MIA",
+          "kind": "route"
+        },
+        {
+          "label": "MIA 地面与GHA档案",
+          "href": "airports.html#airport=MIA",
+          "kind": "airport"
+        }
+      ],
       "curated": true
     },
     {
@@ -1619,6 +1755,38 @@
       "curated": true
     },
     {
+      "id": "2026-12-30-102488e2",
+      "title": "ALS发布航空货运仓储自动化与地面物流解决方案",
+      "rawTitle": "解决方案：航空货运、仓储自动化和停车 | ALS - ALS",
+      "summary": "ALS（Advanced Logistic Systems）推出针对航空货运及仓储领域的自动化系统解决方案，旨在通过智能化设备提升货站吞吐效率与仓储空间利用率。",
+      "highlight": "货站运营商及GHA可关注自动化仓储系统在提升航空货站处理时效与降低人工成本方面的应用。",
+      "category": "GHA 与货站",
+      "region": "欧洲",
+      "statusTag": "意向/规划",
+      "serviceType": "",
+      "publishedUtc": "2026-12-30T15:47:46Z",
+      "publishedDate": "2026-12-30",
+      "publishedBjt": "2026-12-30 23:47",
+      "pubTs": 1798645666,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "ALS - Advanced Logistic Systems",
+          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBoU2l4WWlrR3NHdk5uc3dCUEIwYWU5czdzRV9sYzk4dHBCbVpiM3psVWQ2SVllcTJNU2NnbHE2WTZBTjhQaFk1QVlzNmhYUQ?oc=5",
+          "date": "2026-12-30",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
       "id": "2026-12-30-7e91f47b",
       "title": "外媒专栏盘点两款经典服役机型：UC-35A与Il-76",
       "rawTitle": "Medieval cargo theft – did you know?",
@@ -2131,6 +2299,61 @@
       "curated": true
     },
     {
+      "id": "2026-12-30-517a08ae",
+      "title": "靛蓝航空计划于2027年2月起开通新孟买国际机场国际航线",
+      "rawTitle": "IndiGo to launch international flights from Navi Mumbai in February 2027",
+      "summary": "靛蓝航空宣布将于2027年2月15日开通自NMI始发的国际航班，首发为每日飞往加德满都的航班，并将BOM的部分中东航线转场至NMI运营。航司计划于2027年7月前将NMI的国际航点增至12个。",
+      "highlight": "新孟买国际机场即将迎来首批国际航线并分流部分BOM运力，货代需关注南亚次大陆客机腹舱运力布局调整及转场动态。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "statusTag": "官宣定档",
+      "serviceType": "定期正班",
+      "publishedUtc": "2026-12-30T08:45:44Z",
+      "publishedDate": "2026-12-30",
+      "publishedBjt": "2026-12-30 16:45",
+      "pubTs": 1798620344,
+      "airports": [
+        "NMI",
+        "BOM"
+      ],
+      "carriers": [
+        "6E"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Air Cargo Week",
+          "url": "https://aircargoweek.com/indigo-international-flights-navi-mumbai-february/",
+          "date": "2026-12-30",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "https://safariindia.com/",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA5NmlIamV5T19VMjlNN1FCQ0hTQ1JCUzQ2cWJUTER6aVhLTVJZZHpPWHRhOFpLTGRhZDZfRlN2RjF2UmNBSTFqQ0NQWWZrVVpzTlhnb3BoLTZLandYeWJkOGtTdHo0QnBjX2lNeE1DNmI5ZVo3TER6a3V3?oc=5",
+          "date": "2027-01-01",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 2,
+      "independentSourceCount": 2,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "NMI 航线检索",
+          "href": "routes.html#q=NMI",
+          "kind": "route"
+        },
+        {
+          "label": "BOM 航线检索",
+          "href": "routes.html#q=BOM",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
       "id": "2026-12-30-a2089948",
       "title": "湖北国际航空货运保税物流仓库项目水电安装工程采购",
       "rawTitle": "亚洲基础设施投资银行贷款湖北国际航空货运保税物流仓库（六）项目水电安装工程专业分包采购公告",
@@ -2302,6 +2525,38 @@
       "curated": true
     },
     {
+      "id": "2026-12-30-5e2eca08",
+      "title": "奇台江布拉克机场多措并举推进航空货运高质量发展",
+      "rawTitle": "奇台江布拉克机场跑出航空货运高质量发展加速度",
+      "summary": "奇台江布拉克机场近期积极优化航空货运业务流程与保障能力，通过提升地面服务与网络通达性，跑出航空货运高质量发展的加速度，全面助力区域特色农产品外运与物流枢纽建设。",
+      "highlight": "支线机场持续优化货运营商环境与保障效率，地方特色产业空中通道建设迎来提速阶段。",
+      "category": "机场与口岸",
+      "region": "中国与亚太",
+      "statusTag": "机队/基建",
+      "serviceType": "",
+      "publishedUtc": "2026-12-30T04:06:50Z",
+      "publishedDate": "2026-12-30",
+      "publishedBjt": "2026-12-30 12:06",
+      "pubTs": 1798603610,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "腾讯新闻",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE12TlZ1eEUyYTg2VGlnaFNoSnZsQzFJUkJjakJKSDJiWDVSNkszOU9FYUlYbEo2YlZ0LVh5RE10VzNfekpnTWs1MVcwcWJENTQzektKXzV3?oc=5",
+          "date": "2026-12-30",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
       "id": "2026-12-30-ffa61a7f",
       "title": "美国纽约州锡拉丘兹航空货运路办公场所触发防盗警报",
       "rawTitle": "Burglar alarm at office on Air Cargo Road, Syracuse NY",
@@ -2441,10 +2696,17 @@
           "date": "2026-12-30",
           "direct": true,
           "social": false
+        },
+        {
+          "name": "凤凰网",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5aVS04cHdOOFFsQ3ltUWJLYVk5SVk5Y3FvSnRuX1Q4S0dUNlJQM2Y2REM2VTFfbnlNU2xZZ0Q2SUJRaXRZSW9WSjM4aHY?oc=5",
+          "date": "2026-12-30",
+          "direct": false,
+          "social": false
         }
       ],
-      "sourceCount": 1,
-      "independentSourceCount": 1,
+      "sourceCount": 2,
+      "independentSourceCount": 2,
       "isSocialLead": false,
       "jumps": [
         {
@@ -2520,8 +2782,8 @@
       "sources": [
         {
           "name": "Gulf Times",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNNmRYT0hIM3lMeUp6eFRTOUxwQVJkZmM1X0wwOHNtaDBfeVJxMmxOODhuLU5BczFlMm9fLUZ3c3JnMTRreFdCQi1sY2dDVERFdjY4cnY4ak1La1ExRGU0RmQwQk5LSVhqcy1WVGVYcWxVMnlzSFpXR3FiaDUxYU9TaHVsWGkyN08zZGMwN1djTkpiOW5zb05qRVlpc1haS3hiV3FNUEN1azA2TUdWRXFFLU5aY9IBuAFBVV95cUxPWE5OUVV4VDV4UWl1djR3QTMyN1NyNUFiVUJZVFgtbENPNDJvUGZobkl0NWppOUl3Yi1zSTRLWDR4eTJFcEhKa3pYb1JWRTNoQU44SFhzN3V4dG1RQThkZklfME03RlBjVlYwWTNBTGtBRW5ReWd2QlVKSXhnMkMyQWhOREhTRGhUM2JielAyRkxPWk5EMkRUT0EwNmFueEI0RHhDRkZ1Vlc0bkpjOFgtUV9NdnVQUERu?oc=5",
-          "date": "2026-12-30",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQNkxzbnhvZk9jOGtJNm05YkZCR2ZGR0pfVFVnRDFkTGpQM01xVE16c1FRdXVZV3JzQzBsbWdEaWR4V25wLVNGclZ4T1p2dFFSQXNfbF9wN0J4anFmNC03d09zOWZEM2syenBNaVMyOTFheDNORkxNcklZbmNBUWxzNktoUTFDdW04NUh5T0JoZW1CWVcwVFhoNEN5VW1Da0QwTDUxbkdBOWtGcVNrVzk4ZU9mLTRIeDRNTlHSAb8BQVVfeXFMUEQ0Qm9QS1JObzBEQmQ5VkhiRjR1NjJGLW9obks3N001bVBBMDhQNTNnZnFFb0FvdXRYRkhFdWtkTFJzbkVVSTlWYmxTOU04Qm92a3U2emlFMkpQUzQ4dy1KQmxPTDlvSjNSSjNxMnB0TUl0NnFuMWRyYmwwNnVZeUNCeC1QcGlJeW9NZloyWktybzNzNG91c0RyYUdEZjRONllOYWtpb05UY2ZfcVVVYjlBZUtyV3VmR1NkaXhEd2c?oc=5",
+          "date": "2027-01-02",
           "direct": false,
           "social": false
         }
@@ -3259,10 +3521,17 @@
           "date": "2026-12-29",
           "direct": true,
           "social": false
+        },
+        {
+          "name": "Aerospace Manufacturing and Design",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZDBuN0RqR2paMVpveVAtN0pUYzExWlFzWkVRVXlvcnlFN1F5TkRNT3dYeVNVNWJEQnVYRF9zc25rQnlwbldQbnlGekdSZFpNVDdteWlDRGNVMW1MRVU1QktoSmZSUjNoRzE3ejBCc1kwNlpjWU1NM1hWTTVSVEc3T2hhUE9keGNwVGlZN2M4M2lvSmktV0VvVmdKTQ?oc=5",
+          "date": "2027-01-02",
+          "direct": false,
+          "social": false
         }
       ],
-      "sourceCount": 1,
-      "independentSourceCount": 1,
+      "sourceCount": 2,
+      "independentSourceCount": 2,
       "isSocialLead": false,
       "jumps": [],
       "curated": true
@@ -3543,59 +3812,6 @@
       "independentSourceCount": 2,
       "isSocialLead": false,
       "jumps": [],
-      "curated": true
-    },
-    {
-      "id": "2026-12-29-168e9553",
-      "title": "NMI投运首年处理货邮44,947吨，起降37,593架次",
-      "rawTitle": "Navi Mumbai reaches almost 45,000 tonnes in first year of operations",
-      "summary": "截至2026年12月20日，NMI在商业投运首年内累计完成客货机起降37,593架次，货邮吞吐量达44,947吨。该机场于2025年10月8日落成，2025年12月25日启动商业运营，并于2026年7月开启国际belly货运，同时开展专用Freighter业务。",
-      "highlight": "NMI投运首年已具备belly与Freighter保障能力，货代可关注其后续国际航线网络拓展与舱位释放节奏。",
-      "category": "机场与口岸",
-      "region": "中国与亚太",
-      "statusTag": "数据/财报",
-      "serviceType": "",
-      "publishedUtc": "2026-12-29T10:19:13Z",
-      "publishedDate": "2026-12-29",
-      "publishedBjt": "2026-12-29 18:19",
-      "pubTs": 1798539553,
-      "airports": [
-        "NMI",
-        "BOM"
-      ],
-      "carriers": [],
-      "ghas": [],
-      "sources": [
-        {
-          "name": "Air Cargo Week",
-          "url": "https://aircargoweek.com/indigo-international-flights-navi-mumbai-february/",
-          "date": "2026-12-30",
-          "direct": true,
-          "social": false
-        },
-        {
-          "name": "https://safariindia.com/",
-          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA5NmlIamV5T19VMjlNN1FCQ0hTQ1JCUzQ2cWJUTER6aVhLTVJZZHpPWHRhOFpLTGRhZDZfRlN2RjF2UmNBSTFqQ0NQWWZrVVpzTlhnb3BoLTZLandYeWJkOGtTdHo0QnBjX2lNeE1DNmI5ZVo3TER6a3V3?oc=5",
-          "date": "2027-01-01",
-          "direct": false,
-          "social": false
-        }
-      ],
-      "sourceCount": 2,
-      "independentSourceCount": 2,
-      "isSocialLead": false,
-      "jumps": [
-        {
-          "label": "NMI 航线检索",
-          "href": "routes.html#q=NMI",
-          "kind": "route"
-        },
-        {
-          "label": "BOM 航线检索",
-          "href": "routes.html#q=BOM",
-          "kind": "route"
-        }
-      ],
       "curated": true
     },
     {

@@ -1,8 +1,489 @@
 {
   "month": "2027-01",
-  "updatedAtBjt": "2027-01-02 07:47",
-  "count": 8,
+  "updatedAtBjt": "2027-01-02 21:51",
+  "count": 20,
   "items": [
+    {
+      "id": "2027-01-02-59672cf9",
+      "title": "中东空域关闭持续 罗马尼亚布加勒斯特机场多趟航班取消或返航",
+      "rawTitle": "Eight flights cancelled at Bucharest's Henri Coanda Airport amid Middle East airspace closures",
+      "summary": "受中东空域关闭影响，布加勒斯特亨利·科安德国际机场已有多家航空公司取消前往特拉维夫和多哈的航班，其中包括多班由Wizz Air、TAROM、HiSky及El Al运营的航线。此外，两架分别飞往迪拜的航班被迫返航或中途降落加油，数百名旅客行程受阻。",
+      "highlight": "中东空域突发关闭导致欧洲枢纽航班大面积取消与返航，跨境客货运航线正面临严峻的绕飞与连带延误压力。",
+      "category": "突发与异常",
+      "region": "欧洲",
+      "statusTag": "运行预警",
+      "serviceType": "",
+      "publishedUtc": "2027-01-02T13:03:13Z",
+      "publishedDate": "2027-01-02",
+      "publishedBjt": "2027-01-02 21:03",
+      "pubTs": 1798894993,
+      "airports": [
+        "OTP"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Agerpres",
+          "url": "https://agerpres.ro/english/2027/01/02/eight-flights-cancelled-at-bucharest-s-henri-coanda-airport-amid-middle-east-airspace-closures--1627007",
+          "date": "2027-01-02",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "OTP 航线检索",
+          "href": "routes.html#q=OTP",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2027-01-02-cafae053",
+      "title": "伊朗领空宣布关闭 亚欧跨区域航班面临大规模绕飞",
+      "rawTitle": "Iran has closed its airspace.",
+      "summary": "伊朗官方已正式宣布关闭其领空。受此地缘政治事件与空域管制影响，多条横跨中东的核心航路被迫中断，过境航班面临紧急调整航线、绕飞或取消，全球航空公司的航班运行成本与燃油消耗显著上升。",
+      "highlight": "伊朗领空关闭直接切断区域主干道，航司需密切监控空域动态并实时调整欧亚直飞航路规划。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "statusTag": "运行预警",
+      "serviceType": "",
+      "publishedUtc": "2027-01-02T11:56:00Z",
+      "publishedDate": "2027-01-02",
+      "publishedBjt": "2027-01-02 19:56",
+      "pubTs": 1798890960,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "The New York Times",
+          "url": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/flights-are-suspended-at-tehrans-main-international-airport",
+          "date": "2027-01-02",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "조선일보",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPdkYyYlVyODV6SEVvc1dpVVF4YTlYYWpUbmdKZEhDWEh1b1p5TjlLOHZfZS1VSEhtTjQzMENYZzQxYXAxbWdoR2ZucVItN2plMDVOOF9hY1FSTW54TGloS2tpTjU5T2JnWkszNi02V1FjempZQVBZaG1WRVpMdUZ3b3BGSFhmNGFi?oc=5",
+          "date": "2027-01-02",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 2,
+      "independentSourceCount": 2,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2027-01-02-067d4c81",
+      "title": "沙特利雅得机场遭袭击事件凸显民航反无人机安全短板",
+      "rawTitle": "Attacks on Saudi Arabia's King Khalid International Airport Put Civil Aviation Security and Airspace Defense in Focus",
+      "summary": "沙特阿拉伯国王哈利德国际机场近期遭遇袭击事件，引发国际航空界对民航安全与空域防御的高度关注。安全专家指出，传统机场安防聚焦地面管控，而无人机威胁的加剧迫使各航司与枢纽机场必须重新评估空域防御风险，并承担持续的绕飞与运营成本。",
+      "highlight": "中东枢纽机场安全风险外溢，防范无人机威胁已成民航业迫在眉睫的空域防护新课题。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "statusTag": "运行预警",
+      "serviceType": "",
+      "publishedUtc": "2027-01-02T10:37:20Z",
+      "publishedDate": "2027-01-02",
+      "publishedBjt": "2027-01-02 18:37",
+      "pubTs": 1798886240,
+      "airports": [
+        "RUH"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Avi-Go",
+          "url": "https://avi-go.com/news/articles/c06ebc07d897d86bb992648c868584b3",
+          "date": "2027-01-02",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "RUH 航线检索",
+          "href": "routes.html#q=RUH",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2027-01-02-2e955334",
+      "title": "鄂州花湖机场开通年度首条国际货运航线直飞迪拜",
+      "rawTitle": "鄂州花湖机场2027年首条国际货运航线开通",
+      "summary": "1月2日，中州航空一架满载百吨货物的航班从EHU起飞前往迪拜阿勒马克图姆机场，标志着EHU至迪拜的国际货运航线正式开通。该航线计划每周3班，出港承运跨境电商及日用百货，进一步拓宽中部地区直达中东的空中物流通道。",
+      "highlight": "EHU新年首条国际货运航线顺利开航，依托迪拜枢纽可高效辐射中东及非洲，持续放大空空中转优势。",
+      "category": "航线与运力",
+      "region": "中国与亚太",
+      "statusTag": "已生效/实飞",
+      "serviceType": "定期正班",
+      "publishedUtc": "2027-01-02T10:29:00Z",
+      "publishedDate": "2027-01-02",
+      "publishedBjt": "2027-01-02 18:29",
+      "pubTs": 1798885740,
+      "airports": [
+        "EHU",
+        "DWC"
+      ],
+      "carriers": [
+        "I9"
+      ],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "中国民航网",
+          "url": "http://www.caacnews.com.cn/1/5/202701/t20270102_1399359.html",
+          "date": "2027-01-02",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "中新经纬",
+          "url": "https://www.jwview.com/jingwei/html/m/01-02/702759.shtml",
+          "date": "2027-01-02",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "极目新闻",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9WOThYT29jYUViVjZlS1l3bzRXc1NveHdhRHRHYW1yZm1lZFFfY1Z2WXpnQmFEY0Q3eUxKempBVklkRk96MDV2OFcwVm5NNHlkRDF4b2FCN3hnSmc?oc=5",
+          "date": "2027-01-02",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "湖北日报传媒集团",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE44dnUycXVCTENNbEVOYl8zOC1MRjFsTkFRMTVWa051cU85a0ZqZjYzajBtdWtKRkI2VVgtRFpkWGtsM00xS0h0WDNVa1RDNWh0U1psdnpnSW0?oc=5",
+          "date": "2027-01-02",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "紫牛新闻",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1nLW82R1F4ei1WLVJTbTQ4M2dKakxvWkFNM0E3VDdlU0pjb2hnY1JzOWRSUTdMei1xWTczTV9rSTNoTERQYnpTbHRsM0RvQTgtQTAtVHZoOWJkRDBBOTY0Vi1iY0dZTllVRDd3?oc=5",
+          "date": "2027-01-02",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "中国新闻网",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5OZ2Y2QUJFZXg2NkRxeU5lNVEtSlBEUm11T1NfaWtFN0dJUmdXcUIxRFd5a1FxSTItRkxFZ3FMTjN0Z2NpbGMzejR6TXJhTmZlMXF2OGhWZl9OUjBLM0VVUW8tNkl3eTZpLVdJ?oc=5",
+          "date": "2027-01-02",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 6,
+      "independentSourceCount": 6,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "EHU 航线检索",
+          "href": "routes.html#q=EHU",
+          "kind": "route"
+        },
+        {
+          "label": "DWC 航线检索",
+          "href": "routes.html#q=DWC",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2027-01-02-e11d5711",
+      "title": "中东空域关闭致印度IXE取消9班并延误1班",
+      "rawTitle": "Nine flights cancelled, one delayed at Mangaluru International Airport amid closure of airspace in Middle East",
+      "summary": "受中东空域关闭影响，印度IXE截至周六中午取消9班、延误1班，取消涉及IXE往返DXB、RKT、BAH及AUH的多个航班，延误为DXB至IXE的6E1468，分别波及约1270及171名旅客。机场与航司正协助滞留旅客退改签并提示出行前核实动态。",
+      "highlight": "中东空域受限已外溢至印度与海湾双向航线，经DXB、AUH等地中转的belly货运需留意取消与延误风险。",
+      "category": "突发与异常",
+      "region": "中国与亚太",
+      "statusTag": "运行预警",
+      "serviceType": "",
+      "publishedUtc": "2027-01-02T09:41:50Z",
+      "publishedDate": "2027-01-02",
+      "publishedBjt": "2027-01-02 17:41",
+      "pubTs": 1798882910,
+      "airports": [
+        "DXB",
+        "BAH",
+        "AUH"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Deccan Herald",
+          "url": "https://www.deccanherald.com/india/karnataka/mangaluru/nine-flights-cancelled-one-delayed-at-mangaluru-international-airport-amid-closure-of-airspace-in-middle-east-4275311",
+          "date": "2027-01-02",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "CNBC TV18",
+          "url": "https://www.cnbctv18.com/india/west-asia-airspace-closure-hits-10-flights-at-mangaluru-airport-20064444.htm",
+          "date": "2027-01-02",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 2,
+      "independentSourceCount": 2,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "DXB 航线检索",
+          "href": "routes.html#q=DXB",
+          "kind": "route"
+        },
+        {
+          "label": "DXB 地面与GHA档案",
+          "href": "airports.html#airport=DXB",
+          "kind": "airport"
+        },
+        {
+          "label": "BAH 航线检索",
+          "href": "routes.html#q=BAH",
+          "kind": "route"
+        },
+        {
+          "label": "AUH 航线检索",
+          "href": "routes.html#q=AUH",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2027-01-02-0e2bb407",
+      "title": "美以空袭伊朗引发报复，伊拉克关闭空域且EBL附近爆炸",
+      "rawTitle": "Explosions Reported Near Erbil Airport as Iraq Closes Airspace: 8 outlets compared",
+      "summary": "美以于1月2日联合空袭伊朗多处军事及核设施后，伊朗对以色列及多处美军相关设施发动导弹和无人机报复，并宣称打击阿联酋Al Minhad基地。伊拉克库尔德区EBL附近传出爆炸并冒烟，伊拉克关闭空域。爆炸责任及伤亡损失尚待确认，阿联酋防空系统已应对导弹威胁。",
+      "highlight": "伊拉克关空及EBL周边安全风险升级，途经两伊空域的欧亚Freighter与belly航线须警惕临时绕飞。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "statusTag": "运行预警",
+      "serviceType": "",
+      "publishedUtc": "2027-01-02T08:42:08Z",
+      "publishedDate": "2027-01-02",
+      "publishedBjt": "2027-01-02 16:42",
+      "pubTs": 1798879328,
+      "airports": [
+        "EBL"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "NewsCord",
+          "url": "https://newscord.org/article/explosions-reported-near-erbil-airport-as-iraq-closes-airspace--Story_20270102_SmokerisesoverErbilf262169c9",
+          "date": "2027-01-02",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "EBL 航线检索",
+          "href": "routes.html#q=EBL",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2027-01-02-39e5c8fb",
+      "title": "美伊冲突升级致中东多国关空，DXB与DWC等枢纽受阻",
+      "rawTitle": "Middle East flights disrupted as countries shut airspace after fresh US-Iran clash",
+      "summary": "美以再度空袭伊朗引发中东多国空域管制，伊朗、伊拉克与以色列对民航关闭空域，叙利亚暂停往返DAM航班并关闭南部空域24小时，阿联酋实施临时局部关空影响DXB与DWC。阿联酋航空暂停DXB出港值机并呼吁暂缓前往机场，flydubai运行受阻，卡塔尔航空正协调监测局势。",
+      "highlight": "两伊及海湾部分空域同步受限波及欧亚主航路，经DXB、DWC中转货物面临绕飞增本及延误积压风险。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "statusTag": "运行预警",
+      "serviceType": "",
+      "publishedUtc": "2027-01-02T08:09:31Z",
+      "publishedDate": "2027-01-02",
+      "publishedBjt": "2027-01-02 16:09",
+      "pubTs": 1798877371,
+      "airports": [
+        "DXB",
+        "DWC",
+        "DAM"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Türkiye Today",
+          "url": "https://www.turkiyetoday.com/business/middle-east-flights-disrupted-as-countries-shut-airspace-after-fresh-us-iran-clash-3235727",
+          "date": "2027-01-02",
+          "direct": true,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "DXB 航线检索",
+          "href": "routes.html#q=DXB",
+          "kind": "route"
+        },
+        {
+          "label": "DXB 地面与GHA档案",
+          "href": "airports.html#airport=DXB",
+          "kind": "airport"
+        },
+        {
+          "label": "DWC 航线检索",
+          "href": "routes.html#q=DWC",
+          "kind": "route"
+        },
+        {
+          "label": "DAM 航线检索",
+          "href": "routes.html#q=DAM",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2027-01-02-18dd3e54",
+      "title": "阿塞拜疆2026年前11月航空货运进出口总额达64.4亿美元",
+      "rawTitle": "Azerbaijan sees major shift in air cargo imports and exports in 2026",
+      "summary": "阿塞拜疆国家海关委员会数据显示，2026年1-11月该国航空货运进出口总值达64.4亿美元，货运总量184,768吨，货量同比激增4.6倍。其中航空出口达170,770吨，货值41.6亿美元，占总航空货量的92.4%。",
+      "highlight": "阿塞拜疆空运出口货量同比大涨6.2倍，呈现极高外向型特征，货代需关注外高加索中继与出口需求。",
+      "category": "市场与货代",
+      "region": "中东与中亚",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2027-01-02T07:27:00Z",
+      "publishedDate": "2027-01-02",
+      "publishedBjt": "2027-01-02 15:27",
+      "pubTs": 1798874820,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "AzerNews",
+          "url": "https://www.azernews.az/nation/270284.html",
+          "date": "2027-01-02",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "Report.az",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQYmVHMXBfVTVZLVNiWEdhMUFNeVVJYzJYZEl4NktxTEViVnZNRW9fWWZXZFg1azR1Zm9LeC03SWJlVVR3VFNMVk5rdUVFSGJ2YlhmeFVsZE9hUFdwZXZIMktVZUhrRDlqVlhTc05DT2tXMmswZ3BxQl9nejkzQndWVGtHMm5XdFBYa2lTMWR5SXBTUUpTem5qM2pqUHkxZ2c?oc=5",
+          "date": "2027-01-02",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 2,
+      "independentSourceCount": 2,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2027-01-02-532fe475",
+      "title": "全球数据中心基建热潮驱动服务器硬件空运需求释放",
+      "rawTitle": "From resin tables to server halls: What the data centre boom asks of air cargo",
+      "summary": "随着全球数据中心建设扩张，关键电子元器件、精密硬件设备及配电控制设施的跨国交付需求显著增长，正成为推动航司Freighter与高价值特货包机运输的重要增量品类。",
+      "highlight": "数据中心硬件属高货值、高时效敏感特货，承运人与货代应优化高精电子器材的防震温控解决方案。",
+      "category": "市场与货代",
+      "region": "全球",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2027-01-02T06:31:08Z",
+      "publishedDate": "2027-01-02",
+      "publishedBjt": "2027-01-02 14:31",
+      "pubTs": 1798871468,
+      "airports": [],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "STAT Times",
+          "url": "https://www.stattimes.com/air-cargo/from-resin-tables-to-server-halls-what-the-data-centre-boom-asks-of-air-cargo-12978631",
+          "date": "2027-01-02",
+          "direct": true,
+          "social": false
+        },
+        {
+          "name": "The STAT Trade Times",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQQzFQcGZCM3A0aEtnR2lCSmJHdENGdDBfRzlqRElOcngzMUlDaVg4cHhWNk01UzhWS2Z1V1dfcG81bTJEX2s4eDFzUzJnd2JMQlFselVKLWc1S254d1pYbE1Ham1ZZXVNTmktakVqZlVOWF9VOGhPTzFyd0stNUcwbFg0WElyWFkwVk5GV0sxQTRWRHFLZTRhSnFQd3FsSmtYN1FNSkd3VExUTzQzVGVtQUotQVNlRGh3ckNhY1pKY9IBxAFBVV95cUxPSTdYanJHdGt4a05FVk5TWEc3REVUbmdsc2s5ZlVOdkEyX1dtNmstbUxhVEZfRWJkYkE1R2RHTHBnTlRCd0Q3S2JZenJPbnlkMHhqTjRqZVpYbFdiLVRhZzJRZnNaeWdPMTRWMkFsc19QWkJSVlRxRm9WVFB4S1czWFRLamlIX19FYVhrM09iaDgwaUxJNlhRX3RMRVo5OW1qdkxpOXhXczNKcjVqZ1I4eHZRYnRZNGlVNUttMWYzcDhhSENN?oc=5",
+          "date": "2027-01-02",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 2,
+      "independentSourceCount": 2,
+      "isSocialLead": false,
+      "jumps": [],
+      "curated": true
+    },
+    {
+      "id": "2027-01-02-41223bab",
+      "title": "百科回顾2018年强台风对KIX机场造成的跑道水浸与设施损毁",
+      "rawTitle": "What damage did the 2018 typhoon cause at Kansai International Airport?",
+      "summary": "大英百科全书针对2018年重创日本KIX的强台风飞燕进行灾害复盘，重点记录该人工岛机场遭海水倒灌导致跑道与航站楼大面积浸泡、联络桥被油轮撞损致使交通彻底中断等历史严重运力瘫痪事件。",
+      "highlight": "历史典型极端天气导致人工岛枢纽机场全面瘫痪案例，关注离岛机场防汛与应急转运预案。",
+      "category": "突发与异常",
+      "region": "中国与亚太",
+      "statusTag": "数据/财报",
+      "serviceType": "",
+      "publishedUtc": "2027-01-02T03:12:21Z",
+      "publishedDate": "2027-01-02",
+      "publishedBjt": "2027-01-02 11:12",
+      "pubTs": 1798859541,
+      "airports": [
+        "KIX"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "Britannica",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNWko5UnlZTU9ORTZkYi1HS2hsOXhBQkF2R0xPYm9pWVBuYmthOGhZRlJBTU1VQmY5R3FkU0VzZjZCWnRRS3lPNklxY2pLTTZTRG0wVDlqdTFRSG5UQk4wSzF6b1dqVVNuX1lZOEtlTkRPSEFYR2tYSUZoZlZFcUFoYjgzV05WV1B2Y0xmUlhKRElIWTJUcXRweDhQVUtjYUZqbmtYQzlB?oc=5",
+          "date": "2027-01-02",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "KIX 航线检索",
+          "href": "routes.html#q=KIX",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
     {
       "id": "2027-01-02-a5163bc1",
       "title": "土耳其货运航空将莫斯科Freighter运行迁至VKO",
@@ -26,6 +507,27 @@
       "ghas": [],
       "sources": [
         {
+          "name": "Limapagi",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1jTmxjTllJNXpuXzhhaEFuRDd0R1BGSmR5dWhHOHgycXVtSEh0Qy16N0xxQmhTdndMSUxMckFoTTZVZ0lOMjEyTjNGLXBfX1BiN3lkMUN4QnlieUdIa0RIYWNQenlkT2NqMDVIRnRZTkxnUQ?oc=5",
+          "date": "2027-01-02",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "Peradaban.id",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBDS0NrakIzNnQ3WWpkejgtcHU4d3k5OXo3eHhKOVhiVGxpZ0djTmxjeFh1UWtNN1ZxSGt4a2ZXWG16T0tZVVY2LVhhZ1dOMklXWjZtdm9XWGhIMUgzWnBDWlhkT3pXQ3N6WUpNSGhR?oc=5",
+          "date": "2027-01-02",
+          "direct": false,
+          "social": false
+        },
+        {
+          "name": "bsinews.id",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBzQWljN0dIR1JwQktJMktVVm8tWk5YM2dKdnNMNWFHRUFsWEp6a0VkalM4RTU1dld2OXc0ZFJqTjJaTHFNOVcwVEVQWGFlUmJhdmg1Vjg1ZGNhMjNMYWZuM1I4MEdIUlN4d284?oc=5",
+          "date": "2027-01-02",
+          "direct": false,
+          "social": false
+        },
+        {
           "name": "ch-aviation",
           "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQeERmOXh6UTJkaWJrWUFpY2Y5eDJIRXE5WGp0OTJyUDJVS3R5aldRWG1nTlBIQmpoRUVUN2tkU3FHdzMzS2tVa1Z3RTNaWnZsRW0zMW1nUUh6Y0F0RGpzc2J6YkhxRUFmc0NCRVZwRGMtYkV2SGhlLVhrX2dmOWtQNmlsVlk3Y193Mk1JQk9tUUJkSXFEUVpv?oc=5",
           "date": "2027-01-02",
@@ -33,8 +535,8 @@
           "social": false
         }
       ],
-      "sourceCount": 1,
-      "independentSourceCount": 1,
+      "sourceCount": 4,
+      "independentSourceCount": 4,
       "isSocialLead": false,
       "jumps": [
         {
@@ -207,6 +709,46 @@
       "curated": true
     },
     {
+      "id": "2027-01-01-4c82a86f",
+      "title": "EHU作为专业性航空货运枢纽登上中国邮政发行特种纪念邮票",
+      "rawTitle": "方寸邮票见证荆楚通达鄂州花湖国际机场登上“国家名片”_苏里南_新闻",
+      "summary": "中国邮政发行特种邮票展现湖北交通建设成果，亚洲首个专业性货运枢纽机场EHU作为国家物流名片正式亮相，展示其依托顺丰核心枢纽构建全国轴辐式航空货运集散网络的战略定位。",
+      "highlight": "突显EHU作为亚洲首个专业货运枢纽的国家级定位，轴辐网络货运通达能力持续强化。",
+      "category": "机场与口岸",
+      "region": "中国与亚太",
+      "statusTag": "机队/基建",
+      "serviceType": "",
+      "publishedUtc": "2026-12-31T20:40:00Z",
+      "publishedDate": "2027-01-01",
+      "publishedBjt": "2027-01-01 04:40",
+      "pubTs": 1798749600,
+      "airports": [
+        "EHU"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "华人头条",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE01dENqUmxZNGtaY2Fwc01XNkNXeFJRdXFPX2txcjcxMVluVC10YzdNRnVDcldic00tbU45aXRqNDlJTFJtdEZoVHBVN3Jmb1VnS2FjRnJFU2JYSGs3S2Jj?oc=5",
+          "date": "2027-01-01",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "EHU 航线检索",
+          "href": "routes.html#q=EHU",
+          "kind": "route"
+        }
+      ],
+      "curated": true
+    },
+    {
       "id": "2027-01-01-969c9ecb",
       "title": "土耳其航空转订25架A350-1000并增订A350F",
       "rawTitle": "Turkish Airlines switches batch of A350s to -1000 variant and expands A350F order",
@@ -229,7 +771,7 @@
         {
           "name": "FlightGlobal",
           "url": "https://www.flightglobal.com/fleets/2026/12/turkish-airlines-switches-batch-of-a350s-to-1000-variant-and-expands-a350f-order/",
-          "date": "2027-01-01",
+          "date": "2026-12-31",
           "direct": true,
           "social": false
         }
@@ -242,6 +784,46 @@
           "label": "TK 航司专馆",
           "href": "carriers/tk.html",
           "kind": "carrier"
+        }
+      ],
+      "curated": true
+    },
+    {
+      "id": "2027-01-01-4fb05709",
+      "title": "HRB新建国际航空货运物流中心发布厢式货车采购项目变更公告",
+      "rawTitle": "哈尔滨机场新建国际航空货运物流中心项目厢式货车采购项目[变更公告]",
+      "summary": "哈尔滨市公共资源交易中心发布公告，对HRB新建国际航空货运物流中心工程所需的厢式货车采购招标项目推进信息及相关条款进行官方变更，进一步推进口岸地面短驳及配套硬件设施建设。",
+      "highlight": "HRB国际货运中心配套地面转运设备进入采购落地阶段，助力对俄与东北亚口岸运力保障。",
+      "category": "GHA 与货站",
+      "region": "中国与亚太",
+      "statusTag": "机队/基建",
+      "serviceType": "",
+      "publishedUtc": "2026-12-31T16:54:26Z",
+      "publishedDate": "2027-01-01",
+      "publishedBjt": "2027-01-01 00:54",
+      "pubTs": 1798736066,
+      "airports": [
+        "HRB"
+      ],
+      "carriers": [],
+      "ghas": [],
+      "sources": [
+        {
+          "name": "哈尔滨市公共资源交易中心",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNQ2hZTUI0WHdpbEV1TzliNkh3MDVkVnp6T1R4b0NBVkhUMDNFaXk1QXVMWkUwY0NRODRkdWZ3UlAtX0JJNHZXLWtiTUprZ0VxVm9tS2xUMzE0Y1JUQVJ2SVk5VS1QMmRmbHdndGVvTmlyRVhxVlI3NDQ5VGs4RTdCajZXYnFlaGZRbDJhRWJKeVpyWkE?oc=5",
+          "date": "2027-01-01",
+          "direct": false,
+          "social": false
+        }
+      ],
+      "sourceCount": 1,
+      "independentSourceCount": 1,
+      "isSocialLead": false,
+      "jumps": [
+        {
+          "label": "HRB 航线检索",
+          "href": "routes.html#q=HRB",
+          "kind": "route"
         }
       ],
       "curated": true
