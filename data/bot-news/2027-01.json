@@ -1,15 +1,158 @@
 {
   "schemaVersion": "1.1",
-  "updatedAtUtc": "2027-01-01T00:39:09Z",
-  "updatedAtBjt": "2027-01-01 08:39",
+  "updatedAtUtc": "2027-01-02T00:43:00Z",
+  "updatedAtBjt": "2027-01-02 08:43",
   "timezone": "Asia/Shanghai",
   "maxFreshnessHours": 36,
   "stats": {
-    "keptIncremental": 8,
+    "keptIncremental": 16,
     "baselineDedupHidden": 0,
     "filteredUnverified": 0
   },
   "items": [
+    {
+      "id": "2027-01-02-iran-israel-baghdad-airspace-closure",
+      "date": "2027-01-02",
+      "publishedBjt": "2027-01-02 07:36",
+      "title": "伊朗和以色列关闭空域，巴格达国际机场上空据报关闭",
+      "summary": "《耶路撒冷邮报》报道，以色列交通部长宣布关闭以色列空域，并暂停所有进出以色列的客运航班。半岛电视台报道，伊朗在美国和以色列空袭后关闭空域。半岛电视台阿拉伯语频道援引一名伊拉克安全官员称，巴格达国际机场上空已关闭；伊拉克全国空域关闭的说法目前主要见于非官方账号。报道未单独说明以色列停飞是否包括全货机。",
+      "highlight": "报道未单独说明以色列停飞是否包括全货机。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [
+        "BGW",
+        "TLV"
+      ],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "耶路撒冷邮报：以色列关闭空域",
+          "url": "https://www.jpost.com/israel-news/article-920068"
+        },
+        {
+          "name": "半岛电视台：伊朗关闭空域",
+          "url": "https://x.com/AJENews/status/2139143741600305496"
+        },
+        {
+          "name": "半岛电视台阿拉伯语：巴格达机场",
+          "url": "https://x.com/AJArabic/status/2139140035479781720"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-02-ukmto-002-27-hormuz-tanker",
+      "date": "2027-01-02",
+      "publishedBjt": "2027-01-02 03:59",
+      "title": "UKMTO第002-27号警告：一艘油轮通过霍尔木兹海峡时被不明抛射物击中",
+      "summary": "英国海上贸易行动办公室（UKMTO）第002-27号警告为迟报：事件发生在2026年12月31日，具体时刻未知，UKMTO于北京时间1月2日03:59发布。已核实来源报告，一艘油轮通过霍尔木兹海峡时被不明抛射物击中。船员状况和船舶损坏评估尚未确认。警告没有写船名，也未指明袭击方。",
+      "highlight": "迟报；船员状况和船舶损坏评估尚未确认。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 002-27",
+          "url": "https://x.com/UK_MTO/status/2139089249387663610"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-02-ukmto-001-27-sohar-tanker",
+      "date": "2027-01-02",
+      "publishedBjt": "2027-01-02 02:37",
+      "title": "UKMTO第001-27号警告：阿曼苏哈尔以北10海里一枚不明抛射物落入油轮附近海中",
+      "summary": "英国海上贸易行动办公室（UKMTO）第001-27号警告：事件时间北京时间1月2日00:00，UKMTO于北京时间1月2日02:37发布。第三方报告，在阿曼苏哈尔以北10海里，一枚不明抛射物落入一艘油轮附近的海中。全体船员安全，船舶未受损。警告没有写船名。",
+      "highlight": "全体船员安全，船舶未受损。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 001-27",
+          "url": "https://x.com/UK_MTO/status/2139068496428294613"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-02-faa-cuba-a0001",
+      "date": "2027-01-02",
+      "publishedBjt": "2027-01-02 00:03",
+      "title": "FAA A0001/27将古巴东部空域禁飞令延至北京时间1月4日03:00",
+      "summary": "美国联邦航空管理局（FAA）于北京时间1月2日00:03发布KICZ NOTAM A0001/27，继续禁止美国航司等运营者在古巴东部同一区域的所有高度层飞行。新禁令有效期为北京时间1月1日23:53至1月4日03:00，比此前北京时间1月2日03:00到期的禁令延长，哈瓦那仍不在禁飞区内。欧洲航空安全局（EASA）建议避开整个哈瓦那飞行情报区的通报有效至1月4日，除非提前复审。",
+      "highlight": "古巴东部禁飞令延长，哈瓦那仍不在该禁飞区内。",
+      "category": "突发与异常",
+      "region": "拉美",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [
+        "HAV"
+      ],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "FAA：古巴东部空域禁飞令 A0001/27（PDF）",
+          "url": "https://www.faa.gov/air_traffic/publications/us_restrictions/KICZ_NOTAM_A0001_27_CUBA.pdf"
+        },
+        {
+          "name": "EASA：古巴空域安全通报 CZIB-2026-10",
+          "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/czib-2026-10"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-ukmto-283-26-sohar-tanker",
+      "date": "2027-01-01",
+      "publishedBjt": "2027-01-01 08:10",
+      "title": "UKMTO第283-26号警告：阿曼苏哈尔以北9海里一艘油轮左舷遭不明抛射物爆炸",
+      "summary": "英国海上贸易行动办公室（UKMTO）第283-26号警告：事件时间北京时间1月1日06:56，UKMTO于北京时间1月1日08:10发布。船长报告，在阿曼苏哈尔以北9海里，一枚不明抛射物在油轮左舷发生爆炸。没有报告人员伤亡，船舶损坏和环境影响当时未知。警告没有写船名，也未指明袭击方。",
+      "highlight": "没有报告人员伤亡，船舶损坏和环境影响当时未知。",
+      "category": "突发与异常",
+      "region": "中东与中亚",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 283-26",
+          "url": "https://x.com/UK_MTO/status/2138789919522971760"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-ukmto-282-26-somalia-fishing-boat-released",
+      "date": "2027-01-01",
+      "publishedBjt": "2027-01-01 00:24",
+      "title": "UKMTO更新第282-26号警告：索马里外海被劫持的渔船已获释",
+      "summary": "英国海上贸易行动办公室（UKMTO）于北京时间2027-01-01 00:24更新第282-26号警告，称已核实来源确认，2026-12-29在索马里Durdura外海被疑似海盗劫持的传统木质渔船已经获释，并提醒船只谨慎通过该海域。",
+      "highlight": "被劫持渔船已获释。",
+      "category": "突发与异常",
+      "region": "非洲",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "UKMTO 282-26 更新",
+          "url": "https://x.com/UK_MTO/status/2138672733189976218"
+        }
+      ]
+    },
     {
       "id": "2027-01-01-suez-canal-surcharge-march",
       "date": "2027-01-01",
@@ -195,6 +338,53 @@
         {
           "name": "AeroRoutes Air Premia",
           "url": "https://x.com/aeroroutes/status/2138531593341776295"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-eu-approved-haulier-screened-cargo",
+      "date": "2027-01-01",
+      "publishedBjt": "2027-01-01",
+      "title": "欧盟已安检空运货物陆运承运商新规自2027年1月1日起适用",
+      "summary": "根据欧盟委员会第2024/1255号实施条例，自2027年1月1日起，在欧盟境内陆路运输已经安检的空运货物和邮件，只能由三类主体承运：使用自有运力的管制代理人、使用自有运力运输自身货物的已知托运人，以及经主管当局批准并签订运输协议的认可承运商。航空运单和航班号下的卡车航班也适用该规定，机场安检限制区内的运输除外。此前仅凭承运商声明承运的安排已于2026年12月31日结束。",
+      "highlight": "欧盟境内已安检空运货物的陆运，须由符合规定的承运主体承运。",
+      "category": "海关与合规",
+      "region": "欧洲",
+      "verification": "官方证实",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "欧盟官方公报 EUR-Lex：第2024/1255号实施条例（PDF）",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202401255"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-flydubai-resumes-dubai-riyadh",
+      "date": "2027-01-01",
+      "publishedBjt": "2027-01-01",
+      "title": "迪拜航空称已从1月1日起恢复迪拜与利雅得之间的每日航班",
+      "summary": "Khaleej Times报道，迪拜航空（flydubai）发言人表示，该公司已从2027年1月1日起恢复迪拜与利雅得之间的每日航班。航班从迪拜国际机场2号航站楼出发，客票已开售。报道说的是客运航班，没有提到货运收货或可售舱位。这一表态早于1月2日的新一轮打击。",
+      "highlight": "报道为客运航班恢复，未提及货运收货或可售舱位。",
+      "category": "航线与运力",
+      "region": "中东与中亚",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [
+        "DXB",
+        "RUH"
+      ],
+      "carriers": [
+        "迪拜航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "海湾时报：迪拜航空恢复迪拜—利雅得航班",
+          "url": "https://www.khaleejtimes.com/business/aviation/flydubai-resumes-flights-saudi-arabia-riyadh"
         }
       ]
     }

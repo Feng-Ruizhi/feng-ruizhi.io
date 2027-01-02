@@ -1,15 +1,38 @@
 {
   "schemaVersion": "1.1",
-  "updatedAtUtc": "2027-01-01T00:39:09Z",
-  "updatedAtBjt": "2027-01-01 08:39",
+  "updatedAtUtc": "2027-01-02T00:43:00Z",
+  "updatedAtBjt": "2027-01-02 08:43",
   "timezone": "Asia/Shanghai",
   "maxFreshnessHours": 36,
   "stats": {
-    "keptIncremental": 161,
+    "keptIncremental": 162,
     "baselineDedupHidden": 28,
     "filteredUnverified": 11
   },
   "items": [
+    {
+      "id": "2026-12-31-air-india-event-logistics",
+      "date": "2026-12-31",
+      "publishedBjt": "2026-12-31 17:33",
+      "title": "印度航空将国内赛事物流产品Event Logistics纳入货运产品组合",
+      "summary": "STAT Times报道，印度航空将大型活动及体育赛事物流（Event Logistics）纳入其国内航空货运产品组合。运价和覆盖站点数量未披露。",
+      "highlight": "运价和覆盖站点数量未披露。",
+      "category": "市场与货代",
+      "region": "中国与亚太",
+      "verification": "媒体报道",
+      "serviceType": "",
+      "airports": [],
+      "carriers": [
+        "印度航空"
+      ],
+      "jumps": [],
+      "sources": [
+        {
+          "name": "STAT Times",
+          "url": "https://x.com/stat_times/status/2138569277775204783"
+        }
+      ]
+    },
     {
       "id": "2026-12-31-loadstar-forwarders-customs-liability",
       "date": "2026-12-31",
